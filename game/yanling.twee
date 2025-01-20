@@ -12,8 +12,11 @@
 		<<replace #cheat_extended_options>><<cheat_extended_options>><</replace>>
 		<<replace #CE_settingsDiv>><<swich_yanling>><br><br><</replace>>
 		<<replace #CEstatebox>>
+		    <div class="settingsToggleItem">
 			<<quick_swich>>
+			<hr>
 			<<teleportation>>
+			<hr>
 			<<yanling_mini_ui left>>
 			<<yanling_ui_hide>>
 			<<if $yanling_ui_hide is 0>>
@@ -21,6 +24,7 @@
 		        <<yanling_unset left>>
 		        <<yanling_move>>
 		    <</if>>
+		    </div>
 		<</replace>>
 	<</button>>
 	<br>
@@ -50,6 +54,15 @@
 			<<set $cccheat_name to []>>
 			<<set $cccheat_display to "">>
 			<<set $cccheat_name_display to "">>
+		<<else>>
+		    <!--自檢，防止第三方言靈管理模組新增言靈造成言靈管理索引失效（CE的言靈管理索引依靠言靈名稱做索引）-->
+		    <<if $cccheat_name.length != $cccheat.length or $cccheat_name is undefined>>
+		        <run alert("作弊拓展：檢測到第三方言靈管理造成作弊拓展言靈索引（言靈名稱）失效，言靈名稱將全數重新命名。")>>
+		        <<for _i to 0; _i lt $cccheat.length; _i++>>
+		            <<set $cccheat_name to []>>
+		            <<set $cccheat_name[_i] to "言靈NO." + (_i + 1)>>
+		        <</for>>   
+		    <</if>>
 		<</if>>
 		
 		<<for _i to 0; _i lt $cccheat.length; _i++>>
@@ -107,8 +120,11 @@
 				<<set $cccheat_name_display to "">>	
 			<</if>>
 			<<replace #CEstatebox>>		<!--更新左側狀態顯示-->
+				<div class="settingsToggleItem">
 				<<quick_swich>>
+				<hr>
 				<<teleportation>>
+				<hr>
 				<<yanling_mini_ui left>>
 				<<yanling_ui_hide>>
 				<<if $yanling_ui_hide is 0>>
@@ -116,6 +132,7 @@
 		            <<yanling_unset left>>
 		            <<yanling_move>>
 		        <</if>>
+		        </div>
 			<</replace>>
 			<<if _args[0] is "cheat_menu">>		<!--當在作弊選單內時，更新選單顯示-->
 				<<replace #cheat_extended_options>><<cheat_extended_options>><</replace>>
@@ -145,8 +162,11 @@
 				<<set $cccheat_name_display to "">>
 			<</if>>
 			<<replace #CEstatebox>>		<!--更新左側狀態顯示-->
+				<div class="settingsToggleItem">
 				<<quick_swich>>
+				<hr>
 				<<teleportation>>
+				<hr>
 				<<yanling_mini_ui left>>
 				<<yanling_ui_hide>>
 				<<if $yanling_ui_hide is 0>>
@@ -154,13 +174,74 @@
 		            <<yanling_unset left>>
 		            <<yanling_move>>
 		        <</if>>
+		        </div>
 			<</replace>>
 			<<if _args[0] is "cheat_menu">>		<!--當在作弊選單內時，更新選單顯示-->
 				<<replace #cheat_extended_options>><<cheat_extended_options>><</replace>>
 				<<replace #CE_settingsDiv>><<swich_yanling>><br><br><</replace>>
 				<<set document.getElementById("cccheatarea").value to _cccheat_display_temp>>
 			<</if>>	
-		<</button>><br>		
+		<</button>><br>
+		
+        <<button "編輯選中">>
+            <<if _cccount isnot "未选中">>
+                <<for _l to 0; _l lt $cccheat_name.length; _l++>>
+                    <<if _cccount is $cccheat_name[_l]>>
+                        <<if document.getElementById("cccheatarea") isnot null>>
+                            <<set _cccheat to document.getElementById("cccheatarea").value>>
+                            <<if _cccheat != "">>
+                                <<set $cccheat[_l] to _cccheat>>
+                            <</if>>
+                        <<else>>
+                            <<if _cccheat != "">>
+                                <<set $cccheat[_l] to _cccheat>>
+                            <</if>>
+                        <</if>>
+                    <</if>>
+
+                    <<if _cccheat_name is "">>
+                        <<set _cccheat_name to "言靈NO." + $cccheat_name.length>>
+                    <</if>>
+                    <<set _name_fix_no to 0>>
+                    <<set _cccheat_name_temp to _cccheat_name>>
+                    <<set _cccheat_name_temp2 to _cccheat_name>>
+
+                    <<for _i to -1; _i lt $cccheat_name.length; _i++>> <!--檢查當前是否已經有相同命名的言靈-->
+                        <<if _cccheat_name_temp is $cccheat_name[_i]>>
+                            <<set _name_fix_no += 1>>
+                            <<set _cccheat_name_temp to _cccheat_name_temp2 + "-" + _name_fix_no>> <!--自動重新命名 (名字後加編號)-->
+                            <<set _i to -1>> <!--迴圈重置，重新檢查重新命名後的言靈名稱是否有重複的-->
+                        <<else>>
+                            <<set _cccheat_name to _cccheat_name_temp>> <!--當無重複命名時套用新名稱-->
+                        <</if>>
+                    <</for>>
+
+                    <<set $cccheat_name[_l] to _cccheat_name>>
+                <</for>>
+            <</if>>
+
+            <<replace #CEstatebox>> <!--更新左側狀態顯示-->
+                <div class="settingsToggleItem">
+                    <<quick_swich>>
+                    <hr>
+                    <<teleportation>>
+                    <hr>
+                    <<yanling_mini_ui left>>
+                    <<yanling_ui_hide>>
+                    <<if $yanling_ui_hide is 0>>
+                        <<yanling left>>
+                        <<yanling_unset left>>
+                        <<yanling_move>>
+                    <</if>>
+                </div>
+            <</replace>>
+
+            <<if _args[0] is "cheat_menu">> <!--當在作弊選單內時，更新選單顯示-->
+                <<replace #cheat_extended_options>><<cheat_extended_options>><</replace>>
+                <<replace #CE_settingsDiv>><<swich_yanling>><br><br><</replace>>
+            <</if>>
+        <</button>><br>
+						
 		<<button "刪除选中">>
 			<<if _cccount isnot "未选中">>
 				<<for _l to 0 ;_l lt $cccheat_name.length ;_l++>>
@@ -171,8 +252,11 @@
 				<</for>>
 			<</if>>
 			<<replace #CEstatebox>>		<!--更新左側狀態顯示-->
+				<div class="settingsToggleItem">
 				<<quick_swich>>
+				<hr>
 				<<teleportation>>
+				<hr>
 				<<yanling_mini_ui left>>
 				<<yanling_ui_hide>>
 				<<if $yanling_ui_hide is 0>>
@@ -180,6 +264,7 @@
 		            <<yanling_unset left>>
 		            <<yanling_move>>
 		        <</if>>
+		        </div>
 			<</replace>>
 			<<if _args[0] is "cheat_menu">>		<!--當在作弊選單內時，更新選單顯示-->
 				<<replace #cheat_extended_options>><<cheat_extended_options>><</replace>>
@@ -193,8 +278,11 @@
 				<<set $cccheat_display to "">>
 				<<set $cccheat_name_display to "">>
 				<<replace #CEstatebox>>		<!--更新左側狀態顯示-->
+					<div class="settingsToggleItem">
 					<<quick_swich>>
+					<hr>
 					<<teleportation>>
+					<hr>
 					<<yanling_mini_ui left>>
 					<<yanling_ui_hide>>
 					<<if $yanling_ui_hide is 0>>
@@ -202,6 +290,7 @@
 		                <<yanling_unset left>>
 		                <<yanling_move>>
 		            <</if>>
+		            </div>
 				<</replace>>
 				<<if _args[0] is "cheat_menu">>		<!--當在作弊選單內時，更新選單顯示-->
 					<<replace #cheat_extended_options>><<cheat_extended_options>><</replace>>
@@ -246,8 +335,11 @@
             <<run $cccheat.splice($toIndex, 0, _item1)>>  <!-- 在目標位置插入元素 -->
             <<run $cccheat_name.splice($toIndex, 0, _item2)>>  <!-- 在目標位置插入元素名稱 -->
             <<replace #CEstatebox>>  <!-- 更新狀態顯示 -->
+                <div class="settingsToggleItem">
                 <<quick_swich>>
+                <hr>
                 <<teleportation>>
+                <hr>
                 <<yanling_mini_ui left>>
                 <<yanling_ui_hide>>
                 <<if $yanling_ui_hide is 0>>
@@ -255,6 +347,7 @@
                     <<yanling_unset left>>
                     <<yanling_move>>
                 <</if>>
+                </div>
             <</replace>>
         <</if>>
     <</button>>
@@ -266,8 +359,11 @@
             <<button "隱藏言靈介面">>
                 <<set $yanling_ui_hide to 1>>
                 <<replace #CEstatebox>>		<!--更新左側狀態顯示-->
+			        <div class="settingsToggleItem">
 			        <<quick_swich>>
+			        <hr>
 				    <<teleportation>>
+				    <hr>
 				    <<yanling_mini_ui left>>
 				    <<yanling_ui_hide>>
 				    <<if $yanling_ui_hide is 0>>
@@ -275,6 +371,7 @@
 		                <<yanling_unset left>>
 		                <<yanling_move>>
 		            <</if>>
+		            </div>
 		        <</replace>>
             <</button>>
             <br>
@@ -282,8 +379,11 @@
             <<button "顯示言靈介面">>
                 <<set $yanling_ui_hide to 0>>
                 <<replace #CEstatebox>>		<!--更新左側狀態顯示-->
+			        <div class="settingsToggleItem">
 			        <<quick_swich>>
+			        <hr>
 				    <<teleportation>>
+				    <hr>
 				    <<yanling_mini_ui left>>
 				    <<yanling_ui_hide>>
 				    <<if $yanling_ui_hide is 0>>
@@ -291,6 +391,7 @@
 		                <<yanling_unset left>>
 		                <<yanling_move>>
 		            <</if>>
+		            </div>
 		        <</replace>>
             <</button>>
             <br>    
