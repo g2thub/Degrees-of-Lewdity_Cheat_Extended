@@ -1,0 +1,79 @@
+:: CE_combatRestraint [widget]
+<<widget "CE_combatRestraintPanel">>
+	<<run setup.CECombatRestraint.ensureConfig(State.variables)>>
+	<div class="settingsHeader options"><span class="gold">戰鬥束縛 / Combat restraint</span></div>
+	<div class="small-description">每場戰鬥只判定一次；機器預設 100%，其他類型預設 30%。各類別獨立判定，進階 overrides 優先於敵人類型 baseChance。</div>
+	<label><<checkbox "$CE_combatRestraintConfig.enabled" false true>> 啟用 / Enabled</label><br>
+	<label>語言 / Locale：<<listbox "$CE_combatRestraintConfig.locale">><<option "简体中文" "zh-CN">><<option "English" "en-US">><</listbox>></label>
+	<hr><strong>敵人類型基礎概率 / baseChance (%)</strong>
+	<div class="settingsGrid">
+	<label>human：<<numberslider "$CE_combatRestraintConfig.baseChance.human" $CE_combatRestraintConfig.baseChance.human 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.baseChance.human>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.baseChance.human=Number(this.value);">%</label>
+	<label>animal：<<numberslider "$CE_combatRestraintConfig.baseChance.animal" $CE_combatRestraintConfig.baseChance.animal 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.baseChance.animal>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.baseChance.animal=Number(this.value);">%</label>
+	<label>tentacle：<<numberslider "$CE_combatRestraintConfig.baseChance.tentacle" $CE_combatRestraintConfig.baseChance.tentacle 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.baseChance.tentacle>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.baseChance.tentacle=Number(this.value);">%</label>
+	<label>other：<<numberslider "$CE_combatRestraintConfig.baseChance.other" $CE_combatRestraintConfig.baseChance.other 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.baseChance.other>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.baseChance.other=Number(this.value);">%</label>
+	<label>machine：<<numberslider "$CE_combatRestraintConfig.baseChance.machine" $CE_combatRestraintConfig.baseChance.machine 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.baseChance.machine>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.baseChance.machine=Number(this.value);">%</label>
+	</div>
+	<hr><strong>類別 / categoryEnabled 與 overrides (%)</strong>
+	<div class="settingsGrid">
+	<div><label><<checkbox "$CE_combatRestraintConfig.categoryEnabled.toy" false true>> toy</label>
+	<label>human：<<numberslider "$CE_combatRestraintConfig.overrides.human.toy" $CE_combatRestraintConfig.overrides.human.toy 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.human.toy>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.human.toy=Number(this.value);">%</label>
+	<label>animal：<<numberslider "$CE_combatRestraintConfig.overrides.animal.toy" $CE_combatRestraintConfig.overrides.animal.toy 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.animal.toy>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.animal.toy=Number(this.value);">%</label>
+	<label>tentacle：<<numberslider "$CE_combatRestraintConfig.overrides.tentacle.toy" $CE_combatRestraintConfig.overrides.tentacle.toy 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.tentacle.toy>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.tentacle.toy=Number(this.value);">%</label>
+	<label>other：<<numberslider "$CE_combatRestraintConfig.overrides.other.toy" $CE_combatRestraintConfig.overrides.other.toy 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.other.toy>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.other.toy=Number(this.value);">%</label>
+	<label>machine：<<numberslider "$CE_combatRestraintConfig.overrides.machine.toy" $CE_combatRestraintConfig.overrides.machine.toy 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.machine.toy>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.machine.toy=Number(this.value);">%</label>
+	</div>
+	<div><label><<checkbox "$CE_combatRestraintConfig.categoryEnabled.face" false true>> face</label>
+	<label>human：<<numberslider "$CE_combatRestraintConfig.overrides.human.face" $CE_combatRestraintConfig.overrides.human.face 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.human.face>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.human.face=Number(this.value);">%</label>
+	<label>animal：<<numberslider "$CE_combatRestraintConfig.overrides.animal.face" $CE_combatRestraintConfig.overrides.animal.face 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.animal.face>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.animal.face=Number(this.value);">%</label>
+	<label>tentacle：<<numberslider "$CE_combatRestraintConfig.overrides.tentacle.face" $CE_combatRestraintConfig.overrides.tentacle.face 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.tentacle.face>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.tentacle.face=Number(this.value);">%</label>
+	<label>other：<<numberslider "$CE_combatRestraintConfig.overrides.other.face" $CE_combatRestraintConfig.overrides.other.face 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.other.face>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.other.face=Number(this.value);">%</label>
+	<label>machine：<<numberslider "$CE_combatRestraintConfig.overrides.machine.face" $CE_combatRestraintConfig.overrides.machine.face 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.machine.face>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.machine.face=Number(this.value);">%</label>
+	</div>
+	<div><label><<checkbox "$CE_combatRestraintConfig.categoryEnabled.hands" false true>> hands</label>
+	<label>human：<<numberslider "$CE_combatRestraintConfig.overrides.human.hands" $CE_combatRestraintConfig.overrides.human.hands 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.human.hands>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.human.hands=Number(this.value);">%</label>
+	<label>animal：<<numberslider "$CE_combatRestraintConfig.overrides.animal.hands" $CE_combatRestraintConfig.overrides.animal.hands 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.animal.hands>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.animal.hands=Number(this.value);">%</label>
+	<label>tentacle：<<numberslider "$CE_combatRestraintConfig.overrides.tentacle.hands" $CE_combatRestraintConfig.overrides.tentacle.hands 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.tentacle.hands>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.tentacle.hands=Number(this.value);">%</label>
+	<label>other：<<numberslider "$CE_combatRestraintConfig.overrides.other.hands" $CE_combatRestraintConfig.overrides.other.hands 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.other.hands>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.other.hands=Number(this.value);">%</label>
+	<label>machine：<<numberslider "$CE_combatRestraintConfig.overrides.machine.hands" $CE_combatRestraintConfig.overrides.machine.hands 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.machine.hands>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.machine.hands=Number(this.value);">%</label>
+	</div>
+	<div><label><<checkbox "$CE_combatRestraintConfig.categoryEnabled.feet" false true>> feet</label>
+	<label>human：<<numberslider "$CE_combatRestraintConfig.overrides.human.feet" $CE_combatRestraintConfig.overrides.human.feet 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.human.feet>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.human.feet=Number(this.value);">%</label>
+	<label>animal：<<numberslider "$CE_combatRestraintConfig.overrides.animal.feet" $CE_combatRestraintConfig.overrides.animal.feet 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.animal.feet>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.animal.feet=Number(this.value);">%</label>
+	<label>tentacle：<<numberslider "$CE_combatRestraintConfig.overrides.tentacle.feet" $CE_combatRestraintConfig.overrides.tentacle.feet 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.tentacle.feet>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.tentacle.feet=Number(this.value);">%</label>
+	<label>other：<<numberslider "$CE_combatRestraintConfig.overrides.other.feet" $CE_combatRestraintConfig.overrides.other.feet 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.other.feet>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.other.feet=Number(this.value);">%</label>
+	<label>machine：<<numberslider "$CE_combatRestraintConfig.overrides.machine.feet" $CE_combatRestraintConfig.overrides.machine.feet 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.machine.feet>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.machine.feet=Number(this.value);">%</label>
+	</div>
+	<div><label><<checkbox "$CE_combatRestraintConfig.categoryEnabled.chastity" false true>> chastity</label>
+	<label>human：<<numberslider "$CE_combatRestraintConfig.overrides.human.chastity" $CE_combatRestraintConfig.overrides.human.chastity 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.human.chastity>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.human.chastity=Number(this.value);">%</label>
+	<label>animal：<<numberslider "$CE_combatRestraintConfig.overrides.animal.chastity" $CE_combatRestraintConfig.overrides.animal.chastity 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.animal.chastity>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.animal.chastity=Number(this.value);">%</label>
+	<label>tentacle：<<numberslider "$CE_combatRestraintConfig.overrides.tentacle.chastity" $CE_combatRestraintConfig.overrides.tentacle.chastity 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.tentacle.chastity>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.tentacle.chastity=Number(this.value);">%</label>
+	<label>other：<<numberslider "$CE_combatRestraintConfig.overrides.other.chastity" $CE_combatRestraintConfig.overrides.other.chastity 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.other.chastity>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.other.chastity=Number(this.value);">%</label>
+	<label>machine：<<numberslider "$CE_combatRestraintConfig.overrides.machine.chastity" $CE_combatRestraintConfig.overrides.machine.chastity 0 100 1>><input type="number" min="0" max="100" value="<<print $CE_combatRestraintConfig.overrides.machine.chastity>>" oninput="this.value=Math.max(0,Math.min(100,Number(this.value)||0)); State.variables.CE_combatRestraintConfig.overrides.machine.chastity=Number(this.value);">%</label>
+	</div>
+	</div>
+	<hr><strong>白名單 / whitelist</strong>
+	<div><b>toy</b>：
+	<label><<checkbox '$CE_combatRestraintConfig.whitelist.toy["anal beads"]' false true>> anal beads</label>
+	<label><<checkbox '$CE_combatRestraintConfig.whitelist.toy["butt plug"]' false true>> butt plug</label>
+	<label><<checkbox '$CE_combatRestraintConfig.whitelist.toy["jeweled butt plug"]' false true>> jeweled butt plug</label>
+	<label><<checkbox '$CE_combatRestraintConfig.whitelist.toy["fox tail butt plug"]' false true>> fox tail butt plug</label>
+	</div>
+	<div><b>face</b>：
+	<label><<checkbox '$CE_combatRestraintConfig.whitelist.face["gag"]' false true>> gag</label>
+	<label><<checkbox '$CE_combatRestraintConfig.whitelist.face["blindfold"]' false true>> blindfold</label>
+	<label><<checkbox '$CE_combatRestraintConfig.whitelist.face["gag and blindfold"]' false true>> gag and blindfold</label>
+	</div>
+	<div><b>feet</b>：
+	<label><<checkbox '$CE_combatRestraintConfig.whitelist.feet["ropes"]' false true>> ropes</label>
+	<label><<checkbox '$CE_combatRestraintConfig.whitelist.feet["ankle cuffs"]' false true>> ankle cuffs</label>
+	<label><<checkbox '$CE_combatRestraintConfig.whitelist.feet["ball and chain"]' false true>> ball and chain</label>
+	</div>
+	<div><b>chastity</b>：
+	<label><<checkbox '$CE_combatRestraintConfig.whitelist.chastity["chastity belt"]' false true>> chastity belt</label>
+	<label><<checkbox '$CE_combatRestraintConfig.whitelist.chastity["gold chastity belt"]' false true>> gold chastity belt</label>
+	</div>
+	<hr>
+	<<button "模拟 / Simulate">><<set _result to setup.CECombatRestraint.simulate(State.variables)>><<replace #CE_combatRestraintResult>><pre><<print JSON.stringify(_result.state, null, 2)>></pre><</replace>><</button>>
+	<<button "确认施加 / Confirm apply">><<if confirm("确认在当前战斗真实施加？ / Apply in current combat?")>><<run setup.CECombatRestraint.forceApply(State.variables, setup.CECombatRestraint.createHostAdapter(setup.CECombatRestraint.browserEnvironment(window)), true)>><</if>><</button>>
+	<div id="CE_combatRestraintResult"></div>
+<</widget>>

@@ -183,55 +183,6 @@ margin: 0;                /* 消除額外 margin */
     background-color: transparent !important;
 }
 
-/*側邊欄迷你ui樣式*/
-.CE-statebox-toggle-wrap {
-    margin: 0.35em 0;
-}
-
-.CE-statebox-toggle-btn {
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35em;
-
-    padding: 0.3em 0.85em;
-    border: 1px solid #d8b04a;
-    border-radius: 0.4em;
-
-    background: transparent;
-    color: #d8b04a;
-
-    font-weight: bold;
-    font-size: 0.95em;
-    line-height: 1.4;
-
-    box-sizing: border-box;
-    box-shadow: none;
-}
-
-.CE-statebox-toggle-btn.CE-open {
-    display: flex;
-    width: 100%;
-}
-
-.CE-statebox-toggle-btn::before {
-    content: "⚙";
-    opacity: 0.75;
-}
-
-.CE-statebox-toggle-btn:hover {   
-    background: rgba(255, 255, 255, 0.06);
-}
-
-.CE-statebox-toggle-btn:active {
-    background: rgba(255, 255, 255, 0.1);
-    transform: translateY(1px);
-}
-
-#CE_UiLists > div + div {
-    margin-top: 0.6em;
-}
 
 /*新的ui*/
 
@@ -397,4 +348,15 @@ select, input[type="text"], textarea {
   .dol-body { padding: 10px; }       /* 小螢幕時減少內距 */
   select, input[type="text"] { min-width: 120px; } /* 小螢幕輸入框調整 */
   .dol-actions { flex-direction: column; align-items: stretch; } /* 按鈕改直排 */
+}
+
+/* Portable wardrobe is an in-place overlay; its close action must stay visible. */
+.CE-portable-wardrobe-actions {
+    position: sticky;
+    bottom: 0;
+    padding: 0.75em 0;
+    margin-top: 1em;
+    text-align: center;
+    background: var(--850, #fff);
+    border-top: 1px solid var(--150, #ccc);
 }

@@ -1,11 +1,12 @@
 :: Widgets cheat_extended [widget]
-<!--棄用，以CE_QuickPanel取代-->
+
 <<widget "quick_swich">>
 	<<if $swich is 1>>
 	    <span class="gold">快捷</span>
 	    <br>
 		[[状态全恢复|$passage][$pain = 0,$arousal = 0,$tiredness = 0,$stress = 0,$trauma = 0,$control = 1000,$drunk = 0,$drugged = 0,$hallucinogen = 0]] |
-		[[PC立马高潮|$passage][$semen_amount = $semen_volume,$semen_volume += 1000,$arousal = 10000]]
+		[[PC立马高潮|$passage][$semen_amount = $semen_volume,$semen_volume += 1000,$arousal = 10000]] |
+		<<button "隨身換裝">><<run setup.CEPortableWardrobe?.open()>><</button>>
 		<br>
 		<<if $quick_swich isnot undefined>>
 		    <<for _i to 0; _i lt $quick_swich.length; _i++>>
@@ -16,7 +17,6 @@
 	<</if>>
 <</widget>>			
 
-<!-- 棄用以CE_QuickPanelSettings取代-->
 <<widget "swich">>
 
 <div class="dol-settings dol-shadow">
@@ -470,7 +470,6 @@
     <!-- 主體 -->
     <div class="dol-body">
         <div class="dol-desc">異次元空間衣櫃，再也不擔心老師們的衣服太好看但衣櫃放不下了！</div>
-        <div class="dol-desc"></div>
         <br>
 
         <<set _wardrobe to Furniture.get('wardrobe')>>
@@ -533,8 +532,6 @@
                 <<replace #CE_settingsDiv>><<bigest_wardrobe_mod>><br><br><</replace>>
             <</link>>
         </span>
-        <hr>
-        ⚠️<span class = "red">可啟用<<link "狀態變數hook">><<replace #CE_settingsDiv>><<quick_yanling>><</replace>><</link>>防止第三方修改衣櫃容量。</span>
     </div>
 
 </div>
@@ -678,7 +675,8 @@
             </span>
             <br>
             <span class="dol-link">
-                [[金贞操带|Lake Ruin Box][$rng = 96]]
+                <!-- 难度归零保证 skulduggerycheck 必成，eventPoolOverride 跳过箱内权重随机 -->
+                [[金贞操带|Lake Ruin Box][$skulduggerydifficulty = 0, $temple_burden = 0, $eventPoolOverride = "gold chastity belt"]]
             </span>
             <br>
         </details>

@@ -1,0 +1,15 @@
+.DS_Store
+node_modules/
+coverage/
+
+# Local release artifacts
+*.zip
+*.sha256
+
+# Editor and temporary files
+*.bak
+*.bk
+*.tmp
+*~
+.idea/
+.vscode/

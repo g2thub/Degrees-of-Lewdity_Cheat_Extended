@@ -163,7 +163,10 @@
         "CE_purityMin",
 
         "CE_parasiteMultiplierLog",
-        
+        "CE_combatRestraintConfig",
+        "CE_combatRestraintState",
+        "CE_fullMapTeleport",
+
     ];
 
     const missingButActiveVars = [      

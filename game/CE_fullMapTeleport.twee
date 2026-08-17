@@ -1,0 +1,155 @@
+:: CE_fullMapTeleport [widget]
+
+<<widget "CE_fullMapTeleportPanel">>
+	<<run setup.CEFullMapTeleport.ensureState(State.variables)>>
+	<div class="dol-settings dol-shadow" id="CE_fullMapTeleportRoot">
+		<div class="dol-header"><span class="dol-title">全图传送 / Full Map Teleport</span></div>
+		<div class="dol-body">
+			<div class="dol-desc">
+				默认目录：官方安全主区域 + 作弊传送表（去重）；Debug 精选默认折叠。
+				危险模式可搜索全部 non-widget 段落。服装店源点硬拦截；非安全目标需确认。
+				<br>完整目录在此；「空間節點」仍保留最多 3 个快捷收藏。
+			</div>
+			<hr>
+			<label>搜索：
+				<input type="search" id="CE_fmt_search" placeholder="passage / 名称" style="min-width:16em"
+					oninput="window.CE_fmt_refresh && window.CE_fmt_refresh()">
+			</label>
+			&nbsp;
+			<label>
+				<<checkbox "$CE_fullMapTeleport.config.dangerMode" false true>> 危险模式（全段落）
+			</label>
+			&nbsp;
+			<<button "刷新列表">><<replace #CE_fmt_list>><<CE_fullMapTeleportList>><</replace>><</button>>
+			&nbsp;
+			<<button "应用危险模式开关">><<run (async function(){
+				const api = setup.CEFullMapTeleport;
+				const V = State.variables;
+				if (V.CE_fullMapTeleport.config.dangerMode && !V.CE_fullMapTeleport.config.dangerWarned) {
+					const adapter = api.createBrowserAdapter(window);
+					V.CE_fullMapTeleport.config.dangerMode = false;
+					await api.enableDangerMode(V, adapter);
+				}
+			})()>><<replace #CE_fmt_list>><<CE_fullMapTeleportList>><</replace>><</button>>
+			<hr>
+			<div id="CE_fmt_list"><<CE_fullMapTeleportList>></div>
+		</div>
+	</div>
+	<<script>>
+	window.CE_fmt_refresh = function () {
+		try {
+			if (typeof Wikifier !== "undefined") {
+				const el = document.getElementById("CE_fmt_list");
+				if (!el) return;
+				el.innerHTML = "";
+				new Wikifier(el, "<<CE_fullMapTeleportList>>");
+			}
+		} catch (e) { console.warn("[CE fullMapTeleport] refresh", e); }
+	};
+	<</script>>
+<</widget>>
+
+<<widget "CE_fullMapTeleportList">>
+	<<run setup.CEFullMapTeleport.ensureState(State.variables)>>
+	<<set _api to setup.CEFullMapTeleport>>
+	<<set _cat to _api.getCatalog()>>
+	<<set _q to ($("#CE_fmt_search").val && $("#CE_fmt_search").val()) || "">>
+	<<set _model to _api.panelModel(State.variables, _cat, setup, _q)>>
+
+	/* IMPORTANT: SugarCube evaluates button bodies at CLICK time.
+	   Temporary vars from <<for>> would all resolve to the last loop value
+	   unless snapshotted with <<capture>>. */
+
+	<details open>
+		<summary><b>收藏</b>（<<print _model.favorites.length>> / 50）</summary>
+		<<if _model.favorites.length is 0>>
+			<span class="grey">暂无收藏</span>
+		<<else>>
+			<<for _i to 0; _i lt _model.favorites.length; _i++>>
+				<<set _item to _model.favorites[_i]>>
+				<<set _dest to _item.passage>>
+				<<set _lab to _item.label || _item.passage>>
+				<<capture _dest _lab>>
+					<<button `_lab`>>
+						<<run setup.CEFullMapTeleport.teleportTo(_dest)>>
+					<</button>>
+					<<button "★-">>
+						<<run setup.CEFullMapTeleport.removeFavorite(State.variables, _dest)>>
+						<<replace #CE_fmt_list>><<CE_fullMapTeleportList>><</replace>>
+					<</button>>
+					<br>
+				<</capture>>
+			<</for>>
+		<</if>>
+	</details>
+
+	<details open>
+		<summary><b>最近</b></summary>
+		<<if _model.recent.length is 0>>
+			<span class="grey">暂无记录</span>
+		<<else>>
+			<<for _i to 0; _i lt _model.recent.length; _i++>>
+				<<set _item to _model.recent[_i]>>
+				<<set _dest to _item.passage>>
+				<<set _lab to _item.label || _item.passage>>
+				<<capture _dest _lab>>
+					<<button `_lab`>>
+						<<run setup.CEFullMapTeleport.teleportTo(_dest)>>
+					<</button>>
+					<<button "☆">>
+						<<run setup.CEFullMapTeleport.addFavorite(State.variables, { label: _lab, passage: _dest })>>
+						<<replace #CE_fmt_list>><<CE_fullMapTeleportList>><</replace>>
+					<</button>>
+					<br>
+				<</capture>>
+			<</for>>
+		<</if>>
+	</details>
+
+	<<if $CE_fullMapTeleport.config.dangerMode>>
+		<details open>
+			<summary><b class="red">危险模式 · 全段落搜索结果</b>（最多显示 200 条）</summary>
+			<<set _danger to _api.listDangerPassages(Story.lookupWith.bind(Story))>>
+			<<set _danger to _api.searchItems(_danger, _q)>>
+			<<set _cap to Math.min(_danger.length, 200)>>
+			<span class="small-description">匹配 <<print _danger.length>> 条；显示前 <<print _cap>> 条。请使用搜索缩小范围。</span><br>
+			<<for _i to 0; _i lt _cap; _i++>>
+				<<set _item to _danger[_i]>>
+				<<set _dest to _item.passage>>
+				<<set _lab to _item.label || _item.passage>>
+				<<capture _dest _lab>>
+					<<button `_lab`>>
+						<<run setup.CEFullMapTeleport.teleportTo(_dest)>>
+					<</button>>
+					<<button "☆">>
+						<<run setup.CEFullMapTeleport.addFavorite(State.variables, { label: _lab, passage: _dest })>>
+						<<replace #CE_fmt_list>><<CE_fullMapTeleportList>><</replace>>
+					<</button>>
+					<br>
+				<</capture>>
+			<</for>>
+		</details>
+	<<else>>
+		<<for _g to 0; _g lt _model.groups.length; _g++>>
+			<<set _group to _model.groups[_g]>>
+			<details @open="_group.collapsed ? undefined : true">
+				<summary><b><<print _group.title>></b>（<<print _group.items.length>>）</summary>
+				<<for _j to 0; _j lt _group.items.length; _j++>>
+					<<set _item to _group.items[_j]>>
+					<<set _dest to _item.passage>>
+					<<set _lab to _item.label || _item.passage>>
+					<<capture _dest _lab>>
+						<<button `_lab`>>
+							<<run setup.CEFullMapTeleport.teleportTo(_dest)>>
+						<</button>>
+						<<button "☆">>
+							<<run setup.CEFullMapTeleport.addFavorite(State.variables, { label: _lab, passage: _dest })>>
+							<<replace #CE_fmt_list>><<CE_fullMapTeleportList>><</replace>>
+						<</button>>
+						<br>
+					<</capture>>
+				<</for>>
+			</details>
+		<</for>>
+	<</if>>
+<</widget>>

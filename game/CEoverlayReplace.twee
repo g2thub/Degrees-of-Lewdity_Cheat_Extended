@@ -30,6 +30,23 @@
 			
 		<<case "bccmeditor">>
 		    <<replace #customOverlayTitle>><<titlebccmeditor>><</replace>>
-			<<replace #customOverlayContent>><<bccmeditor>><</replace>>		
+			<<replace #customOverlayContent>><<bccmeditor>><</replace>>
+
+		<<case "CEportableWardrobe">>
+		    <<replace #customOverlayTitle>><span class="gold">隨身衣櫃</span><</replace>>
+		    <<replace #customOverlayContent>><<CE_portableWardrobe>><</replace>>
 	<</switch>>
+<</widget>>
+
+<<widget "CE_portableWardrobe">>
+	<!-- Keep the original passage in place; do not render wardrobeExits. -->
+	<<set $wardrobe_location to "wardrobe">>
+	<<wardrobeSelection true>>
+	<div id="CE_portableWardrobeBody">
+		<div id="wardrobewear"><<wardrobewear>></div>
+		<<wardrobe>>
+	</div>
+	<div class="CE-portable-wardrobe-actions">
+		<<button "關閉衣櫃">><<run setup.CEPortableWardrobe.close()>><</button>>
+	</div>
 <</widget>>

@@ -1,6 +1,6 @@
 {
   "name": "cheat extended",
-  "version": "1.20(dev260816)",
+  "version": "1.22.1",
   "styleFileList": [
     "css/CE_CSS.css",
     "css/CE_EnemyStateCss.css",
@@ -10,18 +10,11 @@
     "scripts/CE_getTargetWarmth2.js",
     "scripts/CE_Time_Event.js",
     "scripts/CE_sideBarIcon.js",
-    "scripts/CE_QuickSwitch.js",
-    "scripts/CE_YanLinManager.js",
-    "scripts/CE_teleportation.js",
     "scripts/CE_brothelBasementManager.js",
     "scripts/CE_forceAttendSchool.js",
     "scripts/clearCEVars.js",    
     "scripts/CE_tattoo.js",
     "scripts/CE_MoneyCheat.js",
-    "scripts/CE_cafeBunCheat.js",
-    "scripts/CE_hookTool.js",
-    "scripts/CE_hookSimpleUI.js",
-    "scripts/CE_macroHookTool.js",
     "scripts/CE_statControl.js",
     "scripts/CE_timeMultiplier.js",
     "scripts/CE_featBypass.js",
@@ -38,17 +31,24 @@
     "scripts/CE_clothTypeManager.js",
     "scripts/CE_customerSkinColor.js",
     "scripts/CE_customerEyesColor.js",
-    "scripts/CE_inventory_helper.js",
-    "scripts/CE_HeadMaskCompat.js",   
-    "scripts/CE_CombatSkill.js"
+    "scripts/CE_CombatSkill.js",
+    "scripts/CE_portableWardrobe.js",
+    "scripts/CE_combatRestraint.js",
+    "scripts/CE_hostLocationCatalog.js",
+    "scripts/CE_locationLabelsZhCN.js",
+    "scripts/CE_fullMapTeleport.js"
   ],
   "tweeFileList": [
     "game/CEoverlayReplace.twee",   
+    "game/CE_teleportation.twee",
+    "game/CE_fullMapTeleport.twee",
+    "game/CE_yanling.twee",
     "game/CE_auto_clothes_Warmth.twee",
     "game/CE_cheatExtendedMenu.twee",
     "game/CE_featUnlocker.twee",
     "game/CE_milk_mod.twee",
     "game/CE_test_widget.twee",
+    "game/CE_inventory_helper.twee",
     "game/Ce_tattoo_widget.twee",
     "game/Widgets cheat_extended.twee",
     "game/CE_Wardrobe.twee",
@@ -65,6 +65,7 @@
     "game/CE_EnemyState.twee",
     "game/CE_autoRepairClothes.twee",
     "game/CE_farmCheat.twee",
+    "game/CE_combatRestraint.twee"
   ],
   "imgFileList": [],
   "scriptFileList_inject_early": [
@@ -82,7 +83,6 @@
     "addon-replace/Widgets_4.txt",
     "addon-replace/Widgets_5.txt",
     "addon-replace/StoryCaption.txt",
-    "addon-replace/Widgets_Wardrobe.txt",
     "readme.md",
     "LICENSE.txt"
   ],
@@ -130,7 +130,7 @@
         },
         {
           "passage": "Widgets Market",
-          "findString": "<<if $stall_amount gte $foodstuff[$stall_foodstuff].amount>>",
+          "findString": "\t<<if $stall_amount gte $plants[$stall_plant].amount>>",
           "replaceFile": "addon-replace/Widgets Market_2.txt",
           "all": true,
           "comments": "黑心商店"
@@ -171,43 +171,7 @@
           "findString": "<<switch Skin.color.natural>>",
           "replace": "<<skinColourFallback>><<switch Skin.color.natural>>",         
           "comments": "針對自定義膚色輸出對應文字patch"
-        },
-        {
-          "passage": "Widgets Wardrobe",
-          "findString": "<<for _i to 0; _i lt _selectedWardrobe[_wardrobe_list].length; _i++>>",
-          "replaceFile": "addon-replace/Widgets_Wardrobe.txt",       
-          "comments": "嘗試修復衣櫥服裝超過1000件後不顯示的問題"
-        },
-        {
-          "passage": "Widgets Cafe",
-          "findString": "<<set _bun_money to 10 * (Math.floor((1000 + ((_bun_effective_value * $bun_cut) * _buns_sold)) / 10))>> /* We don't want to be paid £0.3333 */",
-          "replace": "<<set _bun_money to 10 * (Math.floor((1000 + ((_bun_effective_value * $bun_cut) * _buns_sold)) / 10))>> /* We don't want to be paid £0.3333 */\n\t<<set _CE_bun_cut to $bun_cut>>\n\t<<set _CE_bun_wage to 1000>>\n\t<<if $CE_cafeBunCheat.enabled>>\n\t\t<<if $CE_cafeBunCheat.noPriceDrop>>\n\t\t\t<<set _bun_effective_value to $bun_value>>\n\t\t<</if>>\n\t\t<<set _bun_effective_value to Math.max(0, Math.round(_bun_effective_value * $CE_cafeBunCheat.priceMultiplier))>>\n\t\t<<set _CE_bun_cut to Math.max(0, $bun_cut * $CE_cafeBunCheat.cutMultiplier)>>\n\t\t<<set _CE_bun_wage to Math.round($CE_cafeBunCheat.fixedWage * 10) * 10>>\n\t\t<<set _bun_money to 10 * Math.floor((_CE_bun_wage + (_bun_effective_value * _CE_bun_cut * _buns_sold)) / 10)>>\n\t<</if>>",
-          "comments": "咖啡店小麵包收入修改"
-        },
-        {
-          "passage": "Widgets Cafe",
-          "findString": "面包售价：£<<print (Math.floor(_bun_effective_value / 100))>>/* The bun value must be an integer */",
-          "replace": "面包售价：£<<print (_bun_effective_value / 100)>>",
-          "comments": "咖啡店小麵包售價顯示"
-        },
-        {
-          "passage": "Widgets Cafe",
-          "findString": "你的分红：<<print ($bun_cut * 100)>>%",
-          "replace": "你的分红：<<print (_CE_bun_cut * 100)>>%",
-          "comments": "咖啡店小麵包分成顯示"
-        },
-        {
-          "passage": "Widgets Cafe",
-          "findString": "劳动报酬：£10",
-          "replace": "劳动报酬：£<<print (_CE_bun_wage / 100)>>",
-          "comments": "咖啡店小麵包固定工資顯示"
-        },
-        {
-          "passage": "Widgets Cafe",
-          "findString": "<<money 1000 \"cafeChef\">>\n\t<<money `_bun_money - 1000` \"cafeBuns\">>",
-          "replace": "<<money `_CE_bun_wage` \"cafeChef\">>\n\t<<money `_bun_money - _CE_bun_wage` \"cafeBuns\">>",
-          "comments": "咖啡店小麵包收入分帳"
-        }       
+        }
       ]
     },
     {
@@ -218,8 +182,8 @@
         "js": [
           {
             "TODO": "semen_releasedFIX",
-            "from": "if (V.cow >= 6) released *= 1.2;",
-            "to": "if (V.cow >= 6) released *= 1.2;\n\tif (V.semen_releasedFIX > 1) released *= V.semen_releasedFIX;\n",
+            "from": "\tif (V.cow >= 6) released *= 2;",
+            "to": "\tif (V.cow >= 6) released *= 2;\n\tif (V.semen_releasedFIX > 1) released *= V.semen_releasedFIX;\n",
             "fileName": "ingame.js"
           },
           {
@@ -264,6 +228,10 @@
       "version": ">=2.17.0"
     },
     {
+      "modName": "maplebirch",
+      "version": ">=4.1.14"
+    },
+    {
       "modName": "ModLoader DoL ImageLoaderHook",
       "version": ">=1.0.0"
     },
@@ -281,7 +249,7 @@
     },
     {
       "modName": "GameVersion",
-      "version": ">=0.5.11.9"
+      "version": ">=0.5.5.9"
     }
   ]
 }

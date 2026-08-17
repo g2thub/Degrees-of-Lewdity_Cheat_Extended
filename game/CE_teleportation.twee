@@ -1,18 +1,18 @@
 :: CE_teleportation [widget]
 
-<!--已棄用，以CE_TeleportationPanel、CE_TeleportationSimplePanel取代-->
 <<widget "swich_teleportation">>
 <div class="dol-settings dol-shadow">
     <div class="dol-header"><span class="dol-title">空間節點</span></div>
     <div class="dol-body">
         <div class="dol-desc">
-            在左側顯示：空間節點功能
+            在左側顯示：空間節點快捷（最多 3 个自定义节点）。
             <ul>
-                <li>將任意地點加入空間節點</li>
-                <li>建議只加入地點</li>
-                <li>將場景加入傳送點可能會產生不可逆的問題</li>
-                <li>常駐節點為隨身衣櫃及返回孤兒院臥室</li>
+                <li>将任意地点加入空间节点（快捷收藏）</li>
+                <li>建议只加入稳定地点；将事件场景加入可能产生不可逆问题</li>
+                <li>常驻节点：随身衣柜、返回孤儿院卧室</li>
+                <li><b>完整地点目录请使用「全图传送」标签页</b></li>
             </ul>
+            安全判定只读宿主 <code>setup.majorAreas</code>，不再覆盖官方列表。
         </div>
         <br>
         <<if $swich_teleportation is undefined>><<set $swich_teleportation to 0>><</if>>
@@ -25,6 +25,8 @@
                     <<CE_UiLists>>
                 <</replace>>
             <</button>>
+            &nbsp;
+            <<button "打开全图传送">><<run CE_renderSettings('<<CE_fullMapTeleportPanel>>')>><</button>>
         </div>
         <br>
 
@@ -51,23 +53,16 @@
 			<<set $teleportation to []>>
 			<<set $teleportation_name to []>>
 		<</if>>
-		<<set setup.majorAreas to [
-		    "Orphanage", "Bedroom", "Barb Street", "Cliff Street", "Connudatus Street", "Danube Street", "Domus Street", "Elk Street",
-	    	"Harvest Street", "High Street", "Mer Street", "Nightingale Street", "Oxford Street", "Starfish Street", "Wolf Street",
-	    	"Residential alleyways", "Commercial alleyways", "Industrial alleyways", "Park", "Hallways", "Brothel", "Strip Club",
-	    	"Beach", "Ocean Breeze", "Docks Work", "Residential Drain", "Commercial Drain", "Industrial Drain", "Forest", "Farmland",
-	    	"Livestock Field", "Moor", "Forest Wolf Cave", "Wolf Cave", "Wolf Cave Clearing", "Asylum", "Asylum Cell", "Underground Cell", "Prison Cell",
-	    	"Lake Shore", "Farmland", "Farm Work", "Meadow",
-		]>>
+		/* Read-only host majorAreas — never overwrite setup.majorAreas (CE 1.22.0). */
     	<<if ["Clothing Shop", "Forest Shop", "School Library Shop", "Adult Shop Store"].includes($passage)>>
-		    <spen class="red"><b>當前無法傳送</b></spen>
+		    <span class="red"><b>當前無法傳送</b></span>
 		    <mouse class="tooltip linkBlue">(?)<span class="red">在服飾店傳送可能會破壞你的衣櫃。請在傳送前離開服飾店。</span></mouse>
-	    <<elseif setup.majorAreas.includes($passage) and $event is undefined>>
-		    <spen class="green"><b>當前可隨意傳送</b></spen>
+	    <<elseif Array.isArray(setup.majorAreas) and setup.majorAreas.includes($passage) and $event is undefined>>
+		    <span class="green"><b>當前可隨意傳送</b></span>
 		    <mouse class="tooltip linkBlue">(?)<span class="blue"><b>從超出世界範圍外的任何地方進行遠端傳送，都可能會導致Bug。</b></span></mouse>
 		    <br>
 			可用傳送節點：<br>
-			◁[[回孤儿院卧室|Bedroom]]▷
+			<<button "回孤儿院卧室">><<run setup.CEFullMapTeleport.teleportTo("Bedroom")>><</button>>
 			<br>
 			◁[[随身衣柜|CE_Wardrobe]]▷
 			<br>
@@ -78,7 +73,18 @@
 			<</if>>	
 			<<for _i to 0; _i lt $teleportation.length; _i++>>
 				<<set _j to _i + 1>>
-				(_j) $teleportation[_i]<br>
+				<<set _node to $teleportation[_i]>>
+				/* Prefer structured nodes {label,passage}; fall back to legacy wiki-link strings.
+				   Capture loop temps so button clicks do not all use the last node. */
+				<<if _node and _node.passage>>
+					<<set _dest to _node.passage>>
+					<<set _lab to _node.label || _node.passage>>
+					<<capture _dest _lab _j>>
+						(_j) <<button `_lab`>><<run setup.CEFullMapTeleport.teleportTo(_dest)>><</button>><br>
+					<</capture>>
+				<<else>>
+					(_j) _node<br>
+				<</if>>
 			<</for>>
 			在此輸入傳送節點名稱(可留空)<br>
 			<<textbox "_teleportation_name" "">><br>
@@ -100,17 +106,16 @@
 				<</for>>  
 				<<set $teleportation_name.push(_teleportation_name)>>	<!--命名節點-->
 				<<set _teleportation_target to $passage>>	<!--設定傳送位置-->
-				<<set _no to $teleportation_name.length -1 >>
-				<<set _teleportation_target2 to "◁[[" + $teleportation_name[_no] + "|" + _teleportation_target + "]]▷">>	<!--將名稱與位置組合成傳送代碼-->
-				<<set $teleportation.push(_teleportation_target2)>>
+				<<set $teleportation.push({ label: _teleportation_name, passage: _teleportation_target })>>
 				<<replace #CEstatebox>>
 			        <<CE_UiLists>>
 		        <</replace>>
 			<</button>><br><br>
 		<<else>>
-		    <spen class="red"><b>當前無法傳送</b></spen>
-		    <mouse class="tooltip linkBlue">(?)<span class="red">在你目前所處的區域中傳送可能會破壞你的存檔，或者你目前正在進行一項活動，在傳送之前，請先返回到世界範圍內。</span></mouse>
+		    <span class="red"><b>當前無法傳送</b></span>
+		    <mouse class="tooltip linkBlue">(?)<span class="red">在你目前所處的區域中傳送可能會破壞你的存檔，或者你目前正在進行一項活動，在傳送之前，請先返回到世界範圍內。完整目录见「全图传送」。</span></mouse>
 		    <br>
+		    <<button "打开全图传送（危险模式可强行跳转）">><<run CE_renderSettings('<<CE_fullMapTeleportPanel>>')>><</button>>
 		<</if>>
 	<</if>>
 <</widget>>	
