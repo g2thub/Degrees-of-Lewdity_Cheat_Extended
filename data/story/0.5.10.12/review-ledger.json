@@ -1,0 +1,463 @@
+{
+  "$schema": "./review-ledger.schema.json",
+  "schemaVersion": 1,
+  "host": {
+    "version": "0.5.10.12",
+    "file": "Degrees of Lewdity.html",
+    "sha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+  },
+  "extractorInput": {
+    "schemaVersion": 1,
+    "file": "ce-story-candidates-p0.json",
+    "sha256": "99d853797dee0d65779a9df150538d859491adb4fc5b88cf8784cab4f0295db0"
+  },
+  "sourceSummary": {
+    "passages": 15431,
+    "passagesWithClues": 15416,
+    "clues": 193219,
+    "cluesByKind": {
+      "internal-link": 27558,
+      "widget-call": 160709,
+      "widget-definition": 4908,
+      "passage-include": 44
+    },
+    "uniqueWidgetCallTargets": 12198,
+    "unresolvedInternalLinkClues": 240,
+    "uniqueUnresolvedInternalLinkTargets": 109
+  },
+  "aggregationKeyVersion": "host-entity-v1",
+  "reviewSlots": [
+    {
+      "slotId": "A1",
+      "group": "basic-entry",
+      "selectionIntent": "低风险 direct 或自然来源入口代表项",
+      "status": "unassigned",
+      "candidateKey": null,
+      "eventId": null,
+      "owner": null,
+      "notes": ""
+    },
+    {
+      "slotId": "A2",
+      "group": "basic-entry",
+      "selectionIntent": "低风险 direct 或自然来源入口代表项",
+      "status": "unassigned",
+      "candidateKey": null,
+      "eventId": null,
+      "owner": null,
+      "notes": ""
+    },
+    {
+      "slotId": "B1",
+      "group": "environment",
+      "selectionIntent": "有源码证据的时间、天气、季节或环境派生状态代表项",
+      "status": "unassigned",
+      "candidateKey": null,
+      "eventId": null,
+      "owner": null,
+      "notes": ""
+    },
+    {
+      "slotId": "B2",
+      "group": "environment",
+      "selectionIntent": "有源码证据的时间、天气、季节或环境派生状态代表项",
+      "status": "unassigned",
+      "candidateKey": null,
+      "eventId": null,
+      "owner": null,
+      "notes": ""
+    },
+    {
+      "slotId": "C1",
+      "group": "attribute-relationship",
+      "selectionIntent": "普通属性边界调整代表项",
+      "status": "unassigned",
+      "candidateKey": null,
+      "eventId": null,
+      "owner": null,
+      "notes": ""
+    },
+    {
+      "slotId": "C2",
+      "group": "attribute-relationship",
+      "selectionIntent": "NPC 关系边界调整代表项",
+      "status": "unassigned",
+      "candidateKey": null,
+      "eventId": null,
+      "owner": null,
+      "notes": ""
+    },
+    {
+      "slotId": "D1",
+      "group": "outfit-item",
+      "selectionIntent": "服装类型或装备状态代表项",
+      "status": "unassigned",
+      "candidateKey": null,
+      "eventId": null,
+      "owner": null,
+      "notes": ""
+    },
+    {
+      "slotId": "D2",
+      "group": "outfit-item",
+      "selectionIntent": "物品持有或宿主物品 API 代表项",
+      "status": "unassigned",
+      "candidateKey": null,
+      "eventId": null,
+      "owner": null,
+      "notes": ""
+    },
+    {
+      "slotId": "E1",
+      "group": "random-pool",
+      "selectionIntent": "可追踪到原版选择器的随机池代表项",
+      "status": "unassigned",
+      "candidateKey": null,
+      "eventId": null,
+      "owner": null,
+      "notes": ""
+    },
+    {
+      "slotId": "E2",
+      "group": "random-pool",
+      "selectionIntent": "可追踪到时间注册或等价调度器的随机事件代表项",
+      "status": "unassigned",
+      "candidateKey": null,
+      "eventId": null,
+      "owner": null,
+      "notes": ""
+    },
+    {
+      "slotId": "F1",
+      "group": "school-work",
+      "selectionIntent": "学校或课程流程中的独立叙事入口代表项",
+      "status": "unassigned",
+      "candidateKey": null,
+      "eventId": null,
+      "owner": null,
+      "notes": ""
+    },
+    {
+      "slotId": "F2",
+      "group": "school-work",
+      "selectionIntent": "工作流程中的独立叙事入口代表项",
+      "status": "unassigned",
+      "candidateKey": null,
+      "eventId": null,
+      "owner": null,
+      "notes": ""
+    },
+    {
+      "slotId": "G1",
+      "group": "npc-quest",
+      "selectionIntent": "具名 NPC 自然入口和剧情开头两级证据代表项",
+      "status": "unassigned",
+      "candidateKey": null,
+      "eventId": null,
+      "owner": null,
+      "notes": ""
+    },
+    {
+      "slotId": "G2",
+      "group": "npc-quest",
+      "selectionIntent": "任务或组织自然入口和剧情开头两级证据代表项",
+      "status": "unassigned",
+      "candidateKey": null,
+      "eventId": null,
+      "owner": null,
+      "notes": ""
+    },
+    {
+      "slotId": "H1",
+      "group": "temporary-context",
+      "selectionIntent": "依赖临时变量或 passage 生命周期的代表项",
+      "status": "unassigned",
+      "candidateKey": null,
+      "eventId": null,
+      "owner": null,
+      "notes": ""
+    },
+    {
+      "slotId": "H2",
+      "group": "temporary-context",
+      "selectionIntent": "依赖 widget 参数或 pending 上下文的代表项",
+      "status": "unassigned",
+      "candidateKey": null,
+      "eventId": null,
+      "owner": null,
+      "notes": ""
+    },
+    {
+      "slotId": "I1",
+      "group": "combat-captivity",
+      "selectionIntent": "战斗叙事初始化和清理代表项",
+      "status": "unassigned",
+      "candidateKey": null,
+      "eventId": null,
+      "owner": null,
+      "notes": ""
+    },
+    {
+      "slotId": "I2",
+      "group": "combat-captivity",
+      "selectionIntent": "拘禁、救援或等价特殊上下文代表项",
+      "status": "unassigned",
+      "candidateKey": null,
+      "eventId": null,
+      "owner": null,
+      "notes": ""
+    },
+    {
+      "slotId": "J1",
+      "group": "high-risk-state",
+      "selectionIntent": "身体、怀孕或 NPC 存在状态中的高风险代表项",
+      "status": "unassigned",
+      "candidateKey": null,
+      "eventId": null,
+      "owner": null,
+      "notes": ""
+    },
+    {
+      "slotId": "J2",
+      "group": "high-risk-state",
+      "selectionIntent": "主线阶段、结局或外部写入中的高风险代表项",
+      "status": "unassigned",
+      "candidateKey": null,
+      "eventId": null,
+      "owner": null,
+      "notes": ""
+    }
+  ],
+  "records": [
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7228",
+      "displaySeed": "Hopeless Cycle Ending F",
+      "sourceEntities": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7228",
+          "entityType": "passage",
+          "passageTitle": "Hopeless Cycle Ending F",
+          "passagePid": "7228",
+          "passageSha256": "42d9d1a7c4e2926d260053ec99307f6d069098d34ab877ca4bbc66a9daaaa7e5",
+          "symbol": null
+        }
+      ],
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "sourceEntityKey": "d6b1e6ac8ba2:passage:7228",
+          "target": null,
+          "origin": "extractor.passages[pid=7228].tags",
+          "verified": false,
+          "note": "机械种子：宿主 passage 带 ending tag；尚未确认事件边界或自然入口。"
+        }
+      ],
+      "catalogHandoff": null,
+      "disposition": "pending",
+      "reviewStage": "queued",
+      "eventId": null,
+      "mergedInto": null,
+      "exclusion": null,
+      "owner": null,
+      "blockers": [
+        {
+          "code": "event-boundary-unknown",
+          "detail": "尚未确认该 passage 是独立事件、分支还是共享阶段。",
+          "nextAction": "追踪静态入链、出链和相邻 ending passage，人工划定事件边界。"
+        },
+        {
+          "code": "natural-source-unknown",
+          "detail": "尚未追踪玩家正常进入该 passage 的来源。",
+          "nextAction": "从入链或调用 widget 向上追踪 naturalSource。"
+        }
+      ],
+      "slotId": null,
+      "lastReviewed": null,
+      "notes": "首批种子仅按 ending tag 机械入队，不表示已纳入剧情分母。"
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7229",
+      "displaySeed": "Hopeless Cycle Ending E",
+      "sourceEntities": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7229",
+          "entityType": "passage",
+          "passageTitle": "Hopeless Cycle Ending E",
+          "passagePid": "7229",
+          "passageSha256": "9e05506d8910de0b16a74ab010524ce0cc46ac92d43c57102c653ab34598c696",
+          "symbol": null
+        }
+      ],
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "sourceEntityKey": "d6b1e6ac8ba2:passage:7229",
+          "target": null,
+          "origin": "extractor.passages[pid=7229].tags",
+          "verified": false,
+          "note": "机械种子：宿主 passage 带 ending tag；尚未确认事件边界或自然入口。"
+        }
+      ],
+      "catalogHandoff": null,
+      "disposition": "pending",
+      "reviewStage": "queued",
+      "eventId": null,
+      "mergedInto": null,
+      "exclusion": null,
+      "owner": null,
+      "blockers": [
+        {
+          "code": "event-boundary-unknown",
+          "detail": "尚未确认该 passage 是独立事件、分支还是共享阶段。",
+          "nextAction": "追踪静态入链、出链和相邻 ending passage，人工划定事件边界。"
+        },
+        {
+          "code": "natural-source-unknown",
+          "detail": "尚未追踪玩家正常进入该 passage 的来源。",
+          "nextAction": "从入链或调用 widget 向上追踪 naturalSource。"
+        }
+      ],
+      "slotId": null,
+      "lastReviewed": null,
+      "notes": "首批种子仅按 ending tag 机械入队，不表示已纳入剧情分母。"
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7230",
+      "displaySeed": "Hopeless Cycle Ending E 2",
+      "sourceEntities": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7230",
+          "entityType": "passage",
+          "passageTitle": "Hopeless Cycle Ending E 2",
+          "passagePid": "7230",
+          "passageSha256": "7639d45315cf738cfc0d5a6750167250bd9e8d3f821061521a1f7b7622958d77",
+          "symbol": null
+        }
+      ],
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "sourceEntityKey": "d6b1e6ac8ba2:passage:7230",
+          "target": null,
+          "origin": "extractor.passages[pid=7230].tags",
+          "verified": false,
+          "note": "机械种子：宿主 passage 带 ending tag；尚未确认事件边界或自然入口。"
+        }
+      ],
+      "catalogHandoff": null,
+      "disposition": "pending",
+      "reviewStage": "queued",
+      "eventId": null,
+      "mergedInto": null,
+      "exclusion": null,
+      "owner": null,
+      "blockers": [
+        {
+          "code": "event-boundary-unknown",
+          "detail": "尚未确认该 passage 是独立事件、分支还是共享阶段。",
+          "nextAction": "追踪静态入链、出链和相邻 ending passage，人工划定事件边界。"
+        },
+        {
+          "code": "natural-source-unknown",
+          "detail": "尚未追踪玩家正常进入该 passage 的来源。",
+          "nextAction": "从入链或调用 widget 向上追踪 naturalSource。"
+        }
+      ],
+      "slotId": null,
+      "lastReviewed": null,
+      "notes": "首批种子仅按 ending tag 机械入队，不表示已纳入剧情分母。"
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7231",
+      "displaySeed": "Hopeless Cycle Ending D",
+      "sourceEntities": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7231",
+          "entityType": "passage",
+          "passageTitle": "Hopeless Cycle Ending D",
+          "passagePid": "7231",
+          "passageSha256": "6f76abccb1f0b6f7da597e59c4df347ac3f99a6b1a77016d45df3058a805db05",
+          "symbol": null
+        }
+      ],
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "sourceEntityKey": "d6b1e6ac8ba2:passage:7231",
+          "target": null,
+          "origin": "extractor.passages[pid=7231].tags",
+          "verified": false,
+          "note": "机械种子：宿主 passage 带 ending tag；尚未确认事件边界或自然入口。"
+        }
+      ],
+      "catalogHandoff": null,
+      "disposition": "pending",
+      "reviewStage": "queued",
+      "eventId": null,
+      "mergedInto": null,
+      "exclusion": null,
+      "owner": null,
+      "blockers": [
+        {
+          "code": "event-boundary-unknown",
+          "detail": "尚未确认该 passage 是独立事件、分支还是共享阶段。",
+          "nextAction": "追踪静态入链、出链和相邻 ending passage，人工划定事件边界。"
+        },
+        {
+          "code": "natural-source-unknown",
+          "detail": "尚未追踪玩家正常进入该 passage 的来源。",
+          "nextAction": "从入链或调用 widget 向上追踪 naturalSource。"
+        }
+      ],
+      "slotId": null,
+      "lastReviewed": null,
+      "notes": "首批种子仅按 ending tag 机械入队，不表示已纳入剧情分母。"
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7232",
+      "displaySeed": "Hopeless Cycle Ending D 2",
+      "sourceEntities": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7232",
+          "entityType": "passage",
+          "passageTitle": "Hopeless Cycle Ending D 2",
+          "passagePid": "7232",
+          "passageSha256": "0c6def6b2709be0f985c84923f6c4dd086ebabd1bef5726fb1f9d7bb983136f4",
+          "symbol": null
+        }
+      ],
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "sourceEntityKey": "d6b1e6ac8ba2:passage:7232",
+          "target": null,
+          "origin": "extractor.passages[pid=7232].tags",
+          "verified": false,
+          "note": "机械种子：宿主 passage 带 ending tag；尚未确认事件边界或自然入口。"
+        }
+      ],
+      "catalogHandoff": null,
+      "disposition": "pending",
+      "reviewStage": "queued",
+      "eventId": null,
+      "mergedInto": null,
+      "exclusion": null,
+      "owner": null,
+      "blockers": [
+        {
+          "code": "event-boundary-unknown",
+          "detail": "尚未确认该 passage 是独立事件、分支还是共享阶段。",
+          "nextAction": "追踪静态入链、出链和相邻 ending passage，人工划定事件边界。"
+        },
+        {
+          "code": "natural-source-unknown",
+          "detail": "尚未追踪玩家正常进入该 passage 的来源。",
+          "nextAction": "从入链或调用 widget 向上追踪 naturalSource。"
+        }
+      ],
+      "slotId": null,
+      "lastReviewed": null,
+      "notes": "首批种子仅按 ending tag 机械入队，不表示已纳入剧情分母。"
+    }
+  ]
+}

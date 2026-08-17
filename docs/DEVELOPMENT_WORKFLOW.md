@@ -79,7 +79,7 @@ JavaScript 与 Python 测试通过
 文档、事件台账和 CHANGELOG 同步
 ```
 
-P0 阶段允许两个历史 addon 缺失项作为精确 known-warning；新增未知 warning 一律阻止合并。
+manifest 中不允许存在缺失资源；任何缺失资源或新增 warning 一律阻止合并。
 
 ## 7. 测试分层
 

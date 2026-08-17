@@ -39,10 +39,19 @@ jobs:
           python-version: '3.12'
 
       - name: Run Node static tests
-        run: node --test tests/validate_manifest.test.js
+        run: node --test tests/*.test.js
+
+      - name: Install Python test dependencies
+        run: python -m pip install -r requirements-dev.txt
 
       - name: Run Python unit tests
         run: python -m unittest discover -s tools -p 'test_*.py' -v
+
+      - name: Validate story review ledger schema
+        run: >-
+          python tools/validate_story_ledger.py
+          data/story/0.5.10.12/review-ledger.json
+          data/story/0.5.10.12/review-ledger.schema.json
 
       - name: Check patch whitespace and conflict markers
         run: |

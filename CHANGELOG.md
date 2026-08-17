@@ -27,7 +27,7 @@
 ## Known Risks
 - 危险模式任意 passage 仍可能软锁/坏档；默认 OFF。
 - 条件类 cheats 入口默认隐藏（`conditional: true`），解锁状态未做运行时重算。
-- 历史 addon `Widgets State Man_1/2` 等缺失项仍为 known closure warnings。
+- 历史 addon `Widgets State Man_1/2` 源文件已删除；后续维护版本会同步移除失效 manifest 引用。
 
 ## Rollback
 - 回退到 `cheat-extended-1.21.0.zip`；或移除 `CE_fullMapTeleport*` / `CE_hostLocationCatalog.js` 与 tab 注册，恢复旧 `CE_teleportation.twee`。
@@ -60,7 +60,7 @@
 ## Known Risks
 - 若未来宿主完全不提供 `setup`，或提供不可扩展的 `setup` 对象，随身衣柜会安全跳过 API 注册而不抛错；当前 Maplebirch v4.1.14 的对象可扩展，已通过真实 E2E。
 - 日志中的 `TweeReplacer cannot find findString ... Widgets Market` 是既有 addon 对宿主版本敏感的兼容警告；本次战斗束缚根因修复未修改该非本功能补丁。
-- Historical manifest entries `addon-replace/Widgets State Man_1.txt` and `addon-replace/Widgets State Man_2.txt` remain absent from the source tree. They are retained for manifest compatibility and are reported as explicit known closure warnings; they are not counted as packaged files.
+- Historical manifest entries `addon-replace/Widgets State Man_1.txt` and `addon-replace/Widgets State Man_2.txt` point to files removed from the source tree. A later maintenance revision removes those stale entries; released 1.21.0 archives remain unchanged.
 - Native host equipment APIs and exact passage event payload remain version-sensitive; toy wear now supplies only temporary hidden fallback DOM (`stiWearButton`, `stiCarryButton`, `sti_already_owned_*`, `carryCount`, `stiCursedText`) and removes only nodes it created. If the host throws after mutating inventory/worn state, the state is re-read before deciding failure or trying another candidate.
 - `anal_shield` rejection paths remain delegated to the native wear function while the temporary DOM bridge prevents missing-node errors.
 - `scripts/CE_sideBarIcon.js` was pre-existing user-modified (“dirty”); the feature change is limited to its reversible menu entry and is recorded here.

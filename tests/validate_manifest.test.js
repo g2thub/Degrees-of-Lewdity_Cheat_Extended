@@ -16,10 +16,6 @@ const vm = require('node:vm');
 
 const ROOT = path.resolve(__dirname, '..');
 const BOOT_PATH = path.join(ROOT, 'boot.json');
-const KNOWN_MISSING = new Set([
-  'addon-replace/Widgets State Man_1.txt',
-  'addon-replace/Widgets State Man_2.txt',
-]);
 
 function readBoot() {
   assert.doesNotThrow(() => JSON.parse(fs.readFileSync(BOOT_PATH, 'utf8')),
@@ -100,11 +96,7 @@ test('boot.json is valid and declares existing resources', () => {
     assertSafeRelativeManifestPath(item);
     if (!fs.existsSync(path.join(ROOT, item))) missing.push(item);
   }
-  const unknown = missing.filter(item => !KNOWN_MISSING.has(item));
-  assert.deepEqual(unknown, [], `manifest resources missing: ${unknown.join(', ')}`);
-  for (const item of missing.filter(item => KNOWN_MISSING.has(item))) {
-    console.warn(`[known-warning] missing legacy manifest resource: ${item}`);
-  }
+  assert.deepEqual(missing, [], `manifest resources missing: ${missing.join(', ')}`);
 });
 
 test('all CE JavaScript files pass syntax compilation', () => {
