@@ -1,0 +1,45 @@
+{
+  "aggregationKeyVersion": "host-entity-v1",
+  "extractorInput": {
+    "schemaVersion": 1,
+    "sha256": "99d853797dee0d65779a9df150538d859491adb4fc5b88cf8784cab4f0295db0"
+  },
+  "host": {
+    "file": "Degrees of Lewdity.html",
+    "sha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a",
+    "version": "0.5.10.12"
+  },
+  "priorityHistogram": {
+    "-1": 496,
+    "-2": 2,
+    "-3": 2996,
+    "-5": 80,
+    "0": 393,
+    "1": 243,
+    "15": 27,
+    "2": 1285,
+    "3": 2321,
+    "4": 1520,
+    "5": 1,
+    "7": 11194,
+    "8": 21
+  },
+  "queueDigest": "dea6ab54b5793e5e7cceb56cc46946fd9faf991e34ff56a17986f3dcfd1cc7cb",
+  "queueFileSha256": "dd54b73ef48e17127bac5d89e35f161b3220b6a6d8b08a340bd8fb2715457c29",
+  "schemaVersion": 1,
+  "summary": {
+    "blockerAssignments": {
+      "dynamic-target-unresolved": 439,
+      "event-boundary-unknown": 20579,
+      "natural-source-unknown": 20339
+    },
+    "byType": {
+      "dynamic-target": 240,
+      "passage": 15431,
+      "widget": 4908
+    },
+    "duplicatePassageTitles": 0,
+    "entityCount": 20579,
+    "pendingCount": 20579
+  }
+}

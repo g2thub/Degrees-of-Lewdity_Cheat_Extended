@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "batchId": "p0-001",
+  "reviewedOn": "2026-08-17",
+  "reviewer": "product-analysis",
+  "host": {
+    "version": "0.5.10.12",
+    "sha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+  },
+  "source": {
+    "extractorSha256": "99d853797dee0d65779a9df150538d859491adb4fc5b88cf8784cab4f0295db0",
+    "officialSourceCommit": "3ecf56d7337e76a0bdf9f5284c483d7ecdd511d0"
+  },
+  "selection": "27 passages carrying the ending tag, plus 6 evidence candidates for B-D review slots",
+  "summary": {
+    "reviewed": 33,
+    "included": 13,
+    "merged": 20,
+    "excluded": 0,
+    "slotProposals": 6,
+    "slotAssignments": 0
+  },
+  "items": [
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7228",
+      "title": "Hopeless Cycle Ending F",
+      "disposition": "included",
+      "eventId": "dol-0.5.10.12:hopeless-cycle:ending-f",
+      "storyStart": "Hopeless Cycle Ending F",
+      "naturalSources": ["Hopeless Cycle Dungeon"],
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:4362"],
+      "blockers": ["condition-source-unknown"],
+      "note": "ending tag, static inbound link and terminal Hopeless Cycle End link confirm an event root; trigger conditions remain unmodelled."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7229",
+      "title": "Hopeless Cycle Ending E",
+      "disposition": "included",
+      "eventId": "dol-0.5.10.12:hopeless-cycle:ending-e",
+      "storyStart": "Hopeless Cycle Ending E",
+      "naturalSources": ["Hopeless Cycle Bunk", "Hopeless Cycle Cell Caught Fight", "Hopeless Cycle Cell Leave", "Hopeless Cycle Cloister", "Hopeless Cycle Cloister Dining", "Hopeless Cycle Dungeon", "Hopeless Cycle Garden", "Hopeless Cycle Garden Work", "Hopeless Cycle Prisoner Inspection", "Hopeless Cycle Quarters", "Hopeless Cycle Quarters Clean", "Hopeless Cycle Sleep", "Hopeless Cycle Temple", "Widgets Hopeless Cycle"],
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:4461"],
+      "blockers": ["condition-source-unknown"],
+      "note": "Multiple independent static inbound links converge on this ending root; conditions and preferred natural source remain unmodelled."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7230",
+      "title": "Hopeless Cycle Ending E 2",
+      "disposition": "merged",
+      "mergedInto": "d6b1e6ac8ba2:passage:7229",
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:4500"],
+      "blockers": [],
+      "note": "Continuation linked from Ending E; not a separate event root."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7231",
+      "title": "Hopeless Cycle Ending D",
+      "disposition": "included",
+      "eventId": "dol-0.5.10.12:hopeless-cycle:ending-d",
+      "storyStart": "Hopeless Cycle Ending D",
+      "naturalSources": ["Hopeless Cycle Blood Choice", "Hopeless Cycle Blood Heart", "Hopeless Cycle Blood Intervene 2"],
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:4554"],
+      "blockers": ["condition-source-unknown"],
+      "note": "Static inbound links and a linear continuation identify the root; conditions remain unmodelled."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7232",
+      "title": "Hopeless Cycle Ending D 2",
+      "disposition": "merged",
+      "mergedInto": "d6b1e6ac8ba2:passage:7231",
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:4596"],
+      "blockers": [],
+      "note": "Continuation linked from Ending D."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7233",
+      "title": "Hopeless Cycle Ending C",
+      "disposition": "included",
+      "eventId": "dol-0.5.10.12:hopeless-cycle:ending-c",
+      "storyStart": "Hopeless Cycle Ending C",
+      "naturalSources": ["Hopeless Cycle Prayer Report 4"],
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:4675"],
+      "blockers": ["condition-source-unknown"],
+      "note": "Static inbound link and a two-passage continuation identify the root."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7234",
+      "title": "Hopeless Cycle Ending C 2",
+      "disposition": "merged",
+      "mergedInto": "d6b1e6ac8ba2:passage:7233",
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:4698"],
+      "blockers": [],
+      "note": "Continuation linked from Ending C."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7235",
+      "title": "Hopeless Cycle Ending C 3",
+      "disposition": "merged",
+      "mergedInto": "d6b1e6ac8ba2:passage:7233",
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:4722"],
+      "blockers": [],
+      "note": "Continuation linked from Ending C 2."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7236",
+      "title": "Hopeless Cycle Ending B",
+      "disposition": "included",
+      "eventId": "dol-0.5.10.12:hopeless-cycle:ending-b",
+      "storyStart": "Hopeless Cycle Ending B",
+      "naturalSources": ["Hopeless Cycle Blood Intervene 3", "Hopeless Cycle Ending S Attempt", "Hopeless Cycle Ending S Attempt 3"],
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:4848"],
+      "blockers": ["condition-source-unknown"],
+      "note": "Static inbound links and a five-stage continuation identify the root."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7237",
+      "title": "Hopeless Cycle Ending B 2",
+      "disposition": "merged",
+      "mergedInto": "d6b1e6ac8ba2:passage:7236",
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:4881"],
+      "blockers": [],
+      "note": "Continuation linked from Ending B."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7238",
+      "title": "Hopeless Cycle Ending B 3",
+      "disposition": "merged",
+      "mergedInto": "d6b1e6ac8ba2:passage:7236",
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:4927"],
+      "blockers": [],
+      "note": "Continuation linked from Ending B 2."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7239",
+      "title": "Hopeless Cycle Ending B 4",
+      "disposition": "merged",
+      "mergedInto": "d6b1e6ac8ba2:passage:7236",
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:4971"],
+      "blockers": [],
+      "note": "Continuation linked from Ending B 3."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7240",
+      "title": "Hopeless Cycle Ending B Forest",
+      "disposition": "merged",
+      "mergedInto": "d6b1e6ac8ba2:passage:7236",
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:5015"],
+      "blockers": [],
+      "note": "Continuation linked from Ending B 4; self-link is an internal loop, not a new event."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7241",
+      "title": "Hopeless Cycle Ending B 5",
+      "disposition": "merged",
+      "mergedInto": "d6b1e6ac8ba2:passage:7236",
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:5060"],
+      "blockers": [],
+      "note": "Terminal continuation of Ending B."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7242",
+      "title": "Hopeless Cycle Ending A",
+      "disposition": "included",
+      "eventId": "dol-0.5.10.12:hopeless-cycle:ending-a",
+      "storyStart": "Hopeless Cycle Ending A",
+      "naturalSources": ["Hopeless Cycle Blood Heart"],
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:5167"],
+      "blockers": ["condition-source-unknown"],
+      "note": "Static inbound link and a five-stage continuation identify the root."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7243",
+      "title": "Hopeless Cycle Ending A 2",
+      "disposition": "merged",
+      "mergedInto": "d6b1e6ac8ba2:passage:7242",
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:5201"],
+      "blockers": [],
+      "note": "Continuation linked from Ending A."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7244",
+      "title": "Hopeless Cycle Ending A 3",
+      "disposition": "merged",
+      "mergedInto": "d6b1e6ac8ba2:passage:7242",
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:5256"],
+      "blockers": [],
+      "note": "Continuation linked from Ending A 2."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7245",
+      "title": "Hopeless Cycle Ending A 4",
+      "disposition": "merged",
+      "mergedInto": "d6b1e6ac8ba2:passage:7242",
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:5295"],
+      "blockers": [],
+      "note": "Continuation linked from Ending A 3."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7246",
+      "title": "Hopeless Cycle Ending A 5",
+      "disposition": "merged",
+      "mergedInto": "d6b1e6ac8ba2:passage:7242",
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:5354"],
+      "blockers": [],
+      "note": "Continuation linked from Ending A 4."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7247",
+      "title": "Hopeless Cycle Ending A 6",
+      "disposition": "merged",
+      "mergedInto": "d6b1e6ac8ba2:passage:7242",
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:5447"],
+      "blockers": [],
+      "note": "Terminal continuation of Ending A."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7251",
+      "title": "Hopeless Cycle Ending S",
+      "disposition": "included",
+      "eventId": "dol-0.5.10.12:hopeless-cycle:ending-s",
+      "storyStart": "Hopeless Cycle Ending S",
+      "naturalSources": ["Hopeless Cycle Ending S Attempt 3"],
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:5759"],
+      "blockers": ["condition-source-unknown"],
+      "note": "Static inbound link and a six-stage continuation identify the root."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7252",
+      "title": "Hopeless Cycle Ending S 2",
+      "disposition": "merged",
+      "mergedInto": "d6b1e6ac8ba2:passage:7251",
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:5798"],
+      "blockers": [],
+      "note": "Continuation linked from Ending S."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7253",
+      "title": "Hopeless Cycle Ending S 3",
+      "disposition": "merged",
+      "mergedInto": "d6b1e6ac8ba2:passage:7251",
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:5838"],
+      "blockers": [],
+      "note": "Continuation linked from Ending S 2."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7254",
+      "title": "Hopeless Cycle Ending S 4",
+      "disposition": "merged",
+      "mergedInto": "d6b1e6ac8ba2:passage:7251",
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:5884"],
+      "blockers": [],
+      "note": "Continuation linked from Ending S 3."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7255",
+      "title": "Hopeless Cycle Ending S 5",
+      "disposition": "merged",
+      "mergedInto": "d6b1e6ac8ba2:passage:7251",
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:5913"],
+      "blockers": [],
+      "note": "Continuation linked from Ending S 4."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7256",
+      "title": "Hopeless Cycle Ending S 6",
+      "disposition": "merged",
+      "mergedInto": "d6b1e6ac8ba2:passage:7251",
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:5945"],
+      "blockers": [],
+      "note": "Continuation linked from Ending S 5."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:7257",
+      "title": "Hopeless Cycle Ending S 7",
+      "disposition": "merged",
+      "mergedInto": "d6b1e6ac8ba2:passage:7251",
+      "sourceRefs": ["game/overworld-town/loc-museum/painting-snake.twee:5983"],
+      "blockers": [],
+      "note": "Terminal continuation of Ending S."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:5620",
+      "title": "Dancing Lesson",
+      "disposition": "included",
+      "eventId": "dol-0.5.10.12:dance-studio:dancing-lesson",
+      "storyStart": "Dancing Lesson",
+      "naturalSources": ["Dance Studio"],
+      "sourceRefs": ["game/overworld-town/loc-dance-studio/main.twee:38", "game/overworld-town/loc-dance-studio/main.twee:167"],
+      "observedGateEvidence": ["Time.openingHours()", "$exposed < 1", "$money >= 1200"],
+      "blockers": ["condition-source-unknown", "runtime-only-dependency"],
+      "slotProposal": "B1",
+      "note": "Proposal only; enclosing branches and the source-entry side effects require complete modelling."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:5632",
+      "title": "Yoga Classes Change Room",
+      "disposition": "included",
+      "eventId": "dol-0.5.10.12:dance-studio:yoga-class",
+      "storyStart": "Yoga Classes Change Room",
+      "naturalSources": ["Dance Studio"],
+      "sourceRefs": ["game/overworld-town/loc-dance-studio/main.twee:68", "game/overworld-town/loc-dance-studio/main.twee:661"],
+      "observedGateEvidence": ["Time.weekDay in [2, 4, 6]", "$money >= 2200"],
+      "blockers": ["condition-source-unknown", "runtime-only-dependency"],
+      "slotProposal": "B2",
+      "note": "Proposal only; yoga change-room initialization and all enclosing conditions require modelling."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:11006",
+      "title": "Soup Kitchen Maths",
+      "disposition": "included",
+      "eventId": "dol-0.5.10.12:soup-kitchen:maths-help",
+      "storyStart": "Soup Kitchen Maths",
+      "naturalSources": ["Soup Kitchen"],
+      "sourceRefs": ["game/overworld-town/loc-temple/soup-kitchen.twee:25", "game/overworld-town/loc-temple/soup-kitchen.twee:148"],
+      "observedGateEvidence": ["$mathsproject == ongoing", "$river_help != 1", "C.npc.River.love >= 30 controls lesson branch"],
+      "blockers": ["condition-source-unknown"],
+      "slotProposal": "C1",
+      "note": "Proposal only; relation is not the sole gate and no remedy is approved."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:13570",
+      "title": "Robin Hug Cuddle",
+      "disposition": "included",
+      "eventId": "dol-0.5.10.12:robin:hug-cuddle",
+      "storyStart": "Robin Hug Cuddle",
+      "naturalSources": ["Robin Hug", "robinhug widget"],
+      "sourceRefs": ["game/overworld-town/special-robin/widgets.twee:831", "game/overworld-town/special-robin/main.twee:5035"],
+      "observedGateEvidence": ["C.npc.Robin.love >= 50", "$robin.timer.hurt < 1 in enclosing widget branch"],
+      "blockers": ["condition-source-unknown", "runtime-only-dependency"],
+      "slotProposal": "C2",
+      "note": "Proposal only; entering Robin Hug has additional trauma and NPC-state gates."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:5641",
+      "title": "Heel Lesson",
+      "disposition": "included",
+      "eventId": "dol-0.5.10.12:dance-studio:heel-lesson",
+      "storyStart": "Heel Lesson",
+      "naturalSources": ["Dance Studio"],
+      "sourceRefs": ["game/overworld-town/loc-dance-studio/main.twee:61", "game/overworld-town/loc-dance-studio/main.twee:877"],
+      "observedGateEvidence": ["Time.weekDay in [3, 5]", "$worn.feet.type includes heels", "$money >= 1200", "$exposed < 1"],
+      "blockers": ["condition-source-unknown", "runtime-only-dependency"],
+      "slotProposal": "D1",
+      "note": "Proposal only; outfit selection and source-entry side effects require typed adapters."
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:6867",
+      "title": "Stall Rent",
+      "disposition": "included",
+      "eventId": "dol-0.5.10.12:market:stall-rent",
+      "storyStart": "Stall Rent",
+      "naturalSources": ["Connudatus Street"],
+      "sourceRefs": ["game/overworld-town/loc-street/connudatus.twee:145", "game/overworld-town/loc-market/main.twee:1"],
+      "observedGateEvidence": ["Time.dayState == dawn", "$daily.stallRented != 1", "$money >= 1500", "not gagged", "arms not both bound", "at least one $foodstuff amount >= 1 for success branch"],
+      "blockers": ["condition-source-unknown", "runtime-only-dependency"],
+      "slotProposal": "D2",
+      "note": "Proposal only; foodstuff choice, money deduction and source-entry effects require typed adapters."
+    }
+  ]
+}

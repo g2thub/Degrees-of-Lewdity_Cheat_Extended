@@ -1,0 +1,558 @@
+{
+  "schemaVersion": 1,
+  "host": {
+    "file": "Degrees of Lewdity.html",
+    "size": 80582475,
+    "sha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a",
+    "gameVersion": "0.5.10.12"
+  },
+  "source": {
+    "expression": "window.modDataValueZipList",
+    "embeddedCount": 27,
+    "orderMeaning": "ModLoader LocalLoader input order before runtime dependency handling",
+    "enabledStateMeaning": "embedded-loader-input proves presence and parseability only; runtimeEnabled requires a post-load browser capture"
+  },
+  "inventorySha256": "c17e55a8c4de6c9d54c0c25e356472b3b610a85cf1b21ae7d091c4e496871497",
+  "mods": [
+    {
+      "embeddedOrder": 1,
+      "name": "ModLoaderGui",
+      "version": "1.9.1",
+      "zipSize": 925677,
+      "zipSha256": "a7537406adf1e6fdd99bfcaeebb31d34a4524ca18b4cc0efc63801c2ed0e6a87",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "8a795b222f8b13d0e41f78580793369bee393d073df867c45b79285f7d2f3717",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^2.100.0"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 2,
+      "name": "ConflictChecker",
+      "version": "1.3.0",
+      "zipSize": 275010,
+      "zipSha256": "70a275188c97ee54a77325321d82f24dd7c013c4e868b196fab00b782720981d",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "ca522cf3c3dc507ef9cf1e1577051e44f65057ce01ffec70adc62193e9be6e0f",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^2.26.2"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 3,
+      "name": "ModLoader DoL ImageLoaderHook",
+      "version": "2.101.0",
+      "zipSize": 304387,
+      "zipSha256": "ed4af078c769394d6850caa86b38edc67e02ebdf0d84f29f76c7143dbaaa661c",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "1a00f434f63732f8551c3a615823c83fad46d5c31bda33fc6ce2016dbe964990",
+      "aliases": [
+        "ImageLoaderHook",
+        "ImageLoaderHookCore"
+      ],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^2.100.0"
+        },
+        {
+          "modName": "GameVersion",
+          "version": ">=0.5.6"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 4,
+      "name": "ModSubUiAngularJs",
+      "version": "1.2.0",
+      "zipSize": 1217702,
+      "zipSha256": "fdb017f43e284f502c217d403afd84995f17ea130d78e524024ccc1d92cc5e73",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "9cfde574b60154ea05c6824b52875e71c3b43ea2b9bfbf802dbcbd49b0616ea1",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^2.18.6"
+        },
+        {
+          "modName": "ConflictChecker",
+          "version": "^1.2.0"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 5,
+      "name": "BeautySelectorAddon",
+      "version": "2.9.0",
+      "zipSize": 438782,
+      "zipSha256": "f2244fe1b1716ef581d7028dc6c0eea72d724975198d136bd37876df1c2f5685",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "e54776e98d3b2fe1817cc7dc321875e1c8d208b73368e4b98f9cef5658c85b11",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^2.33.0"
+        },
+        {
+          "modName": "ImageLoaderHook",
+          "version": "^2.22.0"
+        },
+        {
+          "modName": "ModLoaderGui",
+          "version": "^1.6.0"
+        },
+        {
+          "modName": "ModSubUiAngularJs",
+          "version": "^1.1.0"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 6,
+      "name": "ImageLoaderHook2BeautySelectorAddon",
+      "version": "1.1.0",
+      "zipSize": 271319,
+      "zipSha256": "901703e097a240b61d5ad80e753b106bec90fa26b9ed1738d04f3323fd99d404",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "dec57c37bf9347f9d0879529c3c67c0ad26aa7f19ab7fa3b449bbff1c5f9f7f6",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^2.26.2"
+        },
+        {
+          "modName": "ImageLoaderHook",
+          "version": "^2.18.0"
+        },
+        {
+          "modName": "BeautySelectorAddon",
+          "version": "^2.3.0"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 7,
+      "name": "CheckGameVersion",
+      "version": "2.2.1",
+      "zipSize": 268094,
+      "zipSha256": "1f950006fa0bd3b30cbc70203baaadd2c76cb3f110327871bbcf3e0630b34958",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "ddc18363ca31aa60ce74e10bdb3225bc4fbdd99d5ccfd94e04235d3b3b4ad941",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^1.5.3||^2.0.0"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 8,
+      "name": "CheckDoLCompressorDictionaries",
+      "version": "1.3.0",
+      "zipSize": 4243,
+      "zipSha256": "0083ec1f43173d039df3f9833b4d9d56b83c7a4ed697247e88f40b23f8fe4382",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "3bb4477bb464d98cb9ab253ea68a25506bdf9835f37d2c83ef977c3511aa66a8",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^2.30.1"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 9,
+      "name": "TweeReplacerLinker",
+      "version": "1.0.0",
+      "zipSize": 6330,
+      "zipSha256": "9bb590145cd58fa80b8411ce3fb8ae80da911bf74605de50ab3ed8f964fff1d1",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "70c0f7d303cb94e6b568079650e3ba77f4b7b6023a73c5712a5bb34a1fa8be5f",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^2.6.3"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 10,
+      "name": "TweeReplacer",
+      "version": "1.7.0",
+      "zipSize": 310584,
+      "zipSha256": "f827051a806c0faf722b349caafef62c02da1c1037f68ed879d683083b7240c3",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "95afeee5f7939935370c3dead7fc09640b7812bfb9b00fec72c9d71da08fa597",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^2.60.1"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 11,
+      "name": "I18nTweeReplacer",
+      "version": "1.1.0",
+      "zipSize": 321766,
+      "zipSha256": "7d19a478caae61c36b5fcce1ec39c01f31ce0f35a892303b26f71cb19816e7c7",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "80fa8d8664f5a5af0436a4321fd1fff6943962f86c12039492b03bf03a14c748",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^2.6.3"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 12,
+      "name": "I18nTweeList",
+      "version": "1.0.0",
+      "zipSize": 272361,
+      "zipSha256": "9ea5bf2d2aed71b434a3da11c270f438a1734ef14f337a4bcaaa2f1411ff6599",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "64ec3a838bade446db20d8a9ed6f9df800d10318e279ea9ca97faf0ed5f7efc0",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^2.6.1"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 13,
+      "name": "I18nScriptList",
+      "version": "1.0.0",
+      "zipSize": 272032,
+      "zipSha256": "521af674adb33788d3daa74e327b04ed6b3e6ed9bc7ecce7f4628bbd85762778",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "b6ef6e8dbdc7e6097b2dc98c22f7c7dcdc18e0a5b1ab3ed65f65e3840d98bcbd",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^2.6.1"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 14,
+      "name": "ReplacePatcher",
+      "version": "1.3.0",
+      "zipSize": 273423,
+      "zipSha256": "38b3be8fc2fe8a736f9f3c2b8c9d9b46f32588fc0e458e80e2b1861b1108345a",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "9c35d77f587c43c60bf991330875fdb49f709995b8e036f40ff87d58e33a68c0",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^2.31.2"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 15,
+      "name": "TweePrefixPostfixAddon",
+      "version": "1.0.1",
+      "zipSize": 11575,
+      "zipSha256": "6b4f38a6f6a56000084530798035e6b4cf112f4f2844ceb1e0810f2afc7dff08",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "6c8fee9544337e9d20ef8853782e89d1462177c81f9c169789034f153d47bfd4",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^2.11.2"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 16,
+      "name": "Diff3WayMerge",
+      "version": "1.1.1",
+      "zipSize": 499819,
+      "zipSha256": "5ea2b104cb02ee20165956c6304444a9878f53e996ed096853181d01b352c158",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "e7dd252df25ba6519e1d74c5862389acee7ce916ad10f570a24a2fbfb48d4a2d",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^1.6.1||^2.0.0"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 17,
+      "name": "DoLTimeWrapperAddon",
+      "version": "1.2.0",
+      "zipSize": 289544,
+      "zipSha256": "a2c220c84cffb9425b2cef4f5ae3667474920e7d8431b973c45f15cdd902bda4",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "dc2bac7296551290234bf477651cfbae271eb27f4791eb1ba34d13266e6cf5e6",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^2.3.1"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 18,
+      "name": "ModdedClothesAddon",
+      "version": "1.6.3",
+      "zipSize": 317217,
+      "zipSha256": "973b6fbcb578ea5b484de111b8007e51efdcd7c366044dfcbc2f4c94f11fc4a8",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "be6cab83a67a77e3b6c7aae717321a6e49366d9deb7b75140c844db72135e0d6",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^1.6.1 || ^2.0.0"
+        },
+        {
+          "modName": "TweeReplacer",
+          "version": "^1.0.0"
+        },
+        {
+          "modName": "ReplacePatcher",
+          "version": "^1.0.0"
+        },
+        {
+          "modName": "ModLoader DoL ImageLoaderHook",
+          "version": "^2.3.0"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 19,
+      "name": "ModdedHairAddon",
+      "version": "1.0.2",
+      "zipSize": 308691,
+      "zipSha256": "2a2c5d6b943df8e9b5f4ff0fecb2ce91ff04a95db3a727b490b022886ec45504",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "d0f409a99b707c4504fef1f3e208a0295b7704f24f965c0a45ee9ea89d432267",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "GameVersion",
+          "version": ">0.4.2.7"
+        },
+        {
+          "modName": "ModLoader",
+          "version": "^1.6.1||^2.0.0"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 20,
+      "name": "ModdedFeatsAddon",
+      "version": "1.1.1",
+      "zipSize": 307930,
+      "zipSha256": "3d76c3b1ee6e8d55f20417e94446730a0a680814578f1f218fe019cd2baa2e63",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "302e3aae53431dfc4a0b72ba55e030493254edeb7a92810e812936b0fa41d8b0",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^1.6.1||^2.0.0"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 21,
+      "name": "SweetAlert2Mod",
+      "version": "1.1.0",
+      "zipSize": 135150,
+      "zipSha256": "62aae5af89c2199da2b74a17d7c5ffbf9788838b8735b63a7ec5132a355e4c66",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "7c5cb8fc603252845ca46c8b4f6f8b7da212d3e8f11806d86d9fdce4731c17bf",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^1.0.0||^2.0.0"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 22,
+      "name": "ModuleCssReplacer",
+      "version": "1.0.1",
+      "zipSize": 274458,
+      "zipSha256": "954d4cea90fc38dbd586e8d9cbb1c580d9c1c86f4934b7476e9e2561fc3271d5",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "d87456b141987ecc7a4e72743234296a19c8cbfff87bfc6fa74189b689ab6bde",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^2.3.1"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 23,
+      "name": "DoLLinkButtonFilter",
+      "version": "1.1.0",
+      "zipSize": 30915,
+      "zipSha256": "919c97e6d92cd6c2b7547ab54b4aa21445fb1d03a4c9454098184e781cceb31c",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "7620538c12b646ebc1ac3071383da19f184b4e1ae38b4ca3eaa8b18fa04b538e",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^2.17.1"
+        },
+        {
+          "modName": "GameVersion",
+          "version": ">0.5 && <0.6"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 24,
+      "name": "ModI18N",
+      "version": "1.0.8a",
+      "zipSize": 13389481,
+      "zipSha256": "355d770b5c7ab746856d6b3eb5770438fe3f1f5bd61545d0c9d25e9f666e1578",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "9b4589412c3904ca09026edeab79d98b29a9bf296da5c2149bd0a945d4af76b0",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "ModLoader",
+          "version": "^2.31.2"
+        },
+        {
+          "modName": "GameVersion",
+          "version": "=0.5.10.12"
+        },
+        {
+          "modName": "ModLoader DoL ImageLoaderHook",
+          "version": "^2.3.0"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 25,
+      "name": "Cheat-Lyra",
+      "version": "1.1.3",
+      "zipSize": 855,
+      "zipSha256": "6695703dd3fa4decdd428fad09eebfa073f612217baf0047c6b5490938944d65",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "e9e4efd24443d6ddfb2e6ad881b325802aff7382da951d37e85f57a996c2571e",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "TweeReplacer",
+          "version": "^1.6.0"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 26,
+      "name": "CombatStatusDisplay-Lyra",
+      "version": "1.0.1",
+      "zipSize": 1655,
+      "zipSha256": "6ea7a969aee5eb0ff91504ca4413943366b1acd250e1f77284d3d5f2cf2475c2",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "6b0e46f292f313f734159b5e947f20987ee3f1d65b78940cc4d5f9e3a0e5cc0d",
+      "aliases": [],
+      "dependencies": [
+        {
+          "modName": "TweeReplacer",
+          "version": "^1.2.0"
+        }
+      ],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    },
+    {
+      "embeddedOrder": 27,
+      "name": "Lyra",
+      "version": "0.5.10.12-1.0.8a-0628-besc-hikari-ucb",
+      "zipSize": 675,
+      "zipSha256": "5eedfb1c3fa490b1f994d6a1478f1bbcd386d03b22f81e2e67da2404b7d93f44",
+      "bootJsonPath": "boot.json",
+      "bootJsonSha256": "be67b9d35942521016308efcedd81dfe0e464877e619d6d7bdd45d1a72696554",
+      "aliases": [],
+      "dependencies": [],
+      "staticState": "embedded-loader-input",
+      "runtimeEnabled": null
+    }
+  ]
+}

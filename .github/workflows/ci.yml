@@ -41,6 +41,9 @@ jobs:
       - name: Run Node static tests
         run: node --test tests/*.test.js
 
+      - name: Run runtime fingerprint collector smoke test
+        run: node tools/test_capture_runtime_story_fingerprint.js
+
       - name: Install Python test dependencies
         run: python -m pip install -r requirements-dev.txt
 
@@ -52,6 +55,9 @@ jobs:
           python tools/validate_story_ledger.py
           data/story/0.5.10.12/review-ledger.json
           data/story/0.5.10.12/review-ledger.schema.json
+
+      - name: Verify generated synthetic story fixtures
+        run: python tools/story_state_fixtures.py check
 
       - name: Check patch whitespace and conflict markers
         run: |

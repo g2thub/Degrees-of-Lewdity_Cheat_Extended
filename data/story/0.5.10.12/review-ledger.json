@@ -35,7 +35,7 @@
       "candidateKey": null,
       "eventId": null,
       "owner": null,
-      "notes": ""
+      "notes": "本批未找到仅需导航或临时上下文、且事件边界证据完整的候选；保持开放。"
     },
     {
       "slotId": "A2",
@@ -45,7 +45,7 @@
       "candidateKey": null,
       "eventId": null,
       "owner": null,
-      "notes": ""
+      "notes": "本批未找到仅需导航或临时上下文、且事件边界证据完整的候选；保持开放。"
     },
     {
       "slotId": "B1",
@@ -55,7 +55,7 @@
       "candidateKey": null,
       "eventId": null,
       "owner": null,
-      "notes": ""
+      "notes": "p0-001 已提名 Dancing Lesson；候选尚未规范化进入主 ledger，暂不占用席位。"
     },
     {
       "slotId": "B2",
@@ -65,7 +65,7 @@
       "candidateKey": null,
       "eventId": null,
       "owner": null,
-      "notes": ""
+      "notes": "p0-001 已提名 Yoga Classes Change Room；候选尚未规范化进入主 ledger，暂不占用席位。"
     },
     {
       "slotId": "C1",
@@ -75,7 +75,7 @@
       "candidateKey": null,
       "eventId": null,
       "owner": null,
-      "notes": ""
+      "notes": "p0-001 已提名 Soup Kitchen Maths；候选尚未规范化进入主 ledger，暂不占用席位。"
     },
     {
       "slotId": "C2",
@@ -85,7 +85,7 @@
       "candidateKey": null,
       "eventId": null,
       "owner": null,
-      "notes": ""
+      "notes": "p0-001 已提名 Robin Hug/Cuddle；候选尚未规范化进入主 ledger，暂不占用席位。"
     },
     {
       "slotId": "D1",
@@ -95,7 +95,7 @@
       "candidateKey": null,
       "eventId": null,
       "owner": null,
-      "notes": ""
+      "notes": "p0-001 已提名 Heel Lesson；候选尚未规范化进入主 ledger，暂不占用席位。"
     },
     {
       "slotId": "D2",
@@ -105,7 +105,7 @@
       "candidateKey": null,
       "eventId": null,
       "owner": null,
-      "notes": ""
+      "notes": "p0-001 已提名 Market Stall Rent；候选尚未规范化进入主 ledger，暂不占用席位。"
     },
     {
       "slotId": "E1",

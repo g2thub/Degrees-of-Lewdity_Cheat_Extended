@@ -183,3 +183,64 @@ P0 issue #3 的完成门禁：
 - 20 个席位存在且初始不虚构候选；
 - 人工审核可以分批进行，不要求手工处理全部 193,219 条 clue；
 - 任何进入 `included` 的事件都必须能追溯到宿主实体和人工来源链。
+
+## 9. 全队列生成
+
+当前全队列由独立工具生成，不提交 25 MB 的 extractor 原始 clue：
+
+```bash
+python3 tools/extract_story_candidates.py \
+  "../DoL-0.5.10.12-Lyra-1.0.8a-besc-hikari-ucb-0628-backup-20260814-1450/Degrees of Lewdity.html" \
+  -o /tmp/ce-story-candidates-p0.json
+
+python3 tools/build_story_review_queue.py \
+  /tmp/ce-story-candidates-p0.json \
+  -o data/story/0.5.10.12/source-entity-queue.json \
+  --summary data/story/0.5.10.12/source-entity-queue.summary.json
+
+python3 tools/test_build_story_review_queue.py
+```
+
+生成结果：
+
+```text
+extractor input SHA-256: 99d853797dee0d65779a9df150538d859491adb4fc5b88cf8784cab4f0295db0
+source entities: 20,579
+  passage: 15,431
+  widget definition: 4,908
+  unresolved dynamic target: 240
+pending with at least one blocker: 20,579
+unique entity keys: 20,579
+queue entity digest: dea6ab54b5793e5e7cceb56cc46946fd9faf991e34ff56a17986f3dcfd1cc7cb
+generated queue file SHA-256: dd54b73ef48e17127bac5d89e35f161b3220b6a6d8b08a340bd8fb2715457c29
+```
+
+`source-entity-queue.json` 为紧凑单行 JSON，大小 `13,957,724` bytes；同一文件 gzip 后约 `2,282,476` bytes。它不是理论上的最小摘要，但这是当前直接可审计全队列：passage 包保留静态目标、include、widget 定义、入链计数、clue digest 和 blocker；widget-call 明细只保留计数/digest，不复制 160,709 条高噪音 clue。若仓库体积门禁要求更严，可以只版本化生成器和 `source-entity-queue.summary.json`，在 CI/审核时重建全队列；不得改为提交原始 clue。
+
+## 10. 人工批次 P0-001
+
+[review-batch-001.json](../data/story/0.5.10.12/review-batch-001.json) 完成了 33 个 source entity 的人工审核：
+
+- 27 个带 `ending` tag 的 passage：源码和静态边证明它们属于 Hopeless Cycle 的 7 个结局入口及 20 个连续阶段；7 个入口设为 `included`，20 个阶段设为 `merged`。
+- 6 个 B-D 席位证据候选：`included` 只表示事件边界和来源可定位，不表示条件适配完成。
+- B1/B2、C1/C2、D1/D2 在批次中保留提名证据；主台账仍为 `unassigned`，因为候选尚未规范化为满足 schema 的完整记录。
+- A1/A2 未找到满足“仅需导航/临时上下文且边界证据完整”的候选，保持 `unassigned`，没有为凑数猜测事件条件。
+
+提名所记录的 gate 只是源码中直接观察到的表达式，不是完整条件清单，也不是批准的 remedy。下一轮必须向上检查所有 enclosing branch、入口副作用、变量派生和运行时 API，并把候选规范化写入主 ledger，才能先进入 `proposed`，经复核后再进入 `assigned`。
+
+## 11. 剩余工作量
+
+Issue #3 仍应保持开放。当前进度按 source entity 计：
+
+```text
+全队列：20,579
+已人工审核：33（0.16%）
+尚未人工审核：20,546（99.84%）
+included：13
+merged：20
+明确 excluded：0
+批次提名：6 / 20；主台账 proposed：0 / 20
+首批席位 assigned：0 / 20
+```
+
+以每批 25–50 项计算，剩余至少需要 411 个 50 项批次，或约 822 个 25 项批次。source entity 数量不是最终事件分母：只有完成 `included / excluded / merged` 人工处置后，才能得到事件分母。P0 completion 的完成仅表示队列已可复现、可分派和可审计，不表示 denominator 已收敛，也不表示 20 个代表事件已适配。

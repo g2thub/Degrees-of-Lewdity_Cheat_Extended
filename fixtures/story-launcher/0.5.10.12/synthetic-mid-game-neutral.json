@@ -1,0 +1,58 @@
+{
+  "expected": {
+    "missingConditionIds": []
+  },
+  "fixtureId": "synthetic-mid-game-neutral",
+  "fixtureKind": "synthetic-planner-state",
+  "host": {
+    "gameVersion": "0.5.10.12",
+    "sha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+  },
+  "provenance": {
+    "browserGenerated": false,
+    "browserVerified": false,
+    "containsPrivateData": false,
+    "generator": "tools/story_state_fixtures.py",
+    "importableSave": false
+  },
+  "scenario": {
+    "progression": "mid-game",
+    "purpose": "Populated planner inputs without asserting a real DoL quest or NPC state."
+  },
+  "schemaVersion": 1,
+  "snapshot": {
+    "conditions": [
+      {
+        "current": 500,
+        "id": "attribute-threshold",
+        "kind": "number-min",
+        "required": 400,
+        "satisfied": true
+      },
+      {
+        "current": 30,
+        "id": "relationship-threshold",
+        "kind": "number-min",
+        "required": 20,
+        "satisfied": true
+      },
+      {
+        "current": [
+          "fixture-id-card"
+        ],
+        "id": "required-item",
+        "kind": "contains",
+        "required": "fixture-id-card",
+        "satisfied": true
+      }
+    ],
+    "variables": {
+      "combat": 0,
+      "days": 45,
+      "event": "",
+      "hour": 14,
+      "minute": 30,
+      "passage": "High Street"
+    }
+  }
+}

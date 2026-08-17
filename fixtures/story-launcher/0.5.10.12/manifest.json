@@ -1,0 +1,30 @@
+{
+  "fixtureKind": "synthetic-planner-state-collection",
+  "fixtures": [
+    {
+      "file": "synthetic-new-game-minimal.json",
+      "fixtureId": "synthetic-new-game-minimal",
+      "sha256": "354308943d0873f84f68bdb3c06fe18b7aa7ba60e395cb84def4cf0e919f9d88"
+    },
+    {
+      "file": "synthetic-early-game-hub.json",
+      "fixtureId": "synthetic-early-game-hub",
+      "sha256": "380038f47521ff28268fc2797abd0f708815c1fe20d2d25a48d729436cad487e"
+    },
+    {
+      "file": "synthetic-mid-game-neutral.json",
+      "fixtureId": "synthetic-mid-game-neutral",
+      "sha256": "f79bee502ac2bf50d4f33c3da91509c20e712c3dc78cfe021c0a90c5cf5a8a59"
+    },
+    {
+      "file": "synthetic-missing-conditions.json",
+      "fixtureId": "synthetic-missing-conditions",
+      "sha256": "f28afce268e13aeb3dfa9750ed7ab210b1178ea51b219e2118e87b682d745342"
+    }
+  ],
+  "host": {
+    "gameVersion": "0.5.10.12",
+    "sha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+  },
+  "schemaVersion": 1
+}

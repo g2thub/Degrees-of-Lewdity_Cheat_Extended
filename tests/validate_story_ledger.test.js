@@ -1,5 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -7,12 +8,28 @@ const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'data', 'story', '0.5.10.12');
 const LEDGER_PATH = path.join(DATA_DIR, 'review-ledger.json');
 const SCHEMA_PATH = path.join(DATA_DIR, 'review-ledger.schema.json');
+const QUEUE_PATH = path.join(DATA_DIR, 'source-entity-queue.json');
+const QUEUE_SUMMARY_PATH = path.join(DATA_DIR, 'source-entity-queue.summary.json');
+const REVIEW_BATCH_PATH = path.join(DATA_DIR, 'review-batch-001.json');
 
 function readJson(file) {
   let value;
   assert.doesNotThrow(() => { value = JSON.parse(fs.readFileSync(file, 'utf8')); },
     `${path.relative(ROOT, file)} must contain valid JSON`);
   return value;
+}
+
+function stableJson(value) {
+  if (Array.isArray(value)) return `[${value.map(stableJson).join(',')}]`;
+  if (value && typeof value === 'object') {
+    return `{${Object.keys(value).sort().map(key =>
+      `${JSON.stringify(key)}:${stableJson(value[key])}`).join(',')}}`;
+  }
+  return JSON.stringify(value);
+}
+
+function sha256(value) {
+  return crypto.createHash('sha256').update(value).digest('hex');
 }
 
 test('story review ledger baseline is internally consistent', () => {
@@ -96,4 +113,37 @@ test('story review ledger baseline is internally consistent', () => {
       assert.ok(['evidence-reviewed', 'ready-for-catalog', 'closed'].includes(record.reviewStage));
     }
   }
+});
+
+test('source entity queue and first review batch are auditable', () => {
+  const queueRaw = fs.readFileSync(QUEUE_PATH);
+  const queue = JSON.parse(queueRaw);
+  const summary = readJson(QUEUE_SUMMARY_PATH);
+  const batch = readJson(REVIEW_BATCH_PATH);
+
+  assert.equal(summary.queueFileSha256, sha256(queueRaw));
+  assert.equal(queue.queueDigest, sha256(stableJson(queue.entities)));
+  assert.equal(summary.queueDigest, queue.queueDigest);
+  assert.deepEqual(summary.summary, queue.summary);
+  assert.equal(queue.entities.length, queue.summary.entityCount);
+
+  const queueKeys = queue.entities.map(entity => entity.key);
+  assert.equal(new Set(queueKeys).size, queueKeys.length, 'source entity keys must be unique');
+  assert.ok(queue.entities.every(entity =>
+    entity.disposition === 'pending' && Array.isArray(entity.blockers) && entity.blockers.length > 0),
+  'every generated source entity must remain pending with a blocker');
+
+  const queueKeySet = new Set(queueKeys);
+  assert.equal(batch.items.length, batch.summary.reviewed);
+  assert.equal(new Set(batch.items.map(item => item.candidateKey)).size, batch.items.length,
+    'review batch candidate keys must be unique');
+  for (const item of batch.items) {
+    assert.ok(queueKeySet.has(item.candidateKey),
+      `review batch references unknown queue entity ${item.candidateKey}`);
+  }
+  const dispositions = Object.groupBy(batch.items, item => item.disposition);
+  assert.equal(dispositions.included?.length || 0, batch.summary.included);
+  assert.equal(dispositions.merged?.length || 0, batch.summary.merged);
+  assert.equal(dispositions.excluded?.length || 0, batch.summary.excluded);
+  assert.equal(batch.items.filter(item => item.slotProposal).length, batch.summary.slotProposals);
 });

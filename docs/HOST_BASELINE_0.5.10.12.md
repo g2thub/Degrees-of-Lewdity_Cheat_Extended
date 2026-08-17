@@ -58,13 +58,51 @@ GitHub release API 返回的 ZIP digest 与本地下载后计算的值一致。
 
 因此，P0 的静态 base-game passage 分析可以把本地 HTML 视为 release HTML 的静态 passage 等价样本；这不证明 27 个内嵌 Mod 在运行时没有新增、替换 passage 或改变条件。正式运行支持只针对完整支持键，不得仅凭 `0.5.10.12` 宣称覆盖任意整合构建。
 
-正式支持键定义为：
+正式支持键由静态宿主身份和浏览器加载后身份共同组成：
 
 ```text
-{ gameVersion, hostSha256, enabledModSetAndOrder, maplebirchSha256, ceCommit }
+{
+  gameVersion,
+  hostSha256,
+  embeddedModInventorySha256,
+  runtimeModSetAndOrderSha256,
+  storyFingerprintSha256,
+  setupSurfaceFingerprintSha256,
+  maplebirchSha256,
+  ceCommit,
+  ceZipSha256
+}
 ```
 
-本地整合 HTML 的 SHA、ModLoader/maplebirch/CE 版本是当前静态基线的证据；27 个内嵌 Mod 的完整 manifest、启用状态、加载顺序，以及加载后 `Story`/`setup` 指纹仍是进入运行时 E2E 前的阻塞项。版本或支持键任一部分不匹配时，剧情强制触发功能必须降级为禁用。
+本地整合 HTML 的 SHA 和内嵌 ZIP inventory 可以静态复现；最终启用状态、依赖处理后的加载顺序和加载后 `Story`/`setup` 指纹只能由真实浏览器采集。版本或支持键任一部分不匹配时，剧情强制触发功能必须降级为禁用。`setupSurfaceFingerprintSha256` 是粗粒度 API 兼容门禁，不能代替逐事件的 passage/widget/函数指纹。
+
+### 1.4 内嵌 Mod inventory
+
+[0.5.10.12-local-integrated-mods.json](../data/host/0.5.10.12-local-integrated-mods.json) 是从 `window.modDataValueZipList` 直接生成的 machine-readable inventory。当前结果为：
+
+- `embeddedCount = 27`；每项均有数组序号、manifest 名称/版本、ZIP SHA-256、`boot.json` SHA-256、依赖声明和别名；
+- `inventorySha256 = c17e55a8c4de6c9d54c0c25e356472b3b610a85cf1b21ae7d091c4e496871497`；
+- 数组顺序是 ModLoader `LocalLoader` 的输入顺序，不宣称等于依赖处理后的最终运行顺序；
+- `staticState = embedded-loader-input` 证明 ZIP 已内嵌、可解码且 manifest 可解析；`runtimeEnabled = null` 明确表示尚未由浏览器证明初始化成功。
+
+27 项按输入顺序为：
+
+```text
+ModLoaderGui@1.9.1, ConflictChecker@1.3.0,
+ModLoader DoL ImageLoaderHook@2.101.0, ModSubUiAngularJs@1.2.0,
+BeautySelectorAddon@2.9.0, ImageLoaderHook2BeautySelectorAddon@1.1.0,
+CheckGameVersion@2.2.1, CheckDoLCompressorDictionaries@1.3.0,
+TweeReplacerLinker@1.0.0, TweeReplacer@1.7.0,
+I18nTweeReplacer@1.1.0, I18nTweeList@1.0.0,
+I18nScriptList@1.0.0, ReplacePatcher@1.3.0,
+TweePrefixPostfixAddon@1.0.1, Diff3WayMerge@1.1.1,
+DoLTimeWrapperAddon@1.2.0, ModdedClothesAddon@1.6.3,
+ModdedHairAddon@1.0.2, ModdedFeatsAddon@1.1.1,
+SweetAlert2Mod@1.1.0, ModuleCssReplacer@1.0.1,
+DoLLinkButtonFilter@1.1.0, ModI18N@1.0.8a,
+Cheat-Lyra@1.1.3, CombatStatusDisplay-Lyra@1.0.1,
+Lyra@0.5.10.12-1.0.8a-0628-besc-hikari-ucb
+```
 
 ## 2. 依赖证据
 
@@ -121,7 +159,23 @@ shasum -a 256 "../DoL-0.5.10.12-Lyra-1.0.8a-besc-hikari-ucb-0628-backup-20260814
 python3 tools/extract_story_candidates.py "$tmp_dir/release-host.html" -o "$tmp_dir/release-candidates.json"
 python3 tools/extract_story_candidates.py "../DoL-0.5.10.12-Lyra-1.0.8a-besc-hikari-ucb-0628-backup-20260814-1450/Degrees of Lewdity.html" -o "$tmp_dir/local-candidates.json"
 python3 tools/compare_story_candidates.py "$tmp_dir/release-candidates.json" "$tmp_dir/local-candidates.json"
+python3 tools/extract_host_mod_inventory.py \
+  "../DoL-0.5.10.12-Lyra-1.0.8a-besc-hikari-ucb-0628-backup-20260814-1450/Degrees of Lewdity.html" \
+  -o "$tmp_dir/local-host-mods.json"
+cmp data/host/0.5.10.12-local-integrated-mods.json "$tmp_dir/local-host-mods.json"
 ```
+
+### 3.1 浏览器加载后采集
+
+`tools/capture_runtime_story_fingerprint.js` 必须在精确宿主加载 maplebirch 与当前 CE、并触发 `:storyready` 后执行。它从 `window.modUtils` 记录实际 Mod 名称、版本和最终顺序，优先通过 SugarCube `Story.getAllRegular/getAllInit/getAllWidget` 枚举已加载 passage，并记录 `setup` 顶层 API 的类型/函数源码/对象键表面。只有宿主未暴露上述 Story API 时才退回 DOM；报告的 `story.enumerationSource` 会明确写为 `dom-fallback`，这种报告不得批准为正式基线。结果同时返回并写入 `window.CE_RUNTIME_STORY_FINGERPRINT`，供浏览器 E2E 保存为 JSON。
+
+运行时基线验收必须保存并断言：
+
+1. `gameVersion`、ModLoader 版本和实际 Mod 顺序完整，maplebirch 与 CE 均存在且版本正确；
+2. 27 个内嵌项均出现在运行列表，缺失、重复、版本漂移或顺序变化均失败；
+3. `story.enumerationSource = sugarcube-story-api`，且 `story.passageCount`、`story.fingerprintSha256` 和 `setup.surfaceFingerprintSha256` 与批准基线一致；
+4. 测试报告另记 maplebirch ZIP SHA-256、CE commit/ZIP SHA-256、浏览器版本和加载日志中的错误；
+5. 每个已发布剧情事件仍校验自己的来源指纹；全局指纹不能把一个失效事件误判为可用。
 
 ## 4. 证据边界与未确认事项
 
@@ -130,3 +184,4 @@ python3 tools/compare_story_candidates.py "$tmp_dir/release-candidates.json" "$t
 3. 本地 HTML 与公开 release HTML 的 passage 内容完全一致，但文件 SHA 不同。不能把本地 SHA 写成官方 release SHA，也不能声称官方源码直接编译就会得到任一 ModLoader HTML 的字节结果。
 4. `besc`、`hikari`、`ucb` 和 `0628` 只在本地 Lyra manifest、目录名和本地初始提交说明中得到确认。当前证据不能把这组整合选项唯一映射到一个公开 Git commit；它们属于本地整合层，不作为官方源码身份的一部分。
 5. maplebirch 与 CE 均未嵌入宿主 HTML。浏览器端最终测试必须同时记录宿主 SHA、maplebirch ZIP SHA、CE commit/ZIP SHA 和实际加载顺序。
+6. 本次 P0 静态工作没有完成浏览器主运行环境中的指纹采集，因此 27 项的 `runtimeEnabled`、最终依赖顺序、加载后 Story 指纹和 setup 表面指纹仍为明确 blocker。在首次精确宿主 E2E 产出并批准运行时 JSON 前，不得把静态 inventory 当作完整支持键，也不得启用剧情强制触发。

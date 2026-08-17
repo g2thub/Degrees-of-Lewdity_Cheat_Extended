@@ -1,0 +1,34 @@
+{
+  "expected": {
+    "missingConditionIds": []
+  },
+  "fixtureId": "synthetic-new-game-minimal",
+  "fixtureKind": "synthetic-planner-state",
+  "host": {
+    "gameVersion": "0.5.10.12",
+    "sha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+  },
+  "provenance": {
+    "browserGenerated": false,
+    "browserVerified": false,
+    "containsPrivateData": false,
+    "generator": "tools/story_state_fixtures.py",
+    "importableSave": false
+  },
+  "scenario": {
+    "progression": "new-game",
+    "purpose": "Smallest deterministic state for planner defaults and empty collections."
+  },
+  "schemaVersion": 1,
+  "snapshot": {
+    "conditions": [],
+    "variables": {
+      "combat": 0,
+      "days": 0,
+      "event": "",
+      "hour": 7,
+      "minute": 0,
+      "passage": "Start"
+    }
+  }
+}
