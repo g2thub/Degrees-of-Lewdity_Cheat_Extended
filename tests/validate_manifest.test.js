@@ -138,4 +138,13 @@ test('story event registry satisfies its contract when present', () => {
   assert.doesNotThrow(() => validateStoryRegistry(JSON.parse(fs.readFileSync(candidate, 'utf8'))));
 });
 
+test('machine series inventory is present and remains separate from launchable nodes', () => {
+  const candidate = path.join(ROOT, 'data', 'story-series-catalog-0.5.10.12.json');
+  assert.equal(fs.existsSync(candidate), true);
+  const catalog = JSON.parse(fs.readFileSync(candidate, 'utf8'));
+  assert.equal(catalog.sourceType, 'series-inventory-not-launchable-node-catalog');
+  assert.equal(catalog.series.length, 99);
+  assert.equal(catalog.series.every(item => item.nodes.length === 0), true);
+});
+
 module.exports = { collectManifestPaths, validateStoryRegistry, tweePassageNames };
