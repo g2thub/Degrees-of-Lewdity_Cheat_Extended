@@ -236,6 +236,9 @@
         }
         const triggerAllowedPaths = plan.triggerAllowedPaths || [];
         validateWrites([], triggerAllowedPaths);
+        if (plan.timeoutMs != null && (!Number.isInteger(plan.timeoutMs) || plan.timeoutMs < 0)) {
+            throw new Error("timeoutMs must be a non-negative integer");
+        }
         if (plan.verify != null && typeof plan.verify !== "function") throw new Error("verify must be a function");
         const normalized = {
             eventId: plan.eventId,
@@ -252,6 +255,7 @@
             onPassageStart: plan.onPassageStart || null,
             onEntryDisplay: plan.onEntryDisplay || null,
             verify: plan.verify || null,
+            timeoutMs: plan.timeoutMs == null ? null : plan.timeoutMs,
         };
         return Object.freeze(normalized);
     }
@@ -317,6 +321,13 @@
             }
             if (transaction && options.rollback && transaction.receipt.length) {
                 rollback = state.restore(transaction.receipt, { conditional: true });
+            }
+            if (transaction?.timeoutHandle != null && typeof env.clearTimer === "function") {
+                try {
+                    env.clearTimer(transaction.timeoutHandle);
+                } catch (error) {
+                    compensationErrors.push(`watchdog cleanup: ${String(error?.message || error)}`);
+                }
             }
             const cleanupErrors = removeHooks(transaction);
             pending = null;
@@ -482,6 +493,23 @@
             }
         }
 
+        function installWatchdog(transaction) {
+            const timeoutMs = transaction.plan.timeoutMs == null ? env.launchTimeoutMs : transaction.plan.timeoutMs;
+            if (timeoutMs == null || timeoutMs === 0) return;
+            if (!Number.isInteger(timeoutMs) || timeoutMs < 1) throw new Error("invalid launch watchdog timeout");
+            if (typeof env.setTimer !== "function" || typeof env.clearTimer !== "function") {
+                throw new Error("launch watchdog adapter is unavailable");
+            }
+            transaction.timeoutHandle = env.setTimer(() => {
+                if (pending?.token === transaction.token) finish({
+                    ok: false,
+                    reason: "launch-timeout",
+                    timeoutMs,
+                    status: transaction.status,
+                }, { rollback: true });
+            }, timeoutMs);
+        }
+
         function begin(input) {
             if (pending) return { ok: false, reason: "transaction-pending", pending: publicPending() };
             let plan;
@@ -508,10 +536,12 @@
                 receipt: [],
                 compensations: [],
                 handlers: null,
+                timeoutHandle: null,
             };
             pending = transaction;
             try {
                 installHooks(transaction);
+                installWatchdog(transaction);
                 if (typeof env.play !== "function") throw new Error("navigation adapter is unavailable");
                 env.play(plan.entryPassage);
                 return { ok: true, token: transaction.token };
@@ -556,6 +586,9 @@
             passageTitle: event => event?.passage?.title || event?.passage?.name || event?.title || root.State?.passage,
             on: (event, handler) => root.jQuery(root.document).on(event + namespace, handler),
             off: (event, handler) => root.jQuery(root.document).off(event + namespace, handler),
+            launchTimeoutMs: 15000,
+            setTimer: (handler, delay) => root.setTimeout(handler, delay),
+            clearTimer: handle => root.clearTimeout(handle),
             log: result => root.console?.info("[Cheat Extended][StoryRuntime]", result),
         };
     }

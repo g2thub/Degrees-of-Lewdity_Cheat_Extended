@@ -149,6 +149,47 @@ test('navigation failure and second begin cannot leak or replace transactions', 
   assert.equal(active.runtime.getPending().eventId, 'test:event');
 });
 
+test('launch watchdog rolls back a stalled transaction and clears its hooks', () => {
+  const timers = [];
+  const cleared = [];
+  const value = fixture({
+    launchTimeoutMs: 500,
+    setTimer(handler, delay) { timers.push({ handler, delay }); return timers.length; },
+    clearTimer(handle) { cleared.push(handle); },
+  });
+  value.runtime.begin(value.plan);
+  value.emit(':passageinit', 'Entry');
+  assert.equal(value.V.money, 120);
+  assert.equal(timers.length, 1);
+  assert.equal(timers[0].delay, 500);
+
+  timers[0].handler();
+
+  assert.equal(value.V.money, 100);
+  assert.equal(value.runtime.getPending(), null);
+  assert.equal(value.handlers.size, 0);
+  assert.deepEqual(cleared, [1]);
+  assert.equal(value.runtime.getLastResult().reason, 'launch-timeout');
+});
+
+test('a completed transaction clears its watchdog before it can fire', () => {
+  const timers = [];
+  const cleared = [];
+  const value = fixture({
+    launchTimeoutMs: 500,
+    setTimer(handler) { timers.push(handler); return 8; },
+    clearTimer(handle) { cleared.push(handle); },
+  });
+  value.runtime.begin(value.plan);
+  value.emit(':passageinit', 'Entry');
+  value.emit(':passagestart', 'Entry');
+  value.emit(':passagedisplay', 'Start');
+  assert.deepEqual(cleared, [8]);
+  timers[0]();
+  assert.equal(value.runtime.getLastResult().status, 'committed');
+  assert.equal(value.V.money, 120);
+});
+
 test('no-op writes are omitted from rollback receipt', () => {
   const value = fixture();
   value.plan.writes = [{ path: 'V.money', value: 100 }];
