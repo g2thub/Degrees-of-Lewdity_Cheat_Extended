@@ -36,7 +36,8 @@
     "scripts/CE_combatRestraint.js",
     "scripts/CE_hostLocationCatalog.js",
     "scripts/CE_locationLabelsZhCN.js",
-    "scripts/CE_fullMapTeleport.js"
+    "scripts/CE_fullMapTeleport.js",
+    "scripts/CE_StoryRuntime.js"
   ],
   "tweeFileList": [
     "game/CEoverlayReplace.twee",   

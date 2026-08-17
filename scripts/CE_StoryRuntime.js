@@ -1,0 +1,482 @@
+/** CE story launcher runtime: guarded state writes and one-shot lifecycle transactions. */
+(function (root, factory) {
+    "use strict";
+    const api = factory();
+    api.register = target => register(target, api);
+    if (typeof module === "object" && module.exports) module.exports = api;
+    if (typeof window !== "undefined") api.register(root);
+
+    function register(target, pluginApi) {
+        let installed = false;
+        const mount = () => {
+            if (installed) return true;
+            const setup = target.setup;
+            if (!setup || (typeof setup !== "object" && typeof setup !== "function")) return false;
+            if (!Object.isExtensible(setup)) return false;
+            setup.CEStoryRuntime = pluginApi.createRuntime(pluginApi.browserEnvironment(target));
+            installed = true;
+            return true;
+        };
+        if (mount() || !target.document || typeof target.jQuery !== "function") return installed;
+        const namespace = ".CEStoryRuntimeRegister";
+        const retry = () => {
+            if (!mount()) return;
+            target.jQuery(target.document).off(":storyready" + namespace, retry);
+        };
+        target.jQuery(target.document).off(":storyready" + namespace).on(":storyready" + namespace, retry);
+        return false;
+    }
+})(typeof window !== "undefined" ? window : globalThis, function () {
+    "use strict";
+
+    const LIFECYCLE_EVENTS = Object.freeze([":passageinit", ":passagestart", ":passagedisplay"]);
+    const FORBIDDEN_SEGMENTS = new Set(["__proto__", "prototype", "constructor"]);
+    const PATH_PATTERN = /^(V|T)(?:\.(?:[A-Za-z_$][A-Za-z0-9_$]*|[0-9]+))+$/;
+
+    function cloneValue(value, seen = new Map()) {
+        if (value === null || typeof value !== "object") return value;
+        if (seen.has(value)) return seen.get(value);
+        if (value instanceof Date) return new Date(value.getTime());
+        const copy = Array.isArray(value) ? [] : {};
+        seen.set(value, copy);
+        for (const key of Object.keys(value)) copy[key] = cloneValue(value[key], seen);
+        return copy;
+    }
+
+    function freezeValue(value, seen = new Set()) {
+        if (value === null || typeof value !== "object" || seen.has(value)) return value;
+        seen.add(value);
+        Object.keys(value).forEach(key => freezeValue(value[key], seen));
+        return Object.freeze(value);
+    }
+
+    function equalValue(left, right, seen = new Map()) {
+        if (Object.is(left, right)) return true;
+        if (!left || !right || typeof left !== "object" || typeof right !== "object") return false;
+        if (left instanceof Date || right instanceof Date) {
+            return left instanceof Date && right instanceof Date && left.getTime() === right.getTime();
+        }
+        if (Array.isArray(left) !== Array.isArray(right)) return false;
+        let rights = seen.get(left);
+        if (rights?.has(right)) return true;
+        if (!rights) {
+            rights = new Set();
+            seen.set(left, rights);
+        }
+        rights.add(right);
+        const leftKeys = Object.keys(left);
+        const rightKeys = Object.keys(right);
+        if (leftKeys.length !== rightKeys.length) return false;
+        return leftKeys.every(key => Object.prototype.hasOwnProperty.call(right, key)
+            && equalValue(left[key], right[key], seen));
+    }
+
+    function parsePath(path) {
+        if (typeof path !== "string" || !PATH_PATTERN.test(path)) {
+            throw new Error(`invalid state path: ${String(path)}`);
+        }
+        const parts = path.split(".");
+        if (parts.some(part => FORBIDDEN_SEGMENTS.has(part))) {
+            throw new Error(`unsafe state path: ${path}`);
+        }
+        return parts;
+    }
+
+    function rootValue(roots, name) {
+        const source = roots[name];
+        return typeof source === "function" ? source() : source;
+    }
+
+    function locate(roots, path) {
+        const parts = parsePath(path);
+        let parent = rootValue(roots, parts[0]);
+        if (parent === null || (typeof parent !== "object" && typeof parent !== "function")) {
+            return { exists: false, parent: null, key: parts.at(-1) };
+        }
+        for (let index = 1; index < parts.length - 1; index += 1) {
+            const key = parts[index];
+            if (!Object.prototype.hasOwnProperty.call(parent, key)) {
+                return { exists: false, parent: null, key: parts.at(-1) };
+            }
+            parent = parent[key];
+            if (parent === null || (typeof parent !== "object" && typeof parent !== "function")) {
+                return { exists: false, parent: null, key: parts.at(-1) };
+            }
+        }
+        const key = parts.at(-1);
+        return { parent, key, exists: Object.prototype.hasOwnProperty.call(parent, key) };
+    }
+
+    function validateWrites(writes, allowedPaths) {
+        if (!Array.isArray(writes) || !Array.isArray(allowedPaths)) {
+            throw new Error("writes and allowedPaths must be arrays");
+        }
+        const allowed = new Set();
+        for (const path of allowedPaths) {
+            parsePath(path);
+            if (allowed.has(path)) throw new Error(`duplicate allowed path: ${path}`);
+            allowed.add(path);
+        }
+        const paths = [];
+        for (const write of writes) {
+            if (!write || typeof write !== "object" || Array.isArray(write)) {
+                throw new Error("each write must be an object");
+            }
+            if (!Object.prototype.hasOwnProperty.call(write, "value")) {
+                throw new Error(`write requires value: ${String(write.path)}`);
+            }
+            parsePath(write.path);
+            if (!allowed.has(write.path)) throw new Error(`write is not allowlisted: ${write.path}`);
+            if (paths.includes(write.path)) throw new Error(`duplicate write path: ${write.path}`);
+            if (paths.some(path => path.startsWith(write.path + ".") || write.path.startsWith(path + "."))) {
+                throw new Error(`conflicting write path: ${write.path}`);
+            }
+            paths.push(write.path);
+            cloneValue(write.value);
+        }
+    }
+
+    function createStateAdapter(roots) {
+        if (!roots || !("V" in roots) || !("T" in roots)) {
+            throw new Error("state roots V and T are required");
+        }
+
+        function read(path) {
+            const location = locate(roots, path);
+            if (!location.parent || !location.exists) return { exists: false, value: undefined };
+            return { exists: true, value: cloneValue(location.parent[location.key]) };
+        }
+
+        function restore(receipt, options = {}) {
+            const conditional = options.conditional === true;
+            const errors = [];
+            const conflicts = [];
+            for (const item of [...(receipt || [])].reverse()) {
+                try {
+                    const current = read(item.path);
+                    if (conditional && (!current.exists || !equalValue(current.value, item.appliedValue))) {
+                        conflicts.push(item.path);
+                        continue;
+                    }
+                    const location = locate(roots, item.path);
+                    if (!location.parent) throw new Error(`state parent no longer exists: ${item.path}`);
+                    if (item.existed) location.parent[location.key] = cloneValue(item.previousValue);
+                    else if (!delete location.parent[location.key]) throw new Error(`could not delete: ${item.path}`);
+                } catch (error) {
+                    errors.push({ path: item.path, error: String(error?.message || error) });
+                }
+            }
+            return { ok: errors.length === 0 && conflicts.length === 0, errors, conflicts };
+        }
+
+        function apply(writes, allowedPaths) {
+            validateWrites(writes, allowedPaths);
+            const receipt = [];
+            try {
+                for (const write of writes) {
+                    const current = read(write.path);
+                    if (current.exists && equalValue(current.value, write.value)) continue;
+                    const location = locate(roots, write.path);
+                    if (!location.parent) throw new Error(`state parent does not exist: ${write.path}`);
+                    const appliedValue = cloneValue(write.value);
+                    receipt.push({
+                        path: write.path,
+                        existed: current.exists,
+                        previousValue: current.value,
+                        appliedValue: cloneValue(appliedValue),
+                    });
+                    location.parent[location.key] = appliedValue;
+                }
+                return receipt;
+            } catch (error) {
+                const rollback = restore(receipt);
+                error.rollback = rollback;
+                throw error;
+            }
+        }
+
+        return Object.freeze({ read, apply, restore, validateWrites });
+    }
+
+    function normalizeAssertion(assertion, index) {
+        if (typeof assertion === "function") return Object.freeze({ id: `assertion-${index}`, test: assertion });
+        if (!assertion || typeof assertion !== "object" || typeof assertion.test !== "function") {
+            throw new Error(`invalid assertion at index ${index}`);
+        }
+        return Object.freeze({ id: String(assertion.id || `assertion-${index}`), test: assertion.test });
+    }
+
+    function normalizePlan(plan) {
+        if (!plan || typeof plan !== "object" || Array.isArray(plan)) throw new Error("plan must be an object");
+        for (const field of ["eventId", "gameVersion", "entryPassage", "storyStart"]) {
+            if (typeof plan[field] !== "string" || !plan[field].trim()) throw new Error(`plan requires ${field}`);
+        }
+        validateWrites(plan.writes, plan.allowedPaths);
+        if (plan.onPassageStart != null && typeof plan.onPassageStart !== "function") {
+            throw new Error("onPassageStart must be a function");
+        }
+        if (plan.verify != null && typeof plan.verify !== "function") throw new Error("verify must be a function");
+        const normalized = {
+            eventId: plan.eventId,
+            gameVersion: plan.gameVersion,
+            entryPassage: plan.entryPassage,
+            storyStart: plan.storyStart,
+            allowedPaths: Object.freeze([...plan.allowedPaths]),
+            writes: Object.freeze(plan.writes.map(write => Object.freeze({
+                path: write.path,
+                value: freezeValue(cloneValue(write.value)),
+            }))),
+            assertions: Object.freeze((plan.assertions || []).map(normalizeAssertion)),
+            onPassageStart: plan.onPassageStart || null,
+            verify: plan.verify || null,
+        };
+        return Object.freeze(normalized);
+    }
+
+    function passed(result) {
+        if (result === false) return false;
+        if (Array.isArray(result)) return result.length === 0;
+        if (result && typeof result === "object" && Object.prototype.hasOwnProperty.call(result, "ok")) {
+            return result.ok === true;
+        }
+        return true;
+    }
+
+    function createRuntime(environment) {
+        const env = environment || {};
+        const state = createStateAdapter(env.roots || { V: () => ({}), T: () => ({}) });
+        let pending = null;
+        let lastResult = null;
+        let nextToken = 1;
+
+        function publicPending() {
+            if (!pending) return null;
+            return freezeValue({
+                token: pending.token,
+                eventId: pending.plan.eventId,
+                status: pending.status,
+                entryPassage: pending.plan.entryPassage,
+                storyStart: pending.plan.storyStart,
+                appliedPaths: pending.receipt.map(item => item.path),
+            });
+        }
+
+        function removeHooks(transaction) {
+            const errors = [];
+            if (!transaction?.handlers) return errors;
+            const handlers = transaction.handlers;
+            transaction.handlers = null;
+            if (typeof env.off !== "function") {
+                return [{ event: null, error: "lifecycle event cleanup adapter is unavailable" }];
+            }
+            for (const [event, handler] of Object.entries(handlers)) {
+                try {
+                    env.off(event, handler);
+                } catch (error) {
+                    errors.push({ event, error: String(error?.message || error) });
+                }
+            }
+            return errors;
+        }
+
+        function finish(result, options = {}) {
+            const transaction = pending;
+            let rollback = null;
+            if (transaction && options.rollback && transaction.receipt.length) {
+                rollback = state.restore(transaction.receipt, { conditional: true });
+            }
+            const cleanupErrors = removeHooks(transaction);
+            pending = null;
+            lastResult = freezeValue({ ...result, rollback, cleanupErrors });
+            if (typeof env.log === "function") {
+                try {
+                    env.log(lastResult);
+                } catch (_) { /* diagnostics must not retain a completed transaction */ }
+            }
+            return lastResult;
+        }
+
+        function context(transaction, phase, passage) {
+            return Object.freeze({
+                token: transaction.token,
+                eventId: transaction.plan.eventId,
+                phase,
+                passage,
+                read: state.read,
+            });
+        }
+
+        function runAssertions(transaction, phase, passage) {
+            const failures = [];
+            for (const assertion of transaction.plan.assertions) {
+                try {
+                    const result = assertion.test(context(transaction, phase, passage));
+                    if (result && typeof result.then === "function") throw new Error("async assertions are not supported");
+                    if (!passed(result)) failures.push({ id: assertion.id, result: cloneValue(result) });
+                } catch (error) {
+                    failures.push({ id: assertion.id, error: String(error?.message || error) });
+                }
+            }
+            return failures;
+        }
+
+        function handle(token, phase, passage) {
+            if (!pending || pending.token !== token) return { ok: false, reason: "stale-transaction" };
+            const transaction = pending;
+            try {
+                if (phase === ":passageinit") {
+                    if (passage !== transaction.plan.entryPassage || transaction.status !== "pending-navigation") {
+                        return { ok: true, status: "ignored" };
+                    }
+                    transaction.status = "applying";
+                    transaction.receipt = state.apply(transaction.plan.writes, transaction.plan.allowedPaths);
+                    const failures = runAssertions(transaction, phase, passage);
+                    if (failures.length) {
+                        return finish({ ok: false, reason: "post-apply-validation", failures }, { rollback: true });
+                    }
+                    transaction.status = "prepared";
+                    return { ok: true, status: "prepared" };
+                }
+                if (phase === ":passagestart") {
+                    if (passage !== transaction.plan.entryPassage || transaction.status !== "prepared") {
+                        return { ok: true, status: "ignored" };
+                    }
+                    if (transaction.plan.onPassageStart) {
+                        const result = transaction.plan.onPassageStart(context(transaction, phase, passage));
+                        if (result && typeof result.then === "function") throw new Error("async lifecycle callbacks are not supported");
+                        if (!passed(result)) {
+                            return finish({ ok: false, reason: "entry-trigger-rejected" }, { rollback: true });
+                        }
+                    }
+                    transaction.status = "started";
+                    return { ok: true, status: "started" };
+                }
+                if (phase === ":passagedisplay") {
+                    if (passage !== transaction.plan.storyStart
+                        || !["prepared", "started"].includes(transaction.status)) {
+                        return { ok: true, status: "ignored" };
+                    }
+                    if (transaction.plan.verify) {
+                        const result = transaction.plan.verify(context(transaction, phase, passage));
+                        if (result && typeof result.then === "function") throw new Error("async lifecycle callbacks are not supported");
+                        if (!passed(result)) {
+                            return finish({ ok: false, reason: "story-start-validation" }, { rollback: true });
+                        }
+                    }
+                    return finish({ ok: true, status: "committed", eventId: transaction.plan.eventId });
+                }
+                return { ok: false, reason: "unknown-lifecycle-phase" };
+            } catch (error) {
+                return finish({
+                    ok: false,
+                    reason: "lifecycle-error",
+                    error: String(error?.message || error),
+                    applyRollback: error?.rollback || null,
+                }, { rollback: true });
+            }
+        }
+
+        function installHooks(transaction) {
+            if (typeof env.on !== "function" || typeof env.off !== "function") {
+                throw new Error("lifecycle event adapter is unavailable");
+            }
+            transaction.handlers = {};
+            for (const event of LIFECYCLE_EVENTS) {
+                const handler = payload => handle(
+                    transaction.token,
+                    event,
+                    typeof env.passageTitle === "function" ? env.passageTitle(payload) : payload
+                );
+                transaction.handlers[event] = handler;
+                env.on(event, handler);
+            }
+        }
+
+        function begin(input) {
+            if (pending) return { ok: false, reason: "transaction-pending", pending: publicPending() };
+            let plan;
+            try {
+                plan = normalizePlan(input);
+                const actualVersion = typeof env.gameVersion === "function" ? env.gameVersion() : null;
+                if (actualVersion !== plan.gameVersion) {
+                    throw new Error(`unsupported game version: expected ${plan.gameVersion}, got ${actualVersion || "unknown"}`);
+                }
+                if (typeof env.passageExists !== "function" || !env.passageExists(plan.entryPassage)) {
+                    throw new Error(`entry passage does not exist: ${plan.entryPassage}`);
+                }
+                if (!env.passageExists(plan.storyStart)) {
+                    throw new Error(`story start does not exist: ${plan.storyStart}`);
+                }
+            } catch (error) {
+                lastResult = freezeValue({ ok: false, reason: "invalid-plan", error: String(error?.message || error) });
+                return lastResult;
+            }
+            const transaction = {
+                token: nextToken++,
+                plan,
+                status: "pending-navigation",
+                receipt: [],
+                handlers: null,
+            };
+            pending = transaction;
+            try {
+                installHooks(transaction);
+                if (typeof env.play !== "function") throw new Error("navigation adapter is unavailable");
+                env.play(plan.entryPassage);
+                return { ok: true, token: transaction.token };
+            } catch (error) {
+                return finish({ ok: false, reason: "navigation-error", error: String(error?.message || error) }, { rollback: true });
+            }
+        }
+
+        function rollback(reason = "manual-rollback") {
+            if (!pending) return { ok: true, status: "no-pending-transaction" };
+            return finish({ ok: false, reason }, { rollback: true });
+        }
+
+        function cancel(reason = "cancelled") {
+            return rollback(reason);
+        }
+
+        return Object.freeze({
+            read: state.read,
+            begin,
+            cancel,
+            rollback,
+            getPending: publicPending,
+            getLastResult: () => lastResult,
+        });
+    }
+
+    function browserEnvironment(root) {
+        const namespace = ".CEStoryRuntime";
+        return {
+            roots: {
+                V: () => root.State?.variables || root.V || {},
+                T: () => root.State?.temporary || root.T || {},
+            },
+            gameVersion: () => root.StartConfig?.version || null,
+            passageExists: name => !!(root.Story && typeof root.Story.has === "function" && root.Story.has(name)),
+            play: name => {
+                const engine = root.Engine || root.SugarCube?.Engine;
+                if (!engine || typeof engine.play !== "function") throw new Error("Engine.play is unavailable");
+                engine.play(name);
+            },
+            passageTitle: event => event?.passage?.title || event?.passage?.name || event?.title || root.State?.passage,
+            on: (event, handler) => root.jQuery(root.document).on(event + namespace, handler),
+            off: (event, handler) => root.jQuery(root.document).off(event + namespace, handler),
+            log: result => root.console?.info("[Cheat Extended][StoryRuntime]", result),
+        };
+    }
+
+    return {
+        LIFECYCLE_EVENTS,
+        cloneValue,
+        equalValue,
+        parsePath,
+        validateWrites,
+        createStateAdapter,
+        createRuntime,
+        browserEnvironment,
+    };
+});

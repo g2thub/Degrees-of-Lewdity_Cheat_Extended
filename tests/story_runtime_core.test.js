@@ -1,0 +1,200 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+
+const storyRuntime = require('../scripts/CE_StoryRuntime.js');
+
+function fixture(options = {}) {
+  const V = { money: 100, nested: { stage: 2 }, unchanged: ['a'] };
+  const T = {};
+  const handlers = new Map();
+  const played = [];
+  const env = {
+    roots: { V: () => V, T: () => T },
+    gameVersion: () => '0.5.10.12',
+    passageExists: name => ['Entry', 'Start'].includes(name),
+    play: name => { played.push(name); },
+    passageTitle: value => value,
+    on(event, handler) { handlers.set(event, handler); },
+    off(event, handler) { if (handlers.get(event) === handler) handlers.delete(event); },
+    ...options,
+  };
+  const runtime = storyRuntime.createRuntime(env);
+  const emit = (event, passage) => handlers.get(event)?.(passage);
+  const plan = {
+    eventId: 'test:event',
+    gameVersion: '0.5.10.12',
+    entryPassage: 'Entry',
+    storyStart: 'Start',
+    allowedPaths: ['V.money', 'V.nested.stage', 'T.phase'],
+    writes: [
+      { path: 'V.money', value: 120 },
+      { path: 'V.nested.stage', value: 3 },
+      { path: 'T.phase', value: 0 },
+    ],
+    onPassageStart: () => true,
+    verify: () => true,
+  };
+  return { V, T, handlers, played, runtime, emit, plan };
+}
+
+test('begin registers pending and hooks before lifecycle writes', () => {
+  const value = fixture();
+  const before = structuredClone(value.V);
+
+  assert.equal(value.runtime.begin(value.plan).ok, true);
+  assert.deepEqual(value.V, before);
+  assert.equal(value.played[0], 'Entry');
+  assert.deepEqual([...value.handlers.keys()].sort(), [...storyRuntime.LIFECYCLE_EVENTS].sort());
+
+  value.emit(':passageinit', 'Other');
+  assert.deepEqual(value.V, before);
+  value.emit(':passageinit', 'Entry');
+  assert.equal(value.V.money, 120);
+  assert.equal(value.T.phase, 0);
+});
+
+test('allowlist preflight rejects unsafe, duplicate and parent-child writes atomically', () => {
+  const value = fixture();
+  const cases = [
+    { allowedPaths: ['V.money'], writes: [{ path: 'V.nested.stage', value: 4 }] },
+    { allowedPaths: ['V.money'], writes: [{ path: 'V.__proto__.x', value: 1 }] },
+    { allowedPaths: ['V.money'], writes: [{ path: 'V.money', value: 1 }, { path: 'V.money', value: 2 }] },
+    {
+      allowedPaths: ['V.nested', 'V.nested.stage'],
+      writes: [{ path: 'V.nested', value: {} }, { path: 'V.nested.stage', value: 4 }],
+    },
+  ];
+  for (const changes of cases) {
+    const plan = { ...value.plan, ...changes };
+    assert.equal(value.runtime.begin(plan).ok, false);
+    assert.equal(value.V.money, 100);
+    assert.equal(value.runtime.getPending(), null);
+  }
+});
+
+test('post-apply assertion failure restores values and removes new paths', () => {
+  const value = fixture();
+  value.plan.assertions = [
+    ({ read }) => read('V.money').value === 999,
+    () => ['still-missing'],
+  ];
+  value.runtime.begin(value.plan);
+
+  value.emit(':passageinit', 'Entry');
+
+  assert.equal(value.V.money, 100);
+  assert.equal(value.V.nested.stage, 2);
+  assert.equal(Object.hasOwn(value.T, 'phase'), false);
+  assert.equal(value.runtime.getPending(), null);
+  assert.equal(value.handlers.size, 0);
+  assert.equal(value.runtime.getLastResult().reason, 'post-apply-validation');
+});
+
+test('successful display commits writes and one-shot hooks are cleaned', () => {
+  const value = fixture();
+  value.runtime.begin(value.plan);
+  value.emit(':passageinit', 'Entry');
+  value.emit(':passagestart', 'Entry');
+  value.emit(':passagedisplay', 'Start');
+
+  assert.equal(value.V.money, 120);
+  assert.equal(value.runtime.getPending(), null);
+  assert.equal(value.handlers.size, 0);
+  assert.equal(value.runtime.getLastResult().status, 'committed');
+  assert.equal(value.runtime.rollback().status, 'no-pending-transaction');
+  assert.equal(value.V.money, 120);
+});
+
+test('conditional rollback preserves host changes after apply', () => {
+  const value = fixture();
+  value.runtime.begin(value.plan);
+  value.emit(':passageinit', 'Entry');
+  value.V.money = 777;
+
+  const result = value.runtime.rollback('test-failure');
+
+  assert.equal(value.V.money, 777);
+  assert.deepEqual(result.rollback.conflicts, ['V.money']);
+  assert.equal(value.V.nested.stage, 2);
+  assert.equal(Object.hasOwn(value.T, 'phase'), false);
+  assert.equal(value.handlers.size, 0);
+});
+
+test('pending and reads do not expose mutable runtime state', () => {
+  const value = fixture();
+  value.runtime.begin(value.plan);
+  const pending = value.runtime.getPending();
+  value.plan.writes[0].value = 999;
+  assert.throws(() => { pending.appliedPaths.push('V.other'); }, TypeError);
+
+  value.emit(':passageinit', 'Entry');
+  assert.equal(value.V.money, 120);
+  const read = value.runtime.read('V.unchanged');
+  read.value.push('b');
+  assert.deepEqual(value.V.unchanged, ['a']);
+  assert.deepEqual(value.runtime.read('V.missing'), { exists: false, value: undefined });
+});
+
+test('navigation failure and second begin cannot leak or replace transactions', () => {
+  const failed = fixture({ play: () => { throw new Error('navigation failed'); } });
+  assert.equal(failed.runtime.begin(failed.plan).reason, 'navigation-error');
+  assert.equal(failed.runtime.getPending(), null);
+  assert.equal(failed.handlers.size, 0);
+
+  const active = fixture();
+  const first = active.runtime.begin(active.plan);
+  const second = active.runtime.begin({ ...active.plan, eventId: 'other' });
+  assert.equal(first.ok, true);
+  assert.equal(second.reason, 'transaction-pending');
+  assert.equal(active.runtime.getPending().eventId, 'test:event');
+});
+
+test('no-op writes are omitted from rollback receipt', () => {
+  const value = fixture();
+  value.plan.writes = [{ path: 'V.money', value: 100 }];
+  value.plan.allowedPaths = ['V.money'];
+  value.runtime.begin(value.plan);
+  value.emit(':passageinit', 'Entry');
+
+  assert.deepEqual(value.runtime.getPending().appliedPaths, []);
+  assert.equal(value.runtime.cancel().rollback, null);
+});
+
+test('mid-apply setter failure restores prior writes and always clears hooks', () => {
+  const value = fixture();
+  Object.defineProperty(value.V.nested, 'stage', {
+    configurable: true,
+    enumerable: true,
+    get: () => 2,
+    set: () => { throw new Error('blocked setter'); },
+  });
+  value.runtime.begin(value.plan);
+
+  value.emit(':passageinit', 'Entry');
+
+  assert.equal(value.V.money, 100);
+  assert.equal(value.runtime.getPending(), null);
+  assert.equal(value.handlers.size, 0);
+  assert.equal(value.runtime.getLastResult().reason, 'lifecycle-error');
+});
+
+test('rollback continues after one restore setter fails and reports diagnostics', () => {
+  const value = fixture();
+  value.runtime.begin(value.plan);
+  value.emit(':passageinit', 'Entry');
+  Object.defineProperty(value.V, 'money', {
+    configurable: true,
+    enumerable: true,
+    get: () => 120,
+    set: () => { throw new Error('restore blocked'); },
+  });
+
+  const result = value.runtime.rollback('forced');
+
+  assert.equal(result.rollback.ok, false);
+  assert.equal(result.rollback.errors[0].path, 'V.money');
+  assert.equal(value.V.nested.stage, 2);
+  assert.equal(Object.hasOwn(value.T, 'phase'), false);
+  assert.equal(value.runtime.getPending(), null);
+  assert.equal(value.handlers.size, 0);
+});
