@@ -29,6 +29,9 @@
     const TAB_ID = "storyEvents";
     const EVENT_DEFINITIONS = Object.freeze([Object.freeze({
         eventId: "dol-0.5.10.12:dance-studio:dancing-lesson",
+        seriesId: "dol-0.5.10.12:dance-studio:courses",
+        seriesTitle: "Dance Studio Courses",
+        seriesTitleZhCN: "舞蹈工作室课程",
         title: "Dancing Lesson",
         titleZhCN: "舞蹈课程",
         gameVersion: "0.5.10.12",
@@ -50,6 +53,7 @@
         "transactional-time-adapter-required": "当前时间不在营业时段（07:00 至 20:59），事务时间调整尚未实现。",
         "clothing-adapter-required": "当前衣着的暴露度不满足入口要求，衣着适配尚未实现。",
         "adapter-unavailable": "此事件的启动适配器尚未加载。",
+        "event-not-verified": "此事件尚未通过真实游戏验证，正式版本暂不可启动。",
         "game-version-mismatch": "当前游戏版本与事件适配版本不一致。",
         "inspect-failed": "读取当前角色条件时发生错误。",
     });
@@ -100,6 +104,18 @@
         try {
             const plan = adapter.inspect();
             const diagnostics = Array.isArray(plan?.diagnostics) ? plan.diagnostics : [];
+            if (definition.adaptationStatus !== "verified") {
+                return {
+                    definition,
+                    plan,
+                    diagnostics: [...diagnostics, {
+                        requirementId: null,
+                        code: "event-not-verified",
+                        adaptationStatus: definition.adaptationStatus,
+                    }],
+                    canLaunch: false,
+                };
+            }
             return { definition, plan, diagnostics, canLaunch: plan?.ok === true };
         } catch (error) {
             return {
@@ -136,6 +152,12 @@
 
     function renderEvent(document, item, onLaunch) {
         const card = element(document, "section", "dol-section-block CE-story-event");
+        card.appendChild(element(
+            document,
+            "div",
+            "dol-desc",
+            `剧情系列：${item.definition.seriesTitleZhCN || item.definition.seriesTitle}`
+        ));
         const heading = element(document, "div", "dol-label", `${item.definition.titleZhCN} / ${item.definition.title}`);
         const risk = element(document, "span", "dol-red", ` ${item.definition.riskLevel}`);
         heading.appendChild(risk);

@@ -46,12 +46,21 @@ test('unmet events remain listed with diagnostics and cannot launch', () => {
   assert.deepEqual(calls, ['inspect', 'inspect']);
 });
 
-test('satisfied event delegates launch exactly once to the registered facade', () => {
+test('source-adapted event remains disabled until real-host verification', () => {
   const calls = [];
   const value = dependencies({ ok: true, diagnostics: [], writes: [] }, calls);
   const result = tab.launchEvent(b1.EVENT_ID, value);
-  assert.deepEqual(result, { ok: true, token: 1 });
-  assert.deepEqual(calls, ['inspect', 'launch']);
+  assert.equal(result.reason, 'conditions-unresolved');
+  assert.equal(result.inspected.diagnostics.at(-1).code, 'event-not-verified');
+  assert.deepEqual(calls, ['inspect']);
+});
+
+test('verified definitions can launch after their condition plan is satisfied', () => {
+  const calls = [];
+  const definition = { ...tab.EVENT_DEFINITIONS[0], adaptationStatus: 'verified' };
+  const inspected = tab.inspectEvent(definition, dependencies({ ok: true, diagnostics: [], writes: [] }, calls));
+  assert.equal(inspected.canLaunch, true);
+  assert.deepEqual(calls, ['inspect']);
 });
 
 test('version mismatch disables B1 without inspecting or launching it', () => {

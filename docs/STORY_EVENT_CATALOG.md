@@ -8,9 +8,28 @@
 
 现有 [CE_hostLocationCatalog.js](../scripts/CE_hostLocationCatalog.js) 的 `debugDestinations` 只是宿主 `setup.debugMenu.eventList` 提取出的调试目的地候选；它不是剧情事件总表，也不能单凭出现于该列表就判定为剧情。扫描结果同样只能产生候选，不能自动证明条件、自然入口或可触发性。
 
-## 2. 事件分母
+## 2. 剧情系列与节点
 
-### 2.1 纳入分母
+目录有两个玩家语义层级，不能把源码 passage 或每一个可点选页面直接
+称为一条剧情：
+
+```text
+剧情系列（玩家可识别的剧情线、NPC 线、地点课程线或任务线）
+  -> 可触发节点（该系列中可由 CE 定位的剧情开头）
+    -> 源码实体（passage、widget、动态目标；只作证据）
+```
+
+`seriesId` 是剧情系列的稳定标识；`eventId` 是其下一个可触发节点的稳定
+标识。系列覆盖率以 `verified series / included series` 计算；节点覆盖率以
+`verified event / included event` 计算。源码实体数量不得作为任一覆盖率分母。
+
+例如，Dance Studio 的课程线可以是一个剧情系列，其中 Dancing Lesson、Heel
+Lesson 与 Yoga Classes 是不同节点；它们共享地点并不代表条件、入口副作用或
+触发适配可以互相替代。
+
+## 3. 事件分母
+
+### 3.1 纳入分母
 
 当前宿主版本中，满足以下全部条件的项目计入剧情事件分母：
 
@@ -21,7 +40,7 @@
 
 纳入的内容类型包括：主线和世界事件、具名 NPC 场景、地点遭遇、学校/工作/课程事件、任务/组织场景、随机事件池成员、节日或限时事件、战斗/拘禁叙事开场，以及结局/坏结局场景。是否纳入某个具体项目必须有宿主源码引用，不能仅凭名称猜测。
 
-### 2.2 明确排除
+### 3.2 明确排除
 
 排除项不进入分母，但必须在排除台账保留来源和理由：
 
@@ -37,7 +56,7 @@
 
 “重复性”本身不是排除理由：具有独立玩家可见叙事的随机遭遇仍应纳入，并在 `repeatability` 标注 `repeatable`。同一剧情的不同自然入口只有在入口语义或初始化上下文不同、需要不同适配器时才拆成多个事件。
 
-### 2.3 分母审计规则
+### 3.3 分母审计规则
 
 每个候选最终必须且只能进入以下之一：
 
@@ -49,15 +68,17 @@ pending:needs-human-review
 
 P0 结束时，`pending` 必须有负责人和下一步；正式发布前不得存在未解释的 `pending`。覆盖率分母为 `included` 数量，排除项不计入覆盖率但必须可追溯。
 
-## 3. 目录记录字段契约
+## 4. 目录记录字段契约
 
 目录可以使用 JSON、JS 对象或表格维护，但字段语义必须一致。以下字段为必填/选填约定。
 
-### 3.1 身份与显示
+### 4.1 身份与显示
 
 | 字段 | 必填 | 约束 |
 | --- | --- | --- |
 | `eventId` | 是 | 稳定、ASCII、全局唯一；不得使用显示名或 passage 名作为唯一主键 |
+| `seriesId` | 是 | 稳定、ASCII、全局唯一；同一玩家可识别剧情线的节点共享该值 |
+| `seriesTitle` | 是 | 面向玩家的剧情系列显示名；不以 passage 或 widget 名代替 |
 | `title` | 是 | 面向玩家的默认显示名；未确认时使用“待审核：原始标题” |
 | `titleEn` | 否 | 宿主原文标题；不得为了翻译猜测剧情含义 |
 | `category` | 是 | 一个主分类，见 3.2 |
@@ -65,7 +86,7 @@ P0 结束时，`pending` 必须有负责人和下一步；正式发布前不得�
 | `summary` | 否 | 仅写已由源码或实际页面确认的短描述；未知时留空 |
 | `contentNotice` | 否 | 性、暴力、拘禁、结局等内容提示；来源不明时标 `needs-review` |
 
-### 3.2 分类与标签
+### 4.2 分类与标签
 
 主分类枚举：
 
@@ -85,7 +106,7 @@ body-state, one-time, repeatable, external-write, high-risk, debug-derived
 
 标签描述“已观察到的依赖或内容”，不等于已经知道满足条件的动作。
 
-### 3.3 来源与触发
+### 4.3 来源与触发
 
 | 字段 | 必填 | 含义 |
 | --- | --- | --- |
@@ -98,7 +119,7 @@ body-state, one-time, repeatable, external-write, high-risk, debug-derived
 | `entryEvidence` | 是 | 说明为何认为该来源会到达 `storyStart`；必须引用源码或测试证据 |
 | `dependencies` | 是 | 必需 widget、函数、NPC/对象、宿主 API 或外部内容；未知依赖列为阻塞 |
 
-### 3.4 条件、修改和生命周期
+### 4.4 条件、修改和生命周期
 
 | 字段 | 必填 | 含义 |
 | --- | --- | --- |
@@ -113,7 +134,7 @@ body-state, one-time, repeatable, external-write, high-risk, debug-derived
 
 P0 可以使用空的 `requirements/remedies` 记录尚未建模的事件，但这类记录不得进入可点击状态。不能把“直接 Engine.play 成功”写成条件适配完成。
 
-### 3.5 维护与测试
+### 4.5 维护与测试
 
 ```text
 adaptationStatus     candidate | cataloged | condition-planned |

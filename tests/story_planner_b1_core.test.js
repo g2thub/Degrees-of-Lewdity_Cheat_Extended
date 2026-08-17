@@ -54,6 +54,30 @@ test('unsupported conditions return diagnostics without speculative writes', () 
   assert.equal(result.diagnostics[0].code, 'clothing-adapter-required');
 });
 
+test('in-set conditions model finite host selections without coercion', () => {
+  const requirement = {
+    id: 'weekday',
+    condition: { kind: 'in-set', left: { path: 'Host.Time.weekDay' }, right: { value: [3, 5] } },
+    remedy: { kind: 'unsupported', code: 'transactional-weekday-adapter-required' },
+  };
+  const allowed = [];
+  assert.equal(planner.planMinimumChanges({
+    requirements: [requirement], snapshot: { 'Host.Time.weekDay': 3 }, allowedPaths: allowed,
+  }).ok, true);
+  const wrongDay = planner.planMinimumChanges({
+    requirements: [requirement], snapshot: { 'Host.Time.weekDay': 4 }, allowedPaths: allowed,
+  });
+  assert.equal(wrongDay.ok, false);
+  assert.equal(wrongDay.diagnostics[0].code, 'transactional-weekday-adapter-required');
+  const malformed = planner.planMinimumChanges({
+    requirements: [{ ...requirement, condition: {
+      kind: 'in-set', left: { path: 'Host.Time.weekDay' }, right: { value: 3 },
+    } }],
+    snapshot: { 'Host.Time.weekDay': 3 }, allowedPaths: allowed,
+  });
+  assert.equal(malformed.diagnostics[0].code, 'invalid-set');
+});
+
 test('planning is deterministic regardless of requirement input order', () => {
   const input = {
     snapshot: { 'V.money': 0, 'V.stress': 1000, 'V.stressmax': 1000 },

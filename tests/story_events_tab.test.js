@@ -66,7 +66,7 @@ test('story registry is valid release data declared by the manifest', () => {
   assert.deepEqual(registry.events, tab.EVENT_DEFINITIONS);
   assert.equal(new Set(registry.events.map(event => event.eventId)).size, registry.events.length);
   for (const event of registry.events) {
-    for (const field of ['eventId', 'title', 'gameVersion', 'entryPassage', 'storyStart',
+    for (const field of ['eventId', 'seriesId', 'seriesTitle', 'title', 'gameVersion', 'entryPassage', 'storyStart',
       'riskLevel', 'adaptationStatus', 'adapterKey']) {
       assert.equal(typeof event[field], 'string', `${event.eventId} requires ${field}`);
       assert.notEqual(event[field].trim(), '', `${event.eventId} has empty ${field}`);
@@ -92,6 +92,7 @@ test('render keeps an unmet event visible and shows its blocking diagnostic', ()
   assert.equal(buttons.length, 1);
   assert.equal(buttons[0].disabled, true);
   assert.match(visibleText, /舞蹈课程 \/ Dancing Lesson/);
+  assert.match(visibleText, /剧情系列：舞蹈工作室课程/);
   assert.match(visibleText, /exposure: 当前衣着的暴露度不满足入口要求/);
 });
 
@@ -131,14 +132,16 @@ test('blocked launch leaves state and navigation untouched', () => {
   assert.equal(probes.navigations, 0);
 });
 
-test('satisfied launch delegates exclusively to adapter.launch', () => {
+test('source-adapted event remains blocked even when its conditions are satisfied', () => {
   const probes = { navigations: 0 };
   const value = dependencies({ ok: true, diagnostics: [], writes: [] }, probes);
   value.navigate = () => { probes.navigations += 1; };
 
-  assert.deepEqual(tab.launchEvent(b1.EVENT_ID, value), { ok: true, source: 'adapter' });
+  const result = tab.launchEvent(b1.EVENT_ID, value);
+  assert.equal(result.reason, 'conditions-unresolved');
+  assert.equal(result.inspected.diagnostics.at(-1).code, 'event-not-verified');
   assert.equal(probes.inspections, 1);
-  assert.equal(probes.launches, 1);
+  assert.equal(probes.launches || 0, 0);
   assert.equal(probes.navigations, 0);
 });
 

@@ -3,6 +3,9 @@
   "events": [
     {
       "eventId": "dol-0.5.10.12:dance-studio:dancing-lesson",
+      "seriesId": "dol-0.5.10.12:dance-studio:courses",
+      "seriesTitle": "Dance Studio Courses",
+      "seriesTitleZhCN": "舞蹈工作室课程",
       "title": "Dancing Lesson",
       "titleZhCN": "舞蹈课程",
       "gameVersion": "0.5.10.12",
