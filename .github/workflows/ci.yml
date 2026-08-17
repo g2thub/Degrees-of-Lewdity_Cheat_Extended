@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-validation:
+    name: Static validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Node static tests
+        run: node --test tests/validate_manifest.test.js
+
+      - name: Run Python unit tests
+        run: python -m unittest discover -s tools -p 'test_*.py' -v
+
+      - name: Check patch whitespace and conflict markers
+        run: |
+          git diff --check HEAD^ HEAD
+          git diff --check
+
+      - name: Verify tests did not modify tracked files
+        run: git diff --exit-code

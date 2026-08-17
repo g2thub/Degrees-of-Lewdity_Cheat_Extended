@@ -1,6 +1,9 @@
 .DS_Store
 node_modules/
 coverage/
+__pycache__/
+*.py[cod]
+.pytest_cache/
 
 # Local release artifacts
 *.zip

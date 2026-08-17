@@ -1,0 +1,149 @@
+/*
+ * Static validation for the CE release tree.
+ *
+ * Run with: node --test tests/validate_manifest.test.js
+ *
+ * This intentionally uses only Node built-ins so it can run before installing
+ * any development dependencies. A future story registry may be placed at
+ * `story-events.json` (or supplied with CE_STORY_REGISTRY); its shape is
+ * documented by validateStoryRegistry().
+ */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const ROOT = path.resolve(__dirname, '..');
+const BOOT_PATH = path.join(ROOT, 'boot.json');
+const KNOWN_MISSING = new Set([
+  'addon-replace/Widgets State Man_1.txt',
+  'addon-replace/Widgets State Man_2.txt',
+]);
+
+function readBoot() {
+  assert.doesNotThrow(() => JSON.parse(fs.readFileSync(BOOT_PATH, 'utf8')),
+    'boot.json must contain valid JSON');
+  return JSON.parse(fs.readFileSync(BOOT_PATH, 'utf8'));
+}
+
+function collectManifestPaths(boot) {
+  const paths = [];
+  for (const key of ['styleFileList', 'scriptFileList', 'tweeFileList', 'imgFileList',
+    'scriptFileList_inject_early', 'additionFile']) {
+    for (const item of boot[key] || []) if (typeof item === 'string') paths.push(item);
+  }
+  for (const addon of boot.addonPlugin || []) {
+    const params = addon && addon.params;
+    const values = [];
+    const visit = value => {
+      if (!value || typeof value !== 'object') return;
+      if (typeof value.replaceFile === 'string') values.push(value.replaceFile);
+      for (const child of Object.values(value)) visit(child);
+    };
+    visit(params);
+    paths.push(...values);
+  }
+  return [...new Set(paths)];
+}
+
+function assertSafeRelativeManifestPath(item) {
+  assert.equal(path.isAbsolute(item), false, `manifest path must be relative: ${item}`);
+  const resolved = path.resolve(ROOT, item);
+  assert.equal(resolved === ROOT || resolved.startsWith(`${ROOT}${path.sep}`), true,
+    `manifest path escapes CE repository: ${item}`);
+}
+
+function tweePassageNames(file) {
+  return fs.readFileSync(file, 'utf8').split(/\r?\n/)
+    .map(line => line.match(/^::\s*(.*?)\s*(?:\[.*\])?\s*$/))
+    .filter(Boolean)
+    .map(match => match[1].trim())
+    .filter(Boolean);
+}
+
+function validateStoryRegistry(registry) {
+  // JSON registry contract: { events: [{ eventId, title, gameVersion,
+  // entryPassage, requirements: [], riskLevel }] }. trigger is implemented in
+  // the adapter module and is therefore intentionally not serialized here.
+  const events = Array.isArray(registry) ? registry : registry && registry.events;
+  assert.ok(Array.isArray(events), 'story registry must be an array or {events: []}');
+  const ids = new Set();
+  for (const event of events) {
+    assert.ok(event && typeof event === 'object' && !Array.isArray(event),
+      'each story event must be an object');
+    for (const field of ['eventId', 'title', 'gameVersion', 'entryPassage']) {
+      assert.equal(typeof event[field], 'string', `event ${event.eventId || '<unknown>'} requires ${field}`);
+      assert.ok(event[field].trim(), `event ${event.eventId || '<unknown>'} has empty ${field}`);
+    }
+    assert.equal(ids.has(event.eventId), false, `duplicate story eventId: ${event.eventId}`);
+    ids.add(event.eventId);
+    assert.ok(Array.isArray(event.requirements), `event ${event.eventId} requires requirements[]`);
+    assert.ok(['R0', 'R1', 'R2', 'R3'].includes(event.riskLevel),
+      `event ${event.eventId} requires riskLevel R0-R3`);
+    for (const requirement of event.requirements) {
+      assert.ok(requirement && typeof requirement === 'object',
+        `event ${event.eventId} has invalid requirement`);
+      assert.equal(typeof requirement.id, 'string', `event ${event.eventId} requirement needs id`);
+      assert.equal(typeof requirement.action, 'string',
+        `event ${event.eventId} requirement ${requirement.id} needs action`);
+    }
+  }
+}
+
+test('boot.json is valid and declares existing resources', () => {
+  const boot = readBoot();
+  assert.equal(typeof boot.name, 'string');
+  assert.equal(typeof boot.version, 'string');
+  const missing = [];
+  for (const item of collectManifestPaths(boot)) {
+    assertSafeRelativeManifestPath(item);
+    if (!fs.existsSync(path.join(ROOT, item))) missing.push(item);
+  }
+  const unknown = missing.filter(item => !KNOWN_MISSING.has(item));
+  assert.deepEqual(unknown, [], `manifest resources missing: ${unknown.join(', ')}`);
+  for (const item of missing.filter(item => KNOWN_MISSING.has(item))) {
+    console.warn(`[known-warning] missing legacy manifest resource: ${item}`);
+  }
+});
+
+test('all CE JavaScript files pass syntax compilation', () => {
+  const files = [];
+  for (const dir of ['scriptEarly', 'scripts']) {
+    const root = path.join(ROOT, dir);
+    const walk = current => {
+      for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+        const full = path.join(current, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (entry.isFile() && full.endsWith('.js')) files.push(full);
+      }
+    };
+    walk(root);
+  }
+  for (const file of files) {
+    assert.doesNotThrow(() => new vm.Script(fs.readFileSync(file, 'utf8'), { filename: file }), file);
+  }
+});
+
+test('CE Twee passage names are unique', () => {
+  const seen = new Map();
+  for (const name of fs.readdirSync(path.join(ROOT, 'game')).filter(name => name.endsWith('.twee'))) {
+    const file = path.join(ROOT, 'game', name);
+    for (const passage of tweePassageNames(file)) {
+      const previous = seen.get(passage);
+      assert.equal(previous, undefined, `duplicate passage "${passage}" in ${previous} and ${name}`);
+      seen.set(passage, name);
+    }
+  }
+});
+
+test('story event registry satisfies its contract when present', () => {
+  const candidate = process.env.CE_STORY_REGISTRY || path.join(ROOT, 'story-events.json');
+  if (!fs.existsSync(candidate)) {
+    console.warn(`[known-warning] story registry not present yet: ${candidate}`);
+    return;
+  }
+  assert.doesNotThrow(() => validateStoryRegistry(JSON.parse(fs.readFileSync(candidate, 'utf8'))));
+});
+
+module.exports = { collectManifestPaths, validateStoryRegistry, tweePassageNames };
