@@ -27,27 +27,14 @@
     "use strict";
 
     const TAB_ID = "storyEvents";
-    const EVENT_DEFINITIONS = Object.freeze([Object.freeze({
-        eventId: "dol-0.5.10.12:dance-studio:dancing-lesson",
-        seriesId: "dol-0.5.10.12:dance-studio:courses",
-        seriesTitle: "Dance Studio Courses",
-        seriesTitleZhCN: "舞蹈工作室课程",
-        title: "Dancing Lesson",
-        titleZhCN: "舞蹈课程",
-        gameVersion: "0.5.10.12",
-        entryPassage: "Dance Studio",
-        storyStart: "Dancing Lesson",
-        riskLevel: "R1",
-        adaptationStatus: "source-adapted",
-        adapterKey: "CEStoryB1DancingLesson",
-        requirements: Object.freeze([
-            Object.freeze({ id: "stress", action: "set-below" }),
-            Object.freeze({ id: "arousal-guard", action: "set-below" }),
-            Object.freeze({ id: "money", action: "set-boundary" }),
-            Object.freeze({ id: "exposure", action: "unsupported" }),
-            Object.freeze({ id: "opening-hours", action: "unsupported" }),
-        ]),
-    })]);
+
+    function catalogApi() {
+        if (typeof require === "function") return require("./CE_StoryCatalog.js");
+        if (typeof window !== "undefined" && window.setup?.CEStoryCatalog) return window.setup.CEStoryCatalog;
+        throw new Error("CEStoryCatalog is unavailable");
+    }
+
+    const EVENT_DEFINITIONS = catalogApi().EVENTS;
 
     const DIAGNOSTIC_LABELS = Object.freeze({
         "transactional-time-adapter-required": "当前时间不在营业时段（07:00 至 20:59），事务时间调整尚未实现。",
@@ -214,6 +201,9 @@
         header.appendChild(element(document, "span", "dol-title", "剧情事件"));
         root.appendChild(header);
         const body = element(document, "div", "dol-body");
+        const progress = catalogApi().counts();
+        body.appendChild(element(document, "div", "dol-desc",
+            `节点验证：${progress.verified}/${progress.total}；已完成源码适配：${progress["source-adapted"]}/${progress.total}`));
         for (const item of inspectAll(dependencies)) {
             body.appendChild(renderEvent(document, item, eventId => launchEvent(eventId, dependencies)));
         }

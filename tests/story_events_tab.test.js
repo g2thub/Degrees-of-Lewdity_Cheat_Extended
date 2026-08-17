@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const tab = require('../scripts/CE_StoryEventsTab.js');
+const catalog = require('../scripts/CE_StoryCatalog.js');
 const b1 = require('../scripts/CE_StoryAdapter_B1_DancingLesson.js');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -61,9 +62,21 @@ test('story registry is valid release data declared by the manifest', () => {
   const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'story-events.json'), 'utf8'));
 
   assert.equal(boot.scriptFileList.includes('scripts/CE_StoryEventsTab.js'), true);
+  assert.equal(boot.scriptFileList.includes('scripts/CE_StoryCatalog.js'), true);
   assert.equal(boot.additionFile.includes('story-events.json'), true);
   assert.equal(registry.schemaVersion, 1);
+  assert.equal(catalog.SCHEMA_VERSION, registry.schemaVersion);
   assert.deepEqual(registry.events, tab.EVENT_DEFINITIONS);
+  assert.deepEqual(registry.events, catalog.EVENTS);
+  assert.deepEqual(catalog.counts(), {
+    total: 1,
+    candidate: 0,
+    cataloged: 0,
+    'condition-planned': 0,
+    'direct-safe': 0,
+    'source-adapted': 1,
+    verified: 0,
+  });
   assert.equal(new Set(registry.events.map(event => event.eventId)).size, registry.events.length);
   for (const event of registry.events) {
     for (const field of ['eventId', 'seriesId', 'seriesTitle', 'title', 'gameVersion', 'entryPassage', 'storyStart',

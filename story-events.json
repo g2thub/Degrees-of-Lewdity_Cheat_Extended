@@ -18,8 +18,8 @@
         { "id": "stress", "action": "set-below" },
         { "id": "arousal-guard", "action": "set-below" },
         { "id": "money", "action": "set-boundary" },
-        { "id": "exposure", "action": "unsupported" },
-        { "id": "opening-hours", "action": "unsupported" }
+        { "id": "exposure", "action": "native-clothing-transaction" },
+        { "id": "opening-hours", "action": "native-time-transaction" }
       ]
     }
   ]
