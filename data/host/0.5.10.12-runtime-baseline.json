@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "approvalStatus": "approved",
+  "approvedAt": "2026-08-17T08:51:28.436Z",
+  "supportKey": {
+    "gameVersion": "0.5.10.12",
+    "modLoaderVersion": "2.101.1",
+    "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a",
+    "embeddedModInventorySha256": "c17e55a8c4de6c9d54c0c25e356472b3b610a85cf1b21ae7d091c4e496871497",
+    "maplebirchSha256": "a95583750131c718a236a3a925e294f7b2b373452b499b6ef3b103d3cbef1f8a",
+    "ceCommit": "08881e73b1282f9ef6ca774621fa576963002ef2",
+    "ceZipSha256": "264bada092f747eeca790b30040d7d2091327a3c20c4446326fdf0832eaeb67e",
+    "captureZipSha256": "a9205f5c223cb5eadde43484dd6a6b24636ce2c120c51b0bcf29b036911d42eb",
+    "modListSha256": "bee820687776d6b119fa31b342b7b5a1e5decaf8ef3540d50e9a265dd5d62fbf"
+  },
+  "browser": {
+    "name": "Codex In-app Browser",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
+    "platform": "macOS",
+    "vendor": "Google Inc.",
+    "language": "zh-CN",
+    "userAgentData": {
+      "brands": [
+        { "brand": "Not=A?Brand", "version": "99" },
+        { "brand": "Google Chrome", "version": "151" },
+        { "brand": "Chromium", "version": "151" }
+      ],
+      "mobile": false,
+      "platform": "macOS"
+    }
+  },
+  "capture": {
+    "schemaVersion": 1,
+    "status": "ok",
+    "capturePhase": "storyready",
+    "storyReadyObserved": true,
+    "modLoadCompleted": true,
+    "expectedModCount": 30,
+    "observedModCount": 30,
+    "duplicateObservedNames": [],
+    "missing": [],
+    "versionMismatches": [],
+    "unexpected": [],
+    "runtimeModSetAndOrderSha256": "9939fb776c915ef5b6f43a76d2a0052481a4f384d6a63755a021d75712198aa9",
+    "runtimeCompositeSha256": "62356fd0235c8b6ddda2832ada256e6e7ac925b0f29f675feb588211aaca853d",
+    "story": {
+      "enumerationSource": "sugarcube-story-api",
+      "passageCount": 15459,
+      "fingerprintSha256": "4ae21a3675a0005be0e2f432d0ebd24e5dfb975d5486fb4b806c6a75f34f278a"
+    },
+    "setup": {
+      "keyCount": 112,
+      "surfaceFingerprintSha256": "8c1444a17b5d957a6837eac1f742099a35013b3879ee5d14033be03898228587"
+    },
+    "mods": [
+      { "runtimeOrder": 1, "name": "ModLoaderGui", "version": "1.9.1", "bootJsonSha256": "9be15f2d3d9b0735c0e07420b6bf9c97984137784b93b378802097b25c23f5f6" },
+      { "runtimeOrder": 2, "name": "ConflictChecker", "version": "1.3.0", "bootJsonSha256": "14feb05172260abf8b748d5aa47e3ef188d0db2a7bb070d017ba24fb52a97021" },
+      { "runtimeOrder": 3, "name": "ModLoader DoL ImageLoaderHook", "version": "2.101.0", "bootJsonSha256": "ddbf928326613e5ad14f098cdf2cf825278bb67d943a7b113803fad5728dc773" },
+      { "runtimeOrder": 4, "name": "ModSubUiAngularJs", "version": "1.2.0", "bootJsonSha256": "302ebdd38b8f6ef19a40ae272728bc4638ca91ac65961cef47a7a5bc0dc3f941" },
+      { "runtimeOrder": 5, "name": "BeautySelectorAddon", "version": "2.9.0", "bootJsonSha256": "30b56d4033ca3d2801a86aa8f45dfb1a462cc50c565ff1c305dd2d5516644d7e" },
+      { "runtimeOrder": 6, "name": "ImageLoaderHook2BeautySelectorAddon", "version": "1.1.0", "bootJsonSha256": "f6200bb7d658059b590ce392725d9de36a9c33de1b4d4ee7c9de1951b5d88006" },
+      { "runtimeOrder": 7, "name": "CheckGameVersion", "version": "2.2.1", "bootJsonSha256": "b7d45cb291a9282ac1a1000a34eb6b4c2a0c1a23350f5e6b11dee07510b73f75" },
+      { "runtimeOrder": 8, "name": "CheckDoLCompressorDictionaries", "version": "1.3.0", "bootJsonSha256": "111a793e285428d826e03ebcc0264708eeb8347b299eb6f2c7d2d9686c6b0f57" },
+      { "runtimeOrder": 9, "name": "TweeReplacerLinker", "version": "1.0.0", "bootJsonSha256": "3a964898f730d5b1691314a0f7232808e04155067daf4b99cb89a693038f1893" },
+      { "runtimeOrder": 10, "name": "TweeReplacer", "version": "1.7.0", "bootJsonSha256": "3151534cdd4d673da6c03305006c52fa80750489c363c1145150370103715a36" },
+      { "runtimeOrder": 11, "name": "I18nTweeReplacer", "version": "1.1.0", "bootJsonSha256": "c7407d97b2f68e5e81d032857fc9bcac16c3688e943c5a267a83df1692e5d22d" },
+      { "runtimeOrder": 12, "name": "I18nTweeList", "version": "1.0.0", "bootJsonSha256": "c224a03768cc5077d00ae665d2ddb853190826a7972ef4670a74ec044f812bb9" },
+      { "runtimeOrder": 13, "name": "I18nScriptList", "version": "1.0.0", "bootJsonSha256": "a88a7ca2feb3f40576df46cb4f16371472744ca8547b845fae3495dbe3fc797d" },
+      { "runtimeOrder": 14, "name": "ReplacePatcher", "version": "1.3.0", "bootJsonSha256": "cf3001148eca7cb186e694bacd25db8284fe5355b9a2d374eac4cf1dcc7b0f62" },
+      { "runtimeOrder": 15, "name": "TweePrefixPostfixAddon", "version": "1.0.1", "bootJsonSha256": "4f48c13ffd3576990f3d1c0e4ce68cc04e790dc59c30d7f7303ed39b43d43be0" },
+      { "runtimeOrder": 16, "name": "Diff3WayMerge", "version": "1.1.1", "bootJsonSha256": "fb686e41e00f76e3427f2fecc974a5217ed9a1e8a8c6b880b96e8812f12ce194" },
+      { "runtimeOrder": 17, "name": "DoLTimeWrapperAddon", "version": "1.2.0", "bootJsonSha256": "50f2547f7e1335f5cf1a0a6fc2a7cc31f0e4f386737c184c70d1da36bab73c77" },
+      { "runtimeOrder": 18, "name": "ModdedClothesAddon", "version": "1.6.3", "bootJsonSha256": "85dca1fb7dc02a2408200030d79363083939919523fb9b0ff0847f86286fde73" },
+      { "runtimeOrder": 19, "name": "ModdedHairAddon", "version": "1.0.2", "bootJsonSha256": "df6eda3688445d48edfdfdbabda64952c011f3e1d35fcec806b610bc7559887e" },
+      { "runtimeOrder": 20, "name": "ModdedFeatsAddon", "version": "1.1.1", "bootJsonSha256": "f6bb3ab3c437dfb95765ae27375213d420ea33af4d6fa365adc5681511bf9153" },
+      { "runtimeOrder": 21, "name": "SweetAlert2Mod", "version": "1.1.0", "bootJsonSha256": "2b9fe689adf77eafff7c6391bd62adc6330a08061980ef7808f6ac1342121fc7" },
+      { "runtimeOrder": 22, "name": "ModuleCssReplacer", "version": "1.0.1", "bootJsonSha256": "5ca3de8cee140906a1b5a6e94104bd6ab76ed9d82b524775c49912d527ba498f" },
+      { "runtimeOrder": 23, "name": "DoLLinkButtonFilter", "version": "1.1.0", "bootJsonSha256": "ddfbaa939003377c24d9567759e7a755558d1f2b28a5505fed92198c0d2d140c" },
+      { "runtimeOrder": 24, "name": "ModI18N", "version": "1.0.8a", "bootJsonSha256": "343e251cb3a9d9b324f9248bee15a70c876e36a722c68ecc64c505396daf68ea" },
+      { "runtimeOrder": 25, "name": "Cheat-Lyra", "version": "1.1.3", "bootJsonSha256": "af1e9cac8f38363549a1c48a4410a3692978318683e74095ccf00ee949add3f2" },
+      { "runtimeOrder": 26, "name": "CombatStatusDisplay-Lyra", "version": "1.0.1", "bootJsonSha256": "24e73cdbd49a29118f90895ced255dca4b699f4875f0247c3df0da6bf6430626" },
+      { "runtimeOrder": 27, "name": "Lyra", "version": "0.5.10.12-1.0.8a-0628-besc-hikari-ucb", "bootJsonSha256": "1581fb4266312ec075db8d2b33c425017f99741d25f33c698178e8c6826d037e" },
+      { "runtimeOrder": 28, "name": "maplebirch", "version": "4.1.14", "bootJsonSha256": "ddb95f2fd0e296638697b763f1b66f81f0296ce4491349ef80de37d5f157bc73" },
+      { "runtimeOrder": 29, "name": "cheat extended", "version": "1.22.1", "bootJsonSha256": "148fb6b4331cf4a77e1d105c3e4b50da0f3a305fe7be6b314c2526e4f68f56ed" },
+      { "runtimeOrder": 30, "name": "CE Runtime Baseline Capture", "version": "1.0.0", "bootJsonSha256": "41d1a94ee0a87243490d35f3085acd673e65170adb59fa9ee7e6f8adf58a526b" }
+    ]
+  },
+  "repeatability": {
+    "runs": [
+      { "capturedAt": "2026-08-17T08:51:13.484Z", "status": "ok" },
+      { "capturedAt": "2026-08-17T08:51:28.436Z", "status": "ok" }
+    ],
+    "stableFieldsCompared": 15,
+    "allStable": true
+  },
+  "consoleEvidence": {
+    "blockingFilters": [
+      "cheat extended",
+      "maplebirch",
+      "ModLoader",
+      "dependency",
+      "Unhandled",
+      "uncaught",
+      "Story initialization",
+      "Failed to load"
+    ],
+    "firstRunBlockingMatchCount": 0,
+    "secondRunBlockingMatchCount": 0,
+    "excludedByStaticAssetPolicy": "Missing unserved image assets caused weather drawImage errors; no dependency, CE, maplebirch, ModLoader, unhandled rejection, uncaught exception, or Story initialization match was present."
+  }
+}

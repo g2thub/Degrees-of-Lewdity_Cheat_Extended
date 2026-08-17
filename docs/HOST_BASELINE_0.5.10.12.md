@@ -167,14 +167,14 @@ cmp data/host/0.5.10.12-local-integrated-mods.json "$tmp_dir/local-host-mods.jso
 
 ### 3.1 浏览器加载后采集
 
-`tools/capture_runtime_story_fingerprint.js` 必须在精确宿主加载 maplebirch 与当前 CE、并触发 `:storyready` 后执行。它从 `window.modUtils` 记录实际 Mod 名称、版本和最终顺序，优先通过 SugarCube `Story.getAllRegular/getAllInit/getAllWidget` 枚举已加载 passage，并记录 `setup` 顶层 API 的类型/函数源码/对象键表面。只有宿主未暴露上述 Story API 时才退回 DOM；报告的 `story.enumerationSource` 会明确写为 `dom-fallback`，这种报告不得批准为正式基线。结果同时返回并写入 `window.CE_RUNTIME_STORY_FINGERPRINT`，供浏览器 E2E 保存为 JSON。
+`tools/capture_runtime_story_fingerprint.js` 必须在精确宿主加载 maplebirch 与当前 CE、并触发 `:storyready` 后执行。它从 `window.modUtils` 记录实际 Mod 名称、版本和最终顺序，优先通过 SugarCube `Story.getAllRegular/getAllInit/getAllWidget` 枚举已加载 passage，并记录 `setup` 顶层 API 的类型/函数源码/对象键表面。报告还以结构化 `browser` 对象记录 `navigator.userAgent`、platform、vendor、language 和可用的 User-Agent Client Hints，供测试报告解析浏览器版本；浏览器元数据不参与 Mod/Story 内容指纹。只有宿主未暴露上述 Story API 时才退回 DOM；报告的 `story.enumerationSource` 会明确写为 `dom-fallback`，这种报告不得批准为正式基线。结果同时返回并写入 `window.CE_RUNTIME_STORY_FINGERPRINT`，供浏览器 E2E 保存为 JSON。
 
 运行时基线验收必须保存并断言：
 
 1. `gameVersion`、ModLoader 版本和实际 Mod 顺序完整，maplebirch 与 CE 均存在且版本正确；
 2. 27 个内嵌项均出现在运行列表，缺失、重复、版本漂移或顺序变化均失败；
 3. `story.enumerationSource = sugarcube-story-api`，且 `story.passageCount`、`story.fingerprintSha256` 和 `setup.surfaceFingerprintSha256` 与批准基线一致；
-4. 测试报告另记 maplebirch ZIP SHA-256、CE commit/ZIP SHA-256、浏览器版本和加载日志中的错误；
+4. 最终 result envelope 的 `browser.userAgent` 与 `browser.platform` 非空，并保存 maplebirch ZIP SHA-256、CE commit/ZIP SHA-256 和加载日志中的错误；浏览器版本从结构化 browser 字段解析，不依赖控制台文本；
 5. 每个已发布剧情事件仍校验自己的来源指纹；全局指纹不能把一个失效事件误判为可用。
 
 ## 4. 证据边界与未确认事项

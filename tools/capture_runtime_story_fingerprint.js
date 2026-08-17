@@ -102,11 +102,27 @@
       bootJsonSha256: mod?.bootJson ? await sha256(stableJson(mod.bootJson)) : null,
     };
   }));
+  const navigatorInfo = window.navigator;
+  const userAgentData = navigatorInfo?.userAgentData;
   const report = {
     schemaVersion: 1,
     capturedAt: new Date().toISOString(),
     gameVersion: window.StartConfig?.version ?? null,
     modLoaderVersion: readModLoaderVersion(),
+    browser: {
+      userAgent: navigatorInfo?.userAgent ?? null,
+      platform: userAgentData?.platform ?? navigatorInfo?.platform ?? null,
+      vendor: navigatorInfo?.vendor ?? null,
+      language: navigatorInfo?.language ?? null,
+      userAgentData: userAgentData ? {
+        brands: Array.from(userAgentData.brands || [], brand => ({
+          brand: brand.brand,
+          version: brand.version,
+        })),
+        mobile: Boolean(userAgentData.mobile),
+        platform: userAgentData.platform ?? null,
+      } : null,
+    },
     mods,
     story: {
       enumerationSource: storyEnumeration.source,
@@ -120,6 +136,12 @@
       surface: setupSurface,
     },
   };
+  report.runtimeModSetAndOrderSha256 = await sha256(stableJson(report.mods.map(mod => ({
+    runtimeOrder: mod.runtimeOrder,
+    name: mod.name,
+    version: mod.version,
+    bootJsonSha256: mod.bootJsonSha256,
+  }))));
   report.runtimeInventorySha256 = await sha256(stableJson({
     gameVersion: report.gameVersion,
     modLoaderVersion: report.modLoaderVersion,
