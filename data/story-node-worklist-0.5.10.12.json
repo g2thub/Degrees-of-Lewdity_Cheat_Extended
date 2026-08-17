@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "0.5.10.12",
+  "seriesCatalog": "data/story-series-catalog-0.5.10.12.json",
+  "sourceType": "partition-review-worklist",
+  "nodes": [
+    {
+      "eventId": "dol-0.5.10.12:dance-studio:dancing-lesson",
+      "seriesKey": "dol-0.5.10.12:dance-studio-courses",
+      "title": "Dancing Lesson",
+      "titleZhCN": "舞蹈课程",
+      "category": "School, Work and Community Series",
+      "naturalSource": "Dance Studio",
+      "storyStart": "Dancing Lesson",
+      "triggerStrategy": "source-entry",
+      "sourceRefs": [
+        "official-source:loc-dance-studio",
+        "official-source:passage=Dance Studio",
+        "official-source:passage=Dancing Lesson"
+      ],
+      "partitionStatus": "partitioned",
+      "adaptationStatus": "source-adapted",
+      "verified": false,
+      "owner": "Sol",
+      "nextAction": "native time and clothing transaction E2E on exact host",
+      "blockers": [
+        "transactional-time-adapter-required",
+        "clothing-adapter-required",
+        "real-host-E2E-not-run"
+      ]
+    }
+  ]
+}

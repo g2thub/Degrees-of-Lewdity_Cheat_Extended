@@ -147,4 +147,12 @@ test('machine series inventory is present and remains separate from launchable n
   assert.equal(catalog.series.every(item => item.nodes.length === 0), true);
 });
 
+test('node partition worklist is explicit and does not imply verification', () => {
+  const candidate = path.join(ROOT, 'data', 'story-node-worklist-0.5.10.12.json');
+  assert.equal(fs.existsSync(candidate), true);
+  const worklist = JSON.parse(fs.readFileSync(candidate, 'utf8'));
+  assert.equal(worklist.sourceType, 'partition-review-worklist');
+  assert.equal(worklist.nodes.every(node => node.partitionStatus === 'partitioned' && node.verified === false), true);
+});
+
 module.exports = { collectManifestPaths, validateStoryRegistry, tweePassageNames };
