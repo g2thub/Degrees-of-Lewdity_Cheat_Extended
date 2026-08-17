@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "events": [
+    {
+      "eventId": "dol-0.5.10.12:dance-studio:dancing-lesson",
+      "title": "Dancing Lesson",
+      "titleZhCN": "舞蹈课程",
+      "gameVersion": "0.5.10.12",
+      "entryPassage": "Dance Studio",
+      "storyStart": "Dancing Lesson",
+      "riskLevel": "R1",
+      "adaptationStatus": "source-adapted",
+      "adapterKey": "CEStoryB1DancingLesson",
+      "requirements": [
+        { "id": "stress", "action": "set-below" },
+        { "id": "arousal-guard", "action": "set-below" },
+        { "id": "money", "action": "set-boundary" },
+        { "id": "exposure", "action": "unsupported" },
+        { "id": "opening-hours", "action": "unsupported" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const tab = require('../scripts/CE_StoryEventsTab.js');
+const b1 = require('../scripts/CE_StoryAdapter_B1_DancingLesson.js');
+
+const ROOT = path.resolve(__dirname, '..');
+
+class FakeElement {
+  constructor(tagName) {
+    this.tagName = tagName.toUpperCase();
+    this.className = '';
+    this.textContent = '';
+    this.children = [];
+    this.disabled = false;
+    this.onclick = null;
+    this.type = '';
+  }
+
+  appendChild(child) {
+    this.children.push(child);
+    return child;
+  }
+
+  set innerHTML(value) {
+    assert.equal(value, '');
+    this.children = [];
+  }
+}
+
+const document = { createElement: tagName => new FakeElement(tagName) };
+
+function descendants(node) {
+  return [node, ...node.children.flatMap(descendants)];
+}
+
+function dependencies(plan, probes = {}) {
+  const adapter = {
+    inspect() {
+      probes.inspections = (probes.inspections || 0) + 1;
+      return plan;
+    },
+    launch() {
+      probes.launches = (probes.launches || 0) + 1;
+      return { ok: true, source: 'adapter' };
+    },
+  };
+  return {
+    gameVersion: b1.GAME_VERSION,
+    adapterFor: definition => {
+      assert.equal(definition.adapterKey, 'CEStoryB1DancingLesson');
+      return adapter;
+    },
+  };
+}
+
+test('story registry is valid release data declared by the manifest', () => {
+  const boot = JSON.parse(fs.readFileSync(path.join(ROOT, 'boot.json'), 'utf8'));
+  const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'story-events.json'), 'utf8'));
+
+  assert.equal(boot.scriptFileList.includes('scripts/CE_StoryEventsTab.js'), true);
+  assert.equal(boot.additionFile.includes('story-events.json'), true);
+  assert.equal(registry.schemaVersion, 1);
+  assert.deepEqual(registry.events, tab.EVENT_DEFINITIONS);
+  assert.equal(new Set(registry.events.map(event => event.eventId)).size, registry.events.length);
+  for (const event of registry.events) {
+    for (const field of ['eventId', 'title', 'gameVersion', 'entryPassage', 'storyStart',
+      'riskLevel', 'adaptationStatus', 'adapterKey']) {
+      assert.equal(typeof event[field], 'string', `${event.eventId} requires ${field}`);
+      assert.notEqual(event[field].trim(), '', `${event.eventId} has empty ${field}`);
+    }
+    assert.equal(Array.isArray(event.requirements), true);
+  }
+});
+
+test('render keeps an unmet event visible and shows its blocking diagnostic', () => {
+  const target = new FakeElement('main');
+  const value = dependencies({
+    ok: false,
+    diagnostics: [{ requirementId: 'exposure', code: 'clothing-adapter-required' }],
+  });
+
+  assert.equal(tab.render(document, target, value), true);
+  const nodes = descendants(target);
+  const cards = nodes.filter(node => node.className.split(/\s+/).includes('CE-story-event'));
+  const buttons = nodes.filter(node => node.tagName === 'BUTTON');
+  const visibleText = nodes.map(node => node.textContent).filter(Boolean).join('\n');
+
+  assert.equal(cards.length, tab.EVENT_DEFINITIONS.length);
+  assert.equal(buttons.length, 1);
+  assert.equal(buttons[0].disabled, true);
+  assert.match(visibleText, /舞蹈课程 \/ Dancing Lesson/);
+  assert.match(visibleText, /exposure: 当前衣着的暴露度不满足入口要求/);
+});
+
+test('blocked launch leaves state and navigation untouched', () => {
+  const state = { money: 1199, stress: 1000, marker: { stage: 4 } };
+  const before = structuredClone(state);
+  const probes = { navigations: 0 };
+  const value = dependencies({
+    ok: false,
+    diagnostics: [{ requirementId: 'opening-hours', code: 'transactional-time-adapter-required' }],
+  }, probes);
+  value.navigate = () => { probes.navigations += 1; };
+
+  const result = tab.launchEvent(b1.EVENT_ID, value);
+  assert.equal(result.ok, false);
+  assert.equal(result.reason, 'conditions-unresolved');
+  assert.deepEqual(state, before);
+  assert.equal(probes.launches || 0, 0);
+  assert.equal(probes.navigations, 0);
+});
+
+test('satisfied launch delegates exclusively to adapter.launch', () => {
+  const probes = { navigations: 0 };
+  const value = dependencies({ ok: true, diagnostics: [], writes: [] }, probes);
+  value.navigate = () => { probes.navigations += 1; };
+
+  assert.deepEqual(tab.launchEvent(b1.EVENT_ID, value), { ok: true, source: 'adapter' });
+  assert.equal(probes.inspections, 1);
+  assert.equal(probes.launches, 1);
+  assert.equal(probes.navigations, 0);
+});
+
+test('host version mismatch disables UI without touching the adapter or state', () => {
+  const target = new FakeElement('main');
+  const state = { money: 1200, marker: { stage: 4 } };
+  const before = structuredClone(state);
+  const probes = {};
+  const value = dependencies({ ok: true, diagnostics: [] }, probes);
+  value.gameVersion = '0.5.10.13';
+
+  const listed = tab.inspectAll(value);
+  assert.equal(listed.length, tab.EVENT_DEFINITIONS.length);
+  assert.equal(listed[0].canLaunch, false);
+  assert.equal(listed[0].diagnostics[0].code, 'game-version-mismatch');
+  assert.equal(tab.render(document, target, value), true);
+  const button = descendants(target).find(node => node.tagName === 'BUTTON');
+  assert.equal(button.disabled, true);
+  assert.match(descendants(target).map(node => node.textContent).join('\n'),
+    /当前游戏版本与事件适配版本不一致/);
+  assert.equal(tab.launchEvent(b1.EVENT_ID, value).reason, 'conditions-unresolved');
+  assert.deepEqual(state, before);
+  assert.equal(probes.inspections || 0, 0);
+  assert.equal(probes.launches || 0, 0);
+});
