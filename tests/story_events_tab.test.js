@@ -95,6 +95,24 @@ test('render keeps an unmet event visible and shows its blocking diagnostic', ()
   assert.match(visibleText, /exposure: 当前衣着的暴露度不满足入口要求/);
 });
 
+test('render shows the minimum planned state changes before launch', () => {
+  const target = new FakeElement('main');
+  const value = dependencies({
+    ok: true,
+    diagnostics: [],
+    writes: [
+      { path: 'V.money', value: 1200 },
+      { path: 'V.stress', value: 999 },
+    ],
+  });
+
+  assert.equal(tab.render(document, target, value), true);
+  const visibleText = descendants(target).map(node => node.textContent).filter(Boolean).join('\n');
+  assert.match(visibleText, /准备修改/);
+  assert.match(visibleText, /V\.money -> 1200/);
+  assert.match(visibleText, /V\.stress -> 999/);
+});
+
 test('blocked launch leaves state and navigation untouched', () => {
   const state = { money: 1199, stress: 1000, marker: { stage: 4 } };
   const before = structuredClone(state);

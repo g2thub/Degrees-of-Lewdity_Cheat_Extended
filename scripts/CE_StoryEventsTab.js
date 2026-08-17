@@ -59,6 +59,13 @@
         return DIAGNOSTIC_LABELS[code] || diagnostic?.message || code;
     }
 
+    function writeText(write) {
+        if (!write || typeof write.path !== "string") return "";
+        let value;
+        try { value = JSON.stringify(write.value); } catch { value = String(write.value); }
+        return `${write.path} -> ${value}`;
+    }
+
     function gameVersionOf(dependencies) {
         return typeof dependencies?.gameVersion === "function"
             ? dependencies.gameVersion()
@@ -158,6 +165,17 @@
             card.appendChild(list);
         }
 
+        const writes = Array.isArray(item.plan?.writes) ? item.plan.writes : [];
+        const summary = element(document, "div", "CE-story-plan", "准备修改");
+        if (!writes.length) {
+            summary.appendChild(element(document, "span", "dol-desc", "无（当前条件已满足）"));
+        } else {
+            const list = element(document, "ul", "CE-story-writes");
+            for (const write of writes) list.appendChild(element(document, "li", "", writeText(write)));
+            summary.appendChild(list);
+        }
+        card.appendChild(summary);
+
         const button = element(document, "button", "dol-btn dol-gold-btn", "进入剧情");
         button.type = "button";
         button.disabled = !item.canLaunch;
@@ -212,6 +230,7 @@
         EVENT_DEFINITIONS,
         DIAGNOSTIC_LABELS,
         diagnosticText,
+        writeText,
         inspectEvent,
         inspectAll,
         launchEvent,
