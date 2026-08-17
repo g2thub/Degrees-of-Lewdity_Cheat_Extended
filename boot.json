@@ -37,7 +37,9 @@
     "scripts/CE_hostLocationCatalog.js",
     "scripts/CE_locationLabelsZhCN.js",
     "scripts/CE_fullMapTeleport.js",
-    "scripts/CE_StoryRuntime.js"
+    "scripts/CE_StoryRuntime.js",
+    "scripts/CE_StoryPlanner.js",
+    "scripts/CE_StoryAdapter_B1_DancingLesson.js"
   ],
   "tweeFileList": [
     "game/CEoverlayReplace.twee",   

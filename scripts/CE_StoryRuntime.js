@@ -154,8 +154,23 @@
             for (const item of [...(receipt || [])].reverse()) {
                 try {
                     const current = read(item.path);
-                    if (conditional && (!current.exists || !equalValue(current.value, item.appliedValue))) {
-                        conflicts.push(item.path);
+                    if (conditional) {
+                        const alreadyRestored = current.exists === item.existed
+                            && (!current.exists || equalValue(current.value, item.previousValue));
+                        if (alreadyRestored) continue;
+                        const stillApplied = item.provisional === true
+                            || (current.exists === item.appliedExists
+                                && (!current.exists || equalValue(current.value, item.appliedValue)));
+                        if (!stillApplied) {
+                            conflicts.push(item.path);
+                            continue;
+                        }
+                    }
+                    if (typeof item.restore === "function") {
+                        item.restore(
+                            { exists: item.existed, value: cloneValue(item.previousValue) },
+                            current
+                        );
                         continue;
                     }
                     const location = locate(roots, item.path);
@@ -183,6 +198,7 @@
                         path: write.path,
                         existed: current.exists,
                         previousValue: current.value,
+                        appliedExists: true,
                         appliedValue: cloneValue(appliedValue),
                     });
                     location.parent[location.key] = appliedValue;
@@ -215,6 +231,11 @@
         if (plan.onPassageStart != null && typeof plan.onPassageStart !== "function") {
             throw new Error("onPassageStart must be a function");
         }
+        if (plan.onEntryDisplay != null && typeof plan.onEntryDisplay !== "function") {
+            throw new Error("onEntryDisplay must be a function");
+        }
+        const triggerAllowedPaths = plan.triggerAllowedPaths || [];
+        validateWrites([], triggerAllowedPaths);
         if (plan.verify != null && typeof plan.verify !== "function") throw new Error("verify must be a function");
         const normalized = {
             eventId: plan.eventId,
@@ -222,12 +243,14 @@
             entryPassage: plan.entryPassage,
             storyStart: plan.storyStart,
             allowedPaths: Object.freeze([...plan.allowedPaths]),
+            triggerAllowedPaths: Object.freeze([...triggerAllowedPaths]),
             writes: Object.freeze(plan.writes.map(write => Object.freeze({
                 path: write.path,
                 value: freezeValue(cloneValue(write.value)),
             }))),
             assertions: Object.freeze((plan.assertions || []).map(normalizeAssertion)),
             onPassageStart: plan.onPassageStart || null,
+            onEntryDisplay: plan.onEntryDisplay || null,
             verify: plan.verify || null,
         };
         return Object.freeze(normalized);
@@ -282,12 +305,22 @@
         function finish(result, options = {}) {
             const transaction = pending;
             let rollback = null;
+            const compensationErrors = [];
+            if (transaction && options.rollback) {
+                for (const compensation of [...transaction.compensations].reverse()) {
+                    try {
+                        compensation();
+                    } catch (error) {
+                        compensationErrors.push(String(error?.message || error));
+                    }
+                }
+            }
             if (transaction && options.rollback && transaction.receipt.length) {
                 rollback = state.restore(transaction.receipt, { conditional: true });
             }
             const cleanupErrors = removeHooks(transaction);
             pending = null;
-            lastResult = freezeValue({ ...result, rollback, cleanupErrors });
+            lastResult = freezeValue({ ...result, rollback, compensationErrors, cleanupErrors });
             if (typeof env.log === "function") {
                 try {
                     env.log(lastResult);
@@ -303,6 +336,47 @@
                 phase,
                 passage,
                 read: state.read,
+                registerCompensation: handler => {
+                    if (typeof handler !== "function") throw new Error("compensation must be a function");
+                    transaction.compensations.push(handler);
+                },
+                applyTriggerAction: (paths, action, restorers = {}) => {
+                    if (phase !== ":passagedisplay" || passage !== transaction.plan.entryPassage) {
+                        throw new Error("trigger actions are only allowed during entry display");
+                    }
+                    if (typeof action !== "function") throw new Error("trigger action must be a function");
+                    const requested = Array.isArray(paths) ? paths : [];
+                    state.validateWrites(
+                        requested.map(path => ({ path, value: null })),
+                        transaction.plan.triggerAllowedPaths
+                    );
+                    const provisional = requested.map(path => {
+                        const before = state.read(path);
+                        return {
+                            path,
+                            existed: before.exists,
+                            previousValue: before.value,
+                            appliedExists: before.exists,
+                            appliedValue: before.value,
+                            provisional: true,
+                            restore: restorers[path],
+                        };
+                    });
+                    transaction.receipt.push(...provisional);
+                    const result = action();
+                    if (pending && pending.token === transaction.token) {
+                        for (const item of provisional) {
+                            const after = state.read(item.path);
+                            item.appliedExists = after.exists;
+                            item.appliedValue = after.value;
+                            item.provisional = false;
+                        }
+                        transaction.receipt = transaction.receipt.filter(item => !provisional.includes(item)
+                            || item.existed !== item.appliedExists
+                            || (item.existed && !equalValue(item.previousValue, item.appliedValue)));
+                    }
+                    return result;
+                },
             });
         }
 
@@ -352,8 +426,24 @@
                     return { ok: true, status: "started" };
                 }
                 if (phase === ":passagedisplay") {
+                    if (passage === transaction.plan.entryPassage
+                        && passage !== transaction.plan.storyStart
+                        && transaction.status === "started"
+                        && transaction.plan.onEntryDisplay) {
+                        transaction.status = "triggering";
+                        const result = transaction.plan.onEntryDisplay(context(transaction, phase, passage));
+                        if (result && typeof result.then === "function") {
+                            throw new Error("async lifecycle callbacks are not supported");
+                        }
+                        if (!passed(result)) {
+                            return finish({ ok: false, reason: "entry-display-trigger-rejected" }, { rollback: true });
+                        }
+                        if (!pending || pending.token !== transaction.token) return lastResult;
+                        transaction.status = "triggered";
+                        return { ok: true, status: "triggered" };
+                    }
                     if (passage !== transaction.plan.storyStart
-                        || !["prepared", "started"].includes(transaction.status)) {
+                        || !["prepared", "started", "triggering", "triggered"].includes(transaction.status)) {
                         return { ok: true, status: "ignored" };
                     }
                     if (transaction.plan.verify) {
@@ -416,6 +506,7 @@
                 plan,
                 status: "pending-navigation",
                 receipt: [],
+                compensations: [],
                 handlers: null,
             };
             pending = transaction;

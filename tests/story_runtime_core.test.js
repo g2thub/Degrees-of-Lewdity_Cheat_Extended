@@ -198,3 +198,47 @@ test('rollback continues after one restore setter fails and reports diagnostics'
   assert.equal(value.runtime.getPending(), null);
   assert.equal(value.handlers.size, 0);
 });
+
+test('entry display callback can synchronously navigate and commit the target', () => {
+  const value = fixture();
+  value.plan.onEntryDisplay = () => {
+    value.emit(':passageinit', 'Start');
+    value.emit(':passagestart', 'Start');
+    value.emit(':passagedisplay', 'Start');
+    return true;
+  };
+  value.runtime.begin(value.plan);
+  value.emit(':passageinit', 'Entry');
+  value.emit(':passagestart', 'Entry');
+
+  const result = value.emit(':passagedisplay', 'Entry');
+
+  assert.equal(result.status, 'committed');
+  assert.equal(value.runtime.getPending(), null);
+  assert.equal(value.handlers.size, 0);
+});
+
+test('trigger restorer failures are diagnosed while ordinary receipt rollback continues', () => {
+  const value = fixture();
+  value.plan.triggerAllowedPaths = ['V.money'];
+  value.plan.onEntryDisplay = context => context.applyTriggerAction(
+    ['V.money'],
+    () => { value.V.money = 80; },
+    { 'V.money': () => { throw new Error('money API rollback failed'); } }
+  );
+  value.runtime.begin(value.plan);
+  value.emit(':passageinit', 'Entry');
+  value.emit(':passagestart', 'Entry');
+  value.emit(':passagedisplay', 'Entry');
+
+  const result = value.runtime.cancel('forced-trigger-rollback');
+
+  assert.equal(result.rollback.ok, false);
+  assert.deepEqual(result.rollback.errors, [
+    { path: 'V.money', error: 'money API rollback failed' },
+  ]);
+  assert.deepEqual(result.rollback.conflicts, ['V.money']);
+  assert.equal(value.V.nested.stage, 2);
+  assert.equal(Object.hasOwn(value.T, 'phase'), false);
+  assert.equal(value.runtime.getPending(), null);
+});
