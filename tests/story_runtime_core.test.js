@@ -190,6 +190,22 @@ test('a completed transaction clears its watchdog before it can fire', () => {
   assert.equal(value.V.money, 120);
 });
 
+test('pre-navigation compensation runs when navigation fails', () => {
+  const value = fixture({ play: () => { throw new Error('navigation failed'); } });
+  let applied = 0;
+  let compensated = 0;
+  value.plan.beforeNavigation = context => {
+    applied += 1;
+    context.registerCompensation(() => { compensated += 1; });
+    return true;
+  };
+  const result = value.runtime.begin(value.plan);
+  assert.equal(result.reason, 'navigation-error');
+  assert.equal(applied, 1);
+  assert.equal(compensated, 1);
+  assert.equal(value.runtime.getPending(), null);
+});
+
 test('no-op writes are omitted from rollback receipt', () => {
   const value = fixture();
   value.plan.writes = [{ path: 'V.money', value: 100 }];

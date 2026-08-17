@@ -206,6 +206,16 @@
             triggerAllowedPaths: [...TRIGGER_PATHS],
             writes: planned.writes.map(({ path, value }) => ({ path, value })),
             assertions: conditionAssertions(adapter),
+            beforeNavigation: context => {
+                if (!planned.timeTransaction?.changed) return true;
+                const transaction = planned.timeTransaction;
+                if (typeof transaction.apply !== "function" || typeof transaction.compensate !== "function") {
+                    throw new Error("B1 time transaction is not reversible");
+                }
+                transaction.apply();
+                context.registerCompensation(transaction.compensate);
+                return true;
+            },
             onEntryDisplay: context => planned.triggerStrategy === "custom-source-equivalent"
                 ? runCustomBootstrap(adapter, context)
                 : runSourceLink(adapter, context),
@@ -218,6 +228,13 @@
             getV: () => root.State?.variables || root.V,
             openingHours: () => root.Time?.openingHours?.() === true,
             time: () => ({ hour: root.Time?.hour, minute: root.Time?.minute }),
+            timeTransaction: () => {
+                const api = root.setup?.CEStoryTimeAdapter;
+                if (!api || typeof api.createTransaction !== "function") {
+                    return { ok: false, diagnostics: [{ code: "native-time-adapter-unavailable" }] };
+                }
+                return api.createTransaction(api.browserHost(root));
+            },
             chargeMoney: (amount, source) => {
                 if (typeof root.money !== "function") throw new Error("host money API is unavailable");
                 root.money(amount, source);
@@ -263,7 +280,15 @@
         if (!adapter || !runtime || typeof runtime.begin !== "function") {
             return { ok: false, reason: "runtime-adapter-unavailable" };
         }
-        const planned = plan(capture(adapter), { planner: options.planner });
+        let planned = plan(capture(adapter), { planner: options.planner });
+        const timeDiagnostic = planned.diagnostics?.find(item => item.requirementId === "opening-hours");
+        if (!planned.ok && timeDiagnostic?.code === "transactional-time-adapter-required"
+            && typeof adapter.timeTransaction === "function") {
+            const timeTransaction = adapter.timeTransaction();
+            if (!timeTransaction?.ok) return { ok: false, reason: "conditions-unresolved", plan: planned, timeTransaction };
+            const remaining = planned.diagnostics.filter(item => item !== timeDiagnostic);
+            if (!remaining.length) planned = { ...planned, ok: true, diagnostics: [], timeTransaction };
+        }
         if (!planned.ok) return { ok: false, reason: "conditions-unresolved", plan: planned };
         return runtime.begin(runtimePlan(planned, adapter));
     }

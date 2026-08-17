@@ -234,6 +234,9 @@
         if (plan.onEntryDisplay != null && typeof plan.onEntryDisplay !== "function") {
             throw new Error("onEntryDisplay must be a function");
         }
+        if (plan.beforeNavigation != null && typeof plan.beforeNavigation !== "function") {
+            throw new Error("beforeNavigation must be a function");
+        }
         const triggerAllowedPaths = plan.triggerAllowedPaths || [];
         validateWrites([], triggerAllowedPaths);
         if (plan.timeoutMs != null && (!Number.isInteger(plan.timeoutMs) || plan.timeoutMs < 0)) {
@@ -254,6 +257,7 @@
             assertions: Object.freeze((plan.assertions || []).map(normalizeAssertion)),
             onPassageStart: plan.onPassageStart || null,
             onEntryDisplay: plan.onEntryDisplay || null,
+            beforeNavigation: plan.beforeNavigation || null,
             verify: plan.verify || null,
             timeoutMs: plan.timeoutMs == null ? null : plan.timeoutMs,
         };
@@ -542,6 +546,11 @@
             try {
                 installHooks(transaction);
                 installWatchdog(transaction);
+                if (transaction.plan.beforeNavigation) {
+                    const result = transaction.plan.beforeNavigation(context(transaction, "before-navigation", null));
+                    if (result && typeof result.then === "function") throw new Error("async navigation callbacks are not supported");
+                    if (!passed(result)) return finish({ ok: false, reason: "pre-navigation-rejected" }, { rollback: true });
+                }
                 if (typeof env.play !== "function") throw new Error("navigation adapter is unavailable");
                 env.play(plan.entryPassage);
                 return { ok: true, token: transaction.token };
