@@ -51,11 +51,11 @@
       "slotId": "B1",
       "group": "environment",
       "selectionIntent": "有源码证据的时间、天气、季节或环境派生状态代表项",
-      "status": "unassigned",
-      "candidateKey": null,
-      "eventId": null,
-      "owner": null,
-      "notes": "p0-001 已提名 Dancing Lesson；候选尚未规范化进入主 ledger，暂不占用席位。"
+      "status": "proposed",
+      "candidateKey": "d6b1e6ac8ba2:passage:5620",
+      "eventId": "dol-0.5.10.12:dance-studio:dancing-lesson",
+      "owner": "product-analysis",
+      "notes": "p0-001 提名已规范化；等待第二名审核员复核完整条件、入口副作用和运行时依赖后才能 assigned。"
     },
     {
       "slotId": "B2",
@@ -458,6 +458,107 @@
       "slotId": null,
       "lastReviewed": null,
       "notes": "首批种子仅按 ending tag 机械入队，不表示已纳入剧情分母。"
+    },
+    {
+      "candidateKey": "d6b1e6ac8ba2:passage:5620",
+      "displaySeed": "Dancing Lesson",
+      "sourceEntities": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:5615",
+          "entityType": "passage",
+          "passageTitle": "Dance Studio",
+          "passagePid": "5615",
+          "passageSha256": "0a5c9194158a7ea23a7079bdb3727f0e2106f7e98480eed364889b6797d5cc35",
+          "symbol": null
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:5620",
+          "entityType": "passage",
+          "passageTitle": "Dancing Lesson",
+          "passagePid": "5620",
+          "passageSha256": "560663b929656416010eb9dbdec6df7b337b026e61ddfc4ed37c397d381fd71d",
+          "symbol": null
+        }
+      ],
+      "sourceEvidence": [
+        {
+          "kind": "internal-link",
+          "sourceEntityKey": "d6b1e6ac8ba2:passage:5615",
+          "target": "Dancing Lesson",
+          "origin": "extractor.passages[pid=5615].candidate_clues",
+          "verified": true,
+          "note": "精确宿主中的 Dance Studio passage 静态链接到 Dancing Lesson。"
+        },
+        {
+          "kind": "passage-metadata",
+          "sourceEntityKey": "d6b1e6ac8ba2:passage:5620",
+          "target": null,
+          "origin": "source-entity-queue.json[key=d6b1e6ac8ba2:passage:5620].source",
+          "verified": true,
+          "note": "PID、标题和 passage SHA-256 已与 0.5.10.12 宿主队列核对。"
+        },
+        {
+          "kind": "manual-source-trace",
+          "sourceEntityKey": "d6b1e6ac8ba2:passage:5615",
+          "target": "Dancing Lesson",
+          "origin": "game/overworld-town/loc-dance-studio/main.twee:3-53,167-181",
+          "verified": true,
+          "note": "Dance Studio 先写 outside/location/eventskip、_store_location、_earSlimeEnableDancewear 并调用 effects；满压力会 passout，满兴奋会调用 orgasmLocation。课程入口要求 openingHours、exposed<1、money>=1200；高 danceskill 且已完成 intro、尚未收到 job offer 时目标会改为 Dancing Lesson Job Intro，否则链接设置 phase=0、扣除 1200、重置 stage=0 后进入 Dancing Lesson。"
+        }
+      ],
+      "catalogHandoff": {
+        "naturalSource": "Dance Studio",
+        "storyStart": "Dancing Lesson",
+        "sourceRefs": [
+          "game/overworld-town/loc-dance-studio/main.twee:3",
+          "game/overworld-town/loc-dance-studio/main.twee:53",
+          "game/overworld-town/loc-dance-studio/main.twee:167"
+        ],
+        "triggerStrategy": "source-entry",
+        "entryEvidence": "Dance Studio first writes outside=0, location=dance_studio, eventskip=0, _store_location=dance_studio and _earSlimeEnableDancewear=true, then calls effects. stress>=stressmax diverts to passoutshop; arousal>=arousalmax invokes orgasmLocation. Inside openingHours() and exposed<1, money>=1200 exposes a lesson link. danceskill>=800 with danceStudio.intro and without danceStudio.jobOffered changes the target to Dancing Lesson Job Intro; otherwise the Dancing Lesson link applies phase=0, money -1200 and danceStudio.stage=0 before navigation.",
+        "dependencies": [
+          "Time.openingHours()",
+          "$stress and $stressmax",
+          "$arousal and $arousalmax",
+          "$exposed",
+          "$money",
+          "$danceskill",
+          "$phase",
+          "$danceStudio.intro",
+          "$danceStudio.jobOffered",
+          "$danceStudio.stage",
+          "$outside",
+          "$location",
+          "$eventskip",
+          "_store_location",
+          "_earSlimeEnableDancewear",
+          "money widget",
+          "effects, passoutshop and orgasmLocation widgets",
+          "storeon, outfitChecks and Dance Studio rendering widgets",
+          "pass and Dancing Lesson lifecycle widgets"
+        ]
+      },
+      "disposition": "included",
+      "reviewStage": "evidence-reviewed",
+      "eventId": "dol-0.5.10.12:dance-studio:dancing-lesson",
+      "mergedInto": null,
+      "exclusion": null,
+      "owner": "product-analysis",
+      "blockers": [
+        {
+          "code": "other",
+          "detail": "入口条件及分流源码已定位，但 typed requirements、remedies、allowedPaths 与风险尚未建立或批准。",
+          "nextAction": "建立 typed condition 合同，逐项证明读取路径、边界值和允许修改范围；在此之前不得进入 condition-planned。"
+        },
+        {
+          "code": "runtime-only-dependency",
+          "detail": "自然来源先写 outside/location/eventskip 与两个临时变量，并调用 effects/storeon/outfitChecks 等 widget，可能触发 passoutshop/orgasmLocation；课程链接再扣款并初始化 phase/stage，剧情开头继续调用 pass/effects 等运行时 widget。尚未在真实存档中验证等价 source-entry。",
+          "nextAction": "使用匿名真实宿主存档验证入口副作用、生命周期和落点，并由第二名审核员复核后再考虑 assigned。"
+        }
+      ],
+      "slotId": "B1",
+      "lastReviewed": "2026-08-17",
+      "notes": "仅完成 B1 证据规范化与 proposed 提名；未批准 requirements、remedies、allowedPaths、触发器或用户可点击状态。"
     }
   ]
 }
