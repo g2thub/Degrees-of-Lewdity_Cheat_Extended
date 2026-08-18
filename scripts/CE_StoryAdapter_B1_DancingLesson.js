@@ -207,13 +207,17 @@
             writes: planned.writes.map(({ path, value }) => ({ path, value })),
             assertions: conditionAssertions(adapter),
             beforeNavigation: context => {
-                if (!planned.timeTransaction?.changed) return true;
-                const transaction = planned.timeTransaction;
-                if (typeof transaction.apply !== "function" || typeof transaction.compensate !== "function") {
-                    throw new Error("B1 time transaction is not reversible");
+                for (const [label, transaction] of [
+                    ["time", planned.timeTransaction],
+                    ["clothing", planned.clothingTransaction],
+                ]) {
+                    if (!transaction?.changed) continue;
+                    if (typeof transaction.apply !== "function" || typeof transaction.compensate !== "function") {
+                        throw new Error(`B1 ${label} transaction is not reversible`);
+                    }
+                    transaction.apply();
+                    context.registerCompensation(transaction.compensate);
                 }
-                transaction.apply();
-                context.registerCompensation(transaction.compensate);
                 return true;
             },
             onEntryDisplay: context => planned.triggerStrategy === "custom-source-equivalent"
@@ -232,6 +236,13 @@
                 const api = root.setup?.CEStoryTimeAdapter;
                 if (!api || typeof api.createTransaction !== "function") {
                     return { ok: false, diagnostics: [{ code: "native-time-adapter-unavailable" }] };
+                }
+                return api.createTransaction(api.browserHost(root));
+            },
+            clothingTransaction: () => {
+                const api = root.setup?.CEStoryClothingAdapter;
+                if (!api || typeof api.createTransaction !== "function") {
+                    return { ok: false, diagnostics: [{ code: "native-clothing-adapter-unavailable" }] };
                 }
                 return api.createTransaction(api.browserHost(root));
             },
@@ -274,21 +285,55 @@
         };
     }
 
+    function resolvePlan(state, options = {}) {
+        let result = plan(state, { planner: options.planner });
+        const resolve = (requirementId, expectedCode, method, property) => {
+            const diagnostic = result.diagnostics?.find(item =>
+                item.requirementId === requirementId && item.code === expectedCode);
+            if (!diagnostic || typeof method !== "function") return;
+            const transaction = method();
+            if (!transaction?.ok) {
+                const nativeDiagnostics = Array.isArray(transaction?.diagnostics)
+                    ? transaction.diagnostics.map(item => ({ requirementId, ...item }))
+                    : [{
+                        requirementId,
+                        code: property === "timeTransaction"
+                            ? "native-time-adapter-unavailable"
+                            : "native-clothing-adapter-unavailable",
+                    }];
+                result = {
+                    ...result,
+                    diagnostics: result.diagnostics.flatMap(item => item === diagnostic ? nativeDiagnostics : [item]),
+                };
+                return;
+            }
+            result = {
+                ...result,
+                diagnostics: result.diagnostics.filter(item => item !== diagnostic),
+                [property]: transaction,
+            };
+        };
+        resolve("opening-hours", "transactional-time-adapter-required",
+            options.timeTransaction, "timeTransaction");
+        resolve("exposure", "clothing-adapter-required",
+            options.clothingTransaction, "clothingTransaction");
+        return {
+            ...result,
+            ok: result.diagnostics.length === 0,
+        };
+    }
+
     function launch(options) {
         const adapter = options.adapter;
         const runtime = options.runtime;
         if (!adapter || !runtime || typeof runtime.begin !== "function") {
             return { ok: false, reason: "runtime-adapter-unavailable" };
         }
-        let planned = plan(capture(adapter), { planner: options.planner });
-        const timeDiagnostic = planned.diagnostics?.find(item => item.requirementId === "opening-hours");
-        if (!planned.ok && timeDiagnostic?.code === "transactional-time-adapter-required"
-            && typeof adapter.timeTransaction === "function") {
-            const timeTransaction = adapter.timeTransaction();
-            if (!timeTransaction?.ok) return { ok: false, reason: "conditions-unresolved", plan: planned, timeTransaction };
-            const remaining = planned.diagnostics.filter(item => item !== timeDiagnostic);
-            if (!remaining.length) planned = { ...planned, ok: true, diagnostics: [], timeTransaction };
-        }
+        const planned = resolvePlan(capture(adapter), {
+            planner: options.planner,
+            timeTransaction: typeof adapter.timeTransaction === "function" ? () => adapter.timeTransaction() : null,
+            clothingTransaction: typeof adapter.clothingTransaction === "function" ? () => adapter.clothingTransaction() : null,
+        });
         if (!planned.ok) return { ok: false, reason: "conditions-unresolved", plan: planned };
         return runtime.begin(runtimePlan(planned, adapter));
     }
@@ -296,7 +341,11 @@
     function createBrowserFacade(root) {
         const adapter = browserAdapter(root);
         return Object.freeze({
-            inspect: () => plan(capture(adapter), { planner: root.setup?.CEStoryPlanner }),
+            inspect: () => resolvePlan(capture(adapter), {
+                planner: root.setup?.CEStoryPlanner,
+                timeTransaction: () => adapter.timeTransaction(),
+                clothingTransaction: () => adapter.clothingTransaction(),
+            }),
             launch: () => launch({ runtime: root.setup?.CEStoryRuntime, adapter, planner: root.setup?.CEStoryPlanner }),
         });
     }
@@ -322,6 +371,7 @@
         runtimePlan,
         browserAdapter,
         capture,
+        resolvePlan,
         launch,
         createBrowserFacade,
     };

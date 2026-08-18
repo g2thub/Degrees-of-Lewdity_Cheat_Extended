@@ -1,0 +1,915 @@
+{
+  "batches": [
+    {
+      "batchId": "G0-01",
+      "boundaryReviewer": "Sol",
+      "nextAction": "build source packet, trace natural source, and review series boundary",
+      "packetId": "story-source-packet-0.5.10.12-G0-01",
+      "packetOwner": "Luna",
+      "series": [
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity",
+          "title": "Avery / mansion, office, party, skyscraper and captivity"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:doren-apartment-and-relationship",
+          "title": "Doren apartment and relationship"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:eden-cabin-and-gifts",
+          "title": "Eden cabin and gifts"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm",
+          "title": "Kylar stalking, abduction, manor and Stockholm"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:leighton-relationship-and-abuse",
+          "title": "Leighton relationship and abuse"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:robin-core-relationship-and-orphanage",
+          "title": "Robin core relationship and orphanage"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:robin-school-study-and-projects",
+          "title": "Robin school, study and projects"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:robin-walks-lemonade-and-local-outings",
+          "title": "Robin walks, lemonade and local outings"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:robin-forest-lake-and-hunting-encounters",
+          "title": "Robin forest, lake and hunting encounters"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:robin-amusement-park-and-cinema",
+          "title": "Robin amusement park and cinema"
+        }
+      ],
+      "sourceEntityScope": "pending queue; entity-to-series linkage is unresolved until semantic review",
+      "status": "queued"
+    },
+    {
+      "batchId": "G0-02",
+      "boundaryReviewer": "Sol",
+      "nextAction": "build source packet, trace natural source, and review series boundary",
+      "packetId": "story-source-packet-0.5.10.12-G0-02",
+      "packetOwner": "Luna",
+      "series": [
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:robin-bath-bedroom-and-intimacy",
+          "title": "Robin bath, bedroom and intimacy"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:robin-trauma-pillory-dungeon-and-rescue",
+          "title": "Robin trauma, pillory, dungeon and rescue"
+        },
+        {
+          "catalogStatus": "candidate",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:robin-pregnancy-and-child-related-scenes",
+          "title": "Robin pregnancy and child-related scenes"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:sam-relationship-and-park-scenes",
+          "title": "Sam relationship and park scenes"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:sydney-adult-shop-relationship",
+          "title": "Sydney adult-shop relationship"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:sydney-temple-purity-route",
+          "title": "Sydney temple purity route"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:sydney-temple-corruption-route",
+          "title": "Sydney temple corruption route"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:sydney-walks-shopping-and-beach-dates",
+          "title": "Sydney walks, shopping and beach dates"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:sydney-library-school-and-leighton-incidents",
+          "title": "Sydney library, school and Leighton incidents"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:sydney-gifts-romance-and-sexual-branches",
+          "title": "Sydney gifts, romance and sexual branches"
+        }
+      ],
+      "sourceEntityScope": "pending queue; entity-to-series linkage is unresolved until semantic review",
+      "status": "queued"
+    },
+    {
+      "batchId": "G0-03",
+      "boundaryReviewer": "Sol",
+      "nextAction": "build source packet, trace natural source, and review series boundary",
+      "packetId": "story-source-packet-0.5.10.12-G0-03",
+      "packetOwner": "Luna",
+      "series": [
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:whitney-school-street-and-home-relationship",
+          "title": "Whitney school, street and home relationship"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:whitney-park-gifts-and-seasonal-scenes",
+          "title": "Whitney park, gifts and seasonal scenes"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:wren-underground-and-prison-route",
+          "title": "Wren underground and prison route"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:bailey-temple-and-school-route",
+          "title": "Bailey temple and school route"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:river-soup-kitchen-and-maths-project",
+          "title": "River soup-kitchen and maths project"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:gwylan-forest-shop-and-ritual-route",
+          "title": "Gwylan forest-shop and ritual route"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:olive-school-route",
+          "title": "Olive school route"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:scarlet-school-route",
+          "title": "Scarlet school route"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:school-daily-classes-english",
+          "title": "School daily classes: English"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:school-daily-classes-history",
+          "title": "School daily classes: History"
+        }
+      ],
+      "sourceEntityScope": "pending queue; entity-to-series linkage is unresolved until semantic review",
+      "status": "queued"
+    },
+    {
+      "batchId": "G0-04",
+      "boundaryReviewer": "Sol",
+      "nextAction": "build source packet, trace natural source, and review series boundary",
+      "packetId": "story-source-packet-0.5.10.12-G0-04",
+      "packetOwner": "Luna",
+      "series": [
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:school-daily-classes-maths",
+          "title": "School daily classes: Maths"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:school-daily-classes-science",
+          "title": "School daily classes: Science"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:school-daily-classes-swimming",
+          "title": "School daily classes: Swimming"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:school-daily-classes-housekeeping",
+          "title": "School daily classes: Housekeeping"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:school-exams-and-inspections",
+          "title": "School exams and inspections"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:school-english-play",
+          "title": "School English play"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:school-science-and-maths-projects",
+          "title": "School science and maths projects"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:school-detention-and-special-nights",
+          "title": "School detention and special nights"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:school-infirmary-and-changing-room-events",
+          "title": "School infirmary and changing-room events"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:school-library-and-toilets-encounters",
+          "title": "School library and toilets encounters"
+        }
+      ],
+      "sourceEntityScope": "pending queue; entity-to-series linkage is unresolved until semantic review",
+      "status": "queued"
+    },
+    {
+      "batchId": "G0-05",
+      "boundaryReviewer": "Sol",
+      "nextAction": "build source packet, trace natural source, and review series boundary",
+      "packetId": "story-source-packet-0.5.10.12-G0-05",
+      "packetOwner": "Luna",
+      "series": [
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:dance-studio-courses",
+          "title": "Dance Studio courses"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:market-stall-work-and-rent",
+          "title": "Market stall work and rent"
+        },
+        {
+          "catalogStatus": "candidate",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:farmers-centre-and-local-work",
+          "title": "Farmers Centre and local work"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:farm-house-gifts-and-woodland-work",
+          "title": "Farm house, gifts and woodland work"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:livestock-jobs-and-barn-field-scenes",
+          "title": "Livestock jobs and barn/field scenes"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:police-community-arrest-and-pillory",
+          "title": "Police community, arrest and pillory"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:hospital-appointments-rescue-and-treatment",
+          "title": "Hospital appointments, rescue and treatment"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:prison-entry-daily-life-and-escape",
+          "title": "Prison entry, daily life and escape"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:orphanage-daily-life-and-events",
+          "title": "Orphanage daily life and events"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:rent-home-garden-and-household-events",
+          "title": "Rent, home garden and household events"
+        }
+      ],
+      "sourceEntityScope": "pending queue; entity-to-series linkage is unresolved until semantic review",
+      "status": "queued"
+    },
+    {
+      "batchId": "G0-06",
+      "boundaryReviewer": "Sol",
+      "nextAction": "build source packet, trace natural source, and review series boundary",
+      "packetId": "story-source-packet-0.5.10.12-G0-06",
+      "packetOwner": "Luna",
+      "series": [
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:adult-shop-opening-work-and-backroom",
+          "title": "Adult Shop opening, work and backroom"
+        },
+        {
+          "catalogStatus": "candidate",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:clothing-shop-and-forest-shop",
+          "title": "Clothing Shop and Forest Shop"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:brothel-work-and-encounters",
+          "title": "Brothel work and encounters"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:strip-club-work-and-performances",
+          "title": "Strip Club work and performances"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:cafe-work-and-chef-route",
+          "title": "Cafe work and chef route"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:pub-and-social-scenes",
+          "title": "Pub and social scenes"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:arcade-and-amusement-encounters",
+          "title": "Arcade and amusement encounters"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:beach-tanning-swimming-and-balloon-events",
+          "title": "Beach, tanning, swimming and balloon events"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:docks-and-sea-activities",
+          "title": "Docks and sea activities"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:photography-and-fame-events",
+          "title": "Photography and fame events"
+        }
+      ],
+      "sourceEntityScope": "pending queue; entity-to-series linkage is unresolved until semantic review",
+      "status": "queued"
+    },
+    {
+      "batchId": "G0-07",
+      "boundaryReviewer": "Sol",
+      "nextAction": "build source packet, trace natural source, and review series boundary",
+      "packetId": "story-source-packet-0.5.10.12-G0-07",
+      "packetOwner": "Luna",
+      "series": [
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:museum-antiques-bdsm-and-painting-events",
+          "title": "Museum antiques, BDSM and painting events"
+        },
+        {
+          "catalogStatus": "candidate",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:town-streets-alleys-and-scavenging-encounters",
+          "title": "Town streets, alleys and scavenging encounters"
+        },
+        {
+          "catalogStatus": "candidate",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:flats-danube-domus-homes-and-neighbourhood-events",
+          "title": "Flats, Danube/Domus homes and neighbourhood events"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:pound-and-animal-related-rescue-encounters",
+          "title": "Pound and animal-related rescue/encounters"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:monster-tower",
+          "title": "Monster Tower"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:forest-exploration-and-random-encounters",
+          "title": "Forest exploration and random encounters"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:wolf-pack-hunts-and-attacks",
+          "title": "Wolf pack hunts and attacks"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:lake-and-ivory-route",
+          "title": "Lake and Ivory route"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:forest-shop-and-gwylan-rituals",
+          "title": "Forest Shop and Gwylan rituals"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:tentacle-world-and-tentacle-encounters",
+          "title": "Tentacle world and tentacle encounters"
+        }
+      ],
+      "sourceEntityScope": "pending queue; entity-to-series linkage is unresolved until semantic review",
+      "status": "queued"
+    },
+    {
+      "batchId": "G0-08",
+      "boundaryReviewer": "Sol",
+      "nextAction": "build source packet, trace natural source, and review series boundary",
+      "packetId": "story-source-packet-0.5.10.12-G0-08",
+      "packetOwner": "Luna",
+      "series": [
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:asylum-and-asylum-cell-route",
+          "title": "Asylum and asylum-cell route"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:churchyard-and-cemetery-scenes",
+          "title": "Churchyard and cemetery scenes"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:bog-and-moor-events",
+          "title": "Bog and moor events"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:bird-tower-and-bird-events",
+          "title": "Bird Tower and bird events"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:estate-and-manor-events",
+          "title": "Estate and manor events"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:riding-and-horse-events",
+          "title": "Riding and horse events"
+        },
+        {
+          "catalogStatus": "candidate",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:maze-and-special-plains-encounters",
+          "title": "Maze and special plains encounters"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:island-arrival-exploration-and-return-voyage",
+          "title": "Island arrival, exploration and return voyage"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:island-construction-shelter-and-raft",
+          "title": "Island construction, shelter and raft"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:island-survival-hunger-sleep-and-defeat",
+          "title": "Island survival: hunger, sleep and defeat"
+        }
+      ],
+      "sourceEntityScope": "pending queue; entity-to-series linkage is unresolved until semantic review",
+      "status": "queued"
+    },
+    {
+      "batchId": "G0-09",
+      "boundaryReviewer": "Sol",
+      "nextAction": "build source packet, trace natural source, and review series boundary",
+      "packetId": "story-source-packet-0.5.10.12-G0-09",
+      "packetOwner": "Luna",
+      "series": [
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:island-resource-gathering-and-crafting-events",
+          "title": "Island resource gathering and crafting events"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:island-animal-plant-and-hunting-encounters",
+          "title": "Island animal, plant and hunting encounters"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:island-rune-submission-and-supernatural-encounters",
+          "title": "Island rune, submission and supernatural encounters"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:islander-contact-captivity-and-return",
+          "title": "Islander contact, captivity and return"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:pirate-arrival-and-ship-introduction",
+          "title": "Pirate arrival and ship introduction"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:pirate-daily-activities-and-socialisation",
+          "title": "Pirate daily activities and socialisation"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:pirate-work-rope-and-deck-encounters",
+          "title": "Pirate work, rope and deck encounters"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:pirate-punishments-and-coercive-routes",
+          "title": "Pirate punishments and coercive routes"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:pirate-attacks-fights-and-captivity",
+          "title": "Pirate attacks, fights and captivity"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:pirate-return-escape-and-ending-routes",
+          "title": "Pirate return, escape and ending routes"
+        }
+      ],
+      "sourceEntityScope": "pending queue; entity-to-series linkage is unresolved until semantic review",
+      "status": "queued"
+    },
+    {
+      "batchId": "G0-10",
+      "boundaryReviewer": "Sol",
+      "nextAction": "build source packet, trace natural source, and review series boundary",
+      "packetId": "story-source-packet-0.5.10.12-G0-10",
+      "packetOwner": "Luna",
+      "series": [
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers",
+          "title": "Underground entry, caves, mines and sewers"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:smuggler-route",
+          "title": "Smuggler route"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:underground-robin-encounters",
+          "title": "Underground Robin encounters"
+        },
+        {
+          "catalogStatus": "candidate",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:pregnancy-and-children",
+          "title": "Pregnancy and children"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:nightmare-and-corruption-scenes",
+          "title": "Nightmare and corruption scenes"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:exhibition-and-public-exposure-events",
+          "title": "Exhibition and public-exposure events"
+        },
+        {
+          "catalogStatus": "candidate",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:masturbation-and-body-state-scenes",
+          "title": "Masturbation and body-state scenes"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:seasonal-christmas-halloween-and-valentine-events",
+          "title": "Seasonal Christmas, Halloween and Valentine events"
+        },
+        {
+          "catalogStatus": "cataloged",
+          "nextAction": "confirm player-visible boundary from source evidence",
+          "owner": "Sol",
+          "partitionStatus": "unresolved",
+          "seriesKey": "dol-0.5.10.12:hopeless-cycle-and-other-ending-routes",
+          "title": "Hopeless Cycle and other ending routes"
+        }
+      ],
+      "sourceEntityScope": "pending queue; entity-to-series linkage is unresolved until semantic review",
+      "status": "queued"
+    }
+  ],
+  "denominator": {
+    "covered": 99,
+    "expected": 99,
+    "frozen": false
+  },
+  "gameVersion": "0.5.10.12",
+  "schemaVersion": 1,
+  "sourceCatalog": "data/story-series-catalog-0.5.10.12.json",
+  "workflow": "G0"
+}

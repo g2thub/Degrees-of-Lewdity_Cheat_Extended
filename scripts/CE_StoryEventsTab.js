@@ -37,8 +37,22 @@
     const EVENT_DEFINITIONS = catalogApi().EVENTS;
 
     const DIAGNOSTIC_LABELS = Object.freeze({
-        "transactional-time-adapter-required": "当前时间不在营业时段（07:00 至 20:59），事务时间调整尚未实现。",
-        "clothing-adapter-required": "当前衣着的暴露度不满足入口要求，衣着适配尚未实现。",
+        "transactional-time-adapter-required": "当前时间不满足入口要求，需要可回滚的原生时间调整。",
+        "transactional-weekday-adapter-required": "当前星期不满足入口要求，需要可回滚的原生日期调整。",
+        "clothing-adapter-required": "当前衣着不满足入口要求，需要可回滚的原生衣柜调整。",
+        "native-time-adapter-unavailable": "原生时间适配器尚未加载。",
+        "native-time-api-unavailable": "游戏未提供所需的原生时间调整接口。",
+        "native-time-compensation-unavailable": "游戏未提供完整恢复日期与时间的接口。",
+        "invalid-host-time": "无法读取游戏当前日期与时间。",
+        "invalid-host-weekday": "无法读取游戏当前星期。",
+        "invalid-target-weekdays": "事件配置的目标星期无效。",
+        "native-clothing-adapter-unavailable": "原生衣着适配器尚未加载。",
+        "native-clothing-api-unavailable": "游戏未提供所需的原生衣柜接口。",
+        "invalid-clothing-state": "无法读取当前穿着状态。",
+        "invalid-wardrobe-state": "无法读取衣柜中的可替换衣物。",
+        "cursed-clothing-conflict": "受诅咒衣物阻止了可回滚的换装。",
+        "no-reversible-conservative-outfit": "衣柜中没有满足入口要求且可完整恢复的衣物组合。",
+        "native-clothing-rejected": "游戏拒绝了原生换装操作。",
         "adapter-unavailable": "此事件的启动适配器尚未加载。",
         "event-not-verified": "此事件尚未通过真实游戏验证，正式版本暂不可启动。",
         "game-version-mismatch": "当前游戏版本与事件适配版本不一致。",
@@ -47,6 +61,9 @@
 
     function diagnosticText(diagnostic) {
         const code = diagnostic?.code || "unknown-diagnostic";
+        if (code === "inspect-failed" && diagnostic?.message) {
+            return `${DIAGNOSTIC_LABELS[code]} ${diagnostic.message}`;
+        }
         return DIAGNOSTIC_LABELS[code] || diagnostic?.message || code;
     }
 
@@ -177,7 +194,14 @@
         const writes = Array.isArray(item.plan?.writes) ? item.plan.writes : [];
         const summary = element(document, "div", "CE-story-plan", "准备修改");
         if (!writes.length) {
-            summary.appendChild(element(document, "span", "dol-desc", "无（当前条件已满足）"));
+            summary.appendChild(element(
+                document,
+                "span",
+                "dol-desc",
+                item.plan?.ok === true
+                    ? "无（当前条件已满足）"
+                    : "无直接写入（需先解决上述条件）"
+            ));
         } else {
             const list = element(document, "ul", "CE-story-writes");
             for (const write of writes) list.appendChild(element(document, "li", "", writeText(write)));

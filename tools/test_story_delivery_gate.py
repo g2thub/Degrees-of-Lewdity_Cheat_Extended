@@ -1,0 +1,209 @@
+import copy
+import hashlib
+import io
+import json
+import tempfile
+import unittest
+import zipfile
+from contextlib import redirect_stdout
+from pathlib import Path
+
+from story_delivery_gate import (
+    ADAPTER_FAMILIES,
+    FAILURE_PATHS,
+    FIXTURE_CLASSES,
+    NODE_E2E_CHECKS,
+    RELEASE_CHECKS,
+    evaluate,
+    main,
+)
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+class StoryDeliveryGateTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.series = json.loads((ROOT / "data/story-series-catalog-0.5.10.12.json").read_text())
+        cls.nodes = json.loads((ROOT / "data/story-node-worklist-0.5.10.12.json").read_text())
+        cls.events = json.loads((ROOT / "story-events.json").read_text())
+        cls.queue = json.loads((ROOT / "data/story/0.5.10.12/source-entity-queue.summary.json").read_text())
+
+    def test_current_repository_reports_exact_incomplete_counts(self):
+        report = evaluate(self.series, self.nodes, self.events, {}, queue_summary=self.queue)
+
+        self.assertFalse(report["complete"])
+        self.assertEqual(
+            report["metrics"],
+            {
+                "series": {"total": 99, "partitioned": 0, "excluded": 0, "unresolved": 99},
+                "nodes": {
+                "included": 6,
+                "partitioned": 6,
+                    "excluded": 0,
+                    "verifiedClaims": 0,
+                    "exactHostE2E": 0,
+                    "verifiedWithEvidence": 0,
+                },
+                "sourceEntities": {"total": 20579, "reviewed": 0, "pending": 20579},
+                "adapterFamilies": {"required": 10, "verified": 0},
+            },
+        )
+        self.assertTrue(all(not gate["passed"] for gate in report["gates"].values()))
+
+    def test_verified_flag_without_e2e_evidence_is_rejected(self):
+        nodes = copy.deepcopy(self.nodes)
+        nodes["nodes"][0]["verified"] = True
+        nodes["nodes"][0]["adaptationStatus"] = "verified"
+
+        report = evaluate(self.series, nodes, self.events, {})
+
+        self.assertEqual(report["metrics"]["nodes"]["verifiedClaims"], 1)
+        self.assertEqual(report["metrics"]["nodes"]["verifiedWithEvidence"], 0)
+        self.assertFalse(report["gates"]["G3"]["passed"])
+        self.assertFalse(report["gates"]["G5"]["passed"])
+
+    def test_unpartitioned_series_cannot_be_hidden_by_one_partitioned_node(self):
+        report = evaluate(self.series, self.nodes, self.events, {"denominatorFrozen": True})
+
+        self.assertIn(
+            "99 series are not partitioned or evidenced exclusions",
+            report["gates"]["G0"]["errors"],
+        )
+
+    def test_complete_fixture_passes_every_gate(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            artifact = root / "release.zip"
+            catalog = root / "story-events.json"
+            events = {
+                "schemaVersion": 1,
+                "events": [{"eventId": "event-1"}],
+            }
+            catalog.write_text(json.dumps(events), encoding="utf-8")
+            with zipfile.ZipFile(artifact, "w") as package:
+                package.writestr("boot.json", json.dumps({"version": "1.23.0"}))
+                package.writestr("story-events.json", catalog.read_text(encoding="utf-8"))
+                package.writestr("CHANGELOG.md", "# 1.23.0\n")
+            series = {
+                "gameVersion": "0.5.10.12",
+                "series": [
+                    {
+                        "seriesKey": f"series-{index}",
+                        "status": "partitioned" if index == 0 else "excluded",
+                        **({} if index == 0 else {"exclusionEvidence": f"review:{index}"}),
+                    }
+                    for index in range(99)
+                ],
+            }
+            nodes = {
+                "nodes": [
+                    {
+                        "eventId": "event-1",
+                        "seriesKey": "series-0",
+                        "naturalSource": "source",
+                        "storyStart": "start",
+                        "owner": "Sol",
+                        "sourceRefs": ["source:1"],
+                        "partitionStatus": "partitioned",
+                        "adaptationStatus": "verified",
+                        "verified": True,
+                        "blockers": [],
+                    }
+                ]
+            }
+            evidence = {
+                "denominatorFrozen": True,
+                "platform": {
+                    "singleCatalog": True,
+                    "runtimeHardeningApproved": True,
+                    "pendingHooksZero": True,
+                    "failurePaths": [{"id": name, "passed": True} for name in FAILURE_PATHS],
+                },
+                "adapterFamilies": [
+                    {
+                        "family": family,
+                        "passed": True,
+                        "nativeSideEffectsOnce": True,
+                        "failureRestoresSnapshot": True,
+                        "approvedBy": "Sol reviewer",
+                        "hostSha256": "a" * 64,
+                    }
+                    for family in ADAPTER_FAMILIES
+                ],
+                "nodeE2E": [
+                    {
+                        "eventId": "event-1",
+                        "passed": True,
+                        "gameVersion": "0.5.10.12",
+                        "hostSha256": "b" * 64,
+                        "approvedBy": "Sol reviewer",
+                        "fixtures": sorted(FIXTURE_CLASSES),
+                        "checks": [{"id": name, "passed": True} for name in NODE_E2E_CHECKS],
+                    }
+                ],
+                "product": {
+                    "uiCountParity": True,
+                    "verifiedOnlyEnabled": True,
+                    "noHardcodedDefinitions": True,
+                },
+                "release": {
+                    "artifact": {"path": "release.zip", "sha256": sha256(artifact)},
+                    "catalogSha256": sha256(catalog),
+                    "version": "1.23.0",
+                    "tag": "v1.23.0",
+                    "supportKeySha256": "c" * 64,
+                    "checks": [{"id": name, "passed": True} for name in RELEASE_CHECKS],
+                },
+            }
+
+            report = evaluate(series, nodes, events, evidence, root=root)
+
+            self.assertTrue(report["complete"], report)
+            self.assertTrue(all(gate["passed"] for gate in report["gates"].values()))
+
+    def test_release_claim_with_wrong_artifact_hash_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            artifact = root / "release.zip"
+            with zipfile.ZipFile(artifact, "w") as package:
+                package.writestr("boot.json", "{}")
+                package.writestr("story-events.json", "{}")
+                package.writestr("CHANGELOG.md", "")
+            (root / "story-events.json").write_text("{}", encoding="utf-8")
+            report = evaluate(
+                {"gameVersion": "0.5.10.12", "series": []},
+                {"nodes": []},
+                {"events": []},
+                {
+                    "release": {
+                        "artifact": {"path": "release.zip", "sha256": "0" * 64},
+                        "catalogSha256": sha256(root / "story-events.json"),
+                    }
+                },
+                root=root,
+            )
+
+            self.assertIn(
+                "release ZIP SHA-256 does not match the artifact",
+                report["gates"]["G6"]["errors"],
+            )
+
+    def test_cli_is_nonzero_and_json_is_machine_readable(self):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            exit_code = main(["--json"])
+
+        self.assertEqual(exit_code, 1)
+        report = json.loads(output.getvalue())
+        self.assertFalse(report["complete"])
+        self.assertEqual(report["metrics"]["series"]["total"], 99)
+
+
+if __name__ == "__main__":
+    unittest.main()

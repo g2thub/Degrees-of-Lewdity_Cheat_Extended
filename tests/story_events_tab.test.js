@@ -6,6 +6,9 @@ const path = require('node:path');
 const tab = require('../scripts/CE_StoryEventsTab.js');
 const catalog = require('../scripts/CE_StoryCatalog.js');
 const b1 = require('../scripts/CE_StoryAdapter_B1_DancingLesson.js');
+const d1 = require('../scripts/CE_StoryAdapter_D1_HeelLesson.js');
+const b2 = require('../scripts/CE_StoryAdapter_B2_YogaClass.js');
+const c1 = require('../scripts/CE_StoryAdapter_C1_SoupKitchenMaths.js');
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -51,7 +54,7 @@ function dependencies(plan, probes = {}) {
   return {
     gameVersion: b1.GAME_VERSION,
     adapterFor: definition => {
-      assert.equal(definition.adapterKey, 'CEStoryB1DancingLesson');
+      assert.equal(typeof definition.adapterKey, 'string');
       return adapter;
     },
   };
@@ -68,16 +71,24 @@ test('story registry is valid release data declared by the manifest', () => {
   assert.equal(catalog.SCHEMA_VERSION, registry.schemaVersion);
   assert.deepEqual(registry.events, tab.EVENT_DEFINITIONS);
   assert.deepEqual(registry.events, catalog.EVENTS);
-  assert.deepEqual(catalog.counts(), {
-    total: 1,
+  const expectedCounts = {
+    total: registry.events.length,
     candidate: 0,
     cataloged: 0,
     'condition-planned': 0,
     'direct-safe': 0,
-    'source-adapted': 1,
+    'source-adapted': 0,
     verified: 0,
-  });
+  };
+  for (const event of registry.events) expectedCounts[event.adaptationStatus] += 1;
+  assert.deepEqual(catalog.counts(), expectedCounts);
   assert.equal(new Set(registry.events.map(event => event.eventId)).size, registry.events.length);
+  assert.equal(registry.events.some(event => event.eventId === d1.EVENT_ID
+    && event.adapterKey === 'CEStoryD1HeelLesson'), true);
+  assert.equal(registry.events.some(event => event.eventId === b2.EVENT_ID
+    && event.adapterKey === 'CEStoryB2YogaClass'), true);
+  assert.equal(registry.events.some(event => event.eventId === c1.EVENT_ID
+    && event.adapterKey === 'CEStoryC1SoupKitchenMaths'), true);
   for (const event of registry.events) {
     for (const field of ['eventId', 'seriesId', 'seriesTitle', 'title', 'gameVersion', 'entryPassage', 'storyStart',
       'riskLevel', 'adaptationStatus', 'adapterKey']) {
@@ -102,11 +113,29 @@ test('render keeps an unmet event visible and shows its blocking diagnostic', ()
   const visibleText = nodes.map(node => node.textContent).filter(Boolean).join('\n');
 
   assert.equal(cards.length, tab.EVENT_DEFINITIONS.length);
-  assert.equal(buttons.length, 1);
-  assert.equal(buttons[0].disabled, true);
+  assert.equal(buttons.length, tab.EVENT_DEFINITIONS.length);
+  assert.equal(buttons.every(button => button.disabled), true);
   assert.match(visibleText, /舞蹈课程 \/ Dancing Lesson/);
   assert.match(visibleText, /剧情系列：舞蹈工作室课程/);
-  assert.match(visibleText, /exposure: 当前衣着的暴露度不满足入口要求/);
+  assert.match(visibleText, /exposure: 当前衣着不满足入口要求，需要可回滚的原生衣柜调整/);
+  assert.match(visibleText, /无直接写入（需先解决上述条件）/);
+});
+
+test('render explains native weekday and clothing transaction failures', () => {
+  const target = new FakeElement('main');
+  const value = dependencies({
+    ok: false,
+    diagnostics: [
+      { requirementId: 'weekday', code: 'native-time-compensation-unavailable' },
+      { requirementId: 'footwear', code: 'cursed-clothing-conflict' },
+    ],
+  });
+
+  assert.equal(tab.render(document, target, value), true);
+  const visibleText = descendants(target).map(node => node.textContent).filter(Boolean).join('\n');
+  assert.match(visibleText, /weekday: 游戏未提供完整恢复日期与时间的接口/);
+  assert.match(visibleText, /footwear: 受诅咒衣物阻止了可回滚的换装/);
+  assert.equal(descendants(target).find(node => node.tagName === 'BUTTON').disabled, true);
 });
 
 test('render shows the minimum planned state changes before launch', () => {

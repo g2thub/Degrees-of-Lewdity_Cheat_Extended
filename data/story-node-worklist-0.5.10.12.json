@@ -28,6 +28,134 @@
         "clothing-adapter-required",
         "real-host-E2E-not-run"
       ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:dance-studio:heel-lesson",
+      "seriesKey": "dol-0.5.10.12:dance-studio-courses",
+      "title": "Heel Lesson",
+      "titleZhCN": "高跟鞋课程",
+      "category": "School, Work and Community Series",
+      "naturalSource": "Dance Studio",
+      "storyStart": "Heel Lesson",
+      "triggerStrategy": "source-link",
+      "sourceRefs": [
+        "official-source:game/overworld-town/loc-dance-studio/main.twee:61",
+        "official-source:game/overworld-town/loc-dance-studio/main.twee:877",
+        "official-source:passage=Dance Studio",
+        "official-source:passage=Heel Lesson"
+      ],
+      "partitionStatus": "partitioned",
+      "adaptationStatus": "source-adapted",
+      "verified": false,
+      "owner": "Sol",
+      "nextAction": "weekday and clothing transaction success/rollback E2E on exact host",
+      "blockers": [
+        "adapter-family-exact-host-approval-required",
+        "real-host-E2E-not-run"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:dance-studio:yoga-class",
+      "seriesKey": "dol-0.5.10.12:dance-studio-courses",
+      "title": "Yoga Classes Change Room",
+      "titleZhCN": "瑜伽课程更衣室",
+      "category": "School, Work and Community Series",
+      "naturalSource": "Dance Studio",
+      "storyStart": "Yoga Classes Change Room",
+      "triggerStrategy": "source-link",
+      "sourceRefs": [
+        "official-source:game/overworld-town/loc-dance-studio/main.twee:68",
+        "official-source:game/overworld-town/loc-dance-studio/main.twee:661",
+        "official-source:passage=Dance Studio",
+        "official-source:passage=Yoga Classes Change Room"
+      ],
+      "partitionStatus": "partitioned",
+      "adaptationStatus": "source-adapted",
+      "verified": false,
+      "owner": "B2 Yoga adapter team",
+      "nextAction": "weekday transaction and source-link render E2E on exact host",
+      "blockers": [
+        "adapter-family-exact-host-approval-required",
+        "real-host-E2E-not-run"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:soup-kitchen:maths-help",
+      "seriesKey": "dol-0.5.10.12:river-soup-kitchen-and-maths-project",
+      "title": "Soup Kitchen Maths",
+      "titleZhCN": "汤厨房数学辅导",
+      "category": "School, Work and Community Series",
+      "naturalSource": "Soup Kitchen",
+      "storyStart": "Soup Kitchen Maths",
+      "triggerStrategy": "source-link",
+      "sourceRefs": [
+        "official-source:game/overworld-town/loc-temple/soup-kitchen.twee:25",
+        "official-source:game/overworld-town/loc-temple/soup-kitchen.twee:148",
+        "official-source:passage=Soup Kitchen",
+        "official-source:passage=Soup Kitchen Maths",
+        "official-source:passage=Soup Kitchen Lesson"
+      ],
+      "partitionStatus": "partitioned",
+      "adaptationStatus": "source-adapted",
+      "verified": false,
+      "owner": "Sol",
+      "nextAction": "relationship transaction and native source-link rollback E2E on exact host",
+      "blockers": [
+        "adapter-family-exact-host-approval-required",
+        "real-host-E2E-not-run"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:robin:hug-cuddle",
+      "seriesKey": "dol-0.5.10.12:robin-core-relationship-and-orphanage",
+      "title": "Robin Hug Cuddle",
+      "titleZhCN": "与 Robin 拥抱依偎",
+      "category": "Character and Relationship Series",
+      "naturalSource": "Robin's Room Entrance -> Robin Hug",
+      "storyStart": "Robin Hug Cuddle",
+      "triggerStrategy": "native-source-link-chain",
+      "sourceRefs": [
+        "official-source:passage=Robin's Room Entrance:pid=13443",
+        "official-source:passage=Robin Hug:pid=13564",
+        "official-source:passage=Robin Hug Cuddle:pid=13570",
+        "official-source:passage=Widgets Robin:pid=13816:widget=robinoptions",
+        "official-source:passage=Widgets Robin:pid=13816:widget=robinhug"
+      ],
+      "partitionStatus": "partitioned",
+      "adaptationStatus": "source-adapted",
+      "verified": false,
+      "owner": "C2 Robin adapter team",
+      "nextAction": "native two-link chain and relationship transaction E2E on exact host",
+      "blockers": [
+        "adapter-family-exact-host-approval-required",
+        "R2-independent-review-required",
+        "real-host-E2E-not-run"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:market:stall-rent",
+      "seriesKey": "dol-0.5.10.12:market-stall-work-and-rent",
+      "title": "Stall Rent",
+      "titleZhCN": "租用市场摊位",
+      "category": "School, Work and Community Series",
+      "naturalSource": "Connudatus Street",
+      "storyStart": "Stall Rent",
+      "triggerStrategy": "source-link",
+      "sourceRefs": [
+        "official-source:game/overworld-town/loc-street/connudatus.twee:145",
+        "official-source:game/overworld-town/loc-market/main.twee:1",
+        "official-source:passage=Connudatus Street:pid=10117",
+        "official-source:passage=Stall Rent:pid=6867"
+      ],
+      "partitionStatus": "partitioned",
+      "adaptationStatus": "source-adapted",
+      "verified": false,
+      "owner": "D2 Stall Rent adapter team",
+      "nextAction": "read-only inventory adapter approval and native source-link E2E on exact host",
+      "blockers": [
+        "adapter-family-exact-host-approval-required",
+        "real-host-E2E-not-run"
+      ]
     }
   ]
 }

@@ -23,7 +23,7 @@
 })(typeof window !== "undefined" ? window : globalThis, function () {
     "use strict";
 
-    const CONDITION_KINDS = Object.freeze(["gte", "lt", "equals", "in-set"]);
+    const CONDITION_KINDS = Object.freeze(["gte", "lt", "equals", "in-set", "includes"]);
     const REMEDY_KINDS = Object.freeze(["set-boundary", "set-below", "unsupported"]);
 
     function operandValue(operand, snapshot) {
@@ -54,7 +54,7 @@
             && (!Number.isFinite(left.value) || !Number.isFinite(right.value))) {
             return { ok: false, satisfied: false, reason: "invalid-number" };
         }
-        if (condition.kind === "in-set" && !Array.isArray(right.value)) {
+        if (["in-set", "includes"].includes(condition.kind) && !Array.isArray(right.value)) {
             return { ok: false, satisfied: false, reason: "invalid-set" };
         }
         let satisfied = false;
@@ -62,6 +62,11 @@
         if (condition.kind === "lt") satisfied = left.value < right.value;
         if (condition.kind === "equals") satisfied = Object.is(left.value, right.value);
         if (condition.kind === "in-set") satisfied = right.value.includes(left.value);
+        if (condition.kind === "includes") {
+            if (typeof left.value === "string") satisfied = right.value.some(value => left.value.includes(value));
+            else if (Array.isArray(left.value)) satisfied = right.value.some(value => left.value.includes(value));
+            else return { ok: false, satisfied: false, reason: "invalid-collection" };
+        }
         return { ok: true, satisfied, actual: left.value, expected: right.value };
     }
 

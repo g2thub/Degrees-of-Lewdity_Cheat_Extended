@@ -21,6 +21,123 @@
         { "id": "exposure", "action": "native-clothing-transaction" },
         { "id": "opening-hours", "action": "native-time-transaction" }
       ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:dance-studio:heel-lesson",
+      "seriesId": "dol-0.5.10.12:dance-studio:courses",
+      "seriesTitle": "Dance Studio Courses",
+      "seriesTitleZhCN": "舞蹈工作室课程",
+      "title": "Heel Lesson",
+      "titleZhCN": "高跟鞋课程",
+      "gameVersion": "0.5.10.12",
+      "entryPassage": "Dance Studio",
+      "storyStart": "Heel Lesson",
+      "riskLevel": "R1",
+      "adaptationStatus": "source-adapted",
+      "adapterKey": "CEStoryD1HeelLesson",
+      "requirements": [
+        { "id": "weekday", "action": "native-weekday-transaction" },
+        { "id": "footwear", "action": "native-clothing-transaction" },
+        { "id": "money", "action": "set-boundary" },
+        { "id": "exposure", "action": "native-clothing-transaction" }
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:dance-studio:yoga-class",
+      "seriesId": "dol-0.5.10.12:dance-studio:courses",
+      "seriesTitle": "Dance Studio Courses",
+      "seriesTitleZhCN": "舞蹈工作室课程",
+      "title": "Yoga Classes Change Room",
+      "titleZhCN": "瑜伽课程更衣室",
+      "gameVersion": "0.5.10.12",
+      "entryPassage": "Dance Studio",
+      "storyStart": "Yoga Classes Change Room",
+      "riskLevel": "R1",
+      "adaptationStatus": "source-adapted",
+      "adapterKey": "CEStoryB2YogaClass",
+      "requirements": [
+        {
+          "id": "weekday",
+          "action": "native-weekday-transaction"
+        },
+        {
+          "id": "money",
+          "action": "set-boundary"
+        }
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:soup-kitchen:maths-help",
+      "seriesId": "dol-0.5.10.12:river-soup-kitchen-and-maths-project",
+      "seriesTitle": "River Soup Kitchen and Maths Project",
+      "seriesTitleZhCN": "River 汤厨房与数学项目",
+      "title": "Soup Kitchen Maths",
+      "titleZhCN": "汤厨房数学辅导",
+      "gameVersion": "0.5.10.12",
+      "entryPassage": "Soup Kitchen",
+      "storyStart": "Soup Kitchen Maths",
+      "riskLevel": "R1",
+      "adaptationStatus": "source-adapted",
+      "adapterKey": "CEStoryC1SoupKitchenMaths",
+      "requirements": [
+        { "id": "maths-project-active", "action": "preserve-task-stage" },
+        { "id": "not-already-helped", "action": "preserve-completion-state" },
+        { "id": "river-exists", "action": "preserve-npc-existence" },
+        { "id": "river-love", "action": "native-relationship-transaction" },
+        { "id": "source-initialized", "action": "preserve-source-introduction" },
+        { "id": "source-open", "action": "preserve-source-hours" }
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:robin:hug-cuddle",
+      "seriesId": "dol-0.5.10.12:robin:core-relationship-and-orphanage",
+      "seriesTitle": "Robin Hug and Cuddle",
+      "seriesTitleZhCN": "Robin 拥抱与依偎",
+      "title": "Robin Hug Cuddle",
+      "titleZhCN": "与 Robin 拥抱依偎",
+      "gameVersion": "0.5.10.12",
+      "entryPassage": "Robin's Room Entrance",
+      "storyStart": "Robin Hug Cuddle",
+      "riskLevel": "R2",
+      "adaptationStatus": "source-adapted",
+      "adapterKey": "CEStoryC2RobinHugCuddle",
+      "requirements": [
+        { "id": "player-trauma", "action": "set-boundary" },
+        { "id": "robin-exists", "action": "preserve-npc-existence" },
+        { "id": "robin-initialized", "action": "preserve-source-introduction" },
+        { "id": "robin-love", "action": "native-relationship-transaction" },
+        { "id": "robin-trauma", "action": "native-relationship-transaction" },
+        { "id": "robin-hurt", "action": "native-relationship-transaction" },
+        { "id": "debt-route", "action": "preserve-route-state" },
+        { "id": "missing-route", "action": "preserve-route-state" },
+        { "id": "room-location", "action": "preserve-npc-schedule" },
+        { "id": "source-priority", "action": "preserve-priority-branch" },
+        { "id": "not-already-hugging", "action": "preserve-session-state" }
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:market:stall-rent",
+      "seriesId": "dol-0.5.10.12:market-stall-work-and-rent",
+      "seriesTitle": "Market stall work and rent",
+      "seriesTitleZhCN": "市场摊位工作与租赁",
+      "title": "Stall Rent",
+      "titleZhCN": "租用市场摊位",
+      "gameVersion": "0.5.10.12",
+      "entryPassage": "Connudatus Street",
+      "storyStart": "Stall Rent",
+      "riskLevel": "R1",
+      "adaptationStatus": "source-adapted",
+      "adapterKey": "CEStoryD2StallRent",
+      "requirements": [
+        { "id": "dawn", "action": "native-time-transaction" },
+        { "id": "not-already-rented", "action": "preserve-task-stage" },
+        { "id": "exposure", "action": "native-clothing-transaction" },
+        { "id": "not-gagged", "action": "preserve-restraint-state" },
+        { "id": "arms-not-both-bound", "action": "preserve-restraint-state" },
+        { "id": "money", "action": "set-boundary" },
+        { "id": "sale-sample", "action": "preserve-inventory" },
+        { "id": "source-priority-clear", "action": "preserve-priority-branch" }
+      ]
     }
   ]
 }

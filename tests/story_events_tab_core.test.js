@@ -5,30 +5,50 @@ const path = require('node:path');
 
 const tab = require('../scripts/CE_StoryEventsTab.js');
 const b1 = require('../scripts/CE_StoryAdapter_B1_DancingLesson.js');
+const d1 = require('../scripts/CE_StoryAdapter_D1_HeelLesson.js');
+const b2 = require('../scripts/CE_StoryAdapter_B2_YogaClass.js');
+const c1 = require('../scripts/CE_StoryAdapter_C1_SoupKitchenMaths.js');
 
 const GAME_VERSION = '0.5.10.12';
 
 function dependencies(plan, calls = []) {
+  const adapter = {
+    inspect() { calls.push('inspect'); return plan; },
+    launch() { calls.push('launch'); return { ok: true, token: 1 }; },
+  };
   return {
     gameVersion: GAME_VERSION,
-    adapters: {
-      CEStoryB1DancingLesson: {
-        inspect() { calls.push('inspect'); return plan; },
-        launch() { calls.push('launch'); return { ok: true, token: 1 }; },
-      },
-    },
+    adapters: Object.fromEntries(tab.EVENT_DEFINITIONS.map(event => [event.adapterKey, adapter])),
   };
 }
 
-test('B1 registry metadata matches its adapter and shipped JSON registry', () => {
-  const definition = tab.EVENT_DEFINITIONS[0];
+test('B1, D1, B2 and C1 registry metadata match their adapters and shipped JSON registry', () => {
+  const definition = tab.EVENT_DEFINITIONS.find(event => event.eventId === b1.EVENT_ID);
+  const heel = tab.EVENT_DEFINITIONS.find(event => event.eventId === d1.EVENT_ID);
+  const yoga = tab.EVENT_DEFINITIONS.find(event => event.eventId === b2.EVENT_ID);
+  const maths = tab.EVENT_DEFINITIONS.find(event => event.eventId === c1.EVENT_ID);
   const registry = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'story-events.json'), 'utf8'));
-  assert.equal(tab.EVENT_DEFINITIONS.length, 1);
+  assert.equal(tab.EVENT_DEFINITIONS.length, registry.events.length);
   assert.equal(definition.eventId, b1.EVENT_ID);
   assert.equal(definition.gameVersion, b1.GAME_VERSION);
   assert.equal(definition.entryPassage, b1.ENTRY_PASSAGE);
   assert.equal(definition.storyStart, b1.STORY_START);
   assert.equal(definition.riskLevel, 'R1');
+  assert.equal(heel.gameVersion, d1.GAME_VERSION);
+  assert.equal(heel.entryPassage, d1.ENTRY_PASSAGE);
+  assert.equal(heel.storyStart, d1.STORY_START);
+  assert.equal(heel.adapterKey, 'CEStoryD1HeelLesson');
+  assert.equal(heel.adaptationStatus, 'source-adapted');
+  assert.equal(yoga.gameVersion, b2.GAME_VERSION);
+  assert.equal(yoga.entryPassage, b2.ENTRY_PASSAGE);
+  assert.equal(yoga.storyStart, b2.STORY_START);
+  assert.equal(yoga.adapterKey, 'CEStoryB2YogaClass');
+  assert.equal(yoga.adaptationStatus, 'source-adapted');
+  assert.equal(maths.gameVersion, c1.GAME_VERSION);
+  assert.equal(maths.entryPassage, c1.ENTRY_PASSAGE);
+  assert.equal(maths.storyStart, c1.STORY_START);
+  assert.equal(maths.adapterKey, 'CEStoryC1SoupKitchenMaths');
+  assert.equal(maths.adaptationStatus, 'source-adapted');
   assert.deepEqual(registry.events, tab.EVENT_DEFINITIONS);
 });
 
@@ -38,11 +58,10 @@ test('unmet events remain listed with diagnostics and cannot launch', () => {
     ok: false,
     diagnostics: [{ requirementId: 'exposure', code: 'clothing-adapter-required' }],
   }, calls);
-  const listed = tab.inspectAll(value);
-  assert.equal(listed.length, 1);
-  assert.equal(listed[0].canLaunch, false);
-  assert.equal(listed[0].diagnostics[0].code, 'clothing-adapter-required');
-  assert.equal(tab.launchEvent(listed[0].definition.eventId, value).reason, 'conditions-unresolved');
+  const listed = tab.inspectEvent(tab.EVENT_DEFINITIONS[0], value);
+  assert.equal(listed.canLaunch, false);
+  assert.equal(listed.diagnostics[0].code, 'clothing-adapter-required');
+  assert.equal(tab.launchEvent(listed.definition.eventId, value).reason, 'conditions-unresolved');
   assert.deepEqual(calls, ['inspect', 'inspect']);
 });
 
@@ -68,7 +87,7 @@ test('version mismatch disables B1 without inspecting or launching it', () => {
   const value = dependencies({ ok: true }, calls);
   value.gameVersion = '0.5.10.13';
   const listed = tab.inspectAll(value);
-  assert.equal(listed.length, 1);
+  assert.equal(listed.length, tab.EVENT_DEFINITIONS.length);
   assert.equal(listed[0].canLaunch, false);
   assert.equal(listed[0].diagnostics[0].code, 'game-version-mismatch');
   assert.equal(tab.launchEvent(b1.EVENT_ID, value).reason, 'conditions-unresolved');

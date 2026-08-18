@@ -85,6 +85,55 @@ test('B1 exposed state remains unsupported and launch never writes the derived f
   assert.equal(began, false);
 });
 
+test('B1 inspection resolves reversible native transactions and surfaces native failures', () => {
+  const timeTransaction = { ok: true, changed: true, apply() {}, compensate() {} };
+  const resolved = b1.resolvePlan(state({ openingHours: false, exposed: 1, hour: 21 }), {
+    timeTransaction: () => timeTransaction,
+    clothingTransaction: () => ({
+      ok: false,
+      diagnostics: [{ code: 'cursed-clothing-conflict', slots: ['lower'] }],
+    }),
+  });
+
+  assert.equal(resolved.ok, false);
+  assert.equal(resolved.timeTransaction, timeTransaction);
+  assert.equal(resolved.diagnostics.some(item => item.code === 'transactional-time-adapter-required'), false);
+  assert.deepEqual(resolved.diagnostics.find(item => item.code === 'cursed-clothing-conflict'), {
+    requirementId: 'exposure',
+    code: 'cursed-clothing-conflict',
+    slots: ['lower'],
+  });
+  assert.equal(resolved.diagnostics.some(item => item.code === 'clothing-adapter-required'), false);
+});
+
+test('B1 inspection plans native transactions without applying them', () => {
+  const calls = [];
+  const transaction = {
+    ok: true,
+    changed: true,
+    apply() { calls.push('apply'); },
+    compensate() { calls.push('compensate'); },
+  };
+  const result = b1.resolvePlan(state({ openingHours: false, hour: 21 }), {
+    timeTransaction: () => { calls.push('plan'); return transaction; },
+  });
+
+  assert.equal(result.ok, true);
+  assert.equal(result.timeTransaction, transaction);
+  assert.deepEqual(calls, ['plan']);
+});
+
+test('B1 inspection uses stable diagnostics when a native transaction is unavailable', () => {
+  const result = b1.resolvePlan(state({ exposed: 1 }), {
+    clothingTransaction: () => null,
+  });
+  assert.equal(result.ok, false);
+  assert.deepEqual(result.diagnostics.find(item => item.requirementId === 'exposure'), {
+    requirementId: 'exposure',
+    code: 'native-clothing-adapter-unavailable',
+  });
+});
+
 test('route conflict never remedies skill or quest flags and bootstrap acts exactly once', () => {
   const input = state({
     danceskill: 800,

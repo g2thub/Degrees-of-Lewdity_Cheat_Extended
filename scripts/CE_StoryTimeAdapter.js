@@ -25,6 +25,47 @@
         return new Date(Date.UTC(value.year, value.month - 1, value.day, value.hour, value.minute, value.second ?? 0));
     }
 
+    function absoluteTime(value) {
+        return {
+            year: value.year, month: value.month, day: value.day,
+            hour: value.hour, minute: value.minute, second: value.second ?? 0,
+        };
+    }
+
+    function validWeekDays(value) {
+        return Array.isArray(value) && value.length > 0
+            && value.every(day => Number.isInteger(day) && day >= 1 && day <= 7);
+    }
+
+    function nextWeekdayTarget(time, weekDays) {
+        if (!validTime(time)) return { ok: false, code: "invalid-host-time" };
+        if (!Number.isInteger(time.weekDay) || time.weekDay < 1 || time.weekDay > 7) {
+            return { ok: false, code: "invalid-host-weekday" };
+        }
+        if (!validWeekDays(weekDays)) return { ok: false, code: "invalid-target-weekdays" };
+
+        const allowed = new Set(weekDays);
+        if (allowed.has(time.weekDay)) {
+            return { ok: true, changed: false, target: absoluteTime(time), targetWeekDay: time.weekDay };
+        }
+
+        let daysForward = 1;
+        while (!allowed.has(((time.weekDay - 1 + daysForward) % 7) + 1)) daysForward += 1;
+        const date = asDate(time);
+        date.setUTCDate(date.getUTCDate() + daysForward);
+        const targetWeekDay = ((time.weekDay - 1 + daysForward) % 7) + 1;
+        return {
+            ok: true,
+            changed: true,
+            target: {
+                year: date.getUTCFullYear(), month: date.getUTCMonth() + 1,
+                day: date.getUTCDate(), hour: date.getUTCHours(),
+                minute: date.getUTCMinutes(), second: date.getUTCSeconds(),
+            },
+            targetWeekDay,
+        };
+    }
+
     function nextOpeningTarget(time) {
         if (!validTime(time)) return { ok: false, code: "invalid-host-time" };
         if (time.hour >= 7 && time.hour <= 20) return { ok: true, changed: false, target: { ...time, second: time.second ?? 0 } };
@@ -64,11 +105,43 @@
         };
     }
 
+    function createWeekdayTransaction(host, weekDays) {
+        const api = host || {};
+        const observed = typeof api.readTime === "function" ? api.readTime() : null;
+        const target = nextWeekdayTarget(observed || {}, weekDays);
+        if (!target.ok) return { ok: false, diagnostics: [{ code: target.code }] };
+
+        const snapshot = { ...absoluteTime(observed), weekDay: observed.weekDay };
+        if (!target.changed) {
+            return {
+                ok: true, changed: false, snapshot, target: target.target,
+                targetWeekDay: target.targetWeekDay, writes: [],
+            };
+        }
+        if (typeof api.travelAbsolute !== "function") {
+            return { ok: false, diagnostics: [{ code: "native-time-api-unavailable" }] };
+        }
+        if (typeof api.restoreAbsolute !== "function") {
+            return { ok: false, diagnostics: [{ code: "native-time-compensation-unavailable" }] };
+        }
+        return {
+            ok: true,
+            changed: true,
+            snapshot,
+            target: target.target,
+            targetWeekDay: target.targetWeekDay,
+            writes: [],
+            apply: () => api.travelAbsolute(target.target),
+            compensate: () => api.restoreAbsolute(snapshot),
+        };
+    }
+
     function browserHost(root) {
         const travel = root.maplebirch?.dynamic?.timeTravel || root.maplebirch?.state?.timeTravel;
         const readTime = () => root.Time && ({
             year: root.Time.year, month: root.Time.month, day: root.Time.monthDay,
             hour: root.Time.hour, minute: root.Time.minute, second: root.Time.second,
+            weekDay: root.Time.weekDay,
         });
         const callAbsolute = target => {
             if (typeof travel !== "function") throw new Error("native time travel API is unavailable");
@@ -80,5 +153,8 @@
         return { readTime, travelAbsolute: callAbsolute, restoreAbsolute: callAbsolute };
     }
 
-    return { validTime, nextOpeningTarget, createTransaction, browserHost };
+    return {
+        validTime, nextOpeningTarget, nextWeekdayTarget,
+        createTransaction, createWeekdayTransaction, browserHost,
+    };
 });
