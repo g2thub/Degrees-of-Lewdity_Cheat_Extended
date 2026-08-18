@@ -1,3 +1,8 @@
+> **已废弃（2026-08-18）**
+> 本文不再作为项目进度或计划依据。现行唯一进度与计划文件：
+> [docs/DEVELOPMENT_PROGRESS_PLAN.md](../DEVELOPMENT_PROGRESS_PLAN.md)
+> 保留本文仅作历史快照。文中的 CONDITIONAL PASS 和 7/10 家族状态已被后续提交覆盖。
+
 # Project Progress Report - G2 Adapter Family Approval Complete
 
 **Report Date:** 2026-08-18  

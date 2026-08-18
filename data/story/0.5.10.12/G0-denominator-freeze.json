@@ -4,21 +4,29 @@
   "gateId": "G0",
   "gateName": "Denominator Convergence",
   "totalSourceEntities": 20579,
-  "totalNodesInPlans": 235,
+  "totalNodesInPlans": 453,
   "denominator": {
-    "totalNodes": 235,
-    "nodesWithMappedEntities": 235,
-    "totalSeries": 39,
-    "mappedSourceEntities": 352,
-    "unmappedSourceEntities": 20227
+    "note": "Product denominator only. G3 and all product measurement use these counts. Do not use G0-07-10 historical mapping figures as G3 or product targets.",
+    "totalNodes": 453,
+    "totalSeries": 99
   },
-  "mappingStrategies": {
-    "titleMatch": 235,
-    "storyStartMatch": 0,
-    "naturalSourceMatch": 117,
-    "pidInSourceEvidence": 0
+  "g0_07_10_historicalMapping": {
+    "note": "G0-07-10 historical measurement freeze only. Not the product denominator and not a G3 target.",
+    "scope": "G0 batches 07-10",
+    "nodes": 235,
+    "series": 39,
+    "nodesWithMappedEntities": 235,
+    "mappedSourceEntities": 352,
+    "unmappedSourceEntities": 20227,
+    "mappingStrategies": {
+      "titleMatch": 235,
+      "storyStartMatch": 0,
+      "naturalSourceMatch": 117,
+      "pidInSourceEvidence": 0
+    }
   },
   "unmappedClassification": {
+    "note": "Source-entity classification from the G0-07-10 historical mapping pass. These are evidence-workload counts, not product node or series counts.",
     "ending-not-in-G0": 20,
     "event-not-in-G0-batch": 14517,
     "mechanical-continuation": 115,
@@ -29,15 +37,17 @@
     "widget-passage": 388
   },
   "remarks": [
-    "G0 batch (07-10) contains 235 nodes across 4 adaptation plans",
-    "352 source entities (passages) mapped to these 235 nodes",
-    "20,227 source entities unmapped - primarily events not in G0 batch (14,517), widgets (4,908), and mechanical continuations",
-    "All 235 nodes in G0 batch have at least their entry passage mapped",
-    "Denominator frozen at 235 nodes for G0 gate measurement"
+    "Product denominator: 453 included nodes across 99 series. This is the only G3 / product measurement target.",
+    "G0-07-10 historical freeze contained 235 nodes across 39 series; those figures are mapping history, not the product denominator.",
+    "Historical mapping facts from G0-07-10: nodesWithMappedEntities 235, titleMatch 235, mappedSourceEntities 352.",
+    "352 source entities (passages) were mapped to G0-07-10 nodes (historical).",
+    "20,227 source entities unmapped — primarily events not in the G0-07-10 batch (14,517), widgets (4,908), and mechanical continuations.",
+    "All 235 nodes in the G0-07-10 historical freeze have at least their entry passage mapped.",
+    "Do not report G3 as 0/235 or treat 39 as the product series count."
   ],
   "nextSteps": [
-    "Review G0 nodes for requirement approval",
+    "Review included nodes for requirement approval against the 453/99 product denominator",
     "Begin adapter family assignment (G2 gate)",
-    "Track adaptation completion per node"
+    "Track adaptation completion per node as n/453, never n/235"
   ]
 }

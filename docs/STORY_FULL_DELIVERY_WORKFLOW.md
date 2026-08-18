@@ -1,10 +1,12 @@
 # Story Launcher Full Delivery Workflow
 
+**进度与计划不在本文维护。** 现行唯一进度文件：[DEVELOPMENT_PROGRESS_PLAN.md](DEVELOPMENT_PROGRESS_PLAN.md)。本文只保留 G0–G6 完成合同和操作规则。
+
 This is the active end-to-end workflow for the DoL `0.5.10.12` Story Launcher.
 It supersedes the limited representative-node workflow as the delivery plan, and
-uses the earlier blueprint, review ledger, series catalog and adaptation queue as
-inputs. The project is complete only when every included launchable node in every
-included series is `verified` in the exact supported host.
+uses the blueprint, review ledger and series catalog as inputs. The project is
+complete only when every included launchable node in every included series is
+`verified` in the exact supported host.
 
 ## Completion Contract
 

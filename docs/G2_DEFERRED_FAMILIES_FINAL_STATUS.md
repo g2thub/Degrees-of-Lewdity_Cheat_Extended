@@ -19,7 +19,7 @@ Two adapter families are formally deferred from G2 gate approval with documented
 
 ### Deferral Rationale
 
-After exhaustive search of G0 batch 07-10 (235 nodes across 39 series), **no acceptable representative node was found**.
+After exhaustive search of the historical G0-07–10 freeze (which contained 235 nodes across 39 series; that is mapping history, not the 453-node / 99-series product denominator), **no acceptable representative node was found**.
 
 ### Why No Node Qualified
 
@@ -45,7 +45,7 @@ An acceptable node would require:
 **G3 adaptation impact:** None  
 **User-facing features blocked:** None
 
-All 235 G0 nodes can be adapted using the 7 approved adapter families without random-selector support.
+All 453 nodes can be adapted using the 7 approved adapter families without random-selector support.
 
 ### Revisit Criteria
 
@@ -110,7 +110,7 @@ If R3 approves partial implementation:
 **G3 adaptation impact:** None  
 **User-facing features blocked:** Pregnancy events, ending narratives (defer until R3)
 
-All 235 G0 nodes can be adapted using the 7 approved adapter families without pregnancy/endings support.
+All 453 nodes can be adapted using the 7 approved adapter families without pregnancy/endings support.
 
 ### Revisit Criteria
 

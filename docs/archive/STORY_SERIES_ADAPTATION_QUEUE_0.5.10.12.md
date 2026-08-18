@@ -1,3 +1,8 @@
+> **已废弃（2026-08-18）**
+> 本文不再作为项目进度或计划依据。现行唯一进度与计划文件：
+> [docs/DEVELOPMENT_PROGRESS_PLAN.md](../DEVELOPMENT_PROGRESS_PLAN.md)
+> 施工顺序以新计划书 Wave 1–3 为准，本队列不再维护。
+
 # Story Series Adaptation Queue
 
 This queue is managed by [STORY_SERIES_ADAPTATION_WORKFLOW.md](STORY_SERIES_ADAPTATION_WORKFLOW.md).

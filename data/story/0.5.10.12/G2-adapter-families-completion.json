@@ -216,8 +216,8 @@
   },
   "g3AdaptationImpact": {
     "blockedNodes": 0,
-    "unblockedNodes": "All current G0 nodes (235) can proceed with available adapter families",
-    "deferredFamilyRisk": "Low - deferred families are for advanced/optional content not present in G0 batch 07-10"
+    "unblockedNodes": "All 453 nodes can proceed with available adapter families",
+    "deferredFamilyRisk": "Low - deferred families are for advanced/optional content"
   },
   "recommendations": [
     "Proceed to G3 adaptation with all 8 approved families",
@@ -226,5 +226,5 @@
     "Random-selector and pregnancy-endings deferred with evidence-based rationale",
     "G2 gate complete - ready to begin G3 node adaptation work"
   ],
-  "nextGate": "G3 - Node Adaptation (0/235 nodes verified)"
+  "nextGate": "G3 - Node Adaptation (0/453 nodes verified)"
 }

@@ -3,6 +3,19 @@
     "use strict";
 
     const adapter = require("../scripts/CE_StoryCombatAdapter.js");
+    // Keep the historical QUnit test body runnable under Node's test runner.
+    // A browser/QUnit harness, when present, continues to receive the original API.
+    const QUnit = globalThis.QUnit || {
+        module() {},
+        test(name, callback) {
+            require("node:test").test(name, () => callback({
+                strictEqual: require("node:assert/strict").strictEqual,
+                deepEqual: require("node:assert/strict").deepEqual,
+                notStrictEqual: require("node:assert/strict").notStrictEqual,
+                ok: require("node:assert/strict").ok,
+            }));
+        },
+    };
 
     function createMockHost() {
         let combatState = {
@@ -19,10 +32,14 @@
         let captivityState = { captured: 0, captor: null };
 
         return {
-            combatState,
-            npcList,
-            overlayState,
-            captivityState,
+            get combatState() { return combatState; },
+            set combatState(value) { combatState = value; },
+            get npcList() { return npcList; },
+            set npcList(value) { npcList = value; },
+            get overlayState() { return overlayState; },
+            set overlayState(value) { overlayState = value; },
+            get captivityState() { return captivityState; },
+            set captivityState(value) { captivityState = value; },
 
             readCombatState: () => ({ ...combatState, combatTEMP: { ...combatState.combatTEMP } }),
             readNPCList: () => adapter.deepClone(npcList),

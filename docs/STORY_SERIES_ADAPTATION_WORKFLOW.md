@@ -144,10 +144,4 @@ For a series:
 
 ## 7. Current Baseline
 
-At workflow creation:
-
-- the series-level catalog exists for DoL `0.5.10.12`;
-- the runtime, planner, registry and Tab contracts exist;
-- B1 has a source adapter and tests but is not real-host `verified`;
-- time and clothing adapters remain the first implementation blockers;
-- real browser launch, save rollback and full-series node enumeration remain open.
+本节已不再维护。现行基线、分母和波次计划见 [DEVELOPMENT_PROGRESS_PLAN.md](DEVELOPMENT_PROGRESS_PLAN.md)。

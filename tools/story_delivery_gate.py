@@ -76,6 +76,19 @@ def _nonempty(value):
     return isinstance(value, str) and bool(value.strip())
 
 
+def _valid_proof(value):
+    """Require a reproducible observation for every positive gate claim."""
+    return (
+        isinstance(value, dict)
+        and value.get("passed") is True
+        and _nonempty(value.get("testCommand"))
+        and isinstance(value.get("testFiles"), list)
+        and bool(value["testFiles"])
+        and all(_nonempty(item) for item in value["testFiles"])
+        and _nonempty(value.get("testedAt"))
+    )
+
+
 def _passed_names(records):
     return {
         record.get("id") or record.get("name")
@@ -189,6 +202,8 @@ def evaluate(series_catalog, worklist, registry, evidence, *, root=ROOT, queue_s
         g0.append(f"{len(bad_node_exclusions)} excluded nodes lack exclusionEvidence")
     if evidence.get("denominatorFrozen") is not True:
         g0.append("included node denominator is not frozen by delivery evidence")
+    elif not _valid_proof(evidence.get("denominatorEvidence")):
+        g0.append("denominatorFrozen lacks reproducible denominatorEvidence")
     if series_batches is not None:
         batch_errors = validate_batches(series_catalog, series_batches)
         if batch_errors:
@@ -197,11 +212,22 @@ def evaluate(series_catalog, worklist, registry, evidence, *, root=ROOT, queue_s
 
     g1 = []
     platform = evidence.get("platform", {})
-    missing_failure_paths = FAILURE_PATHS - _passed_names(platform.get("failurePaths"))
+    failure_records = {
+        item.get("id") or item.get("name"): item
+        for item in platform.get("failurePaths", [])
+        if isinstance(item, dict)
+    }
+    missing_failure_paths = {
+        path for path in FAILURE_PATHS
+        if not (
+            failure_records.get(path, {}).get("passed") is True
+            and _valid_proof(failure_records.get(path, {}).get("evidence"))
+        )
+    }
     if missing_failure_paths:
         g1.append("platform failure-path evidence missing: " + ", ".join(sorted(missing_failure_paths)))
     for field in ("singleCatalog", "runtimeHardeningApproved", "pendingHooksZero"):
-        if platform.get(field) is not True:
+        if platform.get(field) is not True or not _valid_proof(platform.get("proofs", {}).get(field)):
             g1.append(f"platform.{field} is not proven true")
     gates["G1"] = g1
 

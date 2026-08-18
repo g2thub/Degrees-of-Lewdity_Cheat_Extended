@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "0.5.10.12",
+  "wave": "G3-Wave1",
+  "evidenceKind": "host-like-contract",
+  "generatedBy": "tests/g3_wave1_contract.test.js",
+  "exactHost": false,
+  "promotionPolicy": "contract evidence cannot promote source-adapted to verified",
+  "nodes": [
+    {
+      "eventId": "dol-0.5.10.12:dance-studio:dancing-lesson",
+      "status": "source-adapted",
+      "contractTest": "tests/story_planner_b1.test.js",
+      "checks": ["planner-contract", "transaction-compensation", "source-start-contract"],
+      "passed": true,
+      "blockers": ["real-host-E2E-not-run", "exact-host-clothing-and-time-transaction-unverified"]
+    },
+    {
+      "eventId": "dol-0.5.10.12:dance-studio:heel-lesson",
+      "status": "source-adapted",
+      "contractTest": "tests/story_adapter_d1.test.js",
+      "checks": ["planner-contract", "transaction-compensation", "source-start-contract"],
+      "passed": true,
+      "blockers": ["real-host-E2E-not-run", "exact-host-clothing-and-weekday-transaction-unverified"]
+    },
+    {
+      "eventId": "dol-0.5.10.12:dance-studio:yoga-class",
+      "status": "source-adapted",
+      "contractTest": "tests/story_adapter_b2_yoga.test.js",
+      "checks": ["planner-contract", "transaction-compensation", "source-start-contract"],
+      "passed": true,
+      "blockers": ["real-host-E2E-not-run", "exact-host-clothing-and-weekday-transaction-unverified"]
+    },
+    {
+      "eventId": "dol-0.5.10.12:soup-kitchen:maths-help",
+      "status": "source-adapted",
+      "contractTest": "tests/story_adapter_c1.test.js",
+      "checks": ["planner-contract", "transaction-compensation", "source-start-contract"],
+      "passed": true,
+      "blockers": ["real-host-E2E-not-run", "exact-host-relationship-transaction-unverified"]
+    },
+    {
+      "eventId": "dol-0.5.10.12:robin:hug-cuddle",
+      "status": "source-adapted",
+      "contractTest": "tests/story_adapter_c2.test.js",
+      "checks": ["planner-contract", "transaction-compensation", "source-start-contract"],
+      "passed": true,
+      "blockers": ["real-host-E2E-not-run", "R2-independent-review-required", "exact-host-relationship-transaction-unverified"]
+    },
+    {
+      "eventId": "dol-0.5.10.12:market:stall-rent",
+      "status": "source-adapted",
+      "contractTest": "tests/story_adapter_d2.test.js",
+      "checks": ["planner-contract", "transaction-compensation", "source-start-contract"],
+      "passed": true,
+      "blockers": ["real-host-E2E-not-run", "exact-host-inventory-clothing-and-time-transaction-unverified"]
+    }
+  ]
+}

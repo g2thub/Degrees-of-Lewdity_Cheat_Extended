@@ -79,6 +79,22 @@ class StoryDeliveryGateTest(unittest.TestCase):
             report["gates"]["G0"]["errors"],
         )
 
+    def test_positive_g1_claims_without_reproducible_proof_are_rejected(self):
+        evidence = {
+            "denominatorFrozen": True,
+            "platform": {
+                "singleCatalog": True,
+                "runtimeHardeningApproved": True,
+                "pendingHooksZero": True,
+                "failurePaths": [{"id": name, "passed": True} for name in FAILURE_PATHS],
+            },
+        }
+        report = evaluate(self.series, self.nodes, self.events, evidence)
+        self.assertFalse(report["gates"]["G0"]["passed"])
+        self.assertFalse(report["gates"]["G1"]["passed"])
+        self.assertIn("denominatorFrozen lacks reproducible denominatorEvidence", report["gates"]["G0"]["errors"])
+        self.assertTrue(any("platform." in error for error in report["gates"]["G1"]["errors"]))
+
     def test_complete_fixture_passes_every_gate(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
@@ -122,11 +138,35 @@ class StoryDeliveryGateTest(unittest.TestCase):
             }
             evidence = {
                 "denominatorFrozen": True,
+                "denominatorEvidence": {
+                    "passed": True,
+                    "testCommand": "python3 tools/test_story_delivery_gate.py",
+                    "testFiles": ["tools/test_story_delivery_gate.py"],
+                    "testedAt": "2026-08-18T00:00:00Z",
+                },
                 "platform": {
                     "singleCatalog": True,
                     "runtimeHardeningApproved": True,
                     "pendingHooksZero": True,
-                    "failurePaths": [{"id": name, "passed": True} for name in FAILURE_PATHS],
+                    "proofs": {
+                        field: {
+                            "passed": True,
+                            "testCommand": "node --test tests/story_runtime_core.test.js",
+                            "testFiles": ["tests/story_runtime_core.test.js"],
+                            "testedAt": "2026-08-18T00:00:00Z",
+                        }
+                        for field in ("singleCatalog", "runtimeHardeningApproved", "pendingHooksZero")
+                    },
+                    "failurePaths": [{
+                        "id": name,
+                        "passed": True,
+                        "evidence": {
+                            "passed": True,
+                            "testCommand": "node --test tests/story_runtime_core.test.js",
+                            "testFiles": ["tests/story_runtime_core.test.js"],
+                            "testedAt": "2026-08-18T00:00:00Z",
+                        },
+                    } for name in FAILURE_PATHS],
                 },
                 "adapterFamilies": [
                     {

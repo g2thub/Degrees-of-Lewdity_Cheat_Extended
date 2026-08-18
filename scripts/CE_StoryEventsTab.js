@@ -88,6 +88,10 @@
         return dependencies?.adapters?.[definition.adapterKey] || null;
     }
 
+    function testingModeEnabled(dependencies) {
+        return dependencies?.allowUnverifiedForTesting === true;
+    }
+
     function inspectEvent(definition, dependencies = {}) {
         const actualVersion = gameVersionOf(dependencies);
         if (actualVersion !== definition.gameVersion) {
@@ -111,7 +115,7 @@
         try {
             const plan = adapter.inspect();
             const diagnostics = Array.isArray(plan?.diagnostics) ? [...plan.diagnostics] : [];
-            const allowUnverifiedForTesting = dependencies.allowUnverifiedForTesting === true;
+            const allowUnverifiedForTesting = testingModeEnabled(dependencies);
             if (definition.adaptationStatus !== "verified" && !allowUnverifiedForTesting) {
                 return {
                     definition,
@@ -368,6 +372,10 @@
                 `${definition.titleZhCN || definition.title} 为 ${definition.riskLevel} 剧情。确认使用当前存档启动？`),
             get uiState() { return loadUiState(); },
             saveUiState,
+            // Release/production stays off. Dev opt-in: window.CE_ALLOW_UNVERIFIED_STORY_EVENTS = true
+            get allowUnverifiedForTesting() {
+                return root.CE_ALLOW_UNVERIFIED_STORY_EVENTS === true;
+            },
         };
         const facade = {
             list: () => inspectAll(dependencies),
@@ -395,6 +403,7 @@
         DIAGNOSTIC_LABELS,
         diagnosticText,
         writeText,
+        testingModeEnabled,
         inspectEvent,
         inspectAll,
         launchEvent,

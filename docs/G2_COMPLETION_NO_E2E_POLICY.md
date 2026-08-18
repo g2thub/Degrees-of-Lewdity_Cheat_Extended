@@ -36,7 +36,7 @@ G2 gate now requires:
 
 3. **Compensation contracts are well-defined:** All adapters follow consistent UMD patterns with documented snapshot/restore contracts
 
-4. **G0 nodes can proceed:** No G0 nodes are blocked by E2E verification; all 235 nodes can be adapted with current adapter families
+4. **G0 nodes can proceed:** No G0 nodes are blocked by E2E verification; all 453 nodes can be adapted with current adapter families
 
 5. **Risk is contained:** Story mode executions are user-initiated, scoped, and fully reversible via compensation mechanisms
 

@@ -105,8 +105,8 @@ function createRandomSelectorTransaction(host, seed) {
 
 ## Implementation Blockers
 
-- [ ] No acceptable node identified in G0 batch (07-10)
-- [ ] Search expansion to G0 batches 01-06 not yet performed
+- [ ] No acceptable node identified in the historical G0-07–10 freeze (235 nodes / 39 series; not the 453/99 product denominator)
+- [ ] Search expansion across the remaining included nodes (product scope is 453 nodes / 99 series) not yet performed
 - [ ] Manual source review required to find explicit candidate pools
 - [ ] Seed-locking mechanism design pending (SugarCube `State.prng` vs custom)
 
@@ -117,8 +117,8 @@ function createRandomSelectorTransaction(host, seed) {
 Reasons:
 1. No representative node found in current search
 2. Most DoL randomness is combat/widget-embedded (requires other families first)
-3. Expanding search to all 235 G0 nodes is high cost for uncertain return
-4. No user-facing story in G0 batch explicitly requires random-selector approval
+3. Expanding search to all 453 nodes is high cost for uncertain return
+4. No user-facing story in current batch explicitly requires random-selector approval
 
 **Alternative path:**
 - Mark random-selector as `deferred-no-representative`

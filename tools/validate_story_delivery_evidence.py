@@ -27,6 +27,22 @@ CHECKS = {
     "confirmations-enforced",
     "fingerprint-isolation",
 }
+PLATFORM_PROOFS = {"singleCatalog", "runtimeHardeningApproved", "pendingHooksZero"}
+
+
+def _valid_proof(value: Any) -> bool:
+    """A true gate claim must point to a reproducible test observation."""
+    return (
+        isinstance(value, dict)
+        and value.get("passed") is True
+        and isinstance(value.get("testCommand"), str)
+        and bool(value["testCommand"].strip())
+        and isinstance(value.get("testFiles"), list)
+        and bool(value["testFiles"])
+        and all(isinstance(item, str) and item.strip() for item in value["testFiles"])
+        and isinstance(value.get("testedAt"), str)
+        and bool(value["testedAt"].strip())
+    )
 
 
 def _sha256(path: Path) -> str:
@@ -82,6 +98,34 @@ def validate_evidence(evidence: dict[str, Any], *, fixture_manifest: Path | None
     errors: list[str] = []
     if not isinstance(evidence, dict):
         return ["evidence must be a JSON object"]
+    if evidence.get("denominatorFrozen") is True and not _valid_proof(evidence.get("denominatorEvidence")):
+        errors.append("denominatorFrozen is true without reproducible denominatorEvidence")
+    platform = evidence.get("platform", {})
+    if not isinstance(platform, dict):
+        errors.append("platform must be an object")
+    else:
+        proofs = platform.get("proofs", {})
+        if not isinstance(proofs, dict):
+            errors.append("platform.proofs must be an object")
+            proofs = {}
+        for field in PLATFORM_PROOFS:
+            if platform.get(field) is True and not _valid_proof(proofs.get(field)):
+                errors.append(f"platform.{field} is true without reproducible proof")
+        for item in platform.get("failurePaths", []):
+            if not isinstance(item, dict):
+                errors.append("platform.failurePaths entries must be objects")
+                continue
+            if item.get("passed") is True:
+                proof = item.get("evidence")
+                if not _valid_proof(proof):
+                    errors.append(f"failure path {item.get('id')!r} is true without reproducible evidence")
+        paths = [item for item in platform.get("failurePaths", []) if isinstance(item, dict)]
+        summary = evidence.get("summary", {})
+        if summary:
+            passed = sum(item.get("passed") is True for item in paths)
+            pending = sum(item.get("passed") is not True and item.get("status") == "pending" for item in paths)
+            if summary.get("totalFailurePaths") != len(paths) or summary.get("passed") != passed or summary.get("pending") != pending:
+                errors.append("summary failure-path counts do not match platform.failurePaths")
     for item in evidence.get("nodeE2E", []):
         if not isinstance(item, dict):
             errors.append("nodeE2E entries must be objects")

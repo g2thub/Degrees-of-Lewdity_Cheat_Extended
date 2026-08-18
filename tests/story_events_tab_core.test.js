@@ -70,8 +70,32 @@ test('source-adapted event remains disabled until real-host verification', () =>
   const value = dependencies({ ok: true, diagnostics: [], writes: [] }, calls);
   const result = tab.launchEvent(b1.EVENT_ID, value);
   assert.equal(result.reason, 'conditions-unresolved');
+  assert.equal(result.inspected.canLaunch, false);
   assert.equal(result.inspected.diagnostics.at(-1).code, 'event-not-verified');
   assert.deepEqual(calls, ['inspect']);
+});
+
+test('testing mode defaults off and rejects non-boolean opt-in values', () => {
+  assert.equal(tab.testingModeEnabled(), false);
+  assert.equal(tab.testingModeEnabled({}), false);
+  assert.equal(tab.testingModeEnabled({ allowUnverifiedForTesting: false }), false);
+  for (const value of ['true', '1', 1, {}, [], 'yes']) {
+    assert.equal(tab.testingModeEnabled({ allowUnverifiedForTesting: value }), false);
+  }
+  assert.equal(tab.testingModeEnabled({ allowUnverifiedForTesting: true }), true);
+
+  const definition = tab.EVENT_DEFINITIONS[0];
+  assert.equal(definition.adaptationStatus, 'source-adapted');
+  const omitted = tab.inspectEvent(definition, dependencies({ ok: true, diagnostics: [], writes: [] }));
+  assert.equal(omitted.canLaunch, false);
+  assert.equal(omitted.diagnostics.at(-1).code, 'event-not-verified');
+
+  const explicitOff = dependencies({ ok: true, diagnostics: [], writes: [] });
+  explicitOff.allowUnverifiedForTesting = false;
+  const blocked = tab.inspectEvent(definition, explicitOff);
+  assert.equal(blocked.canLaunch, false);
+  assert.equal(blocked.diagnostics.at(-1).code, 'event-not-verified');
+  assert.equal(tab.launchEvent(definition.eventId, explicitOff).ok, false);
 });
 
 test('unverified testing requires an explicit boolean opt-in and reports a warning', () => {
@@ -88,6 +112,20 @@ test('unverified testing requires an explicit boolean opt-in and reports a warni
   assert.equal(inspected.diagnostics.at(-1).code, 'event-in-testing');
   assert.equal(tab.launchEvent(inspected.definition.eventId, value).ok, true);
   assert.deepEqual(calls, ['inspect', 'inspect', 'launch']);
+});
+
+test('opt-in testing still cannot launch when the plan is not ok', () => {
+  const calls = [];
+  const value = dependencies({
+    ok: false,
+    diagnostics: [{ requirementId: 'exposure', code: 'clothing-adapter-required' }],
+  }, calls);
+  value.allowUnverifiedForTesting = true;
+  const inspected = tab.inspectEvent(tab.EVENT_DEFINITIONS[0], value);
+  assert.equal(inspected.canLaunch, false);
+  assert.equal(inspected.diagnostics.at(-1).code, 'event-in-testing');
+  assert.equal(tab.launchEvent(inspected.definition.eventId, value).reason, 'conditions-unresolved');
+  assert.deepEqual(calls, ['inspect', 'inspect']);
 });
 
 test('testing diagnostics do not mutate the adapter plan', () => {
@@ -107,6 +145,74 @@ test('verified definitions can launch after their condition plan is satisfied', 
   const inspected = tab.inspectEvent(definition, dependencies({ ok: true, diagnostics: [], writes: [] }, calls));
   assert.equal(inspected.canLaunch, true);
   assert.deepEqual(calls, ['inspect']);
+});
+
+test('verified nodes can launch regardless of the testing-mode switch', () => {
+  const definition = { ...tab.EVENT_DEFINITIONS[0], adaptationStatus: 'verified' };
+  for (const flag of [undefined, false, true, 'true', 1]) {
+    const value = dependencies({ ok: true, diagnostics: [{ requirementId: 'ok', code: 'already-met' }], writes: [] });
+    if (flag !== undefined) value.allowUnverifiedForTesting = flag;
+    const inspected = tab.inspectEvent(definition, value);
+    assert.equal(inspected.canLaunch, true, `flag=${String(flag)}`);
+    assert.equal(inspected.diagnostics.some(item => item.code === 'event-not-verified'), false);
+    assert.equal(inspected.diagnostics.some(item => item.code === 'event-in-testing'), false);
+  }
+
+  const unmet = dependencies({
+    ok: false,
+    diagnostics: [{ requirementId: 'exposure', code: 'clothing-adapter-required' }],
+  });
+  unmet.allowUnverifiedForTesting = true;
+  assert.equal(tab.inspectEvent(definition, unmet).canLaunch, false);
+});
+
+test('browser facade production default is off and only the window boolean opts in', () => {
+  const definition = tab.EVENT_DEFINITIONS[0];
+  assert.equal(definition.adaptationStatus, 'source-adapted');
+  const adapter = {
+    inspect: () => ({ ok: true, diagnostics: [], writes: [] }),
+    launch: () => ({ ok: true, source: 'adapter' }),
+  };
+  const root = {
+    setup: { [definition.adapterKey]: adapter },
+    StartConfig: { version: definition.gameVersion },
+    State: { variables: { CE_ALLOW_UNVERIFIED_STORY_EVENTS: true, allowUnverifiedForTesting: true } },
+    V: { CE_ALLOW_UNVERIFIED_STORY_EVENTS: true },
+  };
+
+  const facade = tab.createBrowserFacade(root);
+  const listed = facade.list().find(item => item.definition.eventId === definition.eventId);
+  assert.equal(listed.canLaunch, false);
+  assert.equal(listed.diagnostics.at(-1).code, 'event-not-verified');
+  assert.equal(facade.launch(definition.eventId).ok, false);
+
+  for (const value of ['true', 1, '1', { enabled: true }]) {
+    root.CE_ALLOW_UNVERIFIED_STORY_EVENTS = value;
+    const stillBlocked = facade.list().find(item => item.definition.eventId === definition.eventId);
+    assert.equal(stillBlocked.canLaunch, false, `window flag=${String(value)}`);
+  }
+
+  root.CE_ALLOW_UNVERIFIED_STORY_EVENTS = true;
+  const testing = facade.list().find(item => item.definition.eventId === definition.eventId);
+  assert.equal(testing.canLaunch, true);
+  assert.equal(testing.diagnostics.at(-1).code, 'event-in-testing');
+  assert.equal(facade.launch(definition.eventId).ok, true);
+
+  const verified = { ...definition, adaptationStatus: 'verified' };
+  delete root.CE_ALLOW_UNVERIFIED_STORY_EVENTS;
+  const verifiedOff = tab.inspectEvent(verified, {
+    gameVersion: definition.gameVersion,
+    adapterFor: () => adapter,
+  });
+  root.CE_ALLOW_UNVERIFIED_STORY_EVENTS = true;
+  const verifiedOn = tab.inspectEvent(verified, {
+    gameVersion: definition.gameVersion,
+    adapterFor: () => adapter,
+    get allowUnverifiedForTesting() { return root.CE_ALLOW_UNVERIFIED_STORY_EVENTS === true; },
+  });
+  assert.equal(verifiedOff.canLaunch, true);
+  assert.equal(verifiedOn.canLaunch, true);
+  assert.equal(verifiedOn.diagnostics.some(item => item.code === 'event-in-testing'), false);
 });
 
 test('version mismatch disables B1 without inspecting or launching it', () => {

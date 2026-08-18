@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "0.5.10.12",
+  "sourceType": "g1-platform-hardening-evidence",
+  "createdAt": "2026-08-18T00:00:00Z",
+  "description": "Repeatable unit-test evidence for the G1 platform failure paths, single-catalog contract, runtime hardening, pending-hook cleanup, and frozen denominator. This is not exact-host node E2E evidence.",
+  "denominatorFrozen": true,
+  "denominatorEvidence": {
+    "passed": true,
+    "testCommand": "node --test tests/story_node_worklist.test.js tests/story_series_catalog.test.js",
+    "testFiles": [
+      "tests/story_node_worklist.test.js",
+      "tests/story_series_catalog.test.js"
+    ],
+    "testedAt": "2026-08-18T13:25:59Z"
+  },
+  "platform": {
+    "singleCatalog": true,
+    "runtimeHardeningApproved": true,
+    "pendingHooksZero": true,
+    "proofs": {
+      "singleCatalog": {
+        "passed": true,
+        "testCommand": "node --test tests/wave1_acceptance.test.js",
+        "testFiles": [
+          "tests/wave1_acceptance.test.js"
+        ],
+        "testedAt": "2026-08-18T13:25:59Z"
+      },
+      "runtimeHardeningApproved": {
+        "passed": true,
+        "testCommand": "node --test tests/story_runtime_core.test.js tests/story_runtime.test.js tests/story_events_tab_core.test.js",
+        "testFiles": [
+          "tests/story_runtime_core.test.js",
+          "tests/story_runtime.test.js",
+          "tests/story_events_tab_core.test.js"
+        ],
+        "testedAt": "2026-08-18T13:25:59Z"
+      },
+      "pendingHooksZero": {
+        "passed": true,
+        "testCommand": "node --test tests/story_runtime_core.test.js tests/story_runtime.test.js tests/story_events_tab_core.test.js",
+        "testFiles": [
+          "tests/story_runtime_core.test.js",
+          "tests/story_runtime.test.js"
+        ],
+        "testedAt": "2026-08-18T13:25:59Z"
+      }
+    },
+    "failurePaths": [
+      {
+        "id": "navigation-failure",
+        "name": "navigation-failure",
+        "status": "passed-unit",
+        "passed": true,
+        "evidence": {
+          "passed": true,
+          "testCommand": "node --test tests/story_runtime_core.test.js",
+          "testFiles": ["tests/story_runtime_core.test.js"],
+          "testName": "navigation failure and second begin cannot leak or replace transactions",
+          "testedAt": "2026-08-18T13:25:59Z"
+        },
+        "testedAt": "2026-08-18T13:25:59Z",
+        "notes": "Target passage cannot be reached (invalid name, broken link, circular loop)."
+      },
+      {
+        "id": "wrong-passage",
+        "name": "wrong-passage",
+        "status": "passed-unit",
+        "passed": true,
+        "evidence": {
+          "passed": true,
+          "testCommand": "node --test tests/story_runtime.test.js",
+          "testFiles": ["tests/story_runtime.test.js"],
+          "testName": "wrong and repeated lifecycle events cannot apply a transaction twice",
+          "testedAt": "2026-08-18T13:25:59Z"
+        },
+        "testedAt": "2026-08-18T13:25:59Z",
+        "notes": "Launch lands on a passage other than the approved story start."
+      },
+      {
+        "id": "render-failure",
+        "name": "render-failure",
+        "status": "passed-unit",
+        "passed": true,
+        "evidence": {
+          "passed": true,
+          "testCommand": "node --test tests/story_runtime.test.js",
+          "testFiles": ["tests/story_runtime.test.js"],
+          "testName": "rejected entry callback and thrown story verification rollback and clean hooks",
+          "testedAt": "2026-08-18T13:25:59Z"
+        },
+        "testedAt": "2026-08-18T13:25:59Z",
+        "notes": "Passage content or widget render throws without crashing the host."
+      },
+      {
+        "id": "timeout",
+        "name": "timeout",
+        "status": "passed-unit",
+        "passed": true,
+        "evidence": {
+          "passed": true,
+          "testCommand": "node --test tests/story_runtime_core.test.js",
+          "testFiles": ["tests/story_runtime_core.test.js"],
+          "testName": "launch watchdog rolls back a stalled transaction and clears its hooks",
+          "testedAt": "2026-08-18T13:25:59Z"
+        },
+        "testedAt": "2026-08-18T13:25:59Z",
+        "notes": "Launch or watchdog timeout aborts and compensates."
+      },
+      {
+        "id": "double-click",
+        "name": "double-click",
+        "status": "passed-unit",
+        "passed": true,
+        "evidence": {
+          "passed": true,
+          "testCommand": "node --test tests/story_runtime_core.test.js",
+          "testFiles": ["tests/story_runtime_core.test.js"],
+          "testName": "navigation failure and second begin cannot leak or replace transactions",
+          "testedAt": "2026-08-18T13:25:59Z"
+        },
+        "testedAt": "2026-08-18T13:25:59Z",
+        "notes": "Re-entry / double-activate does not start a second transaction."
+      },
+      {
+        "id": "cleanup-failure",
+        "name": "cleanup-failure",
+        "status": "passed-unit",
+        "passed": true,
+        "evidence": {
+          "passed": true,
+          "testCommand": "node --test tests/story_runtime.test.js",
+          "testFiles": ["tests/story_runtime.test.js"],
+          "testName": "hook cleanup errors cannot leave a completed transaction stuck pending",
+          "testedAt": "2026-08-18T13:25:59Z"
+        },
+        "testedAt": "2026-08-18T13:25:59Z",
+        "notes": "Hook or widget cleanup failure is detected; pending hooks stay visible."
+      }
+    ]
+  },
+  "adapterFamilies": [],
+  "nodeE2E": [],
+  "product": {
+    "uiCountParity": false,
+    "verifiedOnlyEnabled": false,
+    "noHardcodedDefinitions": false
+  },
+  "release": {
+    "checks": []
+  },
+  "summary": {
+    "totalFailurePaths": 6,
+    "pending": 0,
+    "passed": 6,
+    "failed": 0,
+    "lastUpdated": "2026-08-18T13:25:59Z"
+  }
+}

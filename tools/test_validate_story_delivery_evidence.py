@@ -13,6 +13,18 @@ from validate_story_delivery_evidence import (
 
 
 class StoryDeliveryEvidenceTest(unittest.TestCase):
+    def test_true_platform_claim_requires_reproducible_proof(self):
+        evidence = {
+            "platform": {
+                "singleCatalog": True,
+                "proofs": {},
+                "failurePaths": [{"id": "navigation-failure", "passed": True}],
+            }
+        }
+        errors = validate_evidence(evidence)
+        self.assertTrue(any("singleCatalog" in error for error in errors))
+        self.assertTrue(any("navigation-failure" in error for error in errors))
+
     def test_passed_node_requires_all_fixture_classes_and_checks(self):
         evidence = {"nodeE2E": [{
             "eventId": "B1",
