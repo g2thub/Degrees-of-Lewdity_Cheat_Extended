@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "0.5.10.12",
+  "wave": "G3-Wave2",
+  "evidenceKind": "host-like-contract",
+  "exactHost": false,
+  "promotionPolicy": "contract evidence cannot promote source-adapted to verified",
+  "nodes": [
+    {
+      "eventId": "dol-0.5.10.12:arcade:tenyclus",
+      "status": "source-adapted",
+      "contractTests": ["tests/story_adapter_e1_tenyclus.test.js"],
+      "passed": true,
+      "blockers": ["real-host-E2E-not-run", "kidnapping-overlay-cleanup-pending", "combat-overlay-cleanup-pending", "captivity-overlay-cleanup-pending"]
+    },
+    {
+      "eventId": "dol-0.5.10.12:brothel:raid",
+      "status": "source-adapted",
+      "contractTests": ["tests/story_adapter_wave2_combat_captivity.test.js"],
+      "passed": true,
+      "blockers": ["real-host-E2E-not-run", "combat-overlay-cleanup-pending", "captivity-overlay-cleanup-pending"]
+    },
+    {
+      "eventId": "dol-0.5.10.12:docks:activities",
+      "status": "source-adapted",
+      "contractTests": ["tests/story_adapter_wave2_combat_captivity.test.js"],
+      "passed": true,
+      "blockers": ["real-host-E2E-not-run", "combat-overlay-cleanup-pending", "captivity-overlay-cleanup-pending"]
+    },
+    {
+      "eventId": "dol-0.5.10.12:school-project:maths",
+      "status": "source-adapted",
+      "contractTests": ["tests/story_adapter_w2_maths_project.test.js", "tests/story_planner_w2_maths_project.test.js"],
+      "passed": true,
+      "blockers": ["real-host-E2E-not-run"]
+    }
+  ]
+}

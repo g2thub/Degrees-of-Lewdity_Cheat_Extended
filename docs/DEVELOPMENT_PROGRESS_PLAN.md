@@ -4,7 +4,7 @@
 **生效日期：** 2026-08-18
 **宿主：** DoL `0.5.10.12`
 **模组：** Cheat Extended 1.22.1
-**当前阶段：** G3 节点适配（Wave 1）
+**当前阶段：** G3 节点适配（Wave 2）
 **Wave 0：** 2026-08-18 关闭
 
 本文取代此前所有进度报告、剩余工作快照和“下一步摘要”。过程规范仍以 [STORY_FULL_DELIVERY_WORKFLOW.md](STORY_FULL_DELIVERY_WORKFLOW.md) 为准；本文只回答三件事：现在到哪了、数字以谁为准、接下来按什么顺序做。
@@ -37,8 +37,8 @@ candidate -> condition-planned -> source-adapted -> verified
 | 状态 | 数量 | 含义 |
 | --- | ---: | --- |
 | candidate | 443 | 已分界、规划字段已挂上，条件/remedy/回滚仍有 blocker |
-| condition-planned | 4 | 条件计划已人工收过一轮，尚未写成适配器 |
-| source-adapted | 6 | 适配器 + 单测已有，精确宿主未验 |
+| condition-planned | 0 | 当前 Wave 2 条件计划已进入适配器合同 |
+| source-adapted | 10 | 适配器 + 合同测试已有，精确宿主未验 |
 | verified | **0** | 精确宿主 E2E 通过，可对用户启用 |
 
 ### 1.3 退役的进度体系
@@ -149,7 +149,7 @@ candidate -> condition-planned -> source-adapted -> verified
 - 上述合同证据明确标记为 `exactHost: false`，不能用于升级 `verified`。精确宿主 E2E 尚未执行，六个节点继续保持 `source-adapted` 并带具体 blocker。
 - 因此 Wave 1 仍在进行中；剩余关闭条件是六节点的精确宿主五项检查与至少一个合格的 `verified` 提升。
 
-### Wave 2 — 4 个 condition-planned 节点
+### Wave 2 — 4 个 condition-planned 节点 ✅ 合同适配完成
 
 目标：把已经收过条件的节点写成适配器。
 
@@ -159,6 +159,13 @@ candidate -> condition-planned -> source-adapted -> verified
 4. Brothel raid（高风险，先确认 R2/R3 和回滚，再写代码）
 
 完成标准：四个节点至少到 `source-adapted`；能升 verified 的当场升，不能的留下 typed blocker。
+
+当前进展（2026-08-18）：
+
+- 四个节点均已达到 `source-adapted`：Tenyclus、Brothel raid、Docks activities、Maths project work。
+- 四个节点均有 planner/adapter 合同测试；Maths 保留 `real-host-E2E-not-run`，Tenyclus/Brothel/Docks 另外保留 combat/captivity/overlay blocker。
+- Tenyclus 的高风险 launch 在 overlay 清理合同未证明前始终 fail-closed；Brothel 和 Docks 只初始化已批准的原生 combat 事务，不伪造捕获或战斗结果。
+- 四个节点均为 `verified: false`。Wave 2 的剩余工作是精确宿主 E2E 与五项节点检查，不是继续扩写未证明的 remedy。
 
 ### Wave 3 — 按风险批量适配剩余节点
 
@@ -224,8 +231,8 @@ candidate -> condition-planned -> source-adapted -> verified
 | 系列 partitioned | 99 | 99 |
 | 系列 series-complete | 0 | 99 |
 | 节点 candidate | 443 | 0 |
-| 节点 condition-planned | 4 | 过渡态 |
-| 节点 source-adapted | 6 | 过渡态 |
+| 节点 condition-planned | 0 | 过渡态 |
+| 节点 source-adapted | 10 | 过渡态 |
 | 节点 verified | 0 | 453 |
 | 家族已批准 / 延期 | 8 / 2 | 8 / 2，或延期转正 |
 | G1 证据 | 6 条失败路径通过，G1 已关闭 | 6 条失败路径通过 |

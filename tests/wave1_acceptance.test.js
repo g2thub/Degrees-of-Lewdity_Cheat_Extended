@@ -11,7 +11,7 @@ function load(relativePath) {
     return JSON.parse(fs.readFileSync(path.join(ROOT, relativePath), 'utf8'));
 }
 
-test('Wave 1 denominator and node status counts match the active progress plan', () => {
+test('Current denominator and node status counts match the active progress plan', () => {
     const seriesCatalog = load('data/story-series-catalog-0.5.10.12.json');
     const worklist = load('data/story-node-worklist-0.5.10.12.json');
     const statuses = worklist.nodes.reduce((counts, node) => {
@@ -21,11 +21,7 @@ test('Wave 1 denominator and node status counts match the active progress plan',
 
     assert.equal(seriesCatalog.series.length, 99);
     assert.equal(worklist.nodes.length, 453);
-    assert.deepEqual(statuses, {
-        candidate: 443,
-        'condition-planned': 4,
-        'source-adapted': 6,
-    });
+    assert.deepEqual(statuses, { candidate: 443, 'source-adapted': 10 });
     assert.equal(worklist.nodes.filter(node => node.adaptationStatus === 'verified').length, 0);
 });
 

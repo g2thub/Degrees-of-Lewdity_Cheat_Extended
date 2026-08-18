@@ -48,12 +48,17 @@
     "scripts/CE_StoryPlanner_C1_SoupKitchenMaths.js",
     "scripts/CE_StoryPlanner_C2_RobinHugCuddle.js",
     "scripts/CE_StoryPlanner_D2_StallRent.js",
+    "scripts/CE_StoryPlanner_E1_Tenyclus.js",
+    "scripts/CE_StoryPlanner_W2MathsProject.js",
     "scripts/CE_StoryAdapter_B1_DancingLesson.js",
     "scripts/CE_StoryAdapter_D1_HeelLesson.js",
     "scripts/CE_StoryAdapter_B2_YogaClass.js",
     "scripts/CE_StoryAdapter_C1_SoupKitchenMaths.js",
     "scripts/CE_StoryAdapter_C2_RobinHugCuddle.js",
     "scripts/CE_StoryAdapter_D2_StallRent.js",
+    "scripts/CE_StoryAdapter_E1_Tenyclus.js",
+    "scripts/CE_StoryAdapter_W2MathsProject.js",
+    "scripts/CE_StoryAdapter_Wave2_CombatCaptivity.js",
     "scripts/CE_StoryEventsTab.js"
   ],
   "tweeFileList": [

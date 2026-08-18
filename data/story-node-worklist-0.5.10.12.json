@@ -1796,15 +1796,17 @@
         "host:d6b1e6ac8ba2:passage:4782"
       ],
       "blockers": [
-        "typed-condition-contract-pending",
-        "real-host-E2E-not-run"
+        "real-host-E2E-not-run",
+        "kidnapping-overlay-cleanup-pending",
+        "combat-overlay-cleanup-pending",
+        "captivity-overlay-cleanup-pending"
       ],
-      "adaptationStatus": "condition-planned",
+      "adaptationStatus": "source-adapted",
       "seriesKey": "dol-0.5.10.12:arcade-and-amusement-encounters",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "M5 condition planning",
-      "nextAction": "complete typed requirements, remedies, and allowed paths before source adaptation",
+      "owner": "Wave 2 E1 Tenyclus",
+      "nextAction": "run exact-host E2E and resolve high-risk overlay contracts before verified promotion",
       "requirements": [],
       "remedies": [],
       "allowedPaths": [],
@@ -1814,11 +1816,11 @@
         "strategy": null
       },
       "validate": [],
-      "riskLevel": "unassessed",
-      "reversible": null,
+      "riskLevel": "R3",
+      "reversible": false,
       "externalWrites": [],
-      "adapterFamilies": [],
-      "triggerStrategy": "source-entry-planned",
+      "adapterFamilies": ["combat-captivity-overlay"],
+      "triggerStrategy": "source-entry-fail-closed",
       "sourceEvidence": {
         "directStaticLinkObserved": true,
         "naturalSourceResolved": true,
@@ -23176,15 +23178,16 @@
         "host:d6b1e6ac8ba2:passage:5039"
       ],
       "blockers": [
-        "typed-condition-contract-pending",
-        "real-host-E2E-not-run"
+        "real-host-E2E-not-run",
+        "combat-overlay-cleanup-pending",
+        "captivity-overlay-cleanup-pending"
       ],
-      "adaptationStatus": "condition-planned",
+      "adaptationStatus": "source-adapted",
       "seriesKey": "dol-0.5.10.12:brothel-work-and-encounters",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "M5 condition planning",
-      "nextAction": "complete typed requirements, remedies, and allowed paths before source adaptation",
+      "owner": "Wave 2 combat/captivity",
+      "nextAction": "run exact-host E2E and resolve raid overlay contracts before verified promotion",
       "requirements": [],
       "remedies": [],
       "allowedPaths": [],
@@ -23194,11 +23197,11 @@
         "strategy": null
       },
       "validate": [],
-      "riskLevel": "unassessed",
-      "reversible": null,
+      "riskLevel": "R3",
+      "reversible": false,
       "externalWrites": [],
-      "adapterFamilies": [],
-      "triggerStrategy": "undetermined",
+      "adapterFamilies": ["combat-captivity-overlay"],
+      "triggerStrategy": "source-entry-fail-closed",
       "sourceEvidence": {
         "directStaticLinkObserved": false,
         "naturalSourceResolved": true,
@@ -27816,15 +27819,16 @@
         "host:d6b1e6ac8ba2:passage:5746"
       ],
       "blockers": [
-        "typed-condition-contract-pending",
-        "real-host-E2E-not-run"
+        "real-host-E2E-not-run",
+        "combat-overlay-cleanup-pending",
+        "captivity-overlay-cleanup-pending"
       ],
-      "adaptationStatus": "condition-planned",
+      "adaptationStatus": "source-adapted",
       "seriesKey": "dol-0.5.10.12:docks-and-sea-activities",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "M5 condition planning",
-      "nextAction": "complete typed requirements, remedies, and allowed paths before source adaptation",
+      "owner": "Wave 2 combat/captivity",
+      "nextAction": "run exact-host E2E and resolve docks overlay contracts before verified promotion",
       "requirements": [],
       "remedies": [],
       "allowedPaths": [],
@@ -27834,11 +27838,11 @@
         "strategy": null
       },
       "validate": [],
-      "riskLevel": "unassessed",
-      "reversible": null,
+      "riskLevel": "R3",
+      "reversible": false,
       "externalWrites": [],
-      "adapterFamilies": [],
-      "triggerStrategy": "source-entry-planned",
+      "adapterFamilies": ["combat-captivity-overlay"],
+      "triggerStrategy": "source-entry-fail-closed",
       "sourceEvidence": {
         "directStaticLinkObserved": true,
         "naturalSourceResolved": true,
@@ -149944,29 +149948,39 @@
         "host:d6b1e6ac8ba2:passage:9534"
       ],
       "blockers": [
-        "typed-condition-contract-pending",
         "real-host-E2E-not-run"
       ],
-      "adaptationStatus": "condition-planned",
+      "adaptationStatus": "source-adapted",
       "seriesKey": "dol-0.5.10.12:school-science-and-maths-projects",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "M5 condition planning",
-      "nextAction": "complete typed requirements, remedies, and allowed paths before source adaptation",
-      "requirements": [],
+      "owner": "Wave 2 Maths Project",
+      "nextAction": "run exact-host E2E and verify native School Library -> Maths Project link",
+      "requirements": [
+        { "id": "maths-project-active", "expression": "V.mathsproject == 'ongoing'", "adapterFamily": "task" },
+        { "id": "maths-chance-initialized", "expression": "V.mathschance >= 0", "adapterFamily": "task" },
+        { "id": "maths-stim-initialized", "expression": "V.mathsstim >= 0", "adapterFamily": "task" },
+        { "id": "maths-info-initialized", "expression": "V.mathsinfo >= 0", "adapterFamily": "task" },
+        { "id": "library-not-known", "expression": "V.mathslibraryknown != 1", "adapterFamily": "task" },
+        { "id": "library-student-not-active", "expression": "V.mathslibrarystudent != 1", "adapterFamily": "task" },
+        { "id": "school-day", "expression": "Time.schoolDay == true", "adapterFamily": "time" },
+        { "id": "school-state", "expression": "schoolstate in morning|afternoon|lunch", "adapterFamily": "time" },
+        { "id": "not-exposed", "expression": "V.exposed < 1", "adapterFamily": "clothing" },
+        { "id": "school-location", "expression": "V.location == 'school'", "adapterFamily": "location" }
+      ],
       "remedies": [],
       "allowedPaths": [],
-      "temporaryState": [],
+      "temporaryState": ["V.location", "V.outside", "V.bus", "V.phase"],
       "cleanup": {
-        "status": "unassessed",
-        "strategy": null
+        "status": "planned",
+        "strategy": "native source-link trigger compensation via StoryRuntime"
       },
-      "validate": [],
-      "riskLevel": "unassessed",
-      "reversible": null,
+      "validate": ["all ten condition assertions pass", "rendered passage equals Maths Project"],
+      "riskLevel": "R1",
+      "reversible": true,
       "externalWrites": [],
-      "adapterFamilies": [],
-      "triggerStrategy": "undetermined",
+      "adapterFamilies": ["task", "time", "clothing", "location", "temporary-context"],
+      "triggerStrategy": "source-link",
       "sourceEvidence": {
         "directStaticLinkObserved": false,
         "naturalSourceResolved": true,
