@@ -13,6 +13,7 @@ from story_delivery_gate import (
     FAILURE_PATHS,
     FIXTURE_CLASSES,
     NODE_E2E_CHECKS,
+    NODE_CONTRACT_CHECKS,
     RELEASE_CHECKS,
     evaluate,
     main,
@@ -56,7 +57,7 @@ class StoryDeliveryGateTest(unittest.TestCase):
         )
         self.assertTrue(all(not gate["passed"] for gate in report["gates"].values()))
 
-    def test_verified_flag_without_e2e_evidence_is_rejected(self):
+    def test_verified_flag_without_contract_evidence_is_rejected(self):
         nodes = copy.deepcopy(self.nodes)
         nodes["nodes"][0]["verified"] = True
         nodes["nodes"][0]["adaptationStatus"] = "verified"
@@ -67,6 +68,31 @@ class StoryDeliveryGateTest(unittest.TestCase):
         self.assertEqual(report["metrics"]["nodes"]["verifiedWithEvidence"], 0)
         self.assertFalse(report["gates"]["G3"]["passed"])
         self.assertFalse(report["gates"]["G5"]["passed"])
+
+    def test_g3_accepts_reproducible_contract_without_e2e(self):
+        node = copy.deepcopy(self.nodes["nodes"][0])
+        node["adaptationStatus"] = "source-adapted"
+        node["verified"] = False
+        event_id = node["eventId"]
+        proof = {
+            "passed": True,
+            "testCommand": "node --test tests/story_adapter_c1.test.js",
+            "testFiles": ["tests/story_adapter_c1.test.js"],
+            "testedAt": "2026-08-18T00:00:00Z",
+        }
+        report = evaluate(
+            {"gameVersion": "0.5.10.12", "series": []},
+            {"nodes": [node]},
+            {"events": [{"eventId": event_id}]},
+            {"nodeContracts": [{
+                "eventId": event_id,
+                "passed": True,
+                "checks": [{"id": name, "passed": True} for name in NODE_CONTRACT_CHECKS],
+                "evidence": proof,
+            }]},
+        )
+
+        self.assertTrue(report["gates"]["G3"]["passed"], report["gates"]["G3"])
 
     def test_unpartitioned_series_cannot_be_hidden_by_one_partitioned_node(self):
         series = copy.deepcopy(self.series)
@@ -94,6 +120,22 @@ class StoryDeliveryGateTest(unittest.TestCase):
         self.assertFalse(report["gates"]["G1"]["passed"])
         self.assertIn("denominatorFrozen lacks reproducible denominatorEvidence", report["gates"]["G0"]["errors"])
         self.assertTrue(any("platform." in error for error in report["gates"]["G1"]["errors"]))
+
+    def test_g2_accepts_explicit_typed_deferrals_but_not_bare_missing_families(self):
+        evidence = {"adapterFamilies": []}
+        for family in sorted(ADAPTER_FAMILIES):
+            evidence["adapterFamilies"].append({
+                "family": family,
+                "status": "deferred-no-representative",
+                "deferralReason": "No safe representative exists in the admitted cohort.",
+                "blockers": ["representative-policy-pending"],
+            })
+        report = evaluate(self.series, self.nodes, self.events, evidence)
+        self.assertTrue(report["gates"]["G2"]["passed"])
+
+        del evidence["adapterFamilies"][0]["deferralReason"]
+        report = evaluate(self.series, self.nodes, self.events, evidence)
+        self.assertFalse(report["gates"]["G2"]["passed"])
 
     def test_complete_fixture_passes_every_gate(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -168,14 +210,19 @@ class StoryDeliveryGateTest(unittest.TestCase):
                         },
                     } for name in FAILURE_PATHS],
                 },
-                "adapterFamilies": [
+                    "adapterFamilies": [
                     {
                         "family": family,
                         "passed": True,
                         "nativeSideEffectsOnce": True,
                         "failureRestoresSnapshot": True,
                         "approvedBy": "Sol reviewer",
-                        "hostSha256": "a" * 64,
+                        "evidence": {
+                            "passed": True,
+                            "testCommand": "node --test tests/story_adapter_c1.test.js",
+                            "testFiles": ["tests/story_adapter_c1.test.js"],
+                            "testedAt": "2026-08-18T00:00:00Z",
+                        },
                     }
                     for family in ADAPTER_FAMILIES
                 ],
@@ -190,6 +237,17 @@ class StoryDeliveryGateTest(unittest.TestCase):
                         "checks": [{"id": name, "passed": True} for name in NODE_E2E_CHECKS],
                     }
                 ],
+                "nodeContracts": [{
+                    "eventId": "event-1",
+                    "passed": True,
+                    "checks": [{"id": name, "passed": True} for name in NODE_CONTRACT_CHECKS],
+                    "evidence": {
+                        "passed": True,
+                        "testCommand": "node --test tests/g3_wave1_contract.test.js",
+                        "testFiles": ["tests/g3_wave1_contract.test.js"],
+                        "testedAt": "2026-08-18T00:00:00Z",
+                    },
+                }],
                 "product": {
                     "uiCountParity": True,
                     "verifiedOnlyEnabled": True,

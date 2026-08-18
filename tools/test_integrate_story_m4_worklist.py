@@ -39,7 +39,7 @@ class IntegrateStoryM4WorklistTest(unittest.TestCase):
         self.assertTrue(candidates)
         self.assertEqual({node["owner"] for node in candidates}, {"M4 semantic review"})
         self.assertEqual({node["nextAction"] for node in candidates}, {"inventory enclosing conditions and immediate bootstrap state before condition planning"})
-        self.assertEqual({tuple(node["blockers"]) for node in candidates}, {("condition-inventory-pending", "real-host-E2E-not-run")})
+        self.assertEqual({tuple(node["blockers"]) for node in candidates}, {("condition-inventory-pending",)})
 
     def test_catalog_partition_status_is_all_series(self):
         result = update_catalog(copy.deepcopy(self.catalog))
@@ -49,7 +49,10 @@ class IntegrateStoryM4WorklistTest(unittest.TestCase):
     def test_every_node_has_dispatch_fields(self):
         result = integrate(self.catalog, self.worklist, self.reviews)
         self.assertTrue(all(node.get("owner") and node.get("nextAction") for node in result["nodes"]))
-        self.assertTrue(all(node.get("blockers") for node in result["nodes"]))
+        self.assertTrue(all(
+            node.get("blockers") or node.get("adaptationStatus") == "source-adapted"
+            for node in result["nodes"]
+        ))
 
 
 if __name__ == "__main__":

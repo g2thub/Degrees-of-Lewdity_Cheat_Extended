@@ -291,7 +291,7 @@ def build_batch(
             natural_source, entry_quality = choose_source(start, series_slug, incoming, list(passages_by_title.values()))
             source_row = passages_by_title[natural_source]
             refs = list(dict.fromkeys([source_ref(source_row), source_ref(start_row)]))
-            blockers = ["condition-inventory-pending", "exact-host-e2e-deferred"]
+            blockers = ["condition-inventory-pending"]
             if entry_quality.startswith("unresolved-"):
                 blockers.insert(0, "natural-source-trace-unresolved")
             node = {
@@ -337,7 +337,7 @@ def build_batch(
     return {
         "schemaVersion": 1,
         "batchIds": [batch_id],
-        "reviewStatus": "semantic-review-complete-e2e-deferred" if unresolved_series == 0 else "semantic-review-incomplete",
+        "reviewStatus": "semantic-review-complete-static-evidence" if unresolved_series == 0 else "semantic-review-incomplete",
         "host": {"version": HOST_VERSION, "sha256": HOST_SHA256, "source": HOST_REF},
         "series": reviewed_series,
         "summary": {
@@ -348,7 +348,7 @@ def build_batch(
             "unresolvedSeries": unresolved_series,
             "unresolvedNodes": unresolved_nodes,
             "verifiedNodes": 0,
-            "e2eDeferred": True,
+            "verificationPolicy": "static-contract-only",
         },
     }
 

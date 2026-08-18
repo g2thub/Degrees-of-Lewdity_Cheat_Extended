@@ -63,7 +63,8 @@ def integrate(worklist, plans):
         "status": "condition-plans-integrated",
         "plannedNodes": len(nodes),
         "verifiedNodes": sum(n.get("verified") is True for n in nodes),
-        "e2e": "deferred-until-final-release-package",
+        "e2e": "cancelled-by-product-policy",
+        "verificationPolicy": "static-contract-only",
     }
     return result
 
@@ -85,7 +86,8 @@ def main():
         "nodes": len(result["nodes"]),
         "excludedPlanNodes": len(plans) - len(result["nodes"]),
         "verifiedNodes": 0,
-        "e2e": "deferred-until-final-release-package",
+        "e2e": "cancelled-by-product-policy",
+        "verificationPolicy": "static-contract-only",
         "artifacts": summaries,
     }
     args.output_index.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

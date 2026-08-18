@@ -351,7 +351,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:relationship-npc-state",
@@ -1257,7 +1256,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
             "adapter-family-unapproved:relationship-npc-state",
@@ -1622,7 +1620,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:numeric-attributes-money",
             "adapter-family-unapproved:relationship-npc-state",
             "adapter-family-unapproved:random-selector",
@@ -1728,7 +1725,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:task-stage-flags",
             "typed-remedy-review-pending",
             "rollback-contract-pending",
@@ -2683,7 +2679,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -2817,7 +2812,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:combat-captivity-overlay",
             "typed-remedy-review-pending",
             "rollback-contract-pending",
@@ -2962,7 +2956,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:task-stage-flags",
             "typed-remedy-review-pending",
             "rollback-contract-pending"
@@ -3224,7 +3217,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:task-stage-flags",
             "adapter-family-unapproved:combat-captivity-overlay",
@@ -3386,7 +3378,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:task-stage-flags",
             "adapter-family-unapproved:combat-captivity-overlay",
@@ -4348,7 +4339,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -4946,7 +4936,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -5371,7 +5360,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -5781,7 +5769,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
             "adapter-family-unapproved:task-stage-flags",
@@ -6770,7 +6757,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -7196,7 +7182,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:inventory-items",
             "adapter-family-unapproved:random-selector",
             "adapter-family-unapproved:temporary-widget-context",
@@ -8081,7 +8066,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -8819,7 +8803,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
             "adapter-family-unapproved:relationship-npc-state",
@@ -9534,7 +9517,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
             "adapter-family-unapproved:relationship-npc-state",
@@ -10249,7 +10231,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
             "adapter-family-unapproved:relationship-npc-state",
@@ -10983,7 +10964,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
             "adapter-family-unapproved:relationship-npc-state",
@@ -11780,7 +11760,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
             "adapter-family-unapproved:relationship-npc-state",
@@ -12602,7 +12581,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -12961,7 +12939,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:numeric-attributes-money",
             "adapter-family-unapproved:relationship-npc-state",
             "adapter-family-unapproved:random-selector",
@@ -13661,7 +13638,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -14378,7 +14354,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -14645,7 +14620,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:relationship-npc-state",
             "adapter-family-unapproved:pregnancy-ending-external-write",
@@ -14805,7 +14779,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:numeric-attributes-money",
             "adapter-family-unapproved:relationship-npc-state",
@@ -15741,7 +15714,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -16656,7 +16628,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -16791,7 +16762,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:numeric-attributes-money",
             "adapter-family-unapproved:relationship-npc-state",
             "adapter-family-unapproved:task-stage-flags",
@@ -16933,7 +16903,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:relationship-npc-state",
             "adapter-family-unapproved:task-stage-flags",
@@ -17101,7 +17070,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:numeric-attributes-money",
             "adapter-family-unapproved:relationship-npc-state",
@@ -17228,7 +17196,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:numeric-attributes-money",
             "adapter-family-unapproved:relationship-npc-state",
             "adapter-family-unapproved:task-stage-flags",
@@ -17367,7 +17334,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:relationship-npc-state",
             "adapter-family-unapproved:task-stage-flags",
             "adapter-family-unapproved:pregnancy-ending-external-write",
@@ -17482,7 +17448,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:relationship-npc-state",
             "adapter-family-unapproved:task-stage-flags",
             "adapter-family-unapproved:pregnancy-ending-external-write",
@@ -17607,7 +17572,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:relationship-npc-state",
             "adapter-family-unapproved:task-stage-flags",
@@ -18068,7 +18032,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:relationship-npc-state",
             "adapter-family-unapproved:task-stage-flags",
@@ -18192,7 +18155,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:numeric-attributes-money",
             "adapter-family-unapproved:relationship-npc-state",
             "adapter-family-unapproved:task-stage-flags",
@@ -19168,7 +19130,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -19804,7 +19765,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
             "adapter-family-unapproved:task-stage-flags",
@@ -20774,7 +20734,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -21768,7 +21727,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -22733,7 +22691,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -23779,7 +23736,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -24031,7 +23987,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:numeric-attributes-money",
             "adapter-family-unapproved:temporary-widget-context",
             "typed-remedy-review-pending",
@@ -24974,7 +24929,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
             "adapter-family-unapproved:inventory-items",
@@ -25940,7 +25894,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -26078,7 +26031,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:numeric-attributes-money",
             "adapter-family-unapproved:relationship-npc-state",
             "typed-remedy-review-pending",
@@ -27028,7 +26980,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -27374,7 +27325,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -28132,7 +28082,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -28315,7 +28264,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:relationship-npc-state",
@@ -29305,7 +29253,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -29501,7 +29448,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
             "adapter-family-unapproved:relationship-npc-state",
@@ -30514,7 +30460,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -31432,7 +31377,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -31839,7 +31783,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:time-date-weekday-weather",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
@@ -32111,7 +32054,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:numeric-attributes-money",
             "adapter-family-unapproved:relationship-npc-state",
             "adapter-family-unapproved:task-stage-flags",
@@ -32248,7 +32190,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:relationship-npc-state",
             "adapter-family-unapproved:task-stage-flags",
             "adapter-family-unapproved:temporary-widget-context",
@@ -32501,7 +32442,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:numeric-attributes-money",
             "adapter-family-unapproved:relationship-npc-state",
             "adapter-family-unapproved:task-stage-flags",
@@ -32684,7 +32624,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:clothing-outfit-exposure",
             "adapter-family-unapproved:numeric-attributes-money",
             "adapter-family-unapproved:relationship-npc-state",
@@ -32943,7 +32882,6 @@
           "adaptationStatus": "candidate",
           "blockers": [
             "condition-inventory-pending",
-            "exact-host-e2e-deferred",
             "adapter-family-unapproved:task-stage-flags",
             "adapter-family-unapproved:temporary-widget-context",
             "adapter-family-unapproved:combat-captivity-overlay",

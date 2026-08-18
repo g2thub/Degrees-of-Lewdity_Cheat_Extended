@@ -33,7 +33,6 @@
             "V.stress"
           ],
           "blockers": [
-            "exact-host-e2e-deferred"
           ],
           "cleanup": {
             "status": "implemented-not-verified",
@@ -565,7 +564,6 @@
             "V.money"
           ],
           "blockers": [
-            "exact-host-e2e-deferred"
           ],
           "cleanup": {
             "status": "implemented-not-verified",
@@ -968,7 +966,6 @@
             "V.money"
           ],
           "blockers": [
-            "exact-host-e2e-deferred"
           ],
           "cleanup": {
             "status": "implemented-not-verified",
@@ -1399,7 +1396,6 @@
             "V.money"
           ],
           "blockers": [
-            "exact-host-e2e-deferred"
           ],
           "cleanup": {
             "status": "implemented-not-verified",

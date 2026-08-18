@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "0.5.10.12",
+  "wave": "G3-Wave3",
+  "status": "ready-for-wave3",
+  "evidenceKind": "static-and-contract-readiness",
+  "generatedBy": "tests/wave3_readiness.test.js",
+  "e2ePolicy": {
+    "status": "cancelled-by-product-decision",
+    "usedForReadiness": false,
+    "promotionEffect": "none; readiness alone never promotes nodes and unit/contract promotion evidence remains required"
+  },
+  "denominator": {
+    "series": 99,
+    "nodes": 453,
+    "statuses": {
+      "candidate": 443,
+      "condition-planned": 0,
+      "source-adapted": 10,
+      "verified": 0
+    }
+  },
+  "candidateRiskBuckets": {
+    "R0": 7,
+    "R1": 86,
+    "R2": 152,
+    "R3": 122,
+    "unassessed": 76
+  },
+  "wave3Sequence": [
+    { "id": "3A", "risk": ["R0", "R1"], "nodes": 93, "policy": "adapt only with approved adapter families" },
+    { "id": "3B", "risk": ["unassessed"], "nodes": 76, "policy": "classify risk and conditions before adaptation" },
+    { "id": "3C", "risk": ["R2"], "nodes": 152, "policy": "require confirmation and grouped rollback contracts" },
+    { "id": "3D", "risk": ["R3"], "nodes": 122, "policy": "hold nodes requiring deferred external-write families" }
+  ],
+  "deferredFamilies": {
+    "random-selector": 160,
+    "pregnancy-ending-external-write": 64,
+    "policy": "typed blockers remain; no guessed remedies or external writes"
+  },
+  "formalCatalog": {
+    "events": 6,
+    "enabledStatuses": ["verified"],
+    "sourceAdaptedExcluded": true
+  },
+  "checks": [
+    "99-series catalog and 453-node worklist denominator match",
+    "worklist has no condition-planned nodes",
+    "all source-adapted nodes remain explicitly unverified",
+    "all Story planner/adapter resources are declared by boot.json",
+    "formal story-events registry contains only the six existing source-adapted definitions",
+    "deferred adapter-family blockers are typed and counted"
+  ]
+}

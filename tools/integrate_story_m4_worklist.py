@@ -22,10 +22,10 @@ EXPECTED_SERIES = 99
 EXPECTED_INCLUDED_NODES = 453
 CANONICAL_OWNER = "M4 semantic review"
 CANONICAL_NEXT_ACTION = "inventory enclosing conditions and immediate bootstrap state before condition planning"
-CANONICAL_BLOCKERS = ["condition-inventory-pending", "real-host-E2E-not-run"]
+CANONICAL_BLOCKERS = ["condition-inventory-pending"]
 PLANNED_OWNER = "M5 condition planning"
 PLANNED_NEXT_ACTION = "complete typed requirements, remedies, and allowed paths before source adaptation"
-PLANNED_BLOCKERS = ["typed-condition-contract-pending", "real-host-E2E-not-run"]
+PLANNED_BLOCKERS = ["typed-condition-contract-pending"]
 
 
 def load(path: Path) -> dict[str, Any]:

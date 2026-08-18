@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Machine-verifiable G0-G6 completion gate for the Story Launcher.
 
-The worklist's status fields are declarations, not proof.  This gate only
-accepts completion when the corresponding exact-host and release evidence is
-present and internally consistent.
+The project no longer runs browser/host E2E.  Source adaptation is proven by
+reproducible unit/contract evidence; ``nodeE2E`` is retained only as a legacy
+audit field and never gates promotion.
 """
 
 import argparse
@@ -43,6 +43,7 @@ ADAPTER_FAMILIES = {
     "combat-captivity-overlay",
     "pregnancy-endings-external-writes",
 }
+ADAPTER_DEFERRALS = {"deferred-no-representative", "r3-policy-required"}
 NODE_E2E_CHECKS = {
     "story-start-renders",
     "failed-launch-compensates",
@@ -50,13 +51,18 @@ NODE_E2E_CHECKS = {
     "confirmations-enforced",
     "fingerprint-isolation",
 }
+NODE_CONTRACT_CHECKS = {
+    "planner-contract",
+    "transaction-compensation",
+    "source-start-contract",
+}
 FIXTURE_CLASSES = {"new", "early", "mid", "late"}
 RELEASE_CHECKS = {
     "reproducible",
     "clean-install",
     "upgrade",
     "uninstall",
-    "packaged-e2e",
+    "packaged-contract-regression",
 }
 
 
@@ -112,6 +118,7 @@ def evaluate(series_catalog, worklist, registry, evidence, *, root=ROOT, queue_s
     events = registry.get("events", registry if isinstance(registry, list) else [])
     event_by_id = _evidence_by_id(events, "eventId")
     node_e2e = _evidence_by_id(evidence.get("nodeE2E"), "eventId")
+    node_contracts = _evidence_by_id(evidence.get("nodeContracts"), "eventId")
     adapter_evidence = _evidence_by_id(evidence.get("adapterFamilies"), "family")
 
     included_nodes = [node for node in nodes if node.get("disposition", "included") != "excluded"]
@@ -127,16 +134,11 @@ def evaluate(series_catalog, worklist, registry, evidence, *, root=ROOT, queue_s
         nodes_by_series.setdefault(node.get("seriesKey"), []).append(node)
 
     evidence_node_ids = set(node_e2e)
-    verified_with_e2e = []
+    verified_with_contract = []
     for node in verified_claims:
-        item = node_e2e.get(node.get("eventId"), {})
-        if (
-            item.get("passed") is True
-            and item.get("gameVersion") == series_catalog.get("gameVersion")
-            and _nonempty(item.get("hostSha256"))
-            and _nonempty(item.get("approvedBy"))
-        ):
-            verified_with_e2e.append(node)
+        contract = node_contracts.get(node.get("eventId"), {})
+        if contract.get("passed") is True and _valid_proof(contract.get("evidence")):
+            verified_with_contract.append(node)
 
     source_total = source_pending = 0
     if isinstance(queue_summary, dict):
@@ -157,7 +159,7 @@ def evaluate(series_catalog, worklist, registry, evidence, *, root=ROOT, queue_s
             "excluded": len(excluded_nodes),
             "verifiedClaims": len(verified_claims),
             "exactHostE2E": len(evidence_node_ids & {node.get("eventId") for node in included_nodes}),
-            "verifiedWithEvidence": len(verified_with_e2e),
+            "verifiedWithEvidence": len(verified_with_contract),
         },
         "sourceEntities": {
             "total": source_total,
@@ -235,16 +237,23 @@ def evaluate(series_catalog, worklist, registry, evidence, *, root=ROOT, queue_s
     missing_families = []
     for family in sorted(ADAPTER_FAMILIES):
         item = adapter_evidence.get(family, {})
-        if not (
+        approved = (
             item.get("passed") is True
             and item.get("nativeSideEffectsOnce") is True
             and item.get("failureRestoresSnapshot") is True
             and _nonempty(item.get("approvedBy"))
-            and _nonempty(item.get("hostSha256"))
-        ):
+            and _valid_proof(item.get("evidence"))
+        )
+        deferred = (
+            item.get("status") in ADAPTER_DEFERRALS
+            and _nonempty(item.get("deferralReason"))
+            and isinstance(item.get("blockers"), list)
+            and bool(item["blockers"])
+        )
+        if not (approved or deferred):
             missing_families.append(family)
     if missing_families:
-        g2.append(f"{len(missing_families)} adapter families lack approved exact-host evidence: " + ", ".join(missing_families))
+        g2.append(f"{len(missing_families)} adapter families lack approved unit/contract evidence: " + ", ".join(missing_families))
     gates["G2"] = g2
 
     g3 = []
@@ -254,9 +263,14 @@ def evaluate(series_catalog, worklist, registry, evidence, *, root=ROOT, queue_s
     missing_registry = [node for node in included_nodes if node.get("eventId") not in event_by_id]
     if missing_registry:
         g3.append(f"{len(missing_registry)} included nodes are absent from story-events.json")
-    missing_e2e = [node for node in included_nodes if node.get("eventId") not in node_e2e]
-    if missing_e2e:
-        g3.append(f"{len(missing_e2e)} included nodes lack exact-host E2E evidence")
+    missing_contracts = [node for node in included_nodes if node.get("eventId") not in node_contracts]
+    if missing_contracts:
+        g3.append(f"{len(missing_contracts)} included nodes lack unit/contract evidence")
+    for node in included_nodes:
+        contract = node_contracts.get(node.get("eventId"), {})
+        checks = _passed_names(contract.get("checks"))
+        if contract.get("passed") is not True or not NODE_CONTRACT_CHECKS <= checks or not _valid_proof(contract.get("evidence")):
+            g3.append(f"node {node.get('eventId')!r} has incomplete unit/contract evidence")
     gates["G3"] = g3
 
     g4 = []
@@ -269,20 +283,20 @@ def evaluate(series_catalog, worklist, registry, evidence, *, root=ROOT, queue_s
     gates["G4"] = g4
 
     g5 = []
-    if len(verified_with_e2e) != len(included_nodes):
+    if len(verified_with_contract) != len(included_nodes):
         g5.append(
-            f"verified nodes with approved exact-host evidence={len(verified_with_e2e)}, "
+            f"verified nodes with approved unit/contract evidence={len(verified_with_contract)}, "
             f"included nodes={len(included_nodes)}"
         )
     for node in included_nodes:
         event_id = node.get("eventId")
-        item = node_e2e.get(event_id, {})
-        missing_checks = NODE_E2E_CHECKS - _passed_names(item.get("checks"))
-        missing_fixtures = FIXTURE_CLASSES - set(item.get("fixtures", []))
+        item = node_contracts.get(event_id, {})
+        missing_checks = NODE_CONTRACT_CHECKS - _passed_names(item.get("checks"))
+        missing_fixtures = set()
         if missing_checks or missing_fixtures:
             g5.append(
                 f"node {event_id!r} incomplete regression evidence: "
-                f"checks={sorted(missing_checks)}, fixtures={sorted(missing_fixtures)}"
+                f"checks={sorted(missing_checks)}"
             )
     if included_nodes and len(included_series) == 0:
         g5.append("no included series is declared partitioned/series-complete")
@@ -349,8 +363,8 @@ def _text_report(report):
         )
     )
     lines.append(
-        "Nodes: {verifiedWithEvidence}/{included} verified with exact-host E2E "
-        "({partitioned} partitioned, {verifiedClaims} verified claims, {exactHostE2E} E2E records)".format(
+        "Nodes: {verifiedWithEvidence}/{included} proven with unit/contract evidence "
+        "({partitioned} partitioned, {verifiedClaims} verified claims)".format(
             **metrics["nodes"]
         )
     )

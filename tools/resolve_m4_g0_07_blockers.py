@@ -50,7 +50,8 @@ def main() -> int:
     artifact["summary"]["unresolvedSeries"] = 0
     artifact["summary"]["unresolvedNodes"] = 0
     artifact["summary"]["excludedNodes"] = sum(1 for series in artifact["series"] for node in series["nodes"] if node.get("disposition") == "excluded")
-    artifact["summary"]["e2eDeferred"] = True
+    artifact["summary"].pop("e2eDeferred", None)
+    artifact["summary"]["verificationPolicy"] = "static-contract-only"
     PATH.write_text(json.dumps(artifact, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("resolved G0-07 source blockers with explicit dynamic/exclusion evidence")
     return 0

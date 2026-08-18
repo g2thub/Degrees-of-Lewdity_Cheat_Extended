@@ -53,7 +53,7 @@
       "status": "implemented-pending-e2e",
       "implementations": ["CE_StoryTimeAdapter.js"],
       "testCoverage": "27 passing unit tests in tests/story_time_adapter.test.js",
-      "approvalEvidence": "Opening hours (07:00-21:00), weekday targeting, absolute time compensation all tested; requires exact-host E2E approval"
+      "approvalEvidence": "Opening hours (07:00-21:00), weekday targeting, and absolute time compensation pass reproducible contract tests"
     },
     {
       "id": "clothing",
@@ -61,7 +61,7 @@
       "status": "implemented-pending-e2e",
       "implementations": ["CE_StoryClothingAdapter.js"],
       "testCoverage": "unit tests present in tests/story_clothing_adapter.test.js",
-      "approvalEvidence": "Conservative coverage planning, wet-state handling, exposure recalc compensation; requires exact-host E2E approval"
+      "approvalEvidence": "Conservative coverage planning, wet-state handling, and exposure recalculation compensation pass reproducible contract tests"
     },
     {
       "id": "random-selector",

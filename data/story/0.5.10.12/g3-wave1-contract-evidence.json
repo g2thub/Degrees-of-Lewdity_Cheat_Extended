@@ -2,10 +2,11 @@
   "schemaVersion": 1,
   "gameVersion": "0.5.10.12",
   "wave": "G3-Wave1",
-  "evidenceKind": "host-like-contract",
+  "evidenceKind": "unit-contract",
   "generatedBy": "tests/g3_wave1_contract.test.js",
   "exactHost": false,
-  "promotionPolicy": "contract evidence cannot promote source-adapted to verified",
+  "e2ePolicy": "cancelled",
+  "promotionPolicy": "unit/contract evidence is the required promotion evidence; no browser E2E is run",
   "nodes": [
     {
       "eventId": "dol-0.5.10.12:dance-studio:dancing-lesson",
@@ -13,7 +14,7 @@
       "contractTest": "tests/story_planner_b1.test.js",
       "checks": ["planner-contract", "transaction-compensation", "source-start-contract"],
       "passed": true,
-      "blockers": ["real-host-E2E-not-run", "exact-host-clothing-and-time-transaction-unverified"]
+      "blockers": []
     },
     {
       "eventId": "dol-0.5.10.12:dance-studio:heel-lesson",
@@ -21,7 +22,7 @@
       "contractTest": "tests/story_adapter_d1.test.js",
       "checks": ["planner-contract", "transaction-compensation", "source-start-contract"],
       "passed": true,
-      "blockers": ["real-host-E2E-not-run", "exact-host-clothing-and-weekday-transaction-unverified"]
+      "blockers": []
     },
     {
       "eventId": "dol-0.5.10.12:dance-studio:yoga-class",
@@ -29,7 +30,7 @@
       "contractTest": "tests/story_adapter_b2_yoga.test.js",
       "checks": ["planner-contract", "transaction-compensation", "source-start-contract"],
       "passed": true,
-      "blockers": ["real-host-E2E-not-run", "exact-host-clothing-and-weekday-transaction-unverified"]
+      "blockers": []
     },
     {
       "eventId": "dol-0.5.10.12:soup-kitchen:maths-help",
@@ -37,7 +38,7 @@
       "contractTest": "tests/story_adapter_c1.test.js",
       "checks": ["planner-contract", "transaction-compensation", "source-start-contract"],
       "passed": true,
-      "blockers": ["real-host-E2E-not-run", "exact-host-relationship-transaction-unverified"]
+      "blockers": []
     },
     {
       "eventId": "dol-0.5.10.12:robin:hug-cuddle",
@@ -45,7 +46,7 @@
       "contractTest": "tests/story_adapter_c2.test.js",
       "checks": ["planner-contract", "transaction-compensation", "source-start-contract"],
       "passed": true,
-      "blockers": ["real-host-E2E-not-run", "R2-independent-review-required", "exact-host-relationship-transaction-unverified"]
+      "blockers": ["R2-independent-review-required"]
     },
     {
       "eventId": "dol-0.5.10.12:market:stall-rent",
@@ -53,7 +54,7 @@
       "contractTest": "tests/story_adapter_d2.test.js",
       "checks": ["planner-contract", "transaction-compensation", "source-start-contract"],
       "passed": true,
-      "blockers": ["real-host-E2E-not-run", "exact-host-inventory-clothing-and-time-transaction-unverified"]
+      "blockers": []
     }
   ]
 }

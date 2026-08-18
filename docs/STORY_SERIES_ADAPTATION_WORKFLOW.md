@@ -78,9 +78,9 @@ Every node goes through the same bounded procedure:
 7. **Lifecycle and recovery**: delay writes until the new history node's
    `:passageinit`, verify at `:passagestart`/`:passagedisplay`, clear hooks, and
    provide CE return-home/back-to-safety cleanup for post-entry escape.
-8. **Fixtures and E2E**: test new, early, mid, missing-condition, boundary,
-   conflict and special-state saves as applicable. Real-host E2E must render the
-   declared `storyStart` without an uncaught error.
+8. **Fixtures and contract tests**: test new, early, mid, missing-condition,
+   boundary, conflict and special-state saves as applicable. Browser/host E2E is
+   cancelled and is not a release or promotion gate.
 9. **Release decision**: only `verified` nodes can be enabled in the formal Tab;
    all other nodes remain visible with blockers, planned changes and risk.
 
@@ -107,7 +107,7 @@ The catalog is the source list. Work proceeds in vertical slices so each new
 adapter family is proven before being reused:
 
 1. Finish the B1 Dancing Lesson node: second-reviewer evidence, time adapter,
-   native clothing adapter, real-host launch and rollback E2E.
+   native clothing adapter, and contract launch/rollback tests.
 2. Add D1 Heel Lesson using the proven time/clothing families, while preserving
    its weekday and footwear-specific conditions.
 3. Add B2 Yoga Classes and one low-risk school/work node.
@@ -129,9 +129,9 @@ For a node:
 - conditions are complete and deterministic;
 - writes are allowlisted and minimal;
 - native source side effects run once;
-- target opening renders in the exact host version;
+- target opening contract renders against the pinned host interface;
 - failed preparation/launch rolls back and clears hooks;
-- fixtures and real-browser E2E pass;
+- fixtures and reproducible contract tests pass;
 - risk, reversibility and verification metadata are recorded.
 
 For a series:

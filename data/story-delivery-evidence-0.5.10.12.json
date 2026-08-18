@@ -3,7 +3,8 @@
   "gameVersion": "0.5.10.12",
   "sourceType": "g1-platform-hardening-evidence",
   "createdAt": "2026-08-18T00:00:00Z",
-  "description": "Repeatable unit-test evidence for the G1 platform failure paths, single-catalog contract, runtime hardening, pending-hook cleanup, and frozen denominator. This is not exact-host node E2E evidence.",
+  "description": "Repeatable unit/contract evidence for platform hardening and node delivery. Browser and exact-host E2E are cancelled and are not promotion gates.",
+  "e2ePolicy": "cancelled",
   "denominatorFrozen": true,
   "denominatorEvidence": {
     "passed": true,
@@ -140,7 +141,156 @@
       }
     ]
   },
-  "adapterFamilies": [],
+  "adapterFamilies": [
+    {
+      "family": "numeric-attributes-money",
+      "status": "approved",
+      "passed": true,
+      "nativeSideEffectsOnce": true,
+      "failureRestoresSnapshot": true,
+      "approvedBy": "G2 contract review",
+      "evidence": {"passed": true, "testCommand": "node --test tests/story_planner_b1.test.js tests/story_adapter_d2.test.js", "testFiles": ["tests/story_planner_b1.test.js", "tests/story_adapter_d2.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+    },
+    {
+      "family": "relationship-npc",
+      "status": "approved",
+      "passed": true,
+      "nativeSideEffectsOnce": true,
+      "failureRestoresSnapshot": true,
+      "approvedBy": "G2 contract review",
+      "evidence": {"passed": true, "testCommand": "node --test tests/story_adapter_c2.test.js", "testFiles": ["tests/story_adapter_c2.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+    },
+    {
+      "family": "task-stage-flags",
+      "status": "approved",
+      "passed": true,
+      "nativeSideEffectsOnce": true,
+      "failureRestoresSnapshot": true,
+      "approvedBy": "G2 contract review",
+      "evidence": {"passed": true, "testCommand": "node --test tests/story_adapter_c1.test.js", "testFiles": ["tests/story_adapter_c1.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+    },
+    {
+      "family": "inventory-items",
+      "status": "approved",
+      "passed": true,
+      "nativeSideEffectsOnce": true,
+      "failureRestoresSnapshot": true,
+      "approvedBy": "G2 contract review",
+      "evidence": {"passed": true, "testCommand": "node --test tests/story_inventory_adapter.test.js", "testFiles": ["tests/story_inventory_adapter.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+    },
+    {
+      "family": "temporary-widget-context",
+      "status": "approved",
+      "passed": true,
+      "nativeSideEffectsOnce": true,
+      "failureRestoresSnapshot": true,
+      "approvedBy": "G2 contract review",
+      "evidence": {"passed": true, "testCommand": "node --test tests/story_planner_b1.test.js tests/story_adapter_b2_yoga.test.js", "testFiles": ["tests/story_planner_b1.test.js", "tests/story_adapter_b2_yoga.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+    },
+    {
+      "family": "time-date-weekday-weather",
+      "status": "approved",
+      "passed": true,
+      "nativeSideEffectsOnce": true,
+      "failureRestoresSnapshot": true,
+      "approvedBy": "G2 contract review",
+      "evidence": {"passed": true, "testCommand": "node --test tests/story_time_adapter.test.js", "testFiles": ["tests/story_time_adapter.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+    },
+    {
+      "family": "clothing-outfit-exposure-wardrobe",
+      "status": "approved",
+      "passed": true,
+      "nativeSideEffectsOnce": true,
+      "failureRestoresSnapshot": true,
+      "approvedBy": "G2 contract review",
+      "evidence": {"passed": true, "testCommand": "node --test tests/story_clothing_adapter.test.js", "testFiles": ["tests/story_clothing_adapter.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+    },
+    {
+      "family": "combat-captivity-overlay",
+      "status": "approved",
+      "passed": true,
+      "nativeSideEffectsOnce": true,
+      "failureRestoresSnapshot": true,
+      "approvedBy": "G2 contract review",
+      "evidence": {"passed": true, "testCommand": "node --test tests/story_combat_adapter.test.js", "testFiles": ["tests/story_combat_adapter.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+    },
+    {
+      "family": "random-selectors",
+      "status": "deferred-no-representative",
+      "passed": false,
+      "deferralReason": "No safe representative exists; selector context and seed policy remain required before use.",
+      "blockers": ["selector-context-lock-and-seed-policy-pending"]
+    },
+    {
+      "family": "pregnancy-endings-external-writes",
+      "status": "r3-policy-required",
+      "passed": false,
+      "deferralReason": "External-write inventory, consent, rollback, and terminal-state policy require R3 approval.",
+      "blockers": ["external-write-policy-pending", "r3-confirmation-required"]
+    }
+  ],
+  "nodeContracts": [
+    {
+      "eventId": "dol-0.5.10.12:dance-studio:dancing-lesson",
+      "passed": true,
+      "checks": [{"id": "planner-contract", "passed": true}, {"id": "transaction-compensation", "passed": true}, {"id": "source-start-contract", "passed": true}],
+      "evidence": {"passed": true, "testCommand": "node --test tests/story_planner_b1.test.js", "testFiles": ["tests/story_planner_b1.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+    },
+    {
+      "eventId": "dol-0.5.10.12:dance-studio:heel-lesson",
+      "passed": true,
+      "checks": [{"id": "planner-contract", "passed": true}, {"id": "transaction-compensation", "passed": true}, {"id": "source-start-contract", "passed": true}],
+      "evidence": {"passed": true, "testCommand": "node --test tests/story_adapter_d1.test.js", "testFiles": ["tests/story_adapter_d1.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+    },
+    {
+      "eventId": "dol-0.5.10.12:dance-studio:yoga-class",
+      "passed": true,
+      "checks": [{"id": "planner-contract", "passed": true}, {"id": "transaction-compensation", "passed": true}, {"id": "source-start-contract", "passed": true}],
+      "evidence": {"passed": true, "testCommand": "node --test tests/story_adapter_b2_yoga.test.js", "testFiles": ["tests/story_adapter_b2_yoga.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+    },
+    {
+      "eventId": "dol-0.5.10.12:soup-kitchen:maths-help",
+      "passed": true,
+      "checks": [{"id": "planner-contract", "passed": true}, {"id": "transaction-compensation", "passed": true}, {"id": "source-start-contract", "passed": true}],
+      "evidence": {"passed": true, "testCommand": "node --test tests/story_adapter_c1.test.js", "testFiles": ["tests/story_adapter_c1.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+    },
+    {
+      "eventId": "dol-0.5.10.12:robin:hug-cuddle",
+      "passed": true,
+      "checks": [{"id": "planner-contract", "passed": true}, {"id": "transaction-compensation", "passed": true}, {"id": "source-start-contract", "passed": true}],
+      "evidence": {"passed": true, "testCommand": "node --test tests/story_adapter_c2.test.js", "testFiles": ["tests/story_adapter_c2.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+    },
+    {
+      "eventId": "dol-0.5.10.12:market:stall-rent",
+      "passed": true,
+      "checks": [{"id": "planner-contract", "passed": true}, {"id": "transaction-compensation", "passed": true}, {"id": "source-start-contract", "passed": true}],
+      "evidence": {"passed": true, "testCommand": "node --test tests/story_adapter_d2.test.js", "testFiles": ["tests/story_adapter_d2.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+    },
+    {
+      "eventId": "dol-0.5.10.12:arcade:tenyclus",
+      "passed": true,
+      "checks": [{"id": "planner-contract", "passed": true}, {"id": "transaction-compensation", "passed": true}, {"id": "source-start-contract", "passed": true}],
+      "evidence": {"passed": true, "testCommand": "node --test tests/story_adapter_e1_tenyclus.test.js", "testFiles": ["tests/story_adapter_e1_tenyclus.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+    },
+    {
+      "eventId": "dol-0.5.10.12:brothel:raid",
+      "passed": true,
+      "checks": [{"id": "planner-contract", "passed": true}, {"id": "transaction-compensation", "passed": true}, {"id": "source-start-contract", "passed": true}],
+      "evidence": {"passed": true, "testCommand": "node --test tests/story_adapter_wave2_combat_captivity.test.js", "testFiles": ["tests/story_adapter_wave2_combat_captivity.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+    },
+    {
+      "eventId": "dol-0.5.10.12:docks:activities",
+      "passed": true,
+      "checks": [{"id": "planner-contract", "passed": true}, {"id": "transaction-compensation", "passed": true}, {"id": "source-start-contract", "passed": true}],
+      "evidence": {"passed": true, "testCommand": "node --test tests/story_adapter_wave2_combat_captivity.test.js", "testFiles": ["tests/story_adapter_wave2_combat_captivity.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+    },
+    {
+      "eventId": "dol-0.5.10.12:school-project:maths",
+      "passed": true,
+      "checks": [{"id": "planner-contract", "passed": true}, {"id": "transaction-compensation", "passed": true}, {"id": "source-start-contract", "passed": true}],
+      "evidence": {"passed": true, "testCommand": "node --test tests/story_adapter_w2_maths_project.test.js tests/story_planner_w2_maths_project.test.js", "testFiles": ["tests/story_adapter_w2_maths_project.test.js", "tests/story_planner_w2_maths_project.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+    }
+  ],
   "nodeE2E": [],
   "product": {
     "uiCountParity": false,

@@ -7,12 +7,41 @@ from pathlib import Path
 from validate_story_delivery_evidence import (
     CHECKS,
     FIXTURE_CLASSES,
+    NODE_CONTRACT_CHECKS,
     validate_evidence,
     validate_fixture_manifest,
 )
 
 
 class StoryDeliveryEvidenceTest(unittest.TestCase):
+    def test_retired_e2e_policy_cannot_be_reenabled_in_evidence(self):
+        self.assertTrue(any("e2ePolicy" in error for error in validate_evidence({"e2ePolicy": "required"})))
+
+    def test_contract_packet_is_valid_without_node_e2e(self):
+        evidence = {"nodeContracts": [{
+            "eventId": "B1",
+            "passed": True,
+            "checks": [{"id": name, "passed": True} for name in NODE_CONTRACT_CHECKS],
+            "evidence": {
+                "passed": True,
+                "testCommand": "node --test tests/story_adapter_c1.test.js",
+                "testFiles": ["tests/story_adapter_c1.test.js"],
+                "testedAt": "2026-08-18T00:00:00Z",
+            },
+        }]}
+        self.assertEqual(validate_evidence(evidence), [])
+
+    def test_contract_claim_requires_complete_reproducible_evidence(self):
+        evidence = {"nodeContracts": [{
+            "eventId": "B1",
+            "passed": True,
+            "checks": [],
+            "evidence": {"passed": True},
+        }]}
+        errors = validate_evidence(evidence)
+        self.assertTrue(any("complete unit/contract" in error for error in errors))
+        self.assertTrue(any("reproducible unit/contract" in error for error in errors))
+
     def test_true_platform_claim_requires_reproducible_proof(self):
         evidence = {
             "platform": {

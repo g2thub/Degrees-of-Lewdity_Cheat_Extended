@@ -175,7 +175,7 @@ def build_plan(node: dict[str, Any], by_pid: dict[str, dict[str, Any]]) -> dict[
         blockers = ["debug-only-excluded"]
     else:
         blockers.extend(f"adapter-family-unapproved:{row['family']}" for row in families)
-        blockers.extend(["typed-remedy-review-pending", "rollback-contract-pending", "exact-host-e2e-deferred"])
+        blockers.extend(["typed-remedy-review-pending", "rollback-contract-pending"])
         if any(row["status"].startswith("blocked-") for row in requirements):
             blockers.append("source-condition-inventory-incomplete")
         if dynamic:

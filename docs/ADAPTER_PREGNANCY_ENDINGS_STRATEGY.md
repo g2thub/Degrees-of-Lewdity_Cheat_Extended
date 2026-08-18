@@ -195,7 +195,7 @@ function createBirthEventTransaction(host) {
 - [ ] Terminal state handling approval
 - [ ] User consent UI design for irreversible actions
 - [ ] Test fixtures with pregnancy state and ending triggers
-- [ ] E2E validation with real DoL endings
+- [ ] Contract validation with deterministic ending fixtures
 
 ## Recommendation
 

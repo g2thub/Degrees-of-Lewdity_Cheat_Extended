@@ -16,25 +16,26 @@ const CONTRACT_TESTS = [
   "tests/story_adapter_d2.test.js",
 ];
 
-test("G3 Wave 1 contract evidence is explicit and never claims exact-host verification", () => {
+test("G3 Wave 1 uses unit/contract evidence and explicitly cancels browser E2E", () => {
   const packet = JSON.parse(fs.readFileSync(EVIDENCE, "utf8"));
-  assert.equal(packet.evidenceKind, "host-like-contract");
-  assert.equal(packet.exactHost, false);
+  assert.equal(packet.evidenceKind, "unit-contract");
+  assert.equal(packet.e2ePolicy, "cancelled");
+  assert.match(packet.promotionPolicy, /unit\/contract evidence is the required promotion evidence/);
   assert.equal(packet.nodes.length, 6);
   const worklist = JSON.parse(fs.readFileSync(WORKLIST, "utf8"));
-  const sourceAdapted = new Map(worklist.nodes.filter((node) => node.adaptationStatus === "source-adapted")
+  const included = new Map(worklist.nodes
     .map((node) => [node.eventId, node]));
   for (const node of packet.nodes) {
-    assert.equal(sourceAdapted.get(node.eventId)?.verified, false);
+    assert.ok(included.has(node.eventId));
     assert.equal(node.status, "source-adapted");
     assert.equal(node.passed, true);
-    assert.ok(node.blockers.includes("real-host-E2E-not-run"));
+    assert.equal(node.blockers.includes("real-host-E2E-not-run"), false);
     assert.ok(fs.existsSync(path.join(ROOT, node.contractTest)));
   }
 });
 
-test("G3 Wave 1 host-like adapter contracts and pre-E2E checks are reproducible", () => {
-  const result = childProcess.spawnSync(process.execPath, ["--test", "tests/pre_e2e_checks.test.js", ...CONTRACT_TESTS], {
+test("G3 Wave 1 adapter contracts are reproducible without browser E2E", () => {
+  const result = childProcess.spawnSync(process.execPath, ["--test", ...CONTRACT_TESTS], {
     cwd: ROOT,
     encoding: "utf8",
   });

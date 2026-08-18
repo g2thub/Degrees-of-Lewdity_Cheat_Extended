@@ -6,7 +6,7 @@ This is the active end-to-end workflow for the DoL `0.5.10.12` Story Launcher.
 It supersedes the limited representative-node workflow as the delivery plan, and
 uses the blueprint, review ledger and series catalog as inputs. The project is
 complete only when every included launchable node in every included series is
-`verified` in the exact supported host.
+`verified` from reproducible unit/contract evidence.
 
 ## Completion Contract
 
@@ -14,7 +14,7 @@ complete only when every included launchable node in every included series is
 99 cataloged/candidate series
   -> all series partitioned into launchable nodes
   -> all included nodes condition-planned and source-adapted
-  -> all included nodes verified in the real host
+  -> all included nodes verified by reproducible unit/contract evidence
   -> full regression and clean-install release pass
 ```
 
@@ -39,11 +39,11 @@ Completion metrics are always separate:
 | Series boundary decisions, semantic source tracing and node merge/split review | Sol | Requires source evidence and reviewer sign-off |
 | Runtime design, state adapters, allowlists, native APIs, rollback and compensation | Sol | Changes to core runtime/registry are serialized and reviewed |
 | Random/widget/combat/captivity/pregnancy/ending/external-write triggers | Sol | R2/R3 policy and manual acceptance are mandatory |
-| Real-host E2E failure analysis and final batch/release approval | Sol | Only Sol-approved E2E evidence can promote a node to `verified` |
+| Contract evidence review and final batch/release approval | Sol | Only reproducible, Sol-approved contract evidence can promote a node to `verified` |
 
 Luna output is deterministic support work. It cannot assign a final `eventId`,
 declare a player-facing series boundary, approve a remedy, assign risk, or mark a
-node `verified` without Sol review and exact-host evidence.
+node `verified` without Sol review and reproducible contract evidence.
 
 ## G0: Denominator Convergence
 
@@ -98,7 +98,7 @@ Implement and verify reusable adapter families in dependency order:
 10. pregnancy, endings and external writes.
 
 Each family begins with one Sol-reviewed representative node. It is reusable only
-after exact-host E2E proves native side effects occur once and failure restores
+after contract tests prove native side effects occur once and failure restores
 the approved snapshot. Derived values such as `V.exposed` are observations, not
 write targets.
 
@@ -120,7 +120,7 @@ template work. The node must complete:
 
 ```text
 boundary -> source evidence -> condition inventory -> minimal remedy plan
--> native trigger -> rollback/escape -> fixtures -> exact-host E2E -> verified
+-> native trigger -> rollback/escape -> contract fixtures -> verified
 ```
 
 No direct jump to a result passage is permitted when the original source entry
@@ -143,7 +143,7 @@ launchable hard-coded definition exists outside the catalog.
 
 ## G5: Full Regression
 
-Run static, unit, contract and real-host E2E coverage against the exact DoL,
+Run static, unit and contract coverage against the pinned DoL,
 ModLoader and maplebirch support key. Fixture coverage includes new, early, mid
 and late saves; missing and boundary conditions; conflict states; wardrobe,
 battle, overlay, captivity, pregnancy and completed-node states.
@@ -159,7 +159,7 @@ Gate: every included node is `verified`; every included series is
 
 Finalize the manifest, version, changelog, tag, reproducible ZIP and clean
 installation test. Verify upgrade and uninstall smoke paths, record support-key
-SHA/fingerprints, and rerun the release E2E suite from the packaged artifact.
+SHA/fingerprints, and rerun the release contract suite from the packaged artifact.
 
 Gate: clean installation passes, packaged artifact matches the approved catalog,
 and G0-G5 have passed. Only then is the project marked 100% complete.

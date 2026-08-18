@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Story Launcher regression evidence without promoting any status.
+"""Validate Story Launcher delivery evidence without promoting any status.
 
 This is deliberately separate from the completion gate.  It checks that an
 evidence packet is auditable before it is consumed by the gate; it never
@@ -26,6 +26,11 @@ CHECKS = {
     "hooks-zero",
     "confirmations-enforced",
     "fingerprint-isolation",
+}
+NODE_CONTRACT_CHECKS = {
+    "planner-contract",
+    "transaction-compensation",
+    "source-start-contract",
 }
 PLATFORM_PROOFS = {"singleCatalog", "runtimeHardeningApproved", "pendingHooksZero"}
 
@@ -98,6 +103,8 @@ def validate_evidence(evidence: dict[str, Any], *, fixture_manifest: Path | None
     errors: list[str] = []
     if not isinstance(evidence, dict):
         return ["evidence must be a JSON object"]
+    if "e2ePolicy" in evidence and evidence.get("e2ePolicy") != "cancelled":
+        errors.append("e2ePolicy must be 'cancelled'; browser/exact-host E2E is retired")
     if evidence.get("denominatorFrozen") is True and not _valid_proof(evidence.get("denominatorEvidence")):
         errors.append("denominatorFrozen is true without reproducible denominatorEvidence")
     platform = evidence.get("platform", {})
@@ -148,6 +155,19 @@ def validate_evidence(evidence: dict[str, Any], *, fixture_manifest: Path | None
                 errors.append(f"node {event_id!r} lacks a valid hostSha256")
             if not isinstance(item.get("approvedBy"), str) or not item["approvedBy"].strip():
                 errors.append(f"node {event_id!r} lacks approvedBy")
+    for item in evidence.get("nodeContracts", []):
+        if not isinstance(item, dict):
+            errors.append("nodeContracts entries must be objects")
+            continue
+        event_id = item.get("eventId")
+        if not isinstance(event_id, str) or not event_id.strip():
+            errors.append("nodeContracts entry lacks eventId")
+        checks = {check.get("id") for check in item.get("checks", [])
+                  if isinstance(check, dict) and check.get("passed") is True}
+        if item.get("passed") is True and not NODE_CONTRACT_CHECKS <= checks:
+            errors.append(f"node {event_id!r} lacks complete unit/contract check set")
+        if item.get("passed") is True and not _valid_proof(item.get("evidence")):
+            errors.append(f"node {event_id!r} lacks reproducible unit/contract evidence")
     if fixture_manifest is not None:
         errors.extend(validate_fixture_manifest(fixture_manifest))
     return errors

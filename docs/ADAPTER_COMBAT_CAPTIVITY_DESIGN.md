@@ -149,7 +149,7 @@ function createRobinDocksRescueTransaction(host) {
 - [ ] Specify Robin state commit vs rollback decision point
 - [ ] Verify captivity state domain (all flags that set `$captured`)
 - [ ] Test fixture: save with all rescue gates met
-- [ ] E2E approval: exact-host combat execution + compensation
+- [ ] Contract approval: deterministic combat execution + compensation
 
 ## Next Steps
 
@@ -158,7 +158,7 @@ function createRobinDocksRescueTransaction(host) {
 3. Audit overlay cleanup requirements
 4. Create test fixture with rescue-ready state
 5. Implement adapter with full unit test coverage
-6. Submit for exact-host E2E approval
+6. Submit for contract review and static regression approval
 
 ## Notes
 
