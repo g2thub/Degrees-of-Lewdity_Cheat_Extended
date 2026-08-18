@@ -41,11 +41,30 @@ jobs:
       - name: Run Node static tests
         run: node --test tests/*.test.js
 
+      - name: Run Story Launcher pre-E2E static checks
+        run: node tools/pre-e2e-checks.js
+
       - name: Run runtime fingerprint collector smoke test
         run: node tools/test_capture_runtime_story_fingerprint.js
 
       - name: Install Python test dependencies
         run: python -m pip install -r requirements-dev.txt
+
+      - name: Compile Python tools
+        run: python -m compileall -q tools
+
+      - name: Audit story review pipeline
+        run: >-
+          python tools/audit_story_review_pipeline.py
+          data/story-series-catalog-0.5.10.12.json
+          data/story/0.5.10.12/series-review-batches.json
+          data/story/0.5.10.12/review-ledger.json
+          data/story/0.5.10.12/source-entity-queue.json
+          --queue-summary data/story/0.5.10.12/source-entity-queue.summary.json
+          --review-batch data/story/0.5.10.12/review-batch-001.json
+
+      - name: Verify reproducible release build
+        run: python tools/test_build_release.py
 
       - name: Run Python unit tests
         run: python -m unittest discover -s tools -p 'test_*.py' -v

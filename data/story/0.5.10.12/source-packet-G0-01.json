@@ -1,0 +1,5168 @@
+{
+  "schemaVersion": 1,
+  "packetId": "story-source-packet-G0-01",
+  "workflow": "G0",
+  "batchId": "G0-01",
+  "status": "evidence-index-pending-review",
+  "generatedBy": "tools/build_story_source_packet.py",
+  "inputs": {
+    "host": {
+      "file": "../DoL-0.5.10.12-Lyra-1.0.8a-besc-hikari-ucb-0628-backup-20260814-1450/Degrees of Lewdity.html",
+      "version": "0.5.10.12",
+      "sha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+    },
+    "candidateExtract": {
+      "file": "data/story/0.5.10.12/dol-0.5.10.12-extracted-candidates.json",
+      "sha256": "99d853797dee0d65779a9df150538d859491adb4fc5b88cf8784cab4f0295db0"
+    },
+    "sourceEntityQueue": {
+      "file": "data/story/0.5.10.12/source-entity-queue.json",
+      "sha256": "dd54b73ef48e17127bac5d89e35f161b3220b6a6d8b08a340bd8fb2715457c29",
+      "aggregationKeyVersion": "host-entity-v1"
+    }
+  },
+  "series": [
+    {
+      "seriesKey": "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity",
+      "title": "Avery / mansion, office, party, skyscraper and captivity",
+      "sourceArea": "`special-avery`",
+      "selectors": [
+        "avery"
+      ],
+      "candidatePassageCount": 607,
+      "indexedEntityCount": 607,
+      "sampleEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11112",
+          "pid": "11112",
+          "title": "Avery Cards Intro",
+          "passageSha256": "a0b0e7fc44fa7d14bdc4573b48839f2883d613651b252a34404e90af7518a995",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 5
+            },
+            "clueCount": 8,
+            "clueDigest": "12cbcdf72f9a281aefa1cc515cd306c0912bfffcb1e5b8b2f5c51e96c931e4dd",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards Intro 2",
+              "Avery Cards Intro Bailey Warn",
+              "Avery Cards Intro Warn"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11114",
+          "pid": "11114",
+          "title": "Avery Cards Intro Bailey Warn",
+          "passageSha256": "4e269b0411b39781c05326f4895ab43f3e42e966d02fd380c52353bbda6761d9",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 3
+            },
+            "clueCount": 4,
+            "clueDigest": "963c1d8088821c1fdeb502cf2cbc7bfe840be1157abb762703fa4cadceef34c4",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards Intro 2"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11115",
+          "pid": "11115",
+          "title": "Avery Cards Intro Warn",
+          "passageSha256": "56227ff9ab8e9d67c60958ef3aff13da098f4332f11a1afdc5415e05c8a432be",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 3
+            },
+            "clueCount": 4,
+            "clueDigest": "14b5820b1cd319f82dbc520317fa3cd8f012f8bae8e01e095bb268f774b1c806",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards Intro 2"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11116",
+          "pid": "11116",
+          "title": "Avery Cards Intro 2",
+          "passageSha256": "003985e6e1c0fc33c1d9210ba15aefe0f723183770bcef8eb6cf87926cd6f217",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 8
+            },
+            "clueCount": 9,
+            "clueDigest": "9b078a1011914608dcea02ba59f5d2d589f680ce43a17b5056727e188dd5da38",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 3,
+            "nonWidgetIncomingLinkCount": 3,
+            "resolvedLinkTargets": [
+              "Avery Cards Intro 3"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11117",
+          "pid": "11117",
+          "title": "Avery Cards Intro 3",
+          "passageSha256": "7745c751d4d4c26c1c19b50f639efa374fe58f038d1e79dea84f97e159fcf9ed",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 11
+            },
+            "clueCount": 13,
+            "clueDigest": "3a5454ccfe82ea69c89ef48b4748c9fb7f7aec25fc301729f878d339548391a3",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards Intro Shake",
+              "Avery Cards Intro Shake Refuse"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11118",
+          "pid": "11118",
+          "title": "Avery Cards Intro Shake",
+          "passageSha256": "b8d611af82f17d2e5c824f75241577ccb5e4b706a54124edc5e9101dc1fc5152",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 7
+            },
+            "clueCount": 8,
+            "clueDigest": "080d9ebb7bb14dd6754cbbbb386fa85590883426e61ab277801a00ec553a5dd4",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11119",
+          "pid": "11119",
+          "title": "Avery Cards Intro Shake Refuse",
+          "passageSha256": "2fb0327ef88302e75d3546c676c55bdf765cad9f678b3e2d0f04271d506d848e",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 5
+            },
+            "clueCount": 6,
+            "clueDigest": "3fb309691bad51da46cde852c1201dfc47fa1344ae12892ed6c4a570bb8b1ff2",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11121",
+          "pid": "11121",
+          "title": "Avery Cards",
+          "passageSha256": "7ca558df9af87fcda16fad917510927a90f598a47caf5e2d73c8f1e4106e214b",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 9
+            },
+            "clueCount": 10,
+            "clueDigest": "b8a13ac01b3d0b41d28c5e848712caa32c9cf45f955ae9f49dba300b33799112",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 3,
+            "nonWidgetIncomingLinkCount": 3,
+            "resolvedLinkTargets": [
+              "Avery Cards Fetch"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11122",
+          "pid": "11122",
+          "title": "Avery Cards Fetch",
+          "passageSha256": "f64339c53339eb5da361d27053b88eb295ef8e3f3ac51087d8c7b0c5d5ed685e",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 9
+            },
+            "clueCount": 10,
+            "clueDigest": "1a43c6ebc38f82cbde2f3b4cf5d0f75cba5106a90950dd46af58dd76c202a03d",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards Pour"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11123",
+          "pid": "11123",
+          "title": "Avery Cards Pour",
+          "passageSha256": "343627ecee72581988ab7a00de5affce81c256b2a35f7f96fd962bcc61e609dd",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 5
+            },
+            "clueCount": 6,
+            "clueDigest": "a6840d5cb36201626bde30d92ba7ccb952ec6cc9966410922990e2fd7a0177e0",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards 2"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11124",
+          "pid": "11124",
+          "title": "Avery Cards 2",
+          "passageSha256": "41bcf653d31ae42e920dc9d0587373cd56cc3aebca8f5eb29cef02b01f8f9373",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 11
+            },
+            "clueCount": 12,
+            "clueDigest": "f07594d9e76024355b1ada5a0a899eaec9794aa3885a301a449e794254ab8958",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards 3"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11125",
+          "pid": "11125",
+          "title": "Avery Cards 3",
+          "passageSha256": "a7a1fcad5d9c4a1e8f4ace840e549f03ec9d0110d97da0e1c0750c1784e09492",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 14
+            },
+            "clueCount": 15,
+            "clueDigest": "b5a4c32ba271cf2e77520ba34fa88050cf0e93eaf200202e8729b1c0472d4a6f",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards 4"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11126",
+          "pid": "11126",
+          "title": "Avery Cards 4",
+          "passageSha256": "04892577d3c216395261d21d18d0dda220b211061664f8fdb3afd3a075a5f126",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 4,
+              "widget-call": 12
+            },
+            "clueCount": 16,
+            "clueDigest": "0f19a98f7a189260d179f17abd97b945f53cdce03ad2ce9f45227a9d34437163",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards Polish Avery",
+              "Avery Cards Polish Bailey",
+              "Avery Cards Polish Leighton",
+              "Avery Cards Polish Quinn"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11127",
+          "pid": "11127",
+          "title": "Avery Cards Polish Avery",
+          "passageSha256": "f21e5f0b0eaee3d9f2cf38350c033cbd319949d0da628d28ae3696c2aa8e1ef9",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 2
+            },
+            "clueCount": 3,
+            "clueDigest": "aa87817939ef10fba61e8c7c97bf24bd1e71504c6011e01bb0ea02d4a495004d",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards 5"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11128",
+          "pid": "11128",
+          "title": "Avery Cards Polish Bailey",
+          "passageSha256": "95f1973c080fbcd0552df30ef44c47cde5468661aa7b1beae1cb8fc4c77ab7bf",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 4
+            },
+            "clueCount": 5,
+            "clueDigest": "6ef3cff23a67e8fc2560d5a07dcf035117d2b76b67e06d71face6c958034f6e4",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards 5"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11129",
+          "pid": "11129",
+          "title": "Avery Cards Polish Leighton",
+          "passageSha256": "e92fd99c089e71022233ec08e8fe94fb55a235f0efeafe21d25f5e66e7da6948",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 2
+            },
+            "clueCount": 3,
+            "clueDigest": "977e8f0124a488b845376615219882cb4372f21596e71c29ab67b1d16c140337",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards 5"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11130",
+          "pid": "11130",
+          "title": "Avery Cards Polish Quinn",
+          "passageSha256": "b8af40c1efb75058c2b526a65d133644225f7ac9c0ae6ba876dd23653a48c9f3",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 2
+            },
+            "clueCount": 3,
+            "clueDigest": "40b22b8cd0659f612546b2a65c7c1291196096df9d7424a5b9eb040aef4cb69a",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards 5"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11131",
+          "pid": "11131",
+          "title": "Avery Cards 5",
+          "passageSha256": "b9eea5e00e7487c72808f37478737fd1fdd76e4efc1dd71eccad77d9cf904aee",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 21
+            },
+            "clueCount": 24,
+            "clueDigest": "aeb10fe3d035d19ad353fda5b9f174297fe55d7413c7d07a2a89ef606c249289",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 4,
+            "nonWidgetIncomingLinkCount": 4,
+            "resolvedLinkTargets": [
+              "Avery Cards 6",
+              "Avery Cards Photos Silent",
+              "Avery Cards Photos Spill"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11132",
+          "pid": "11132",
+          "title": "Avery Cards Photos Silent",
+          "passageSha256": "857d468920180bb3d6eabd6fd71d59db708671c188af8e913929a4eb881618a8",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 4
+            },
+            "clueCount": 5,
+            "clueDigest": "04af4f55f530941329bd376cdb7fab56560c9033ae76ddb26698aec51e78b224",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards 6"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11133",
+          "pid": "11133",
+          "title": "Avery Cards Photos Spill",
+          "passageSha256": "dd190e4a849f4a3294badec21d0b8b3dc3d5dfe872d2fa9891e066e60d297e78",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 5
+            },
+            "clueCount": 6,
+            "clueDigest": "2d715a4e220db9730a42629f481307520f490a1bcf79af4e4c16e619e9c1baa8",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards 6"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        }
+      ],
+      "reviewStatus": "pending",
+      "blockers": [
+        "event-boundary-unknown",
+        "natural-source-unknown",
+        "story-start-unknown"
+      ],
+      "disclaimer": "Selector matches are candidate source evidence only; no series boundary, condition, natural entry, or node verification is asserted."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:doren-apartment-and-relationship",
+      "title": "Doren apartment and relationship",
+      "sourceArea": "`special-doren`",
+      "selectors": [
+        "doren"
+      ],
+      "candidatePassageCount": 26,
+      "indexedEntityCount": 26,
+      "sampleEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12663",
+          "pid": "12663",
+          "title": "Doren Intro",
+          "passageSha256": "e412a7f83063b5b01d75c4e7546a14ecba35580b1edcef0d7d2effff1d238487",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 15
+            },
+            "clueCount": 17,
+            "clueDigest": "7e41aa0fca498648528615e17687fc1338224266e24d4ef5f457205437472820",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Doren Intro Cry",
+              "Doren Intro Talk"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12664",
+          "pid": "12664",
+          "title": "Doren Intro Cry",
+          "passageSha256": "ab5341d94fabb3e2bf0629034fae8748a056ecb3ee8bcdb2cd480776f273dc3d",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 11
+            },
+            "clueCount": 12,
+            "clueDigest": "343b771688b3045be6c3d00ea583a1a134aeae4eac6ed99c81cdacbd4858c10c",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "School Front Courtyard"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12665",
+          "pid": "12665",
+          "title": "Doren Intro Talk",
+          "passageSha256": "665e7afd4ac5d65165a177eb71acfd452ca4d74dadb31374a96c51f9cd70318c",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 10
+            },
+            "clueCount": 11,
+            "clueDigest": "17b9d0af6cb0d63966e86ca8843b667b6bfc7e0c644335971d04104ca43bde88",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "School Front Courtyard"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12666",
+          "pid": "12666",
+          "title": "Doren Entrance",
+          "passageSha256": "29ff212bb48cf68789c3d2294d36a9cf87396f75f800b7a7eedef5c364056158",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 4,
+              "widget-call": 22
+            },
+            "clueCount": 26,
+            "clueDigest": "a51f9dbf3c28acaea8ef4b78b11889ccf109a0ac085578bf85b1f47b3dc4b8ff",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Barb Street",
+              "Doren Cry",
+              "Doren Talk"
+            ],
+            "unresolvedLinkTargets": [
+              "$passage"
+            ]
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12667",
+          "pid": "12667",
+          "title": "Doren Cry",
+          "passageSha256": "735f439925f75026d0a41c371a8b4c6564908afff05ad43f4d6e3cca48005827",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 16
+            },
+            "clueCount": 18,
+            "clueDigest": "b1cfc5fec69a5d10cdcdf0b26c772e580c2ba060461fa72c78edcbba9c6e7cc0",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Barb Street",
+              "Doren Jog"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12668",
+          "pid": "12668",
+          "title": "Doren Talk",
+          "passageSha256": "6fa8b950879110c6721f41812b5b91e717119273fb22b97a2bc4bb91ba9bda33",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 12
+            },
+            "clueCount": 14,
+            "clueDigest": "de8f8c642516cf33937a68180253f526ed8fe213a320f2c6f50d5ae9bce31a38",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Barb Street",
+              "Doren Jog"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12669",
+          "pid": "12669",
+          "title": "Doren Jog",
+          "passageSha256": "cc95d5698b0c53c40a60b9f7470e36d16fb3cd5c87b076afe65e8cb3583d3c03",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 19
+            },
+            "clueCount": 22,
+            "clueDigest": "0fb9f24143f01010937705baa4661f5c0ad7558600dcf6f986e00a68c049902e",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 2,
+            "resolvedLinkTargets": [
+              "Doren Shower",
+              "Doren Shower Ask",
+              "Doren Shower Refuse"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12670",
+          "pid": "12670",
+          "title": "Doren Shower Ask",
+          "passageSha256": "1ec5cdf266bd22bbe91cf1a8a38c81c704f2eef5748a2118579d175a4faac5d7",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 7
+            },
+            "clueCount": 9,
+            "clueDigest": "79a036ca2fdcff54806dae8e7fdf00354d907ddd5575c728f7517404e23c1876",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Doren Shower",
+              "Doren Shower Refuse"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12671",
+          "pid": "12671",
+          "title": "Doren Shower",
+          "passageSha256": "889af831f616892b145ea84cecaede7db6944da3efbd3c0c8336d45b00eb1d8a",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 4
+            },
+            "clueCount": 7,
+            "clueDigest": "848ea4954174a86d34d70a7abd98378327eadf1b2dd75e61f3a4b7f9625a2646",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 2,
+            "resolvedLinkTargets": [
+              "Doren Shower 1",
+              "Doren Shower 2",
+              "Doren Shower 3"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12672",
+          "pid": "12672",
+          "title": "Doren Shower Refuse",
+          "passageSha256": "790af407a73f1584aff7f571e5f201b153da5f10e7f1d2b2a8db69df4c4af315",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 3
+            },
+            "clueCount": 4,
+            "clueDigest": "ac8b5675b20b8185b71db5fae781bf703e202dd4726be4425641c9f7224b6a3d",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 2,
+            "resolvedLinkTargets": [
+              "Barb Street"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12673",
+          "pid": "12673",
+          "title": "Doren Shower 1",
+          "passageSha256": "5ecadb3edef2c922c6e19e4a43df47d66064810660b84eb1ba8853ab37d26fd6",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 5
+            },
+            "clueCount": 6,
+            "clueDigest": "672ab65e02f8e26dddc3bcc4a12e51fcecd5fb2e1b236790be7e9fe95166848c",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Barb Street"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12674",
+          "pid": "12674",
+          "title": "Doren Shower 2",
+          "passageSha256": "4db161a64fd533fa092e2113ab7985f8472881d0815525dda8c119485d06bcf0",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 5
+            },
+            "clueCount": 6,
+            "clueDigest": "c8ff054426a25379f0393881797ddef157cc0e54f0b87d12fbf6535b20cc1cc0",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Barb Street"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12675",
+          "pid": "12675",
+          "title": "Doren Shower 3",
+          "passageSha256": "a696019511ab8366b2845e07099d26a4013107cd80b498b270d4ae68f2fbd6a8",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 9
+            },
+            "clueCount": 10,
+            "clueDigest": "23295b5be024b1f596830fbe0676a15cacbe5455f13395131616d39cbdea6949",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Barb Street"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12676",
+          "pid": "12676",
+          "title": "Doren Loft",
+          "passageSha256": "7360f906c71c69d98c09e1228f13c7116be358fea66709c1e868c31e6b5da73c",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 7
+            },
+            "clueCount": 8,
+            "clueDigest": "33de800b87e92b2817039870a1bc597e21077b757ab9b100b96412088c758662",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Doren Loft 2"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12677",
+          "pid": "12677",
+          "title": "Doren Loft 2",
+          "passageSha256": "b3c938f67899a7069ecaf30c812ba686089b93ed4fbb5a1ca29788a2d8d579a4",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 8
+            },
+            "clueCount": 10,
+            "clueDigest": "edad508518cdc1e02873300484fcc1be8d0de999b4f332cfadc250254a6aae9b",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 2,
+            "resolvedLinkTargets": [
+              "Orphanage Loft Doren",
+              "Park"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12678",
+          "pid": "12678",
+          "title": "Orphanage Loft Doren",
+          "passageSha256": "91434b325a2aabf36f5fb04078202cbee3a65968f1e82c26a8634702d9aba389",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 3
+            },
+            "clueCount": 4,
+            "clueDigest": "64425325785874053de7911264664367c0bf35119e511cda51d4650fc3cb85ea",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage Loft Doren 2"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12679",
+          "pid": "12679",
+          "title": "Orphanage Loft Doren 2",
+          "passageSha256": "8d168fe749d0083b31514f6b5b255768a7066988e499f9413bcf154ddc796530",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 4
+            },
+            "clueCount": 5,
+            "clueDigest": "23e6d6792e7b560fa7593430000a45481089d25eca55076b32d98a1fdf8b1c48",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage Loft Doren 3"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12680",
+          "pid": "12680",
+          "title": "Orphanage Loft Doren 3",
+          "passageSha256": "1396a112e01af2e645cca132ff9938fea7e0e8552dde233abb731cae669fcb5f",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 7
+            },
+            "clueCount": 8,
+            "clueDigest": "f4e992d13060c0553b1d431f004c7fae8415078e23b9f91878d39e8ec1a2e605",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage Loft Doren Thank"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12681",
+          "pid": "12681",
+          "title": "Orphanage Loft Doren Thank",
+          "passageSha256": "1feb5eb886504e8f1b0d29835f93585df3a24caa6682117a5ce06201c71c8129",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 6
+            },
+            "clueCount": 7,
+            "clueDigest": "f5a83b95e84fd0e68808740483e153019627a35fa234c5f8e58fcb2d28f5a21d",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage Loft"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12682",
+          "pid": "12682",
+          "title": "Doren Beach Volleyball",
+          "passageSha256": "bc24d606ddf364e1dfe73863830870f414344e2a76473874c14262b91a1ff27e",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 21
+            },
+            "clueCount": 23,
+            "clueDigest": "88daad7a933501c196b986663d3053c8abd4514735461a75f68c8017a9a8c189",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Beach",
+              "Doren Beach Volleyball Play"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        }
+      ],
+      "reviewStatus": "pending",
+      "blockers": [
+        "event-boundary-unknown",
+        "natural-source-unknown",
+        "story-start-unknown"
+      ],
+      "disclaimer": "Selector matches are candidate source evidence only; no series boundary, condition, natural entry, or node verification is asserted."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:eden-cabin-and-gifts",
+      "title": "Eden cabin and gifts",
+      "sourceArea": "`special-eden`, `loc-cabin`",
+      "selectors": [
+        "eden",
+        "loc cabin"
+      ],
+      "candidatePassageCount": 376,
+      "indexedEntityCount": 376,
+      "sampleEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:1162",
+          "pid": "1162",
+          "title": "Forest Fox Chase Eden",
+          "passageSha256": "4e63f1430cc8190061e6f89004edfebd357e59d5bc828baac1f6cf3a85c84a82",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 7,
+              "widget-call": 17
+            },
+            "clueCount": 24,
+            "clueDigest": "0beda189a732aa13dcf2c3e329a440293415426c5a336a3eddbeb888a960c31f",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Eden Caged Caught",
+              "Eden Caged Caught Pull",
+              "Eden Caged Caught Resist",
+              "Eden Recaptured",
+              "Eden Recaptured Resist",
+              "Eden Recaptured Resist Normal",
+              "Forest Hunter Molestation"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:1219",
+          "pid": "1219",
+          "title": "Forest Gwylan Eden Shop",
+          "passageSha256": "cdbd648509e9e25df2eb8b14b9391d415753ee1d70b7c5fa6fd15d8790500442",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 13
+            },
+            "clueCount": 14,
+            "clueDigest": "1413ada36945b4323a976b21656f9c00d7d0f5ebb77d0d7ec6438b6c271966eb",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 2,
+            "resolvedLinkTargets": [
+              "Forest Shop Hunt Intro"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:1221",
+          "pid": "1221",
+          "title": "Forest Trio Confrontation Eden",
+          "passageSha256": "97304e087c0960c8fb21619f24d2e17c5d1d848a380a8c41a986effe33a0d3be",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 4,
+              "widget-call": 15
+            },
+            "clueCount": 19,
+            "clueDigest": "190af23387e32b4ac86aaa086978e8dcae29c56eab0b8032f8476cfd7babdc80",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Eden Caged Caught",
+              "Eden Caged Caught Pull",
+              "Eden Caged Caught Resist",
+              "Eden Recaptured"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12685",
+          "pid": "12685",
+          "title": "Eden Gifts List",
+          "passageSha256": "de3bde87c7988172dd03bb97574721c85ce1c7c54567811e850ad2ffad72d28f",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 6
+            },
+            "clueCount": 8,
+            "clueDigest": "17f67939397f0f459bf4366453b7f3b8051fa58d9ccd97ce745e568a4edd9f05",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Eden Gifts",
+              "Eden Gifts Reconsider"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12686",
+          "pid": "12686",
+          "title": "Eden Gifts Reconsider",
+          "passageSha256": "7d4be38e130c21b4819856031f4932d4213d88a169122733a236e892c7689aa6",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 2
+            },
+            "clueCount": 4,
+            "clueDigest": "60d84630d2a9fc7501194fb96a4043d5e1ae35229e01a7383ed9d845d7c9d6a4",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Eden Cabin",
+              "Eden Clearing"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12687",
+          "pid": "12687",
+          "title": "Eden Gifts",
+          "passageSha256": "c9f915f697d93d08216dcaafcedf1655bb8ad576715bbf002abae454a32a63fc",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 9,
+              "widget-call": 14
+            },
+            "clueCount": 23,
+            "clueDigest": "d09625583a102db0aff1e1698fc3135cd4f99654a6c05ae8b2008213f514ce52",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Eden Cabin",
+              "Eden Clearing",
+              "Eden Gifts Pudding Like",
+              "Eden Gifts Pudding Silent",
+              "Eden Gifts Steak Cheeky",
+              "Eden Gifts Steak Cute",
+              "Eden Gifts Steak Nothing",
+              "Eden Gifts Valentines Ask",
+              "Eden Gifts Valentines Wait"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12688",
+          "pid": "12688",
+          "title": "Eden Gifts Valentines Ask",
+          "passageSha256": "6b3e2ac3a007ec1b2fd6bc3bc736d66b26481702d84968c816c00f6454fe2037",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 4
+            },
+            "clueCount": 6,
+            "clueDigest": "dc6e2ccbf5ae40c77c5d0d2ebfc670b18f37a81d1b0913d0ca0b56e3015076e7",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Eden Cabin",
+              "Eden Clearing"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12689",
+          "pid": "12689",
+          "title": "Eden Gifts Valentines Wait",
+          "passageSha256": "4aa4346899fbc320a3345375298578c4a5e727eded335b5eb2d1217dbabe6a87",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 4
+            },
+            "clueCount": 6,
+            "clueDigest": "88c398864e8e7fb06fc7c4bb3738912735e67351b8a3d4b376dd95cc3d3458c0",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Eden Cabin",
+              "Eden Clearing"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12690",
+          "pid": "12690",
+          "title": "Eden Gifts Pudding Like",
+          "passageSha256": "32bf853bb0278f96bc85759dc7db9904aef1c51c15352e1bf26c07b1b500abf4",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 6
+            },
+            "clueCount": 8,
+            "clueDigest": "e839faf2222a4cea123b9fb6f33f7156ca400c43ae3d58dea7d5d9e270d825e7",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Eden Cabin",
+              "Eden Clearing"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12691",
+          "pid": "12691",
+          "title": "Eden Gifts Pudding Silent",
+          "passageSha256": "20dcb8bb2cb1a1e77eb75d39fc72978d2b67f50d632a7055f1ec342cbe87b834",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 6
+            },
+            "clueCount": 8,
+            "clueDigest": "676c5a59e00fbad7f9d77513dd64eeac6c341c6ead0560b946ab8d72b4c03e7e",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Eden Cabin",
+              "Eden Clearing"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12692",
+          "pid": "12692",
+          "title": "Eden Gifts Steak Cute",
+          "passageSha256": "e315981be5272871902604d258419f5d23c8061fb9a889393f8d20a961b1561a",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 4
+            },
+            "clueCount": 6,
+            "clueDigest": "a681192add9b37484eb407836964cc529c4c6889d62f63c5f34d8557743f5fa4",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Eden Cabin",
+              "Eden Clearing"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12693",
+          "pid": "12693",
+          "title": "Eden Gifts Steak Cheeky",
+          "passageSha256": "88110337d8c6e304e59e0f02897b72919125c98ebf880d5e4bbc600b7d86e62f",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 4
+            },
+            "clueCount": 6,
+            "clueDigest": "f6c4bb34975e7e8ddae954a8057f25e0b24630878294f1ea56ac00e86e1f9fe5",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Eden Cabin",
+              "Eden Clearing"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12694",
+          "pid": "12694",
+          "title": "Eden Gifts Steak Nothing",
+          "passageSha256": "ddf18c1b0328ce3fb2c087fab37c76db769a0f01fc2c84d97e7d40de13502544",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 4
+            },
+            "clueCount": 6,
+            "clueDigest": "f74a5a6c8d268917541d39381564008f3ade616fc0a5bf24000494b2c7a0fe9e",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Eden Cabin",
+              "Eden Clearing"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12695",
+          "pid": "12695",
+          "title": "Eden Passout Rescue",
+          "passageSha256": "60dcd35c30f870851f8b423c2a94f735d62a3157ce6f1a221a5a804a11ee5da6",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 2
+            },
+            "clueCount": 3,
+            "clueDigest": "b4eae87391457083cadd85d342aecb809157ebfc34b91fa6fd7f16867687f68b",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Eden Cabin Rescued"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12700",
+          "pid": "12700",
+          "title": "Street Eden Worried Go To Cabin",
+          "passageSha256": "5ce4d809e22aea154ae6d61781e123bfe503d7cffd2cb87bd8dff5a3e9be312a",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 6
+            },
+            "clueCount": 7,
+            "clueDigest": "7593a97e1e921af0e6a4361ccce02bec69add1482c9db754ed9e46fc9cfc0964",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 6,
+            "nonWidgetIncomingLinkCount": 5,
+            "resolvedLinkTargets": [
+              "Street Eden Worried Go To Cabin 2"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12701",
+          "pid": "12701",
+          "title": "Street Eden Worried Go To Cabin 2",
+          "passageSha256": "ba7bec900469af166320c716f464698004c79304d4bb0ef9fd2b6c4247a825b2",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 12
+            },
+            "clueCount": 13,
+            "clueDigest": "ced20ed306b636ea5d72d60165aaf792d0042e1bd045b862196a32d081e1d6ad",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Eden Cabin"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12702",
+          "pid": "12702",
+          "title": "Street Eden Worried Run Cabin",
+          "passageSha256": "45c7b7ec78855da612b6fda039b7a06853ed0faad30cd8fb396af93d887d552f",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 2
+            },
+            "clueCount": 3,
+            "clueDigest": "a87a282bfd12e4c24575ba8b7c6466733f117e0151c17814a889af583dd5093a",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 6,
+            "nonWidgetIncomingLinkCount": 5,
+            "resolvedLinkTargets": [
+              "Street Stalk Run Eden"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12703",
+          "pid": "12703",
+          "title": "Street Stalk Run Eden",
+          "passageSha256": "501c193e10545cbc2100ffba0bfd111ff3ab7f8d439784c69c5727fec7156d4e",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 10
+            },
+            "clueCount": 12,
+            "clueDigest": "d324383b1e1a8866803b1eade0a1a038b1b391b82643fc23b5dd93a2c5eb7dd5",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 3,
+            "nonWidgetIncomingLinkCount": 3,
+            "resolvedLinkTargets": [
+              "Street Stalk Run Eden",
+              "Street Stalk Run Eden Finish"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12704",
+          "pid": "12704",
+          "title": "Street Stalk Run Eden Finish",
+          "passageSha256": "23c2053933bbc604a36e511550f87b1784c14b103ea13449aceb1d37a54268df",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 14
+            },
+            "clueCount": 15,
+            "clueDigest": "d52d9c12e7f45d7d6851e3f7b1ce1c1ac87de3bb8465ade763a7f945e87b3cfa",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Eden Recaptured Spank"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12706",
+          "pid": "12706",
+          "title": "Street Eden Worried Suggest Park",
+          "passageSha256": "f274206a43332a2b4268bbb46d1057c2b92e1e4c67bb9378c7d1780f7ad791f6",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 4
+            },
+            "clueCount": 5,
+            "clueDigest": "91fd481d6d9b6c321697fd2b8cdab09a9025576b0534c87077c771bd3f93aac2",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Town Eden Park"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        }
+      ],
+      "reviewStatus": "pending",
+      "blockers": [
+        "event-boundary-unknown",
+        "natural-source-unknown",
+        "story-start-unknown"
+      ],
+      "disclaimer": "Selector matches are candidate source evidence only; no series boundary, condition, natural entry, or node verification is asserted."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm",
+      "title": "Kylar stalking, abduction, manor and Stockholm",
+      "sourceArea": "`special-kylar`",
+      "selectors": [
+        "kylar"
+      ],
+      "candidatePassageCount": 527,
+      "indexedEntityCount": 527,
+      "sampleEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:10909",
+          "pid": "10909",
+          "title": "Temple Kylar Monstrance",
+          "passageSha256": "14926df113027e8433eaff96f75cbe7180b46adb30bbd83b3bd3726c8e5898de",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 8
+            },
+            "clueCount": 10,
+            "clueDigest": "991fde8c3fa2421c1c23bd737bde4f6427348c81b79b22587a1e1967b94401cc",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Temple Kylar Monstrance Open",
+              "Temple Kylar Monstrance Refuse"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:10910",
+          "pid": "10910",
+          "title": "Temple Kylar Monstrance Open",
+          "passageSha256": "75f2e73c2188694f59e0ffb0b1eabf9e8780d3ea58f50412d291c41544af23ae",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 6
+            },
+            "clueCount": 7,
+            "clueDigest": "bb92c46536dc32b5f0f827211dc81e792bcdc809c00ff44cf6b0ebb9558aa33d",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Temple"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:10911",
+          "pid": "10911",
+          "title": "Temple Kylar Monstrance Refuse",
+          "passageSha256": "12efa311a729192808e64e3847d43910b51f429ac4af6c61c9b3985851801e19",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 8
+            },
+            "clueCount": 9,
+            "clueDigest": "d335c19bdadf4ad644884af6392e84d05c8cf218c87cc22caada5c18447db8eb",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Temple"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12727",
+          "pid": "12727",
+          "title": "Kylar Abduction Intro Nod",
+          "passageSha256": "dd596164e7277815bc05ff14640e94275082d8d0152094aca2d2ea1296698f85",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 4
+            },
+            "clueCount": 7,
+            "clueDigest": "b79c9fb611dc64225205feefbee19eee48f6350d31629b9b99f6c9360045ce5b",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Kylar Abduction Intro Bite",
+              "Kylar Abduction Intro Kiss",
+              "Kylar Abduction Intro Turn"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12728",
+          "pid": "12728",
+          "title": "Kylar Abduction Intro Angry",
+          "passageSha256": "328eea2791337c99dec104e0a51afc6a1ba965b337cedb505835e81e884366bb",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 7
+            },
+            "clueCount": 10,
+            "clueDigest": "ee30f3fc55c680a08979a8889ae0958e9deac95ae869da57f28aefca09aaf645",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Kylar Abduction Intro Bite",
+              "Kylar Abduction Intro Kiss",
+              "Kylar Abduction Intro Turn"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12729",
+          "pid": "12729",
+          "title": "Kylar Abduction Intro Plead",
+          "passageSha256": "8acc2ca117dae92885f0204091d160beee74f2e28ce21708cc3edd6c94cff8a8",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 7
+            },
+            "clueCount": 10,
+            "clueDigest": "e2427f3c4fd899d5659bac5a0dc4a821b969907a07c6bca51b73b84ebeff9980",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Kylar Abduction Intro Bite",
+              "Kylar Abduction Intro Kiss",
+              "Kylar Abduction Intro Turn"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12730",
+          "pid": "12730",
+          "title": "Kylar Abduction Intro Silent",
+          "passageSha256": "2b7388d01911ea7e346c40cd589926fb4e66993471c275422914af2f5ab9e27c",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 9
+            },
+            "clueCount": 12,
+            "clueDigest": "05a67bd11c6715a6e034352eb467ac8507b82588678e0f9c425fd2983a785e08",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Kylar Abduction Intro Bite",
+              "Kylar Abduction Intro Kiss",
+              "Kylar Abduction Intro Turn"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12731",
+          "pid": "12731",
+          "title": "Kylar Abduction Intro Kiss",
+          "passageSha256": "d74c15fd6cf8ad39610181a2c075b5e20015f3dfd8f64e1f53398c46b2c69de3",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 7
+            },
+            "clueCount": 8,
+            "clueDigest": "c4919da928b5a1095d98bfe76b55cdbe16d809ef8ee8ac3d58b35b0e43bb593f",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 4,
+            "nonWidgetIncomingLinkCount": 4,
+            "resolvedLinkTargets": [
+              "Kylar Abduction Intro End"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12732",
+          "pid": "12732",
+          "title": "Kylar Abduction Intro Turn",
+          "passageSha256": "2c1933f7098ea3784cfa0a9768044ffc76e1d6fcdd71c5169733b1b666a67dd6",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 6
+            },
+            "clueCount": 7,
+            "clueDigest": "53936e36b695469bd84c2e33baed6ce34409bfc0d1243ef292586e136de3c437",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 4,
+            "nonWidgetIncomingLinkCount": 4,
+            "resolvedLinkTargets": [
+              "Kylar Abduction Intro End"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12733",
+          "pid": "12733",
+          "title": "Kylar Abduction Intro Bite",
+          "passageSha256": "ef098c0cc4a526e100a9c4bc13d6980daeaf522b46527796c14bbc6989bac6c1",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 9
+            },
+            "clueCount": 10,
+            "clueDigest": "ef101bc34d1c383fbdc7956364038caad6b0ee36b5143a63401720e56ccbc8e2",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 4,
+            "nonWidgetIncomingLinkCount": 4,
+            "resolvedLinkTargets": [
+              "Kylar Abduction Intro End"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12734",
+          "pid": "12734",
+          "title": "Kylar Abduction Intro End",
+          "passageSha256": "cd6706725e0cd9a0d06c32da3e8312460795515c3e1752a2080caf64486fb2b9",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 5
+            },
+            "clueCount": 6,
+            "clueDigest": "ddd35eddc73dddc7b04f708b49de05becdcf294fb4ba2a8640244f8c700bded8",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 3,
+            "nonWidgetIncomingLinkCount": 3,
+            "resolvedLinkTargets": [
+              "Kylar Abduction"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12735",
+          "pid": "12735",
+          "title": "Kylar Abduction",
+          "passageSha256": "aa36c3b6697b94053f887cace6e733dd131c0b209b9701bca2e4e163a8827834",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 7
+            },
+            "clueCount": 9,
+            "clueDigest": "049460688dd9bd0e09e95bac521f06313aec1fc2db7868c530b408efe626cc0e",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 20,
+            "nonWidgetIncomingLinkCount": 20,
+            "resolvedLinkTargets": [
+              "Kylar Abduction Rest",
+              "Kylar Abduction Weaken"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12736",
+          "pid": "12736",
+          "title": "Kylar Abduction Weaken",
+          "passageSha256": "e4854be37c0ed94e573ec4866d26ffb7d302b9986d0c8385592ecb6cfda0b8af",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 3
+            },
+            "clueCount": 4,
+            "clueDigest": "5698ee80403e6f65bc9fc9ecdeea29cb9a7eb2f3103a3c8981cf3cc593bd7c18",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Kylar Abduction Free"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12739",
+          "pid": "12739",
+          "title": "Kylar Abduction Rape",
+          "passageSha256": "80e0835cf17143ceda0c3bd0bc0e6da2ff0ce5a4041741ce2d3f4c2f4d9799b7",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 13
+            },
+            "clueCount": 15,
+            "clueDigest": "298edf7dca46fe3b1980d05a6b87493f241de59e9b8fc7b890513fcfc3d9c888",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 4,
+            "nonWidgetIncomingLinkCount": 3,
+            "resolvedLinkTargets": [
+              "Kylar Abduction Rape",
+              "Kylar Abduction Rape Finish"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12740",
+          "pid": "12740",
+          "title": "Kylar Abduction Rape Finish",
+          "passageSha256": "07aeacb12057456a843f37854ca5ceffb1548c5f240094ad037f8d13f9d2bf94",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 17
+            },
+            "clueCount": 18,
+            "clueDigest": "22f788f1aa567fc5f940fa3934cdf63983ac1f0da21fe5df4a1b029b6d5ca2c4",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Kylar Abduction"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12742",
+          "pid": "12742",
+          "title": "Kylar Abduction Stupid",
+          "passageSha256": "3f123c754a2f1b7ac259e9822702c309c40ab13b0ee05c407e1c2861e0b4b4e3",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 8
+            },
+            "clueCount": 9,
+            "clueDigest": "ac0e366309755bc8ed3148481e81d8e5a17e977d01558255176e574c98e514a6",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Kylar Abduction"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12743",
+          "pid": "12743",
+          "title": "Kylar Abduction Grass",
+          "passageSha256": "e034ada2eb2c94d3e9cf71a8f9859e4b439ce26d99bde420ba41311248d01272",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 4
+            },
+            "clueCount": 5,
+            "clueDigest": "4595dc6a373072f9738334b36535f12291a80b4fe5b8e8841abcd1af22a1268f",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Kylar Abduction"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12744",
+          "pid": "12744",
+          "title": "Kylar Abduction Formal",
+          "passageSha256": "9f9c58682624fb8184694e8ddf7502ac804207a6253ebef274f925b4cc8d18b1",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 9
+            },
+            "clueCount": 10,
+            "clueDigest": "c91704657ac5b2c2b786c7b92be1bfaa7941a671dab012bbda79a400a0e2f04f",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Kylar Abduction"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12745",
+          "pid": "12745",
+          "title": "Kylar Abduction Goth",
+          "passageSha256": "5293203e6f3ed643d7423ff0d94661528b19b4ee540d20417dd9385aec6e7583",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 9
+            },
+            "clueCount": 10,
+            "clueDigest": "1b47f8829f6fff8c1d64a6a443c78abfd2c5a51c9082658de8380c3f6ae47da0",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Kylar Abduction"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12746",
+          "pid": "12746",
+          "title": "Kylar Abduction Swimsuit",
+          "passageSha256": "5a786d77fbebf365c69c4375edae4b573c859a20f388f56335b3c01028a786fa",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 9
+            },
+            "clueCount": 10,
+            "clueDigest": "1acb4fbb6fabfc702ff7c100816996b42c136969c9da9fd26635d0b4e2b3ef43",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Kylar Abduction"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        }
+      ],
+      "reviewStatus": "pending",
+      "blockers": [
+        "event-boundary-unknown",
+        "natural-source-unknown",
+        "story-start-unknown"
+      ],
+      "disclaimer": "Selector matches are candidate source evidence only; no series boundary, condition, natural entry, or node verification is asserted."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:leighton-relationship-and-abuse",
+      "title": "Leighton relationship and abuse",
+      "sourceArea": "`special-leighton`",
+      "selectors": [
+        "leighton"
+      ],
+      "candidatePassageCount": 89,
+      "indexedEntityCount": 89,
+      "sampleEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11129",
+          "pid": "11129",
+          "title": "Avery Cards Polish Leighton",
+          "passageSha256": "e92fd99c089e71022233ec08e8fe94fb55a235f0efeafe21d25f5e66e7da6948",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 2
+            },
+            "clueCount": 3,
+            "clueDigest": "977e8f0124a488b845376615219882cb4372f21596e71c29ab67b1d16c140337",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards 5"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11137",
+          "pid": "11137",
+          "title": "Avery Cards Distract Leighton",
+          "passageSha256": "7a76953f736ab0df12e42ee14c58f9ca56e4a1c29ba87215767ecd625570a663",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 6
+            },
+            "clueCount": 7,
+            "clueDigest": "350bb372e90e0e621ac263f08c01e78ffec340d8de168115ab4a96d5fd9abac0",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards 7"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11205",
+          "pid": "11205",
+          "title": "Avery Cards Leighton",
+          "passageSha256": "ae9898cda71234e644e27800375710fba330ba5f5e88beeb60d9f7e5097cafdf",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 6
+            },
+            "clueCount": 7,
+            "clueDigest": "a67397c657cd5ce864b10f9bbdd069ca074946cdbc7c03120faf9951cacf9b41",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards Leighton 2"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11206",
+          "pid": "11206",
+          "title": "Avery Cards Leighton 2",
+          "passageSha256": "d00266e1c80aedb092d742a393df68f9405604b9d2d84cc61b0a783c952f44d4",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 10
+            },
+            "clueCount": 11,
+            "clueDigest": "fd75a00773fd494095660fb7494bd3efe4ee33e0ffb901d10a11947deabf32ba",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards Leighton 3"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11207",
+          "pid": "11207",
+          "title": "Avery Cards Leighton 3",
+          "passageSha256": "386fa0780c8253520787b80cf45686193311ed0f5b4df710d1c6b2a09b4e7321",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 6
+            },
+            "clueCount": 9,
+            "clueDigest": "063e1f47891c08578472fb4b6491e6912e883f4f0036010ff5156ccbfd18d8db",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards Leighton Nice",
+              "Avery Cards Leighton Quiet",
+              "Avery Cards Leighton Silent"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11208",
+          "pid": "11208",
+          "title": "Avery Cards Leighton Nice",
+          "passageSha256": "89430a7382e4a73de9b8b4ea842328b44b9cfdb791c8d2d3ae67a22ef3a009b2",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 1
+            },
+            "clueCount": 2,
+            "clueDigest": "ea53bda02135c1bef5e05d5bc20d1db901885576e36678245d7a78bea359b95e",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards Leighton Silent"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11209",
+          "pid": "11209",
+          "title": "Avery Cards Leighton Quiet",
+          "passageSha256": "2ba9dd181889610e6052c1ec5521c258a39d0304f7f831e39e45a3a299fd336c",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 2
+            },
+            "clueCount": 3,
+            "clueDigest": "8b55e9dce4e3a2f0f9ed36af68be17d2dfb3134c3373320879f59fbeb21218b4",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards Leighton Silent"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11210",
+          "pid": "11210",
+          "title": "Avery Cards Leighton Silent",
+          "passageSha256": "fcfeb5b585c44b1005774c361f634cc28860a58ae73d4b42cbbe4fd963bce787",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 7
+            },
+            "clueCount": 9,
+            "clueDigest": "d5d2ca22ef723cf2760015500c4e667798a7d80a7011871e4a397cf6a367de93",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 3,
+            "nonWidgetIncomingLinkCount": 3,
+            "resolvedLinkTargets": [
+              "Avery Cards Leighton Hook",
+              "Avery Cards Leighton Walk"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11211",
+          "pid": "11211",
+          "title": "Avery Cards Leighton Hook",
+          "passageSha256": "a3e26da31ddcbdfad75320a9687f8caf85da5367062983afa4489b8a8b5f59d2",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 3
+            },
+            "clueCount": 4,
+            "clueDigest": "89c6fb5ce71fff92f91b6cc43bd39c91697c1ea4a8de0e085125b7a9194b7b8c",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards Leighton 4"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11212",
+          "pid": "11212",
+          "title": "Avery Cards Leighton Walk",
+          "passageSha256": "e71b8d950a6761899923b374b3587eed10fb288f030f6a5a4da3ecb3da60722b",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 4
+            },
+            "clueCount": 5,
+            "clueDigest": "6a541e80b18778773b9a07f85bcbeb9e63ec1b9b6f8bdf9fe5efd28e9d2bce0a",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards Leighton 4"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11213",
+          "pid": "11213",
+          "title": "Avery Cards Leighton 4",
+          "passageSha256": "bb7cfecb8ba34dbfdb5151124b518e7dcfaa8a91d0c52889b66f2b07684927c4",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 1
+            },
+            "clueCount": 2,
+            "clueDigest": "9ecb21a313a3098e8e3427013d6621644c5160869a414433c99a86bab7b3982e",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 2,
+            "resolvedLinkTargets": [
+              "Avery Cards Leighton 5"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11214",
+          "pid": "11214",
+          "title": "Avery Cards Leighton 5",
+          "passageSha256": "d359de8d6e0f5ce388f9137763d6a0bfa26904378b1f4ca5e6dd66a8b65cdeb1",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 4,
+              "widget-call": 7
+            },
+            "clueCount": 11,
+            "clueDigest": "3b7f67107bf18f4846c20f959d3a03211bc77035983f824eeb6d1b38af0851a3",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards Leighton Order Expensive",
+              "Avery Cards Leighton Order Nothing",
+              "Avery Cards Leighton Order Water",
+              "Avery Cards Leighton Order Wine"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11215",
+          "pid": "11215",
+          "title": "Avery Cards Leighton Order Nothing",
+          "passageSha256": "ada21aa641cd8fb1728f2175cdb497da277d511f208a7e7f9c56692ef6b74210",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 3
+            },
+            "clueCount": 4,
+            "clueDigest": "d14444918dffa5a7e0f3cc0558486122df93e87f8a5b166f4cf8fedc28eaae7f",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards Leighton 6"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11216",
+          "pid": "11216",
+          "title": "Avery Cards Leighton Order Water",
+          "passageSha256": "9263b01b09820224b13b397499c851fba3605210578ba1adbca7894d721cf62d",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 3
+            },
+            "clueCount": 4,
+            "clueDigest": "c78c267004d4bb3c04946ee418e3ccb947bddd4a01f6b6949b98b5663bd9cf86",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards Leighton 6"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11217",
+          "pid": "11217",
+          "title": "Avery Cards Leighton Order Wine",
+          "passageSha256": "9f494cc8c79ef65ea01c4ff2db5a184c85cc05114f64d9e469a7afff335eff7b",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 3
+            },
+            "clueCount": 4,
+            "clueDigest": "ee92609cba11750ed23be5baecc3fbab8e72f874401812bae6816c1e51ae3d3b",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards Leighton 6"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11218",
+          "pid": "11218",
+          "title": "Avery Cards Leighton Order Expensive",
+          "passageSha256": "0312f0406edf87a916fad291fbe84ade73c5ef3b5d64ac2661f7bd3e265b724d",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 3
+            },
+            "clueCount": 4,
+            "clueDigest": "ab7c1874e69d5deb9ab01e90b5a473a0f48f2d1f4ea4bb37c6cb42ff386afb08",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards Leighton 6"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11219",
+          "pid": "11219",
+          "title": "Avery Cards Leighton 6",
+          "passageSha256": "9d1e445b550c785ac8e53150ba599d58ef215327bbd055749c8d4597962d455d",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 10
+            },
+            "clueCount": 13,
+            "clueDigest": "b8b5dd1b8a814ae2674510729e92846ca281143ae1b87607783a0b7ca3a2bbca",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 4,
+            "nonWidgetIncomingLinkCount": 4,
+            "resolvedLinkTargets": [
+              "Avery Cards Leighton Invite Asked",
+              "Avery Cards Leighton Invite Freak",
+              "Avery Cards Leighton Invite Seduce"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11220",
+          "pid": "11220",
+          "title": "Avery Cards Leighton Invite Asked",
+          "passageSha256": "801dae518dcc58f845b608293df82352b28c39e03db5e9ccd9a2b64748053b2a",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 2
+            },
+            "clueCount": 3,
+            "clueDigest": "18c42668f086d1c82388820bb98d84078d9e421d7136a587386b87d8e5ca13c5",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards Leighton Trio"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11221",
+          "pid": "11221",
+          "title": "Avery Cards Leighton Invite Seduce",
+          "passageSha256": "ffeed4c2d5e3f472fa438c72eb183bf1022559a9b6a5972b26e164950a77d094",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 16
+            },
+            "clueCount": 18,
+            "clueDigest": "10aefd021e03a5ffee6c40ea8fc648a98cc0e48565481f9a87307f377d44388a",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards Leighton Seduce 2",
+              "Avery Cards Leighton Trio"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11222",
+          "pid": "11222",
+          "title": "Avery Cards Leighton Invite Freak",
+          "passageSha256": "325cbafb2a6672c94555022d87e4b78a714535102464fd33fbc53f36ae8b534d",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 10
+            },
+            "clueCount": 11,
+            "clueDigest": "db99342b2a18999d250e59a1bae909b4f93ece6e050d324ae112f9d3b2491b74",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery Cards Leighton Duo"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        }
+      ],
+      "reviewStatus": "pending",
+      "blockers": [
+        "event-boundary-unknown",
+        "natural-source-unknown",
+        "story-start-unknown"
+      ],
+      "disclaimer": "Selector matches are candidate source evidence only; no series boundary, condition, natural entry, or node verification is asserted."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:robin-core-relationship-and-orphanage",
+      "title": "Robin core relationship and orphanage",
+      "sourceArea": "`special-robin`, `loc-park/robin`",
+      "selectors": [
+        "robin"
+      ],
+      "candidatePassageCount": 649,
+      "indexedEntityCount": 649,
+      "sampleEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11491",
+          "pid": "11491",
+          "title": "Avery School Pickup Robin Molestation",
+          "passageSha256": "6f234c8e408cb6471c293ce26109d4fc421e26439c82b1151400004607ea7146",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 13
+            },
+            "clueCount": 15,
+            "clueDigest": "c1797daeb47c1548e4716d0a4d40536234a5b0236316332455db86255594670c",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 3,
+            "nonWidgetIncomingLinkCount": 3,
+            "resolvedLinkTargets": [
+              "Avery School Pickup Robin Molestation",
+              "Avery School Pickup Robin Molestation Finish"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11492",
+          "pid": "11492",
+          "title": "Avery School Pickup Robin Molestation Finish",
+          "passageSha256": "60ad6a70c03a1c549a6bb04b8100b26ed3530adfe45624db8867e56094280e72",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 13
+            },
+            "clueCount": 16,
+            "clueDigest": "7d1c8b48d9d7667228037b384a110ba37701132642701a7a1683662acc0e0033",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Mansion Garage",
+              "Orphanage",
+              "Residential Alleyways"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11493",
+          "pid": "11493",
+          "title": "Avery School Pickup Robin Call",
+          "passageSha256": "9dc2e8b3a682789dc5e0e3dc89bfb0a13f72975c02a50d0351a74c042dcfae14",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 5
+            },
+            "clueCount": 7,
+            "clueDigest": "d3cd6dd6ec8c3c0334edb7fa48fafa00042ae205417d50d9b3f011b1b5047d86",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery School Pickup Robin Call 2",
+              "Avery School Pickup Robin Molestation"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11494",
+          "pid": "11494",
+          "title": "Avery School Pickup Robin Call 2",
+          "passageSha256": "df6aa63b4e6fa0d36dda53525faff462191a58415570ab89020e3fa20ca7558c",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 7
+            },
+            "clueCount": 8,
+            "clueDigest": "a28f537341c547758f18710c19e0f4ba87d002a99ee82ec8f5188e91c62249cf",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery School Pickup Robin Call 3"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11495",
+          "pid": "11495",
+          "title": "Avery School Pickup Robin Call 3",
+          "passageSha256": "3b9eb398c00c990107e1b9ea9fa0f7bd022950e81152f87e20c5baf97981cc82",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 10
+            },
+            "clueCount": 11,
+            "clueDigest": "45689b3d8d6302351ee96620573dfb3a45428d7e7d791089f947bb291cc0239a",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery School Pickup Robin Call 4"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11496",
+          "pid": "11496",
+          "title": "Avery School Pickup Robin Call 4",
+          "passageSha256": "60bc22f648b1c5f2de6cb16944c06223cf5884a06c87e9bbd3a294261da60ef6",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 6
+            },
+            "clueCount": 7,
+            "clueDigest": "e91844305e1468398363d810dc0317c6927b60663c066f395c23d6db003e08f8",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11497",
+          "pid": "11497",
+          "title": "Avery School Pickup Robin Threaten",
+          "passageSha256": "8ba11d3eb179f65a98fbd546593097178597988b4dc3d347427bf866be4f9366",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 4
+            },
+            "clueCount": 5,
+            "clueDigest": "0d143ae060203fbd3066588afb63af3ce898bcfeccb1c732b782b066c5b675d2",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11498",
+          "pid": "11498",
+          "title": "Avery School Pickup Robin Safe",
+          "passageSha256": "a31fe9a33ab1f3f2214faf94a0ff99e58ccee0be9164753d20d27bbe4a7f55a5",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 7
+            },
+            "clueCount": 8,
+            "clueDigest": "61fa41ab19d99a74922695380e9d6be287c486948da8648afad5a207ec1143ca",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11499",
+          "pid": "11499",
+          "title": "Avery School Pickup Robin Refuse",
+          "passageSha256": "d4ae7a37252069b22ef4682c488ad304d846b4159fa51d4fe8ec6b444a1e4cb1",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 11
+            },
+            "clueCount": 12,
+            "clueDigest": "8a8a71fdc82c031c9770a9e783b81b3fb05545c2078012ffde9577950aab5cce",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12049",
+          "pid": "12049",
+          "title": "Mansion Robin Thank",
+          "passageSha256": "c849d479f4995408db4df59274b5c0dbb13c273a1e866f2370389bbdafd8fce9",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 4
+            },
+            "clueCount": 6,
+            "clueDigest": "30e0c103b8ec80fa9ffc21e416aeb776d8068aff3d04b604f215facbb3d112f6",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Mansion Robin Keep",
+              "Mansion Robin Throw"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12050",
+          "pid": "12050",
+          "title": "Mansion Robin Keep",
+          "passageSha256": "2da8779e557d6361b9b5a62a6419d916dad0b17fc6aea199541f5ab9d099b8be",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 1
+            },
+            "clueCount": 2,
+            "clueDigest": "b1a862825b5e025036130f361bc5b75eb98bb24e43b8f7cfcccf183ce8a9cade",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 2,
+            "resolvedLinkTargets": [
+              "Mansion Bedroom"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12051",
+          "pid": "12051",
+          "title": "Mansion Robin Throw",
+          "passageSha256": "84c3a6a4aa0dcf079caaaaac625d4e847e70ef6b07dff0b09e36634b2cfa8c39",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 1
+            },
+            "clueCount": 2,
+            "clueDigest": "961e554a4ea234ddf7584c56e14fb09d712bece8ccc7131c2fcb7c533cecdb7a",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 2,
+            "resolvedLinkTargets": [
+              "Mansion Kitchen"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12534",
+          "pid": "12534",
+          "title": "Skyscraper Run Let Robin",
+          "passageSha256": "11c1c372d4f2c33f9a0e6a9663a1a8f46ec375c9103a0f8a48ae2811609e3afa",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 4
+            },
+            "clueCount": 5,
+            "clueDigest": "8863683e1e7e4b2662cfd23b9469a2ff477811e95af953c80bfa4d8891a14a34",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 3,
+            "nonWidgetIncomingLinkCount": 3,
+            "resolvedLinkTargets": [
+              "Skyscraper Run 5"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12538",
+          "pid": "12538",
+          "title": "Skyscraper Run Robin Silent",
+          "passageSha256": "b2f161dd0db6dbce280dc12fde68d7ae7635a605cf243c3056973656d48deb8c",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 4
+            },
+            "clueCount": 5,
+            "clueDigest": "06186e58a7ccd1d926aff9e286f2e7f36bb73963b99a284c22c29cad12f62045",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Skyscraper Run 6"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13055",
+          "pid": "13055",
+          "title": "Kylar Canteen Robin",
+          "passageSha256": "cd98a3e84f007d7ab90fabbc0dd26b9ea53fb9e4c7df958a8360626f09fe86f8",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 19
+            },
+            "clueCount": 21,
+            "clueDigest": "1b59c6996d304e5a2153e29283d8a950ec9a916579b522116889a231a8a32661",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Canteen Stay",
+              "History Classroom"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13332",
+          "pid": "13332",
+          "title": "Robin Play Tickle",
+          "passageSha256": "b7a55a89182d0bff9ba671d71d1117f6c907277ff69f7232864170062413c983",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 10
+            },
+            "clueCount": 13,
+            "clueDigest": "08b20d63ad014c326d492211b98896ac116c29c5777fdcb01f4ee52a2dde893b",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Robin Options",
+              "Robin Play Apologise",
+              "Robin Play Apologise Lewd"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13333",
+          "pid": "13333",
+          "title": "Robin Play Fair",
+          "passageSha256": "56174adb5ccf74fc1b85e9f5b3e68fc6ba93b37c47676202f669a23cb1fa82a4",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 4,
+              "widget-call": 10
+            },
+            "clueCount": 14,
+            "clueDigest": "9783fc36290b9cb45613b426d4ce6fcfabd47714bd0acb74adc9758944c6e600",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Robin Play Cheer",
+              "Robin Play Excuses",
+              "Robin Play Grace",
+              "Robin Play Tease"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13337",
+          "pid": "13337",
+          "title": "Robin Caught CD",
+          "passageSha256": "f98c1195681127a57fbd01ddc1e182d988f7be88529f8560cb73df7ede091e25",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 16
+            },
+            "clueCount": 19,
+            "clueDigest": "d9bfe83e9f2c822e75c48b8d60140634595851f0323ff64201cf96198a0de3ae",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Robin CD Encourage",
+              "Robin CD Harsh Discourage",
+              "Robin CD Soft Discourage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13340",
+          "pid": "13340",
+          "title": "Robin CD Harsh Discourage",
+          "passageSha256": "7b486f592a8d7b58b20822b9c899bc0e2fb6a795653010861452d98d7dae8e9a",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 5
+            },
+            "clueCount": 6,
+            "clueDigest": "70709b170e97731142ddad4feb0dac2ee67ba4761de652e16c4a0d7a63c88632",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Bedroom"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13343",
+          "pid": "13343",
+          "title": "Robin CD Door Answer",
+          "passageSha256": "35cd34b940c1bbc7ada4ae5a7f2320e1916b850750999c4895f7a20857fe11db",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 6
+            },
+            "clueCount": 8,
+            "clueDigest": "1037d1fb2ea2c73c3c733e517820ffce5ab82f58d7ea31ad91c315a3d723d4b0",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 2,
+            "resolvedLinkTargets": [
+              "Robin CD Door Discourage",
+              "Robin CD Door Encourage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        }
+      ],
+      "reviewStatus": "pending",
+      "blockers": [
+        "event-boundary-unknown",
+        "natural-source-unknown",
+        "story-start-unknown"
+      ],
+      "disclaimer": "Selector matches are candidate source evidence only; no series boundary, condition, natural entry, or node verification is asserted."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:robin-school-study-and-projects",
+      "title": "Robin school, study and projects",
+      "sourceArea": "`special-robin`, `loc-school`",
+      "selectors": [
+        "robin",
+        "loc school"
+      ],
+      "candidatePassageCount": 649,
+      "indexedEntityCount": 649,
+      "sampleEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11491",
+          "pid": "11491",
+          "title": "Avery School Pickup Robin Molestation",
+          "passageSha256": "6f234c8e408cb6471c293ce26109d4fc421e26439c82b1151400004607ea7146",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 13
+            },
+            "clueCount": 15,
+            "clueDigest": "c1797daeb47c1548e4716d0a4d40536234a5b0236316332455db86255594670c",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 3,
+            "nonWidgetIncomingLinkCount": 3,
+            "resolvedLinkTargets": [
+              "Avery School Pickup Robin Molestation",
+              "Avery School Pickup Robin Molestation Finish"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11492",
+          "pid": "11492",
+          "title": "Avery School Pickup Robin Molestation Finish",
+          "passageSha256": "60ad6a70c03a1c549a6bb04b8100b26ed3530adfe45624db8867e56094280e72",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 13
+            },
+            "clueCount": 16,
+            "clueDigest": "7d1c8b48d9d7667228037b384a110ba37701132642701a7a1683662acc0e0033",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Mansion Garage",
+              "Orphanage",
+              "Residential Alleyways"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11493",
+          "pid": "11493",
+          "title": "Avery School Pickup Robin Call",
+          "passageSha256": "9dc2e8b3a682789dc5e0e3dc89bfb0a13f72975c02a50d0351a74c042dcfae14",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 5
+            },
+            "clueCount": 7,
+            "clueDigest": "d3cd6dd6ec8c3c0334edb7fa48fafa00042ae205417d50d9b3f011b1b5047d86",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery School Pickup Robin Call 2",
+              "Avery School Pickup Robin Molestation"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11494",
+          "pid": "11494",
+          "title": "Avery School Pickup Robin Call 2",
+          "passageSha256": "df6aa63b4e6fa0d36dda53525faff462191a58415570ab89020e3fa20ca7558c",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 7
+            },
+            "clueCount": 8,
+            "clueDigest": "a28f537341c547758f18710c19e0f4ba87d002a99ee82ec8f5188e91c62249cf",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery School Pickup Robin Call 3"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11495",
+          "pid": "11495",
+          "title": "Avery School Pickup Robin Call 3",
+          "passageSha256": "3b9eb398c00c990107e1b9ea9fa0f7bd022950e81152f87e20c5baf97981cc82",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 10
+            },
+            "clueCount": 11,
+            "clueDigest": "45689b3d8d6302351ee96620573dfb3a45428d7e7d791089f947bb291cc0239a",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery School Pickup Robin Call 4"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11496",
+          "pid": "11496",
+          "title": "Avery School Pickup Robin Call 4",
+          "passageSha256": "60bc22f648b1c5f2de6cb16944c06223cf5884a06c87e9bbd3a294261da60ef6",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 6
+            },
+            "clueCount": 7,
+            "clueDigest": "e91844305e1468398363d810dc0317c6927b60663c066f395c23d6db003e08f8",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11497",
+          "pid": "11497",
+          "title": "Avery School Pickup Robin Threaten",
+          "passageSha256": "8ba11d3eb179f65a98fbd546593097178597988b4dc3d347427bf866be4f9366",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 4
+            },
+            "clueCount": 5,
+            "clueDigest": "0d143ae060203fbd3066588afb63af3ce898bcfeccb1c732b782b066c5b675d2",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11498",
+          "pid": "11498",
+          "title": "Avery School Pickup Robin Safe",
+          "passageSha256": "a31fe9a33ab1f3f2214faf94a0ff99e58ccee0be9164753d20d27bbe4a7f55a5",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 7
+            },
+            "clueCount": 8,
+            "clueDigest": "61fa41ab19d99a74922695380e9d6be287c486948da8648afad5a207ec1143ca",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11499",
+          "pid": "11499",
+          "title": "Avery School Pickup Robin Refuse",
+          "passageSha256": "d4ae7a37252069b22ef4682c488ad304d846b4159fa51d4fe8ec6b444a1e4cb1",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 11
+            },
+            "clueCount": 12,
+            "clueDigest": "8a8a71fdc82c031c9770a9e783b81b3fb05545c2078012ffde9577950aab5cce",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12049",
+          "pid": "12049",
+          "title": "Mansion Robin Thank",
+          "passageSha256": "c849d479f4995408db4df59274b5c0dbb13c273a1e866f2370389bbdafd8fce9",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 4
+            },
+            "clueCount": 6,
+            "clueDigest": "30e0c103b8ec80fa9ffc21e416aeb776d8068aff3d04b604f215facbb3d112f6",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Mansion Robin Keep",
+              "Mansion Robin Throw"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12050",
+          "pid": "12050",
+          "title": "Mansion Robin Keep",
+          "passageSha256": "2da8779e557d6361b9b5a62a6419d916dad0b17fc6aea199541f5ab9d099b8be",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 1
+            },
+            "clueCount": 2,
+            "clueDigest": "b1a862825b5e025036130f361bc5b75eb98bb24e43b8f7cfcccf183ce8a9cade",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 2,
+            "resolvedLinkTargets": [
+              "Mansion Bedroom"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12051",
+          "pid": "12051",
+          "title": "Mansion Robin Throw",
+          "passageSha256": "84c3a6a4aa0dcf079caaaaac625d4e847e70ef6b07dff0b09e36634b2cfa8c39",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 1
+            },
+            "clueCount": 2,
+            "clueDigest": "961e554a4ea234ddf7584c56e14fb09d712bece8ccc7131c2fcb7c533cecdb7a",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 2,
+            "resolvedLinkTargets": [
+              "Mansion Kitchen"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12534",
+          "pid": "12534",
+          "title": "Skyscraper Run Let Robin",
+          "passageSha256": "11c1c372d4f2c33f9a0e6a9663a1a8f46ec375c9103a0f8a48ae2811609e3afa",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 4
+            },
+            "clueCount": 5,
+            "clueDigest": "8863683e1e7e4b2662cfd23b9469a2ff477811e95af953c80bfa4d8891a14a34",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 3,
+            "nonWidgetIncomingLinkCount": 3,
+            "resolvedLinkTargets": [
+              "Skyscraper Run 5"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12538",
+          "pid": "12538",
+          "title": "Skyscraper Run Robin Silent",
+          "passageSha256": "b2f161dd0db6dbce280dc12fde68d7ae7635a605cf243c3056973656d48deb8c",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 4
+            },
+            "clueCount": 5,
+            "clueDigest": "06186e58a7ccd1d926aff9e286f2e7f36bb73963b99a284c22c29cad12f62045",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Skyscraper Run 6"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13055",
+          "pid": "13055",
+          "title": "Kylar Canteen Robin",
+          "passageSha256": "cd98a3e84f007d7ab90fabbc0dd26b9ea53fb9e4c7df958a8360626f09fe86f8",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 19
+            },
+            "clueCount": 21,
+            "clueDigest": "1b59c6996d304e5a2153e29283d8a950ec9a916579b522116889a231a8a32661",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Canteen Stay",
+              "History Classroom"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13332",
+          "pid": "13332",
+          "title": "Robin Play Tickle",
+          "passageSha256": "b7a55a89182d0bff9ba671d71d1117f6c907277ff69f7232864170062413c983",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 10
+            },
+            "clueCount": 13,
+            "clueDigest": "08b20d63ad014c326d492211b98896ac116c29c5777fdcb01f4ee52a2dde893b",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Robin Options",
+              "Robin Play Apologise",
+              "Robin Play Apologise Lewd"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13333",
+          "pid": "13333",
+          "title": "Robin Play Fair",
+          "passageSha256": "56174adb5ccf74fc1b85e9f5b3e68fc6ba93b37c47676202f669a23cb1fa82a4",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 4,
+              "widget-call": 10
+            },
+            "clueCount": 14,
+            "clueDigest": "9783fc36290b9cb45613b426d4ce6fcfabd47714bd0acb74adc9758944c6e600",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Robin Play Cheer",
+              "Robin Play Excuses",
+              "Robin Play Grace",
+              "Robin Play Tease"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13337",
+          "pid": "13337",
+          "title": "Robin Caught CD",
+          "passageSha256": "f98c1195681127a57fbd01ddc1e182d988f7be88529f8560cb73df7ede091e25",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 16
+            },
+            "clueCount": 19,
+            "clueDigest": "d9bfe83e9f2c822e75c48b8d60140634595851f0323ff64201cf96198a0de3ae",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Robin CD Encourage",
+              "Robin CD Harsh Discourage",
+              "Robin CD Soft Discourage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13340",
+          "pid": "13340",
+          "title": "Robin CD Harsh Discourage",
+          "passageSha256": "7b486f592a8d7b58b20822b9c899bc0e2fb6a795653010861452d98d7dae8e9a",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 5
+            },
+            "clueCount": 6,
+            "clueDigest": "70709b170e97731142ddad4feb0dac2ee67ba4761de652e16c4a0d7a63c88632",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Bedroom"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13343",
+          "pid": "13343",
+          "title": "Robin CD Door Answer",
+          "passageSha256": "35cd34b940c1bbc7ada4ae5a7f2320e1916b850750999c4895f7a20857fe11db",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 6
+            },
+            "clueCount": 8,
+            "clueDigest": "1037d1fb2ea2c73c3c733e517820ffce5ab82f58d7ea31ad91c315a3d723d4b0",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 2,
+            "resolvedLinkTargets": [
+              "Robin CD Door Discourage",
+              "Robin CD Door Encourage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        }
+      ],
+      "reviewStatus": "pending",
+      "blockers": [
+        "event-boundary-unknown",
+        "natural-source-unknown",
+        "story-start-unknown"
+      ],
+      "disclaimer": "Selector matches are candidate source evidence only; no series boundary, condition, natural entry, or node verification is asserted."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:robin-walks-lemonade-and-local-outings",
+      "title": "Robin walks, lemonade and local outings",
+      "sourceArea": "`special-robin`",
+      "selectors": [
+        "robin"
+      ],
+      "candidatePassageCount": 649,
+      "indexedEntityCount": 649,
+      "sampleEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11491",
+          "pid": "11491",
+          "title": "Avery School Pickup Robin Molestation",
+          "passageSha256": "6f234c8e408cb6471c293ce26109d4fc421e26439c82b1151400004607ea7146",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 13
+            },
+            "clueCount": 15,
+            "clueDigest": "c1797daeb47c1548e4716d0a4d40536234a5b0236316332455db86255594670c",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 3,
+            "nonWidgetIncomingLinkCount": 3,
+            "resolvedLinkTargets": [
+              "Avery School Pickup Robin Molestation",
+              "Avery School Pickup Robin Molestation Finish"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11492",
+          "pid": "11492",
+          "title": "Avery School Pickup Robin Molestation Finish",
+          "passageSha256": "60ad6a70c03a1c549a6bb04b8100b26ed3530adfe45624db8867e56094280e72",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 13
+            },
+            "clueCount": 16,
+            "clueDigest": "7d1c8b48d9d7667228037b384a110ba37701132642701a7a1683662acc0e0033",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Mansion Garage",
+              "Orphanage",
+              "Residential Alleyways"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11493",
+          "pid": "11493",
+          "title": "Avery School Pickup Robin Call",
+          "passageSha256": "9dc2e8b3a682789dc5e0e3dc89bfb0a13f72975c02a50d0351a74c042dcfae14",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 5
+            },
+            "clueCount": 7,
+            "clueDigest": "d3cd6dd6ec8c3c0334edb7fa48fafa00042ae205417d50d9b3f011b1b5047d86",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery School Pickup Robin Call 2",
+              "Avery School Pickup Robin Molestation"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11494",
+          "pid": "11494",
+          "title": "Avery School Pickup Robin Call 2",
+          "passageSha256": "df6aa63b4e6fa0d36dda53525faff462191a58415570ab89020e3fa20ca7558c",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 7
+            },
+            "clueCount": 8,
+            "clueDigest": "a28f537341c547758f18710c19e0f4ba87d002a99ee82ec8f5188e91c62249cf",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery School Pickup Robin Call 3"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11495",
+          "pid": "11495",
+          "title": "Avery School Pickup Robin Call 3",
+          "passageSha256": "3b9eb398c00c990107e1b9ea9fa0f7bd022950e81152f87e20c5baf97981cc82",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 10
+            },
+            "clueCount": 11,
+            "clueDigest": "45689b3d8d6302351ee96620573dfb3a45428d7e7d791089f947bb291cc0239a",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery School Pickup Robin Call 4"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11496",
+          "pid": "11496",
+          "title": "Avery School Pickup Robin Call 4",
+          "passageSha256": "60bc22f648b1c5f2de6cb16944c06223cf5884a06c87e9bbd3a294261da60ef6",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 6
+            },
+            "clueCount": 7,
+            "clueDigest": "e91844305e1468398363d810dc0317c6927b60663c066f395c23d6db003e08f8",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11497",
+          "pid": "11497",
+          "title": "Avery School Pickup Robin Threaten",
+          "passageSha256": "8ba11d3eb179f65a98fbd546593097178597988b4dc3d347427bf866be4f9366",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 4
+            },
+            "clueCount": 5,
+            "clueDigest": "0d143ae060203fbd3066588afb63af3ce898bcfeccb1c732b782b066c5b675d2",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11498",
+          "pid": "11498",
+          "title": "Avery School Pickup Robin Safe",
+          "passageSha256": "a31fe9a33ab1f3f2214faf94a0ff99e58ccee0be9164753d20d27bbe4a7f55a5",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 7
+            },
+            "clueCount": 8,
+            "clueDigest": "61fa41ab19d99a74922695380e9d6be287c486948da8648afad5a207ec1143ca",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11499",
+          "pid": "11499",
+          "title": "Avery School Pickup Robin Refuse",
+          "passageSha256": "d4ae7a37252069b22ef4682c488ad304d846b4159fa51d4fe8ec6b444a1e4cb1",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 11
+            },
+            "clueCount": 12,
+            "clueDigest": "8a8a71fdc82c031c9770a9e783b81b3fb05545c2078012ffde9577950aab5cce",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12049",
+          "pid": "12049",
+          "title": "Mansion Robin Thank",
+          "passageSha256": "c849d479f4995408db4df59274b5c0dbb13c273a1e866f2370389bbdafd8fce9",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 4
+            },
+            "clueCount": 6,
+            "clueDigest": "30e0c103b8ec80fa9ffc21e416aeb776d8068aff3d04b604f215facbb3d112f6",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Mansion Robin Keep",
+              "Mansion Robin Throw"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12050",
+          "pid": "12050",
+          "title": "Mansion Robin Keep",
+          "passageSha256": "2da8779e557d6361b9b5a62a6419d916dad0b17fc6aea199541f5ab9d099b8be",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 1
+            },
+            "clueCount": 2,
+            "clueDigest": "b1a862825b5e025036130f361bc5b75eb98bb24e43b8f7cfcccf183ce8a9cade",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 2,
+            "resolvedLinkTargets": [
+              "Mansion Bedroom"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12051",
+          "pid": "12051",
+          "title": "Mansion Robin Throw",
+          "passageSha256": "84c3a6a4aa0dcf079caaaaac625d4e847e70ef6b07dff0b09e36634b2cfa8c39",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 1
+            },
+            "clueCount": 2,
+            "clueDigest": "961e554a4ea234ddf7584c56e14fb09d712bece8ccc7131c2fcb7c533cecdb7a",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 2,
+            "resolvedLinkTargets": [
+              "Mansion Kitchen"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12534",
+          "pid": "12534",
+          "title": "Skyscraper Run Let Robin",
+          "passageSha256": "11c1c372d4f2c33f9a0e6a9663a1a8f46ec375c9103a0f8a48ae2811609e3afa",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 4
+            },
+            "clueCount": 5,
+            "clueDigest": "8863683e1e7e4b2662cfd23b9469a2ff477811e95af953c80bfa4d8891a14a34",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 3,
+            "nonWidgetIncomingLinkCount": 3,
+            "resolvedLinkTargets": [
+              "Skyscraper Run 5"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12538",
+          "pid": "12538",
+          "title": "Skyscraper Run Robin Silent",
+          "passageSha256": "b2f161dd0db6dbce280dc12fde68d7ae7635a605cf243c3056973656d48deb8c",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 4
+            },
+            "clueCount": 5,
+            "clueDigest": "06186e58a7ccd1d926aff9e286f2e7f36bb73963b99a284c22c29cad12f62045",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Skyscraper Run 6"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13055",
+          "pid": "13055",
+          "title": "Kylar Canteen Robin",
+          "passageSha256": "cd98a3e84f007d7ab90fabbc0dd26b9ea53fb9e4c7df958a8360626f09fe86f8",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 19
+            },
+            "clueCount": 21,
+            "clueDigest": "1b59c6996d304e5a2153e29283d8a950ec9a916579b522116889a231a8a32661",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Canteen Stay",
+              "History Classroom"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13332",
+          "pid": "13332",
+          "title": "Robin Play Tickle",
+          "passageSha256": "b7a55a89182d0bff9ba671d71d1117f6c907277ff69f7232864170062413c983",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 10
+            },
+            "clueCount": 13,
+            "clueDigest": "08b20d63ad014c326d492211b98896ac116c29c5777fdcb01f4ee52a2dde893b",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Robin Options",
+              "Robin Play Apologise",
+              "Robin Play Apologise Lewd"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13333",
+          "pid": "13333",
+          "title": "Robin Play Fair",
+          "passageSha256": "56174adb5ccf74fc1b85e9f5b3e68fc6ba93b37c47676202f669a23cb1fa82a4",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 4,
+              "widget-call": 10
+            },
+            "clueCount": 14,
+            "clueDigest": "9783fc36290b9cb45613b426d4ce6fcfabd47714bd0acb74adc9758944c6e600",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Robin Play Cheer",
+              "Robin Play Excuses",
+              "Robin Play Grace",
+              "Robin Play Tease"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13337",
+          "pid": "13337",
+          "title": "Robin Caught CD",
+          "passageSha256": "f98c1195681127a57fbd01ddc1e182d988f7be88529f8560cb73df7ede091e25",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 16
+            },
+            "clueCount": 19,
+            "clueDigest": "d9bfe83e9f2c822e75c48b8d60140634595851f0323ff64201cf96198a0de3ae",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Robin CD Encourage",
+              "Robin CD Harsh Discourage",
+              "Robin CD Soft Discourage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13340",
+          "pid": "13340",
+          "title": "Robin CD Harsh Discourage",
+          "passageSha256": "7b486f592a8d7b58b20822b9c899bc0e2fb6a795653010861452d98d7dae8e9a",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 5
+            },
+            "clueCount": 6,
+            "clueDigest": "70709b170e97731142ddad4feb0dac2ee67ba4761de652e16c4a0d7a63c88632",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Bedroom"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13343",
+          "pid": "13343",
+          "title": "Robin CD Door Answer",
+          "passageSha256": "35cd34b940c1bbc7ada4ae5a7f2320e1916b850750999c4895f7a20857fe11db",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 6
+            },
+            "clueCount": 8,
+            "clueDigest": "1037d1fb2ea2c73c3c733e517820ffce5ab82f58d7ea31ad91c315a3d723d4b0",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 2,
+            "resolvedLinkTargets": [
+              "Robin CD Door Discourage",
+              "Robin CD Door Encourage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        }
+      ],
+      "reviewStatus": "pending",
+      "blockers": [
+        "event-boundary-unknown",
+        "natural-source-unknown",
+        "story-start-unknown"
+      ],
+      "disclaimer": "Selector matches are candidate source evidence only; no series boundary, condition, natural entry, or node verification is asserted."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:robin-forest-lake-and-hunting-encounters",
+      "title": "Robin forest, lake and hunting encounters",
+      "sourceArea": "`special-robin`, `loc-forest`, `loc-lake`",
+      "selectors": [
+        "robin",
+        "loc forest",
+        "loc lake"
+      ],
+      "candidatePassageCount": 649,
+      "indexedEntityCount": 649,
+      "sampleEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11491",
+          "pid": "11491",
+          "title": "Avery School Pickup Robin Molestation",
+          "passageSha256": "6f234c8e408cb6471c293ce26109d4fc421e26439c82b1151400004607ea7146",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 13
+            },
+            "clueCount": 15,
+            "clueDigest": "c1797daeb47c1548e4716d0a4d40536234a5b0236316332455db86255594670c",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 3,
+            "nonWidgetIncomingLinkCount": 3,
+            "resolvedLinkTargets": [
+              "Avery School Pickup Robin Molestation",
+              "Avery School Pickup Robin Molestation Finish"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11492",
+          "pid": "11492",
+          "title": "Avery School Pickup Robin Molestation Finish",
+          "passageSha256": "60ad6a70c03a1c549a6bb04b8100b26ed3530adfe45624db8867e56094280e72",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 13
+            },
+            "clueCount": 16,
+            "clueDigest": "7d1c8b48d9d7667228037b384a110ba37701132642701a7a1683662acc0e0033",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Mansion Garage",
+              "Orphanage",
+              "Residential Alleyways"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11493",
+          "pid": "11493",
+          "title": "Avery School Pickup Robin Call",
+          "passageSha256": "9dc2e8b3a682789dc5e0e3dc89bfb0a13f72975c02a50d0351a74c042dcfae14",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 5
+            },
+            "clueCount": 7,
+            "clueDigest": "d3cd6dd6ec8c3c0334edb7fa48fafa00042ae205417d50d9b3f011b1b5047d86",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery School Pickup Robin Call 2",
+              "Avery School Pickup Robin Molestation"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11494",
+          "pid": "11494",
+          "title": "Avery School Pickup Robin Call 2",
+          "passageSha256": "df6aa63b4e6fa0d36dda53525faff462191a58415570ab89020e3fa20ca7558c",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 7
+            },
+            "clueCount": 8,
+            "clueDigest": "a28f537341c547758f18710c19e0f4ba87d002a99ee82ec8f5188e91c62249cf",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery School Pickup Robin Call 3"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11495",
+          "pid": "11495",
+          "title": "Avery School Pickup Robin Call 3",
+          "passageSha256": "3b9eb398c00c990107e1b9ea9fa0f7bd022950e81152f87e20c5baf97981cc82",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 10
+            },
+            "clueCount": 11,
+            "clueDigest": "45689b3d8d6302351ee96620573dfb3a45428d7e7d791089f947bb291cc0239a",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery School Pickup Robin Call 4"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11496",
+          "pid": "11496",
+          "title": "Avery School Pickup Robin Call 4",
+          "passageSha256": "60bc22f648b1c5f2de6cb16944c06223cf5884a06c87e9bbd3a294261da60ef6",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 6
+            },
+            "clueCount": 7,
+            "clueDigest": "e91844305e1468398363d810dc0317c6927b60663c066f395c23d6db003e08f8",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11497",
+          "pid": "11497",
+          "title": "Avery School Pickup Robin Threaten",
+          "passageSha256": "8ba11d3eb179f65a98fbd546593097178597988b4dc3d347427bf866be4f9366",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 4
+            },
+            "clueCount": 5,
+            "clueDigest": "0d143ae060203fbd3066588afb63af3ce898bcfeccb1c732b782b066c5b675d2",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11498",
+          "pid": "11498",
+          "title": "Avery School Pickup Robin Safe",
+          "passageSha256": "a31fe9a33ab1f3f2214faf94a0ff99e58ccee0be9164753d20d27bbe4a7f55a5",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 7
+            },
+            "clueCount": 8,
+            "clueDigest": "61fa41ab19d99a74922695380e9d6be287c486948da8648afad5a207ec1143ca",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11499",
+          "pid": "11499",
+          "title": "Avery School Pickup Robin Refuse",
+          "passageSha256": "d4ae7a37252069b22ef4682c488ad304d846b4159fa51d4fe8ec6b444a1e4cb1",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 11
+            },
+            "clueCount": 12,
+            "clueDigest": "8a8a71fdc82c031c9770a9e783b81b3fb05545c2078012ffde9577950aab5cce",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12049",
+          "pid": "12049",
+          "title": "Mansion Robin Thank",
+          "passageSha256": "c849d479f4995408db4df59274b5c0dbb13c273a1e866f2370389bbdafd8fce9",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 4
+            },
+            "clueCount": 6,
+            "clueDigest": "30e0c103b8ec80fa9ffc21e416aeb776d8068aff3d04b604f215facbb3d112f6",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Mansion Robin Keep",
+              "Mansion Robin Throw"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12050",
+          "pid": "12050",
+          "title": "Mansion Robin Keep",
+          "passageSha256": "2da8779e557d6361b9b5a62a6419d916dad0b17fc6aea199541f5ab9d099b8be",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 1
+            },
+            "clueCount": 2,
+            "clueDigest": "b1a862825b5e025036130f361bc5b75eb98bb24e43b8f7cfcccf183ce8a9cade",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 2,
+            "resolvedLinkTargets": [
+              "Mansion Bedroom"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12051",
+          "pid": "12051",
+          "title": "Mansion Robin Throw",
+          "passageSha256": "84c3a6a4aa0dcf079caaaaac625d4e847e70ef6b07dff0b09e36634b2cfa8c39",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 1
+            },
+            "clueCount": 2,
+            "clueDigest": "961e554a4ea234ddf7584c56e14fb09d712bece8ccc7131c2fcb7c533cecdb7a",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 2,
+            "resolvedLinkTargets": [
+              "Mansion Kitchen"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12534",
+          "pid": "12534",
+          "title": "Skyscraper Run Let Robin",
+          "passageSha256": "11c1c372d4f2c33f9a0e6a9663a1a8f46ec375c9103a0f8a48ae2811609e3afa",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 4
+            },
+            "clueCount": 5,
+            "clueDigest": "8863683e1e7e4b2662cfd23b9469a2ff477811e95af953c80bfa4d8891a14a34",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 3,
+            "nonWidgetIncomingLinkCount": 3,
+            "resolvedLinkTargets": [
+              "Skyscraper Run 5"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12538",
+          "pid": "12538",
+          "title": "Skyscraper Run Robin Silent",
+          "passageSha256": "b2f161dd0db6dbce280dc12fde68d7ae7635a605cf243c3056973656d48deb8c",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 4
+            },
+            "clueCount": 5,
+            "clueDigest": "06186e58a7ccd1d926aff9e286f2e7f36bb73963b99a284c22c29cad12f62045",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Skyscraper Run 6"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13055",
+          "pid": "13055",
+          "title": "Kylar Canteen Robin",
+          "passageSha256": "cd98a3e84f007d7ab90fabbc0dd26b9ea53fb9e4c7df958a8360626f09fe86f8",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 19
+            },
+            "clueCount": 21,
+            "clueDigest": "1b59c6996d304e5a2153e29283d8a950ec9a916579b522116889a231a8a32661",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Canteen Stay",
+              "History Classroom"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13332",
+          "pid": "13332",
+          "title": "Robin Play Tickle",
+          "passageSha256": "b7a55a89182d0bff9ba671d71d1117f6c907277ff69f7232864170062413c983",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 10
+            },
+            "clueCount": 13,
+            "clueDigest": "08b20d63ad014c326d492211b98896ac116c29c5777fdcb01f4ee52a2dde893b",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Robin Options",
+              "Robin Play Apologise",
+              "Robin Play Apologise Lewd"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13333",
+          "pid": "13333",
+          "title": "Robin Play Fair",
+          "passageSha256": "56174adb5ccf74fc1b85e9f5b3e68fc6ba93b37c47676202f669a23cb1fa82a4",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 4,
+              "widget-call": 10
+            },
+            "clueCount": 14,
+            "clueDigest": "9783fc36290b9cb45613b426d4ce6fcfabd47714bd0acb74adc9758944c6e600",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Robin Play Cheer",
+              "Robin Play Excuses",
+              "Robin Play Grace",
+              "Robin Play Tease"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13337",
+          "pid": "13337",
+          "title": "Robin Caught CD",
+          "passageSha256": "f98c1195681127a57fbd01ddc1e182d988f7be88529f8560cb73df7ede091e25",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 16
+            },
+            "clueCount": 19,
+            "clueDigest": "d9bfe83e9f2c822e75c48b8d60140634595851f0323ff64201cf96198a0de3ae",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Robin CD Encourage",
+              "Robin CD Harsh Discourage",
+              "Robin CD Soft Discourage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13340",
+          "pid": "13340",
+          "title": "Robin CD Harsh Discourage",
+          "passageSha256": "7b486f592a8d7b58b20822b9c899bc0e2fb6a795653010861452d98d7dae8e9a",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 5
+            },
+            "clueCount": 6,
+            "clueDigest": "70709b170e97731142ddad4feb0dac2ee67ba4761de652e16c4a0d7a63c88632",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Bedroom"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13343",
+          "pid": "13343",
+          "title": "Robin CD Door Answer",
+          "passageSha256": "35cd34b940c1bbc7ada4ae5a7f2320e1916b850750999c4895f7a20857fe11db",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 6
+            },
+            "clueCount": 8,
+            "clueDigest": "1037d1fb2ea2c73c3c733e517820ffce5ab82f58d7ea31ad91c315a3d723d4b0",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 2,
+            "resolvedLinkTargets": [
+              "Robin CD Door Discourage",
+              "Robin CD Door Encourage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        }
+      ],
+      "reviewStatus": "pending",
+      "blockers": [
+        "event-boundary-unknown",
+        "natural-source-unknown",
+        "story-start-unknown"
+      ],
+      "disclaimer": "Selector matches are candidate source evidence only; no series boundary, condition, natural entry, or node verification is asserted."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:robin-amusement-park-and-cinema",
+      "title": "Robin amusement park and cinema",
+      "sourceArea": "`special-robin`, `loc-arcade`, `loc-cafe`",
+      "selectors": [
+        "robin",
+        "loc arcade",
+        "loc cafe"
+      ],
+      "candidatePassageCount": 649,
+      "indexedEntityCount": 649,
+      "sampleEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11491",
+          "pid": "11491",
+          "title": "Avery School Pickup Robin Molestation",
+          "passageSha256": "6f234c8e408cb6471c293ce26109d4fc421e26439c82b1151400004607ea7146",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 13
+            },
+            "clueCount": 15,
+            "clueDigest": "c1797daeb47c1548e4716d0a4d40536234a5b0236316332455db86255594670c",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 3,
+            "nonWidgetIncomingLinkCount": 3,
+            "resolvedLinkTargets": [
+              "Avery School Pickup Robin Molestation",
+              "Avery School Pickup Robin Molestation Finish"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11492",
+          "pid": "11492",
+          "title": "Avery School Pickup Robin Molestation Finish",
+          "passageSha256": "60ad6a70c03a1c549a6bb04b8100b26ed3530adfe45624db8867e56094280e72",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 13
+            },
+            "clueCount": 16,
+            "clueDigest": "7d1c8b48d9d7667228037b384a110ba37701132642701a7a1683662acc0e0033",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Mansion Garage",
+              "Orphanage",
+              "Residential Alleyways"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11493",
+          "pid": "11493",
+          "title": "Avery School Pickup Robin Call",
+          "passageSha256": "9dc2e8b3a682789dc5e0e3dc89bfb0a13f72975c02a50d0351a74c042dcfae14",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 5
+            },
+            "clueCount": 7,
+            "clueDigest": "d3cd6dd6ec8c3c0334edb7fa48fafa00042ae205417d50d9b3f011b1b5047d86",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery School Pickup Robin Call 2",
+              "Avery School Pickup Robin Molestation"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11494",
+          "pid": "11494",
+          "title": "Avery School Pickup Robin Call 2",
+          "passageSha256": "df6aa63b4e6fa0d36dda53525faff462191a58415570ab89020e3fa20ca7558c",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 7
+            },
+            "clueCount": 8,
+            "clueDigest": "a28f537341c547758f18710c19e0f4ba87d002a99ee82ec8f5188e91c62249cf",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery School Pickup Robin Call 3"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11495",
+          "pid": "11495",
+          "title": "Avery School Pickup Robin Call 3",
+          "passageSha256": "3b9eb398c00c990107e1b9ea9fa0f7bd022950e81152f87e20c5baf97981cc82",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 10
+            },
+            "clueCount": 11,
+            "clueDigest": "45689b3d8d6302351ee96620573dfb3a45428d7e7d791089f947bb291cc0239a",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Avery School Pickup Robin Call 4"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11496",
+          "pid": "11496",
+          "title": "Avery School Pickup Robin Call 4",
+          "passageSha256": "60bc22f648b1c5f2de6cb16944c06223cf5884a06c87e9bbd3a294261da60ef6",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 6
+            },
+            "clueCount": 7,
+            "clueDigest": "e91844305e1468398363d810dc0317c6927b60663c066f395c23d6db003e08f8",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11497",
+          "pid": "11497",
+          "title": "Avery School Pickup Robin Threaten",
+          "passageSha256": "8ba11d3eb179f65a98fbd546593097178597988b4dc3d347427bf866be4f9366",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 4
+            },
+            "clueCount": 5,
+            "clueDigest": "0d143ae060203fbd3066588afb63af3ce898bcfeccb1c732b782b066c5b675d2",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11498",
+          "pid": "11498",
+          "title": "Avery School Pickup Robin Safe",
+          "passageSha256": "a31fe9a33ab1f3f2214faf94a0ff99e58ccee0be9164753d20d27bbe4a7f55a5",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 7
+            },
+            "clueCount": 8,
+            "clueDigest": "61fa41ab19d99a74922695380e9d6be287c486948da8648afad5a207ec1143ca",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11499",
+          "pid": "11499",
+          "title": "Avery School Pickup Robin Refuse",
+          "passageSha256": "d4ae7a37252069b22ef4682c488ad304d846b4159fa51d4fe8ec6b444a1e4cb1",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 11
+            },
+            "clueCount": 12,
+            "clueDigest": "8a8a71fdc82c031c9770a9e783b81b3fb05545c2078012ffde9577950aab5cce",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Orphanage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12049",
+          "pid": "12049",
+          "title": "Mansion Robin Thank",
+          "passageSha256": "c849d479f4995408db4df59274b5c0dbb13c273a1e866f2370389bbdafd8fce9",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 4
+            },
+            "clueCount": 6,
+            "clueDigest": "30e0c103b8ec80fa9ffc21e416aeb776d8068aff3d04b604f215facbb3d112f6",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Mansion Robin Keep",
+              "Mansion Robin Throw"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12050",
+          "pid": "12050",
+          "title": "Mansion Robin Keep",
+          "passageSha256": "2da8779e557d6361b9b5a62a6419d916dad0b17fc6aea199541f5ab9d099b8be",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 1
+            },
+            "clueCount": 2,
+            "clueDigest": "b1a862825b5e025036130f361bc5b75eb98bb24e43b8f7cfcccf183ce8a9cade",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 2,
+            "resolvedLinkTargets": [
+              "Mansion Bedroom"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12051",
+          "pid": "12051",
+          "title": "Mansion Robin Throw",
+          "passageSha256": "84c3a6a4aa0dcf079caaaaac625d4e847e70ef6b07dff0b09e36634b2cfa8c39",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 1
+            },
+            "clueCount": 2,
+            "clueDigest": "961e554a4ea234ddf7584c56e14fb09d712bece8ccc7131c2fcb7c533cecdb7a",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 2,
+            "resolvedLinkTargets": [
+              "Mansion Kitchen"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12534",
+          "pid": "12534",
+          "title": "Skyscraper Run Let Robin",
+          "passageSha256": "11c1c372d4f2c33f9a0e6a9663a1a8f46ec375c9103a0f8a48ae2811609e3afa",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 4
+            },
+            "clueCount": 5,
+            "clueDigest": "8863683e1e7e4b2662cfd23b9469a2ff477811e95af953c80bfa4d8891a14a34",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 3,
+            "nonWidgetIncomingLinkCount": 3,
+            "resolvedLinkTargets": [
+              "Skyscraper Run 5"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:12538",
+          "pid": "12538",
+          "title": "Skyscraper Run Robin Silent",
+          "passageSha256": "b2f161dd0db6dbce280dc12fde68d7ae7635a605cf243c3056973656d48deb8c",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 4
+            },
+            "clueCount": 5,
+            "clueDigest": "06186e58a7ccd1d926aff9e286f2e7f36bb73963b99a284c22c29cad12f62045",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Skyscraper Run 6"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13055",
+          "pid": "13055",
+          "title": "Kylar Canteen Robin",
+          "passageSha256": "cd98a3e84f007d7ab90fabbc0dd26b9ea53fb9e4c7df958a8360626f09fe86f8",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 19
+            },
+            "clueCount": 21,
+            "clueDigest": "1b59c6996d304e5a2153e29283d8a950ec9a916579b522116889a231a8a32661",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Canteen Stay",
+              "History Classroom"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13332",
+          "pid": "13332",
+          "title": "Robin Play Tickle",
+          "passageSha256": "b7a55a89182d0bff9ba671d71d1117f6c907277ff69f7232864170062413c983",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 10
+            },
+            "clueCount": 13,
+            "clueDigest": "08b20d63ad014c326d492211b98896ac116c29c5777fdcb01f4ee52a2dde893b",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Robin Options",
+              "Robin Play Apologise",
+              "Robin Play Apologise Lewd"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13333",
+          "pid": "13333",
+          "title": "Robin Play Fair",
+          "passageSha256": "56174adb5ccf74fc1b85e9f5b3e68fc6ba93b37c47676202f669a23cb1fa82a4",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 4,
+              "widget-call": 10
+            },
+            "clueCount": 14,
+            "clueDigest": "9783fc36290b9cb45613b426d4ce6fcfabd47714bd0acb74adc9758944c6e600",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Robin Play Cheer",
+              "Robin Play Excuses",
+              "Robin Play Grace",
+              "Robin Play Tease"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13337",
+          "pid": "13337",
+          "title": "Robin Caught CD",
+          "passageSha256": "f98c1195681127a57fbd01ddc1e182d988f7be88529f8560cb73df7ede091e25",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 3,
+              "widget-call": 16
+            },
+            "clueCount": 19,
+            "clueDigest": "d9bfe83e9f2c822e75c48b8d60140634595851f0323ff64201cf96198a0de3ae",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Robin CD Encourage",
+              "Robin CD Harsh Discourage",
+              "Robin CD Soft Discourage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13340",
+          "pid": "13340",
+          "title": "Robin CD Harsh Discourage",
+          "passageSha256": "7b486f592a8d7b58b20822b9c899bc0e2fb6a795653010861452d98d7dae8e9a",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 1,
+              "widget-call": 5
+            },
+            "clueCount": 6,
+            "clueDigest": "70709b170e97731142ddad4feb0dac2ee67ba4761de652e16c4a0d7a63c88632",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 1,
+            "nonWidgetIncomingLinkCount": 1,
+            "resolvedLinkTargets": [
+              "Bedroom"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13343",
+          "pid": "13343",
+          "title": "Robin CD Door Answer",
+          "passageSha256": "35cd34b940c1bbc7ada4ae5a7f2320e1916b850750999c4895f7a20857fe11db",
+          "tags": [],
+          "priority": 7,
+          "evidence": {
+            "byKind": {
+              "internal-link": 2,
+              "widget-call": 6
+            },
+            "clueCount": 8,
+            "clueDigest": "1037d1fb2ea2c73c3c733e517820ffce5ab82f58d7ea31ad91c315a3d723d4b0",
+            "definedWidgets": [],
+            "includeTargets": [],
+            "incomingLinkCount": 2,
+            "nonWidgetIncomingLinkCount": 2,
+            "resolvedLinkTargets": [
+              "Robin CD Door Discourage",
+              "Robin CD Door Encourage"
+            ],
+            "unresolvedLinkTargets": []
+          }
+        }
+      ],
+      "reviewStatus": "pending",
+      "blockers": [
+        "event-boundary-unknown",
+        "natural-source-unknown",
+        "story-start-unknown"
+      ],
+      "disclaimer": "Selector matches are candidate source evidence only; no series boundary, condition, natural entry, or node verification is asserted."
+    }
+  ],
+  "summary": {
+    "seriesCount": 10,
+    "candidatePassages": 4870,
+    "indexedEntities": 4870,
+    "promotedNodes": 0,
+    "verifiedNodes": 0
+  }
+}

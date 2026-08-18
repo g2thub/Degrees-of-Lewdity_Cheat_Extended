@@ -109,7 +109,8 @@ test('render keeps an unmet event visible and shows its blocking diagnostic', ()
   assert.equal(tab.render(document, target, value), true);
   const nodes = descendants(target);
   const cards = nodes.filter(node => node.className.split(/\s+/).includes('CE-story-event'));
-  const buttons = nodes.filter(node => node.tagName === 'BUTTON');
+  const buttons = nodes.filter(node => node.tagName === 'BUTTON'
+    && node.className.split(/\s+/).includes('CE-story-launch'));
   const visibleText = nodes.map(node => node.textContent).filter(Boolean).join('\n');
 
   assert.equal(cards.length, tab.EVENT_DEFINITIONS.length);
@@ -135,7 +136,7 @@ test('render explains native weekday and clothing transaction failures', () => {
   const visibleText = descendants(target).map(node => node.textContent).filter(Boolean).join('\n');
   assert.match(visibleText, /weekday: 游戏未提供完整恢复日期与时间的接口/);
   assert.match(visibleText, /footwear: 受诅咒衣物阻止了可回滚的换装/);
-  assert.equal(descendants(target).find(node => node.tagName === 'BUTTON').disabled, true);
+  assert.equal(descendants(target).find(node => node.className.split(/\s+/).includes('CE-story-launch')).disabled, true);
 });
 
 test('render shows the minimum planned state changes before launch', () => {
@@ -200,7 +201,7 @@ test('host version mismatch disables UI without touching the adapter or state', 
   assert.equal(listed[0].canLaunch, false);
   assert.equal(listed[0].diagnostics[0].code, 'game-version-mismatch');
   assert.equal(tab.render(document, target, value), true);
-  const button = descendants(target).find(node => node.tagName === 'BUTTON');
+  const button = descendants(target).find(node => node.className.split(/\s+/).includes('CE-story-launch'));
   assert.equal(button.disabled, true);
   assert.match(descendants(target).map(node => node.textContent).join('\n'),
     /当前游戏版本与事件适配版本不一致/);

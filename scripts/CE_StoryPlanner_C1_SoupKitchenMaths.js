@@ -32,6 +32,16 @@
                 remedy: { kind: "unsupported", code: "task-stage-not-eligible" },
             },
             {
+                id: "maths-project-days-initialized",
+                condition: { kind: "gte", left: { path: "V.mathsprojectdays" }, right: { value: 0 } },
+                remedy: { kind: "unsupported", code: "task-stage-not-initialized" },
+            },
+            {
+                id: "maths-chance-initialized",
+                condition: { kind: "gte", left: { path: "V.mathschance" }, right: { value: 0 } },
+                remedy: { kind: "unsupported", code: "task-stage-not-initialized" },
+            },
+            {
                 id: "not-already-helped",
                 condition: { kind: "equals", left: { path: "Host.River.helpAvailable" }, right: { value: true } },
                 remedy: { kind: "unsupported", code: "event-already-completed" },
@@ -62,6 +72,8 @@
     function snapshotFor(state) {
         return {
             "V.mathsproject": state.mathsproject,
+            "V.mathsprojectdays": state.mathsprojectdays,
+            "V.mathschance": state.mathschance,
             "Host.River.helpAvailable": state.riverHelp !== 1,
             "Host.River.exists": state.riverExists,
             "Host.River.love": state.riverLove,

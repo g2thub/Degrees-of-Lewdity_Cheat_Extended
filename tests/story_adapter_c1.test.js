@@ -6,7 +6,8 @@ const c1 = require('../scripts/CE_StoryAdapter_C1_SoupKitchenMaths.js');
 
 function fixture(changes = {}) {
   const V = {
-    mathsproject: 'ongoing', river_help: 0, soup_kitchen_init: 1,
+    mathsproject: 'ongoing', mathsprojectdays: 21, mathschance: 0,
+    river_help: 0, soup_kitchen_init: 1,
     phase: 8, phase2: 4, phaselast: 2, molestavoid: 0,
     ...changes,
   };
@@ -45,7 +46,8 @@ function fixture(changes = {}) {
 test('C1 resolves low River love only through a reversible relationship transaction', () => {
   const transaction = { ok: true, changed: true, apply() {}, compensate() {} };
   const result = c1.resolvePlan({
-    mathsproject: 'ongoing', riverHelp: 0, riverExists: true, riverLove: 10,
+    mathsproject: 'ongoing', mathsprojectdays: 21, mathschance: 0,
+    riverHelp: 0, riverExists: true, riverLove: 10,
     soupKitchenInit: 1, sourceOpen: true,
   }, { relationshipTransaction: () => transaction });
   assert.equal(result.ok, true);
@@ -55,11 +57,13 @@ test('C1 resolves low River love only through a reversible relationship transact
 
 test('C1 keeps task and completion blockers even when relationship can be repaired', () => {
   const result = c1.resolvePlan({
-    mathsproject: 'none', riverHelp: 1, riverExists: true, riverLove: 10,
+    mathsproject: 'none', mathsprojectdays: undefined, mathschance: undefined,
+    riverHelp: 1, riverExists: true, riverLove: 10,
     soupKitchenInit: 1, sourceOpen: true,
   }, { relationshipTransaction: () => ({ ok: true, changed: true, apply() {}, compensate() {} }) });
   assert.equal(result.ok, false);
   assert.equal(result.diagnostics.some(item => item.code === 'task-stage-not-eligible'), true);
+  assert.equal(result.diagnostics.some(item => item.code === 'invalid-number'), true); // Framework code for undefined numeric values
   assert.equal(result.diagnostics.some(item => item.code === 'event-already-completed'), true);
 });
 

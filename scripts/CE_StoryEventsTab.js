@@ -27,6 +27,8 @@
     "use strict";
 
     const TAB_ID = "storyEvents";
+    const RECENT_LIMIT = 10;
+    const STATUS_FILTERS = Object.freeze(["all", "verified", "source-adapted", "direct-safe", "condition-planned", "cataloged", "candidate"]);
 
     function catalogApi() {
         if (typeof require === "function") return require("./CE_StoryCatalog.js");
@@ -55,6 +57,7 @@
         "native-clothing-rejected": "游戏拒绝了原生换装操作。",
         "adapter-unavailable": "此事件的启动适配器尚未加载。",
         "event-not-verified": "此事件尚未通过真实游戏验证，正式版本暂不可启动。",
+        "event-in-testing": "⚠️ 测试模式：此事件未经完整验证，可能存在问题。请在测试存档上尝试并反馈 bug。",
         "game-version-mismatch": "当前游戏版本与事件适配版本不一致。",
         "inspect-failed": "读取当前角色条件时发生错误。",
     });
@@ -107,8 +110,9 @@
         }
         try {
             const plan = adapter.inspect();
-            const diagnostics = Array.isArray(plan?.diagnostics) ? plan.diagnostics : [];
-            if (definition.adaptationStatus !== "verified") {
+            const diagnostics = Array.isArray(plan?.diagnostics) ? [...plan.diagnostics] : [];
+            const allowUnverifiedForTesting = dependencies.allowUnverifiedForTesting === true;
+            if (definition.adaptationStatus !== "verified" && !allowUnverifiedForTesting) {
                 return {
                     definition,
                     plan,
@@ -119,6 +123,13 @@
                     }],
                     canLaunch: false,
                 };
+            }
+            if (definition.adaptationStatus !== "verified" && allowUnverifiedForTesting) {
+                diagnostics.push({
+                    requirementId: null,
+                    code: "event-in-testing",
+                    adaptationStatus: definition.adaptationStatus,
+                });
             }
             return { definition, plan, diagnostics, canLaunch: plan?.ok === true };
         } catch (error) {
@@ -144,7 +155,71 @@
         if (!definition) return { ok: false, reason: "event-not-found" };
         const inspected = inspectEvent(definition, dependencies);
         if (!inspected.canLaunch) return { ok: false, reason: "conditions-unresolved", inspected };
+        if (["R2", "R3"].includes(definition.riskLevel)
+            && (typeof dependencies.confirmRisk !== "function" || dependencies.confirmRisk(definition) !== true)) {
+            return { ok: false, reason: "confirmation-required", inspected };
+        }
         return adapterFor(definition, dependencies).launch();
+    }
+
+    function normalizeUiState(value = {}) {
+        return {
+            query: typeof value.query === "string" ? value.query : "",
+            status: STATUS_FILTERS.includes(value.status) ? value.status : "all",
+            risk: ["all", "R1", "R2", "R3"].includes(value.risk) ? value.risk : "all",
+            view: ["all", "favorites", "recent"].includes(value.view) ? value.view : "all",
+            favorites: [...new Set(Array.isArray(value.favorites) ? value.favorites.filter(Boolean) : [])],
+            recent: [...new Set(Array.isArray(value.recent) ? value.recent.filter(Boolean) : [])].slice(0, RECENT_LIMIT),
+        };
+    }
+
+    function filterItems(items, value = {}) {
+        const state = normalizeUiState(value);
+        const query = state.query.trim().toLocaleLowerCase();
+        const ids = state.view === "favorites" ? new Set(state.favorites)
+            : state.view === "recent" ? new Set(state.recent) : null;
+        const result = items.filter(item => {
+            const d = item.definition;
+            if (ids && !ids.has(d.eventId)) return false;
+            if (state.status !== "all" && d.adaptationStatus !== state.status) return false;
+            if (state.risk !== "all" && d.riskLevel !== state.risk) return false;
+            if (!query) return true;
+            return [d.eventId, d.seriesId, d.seriesTitle, d.seriesTitleZhCN, d.title, d.titleZhCN,
+                d.entryPassage, d.storyStart].filter(Boolean).join(" ").toLocaleLowerCase().includes(query);
+        });
+        if (state.view === "recent") {
+            const order = new Map(state.recent.map((id, index) => [id, index]));
+            result.sort((a, b) => order.get(a.definition.eventId) - order.get(b.definition.eventId));
+        }
+        return result;
+    }
+
+    function groupBySeries(items) {
+        const groups = new Map();
+        for (const item of items) {
+            const d = item.definition;
+            if (!groups.has(d.seriesId)) groups.set(d.seriesId, { seriesId: d.seriesId, title: d.seriesTitle, titleZhCN: d.seriesTitleZhCN, items: [] });
+            groups.get(d.seriesId).items.push(item);
+        }
+        return [...groups.values()];
+    }
+
+    function seriesProgress(group) {
+        const statuses = group.items.map(item => item.definition.adaptationStatus);
+        return { total: statuses.length, verified: statuses.filter(s => s === "verified").length,
+            adapted: statuses.filter(s => ["source-adapted", "verified"].includes(s)).length };
+    }
+
+    function toggleFavorite(value, eventId) {
+        const state = normalizeUiState(value);
+        state.favorites = state.favorites.includes(eventId) ? state.favorites.filter(id => id !== eventId) : [eventId, ...state.favorites];
+        return state;
+    }
+
+    function recordRecent(value, eventId) {
+        const state = normalizeUiState(value);
+        state.recent = [eventId, ...state.recent.filter(id => id !== eventId)].slice(0, RECENT_LIMIT);
+        return state;
     }
 
     function element(document, tag, className, text) {
@@ -154,7 +229,7 @@
         return node;
     }
 
-    function renderEvent(document, item, onLaunch) {
+    function renderEvent(document, item, state, onLaunch, onFavorite) {
         const card = element(document, "section", "dol-section-block CE-story-event");
         card.appendChild(element(
             document,
@@ -166,6 +241,8 @@
         const risk = element(document, "span", "dol-red", ` ${item.definition.riskLevel}`);
         heading.appendChild(risk);
         card.appendChild(heading);
+        card.appendChild(element(document, "div", "dol-desc",
+            `节点进度：${item.definition.adaptationStatus} · 风险：${item.definition.riskLevel}`));
         card.appendChild(element(
             document,
             "div",
@@ -209,7 +286,12 @@
         }
         card.appendChild(summary);
 
-        const button = element(document, "button", "dol-btn dol-gold-btn", "进入剧情");
+        const favorite = element(document, "button", "dol-btn CE-story-favorite",
+            state.favorites.includes(item.definition.eventId) ? "取消收藏" : "收藏");
+        favorite.type = "button";
+        favorite.onclick = () => onFavorite(item.definition.eventId);
+        card.appendChild(favorite);
+        const button = element(document, "button", "dol-btn dol-gold-btn CE-story-launch", "进入剧情");
         button.type = "button";
         button.disabled = !item.canLaunch;
         button.onclick = () => onLaunch(item.definition.eventId);
@@ -217,8 +299,14 @@
         return card;
     }
 
-    function render(document, target, dependencies = {}) {
+    function render(document, target, dependencies = {}, suppliedState) {
         if (!document || !target) return false;
+        let state = normalizeUiState(suppliedState || dependencies.uiState);
+        const update = next => {
+            state = normalizeUiState(next);
+            if (typeof dependencies.saveUiState === "function") dependencies.saveUiState(state);
+            render(document, target, dependencies, state);
+        };
         target.innerHTML = "";
         const root = element(document, "div", "dol-shadow CE-story-events");
         const header = element(document, "div", "dol-header");
@@ -228,8 +316,41 @@
         const progress = catalogApi().counts();
         body.appendChild(element(document, "div", "dol-desc",
             `节点验证：${progress.verified}/${progress.total}；已完成源码适配：${progress["source-adapted"]}/${progress.total}`));
-        for (const item of inspectAll(dependencies)) {
-            body.appendChild(renderEvent(document, item, eventId => launchEvent(eventId, dependencies)));
+        const controls = element(document, "div", "CE-story-controls");
+        const search = element(document, "input", "CE-story-search");
+        search.type = "search"; search.value = state.query; search.placeholder = "搜索剧情、系列或入口";
+        search.oninput = () => update({ ...state, query: search.value }); controls.appendChild(search);
+        const status = element(document, "select", "CE-story-status-filter");
+        for (const value of STATUS_FILTERS) {
+            const option = element(document, "option", "", value === "all" ? "全部进度" : value);
+            option.value = value; option.selected = value === state.status; status.appendChild(option);
+        }
+        status.value = state.status; status.onchange = () => update({ ...state, status: status.value }); controls.appendChild(status);
+        const risk = element(document, "select", "CE-story-risk-filter");
+        for (const value of ["all", "R1", "R2", "R3"]) {
+            const option = element(document, "option", "", value === "all" ? "全部风险" : value);
+            option.value = value; option.selected = value === state.risk; risk.appendChild(option);
+        }
+        risk.value = state.risk; risk.onchange = () => update({ ...state, risk: risk.value }); controls.appendChild(risk);
+        for (const [value, label] of [["all", "全部"], ["favorites", "收藏"], ["recent", "最近"]]) {
+            const view = element(document, "button", `dol-btn CE-story-view${state.view === value ? " active" : ""}`, label);
+            view.type = "button"; view.onclick = () => update({ ...state, view: value }); controls.appendChild(view);
+        }
+        body.appendChild(controls);
+        const inspected = filterItems(inspectAll(dependencies), state);
+        body.appendChild(element(document, "div", "dol-desc", `显示 ${inspected.length}/${progress.total} 个节点`));
+        if (!inspected.length) body.appendChild(element(document, "div", "dol-status CE-story-empty", "没有符合条件的剧情节点。"));
+        for (const group of groupBySeries(inspected)) {
+            const section = element(document, "section", "CE-story-series");
+            const p = seriesProgress(group);
+            section.appendChild(element(document, "div", "dol-label",
+                `${group.titleZhCN || group.title} · 已验证 ${p.verified}/${p.total} · 已适配 ${p.adapted}/${p.total}`));
+            for (const item of group.items) section.appendChild(renderEvent(document, item, state, eventId => {
+                const result = launchEvent(eventId, dependencies);
+                if (result?.ok === true) update(recordRecent(state, eventId));
+                return result;
+            }, eventId => update(toggleFavorite(state, eventId))));
+            body.appendChild(section);
         }
         root.appendChild(body);
         target.appendChild(root);
@@ -237,9 +358,16 @@
     }
 
     function createBrowserFacade(root) {
+        const stateContainer = () => root.State?.variables || root.V || null;
+        const loadUiState = () => normalizeUiState(stateContainer()?.CE_storyEventsUI);
+        const saveUiState = value => { const container = stateContainer(); if (container) container.CE_storyEventsUI = normalizeUiState(value); };
         const dependencies = {
             gameVersion: () => root.StartConfig?.version || null,
             adapterFor: definition => root.setup?.[definition.adapterKey] || null,
+            confirmRisk: definition => typeof root.confirm === "function" && root.confirm(
+                `${definition.titleZhCN || definition.title} 为 ${definition.riskLevel} 剧情。确认使用当前存档启动？`),
+            get uiState() { return loadUiState(); },
+            saveUiState,
         };
         const facade = {
             list: () => inspectAll(dependencies),
@@ -270,6 +398,12 @@
         inspectEvent,
         inspectAll,
         launchEvent,
+        normalizeUiState,
+        filterItems,
+        groupBySeries,
+        seriesProgress,
+        toggleFavorite,
+        recordRecent,
         renderEvent,
         render,
         createBrowserFacade,

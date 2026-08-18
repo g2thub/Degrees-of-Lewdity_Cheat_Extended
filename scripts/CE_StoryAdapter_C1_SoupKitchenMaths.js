@@ -45,6 +45,8 @@
         const river = adapter.river();
         return {
             mathsproject: V?.mathsproject,
+            mathsprojectdays: V?.mathsprojectdays,
+            mathschance: V?.mathschance,
             riverHelp: V?.river_help,
             riverExists: !!river,
             riverLove: river?.love,
@@ -56,6 +58,8 @@
     function conditionAssertions(adapter) {
         return [
             { id: "maths-project-active", test: ({ read }) => read("V.mathsproject").value === "ongoing" },
+            { id: "maths-project-days-initialized", test: ({ read }) => Number.isFinite(read("V.mathsprojectdays").value) && read("V.mathsprojectdays").value >= 0 },
+            { id: "maths-chance-initialized", test: ({ read }) => Number.isFinite(read("V.mathschance").value) && read("V.mathschance").value >= 0 },
             { id: "not-already-helped", test: ({ read }) => read("V.river_help").value !== 1 },
             { id: "river-exists", test: () => !!adapter.river() },
             { id: "river-love", test: () => Number(adapter.river()?.love) >= 30 },

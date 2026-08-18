@@ -74,6 +74,33 @@ test('source-adapted event remains disabled until real-host verification', () =>
   assert.deepEqual(calls, ['inspect']);
 });
 
+test('unverified testing requires an explicit boolean opt-in and reports a warning', () => {
+  const rejectedCalls = [];
+  const rejected = dependencies({ ok: true, diagnostics: [], writes: [] }, rejectedCalls);
+  rejected.allowUnverifiedForTesting = 'true';
+  assert.equal(tab.inspectEvent(tab.EVENT_DEFINITIONS[0], rejected).canLaunch, false);
+
+  const calls = [];
+  const value = dependencies({ ok: true, diagnostics: [], writes: [] }, calls);
+  value.allowUnverifiedForTesting = true;
+  const inspected = tab.inspectEvent(tab.EVENT_DEFINITIONS[0], value);
+  assert.equal(inspected.canLaunch, true);
+  assert.equal(inspected.diagnostics.at(-1).code, 'event-in-testing');
+  assert.equal(tab.launchEvent(inspected.definition.eventId, value).ok, true);
+  assert.deepEqual(calls, ['inspect', 'inspect', 'launch']);
+});
+
+test('testing diagnostics do not mutate the adapter plan', () => {
+  const diagnostics = [];
+  const plan = { ok: true, diagnostics, writes: [] };
+  const value = dependencies(plan);
+  value.allowUnverifiedForTesting = true;
+
+  const inspected = tab.inspectEvent(tab.EVENT_DEFINITIONS[0], value);
+  assert.equal(inspected.diagnostics.at(-1).code, 'event-in-testing');
+  assert.deepEqual(diagnostics, []);
+});
+
 test('verified definitions can launch after their condition plan is satisfied', () => {
   const calls = [];
   const definition = { ...tab.EVENT_DEFINITIONS[0], adaptationStatus: 'verified' };
