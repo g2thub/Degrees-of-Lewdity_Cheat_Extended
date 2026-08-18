@@ -11,7 +11,7 @@ test('machine series inventory preserves the frozen 99-series denominator', () =
   assert.equal(catalog.gameVersion, '0.5.10.12');
   assert.equal(catalog.series.length, 99);
   assert.equal(new Set(catalog.series.map(item => item.seriesKey)).size, 99);
-  assert.equal(catalog.series.filter(item => item.status === 'cataloged').length, 91);
-  assert.equal(catalog.series.filter(item => item.status === 'candidate').length, 8);
+  assert.equal(catalog.series.filter(item => item.status === 'partitioned').length, 99);
+  assert.equal(catalog.series.filter(item => item.status === 'cataloged').length, 0);
   assert.equal(catalog.series.every(item => Array.isArray(item.nodes) && item.nodes.length === 0), true);
 });

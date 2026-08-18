@@ -1,0 +1,45 @@
+import json
+import unittest
+from pathlib import Path
+
+from integrate_m5_condition_plans import PLAN_FIELDS, flatten, integrate
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class IntegrateM5ConditionPlansTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        data = ROOT / "data/story/0.5.10.12"
+        cls.paths = sorted(data.glob("m5-condition-plan*.json"))
+        cls.paths = [p for p in cls.paths if p.name != "m5-condition-plan-index.json"]
+        cls.paths += sorted((data / "m5-adaptation-plans").glob("*.json"))
+        cls.worklist = json.loads((ROOT / "data/story-node-worklist-0.5.10.12.json").read_text())
+
+    def test_plans_cover_the_frozen_worklist(self):
+        plans, _ = flatten(self.paths)
+        result = integrate(self.worklist, plans)
+        self.assertEqual(len(plans), 454)
+        self.assertEqual(len(result["nodes"]), 453)
+        self.assertEqual(len({n["eventId"] for n in result["nodes"]}), 453)
+
+    def test_every_node_has_the_m5_contract_without_verification(self):
+        plans, _ = flatten(self.paths)
+        result = integrate(self.worklist, plans)
+        for node in result["nodes"]:
+            self.assertTrue(all(field in node for field in PLAN_FIELDS), node["eventId"])
+            self.assertEqual(node["m5PlanStatus"], "complete-with-explicit-blockers")
+            self.assertIsNot(node.get("verified"), True)
+
+    def test_runtime_status_distribution_is_not_falsely_promoted(self):
+        plans, _ = flatten(self.paths)
+        result = integrate(self.worklist, plans)
+        counts = {}
+        for node in result["nodes"]:
+            counts[node["adaptationStatus"]] = counts.get(node["adaptationStatus"], 0) + 1
+        self.assertEqual(counts, {"candidate": 443, "condition-planned": 4, "source-adapted": 6})
+
+
+if __name__ == "__main__":
+    unittest.main()

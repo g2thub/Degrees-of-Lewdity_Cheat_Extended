@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "0.5.10.12",
+  "status": "condition-plans-integrated-with-blockers",
+  "nodes": 453,
+  "excludedPlanNodes": 1,
+  "verifiedNodes": 0,
+  "e2e": "deferred-until-final-release-package",
+  "artifacts": [
+    {
+      "path": "data/story/0.5.10.12/m5-condition-plans-G0-01.json",
+      "summary": {
+        "series": 10,
+        "nodes": 64,
+        "candidateNodes": 63,
+        "conditionPlannedNodes": 0,
+        "sourceAdaptedNodes": 1,
+        "verifiedNodes": 0,
+        "requirements": 316,
+        "approvedRemedies": 2,
+        "nodesWithoutObservedConditions": 11,
+        "nodesWithoutAdapterFamily": 18,
+        "unapprovedRemedyNodes": 63,
+        "rollbackUnplannedNodes": 63,
+        "blockedNodes": 64
+      }
+    },
+    {
+      "path": "data/story/0.5.10.12/m5-condition-plans-G0-02.json",
+      "summary": {
+        "series": 10,
+        "nodes": 37,
+        "candidateNodes": 37,
+        "conditionPlannedNodes": 0,
+        "sourceAdaptedNodes": 0,
+        "verifiedNodes": 0,
+        "requirements": 285,
+        "approvedRemedies": 0,
+        "nodesWithoutObservedConditions": 6,
+        "nodesWithoutAdapterFamily": 12,
+        "unapprovedRemedyNodes": 37,
+        "rollbackUnplannedNodes": 37,
+        "blockedNodes": 37
+      }
+    },
+    {
+      "path": "data/story/0.5.10.12/m5-condition-plans-G0-03.json",
+      "summary": {
+        "series": 10,
+        "nodes": 34,
+        "candidateNodes": 33,
+        "conditionPlannedNodes": 0,
+        "sourceAdaptedNodes": 1,
+        "verifiedNodes": 0,
+        "requirements": 314,
+        "approvedRemedies": 1,
+        "nodesWithoutObservedConditions": 3,
+        "nodesWithoutAdapterFamily": 9,
+        "unapprovedRemedyNodes": 33,
+        "rollbackUnplannedNodes": 33,
+        "blockedNodes": 34
+      }
+    },
+    {
+      "path": "data/story/0.5.10.12/m5-condition-plan-G0-04.json",
+      "summary": {
+        "automaticRemediesApproved": 0,
+        "implementedContracts": 0,
+        "nodes": 24,
+        "observedConditionExpressions": 727,
+        "series": 10,
+        "unresolvedSemanticPlans": 24,
+        "verifiedNodes": 0
+      }
+    },
+    {
+      "path": "data/story/0.5.10.12/m5-condition-plan-G0-05.json",
+      "summary": {
+        "automaticRemediesApproved": 19,
+        "implementedContracts": 4,
+        "nodes": 27,
+        "observedConditionExpressions": 891,
+        "series": 10,
+        "unresolvedSemanticPlans": 23,
+        "verifiedNodes": 0
+      }
+    },
+    {
+      "path": "data/story/0.5.10.12/m5-condition-plan-G0-06.json",
+      "summary": {
+        "automaticRemediesApproved": 0,
+        "implementedContracts": 0,
+        "nodes": 33,
+        "observedConditionExpressions": 1009,
+        "series": 10,
+        "unresolvedSemanticPlans": 33,
+        "verifiedNodes": 0
+      }
+    },
+    {
+      "path": "data/story/0.5.10.12/m5-adaptation-plans/adaptation-plan-G0-07.json",
+      "summary": {
+        "series": 10,
+        "nodes": 79,
+        "plannedNodes": 78,
+        "excludedNodes": 1,
+        "conditionPlannedNodes": 0,
+        "candidateNodes": 78,
+        "verifiedNodes": 0,
+        "risk": {
+          "R0": 0,
+          "R1": 8,
+          "R2": 43,
+          "R3": 28
+        }
+      }
+    },
+    {
+      "path": "data/story/0.5.10.12/m5-adaptation-plans/adaptation-plan-G0-08.json",
+      "summary": {
+        "series": 10,
+        "nodes": 56,
+        "plannedNodes": 56,
+        "excludedNodes": 0,
+        "conditionPlannedNodes": 0,
+        "candidateNodes": 56,
+        "verifiedNodes": 0,
+        "risk": {
+          "R0": 4,
+          "R1": 13,
+          "R2": 32,
+          "R3": 7
+        }
+      }
+    },
+    {
+      "path": "data/story/0.5.10.12/m5-adaptation-plans/adaptation-plan-G0-09.json",
+      "summary": {
+        "series": 10,
+        "nodes": 38,
+        "plannedNodes": 38,
+        "excludedNodes": 0,
+        "conditionPlannedNodes": 0,
+        "candidateNodes": 38,
+        "verifiedNodes": 0,
+        "risk": {
+          "R0": 1,
+          "R1": 1,
+          "R2": 36,
+          "R3": 0
+        }
+      }
+    },
+    {
+      "path": "data/story/0.5.10.12/m5-adaptation-plans/adaptation-plan-G0-10.json",
+      "summary": {
+        "series": 9,
+        "nodes": 62,
+        "plannedNodes": 62,
+        "excludedNodes": 0,
+        "conditionPlannedNodes": 0,
+        "candidateNodes": 62,
+        "verifiedNodes": 0,
+        "risk": {
+          "R0": 2,
+          "R1": 10,
+          "R2": 21,
+          "R3": 29
+        }
+      }
+    }
+  ]
+}
