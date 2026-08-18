@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "batchIds": ["G0-05"],
+  "reviewStatus": "boundary-reviewed-with-blockers",
+  "host": {"version": "0.5.10.12", "sha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"},
+  "series": [
+    {
+      "seriesKey": "dol-0.5.10.12:dance-studio-courses",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Dancing Lesson", "pid": "5620", "sha256": "560663b929656416010eb9dbdec6df7b337b026e61ddfc4ed37c397d381fd71d"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:dance-studio:dancing-lesson", "title": "Dancing Lesson", "naturalSource": "Dance Studio", "storyStart": "Dancing Lesson", "sourceRefs": ["host:d6b1e6ac8ba2:passage:5620"], "blockers": ["exact-host-e2e-deferred"], "adaptationStatus": "source-adapted"},
+        {"eventId": "dol-0.5.10.12:dance-studio:heel-lesson", "title": "Heel Lesson", "naturalSource": "Dance Studio", "storyStart": "Heel Lesson", "sourceRefs": ["host:d6b1e6ac8ba2:passage:5641"], "blockers": ["exact-host-e2e-deferred"], "adaptationStatus": "source-adapted"},
+        {"eventId": "dol-0.5.10.12:dance-studio:yoga-class", "title": "Yoga Classes Change Room", "naturalSource": "Dance Studio", "storyStart": "Yoga Classes Change Room", "sourceRefs": ["host:d6b1e6ac8ba2:passage:5632"], "blockers": ["exact-host-e2e-deferred"], "adaptationStatus": "source-adapted"},
+        {"eventId": "dol-0.5.10.12:dance-studio:dancing-job-intro", "title": "Dancing job introduction", "naturalSource": "Dancing Lesson Job Intro", "storyStart": "Dancing Job Intro", "sourceRefs": ["host:d6b1e6ac8ba2:passage:5501"], "blockers": ["job-offer-stage-fame-and-course-gates-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "high",
+      "reviewNotes": "Three course entries are already source-adapted but unverified. The paid dancing-job introduction is a separate player-visible progression root."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:market-stall-work-and-rent",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Stall Rent", "pid": "6867", "sha256": "4b434828cc0d91f2007f7cbca035030c70c1c68c1335b3c15c451d0421ed5dd8"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:market:stall-rent", "title": "Stall Rent", "naturalSource": "Connudatus Street", "storyStart": "Stall Rent", "sourceRefs": ["host:d6b1e6ac8ba2:passage:6867"], "blockers": ["exact-host-e2e-deferred"], "adaptationStatus": "source-adapted"},
+        {"eventId": "dol-0.5.10.12:market:stall-manage", "title": "Manage market stall", "naturalSource": "Stall", "storyStart": "Stall Manage", "sourceRefs": ["host:d6b1e6ac8ba2:passage:6871"], "blockers": ["rental-state-inventory-sale-pool-and-time-gates-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "high",
+      "reviewNotes": "Initial rental and later management are separate natural links. Sale, harassment and work result passages merge into Stall Manage."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:farmers-centre-and-local-work",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Farmers Centre", "pid": "6018", "sha256": "123db90c13dde2face507bf7059afd70e1cf38779a02b0bf14e80c7d17c05eeb"}],
+      "nodes": [{"eventId": "dol-0.5.10.12:farmers-centre:visit", "title": "Farmers Centre visit and produce sale", "naturalSource": "Harvest Street", "storyStart": "Farmers Centre", "sourceRefs": ["host:d6b1e6ac8ba2:passage:6018"], "blockers": ["centre-hours-produce-inventory-and-money-api-gates-pending"], "adaptationStatus": "candidate"}],
+      "evidenceQuality": "high",
+      "reviewNotes": "Money collection and produce sale passages are actions inside the Farmers Centre hub rather than independent story roots."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:farm-house-gifts-and-woodland-work",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Farm Work", "pid": "3614", "sha256": "89bfd7a8bf2fb056293b04c50b2dc01a0e7516a52784734a7a992de9bc2b926e"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:farm:work", "title": "Farm work", "naturalSource": "Farm", "storyStart": "Farm Work", "sourceRefs": ["host:d6b1e6ac8ba2:passage:3614"], "blockers": ["farm-stage-alex-state-job-selector-and-clothing-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:farm:woodland-work", "title": "Farm woodland work", "naturalSource": "Farm Work", "storyStart": "Farm Woodland", "sourceRefs": ["host:d6b1e6ac8ba2:passage:3593"], "blockers": ["farm-stage-woodland-task-and-alex-presence-gates-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "medium",
+      "reviewNotes": "The general farm job hub and woodland sub-job have distinct player choices. Gift and relationship scenes overlap the Alex/farm character series and require ownership deduplication before catalog integration."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:livestock-jobs-and-barn-field-scenes",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Livestock Job", "pid": "3820", "sha256": "221465cb00ab025816b0cfd5fafc597125e0ea1c2ca0207935cca29948a47235"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:livestock:job", "title": "Livestock job", "naturalSource": "Livestock", "storyStart": "Livestock Job", "sourceRefs": ["host:d6b1e6ac8ba2:passage:3820"], "blockers": ["job-stage-hypnosis-npc-and-random-task-pool-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:livestock:barn", "title": "Livestock barn", "naturalSource": "Livestock", "storyStart": "Livestock Barn", "sourceRefs": ["host:d6b1e6ac8ba2:passage:3679"], "blockers": ["captivity-job-and-barn-encounter-priority-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:livestock:field", "title": "Livestock field", "naturalSource": "Livestock", "storyStart": "Livestock Field", "sourceRefs": ["host:d6b1e6ac8ba2:passage:3712"], "blockers": ["captivity-job-weather-and-field-encounter-priority-gates-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "high",
+      "reviewNotes": "The job selector, barn exploration and field exploration are distinct hubs. Animal, Harper, punishment and result branches merge beneath those hubs."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:police-community-arrest-and-pillory",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Police Community Start", "pid": "7913", "sha256": "57cdc299748ddb579375a674f6c9030b3a505e30706c07897b6c39b2fe8b1bbf"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:police:community-service", "title": "Police community service", "naturalSource": "Police Station", "storyStart": "Police Community Start", "sourceRefs": ["host:d6b1e6ac8ba2:passage:7913"], "blockers": ["crime-community-service-stage-and-task-selector-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:police:station", "title": "Police station", "naturalSource": "Barb Street", "storyStart": "Police Station", "sourceRefs": ["host:d6b1e6ac8ba2:passage:7971"], "blockers": ["crime-arrest-restraint-and-station-priority-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:police:pillory", "title": "Pillory punishment", "naturalSource": "Police Pillory Start 2", "storyStart": "Pillory", "sourceRefs": ["host:d6b1e6ac8ba2:passage:7989"], "blockers": ["punishment-duration-restraint-overlay-and-external-write-policy-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "high",
+      "reviewNotes": "Community service, station processing and pillory punishment have different source state and lifecycle boundaries. Their internal tasks and punishment rounds are continuations."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:hospital-appointments-rescue-and-treatment",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Hospital Foyer", "pid": "6559", "sha256": "71a21d4b1419ff3132649b9b9d57ad64a385da7a789eb30413370049664f64e0"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:hospital:foyer", "title": "Hospital appointments", "naturalSource": "Hospital front", "storyStart": "Hospital Foyer", "sourceRefs": ["host:d6b1e6ac8ba2:passage:6559"], "blockers": ["appointment-pregnancy-body-modification-and-treatment-selector-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:hospital:bed", "title": "Hospital bed recovery", "naturalSource": "Recovery ward", "storyStart": "Hospital Bed", "sourceRefs": ["host:d6b1e6ac8ba2:passage:6562"], "blockers": ["admission-cause-health-time-and-companion-context-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:hospital:sydney-rescue", "title": "Sydney hospital rescue", "naturalSource": "Hospital Bed Examination Sydney", "storyStart": "Hospital Sydney Rescue", "sourceRefs": ["host:d6b1e6ac8ba2:passage:6603"], "blockers": ["sydney-route-captivity-and-rescue-context-gates-pending", "scope-overlap-with-sydney-series"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:hospital:arrest", "title": "Hospital arrest", "naturalSource": "Police arrest flow", "storyStart": "Hospital Arrest", "sourceRefs": ["host:d6b1e6ac8ba2:passage:7902"], "blockers": ["crime-injury-arrest-and-police-handoff-gates-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "medium",
+      "reviewNotes": "Appointments, admission recovery, Sydney rescue and arrest handoff have distinct source contexts. Individual treatments are choices below Hospital Foyer and remain merged at this boundary level."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:prison-entry-daily-life-and-escape",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Prison Intro", "pid": "8328", "sha256": "ee216ea0f5925ecd5759961933dccf7e0eac677af3d8446ecf8c2906f317d3d8"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:prison:intro", "title": "Prison entry", "naturalSource": "Prison Intro Boat 2", "storyStart": "Prison Intro", "sourceRefs": ["host:d6b1e6ac8ba2:passage:8328"], "blockers": ["crime-sentence-captivity-inventory-and-overlay-bootstrap-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:prison:escape", "title": "Prison escape", "naturalSource": "Prison Beach Escape 2", "storyStart": "Prison Escape", "sourceRefs": ["host:d6b1e6ac8ba2:passage:8243"], "blockers": ["prison-stage-route-weather-sea-and-captivity-cleanup-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "medium",
+      "reviewNotes": "Entry and escape are distinct lifecycle boundaries. Daily cell, work and punishment pages require a later state-machine inventory and are not promoted as direct nodes here."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:orphanage-daily-life-and-events",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Orphanage Intro", "pid": "6416", "sha256": "538fedf8ae1b0334bc7482465f3e03ffe36c1dfbf1459192d6b2e2f499265fa2"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:orphanage:intro", "title": "Orphanage introduction", "naturalSource": "Start2", "storyStart": "Orphanage Intro", "sourceRefs": ["host:d6b1e6ac8ba2:passage:6416"], "blockers": ["new-game-orphanage-initialisation-bundle-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:orphanage:loft", "title": "Orphanage loft", "naturalSource": "Widgets Home Events", "storyStart": "Orphanage Loft Intro", "sourceRefs": ["host:d6b1e6ac8ba2:passage:6234"], "blockers": ["home-stage-doren-and-loft-event-priority-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:orphanage:ward", "title": "Orphanage ward", "naturalSource": "Orphanage Ward Door", "storyStart": "Orphanage Ward Intro", "sourceRefs": ["host:d6b1e6ac8ba2:passage:6510"], "blockers": ["ward-unlock-seasonal-and-wraith-priority-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:orphanage:christmas", "title": "Orphanage Christmas", "naturalSource": "Orphanage", "storyStart": "Orphanage Christmas", "sourceRefs": ["host:d6b1e6ac8ba2:passage:6400"], "blockers": ["christmas-date-home-state-and-seasonal-ownership-dedup-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "medium",
+      "reviewNotes": "Initialisation, loft, ward and Christmas event have separate entries. Ordinary room actions stay under their hubs; Robin-specific events remain owned by Robin series after deduplication."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:rent-home-garden-and-household-events",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Rent Intro", "pid": "6502", "sha256": "271e565d86ac97223850b05b6a71fba0a01c45fb3720f055fb63a6ddcd71c95b"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:home:rent", "title": "Rent collection", "naturalSource": "Widgets Rent", "storyStart": "Rent Intro", "sourceRefs": ["host:d6b1e6ac8ba2:passage:6502"], "blockers": ["rent-cycle-debt-robin-location-and-money-api-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:home:garden", "title": "Home garden", "naturalSource": "Orphanage", "storyStart": "Garden", "sourceRefs": ["host:d6b1e6ac8ba2:passage:6297"], "blockers": ["garden-unlock-weather-time-and-home-event-priority-gates-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "medium",
+      "reviewNotes": "Rent collection and garden access are independent household roots. Individual bask, well, watering and voyeur branches merge below Garden; character-owned scenes need catalog deduplication."
+    }
+  ],
+  "summary": {
+    "seriesReviewed": 10,
+    "partitioned": 10,
+    "excluded": 0,
+    "proposedNodes": 27,
+    "sourceAdaptedNodes": 4,
+    "verifiedNodes": 0,
+    "reviewScope": "series boundaries and proposed native entry roots; character/seasonal overlap and full condition inventories remain blockers"
+  }
+}

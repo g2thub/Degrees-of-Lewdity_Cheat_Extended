@@ -8,7 +8,7 @@
       "seriesKey": "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity",
       "title": "Avery / mansion, office, party, skyscraper and captivity",
       "sourceArea": "`special-avery`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -16,7 +16,7 @@
       "seriesKey": "dol-0.5.10.12:doren-apartment-and-relationship",
       "title": "Doren apartment and relationship",
       "sourceArea": "`special-doren`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -24,7 +24,7 @@
       "seriesKey": "dol-0.5.10.12:eden-cabin-and-gifts",
       "title": "Eden cabin and gifts",
       "sourceArea": "`special-eden`, `loc-cabin`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -32,7 +32,7 @@
       "seriesKey": "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm",
       "title": "Kylar stalking, abduction, manor and Stockholm",
       "sourceArea": "`special-kylar`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -40,7 +40,7 @@
       "seriesKey": "dol-0.5.10.12:leighton-relationship-and-abuse",
       "title": "Leighton relationship and abuse",
       "sourceArea": "`special-leighton`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -48,7 +48,7 @@
       "seriesKey": "dol-0.5.10.12:robin-core-relationship-and-orphanage",
       "title": "Robin core relationship and orphanage",
       "sourceArea": "`special-robin`, `loc-park/robin`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -56,7 +56,7 @@
       "seriesKey": "dol-0.5.10.12:robin-school-study-and-projects",
       "title": "Robin school, study and projects",
       "sourceArea": "`special-robin`, `loc-school`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -64,7 +64,7 @@
       "seriesKey": "dol-0.5.10.12:robin-walks-lemonade-and-local-outings",
       "title": "Robin walks, lemonade and local outings",
       "sourceArea": "`special-robin`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -72,7 +72,7 @@
       "seriesKey": "dol-0.5.10.12:robin-forest-lake-and-hunting-encounters",
       "title": "Robin forest, lake and hunting encounters",
       "sourceArea": "`special-robin`, `loc-forest`, `loc-lake`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -80,7 +80,7 @@
       "seriesKey": "dol-0.5.10.12:robin-amusement-park-and-cinema",
       "title": "Robin amusement park and cinema",
       "sourceArea": "`special-robin`, `loc-arcade`, `loc-cafe`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -88,7 +88,7 @@
       "seriesKey": "dol-0.5.10.12:robin-bath-bedroom-and-intimacy",
       "title": "Robin bath, bedroom and intimacy",
       "sourceArea": "`special-robin`, `loc-home`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -96,7 +96,7 @@
       "seriesKey": "dol-0.5.10.12:robin-trauma-pillory-dungeon-and-rescue",
       "title": "Robin trauma, pillory, dungeon and rescue",
       "sourceArea": "`special-robin`, `loc-police`, `loc-underground`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -104,7 +104,7 @@
       "seriesKey": "dol-0.5.10.12:robin-pregnancy-and-child-related-scenes",
       "title": "Robin pregnancy and child-related scenes",
       "sourceArea": "`special-robin`, `base-system/pregnancy`",
-      "status": "candidate",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -112,7 +112,7 @@
       "seriesKey": "dol-0.5.10.12:sam-relationship-and-park-scenes",
       "title": "Sam relationship and park scenes",
       "sourceArea": "`special-sam`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -120,7 +120,7 @@
       "seriesKey": "dol-0.5.10.12:sydney-adult-shop-relationship",
       "title": "Sydney adult-shop relationship",
       "sourceArea": "`special-sydney`, `loc-adultshop`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -128,7 +128,7 @@
       "seriesKey": "dol-0.5.10.12:sydney-temple-purity-route",
       "title": "Sydney temple purity route",
       "sourceArea": "`special-sydney/temple`, `loc-temple`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -136,7 +136,7 @@
       "seriesKey": "dol-0.5.10.12:sydney-temple-corruption-route",
       "title": "Sydney temple corruption route",
       "sourceArea": "`special-sydney/temple`, `loc-temple`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -144,7 +144,7 @@
       "seriesKey": "dol-0.5.10.12:sydney-walks-shopping-and-beach-dates",
       "title": "Sydney walks, shopping and beach dates",
       "sourceArea": "`special-sydney/walk`, `loc-beach`, `loc-shop`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -152,7 +152,7 @@
       "seriesKey": "dol-0.5.10.12:sydney-library-school-and-leighton-incidents",
       "title": "Sydney library, school and Leighton incidents",
       "sourceArea": "`special-sydney`, `loc-school`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -160,7 +160,7 @@
       "seriesKey": "dol-0.5.10.12:sydney-gifts-romance-and-sexual-branches",
       "title": "Sydney gifts, romance and sexual branches",
       "sourceArea": "`special-sydney/gifts`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -168,7 +168,7 @@
       "seriesKey": "dol-0.5.10.12:whitney-school-street-and-home-relationship",
       "title": "Whitney school, street and home relationship",
       "sourceArea": "`special-whitney`, `loc-school`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -176,7 +176,7 @@
       "seriesKey": "dol-0.5.10.12:whitney-park-gifts-and-seasonal-scenes",
       "title": "Whitney park, gifts and seasonal scenes",
       "sourceArea": "`special-whitney/park`, `special-whitney/gifts`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -184,7 +184,7 @@
       "seriesKey": "dol-0.5.10.12:wren-underground-and-prison-route",
       "title": "Wren underground and prison route",
       "sourceArea": "`special-wren`, `loc-underground`, `loc-prison`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -192,7 +192,7 @@
       "seriesKey": "dol-0.5.10.12:bailey-temple-and-school-route",
       "title": "Bailey temple and school route",
       "sourceArea": "`loc-temple/bailey`, `loc-school`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -200,7 +200,7 @@
       "seriesKey": "dol-0.5.10.12:river-soup-kitchen-and-maths-project",
       "title": "River soup-kitchen and maths project",
       "sourceArea": "`loc-temple/soup-kitchen`, `loc-school/maths-project`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -208,7 +208,7 @@
       "seriesKey": "dol-0.5.10.12:gwylan-forest-shop-and-ritual-route",
       "title": "Gwylan forest-shop and ritual route",
       "sourceArea": "`loc-forestshop`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -216,7 +216,7 @@
       "seriesKey": "dol-0.5.10.12:olive-school-route",
       "title": "Olive school route",
       "sourceArea": "`loc-school/special-olive`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -224,7 +224,7 @@
       "seriesKey": "dol-0.5.10.12:scarlet-school-route",
       "title": "Scarlet school route",
       "sourceArea": "`loc-school/special-scarlet`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Character and Relationship Series",
       "nodes": []
     },
@@ -232,7 +232,7 @@
       "seriesKey": "dol-0.5.10.12:school-daily-classes-english",
       "title": "School daily classes: English",
       "sourceArea": "`loc-school/classes/english*`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "School, Work and Community Series",
       "nodes": []
     },
@@ -240,7 +240,7 @@
       "seriesKey": "dol-0.5.10.12:school-daily-classes-history",
       "title": "School daily classes: History",
       "sourceArea": "`loc-school/classes/history*`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "School, Work and Community Series",
       "nodes": []
     },
@@ -248,7 +248,7 @@
       "seriesKey": "dol-0.5.10.12:school-daily-classes-maths",
       "title": "School daily classes: Maths",
       "sourceArea": "`loc-school/classes/maths*`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "School, Work and Community Series",
       "nodes": []
     },
@@ -256,7 +256,7 @@
       "seriesKey": "dol-0.5.10.12:school-daily-classes-science",
       "title": "School daily classes: Science",
       "sourceArea": "`loc-school/classes/science*`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "School, Work and Community Series",
       "nodes": []
     },
@@ -264,7 +264,7 @@
       "seriesKey": "dol-0.5.10.12:school-daily-classes-swimming",
       "title": "School daily classes: Swimming",
       "sourceArea": "`loc-school/classes/swimming*`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "School, Work and Community Series",
       "nodes": []
     },
@@ -272,7 +272,7 @@
       "seriesKey": "dol-0.5.10.12:school-daily-classes-housekeeping",
       "title": "School daily classes: Housekeeping",
       "sourceArea": "`loc-school/classes/housekeeping*`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "School, Work and Community Series",
       "nodes": []
     },
@@ -280,7 +280,7 @@
       "seriesKey": "dol-0.5.10.12:school-exams-and-inspections",
       "title": "School exams and inspections",
       "sourceArea": "`loc-school/exam`, `loc-school/inspections`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "School, Work and Community Series",
       "nodes": []
     },
@@ -288,7 +288,7 @@
       "seriesKey": "dol-0.5.10.12:school-english-play",
       "title": "School English play",
       "sourceArea": "`loc-school/english-play`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "School, Work and Community Series",
       "nodes": []
     },
@@ -296,7 +296,7 @@
       "seriesKey": "dol-0.5.10.12:school-science-and-maths-projects",
       "title": "School science and maths projects",
       "sourceArea": "`loc-school/science-project`, `maths-project`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "School, Work and Community Series",
       "nodes": []
     },
@@ -304,7 +304,7 @@
       "seriesKey": "dol-0.5.10.12:school-detention-and-special-nights",
       "title": "School detention and special nights",
       "sourceArea": "`loc-school/detention`, `special-night`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "School, Work and Community Series",
       "nodes": []
     },
@@ -312,7 +312,7 @@
       "seriesKey": "dol-0.5.10.12:school-infirmary-and-changing-room-events",
       "title": "School infirmary and changing-room events",
       "sourceArea": "`loc-school/infirmary`, `changing-rooms*`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "School, Work and Community Series",
       "nodes": []
     },
@@ -320,7 +320,7 @@
       "seriesKey": "dol-0.5.10.12:school-library-and-toilets-encounters",
       "title": "School library and toilets encounters",
       "sourceArea": "`loc-school/library*`, `toilets*`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "School, Work and Community Series",
       "nodes": []
     },
@@ -328,7 +328,7 @@
       "seriesKey": "dol-0.5.10.12:dance-studio-courses",
       "title": "Dance Studio courses",
       "sourceArea": "`loc-dance-studio`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "School, Work and Community Series",
       "nodes": []
     },
@@ -336,7 +336,7 @@
       "seriesKey": "dol-0.5.10.12:market-stall-work-and-rent",
       "title": "Market stall work and rent",
       "sourceArea": "`loc-market`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "School, Work and Community Series",
       "nodes": []
     },
@@ -344,7 +344,7 @@
       "seriesKey": "dol-0.5.10.12:farmers-centre-and-local-work",
       "title": "Farmers Centre and local work",
       "sourceArea": "`loc-farmers-centre`, `loc-farm`",
-      "status": "candidate",
+      "status": "partitioned",
       "category": "School, Work and Community Series",
       "nodes": []
     },
@@ -352,7 +352,7 @@
       "seriesKey": "dol-0.5.10.12:farm-house-gifts-and-woodland-work",
       "title": "Farm house, gifts and woodland work",
       "sourceArea": "`loc-farm`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "School, Work and Community Series",
       "nodes": []
     },
@@ -360,7 +360,7 @@
       "seriesKey": "dol-0.5.10.12:livestock-jobs-and-barn-field-scenes",
       "title": "Livestock jobs and barn/field scenes",
       "sourceArea": "`loc-livestock`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "School, Work and Community Series",
       "nodes": []
     },
@@ -368,7 +368,7 @@
       "seriesKey": "dol-0.5.10.12:police-community-arrest-and-pillory",
       "title": "Police community, arrest and pillory",
       "sourceArea": "`loc-police`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "School, Work and Community Series",
       "nodes": []
     },
@@ -376,7 +376,7 @@
       "seriesKey": "dol-0.5.10.12:hospital-appointments-rescue-and-treatment",
       "title": "Hospital appointments, rescue and treatment",
       "sourceArea": "`loc-hospital`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "School, Work and Community Series",
       "nodes": []
     },
@@ -384,7 +384,7 @@
       "seriesKey": "dol-0.5.10.12:prison-entry-daily-life-and-escape",
       "title": "Prison entry, daily life and escape",
       "sourceArea": "`loc-prison`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "School, Work and Community Series",
       "nodes": []
     },
@@ -392,7 +392,7 @@
       "seriesKey": "dol-0.5.10.12:orphanage-daily-life-and-events",
       "title": "Orphanage daily life and events",
       "sourceArea": "`loc-home`, orphanage passages",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Town, Shop and Public-Place Series",
       "nodes": []
     },
@@ -400,7 +400,7 @@
       "seriesKey": "dol-0.5.10.12:rent-home-garden-and-household-events",
       "title": "Rent, home garden and household events",
       "sourceArea": "`loc-home`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Town, Shop and Public-Place Series",
       "nodes": []
     },
@@ -408,7 +408,7 @@
       "seriesKey": "dol-0.5.10.12:adult-shop-opening-work-and-backroom",
       "title": "Adult Shop opening, work and backroom",
       "sourceArea": "`loc-adultshop`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Town, Shop and Public-Place Series",
       "nodes": []
     },
@@ -416,7 +416,7 @@
       "seriesKey": "dol-0.5.10.12:clothing-shop-and-forest-shop",
       "title": "Clothing Shop and Forest Shop",
       "sourceArea": "`loc-shop`, `loc-forestshop`",
-      "status": "candidate",
+      "status": "partitioned",
       "category": "Town, Shop and Public-Place Series",
       "nodes": []
     },
@@ -424,7 +424,7 @@
       "seriesKey": "dol-0.5.10.12:brothel-work-and-encounters",
       "title": "Brothel work and encounters",
       "sourceArea": "`loc-brothel`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Town, Shop and Public-Place Series",
       "nodes": []
     },
@@ -432,7 +432,7 @@
       "seriesKey": "dol-0.5.10.12:strip-club-work-and-performances",
       "title": "Strip Club work and performances",
       "sourceArea": "`loc-strip club`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Town, Shop and Public-Place Series",
       "nodes": []
     },
@@ -440,7 +440,7 @@
       "seriesKey": "dol-0.5.10.12:cafe-work-and-chef-route",
       "title": "Cafe work and chef route",
       "sourceArea": "`loc-cafe`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Town, Shop and Public-Place Series",
       "nodes": []
     },
@@ -448,7 +448,7 @@
       "seriesKey": "dol-0.5.10.12:pub-and-social-scenes",
       "title": "Pub and social scenes",
       "sourceArea": "`loc-pub`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Town, Shop and Public-Place Series",
       "nodes": []
     },
@@ -456,7 +456,7 @@
       "seriesKey": "dol-0.5.10.12:arcade-and-amusement-encounters",
       "title": "Arcade and amusement encounters",
       "sourceArea": "`loc-arcade`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Town, Shop and Public-Place Series",
       "nodes": []
     },
@@ -464,7 +464,7 @@
       "seriesKey": "dol-0.5.10.12:beach-tanning-swimming-and-balloon-events",
       "title": "Beach, tanning, swimming and balloon events",
       "sourceArea": "`loc-beach`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Town, Shop and Public-Place Series",
       "nodes": []
     },
@@ -472,7 +472,7 @@
       "seriesKey": "dol-0.5.10.12:docks-and-sea-activities",
       "title": "Docks and sea activities",
       "sourceArea": "`loc-docks`, `loc-sea`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Town, Shop and Public-Place Series",
       "nodes": []
     },
@@ -480,7 +480,7 @@
       "seriesKey": "dol-0.5.10.12:photography-and-fame-events",
       "title": "Photography and fame events",
       "sourceArea": "`loc-photography`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Town, Shop and Public-Place Series",
       "nodes": []
     },
@@ -488,7 +488,7 @@
       "seriesKey": "dol-0.5.10.12:museum-antiques-bdsm-and-painting-events",
       "title": "Museum antiques, BDSM and painting events",
       "sourceArea": "`loc-museum`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Town, Shop and Public-Place Series",
       "nodes": []
     },
@@ -496,7 +496,7 @@
       "seriesKey": "dol-0.5.10.12:town-streets-alleys-and-scavenging-encounters",
       "title": "Town streets, alleys and scavenging encounters",
       "sourceArea": "`loc-street`, `loc-alley`, `scav-residential`",
-      "status": "candidate",
+      "status": "partitioned",
       "category": "Town, Shop and Public-Place Series",
       "nodes": []
     },
@@ -504,7 +504,7 @@
       "seriesKey": "dol-0.5.10.12:flats-danube-domus-homes-and-neighbourhood-events",
       "title": "Flats, Danube/Domus homes and neighbourhood events",
       "sourceArea": "`loc-flats`, `loc-danube-homes`, `loc-domus-homes`",
-      "status": "candidate",
+      "status": "partitioned",
       "category": "Town, Shop and Public-Place Series",
       "nodes": []
     },
@@ -512,7 +512,7 @@
       "seriesKey": "dol-0.5.10.12:pound-and-animal-related-rescue-encounters",
       "title": "Pound and animal-related rescue/encounters",
       "sourceArea": "`loc-pound`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Town, Shop and Public-Place Series",
       "nodes": []
     },
@@ -520,7 +520,7 @@
       "seriesKey": "dol-0.5.10.12:monster-tower",
       "title": "Monster Tower",
       "sourceArea": "`loc-monster-tower`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Town, Shop and Public-Place Series",
       "nodes": []
     },
@@ -528,7 +528,7 @@
       "seriesKey": "dol-0.5.10.12:forest-exploration-and-random-encounters",
       "title": "Forest exploration and random encounters",
       "sourceArea": "`loc-forest`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Forest, Plains and Supernatural Series",
       "nodes": []
     },
@@ -536,7 +536,7 @@
       "seriesKey": "dol-0.5.10.12:wolf-pack-hunts-and-attacks",
       "title": "Wolf pack hunts and attacks",
       "sourceArea": "`loc-wolfpack`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Forest, Plains and Supernatural Series",
       "nodes": []
     },
@@ -544,7 +544,7 @@
       "seriesKey": "dol-0.5.10.12:lake-and-ivory-route",
       "title": "Lake and Ivory route",
       "sourceArea": "`loc-lake/ivory`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Forest, Plains and Supernatural Series",
       "nodes": []
     },
@@ -552,7 +552,7 @@
       "seriesKey": "dol-0.5.10.12:forest-shop-and-gwylan-rituals",
       "title": "Forest Shop and Gwylan rituals",
       "sourceArea": "`loc-forestshop`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Forest, Plains and Supernatural Series",
       "nodes": []
     },
@@ -560,7 +560,7 @@
       "seriesKey": "dol-0.5.10.12:tentacle-world-and-tentacle-encounters",
       "title": "Tentacle world and tentacle encounters",
       "sourceArea": "`loc-tentacle-world`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Forest, Plains and Supernatural Series",
       "nodes": []
     },
@@ -568,7 +568,7 @@
       "seriesKey": "dol-0.5.10.12:asylum-and-asylum-cell-route",
       "title": "Asylum and asylum-cell route",
       "sourceArea": "`loc-asylum`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Forest, Plains and Supernatural Series",
       "nodes": []
     },
@@ -576,7 +576,7 @@
       "seriesKey": "dol-0.5.10.12:churchyard-and-cemetery-scenes",
       "title": "Churchyard and cemetery scenes",
       "sourceArea": "`loc-churchyard`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Forest, Plains and Supernatural Series",
       "nodes": []
     },
@@ -584,7 +584,7 @@
       "seriesKey": "dol-0.5.10.12:bog-and-moor-events",
       "title": "Bog and moor events",
       "sourceArea": "`loc-bog`, `loc-moor`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Forest, Plains and Supernatural Series",
       "nodes": []
     },
@@ -592,7 +592,7 @@
       "seriesKey": "dol-0.5.10.12:bird-tower-and-bird-events",
       "title": "Bird Tower and bird events",
       "sourceArea": "`loc-bird`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Forest, Plains and Supernatural Series",
       "nodes": []
     },
@@ -600,7 +600,7 @@
       "seriesKey": "dol-0.5.10.12:estate-and-manor-events",
       "title": "Estate and manor events",
       "sourceArea": "`loc-estate`, `loc-manors`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Forest, Plains and Supernatural Series",
       "nodes": []
     },
@@ -608,7 +608,7 @@
       "seriesKey": "dol-0.5.10.12:riding-and-horse-events",
       "title": "Riding and horse events",
       "sourceArea": "`loc-riding`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Forest, Plains and Supernatural Series",
       "nodes": []
     },
@@ -616,7 +616,7 @@
       "seriesKey": "dol-0.5.10.12:maze-and-special-plains-encounters",
       "title": "Maze and special plains encounters",
       "sourceArea": "`loc-maze`",
-      "status": "candidate",
+      "status": "partitioned",
       "category": "Forest, Plains and Supernatural Series",
       "nodes": []
     },
@@ -624,7 +624,7 @@
       "seriesKey": "dol-0.5.10.12:island-arrival-exploration-and-return-voyage",
       "title": "Island arrival, exploration and return voyage",
       "sourceArea": "`loc-island/main`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Island and Pirate Series",
       "nodes": []
     },
@@ -632,7 +632,7 @@
       "seriesKey": "dol-0.5.10.12:island-construction-shelter-and-raft",
       "title": "Island construction, shelter and raft",
       "sourceArea": "`loc-island/build`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Island and Pirate Series",
       "nodes": []
     },
@@ -640,7 +640,7 @@
       "seriesKey": "dol-0.5.10.12:island-survival-hunger-sleep-and-defeat",
       "title": "Island survival: hunger, sleep and defeat",
       "sourceArea": "`loc-island/main`, `events`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Island and Pirate Series",
       "nodes": []
     },
@@ -648,7 +648,7 @@
       "seriesKey": "dol-0.5.10.12:island-resource-gathering-and-crafting-events",
       "title": "Island resource gathering and crafting events",
       "sourceArea": "`loc-island/events`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Island and Pirate Series",
       "nodes": []
     },
@@ -656,7 +656,7 @@
       "seriesKey": "dol-0.5.10.12:island-animal-plant-and-hunting-encounters",
       "title": "Island animal, plant and hunting encounters",
       "sourceArea": "`loc-island/events`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Island and Pirate Series",
       "nodes": []
     },
@@ -664,7 +664,7 @@
       "seriesKey": "dol-0.5.10.12:island-rune-submission-and-supernatural-encounters",
       "title": "Island rune, submission and supernatural encounters",
       "sourceArea": "`loc-island/events`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Island and Pirate Series",
       "nodes": []
     },
@@ -672,7 +672,7 @@
       "seriesKey": "dol-0.5.10.12:islander-contact-captivity-and-return",
       "title": "Islander contact, captivity and return",
       "sourceArea": "`loc-island/main`, `events`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Island and Pirate Series",
       "nodes": []
     },
@@ -680,7 +680,7 @@
       "seriesKey": "dol-0.5.10.12:pirate-arrival-and-ship-introduction",
       "title": "Pirate arrival and ship introduction",
       "sourceArea": "`loc-pirates/main`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Island and Pirate Series",
       "nodes": []
     },
@@ -688,7 +688,7 @@
       "seriesKey": "dol-0.5.10.12:pirate-daily-activities-and-socialisation",
       "title": "Pirate daily activities and socialisation",
       "sourceArea": "`loc-pirates/activities`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Island and Pirate Series",
       "nodes": []
     },
@@ -696,7 +696,7 @@
       "seriesKey": "dol-0.5.10.12:pirate-work-rope-and-deck-encounters",
       "title": "Pirate work, rope and deck encounters",
       "sourceArea": "`loc-pirates/rope`, `events`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Island and Pirate Series",
       "nodes": []
     },
@@ -704,7 +704,7 @@
       "seriesKey": "dol-0.5.10.12:pirate-punishments-and-coercive-routes",
       "title": "Pirate punishments and coercive routes",
       "sourceArea": "`loc-pirates/punish`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Island and Pirate Series",
       "nodes": []
     },
@@ -712,7 +712,7 @@
       "seriesKey": "dol-0.5.10.12:pirate-attacks-fights-and-captivity",
       "title": "Pirate attacks, fights and captivity",
       "sourceArea": "`loc-pirates/attack`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Island and Pirate Series",
       "nodes": []
     },
@@ -720,7 +720,7 @@
       "seriesKey": "dol-0.5.10.12:pirate-return-escape-and-ending-routes",
       "title": "Pirate return, escape and ending routes",
       "sourceArea": "`loc-pirates/main`, `events`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Island and Pirate Series",
       "nodes": []
     },
@@ -728,7 +728,7 @@
       "seriesKey": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers",
       "title": "Underground entry, caves, mines and sewers",
       "sourceArea": "`overworld-underground/loc-*`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Underground, Transformation and Meta Series",
       "nodes": []
     },
@@ -736,7 +736,7 @@
       "seriesKey": "dol-0.5.10.12:smuggler-route",
       "title": "Smuggler route",
       "sourceArea": "`special-smuggler`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Underground, Transformation and Meta Series",
       "nodes": []
     },
@@ -744,7 +744,7 @@
       "seriesKey": "dol-0.5.10.12:underground-robin-encounters",
       "title": "Underground Robin encounters",
       "sourceArea": "`loc-underground/robin`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Underground, Transformation and Meta Series",
       "nodes": []
     },
@@ -752,7 +752,7 @@
       "seriesKey": "dol-0.5.10.12:pregnancy-and-children",
       "title": "Pregnancy and children",
       "sourceArea": "`base-system/pregnancy`",
-      "status": "candidate",
+      "status": "partitioned",
       "category": "Underground, Transformation and Meta Series",
       "nodes": []
     },
@@ -760,7 +760,7 @@
       "seriesKey": "dol-0.5.10.12:nightmare-and-corruption-scenes",
       "title": "Nightmare and corruption scenes",
       "sourceArea": "`special-nightmares`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Underground, Transformation and Meta Series",
       "nodes": []
     },
@@ -768,7 +768,7 @@
       "seriesKey": "dol-0.5.10.12:exhibition-and-public-exposure-events",
       "title": "Exhibition and public-exposure events",
       "sourceArea": "`special-exhibition`",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Underground, Transformation and Meta Series",
       "nodes": []
     },
@@ -776,7 +776,7 @@
       "seriesKey": "dol-0.5.10.12:masturbation-and-body-state-scenes",
       "title": "Masturbation and body-state scenes",
       "sourceArea": "`special-masturbation`",
-      "status": "candidate",
+      "status": "partitioned",
       "category": "Underground, Transformation and Meta Series",
       "nodes": []
     },
@@ -784,7 +784,7 @@
       "seriesKey": "dol-0.5.10.12:seasonal-christmas-halloween-and-valentine-events",
       "title": "Seasonal Christmas, Halloween and Valentine events",
       "sourceArea": "seasonal files across locations",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Underground, Transformation and Meta Series",
       "nodes": []
     },
@@ -792,7 +792,7 @@
       "seriesKey": "dol-0.5.10.12:hopeless-cycle-and-other-ending-routes",
       "title": "Hopeless Cycle and other ending routes",
       "sourceArea": "`loc-museum/painting-snake*`, ending-tag roots",
-      "status": "cataloged",
+      "status": "partitioned",
       "category": "Underground, Transformation and Meta Series",
       "nodes": []
     }

@@ -1,0 +1,2405 @@
+{
+  "schemaVersion": 1,
+  "batchIds": [
+    "G0-01"
+  ],
+  "reviewStatus": "semantic-review-complete-with-node-blockers",
+  "host": {
+    "file": "Degrees of Lewdity.html",
+    "sha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a",
+    "version": "0.5.10.12"
+  },
+  "reviewedAt": "2026-08-18",
+  "reviewedBy": "m4-batches-01-03",
+  "series": [
+    {
+      "seriesKey": "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity",
+      "title": "Avery / mansion, office, party, skyscraper and captivity",
+      "disposition": "partitioned",
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "title": "Avery Card",
+          "pid": "11589",
+          "sha256": "529ecbdfb7286906eaac5703383ad005f8967da208960ac1c85ba65acc9a1783",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Avery Date",
+          "pid": "11378",
+          "sha256": "2bff7f40ad241f68968086828be131943a2d7b27222cd63dc7421661b71f3b3e",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Avery Dismissal Bar",
+          "pid": "11517",
+          "sha256": "23cd1c801421d291a6d7da8257435c7545e061d03f77e8c198317e53d84b87d0",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Avery Helicopter",
+          "pid": "11528",
+          "sha256": "b8e819acda2b95042ac47684d6547ab580cdaad5df7ee1dae22e191b4411ae12",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Avery Office Assistant",
+          "pid": "12116",
+          "sha256": "280a53b91fa74112837b6fdda083fdaa94d3bf97ded5a14e694ced9d5d9dc1c3",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Avery Office Meeting",
+          "pid": "12110",
+          "sha256": "811d3be96118da9b841ea7997ddfd24915119d0f9fcbd3153659edc021ed9936",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Avery Valentines Invite Mansion",
+          "pid": "12602",
+          "sha256": "f1ade87fe78a4216e55a4af41bc402f37b2182afd6d6e1ef1d63c45e7c873979",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Domus Street",
+          "pid": "10136",
+          "sha256": "cf4269b3b93df610934e22296c96be7e8ae7ca93825bdec5250bca08baa2196c",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Mansion Enter",
+          "pid": "11955",
+          "sha256": "5324e2bb1937c5e7682cf879e0b24fc1a55b6cca9933301f6104805e26759491",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Mansion Intro Orphanage 3",
+          "pid": "11706",
+          "sha256": "ec1259801f9e5b8b0f1b440b5f397bafb9abb7ff6dfee5fa7109dc381b688219",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Mansion Intro Orphanage Avery",
+          "pid": "11708",
+          "sha256": "aedcc9cc310e1f08f926a9c7777455a0b01b9b5467ba9dd5b7b9efcc67922836",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Office Agency",
+          "pid": "7330",
+          "sha256": "0fff1cbd35f3671168700292a4f60d645642a95badbb751923bd99f429c01f22",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Office Agency Manager",
+          "pid": "7421",
+          "sha256": "f89eb98e053f859c46b453b928e7d2ce880b7e0c9eb83447a57bf24f8b88ad93",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Oxford Street",
+          "pid": "10548",
+          "sha256": "b3cf3e8a3b17e228e76368034753b16a917cafe2c2efdaf79cecd80cac4611c5",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Pub",
+          "pid": "8627",
+          "sha256": "5245f72c2695f79484385e3c68006aece40acb16e374a1d46f9325862f9761b9",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Skyscraper Foundation Avery",
+          "pid": "12559",
+          "sha256": "a02159c2aad5a4b3ee9f2794284468eb7ee80659b067f266455bd147eec9f6f1",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Skyscraper Foundation Yes",
+          "pid": "12555",
+          "sha256": "275cd14d549504bf527be7e4b8ecbc34b37d90e303f0c9a2274916462169da25",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Underground Avery Reunion",
+          "pid": "15104",
+          "sha256": "d37aff2cecacd814f2cc0a0958ce3f88eef68e8450e8c2e94870490e339771b2",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Underground Cell",
+          "pid": "15111",
+          "sha256": "7ea3f91fe4138861a735355ef51e1c351900fd529e0d6bd33c0ae3ae511d1cce",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity:avery-card",
+          "title": "Avery Card",
+          "naturalSource": "Domus Street",
+          "storyStart": "Avery Card",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=10136",
+            "Degrees of Lewdity.html#passage-pid=11589",
+            "static-link:Domus Street -> Avery Card",
+            "passage-sha256:529ecbdfb7286906eaac5703383ad005f8967da208960ac1c85ba65acc9a1783"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity:avery-date",
+          "title": "Avery Date",
+          "naturalSource": "Domus Street",
+          "storyStart": "Avery Date",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=10136",
+            "Degrees of Lewdity.html#passage-pid=11378",
+            "static-link:Domus Street -> Avery Date",
+            "passage-sha256:2bff7f40ad241f68968086828be131943a2d7b27222cd63dc7421661b71f3b3e"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity:avery-office-assistant",
+          "title": "Avery Office Assistant",
+          "naturalSource": "Office Agency",
+          "storyStart": "Avery Office Assistant",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=7330",
+            "Degrees of Lewdity.html#passage-pid=12116",
+            "static-link:Office Agency -> Avery Office Assistant",
+            "passage-sha256:280a53b91fa74112837b6fdda083fdaa94d3bf97ded5a14e694ced9d5d9dc1c3"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity:avery-office-meeting",
+          "title": "Avery Office Meeting",
+          "naturalSource": "Office Agency Manager",
+          "storyStart": "Avery Office Meeting",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=7421",
+            "Degrees of Lewdity.html#passage-pid=12110",
+            "static-link:Office Agency Manager -> Avery Office Meeting",
+            "passage-sha256:811d3be96118da9b841ea7997ddfd24915119d0f9fcbd3153659edc021ed9936"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity:avery-helicopter",
+          "title": "Avery Helicopter",
+          "naturalSource": "Oxford Street",
+          "storyStart": "Avery Helicopter",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=10548",
+            "Degrees of Lewdity.html#passage-pid=11528",
+            "static-link:Oxford Street -> Avery Helicopter",
+            "passage-sha256:b8e819acda2b95042ac47684d6547ab580cdaad5df7ee1dae22e191b4411ae12"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity:avery-dismissal-bar",
+          "title": "Avery Dismissal Bar",
+          "naturalSource": "Pub",
+          "storyStart": "Avery Dismissal Bar",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=8627",
+            "Degrees of Lewdity.html#passage-pid=11517",
+            "static-link:Pub -> Avery Dismissal Bar",
+            "passage-sha256:23cd1c801421d291a6d7da8257435c7545e061d03f77e8c198317e53d84b87d0"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity:avery-valentines-invite-mansion",
+          "title": "Avery Valentines Invite Mansion",
+          "naturalSource": "Mansion Enter",
+          "storyStart": "Avery Valentines Invite Mansion",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=11955",
+            "Degrees of Lewdity.html#passage-pid=12602",
+            "static-link:Mansion Enter -> Avery Valentines Invite Mansion",
+            "passage-sha256:f1ade87fe78a4216e55a4af41bc402f37b2182afd6d6e1ef1d63c45e7c873979"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity:mansion-intro-orphanage-avery",
+          "title": "Mansion Intro Orphanage Avery",
+          "naturalSource": "Mansion Intro Orphanage 3",
+          "storyStart": "Mansion Intro Orphanage Avery",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=11706",
+            "Degrees of Lewdity.html#passage-pid=11708",
+            "static-link:Mansion Intro Orphanage 3 -> Mansion Intro Orphanage Avery",
+            "passage-sha256:aedcc9cc310e1f08f926a9c7777455a0b01b9b5467ba9dd5b7b9efcc67922836"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity:skyscraper-foundation-avery",
+          "title": "Skyscraper Foundation Avery",
+          "naturalSource": "Skyscraper Foundation Yes",
+          "storyStart": "Skyscraper Foundation Avery",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=12555",
+            "Degrees of Lewdity.html#passage-pid=12559",
+            "static-link:Skyscraper Foundation Yes -> Skyscraper Foundation Avery",
+            "passage-sha256:a02159c2aad5a4b3ee9f2794284468eb7ee80659b067f266455bd147eec9f6f1"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            },
+            {
+              "code": "runtime-only-dependency",
+              "detail": "This high-risk route depends on mutable captivity, combat, pregnancy, trauma, or quest state.",
+              "nextAction": "Require typed state adapters, rollback coverage, and an explicit release risk decision."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity:underground-avery-reunion",
+          "title": "Underground Avery Reunion",
+          "naturalSource": "Underground Cell",
+          "storyStart": "Underground Avery Reunion",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=15111",
+            "Degrees of Lewdity.html#passage-pid=15104",
+            "static-link:Underground Cell -> Underground Avery Reunion",
+            "passage-sha256:d37aff2cecacd814f2cc0a0958ce3f88eef68e8450e8c2e94870490e339771b2"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            },
+            {
+              "code": "runtime-only-dependency",
+              "detail": "This high-risk route depends on mutable captivity, combat, pregnancy, trauma, or quest state.",
+              "nextAction": "Require typed state adapters, rollback coverage, and an explicit release risk decision."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        }
+      ],
+      "evidenceQuality": "strong",
+      "reviewNotes": "Major player-visible starts are partitioned from exact static source edges. Shared widgets, continuations, and choice-result passages are evidence/dependencies, not independent nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:doren-apartment-and-relationship",
+      "title": "Doren apartment and relationship",
+      "disposition": "partitioned",
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "title": "Barb Street",
+          "pid": "10048",
+          "sha256": "3ccbeba83a2bc88559dd0b07a134f93d1ed3c64acb82fdfc550e1a38a6f8883c",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Beach",
+          "pid": "4868",
+          "sha256": "de7bca5ed7dfc338650f3dfff87b5c5acba0333ad0cc3e88bf625f5f48819512",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Doren Beach Volleyball",
+          "pid": "12682",
+          "sha256": "bc24d606ddf364e1dfe73863830870f414344e2a76473874c14262b91a1ff27e",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Doren Beach Volunteer",
+          "pid": "12684",
+          "sha256": "2b81db0a5ab07c86a180b06174ee0deeb0cf2c01efff300d97fd89babc49e89e",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Doren Entrance",
+          "pid": "12666",
+          "sha256": "29ff212bb48cf68789c3d2294d36a9cf87396f75f800b7a7eedef5c364056158",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Doren Intro",
+          "pid": "12663",
+          "sha256": "e412a7f83063b5b01d75c4e7546a14ecba35580b1edcef0d7d2effff1d238487",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Doren Loft",
+          "pid": "12676",
+          "sha256": "7360f906c71c69d98c09e1228f13c7116be358fea66709c1e868c31e6b5da73c",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "English Events Police",
+          "pid": "8812",
+          "sha256": "ed403298228bc47f543dde91c371e3c90be46a13c2d30129966b2f95d2a4072b",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Hot Chocolate Doren",
+          "pid": "7562",
+          "sha256": "520cfc95e3d6ea46713a39107dd583899a731ea9bffae9de63f6afeb2ece8a14",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Park",
+          "pid": "4729",
+          "sha256": "8c3bd91aea3dc6e02059618ca259637f86e8dd3c706bdc85ae8bb6947cf11ee5",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin Chocolate Help",
+          "pid": "7540",
+          "sha256": "0acc4e5326056485a51d57de4ddfa9622b94c0fe0a9f8d7c64bb5646084d42e9",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "School Infirmary Doren",
+          "pid": "9356",
+          "sha256": "b98d363f0a4c1ccc6b7b50ca6976b04574442996a8a8242b5743c288bc92bbcb",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "School Infirmary Wakeup",
+          "pid": "9355",
+          "sha256": "59aa8ccb0b543fc79b6d9ec88ba8249666db19fede80adefecad5fe7f05e74dc",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:doren-apartment-and-relationship:doren-entrance",
+          "title": "Doren Entrance",
+          "naturalSource": "Barb Street",
+          "storyStart": "Doren Entrance",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=10048",
+            "Degrees of Lewdity.html#passage-pid=12666",
+            "static-link:Barb Street -> Doren Entrance",
+            "passage-sha256:29ff212bb48cf68789c3d2294d36a9cf87396f75f800b7a7eedef5c364056158"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:doren-apartment-and-relationship:doren-intro",
+          "title": "Doren Intro",
+          "naturalSource": "English Events Police",
+          "storyStart": "Doren Intro",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=8812",
+            "Degrees of Lewdity.html#passage-pid=12663",
+            "static-link:English Events Police -> Doren Intro",
+            "passage-sha256:e412a7f83063b5b01d75c4e7546a14ecba35580b1edcef0d7d2effff1d238487"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:doren-apartment-and-relationship:doren-loft",
+          "title": "Doren Loft",
+          "naturalSource": "Park",
+          "storyStart": "Doren Loft",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=4729",
+            "Degrees of Lewdity.html#passage-pid=12676",
+            "static-link:Park -> Doren Loft",
+            "passage-sha256:7360f906c71c69d98c09e1228f13c7116be358fea66709c1e868c31e6b5da73c"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:doren-apartment-and-relationship:doren-beach-volleyball",
+          "title": "Doren Beach Volleyball",
+          "naturalSource": "Beach",
+          "storyStart": "Doren Beach Volleyball",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=4868",
+            "Degrees of Lewdity.html#passage-pid=12682",
+            "static-link:Beach -> Doren Beach Volleyball",
+            "passage-sha256:bc24d606ddf364e1dfe73863830870f414344e2a76473874c14262b91a1ff27e"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:doren-apartment-and-relationship:doren-beach-volunteer",
+          "title": "Doren Beach Volunteer",
+          "naturalSource": "Beach",
+          "storyStart": "Doren Beach Volunteer",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=4868",
+            "Degrees of Lewdity.html#passage-pid=12684",
+            "static-link:Beach -> Doren Beach Volunteer",
+            "passage-sha256:2b81db0a5ab07c86a180b06174ee0deeb0cf2c01efff300d97fd89babc49e89e"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:doren-apartment-and-relationship:hot-chocolate-doren",
+          "title": "Hot Chocolate Doren",
+          "naturalSource": "Robin Chocolate Help",
+          "storyStart": "Hot Chocolate Doren",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=7540",
+            "Degrees of Lewdity.html#passage-pid=7562",
+            "static-link:Robin Chocolate Help -> Hot Chocolate Doren",
+            "passage-sha256:520cfc95e3d6ea46713a39107dd583899a731ea9bffae9de63f6afeb2ece8a14"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:doren-apartment-and-relationship:school-infirmary-doren",
+          "title": "School Infirmary Doren",
+          "naturalSource": "School Infirmary Wakeup",
+          "storyStart": "School Infirmary Doren",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=9355",
+            "Degrees of Lewdity.html#passage-pid=9356",
+            "static-link:School Infirmary Wakeup -> School Infirmary Doren",
+            "passage-sha256:b98d363f0a4c1ccc6b7b50ca6976b04574442996a8a8242b5743c288bc92bbcb"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        }
+      ],
+      "evidenceQuality": "strong",
+      "reviewNotes": "Major player-visible starts are partitioned from exact static source edges. Shared widgets, continuations, and choice-result passages are evidence/dependencies, not independent nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:eden-cabin-and-gifts",
+      "title": "Eden cabin and gifts",
+      "disposition": "partitioned",
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "title": "Asylum",
+          "pid": "566",
+          "sha256": "e716a7a3c5fd283491f9677bece72c6c8f4616daebac287ac519b3fbcb4fb62a",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Eden Asylum Rescue",
+          "pid": "895",
+          "sha256": "227752e58e616d7af7a62ccfd7923544152d395a6d28c609bc9652e25ca0ed90",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Eden Cabin",
+          "pid": "849",
+          "sha256": "2ecf7e2b4cb03229377e89f4891f6243bbedbcc9d4b59e63df6aa6fb8f7c7434",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Eden Caged Intro",
+          "pid": "940",
+          "sha256": "2f871110fc7c981364ee68416e31fe5b30009e87d6fb212f6629b98c1cd7f0cd",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Eden Halloween",
+          "pid": "794",
+          "sha256": "bbcc94fa27afc92d8f36b2436dbc82b23329cd5c533f5704f5ba3037ac892004",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Eden Radio Intro",
+          "pid": "902",
+          "sha256": "70785330a54eff217f7ac5d13c5238b23a336a3e68f9499bb1af4b2cc6165181",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Eden Recaptured",
+          "pid": "888",
+          "sha256": "d125c763ec9919520778df64d6e391b4e480ccd0ecc43b3d02953c4ac960b564",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Eden Spring Intro",
+          "pid": "735",
+          "sha256": "159da895603736c23f56a48cc43679e2d2071e4be4095538aa67a67534af4530",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Eden Supplies",
+          "pid": "897",
+          "sha256": "577b4c5a73b4f4b976eb1cf8476d0cf3e8fc5c055ed9cc67b01c68ce2faf1576",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Forest Cabin",
+          "pid": "834",
+          "sha256": "cd5b21c40a1cd9351f37e60ad09c3566132454f0e644520e823f2269f3991127",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Forest Snow Call",
+          "pid": "1196",
+          "sha256": "f182d6580bd272ac914cf7b3725910d1041354c3c3c61520480c92dcfc8e4035",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Shop Eden Gift",
+          "pid": "9893",
+          "sha256": "171a59736b79bbfbdaddde6c74b8a52ec62a12a35aba56fcceb3b74e7dd76a84",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Shopping Centre",
+          "pid": "9882",
+          "sha256": "af4021ba6df0820ad4505b3742890239c2ef0c51d2fb8ec44cec177e6543dca8",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Widgets Cabin",
+          "pid": "980",
+          "sha256": "9a6a0b32c41c714f2e4bc7a1ae7dcadf404992ec10496c3d08f89d10a5b96dfe",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Widgets Rent",
+          "pid": "6496",
+          "sha256": "5061814d3189e880a7d3b80cb8bfa3daf06f003a68d120dade882bb707c3c35e",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:eden-cabin-and-gifts:eden-cabin",
+          "title": "Eden Cabin",
+          "naturalSource": "Forest Cabin",
+          "storyStart": "Eden Cabin",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=834",
+            "Degrees of Lewdity.html#passage-pid=849",
+            "static-link:Forest Cabin -> Eden Cabin",
+            "passage-sha256:2ecf7e2b4cb03229377e89f4891f6243bbedbcc9d4b59e63df6aa6fb8f7c7434"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:eden-cabin-and-gifts:eden-recaptured",
+          "title": "Eden Recaptured",
+          "naturalSource": "Forest Snow Call",
+          "storyStart": "Eden Recaptured",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=1196",
+            "Degrees of Lewdity.html#passage-pid=888",
+            "static-link:Forest Snow Call -> Eden Recaptured",
+            "passage-sha256:d125c763ec9919520778df64d6e391b4e480ccd0ecc43b3d02953c4ac960b564"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:eden-cabin-and-gifts:eden-asylum-rescue",
+          "title": "Eden Asylum Rescue",
+          "naturalSource": "Asylum",
+          "storyStart": "Eden Asylum Rescue",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=566",
+            "Degrees of Lewdity.html#passage-pid=895",
+            "static-link:Asylum -> Eden Asylum Rescue",
+            "passage-sha256:227752e58e616d7af7a62ccfd7923544152d395a6d28c609bc9652e25ca0ed90"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:eden-cabin-and-gifts:eden-supplies",
+          "title": "Eden Supplies",
+          "naturalSource": "Shopping Centre",
+          "storyStart": "Eden Supplies",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=9882",
+            "Degrees of Lewdity.html#passage-pid=897",
+            "static-link:Shopping Centre -> Eden Supplies",
+            "passage-sha256:577b4c5a73b4f4b976eb1cf8476d0cf3e8fc5c055ed9cc67b01c68ce2faf1576"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:eden-cabin-and-gifts:shop-eden-gift",
+          "title": "Shop Eden Gift",
+          "naturalSource": "Shopping Centre",
+          "storyStart": "Shop Eden Gift",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=9882",
+            "Degrees of Lewdity.html#passage-pid=9893",
+            "static-link:Shopping Centre -> Shop Eden Gift",
+            "passage-sha256:171a59736b79bbfbdaddde6c74b8a52ec62a12a35aba56fcceb3b74e7dd76a84"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:eden-cabin-and-gifts:eden-caged-intro",
+          "title": "Eden Caged Intro",
+          "naturalSource": "Widgets Rent",
+          "storyStart": "Eden Caged Intro",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=6496",
+            "Degrees of Lewdity.html#passage-pid=940",
+            "static-link:Widgets Rent -> Eden Caged Intro",
+            "passage-sha256:2f871110fc7c981364ee68416e31fe5b30009e87d6fb212f6629b98c1cd7f0cd"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "moderate",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:eden-cabin-and-gifts:eden-halloween",
+          "title": "Eden Halloween",
+          "naturalSource": "Widgets Cabin",
+          "storyStart": "Eden Halloween",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=980",
+            "Degrees of Lewdity.html#passage-pid=794",
+            "static-link:Widgets Cabin -> Eden Halloween",
+            "passage-sha256:bbcc94fa27afc92d8f36b2436dbc82b23329cd5c533f5704f5ba3037ac892004"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "moderate",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:eden-cabin-and-gifts:eden-spring-intro",
+          "title": "Eden Spring Intro",
+          "naturalSource": "Widgets Cabin",
+          "storyStart": "Eden Spring Intro",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=980",
+            "Degrees of Lewdity.html#passage-pid=735",
+            "static-link:Widgets Cabin -> Eden Spring Intro",
+            "passage-sha256:159da895603736c23f56a48cc43679e2d2071e4be4095538aa67a67534af4530"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "moderate",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:eden-cabin-and-gifts:eden-radio-intro",
+          "title": "Eden Radio Intro",
+          "naturalSource": "Widgets Cabin",
+          "storyStart": "Eden Radio Intro",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=980",
+            "Degrees of Lewdity.html#passage-pid=902",
+            "static-link:Widgets Cabin -> Eden Radio Intro",
+            "passage-sha256:70785330a54eff217f7ac5d13c5238b23a336a3e68f9499bb1af4b2cc6165181"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "moderate",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        }
+      ],
+      "evidenceQuality": "moderate",
+      "reviewNotes": "Major player-visible starts are partitioned from exact static source edges. Shared widgets, continuations, and choice-result passages are evidence/dependencies, not independent nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm",
+      "title": "Kylar stalking, abduction, manor and Stockholm",
+      "disposition": "partitioned",
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "title": "Arcade",
+          "pid": "4769",
+          "sha256": "f9ff3ce9373107cef038d0f3c426e9597ecdef68182d6bc7fc17a97428d09fc5",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Bedroom",
+          "pid": "6353",
+          "sha256": "9bfa2b718131a687aa3873eac096bc93d7432b61a1b7b315e7ec2f89d962ba22",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Bedroom Kylar Camera",
+          "pid": "6357",
+          "sha256": "7947c43203b0a2988bfabde3f73f6a801792580ea3e1b37f765aedba54813d6e",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Kylar Abduction Intro",
+          "pid": "12726",
+          "sha256": "e80a99d7c577d0ed0e97cb472d6940c33e9941efe4abe24310cc6787f7a3e701",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Kylar Arcade",
+          "pid": "13074",
+          "sha256": "6d4f009a7da6c3c4bcd95a7cd6e178c3557fe5da2ba451b43d2f7cd4cd9eb818",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Kylar Basement",
+          "pid": "12976",
+          "sha256": "081d9c02eb6af9e15fa08bf32c856c326663a1cc7a0801c7142fb1e74c0a9483",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Kylar Christmas",
+          "pid": "12862",
+          "sha256": "55263e20d18cc52aec7c255721171aaa8218c009def543ef659f5aef5dd6deb1",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Kylar Courtyard",
+          "pid": "13072",
+          "sha256": "e6bf4e330f57727b7ff7b168f0f4747a3011f2afd7ca1c7dec2c85f907996b18",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Kylar Library",
+          "pid": "13070",
+          "sha256": "ff337d1a296a68d2b3539607b80913976efd5b8f1d46eb64e35e8ce25274137c",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Kylar Park",
+          "pid": "13073",
+          "sha256": "f4a8511cba10fdaf04934cc3ce6448ef55c71e6eee096f9ecb543ab25728f270",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Library Widgets",
+          "pid": "9404",
+          "sha256": "84ca3ff2730cc1d6b58c1bc1fc31a790b45ca1dfb2a098a59a30e1799afc1c89",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Manor Hall",
+          "pid": "13136",
+          "sha256": "30129f55de1600fc03abe945913e09906a9480091c9a47977fd05d20e92ec048",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Manor Kylar Room",
+          "pid": "13142",
+          "sha256": "2a3d9542e522db68e6a613fc52360ebbb280469575f774399d992680e051cb70",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Park",
+          "pid": "4729",
+          "sha256": "8c3bd91aea3dc6e02059618ca259637f86e8dd3c706bdc85ae8bb6947cf11ee5",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Prison Block",
+          "pid": "8390",
+          "sha256": "371ff8b0961f5048a58e1311874c26ad5170819adabfbbbe259e8b4d9fdbbee4",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Prison Kylar",
+          "pid": "8368",
+          "sha256": "dce5655b4f61911b0e4d0aab39334f3f6d5c1db22480634cb1e6e8d8cd7e7992",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "School Passout",
+          "pid": "9451",
+          "sha256": "2bb96baf656bc96ed947ed8be6ef6b87b6b6852033f6c8b96501290bfba282ec",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "School Rear Courtyard",
+          "pid": "9435",
+          "sha256": "0a9072ce03724b5ff8c6a07240f6b7b5f2b3903c34109538fccf3bae5ed1103d",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Sleep",
+          "pid": "6368",
+          "sha256": "5c6b85b4316d6daf28a792f7714cd6eff09e7085721c6351269f3952a0059e68",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Widgets Street",
+          "pid": "10557",
+          "sha256": "9f0e2b17ae150031358d4784589a024a1c584eab4c3db23ccc3bae44a809b88d",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm:kylar-abduction-intro",
+          "title": "Kylar Abduction Intro",
+          "naturalSource": "Widgets Street",
+          "storyStart": "Kylar Abduction Intro",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=10557",
+            "Degrees of Lewdity.html#passage-pid=12726",
+            "static-link:Widgets Street -> Kylar Abduction Intro",
+            "passage-sha256:e80a99d7c577d0ed0e97cb472d6940c33e9941efe4abe24310cc6787f7a3e701"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            },
+            {
+              "code": "runtime-only-dependency",
+              "detail": "This high-risk route depends on mutable captivity, combat, pregnancy, trauma, or quest state.",
+              "nextAction": "Require typed state adapters, rollback coverage, and an explicit release risk decision."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "moderate",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm:kylar-basement",
+          "title": "Kylar Basement",
+          "naturalSource": "School Passout",
+          "storyStart": "Kylar Basement",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=9451",
+            "Degrees of Lewdity.html#passage-pid=12976",
+            "static-link:School Passout -> Kylar Basement",
+            "passage-sha256:081d9c02eb6af9e15fa08bf32c856c326663a1cc7a0801c7142fb1e74c0a9483"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm:manor-kylar-room",
+          "title": "Manor Kylar Room",
+          "naturalSource": "Manor Hall",
+          "storyStart": "Manor Kylar Room",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=13136",
+            "Degrees of Lewdity.html#passage-pid=13142",
+            "static-link:Manor Hall -> Manor Kylar Room",
+            "passage-sha256:2a3d9542e522db68e6a613fc52360ebbb280469575f774399d992680e051cb70"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm:kylar-library",
+          "title": "Kylar Library",
+          "naturalSource": "Library Widgets",
+          "storyStart": "Kylar Library",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=9404",
+            "Degrees of Lewdity.html#passage-pid=13070",
+            "static-link:Library Widgets -> Kylar Library",
+            "passage-sha256:ff337d1a296a68d2b3539607b80913976efd5b8f1d46eb64e35e8ce25274137c"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm:kylar-park",
+          "title": "Kylar Park",
+          "naturalSource": "Park",
+          "storyStart": "Kylar Park",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=4729",
+            "Degrees of Lewdity.html#passage-pid=13073",
+            "static-link:Park -> Kylar Park",
+            "passage-sha256:f4a8511cba10fdaf04934cc3ce6448ef55c71e6eee096f9ecb543ab25728f270"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm:kylar-arcade",
+          "title": "Kylar Arcade",
+          "naturalSource": "Arcade",
+          "storyStart": "Kylar Arcade",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=4769",
+            "Degrees of Lewdity.html#passage-pid=13074",
+            "static-link:Arcade -> Kylar Arcade",
+            "passage-sha256:6d4f009a7da6c3c4bcd95a7cd6e178c3557fe5da2ba451b43d2f7cd4cd9eb818"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm:kylar-courtyard",
+          "title": "Kylar Courtyard",
+          "naturalSource": "School Rear Courtyard",
+          "storyStart": "Kylar Courtyard",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=9435",
+            "Degrees of Lewdity.html#passage-pid=13072",
+            "static-link:School Rear Courtyard -> Kylar Courtyard",
+            "passage-sha256:e6bf4e330f57727b7ff7b168f0f4747a3011f2afd7ca1c7dec2c85f907996b18"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm:kylar-christmas",
+          "title": "Kylar Christmas",
+          "naturalSource": "Sleep",
+          "storyStart": "Kylar Christmas",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=6368",
+            "Degrees of Lewdity.html#passage-pid=12862",
+            "static-link:Sleep -> Kylar Christmas",
+            "passage-sha256:55263e20d18cc52aec7c255721171aaa8218c009def543ef659f5aef5dd6deb1"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm:prison-kylar",
+          "title": "Prison Kylar",
+          "naturalSource": "Prison Block",
+          "storyStart": "Prison Kylar",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=8390",
+            "Degrees of Lewdity.html#passage-pid=8368",
+            "static-link:Prison Block -> Prison Kylar",
+            "passage-sha256:dce5655b4f61911b0e4d0aab39334f3f6d5c1db22480634cb1e6e8d8cd7e7992"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            },
+            {
+              "code": "runtime-only-dependency",
+              "detail": "This high-risk route depends on mutable captivity, combat, pregnancy, trauma, or quest state.",
+              "nextAction": "Require typed state adapters, rollback coverage, and an explicit release risk decision."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm:bedroom-kylar-camera",
+          "title": "Bedroom Kylar Camera",
+          "naturalSource": "Bedroom",
+          "storyStart": "Bedroom Kylar Camera",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=6353",
+            "Degrees of Lewdity.html#passage-pid=6357",
+            "static-link:Bedroom -> Bedroom Kylar Camera",
+            "passage-sha256:7947c43203b0a2988bfabde3f73f6a801792580ea3e1b37f765aedba54813d6e"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        }
+      ],
+      "evidenceQuality": "moderate",
+      "reviewNotes": "Major player-visible starts are partitioned from exact static source edges. Shared widgets, continuations, and choice-result passages are evidence/dependencies, not independent nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:leighton-relationship-and-abuse",
+      "title": "Leighton relationship and abuse",
+      "disposition": "partitioned",
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "title": "Brothel",
+          "pid": "4993",
+          "sha256": "230ef63e353706d2736b135b443e438da8fe6603f186364905a9a868ccdb4178",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Brothel Leighton Sit",
+          "pid": "13227",
+          "sha256": "c89b1a93fd6a3376d96dc97f2e9a55e6a92b714582953bc50e7856690f447bce",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Dance",
+          "pid": "15429",
+          "sha256": "35ee0568b8f8af4f725c05edd564305dea259c92b968c05d9de147d81ee68b86",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Leighton Private",
+          "pid": "13196",
+          "sha256": "a572f3ef2cd193e0793a9eaf83d050c64321368222ef2bb781b52594c2a618fa",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Police Leighton",
+          "pid": "7979",
+          "sha256": "cfd2e59db9b1e29327cb4748f209a3b7b3d55f0927b9f8fbb9c7111153c6aeb8",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Police Station",
+          "pid": "7971",
+          "sha256": "50bcd7e8f6af16cf3119b453ec0ea6a2279b0b89882f0fddfc07631652b1f021",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Pool Leighton Nude Punishment",
+          "pid": "9084",
+          "sha256": "7767a6f97730e88f68f05662318eccdb5d6206708e521c94c0912fa82724d07f",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "School Detention Paddle Cream",
+          "pid": "9144",
+          "sha256": "d1cba154738a5a2bc5878d76d551efd11d06b82fcf52b224f60c552c56de5960",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "School Detention Paddle Cream Leighton",
+          "pid": "9149",
+          "sha256": "171a0371858731910bb59a8a1a04bbe37fa9b952a6bc91f3d0031a35dae81e37",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "School Library",
+          "pid": "9405",
+          "sha256": "9571218cad832a0e3f5294c420b016d99fc91a04b8ab3ea1fbcf8c3932659a11",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Swimming Lesson",
+          "pid": "9085",
+          "sha256": "cf990cc33034bf27144b466b2c236101c992d21b7acae3c7f58e824751bcd2eb",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Sydney Leighton Intervene",
+          "pid": "13878",
+          "sha256": "695aa742b169e5f65a1b32a628affd7dc2d44f87fa5b4a378960be468f7dfe58",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:leighton-relationship-and-abuse:brothel-leighton-sit",
+          "title": "Brothel Leighton Sit",
+          "naturalSource": "Brothel",
+          "storyStart": "Brothel Leighton Sit",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=4993",
+            "Degrees of Lewdity.html#passage-pid=13227",
+            "static-link:Brothel -> Brothel Leighton Sit",
+            "passage-sha256:c89b1a93fd6a3376d96dc97f2e9a55e6a92b714582953bc50e7856690f447bce"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:leighton-relationship-and-abuse:police-leighton",
+          "title": "Police Leighton",
+          "naturalSource": "Police Station",
+          "storyStart": "Police Leighton",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=7971",
+            "Degrees of Lewdity.html#passage-pid=7979",
+            "static-link:Police Station -> Police Leighton",
+            "passage-sha256:cfd2e59db9b1e29327cb4748f209a3b7b3d55f0927b9f8fbb9c7111153c6aeb8"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:leighton-relationship-and-abuse:leighton-private",
+          "title": "Leighton Private",
+          "naturalSource": "Dance",
+          "storyStart": "Leighton Private",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=15429",
+            "Degrees of Lewdity.html#passage-pid=13196",
+            "static-link:Dance -> Leighton Private",
+            "passage-sha256:a572f3ef2cd193e0793a9eaf83d050c64321368222ef2bb781b52594c2a618fa"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:leighton-relationship-and-abuse:school-detention-paddle-cream-leighton",
+          "title": "School Detention Paddle Cream Leighton",
+          "naturalSource": "School Detention Paddle Cream",
+          "storyStart": "School Detention Paddle Cream Leighton",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=9144",
+            "Degrees of Lewdity.html#passage-pid=9149",
+            "static-link:School Detention Paddle Cream -> School Detention Paddle Cream Leighton",
+            "passage-sha256:171a0371858731910bb59a8a1a04bbe37fa9b952a6bc91f3d0031a35dae81e37"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:leighton-relationship-and-abuse:pool-leighton-nude-punishment",
+          "title": "Pool Leighton Nude Punishment",
+          "naturalSource": "Swimming Lesson",
+          "storyStart": "Pool Leighton Nude Punishment",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=9085",
+            "Degrees of Lewdity.html#passage-pid=9084",
+            "static-link:Swimming Lesson -> Pool Leighton Nude Punishment",
+            "passage-sha256:7767a6f97730e88f68f05662318eccdb5d6206708e521c94c0912fa82724d07f"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            },
+            {
+              "code": "runtime-only-dependency",
+              "detail": "This high-risk route depends on mutable captivity, combat, pregnancy, trauma, or quest state.",
+              "nextAction": "Require typed state adapters, rollback coverage, and an explicit release risk decision."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:leighton-relationship-and-abuse:sydney-leighton-intervene",
+          "title": "Sydney Leighton Intervene",
+          "naturalSource": "School Library",
+          "storyStart": "Sydney Leighton Intervene",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=9405",
+            "Degrees of Lewdity.html#passage-pid=13878",
+            "static-link:School Library -> Sydney Leighton Intervene",
+            "passage-sha256:695aa742b169e5f65a1b32a628affd7dc2d44f87fa5b4a378960be468f7dfe58"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        }
+      ],
+      "evidenceQuality": "strong",
+      "reviewNotes": "Major player-visible starts are partitioned from exact static source edges. Shared widgets, continuations, and choice-result passages are evidence/dependencies, not independent nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:robin-core-relationship-and-orphanage",
+      "title": "Robin core relationship and orphanage",
+      "disposition": "partitioned",
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "title": "Home Robin Mansion Address",
+          "pid": "6285",
+          "sha256": "3d6b1e89efe62387ae39ae87ed06af6e3e458fe83a9cdc048acba8108e39ea5f",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Orphanage",
+          "pid": "6398",
+          "sha256": "e62e700a93fde7ddab5cc4236b21bdcdba9a27920db128550433386f8102884a",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Park",
+          "pid": "4729",
+          "sha256": "8c3bd91aea3dc6e02059618ca259637f86e8dd3c706bdc85ae8bb6947cf11ee5",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin CD Socialise",
+          "pid": "13347",
+          "sha256": "9ee79eb057e320ad43a46a931ce1e3538916b7078e4c7cec11f9755a4639bc65",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin Chocolate",
+          "pid": "7538",
+          "sha256": "5d90913177740c4b3f96999ac3f35933672723b0ec8463dd464293ce942c8445",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin Hug Cuddle",
+          "pid": "13570",
+          "sha256": "6934c8c1dfe4d6b79a674f87250d8a85621de44c8ec546e99963a2390aea3054",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin Weekend Gift",
+          "pid": "13680",
+          "sha256": "fa6654670ae83382f99d2571bc71aa6cd041195bbc8865374b754ac95d51f141",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin's Room Entrance",
+          "pid": "13443",
+          "sha256": "cbdc1cbeb959b9419134d53a5af8354e4eee29a33b7a5c95435ed73c237236cf",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Start2",
+          "pid": "4",
+          "sha256": "e6f84b077af0e69326bc3fe5362936e9c9292f0f57f61ce82b42256cebc4e6c0",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Widgets Home",
+          "pid": "6515",
+          "sha256": "5c7e038b89401a204bdda17facfd1a41e3443411250ef81d8711ce3eaeefdb9a",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Widgets Robin",
+          "pid": "13816",
+          "sha256": "8b35b718e4a8c55ae52c035ec0913e25eb3975109fa942a802142474f613d511",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:robin-core-relationship-and-orphanage:robin-s-room-entrance",
+          "title": "Robin's Room Entrance",
+          "naturalSource": "Start2",
+          "storyStart": "Robin's Room Entrance",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=4",
+            "Degrees of Lewdity.html#passage-pid=13443",
+            "static-link:Start2 -> Robin's Room Entrance",
+            "passage-sha256:cbdc1cbeb959b9419134d53a5af8354e4eee29a33b7a5c95435ed73c237236cf"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-core-relationship-and-orphanage:robin-cd-socialise",
+          "title": "Robin CD Socialise",
+          "naturalSource": "Orphanage",
+          "storyStart": "Robin CD Socialise",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=6398",
+            "Degrees of Lewdity.html#passage-pid=13347",
+            "static-link:Orphanage -> Robin CD Socialise",
+            "passage-sha256:9ee79eb057e320ad43a46a931ce1e3538916b7078e4c7cec11f9755a4639bc65"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-core-relationship-and-orphanage:robin-chocolate",
+          "title": "Robin Chocolate",
+          "naturalSource": "Park",
+          "storyStart": "Robin Chocolate",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=4729",
+            "Degrees of Lewdity.html#passage-pid=7538",
+            "static-link:Park -> Robin Chocolate",
+            "passage-sha256:5d90913177740c4b3f96999ac3f35933672723b0ec8463dd464293ce942c8445"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin:hug-cuddle",
+          "title": "Robin Hug Cuddle",
+          "naturalSource": "Widgets Robin",
+          "storyStart": "Robin Hug Cuddle",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=13816",
+            "Degrees of Lewdity.html#passage-pid=13570",
+            "static-link:Widgets Robin -> Robin Hug Cuddle",
+            "passage-sha256:6934c8c1dfe4d6b79a674f87250d8a85621de44c8ec546e99963a2390aea3054"
+          ],
+          "blockers": [
+            {
+              "code": "runtime-only-dependency",
+              "detail": "The source adapter exists, but real-host rendering and rollback verification are intentionally deferred.",
+              "nextAction": "Run the agreed post-development host verification before promoting this node to verified."
+            }
+          ],
+          "adaptationStatus": "source-adapted",
+          "evidenceQuality": "moderate",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-core-relationship-and-orphanage:robin-weekend-gift",
+          "title": "Robin Weekend Gift",
+          "naturalSource": "Widgets Home",
+          "storyStart": "Robin Weekend Gift",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=6515",
+            "Degrees of Lewdity.html#passage-pid=13680",
+            "static-link:Widgets Home -> Robin Weekend Gift",
+            "passage-sha256:fa6654670ae83382f99d2571bc71aa6cd041195bbc8865374b754ac95d51f141"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "moderate",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-core-relationship-and-orphanage:home-robin-mansion-address",
+          "title": "Home Robin Mansion Address",
+          "naturalSource": "Orphanage",
+          "storyStart": "Home Robin Mansion Address",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=6398",
+            "Degrees of Lewdity.html#passage-pid=6285",
+            "static-link:Orphanage -> Home Robin Mansion Address",
+            "passage-sha256:3d6b1e89efe62387ae39ae87ed06af6e3e458fe83a9cdc048acba8108e39ea5f"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        }
+      ],
+      "evidenceQuality": "moderate",
+      "reviewNotes": "Major player-visible starts are partitioned from exact static source edges. Shared widgets, continuations, and choice-result passages are evidence/dependencies, not independent nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:robin-school-study-and-projects",
+      "title": "Robin school, study and projects",
+      "disposition": "partitioned",
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "title": "Canteen",
+          "pid": "8712",
+          "sha256": "1e75e12e8341243550d982acc06dd6eabf1b3c81d10688b135a002d79853fd8c",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Canteen Lunch Robin",
+          "pid": "13541",
+          "sha256": "5d931cd0b386c92f3967dce6b603caf1d391ee45678c626417be3852c4fa1b2d",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "History Classroom",
+          "pid": "8861",
+          "sha256": "e8b6786a7ff3ccc9faafa428fd9ea8ba72170579c845b9b4c576a77b9c635756",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "History Robin New",
+          "pid": "8871",
+          "sha256": "59fa04da173a6f091af47d9c2c932280c5359f9ad4bc311ff680db21403e56a1",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Maths Project Robin",
+          "pid": "9537",
+          "sha256": "b5f61fe453eebe696d38c19463d2d5a519623046e0bb62a9619f9b72c0cebe3d",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Maths Project Stim",
+          "pid": "9536",
+          "sha256": "1a8cf17ed95827fdf7515973f74bf2df44ac3fd72900c94697b55ab6650f067b",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin After Class",
+          "pid": "13612",
+          "sha256": "aef1b652da18258537ce04dc8f38344dcc9bf5d4d0ebe6542665cb2758b18178",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "School Infirmary Robin Accept",
+          "pid": "9360",
+          "sha256": "4e9e8f626f1deec2222e467ac5185244d760e0e0e3eac8099179f72dad01bc9e",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "School Infirmary Wakeup",
+          "pid": "9355",
+          "sha256": "59aa8ccb0b543fc79b6d9ec88ba8249666db19fede80adefecad5fe7f05e74dc",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Widgets School",
+          "pid": "9766",
+          "sha256": "fd0bc9176e02b5e5b56e4f3cdb6030e6b549a238d6bfed375478ec48adef1c52",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:robin-school-study-and-projects:robin-after-class",
+          "title": "Robin After Class",
+          "naturalSource": "Widgets School",
+          "storyStart": "Robin After Class",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=9766",
+            "Degrees of Lewdity.html#passage-pid=13612",
+            "static-link:Widgets School -> Robin After Class",
+            "passage-sha256:aef1b652da18258537ce04dc8f38344dcc9bf5d4d0ebe6542665cb2758b18178"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "moderate",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-school-study-and-projects:history-robin-new",
+          "title": "History Robin New",
+          "naturalSource": "History Classroom",
+          "storyStart": "History Robin New",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=8861",
+            "Degrees of Lewdity.html#passage-pid=8871",
+            "static-link:History Classroom -> History Robin New",
+            "passage-sha256:59fa04da173a6f091af47d9c2c932280c5359f9ad4bc311ff680db21403e56a1"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-school-study-and-projects:maths-project-robin",
+          "title": "Maths Project Robin",
+          "naturalSource": "Maths Project Stim",
+          "storyStart": "Maths Project Robin",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=9536",
+            "Degrees of Lewdity.html#passage-pid=9537",
+            "static-link:Maths Project Stim -> Maths Project Robin",
+            "passage-sha256:b5f61fe453eebe696d38c19463d2d5a519623046e0bb62a9619f9b72c0cebe3d"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-school-study-and-projects:canteen-lunch-robin",
+          "title": "Canteen Lunch Robin",
+          "naturalSource": "Canteen",
+          "storyStart": "Canteen Lunch Robin",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=8712",
+            "Degrees of Lewdity.html#passage-pid=13541",
+            "static-link:Canteen -> Canteen Lunch Robin",
+            "passage-sha256:5d931cd0b386c92f3967dce6b603caf1d391ee45678c626417be3852c4fa1b2d"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-school-study-and-projects:school-infirmary-robin-accept",
+          "title": "School Infirmary Robin Accept",
+          "naturalSource": "School Infirmary Wakeup",
+          "storyStart": "School Infirmary Robin Accept",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=9355",
+            "Degrees of Lewdity.html#passage-pid=9360",
+            "static-link:School Infirmary Wakeup -> School Infirmary Robin Accept",
+            "passage-sha256:4e9e8f626f1deec2222e467ac5185244d760e0e0e3eac8099179f72dad01bc9e"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        }
+      ],
+      "evidenceQuality": "moderate",
+      "reviewNotes": "Major player-visible starts are partitioned from exact static source edges. Shared widgets, continuations, and choice-result passages are evidence/dependencies, not independent nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:robin-walks-lemonade-and-local-outings",
+      "title": "Robin walks, lemonade and local outings",
+      "disposition": "partitioned",
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "title": "Beach",
+          "pid": "4868",
+          "sha256": "de7bca5ed7dfc338650f3dfff87b5c5acba0333ad0cc3e88bf625f5f48819512",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Garden",
+          "pid": "6297",
+          "sha256": "dad103e7072df9715629e3a64982694b5fbb150b6811d9f921ffb73fda017a60",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Garden Flowers",
+          "pid": "6307",
+          "sha256": "14847f79e4ee4ea220f6879f110464bc5ea2a96d8e2b3b21363fe988bdaf032b",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Garden Robin Help",
+          "pid": "6323",
+          "sha256": "4448a2d02a7f0c9f39cf00cc343ef609591c35f878127713b11306540b03941e",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Oxford Street",
+          "pid": "10548",
+          "sha256": "b3cf3e8a3b17e228e76368034753b16a917cafe2c2efdaf79cecd80cac4611c5",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin Bird Visit",
+          "pid": "13683",
+          "sha256": "392b088746743b8a288f8b0c95cb5b1afc85d52f1ae05f0ed7c8709c5831e17d",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin Walk Home",
+          "pid": "13502",
+          "sha256": "3b759abbb01a34d461d2261f100dbcf84353e4e6486215a695f6a12363e22640",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin Walk School",
+          "pid": "13500",
+          "sha256": "4c42332a8674f27f037fd4efb026514bb6dc2a8d47ef700b75f235566279108f",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin's Lemonade",
+          "pid": "13422",
+          "sha256": "2331cd133a2fa5e46835ed1ba2f9e484e36de114b2bb0bf916037996085d7d4e",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "SV Tutorial",
+          "pid": "175",
+          "sha256": "e805aa41267975bc11b00d881feb47c16d9c77c1c22f6ec1c91a56daf3dc920d",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:robin-walks-lemonade-and-local-outings:robin-s-lemonade",
+          "title": "Robin's Lemonade",
+          "naturalSource": "Beach",
+          "storyStart": "Robin's Lemonade",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=4868",
+            "Degrees of Lewdity.html#passage-pid=13422",
+            "static-link:Beach -> Robin's Lemonade",
+            "passage-sha256:2331cd133a2fa5e46835ed1ba2f9e484e36de114b2bb0bf916037996085d7d4e"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-walks-lemonade-and-local-outings:robin-walk-school",
+          "title": "Robin Walk School",
+          "naturalSource": "SV Tutorial",
+          "storyStart": "Robin Walk School",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=175",
+            "Degrees of Lewdity.html#passage-pid=13500",
+            "static-link:SV Tutorial -> Robin Walk School",
+            "passage-sha256:4c42332a8674f27f037fd4efb026514bb6dc2a8d47ef700b75f235566279108f"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-walks-lemonade-and-local-outings:robin-walk-home",
+          "title": "Robin Walk Home",
+          "naturalSource": "Oxford Street",
+          "storyStart": "Robin Walk Home",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=10548",
+            "Degrees of Lewdity.html#passage-pid=13502",
+            "static-link:Oxford Street -> Robin Walk Home",
+            "passage-sha256:3b759abbb01a34d461d2261f100dbcf84353e4e6486215a695f6a12363e22640"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-walks-lemonade-and-local-outings:robin-bird-visit",
+          "title": "Robin Bird Visit",
+          "naturalSource": "Garden",
+          "storyStart": "Robin Bird Visit",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=6297",
+            "Degrees of Lewdity.html#passage-pid=13683",
+            "static-link:Garden -> Robin Bird Visit",
+            "passage-sha256:392b088746743b8a288f8b0c95cb5b1afc85d52f1ae05f0ed7c8709c5831e17d"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-walks-lemonade-and-local-outings:garden-robin-help",
+          "title": "Garden Robin Help",
+          "naturalSource": "Garden Flowers",
+          "storyStart": "Garden Robin Help",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=6307",
+            "Degrees of Lewdity.html#passage-pid=6323",
+            "static-link:Garden Flowers -> Garden Robin Help",
+            "passage-sha256:4448a2d02a7f0c9f39cf00cc343ef609591c35f878127713b11306540b03941e"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        }
+      ],
+      "evidenceQuality": "strong",
+      "reviewNotes": "Major player-visible starts are partitioned from exact static source edges. Shared widgets, continuations, and choice-result passages are evidence/dependencies, not independent nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:robin-forest-lake-and-hunting-encounters",
+      "title": "Robin forest, lake and hunting encounters",
+      "disposition": "partitioned",
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "title": "Eden Robin Caged Caught",
+          "pid": "939",
+          "sha256": "9f80181fc8f6b7f2c48efa348f7c25864202616759e168f100c414a5749f7646",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Forest Christmas Robin",
+          "pid": "1714",
+          "sha256": "3a01afdb58989b3c4c18cc7cfcb3c45c2e5f001af84e705afbabd0cdab8eaa9a",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Forest Shop Entrance",
+          "pid": "1659",
+          "sha256": "ca57b4b01c38d10438c66e45e51b69ae117ca3a7e01297a255d3e7c40a6d980a",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin Forest Costume Intro",
+          "pid": "13763",
+          "sha256": "80ddc21a63753f12908d647afef6a2606d0cb513a73af43e3840a0e4da069e25",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin Forest Crash Taken",
+          "pid": "13777",
+          "sha256": "04337a96c31e51c819cbcebc29551099e8fb5c93160d5928e5516f852087dd52",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin Forest Shop Home",
+          "pid": "13762",
+          "sha256": "d23ca48a19d0879140ff359bd4870cd76d193ae8476e71f97d6741879c6114a3",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:robin-forest-lake-and-hunting-encounters:forest-christmas-robin",
+          "title": "Forest Christmas Robin",
+          "naturalSource": "Forest Shop Entrance",
+          "storyStart": "Forest Christmas Robin",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=1659",
+            "Degrees of Lewdity.html#passage-pid=1714",
+            "static-link:Forest Shop Entrance -> Forest Christmas Robin",
+            "passage-sha256:3a01afdb58989b3c4c18cc7cfcb3c45c2e5f001af84e705afbabd0cdab8eaa9a"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-forest-lake-and-hunting-encounters:robin-forest-costume-intro",
+          "title": "Robin Forest Costume Intro",
+          "naturalSource": "Forest Shop Entrance",
+          "storyStart": "Robin Forest Costume Intro",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=1659",
+            "Degrees of Lewdity.html#passage-pid=13763",
+            "static-link:Forest Shop Entrance -> Robin Forest Costume Intro",
+            "passage-sha256:80ddc21a63753f12908d647afef6a2606d0cb513a73af43e3840a0e4da069e25"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-forest-lake-and-hunting-encounters:robin-forest-shop-home",
+          "title": "Robin Forest Shop Home",
+          "naturalSource": "Forest Shop Entrance",
+          "storyStart": "Robin Forest Shop Home",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=1659",
+            "Degrees of Lewdity.html#passage-pid=13762",
+            "static-link:Forest Shop Entrance -> Robin Forest Shop Home",
+            "passage-sha256:d23ca48a19d0879140ff359bd4870cd76d193ae8476e71f97d6741879c6114a3"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-forest-lake-and-hunting-encounters:eden-robin-caged-caught",
+          "title": "Eden Robin Caged Caught",
+          "naturalSource": "Robin Forest Crash Taken",
+          "storyStart": "Eden Robin Caged Caught",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=13777",
+            "Degrees of Lewdity.html#passage-pid=939",
+            "static-link:Robin Forest Crash Taken -> Eden Robin Caged Caught",
+            "passage-sha256:9f80181fc8f6b7f2c48efa348f7c25864202616759e168f100c414a5749f7646"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        }
+      ],
+      "evidenceQuality": "strong",
+      "reviewNotes": "Major player-visible starts are partitioned from exact static source edges. Shared widgets, continuations, and choice-result passages are evidence/dependencies, not independent nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:robin-amusement-park-and-cinema",
+      "title": "Robin amusement park and cinema",
+      "disposition": "partitioned",
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "title": "Robin Amusements",
+          "pid": "13778",
+          "sha256": "42916e9f5caab22b0ee5d27713de196dc9391d1218055e7edcb83ca1cf1a093d",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin Walk",
+          "pid": "13693",
+          "sha256": "1e9262e2e0350893e021c5b3481ff425449721998866f219986f94670425f67c",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin Walk Cinema",
+          "pid": "13694",
+          "sha256": "df294a3f3641d01cca4e5f7f4bda1e808f34d07fbf4d897b82b5d55e53fc517e",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:robin-amusement-park-and-cinema:robin-amusements",
+          "title": "Robin Amusements",
+          "naturalSource": "Robin Walk",
+          "storyStart": "Robin Amusements",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=13693",
+            "Degrees of Lewdity.html#passage-pid=13778",
+            "static-link:Robin Walk -> Robin Amusements",
+            "passage-sha256:42916e9f5caab22b0ee5d27713de196dc9391d1218055e7edcb83ca1cf1a093d"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-amusement-park-and-cinema:robin-walk-cinema",
+          "title": "Robin Walk Cinema",
+          "naturalSource": "Robin Walk",
+          "storyStart": "Robin Walk Cinema",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=13693",
+            "Degrees of Lewdity.html#passage-pid=13694",
+            "static-link:Robin Walk -> Robin Walk Cinema",
+            "passage-sha256:df294a3f3641d01cca4e5f7f4bda1e808f34d07fbf4d897b82b5d55e53fc517e"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        }
+      ],
+      "evidenceQuality": "strong",
+      "reviewNotes": "Major player-visible starts are partitioned from exact static source edges. Shared widgets, continuations, and choice-result passages are evidence/dependencies, not independent nodes."
+    }
+  ],
+  "summary": {
+    "assignedSeries": 10,
+    "partitionedSeries": 10,
+    "excludedSeries": 0,
+    "candidateNodes": 63,
+    "conditionPlannedNodes": 0,
+    "sourceAdaptedNodes": 1,
+    "totalNodes": 64,
+    "sourceEvidenceRecords": 119,
+    "verifiedNodes": 0,
+    "unresolvedSeries": 0,
+    "nodesWithBlockers": 64
+  }
+}

@@ -31,11 +31,13 @@ class StorySeriesBatchTest(unittest.TestCase):
         self.assertTrue(any("lacks boundaryEvidence" in error for error in validate_batches(CATALOG, batches)))
 
     def test_cataloged_series_cannot_be_claimed_partitioned(self):
-        batches = build_batches(CATALOG)
+        catalog = copy.deepcopy(CATALOG)
+        catalog["series"][0]["status"] = "cataloged"
+        batches = build_batches(catalog)
         item = batches["batches"][0]["series"][0]
         item["partitionStatus"] = "partitioned"
         item["boundaryEvidence"] = "reviewer evidence placeholder"
-        self.assertTrue(any("catalogStatus must be partitioned" in error for error in validate_batches(CATALOG, batches)))
+        self.assertTrue(any("catalogStatus must be partitioned" in error for error in validate_batches(catalog, batches)))
 
 
 if __name__ == "__main__":

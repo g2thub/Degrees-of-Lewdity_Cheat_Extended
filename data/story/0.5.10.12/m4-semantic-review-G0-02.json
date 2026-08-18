@@ -1,0 +1,1439 @@
+{
+  "schemaVersion": 1,
+  "batchIds": [
+    "G0-02"
+  ],
+  "reviewStatus": "semantic-review-complete-with-node-blockers",
+  "host": {
+    "file": "Degrees of Lewdity.html",
+    "sha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a",
+    "version": "0.5.10.12"
+  },
+  "reviewedAt": "2026-08-18",
+  "reviewedBy": "m4-batches-01-03",
+  "series": [
+    {
+      "seriesKey": "dol-0.5.10.12:robin-bath-bedroom-and-intimacy",
+      "title": "Robin bath, bedroom and intimacy",
+      "disposition": "partitioned",
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "title": "Bath",
+          "pid": "6377",
+          "sha256": "4c9fb5cbff3b54c45d52c6ed3bd600d8134581deaf5eb0408f9d4bb49906e356",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Bath Robin Join",
+          "pid": "13675",
+          "sha256": "cd4d5b115d70ac94eab83120732ad1b0fedbe001e769fae735930f6f0d8293cb",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Bed Robin Sex",
+          "pid": "13558",
+          "sha256": "983824fce95424727e05219a8f29f8bdc1d942e9315bffc865d221e690ad9946",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin Bath",
+          "pid": "13662",
+          "sha256": "406b90e0f1f72fc749cdf4b052eeeee1721cf018c91755690b48acd8b7908919",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin Bed Dominant",
+          "pid": "13592",
+          "sha256": "605c3c0a02cb19061d8b73cdc0d05e40bd92e85d7c5741b1c3e3b220ff362956",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Sleep",
+          "pid": "6368",
+          "sha256": "5c6b85b4316d6daf28a792f7714cd6eff09e7085721c6351269f3952a0059e68",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Widgets Home",
+          "pid": "6515",
+          "sha256": "5c7e038b89401a204bdda17facfd1a41e3443411250ef81d8711ce3eaeefdb9a",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:robin-bath-bedroom-and-intimacy:robin-bath",
+          "title": "Robin Bath",
+          "naturalSource": "Widgets Home",
+          "storyStart": "Robin Bath",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=6515",
+            "Degrees of Lewdity.html#passage-pid=13662",
+            "static-link:Widgets Home -> Robin Bath",
+            "passage-sha256:406b90e0f1f72fc749cdf4b052eeeee1721cf018c91755690b48acd8b7908919"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "moderate",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-bath-bedroom-and-intimacy:bath-robin-join",
+          "title": "Bath Robin Join",
+          "naturalSource": "Bath",
+          "storyStart": "Bath Robin Join",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=6377",
+            "Degrees of Lewdity.html#passage-pid=13675",
+            "static-link:Bath -> Bath Robin Join",
+            "passage-sha256:cd4d5b115d70ac94eab83120732ad1b0fedbe001e769fae735930f6f0d8293cb"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-bath-bedroom-and-intimacy:bed-robin-sex",
+          "title": "Bed Robin Sex",
+          "naturalSource": "Sleep",
+          "storyStart": "Bed Robin Sex",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=6368",
+            "Degrees of Lewdity.html#passage-pid=13558",
+            "static-link:Sleep -> Bed Robin Sex",
+            "passage-sha256:983824fce95424727e05219a8f29f8bdc1d942e9315bffc865d221e690ad9946"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-bath-bedroom-and-intimacy:robin-bed-dominant",
+          "title": "Robin Bed Dominant",
+          "naturalSource": "Sleep",
+          "storyStart": "Robin Bed Dominant",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=6368",
+            "Degrees of Lewdity.html#passage-pid=13592",
+            "static-link:Sleep -> Robin Bed Dominant",
+            "passage-sha256:605c3c0a02cb19061d8b73cdc0d05e40bd92e85d7c5741b1c3e3b220ff362956"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        }
+      ],
+      "evidenceQuality": "moderate",
+      "reviewNotes": "Major player-visible starts are partitioned from exact static source edges. Shared widgets, continuations, and choice-result passages are evidence/dependencies, not independent nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:robin-trauma-pillory-dungeon-and-rescue",
+      "title": "Robin trauma, pillory, dungeon and rescue",
+      "disposition": "partitioned",
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "title": "Bedroom",
+          "pid": "6353",
+          "sha256": "9bfa2b718131a687aa3873eac096bc93d7432b61a1b7b315e7ec2f89d962ba22",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Cliff Street",
+          "pid": "10094",
+          "sha256": "4329e05450c3b25a5830a3fc7fa2489ba2bf412f6c440ab09fdd7bd98c366fd1",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin Pillory Failure",
+          "pid": "13632",
+          "sha256": "084fbc9b28f40dc4edec3854e3ef9a4b03e5882becd0c6cfb26bd28b71aadbf0",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin Pillory Watch",
+          "pid": "13631",
+          "sha256": "3500b389702668256abec4083ab4d2b08905725d2dfc3d942abcd81aa9bd34d0",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin Trauma Visit",
+          "pid": "13604",
+          "sha256": "b28c8b76e9de292b6a8887415a5b418811a5c2aa11172b79791bb007ce4a23eb",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Underground Cell Robin Talk",
+          "pid": "15121",
+          "sha256": "c617a5993ffc36d96048661cff27a747fbe43f8cfb8d3a8a5a168c89fdc5a1f1",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Underground Cell Sneak",
+          "pid": "15116",
+          "sha256": "4b20fe50ec4d4cbea5c382c9fafb225900d2d3e1341847db6a70fa04c7b10256",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Underground Lake",
+          "pid": "15118",
+          "sha256": "37075ca831c0638cf1dd4101086ca24ffde8b1de5663998a82280f5f8f635fee",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Underground Robin Escape Orphanage",
+          "pid": "15155",
+          "sha256": "92b1deb5b898f85f56ff712a0f10f22f2f926e35748fbb05e55a10531f3ab382",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Underground Robin Escape Swim",
+          "pid": "15153",
+          "sha256": "4539044ccb10774b9ddfc88215eed0bcc0887ff09fab7cfcb4a16383bd1020ee",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Widgets Underground",
+          "pid": "15157",
+          "sha256": "745003faed21ebbb1b1626b3c206709f64d4c6f34dc3962facabc1ed2ae49a52",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:robin-trauma-pillory-dungeon-and-rescue:robin-trauma-visit",
+          "title": "Robin Trauma Visit",
+          "naturalSource": "Bedroom",
+          "storyStart": "Robin Trauma Visit",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=6353",
+            "Degrees of Lewdity.html#passage-pid=13604",
+            "static-link:Bedroom -> Robin Trauma Visit",
+            "passage-sha256:b28c8b76e9de292b6a8887415a5b418811a5c2aa11172b79791bb007ce4a23eb"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-trauma-pillory-dungeon-and-rescue:robin-pillory-failure",
+          "title": "Robin Pillory Failure",
+          "naturalSource": "Cliff Street",
+          "storyStart": "Robin Pillory Failure",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=10094",
+            "Degrees of Lewdity.html#passage-pid=13632",
+            "static-link:Cliff Street -> Robin Pillory Failure",
+            "passage-sha256:084fbc9b28f40dc4edec3854e3ef9a4b03e5882becd0c6cfb26bd28b71aadbf0"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            },
+            {
+              "code": "runtime-only-dependency",
+              "detail": "This high-risk route depends on mutable captivity, combat, pregnancy, trauma, or quest state.",
+              "nextAction": "Require typed state adapters, rollback coverage, and an explicit release risk decision."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-trauma-pillory-dungeon-and-rescue:robin-pillory-watch",
+          "title": "Robin Pillory Watch",
+          "naturalSource": "Cliff Street",
+          "storyStart": "Robin Pillory Watch",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=10094",
+            "Degrees of Lewdity.html#passage-pid=13631",
+            "static-link:Cliff Street -> Robin Pillory Watch",
+            "passage-sha256:3500b389702668256abec4083ab4d2b08905725d2dfc3d942abcd81aa9bd34d0"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            },
+            {
+              "code": "runtime-only-dependency",
+              "detail": "This high-risk route depends on mutable captivity, combat, pregnancy, trauma, or quest state.",
+              "nextAction": "Require typed state adapters, rollback coverage, and an explicit release risk decision."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-trauma-pillory-dungeon-and-rescue:underground-cell-robin-talk",
+          "title": "Underground Cell Robin Talk",
+          "naturalSource": "Widgets Underground",
+          "storyStart": "Underground Cell Robin Talk",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=15157",
+            "Degrees of Lewdity.html#passage-pid=15121",
+            "static-link:Widgets Underground -> Underground Cell Robin Talk",
+            "passage-sha256:c617a5993ffc36d96048661cff27a747fbe43f8cfb8d3a8a5a168c89fdc5a1f1"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            },
+            {
+              "code": "runtime-only-dependency",
+              "detail": "This high-risk route depends on mutable captivity, combat, pregnancy, trauma, or quest state.",
+              "nextAction": "Require typed state adapters, rollback coverage, and an explicit release risk decision."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "moderate",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-trauma-pillory-dungeon-and-rescue:underground-robin-escape-orphanage",
+          "title": "Underground Robin Escape Orphanage",
+          "naturalSource": "Underground Cell Sneak",
+          "storyStart": "Underground Robin Escape Orphanage",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=15116",
+            "Degrees of Lewdity.html#passage-pid=15155",
+            "static-link:Underground Cell Sneak -> Underground Robin Escape Orphanage",
+            "passage-sha256:92b1deb5b898f85f56ff712a0f10f22f2f926e35748fbb05e55a10531f3ab382"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            },
+            {
+              "code": "runtime-only-dependency",
+              "detail": "This high-risk route depends on mutable captivity, combat, pregnancy, trauma, or quest state.",
+              "nextAction": "Require typed state adapters, rollback coverage, and an explicit release risk decision."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-trauma-pillory-dungeon-and-rescue:underground-robin-escape-swim",
+          "title": "Underground Robin Escape Swim",
+          "naturalSource": "Underground Lake",
+          "storyStart": "Underground Robin Escape Swim",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=15118",
+            "Degrees of Lewdity.html#passage-pid=15153",
+            "static-link:Underground Lake -> Underground Robin Escape Swim",
+            "passage-sha256:4539044ccb10774b9ddfc88215eed0bcc0887ff09fab7cfcb4a16383bd1020ee"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            },
+            {
+              "code": "runtime-only-dependency",
+              "detail": "This high-risk route depends on mutable captivity, combat, pregnancy, trauma, or quest state.",
+              "nextAction": "Require typed state adapters, rollback coverage, and an explicit release risk decision."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        }
+      ],
+      "evidenceQuality": "moderate",
+      "reviewNotes": "Major player-visible starts are partitioned from exact static source edges. Shared widgets, continuations, and choice-result passages are evidence/dependencies, not independent nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:robin-pregnancy-and-child-related-scenes",
+      "title": "Robin pregnancy and child-related scenes",
+      "disposition": "partitioned",
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "title": "Robin Pregnancy Accident",
+          "pid": "13678",
+          "sha256": "8ccb07266657cb95b6b323ff87e4dc677089a0ae9e959f74921bf154ef0c3111",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin Pregnancy Purpose",
+          "pid": "13677",
+          "sha256": "6a5784a79410db05b3758ca766ffd97b7792675707667ed08bd927cae13c3b8a",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Robin Pregnancy Raped",
+          "pid": "13679",
+          "sha256": "dfc1bbdde7a6bc7f03968338b57ed3f39ed507207b439121f6c2b547267330a1",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Widgets Robin",
+          "pid": "13816",
+          "sha256": "8b35b718e4a8c55ae52c035ec0913e25eb3975109fa942a802142474f613d511",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:robin-pregnancy-and-child-related-scenes:robin-pregnancy-purpose",
+          "title": "Robin Pregnancy Purpose",
+          "naturalSource": "Widgets Robin",
+          "storyStart": "Robin Pregnancy Purpose",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=13816",
+            "Degrees of Lewdity.html#passage-pid=13677",
+            "static-link:Widgets Robin -> Robin Pregnancy Purpose",
+            "passage-sha256:6a5784a79410db05b3758ca766ffd97b7792675707667ed08bd927cae13c3b8a"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "moderate",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-pregnancy-and-child-related-scenes:robin-pregnancy-accident",
+          "title": "Robin Pregnancy Accident",
+          "naturalSource": "Widgets Robin",
+          "storyStart": "Robin Pregnancy Accident",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=13816",
+            "Degrees of Lewdity.html#passage-pid=13678",
+            "static-link:Widgets Robin -> Robin Pregnancy Accident",
+            "passage-sha256:8ccb07266657cb95b6b323ff87e4dc677089a0ae9e959f74921bf154ef0c3111"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "moderate",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:robin-pregnancy-and-child-related-scenes:robin-pregnancy-raped",
+          "title": "Robin Pregnancy Raped",
+          "naturalSource": "Widgets Robin",
+          "storyStart": "Robin Pregnancy Raped",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=13816",
+            "Degrees of Lewdity.html#passage-pid=13679",
+            "static-link:Widgets Robin -> Robin Pregnancy Raped",
+            "passage-sha256:dfc1bbdde7a6bc7f03968338b57ed3f39ed507207b439121f6c2b547267330a1"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            },
+            {
+              "code": "runtime-only-dependency",
+              "detail": "This high-risk route depends on mutable captivity, combat, pregnancy, trauma, or quest state.",
+              "nextAction": "Require typed state adapters, rollback coverage, and an explicit release risk decision."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "moderate",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        }
+      ],
+      "evidenceQuality": "moderate",
+      "reviewNotes": "Major player-visible starts are partitioned from exact static source edges. Shared widgets, continuations, and choice-result passages are evidence/dependencies, not independent nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:sam-relationship-and-park-scenes",
+      "title": "Sam relationship and park scenes",
+      "disposition": "partitioned",
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "title": "Chef Opening 11",
+          "pid": "5251",
+          "sha256": "e779a930dcf84ce1fed9755a6f84c08bbe37f4b0a8207e114771faf2a916e82a",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Chef Opening Sam",
+          "pid": "5255",
+          "sha256": "7f5f5f337ba96fcb0502d342189249019cb877f9680a1b4deba65a1604f52071",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Park",
+          "pid": "4729",
+          "sha256": "8c3bd91aea3dc6e02059618ca259637f86e8dd3c706bdc85ae8bb6947cf11ee5",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Sam Park",
+          "pid": "13819",
+          "sha256": "f2dc590f4147bd102491c8f87cd28a7cd7073ac6cb54bf6c009327c29f7ab8dc",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Sam Park Intro",
+          "pid": "13817",
+          "sha256": "f857268ac7eb896215fff7c301d2172359eeeebf5483a1df4511fe8ff81e7101",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:sam-relationship-and-park-scenes:sam-park-intro",
+          "title": "Sam Park Intro",
+          "naturalSource": "Park",
+          "storyStart": "Sam Park Intro",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=4729",
+            "Degrees of Lewdity.html#passage-pid=13817",
+            "static-link:Park -> Sam Park Intro",
+            "passage-sha256:f857268ac7eb896215fff7c301d2172359eeeebf5483a1df4511fe8ff81e7101"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:sam-relationship-and-park-scenes:sam-park",
+          "title": "Sam Park",
+          "naturalSource": "Park",
+          "storyStart": "Sam Park",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=4729",
+            "Degrees of Lewdity.html#passage-pid=13819",
+            "static-link:Park -> Sam Park",
+            "passage-sha256:f2dc590f4147bd102491c8f87cd28a7cd7073ac6cb54bf6c009327c29f7ab8dc"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:sam-relationship-and-park-scenes:chef-opening-sam",
+          "title": "Chef Opening Sam",
+          "naturalSource": "Chef Opening 11",
+          "storyStart": "Chef Opening Sam",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=5251",
+            "Degrees of Lewdity.html#passage-pid=5255",
+            "static-link:Chef Opening 11 -> Chef Opening Sam",
+            "passage-sha256:7f5f5f337ba96fcb0502d342189249019cb877f9680a1b4deba65a1604f52071"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        }
+      ],
+      "evidenceQuality": "strong",
+      "reviewNotes": "Major player-visible starts are partitioned from exact static source edges. Shared widgets, continuations, and choice-result passages are evidence/dependencies, not independent nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:sydney-adult-shop-relationship",
+      "title": "Sydney adult-shop relationship",
+      "disposition": "partitioned",
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "title": "Adult Shop",
+          "pid": "4405",
+          "sha256": "55dece486ec0de92c8f32c18aa4458a9ee202c012c92f1c591f9528e16da7cc4",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Adult Shop Approach Sydney",
+          "pid": "4410",
+          "sha256": "45714cacd7855645d48f1944f5cbee6a2329222a31c833061d76de2e66b1e60c",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Adult Shop Event Widgets",
+          "pid": "4417",
+          "sha256": "54afedd2e4cbed8d8c35b17d5f502385147a1b5255ef7bf893bd13c23e3fd79c",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Sydney Backroom Intro",
+          "pid": "4422",
+          "sha256": "d47ebd4d104070fd076117212ba65e5d211f0badfe62cf28cf53414f56ec3239",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Sydney Ride Home",
+          "pid": "13923",
+          "sha256": "d498205bb73d9375909cf05a558d4a210c6094c145b447b6cb9d739a4fa2f63d",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:sydney-adult-shop-relationship:adult-shop-approach-sydney",
+          "title": "Adult Shop Approach Sydney",
+          "naturalSource": "Adult Shop",
+          "storyStart": "Adult Shop Approach Sydney",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=4405",
+            "Degrees of Lewdity.html#passage-pid=4410",
+            "static-link:Adult Shop -> Adult Shop Approach Sydney",
+            "passage-sha256:45714cacd7855645d48f1944f5cbee6a2329222a31c833061d76de2e66b1e60c"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:sydney-adult-shop-relationship:sydney-backroom-intro",
+          "title": "Sydney Backroom Intro",
+          "naturalSource": "Adult Shop Event Widgets",
+          "storyStart": "Sydney Backroom Intro",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=4417",
+            "Degrees of Lewdity.html#passage-pid=4422",
+            "static-link:Adult Shop Event Widgets -> Sydney Backroom Intro",
+            "passage-sha256:d47ebd4d104070fd076117212ba65e5d211f0badfe62cf28cf53414f56ec3239"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:sydney-adult-shop-relationship:sydney-ride-home",
+          "title": "Sydney Ride Home",
+          "naturalSource": "Adult Shop",
+          "storyStart": "Sydney Ride Home",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=4405",
+            "Degrees of Lewdity.html#passage-pid=13923",
+            "static-link:Adult Shop -> Sydney Ride Home",
+            "passage-sha256:d498205bb73d9375909cf05a558d4a210c6094c145b447b6cb9d739a4fa2f63d"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        }
+      ],
+      "evidenceQuality": "strong",
+      "reviewNotes": "Major player-visible starts are partitioned from exact static source edges. Shared widgets, continuations, and choice-result passages are evidence/dependencies, not independent nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:sydney-temple-purity-route",
+      "title": "Sydney temple purity route",
+      "disposition": "partitioned",
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "title": "Sydney Temple Pure",
+          "pid": "13963",
+          "sha256": "376b536585dbd0ae2dd0a2d6e77d22126d1063852158c92f09c03fd2bbd2d1d6",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Sydney Temple Test",
+          "pid": "13984",
+          "sha256": "a2d74c8993f32b6963d13ca289fcdfac46dd1b5f1a10256b4a9c279ba876dca3",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Temple",
+          "pid": "10837",
+          "sha256": "dcf365352127b6f5eac33b2dabe5d3ae0fbbc1d868fca19c796f6f681aa79059",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Temple Sydney",
+          "pid": "13929",
+          "sha256": "30027410c79964b9f2e017ec45952a2c61b49c247541db7df2a1b0b4215d6cdd",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Widgets Sydney",
+          "pid": "14069",
+          "sha256": "6df984bc49dd974bb2be7176435b40660f3b3bc1d0f6e6d140c2469c04046f6b",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:sydney-temple-purity-route:sydney-temple-pure",
+          "title": "Sydney Temple Pure",
+          "naturalSource": "Widgets Sydney",
+          "storyStart": "Sydney Temple Pure",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=14069",
+            "Degrees of Lewdity.html#passage-pid=13963",
+            "static-link:Widgets Sydney -> Sydney Temple Pure",
+            "passage-sha256:376b536585dbd0ae2dd0a2d6e77d22126d1063852158c92f09c03fd2bbd2d1d6"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "moderate",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:sydney-temple-purity-route:sydney-temple-test",
+          "title": "Sydney Temple Test",
+          "naturalSource": "Temple",
+          "storyStart": "Sydney Temple Test",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=10837",
+            "Degrees of Lewdity.html#passage-pid=13984",
+            "static-link:Temple -> Sydney Temple Test",
+            "passage-sha256:a2d74c8993f32b6963d13ca289fcdfac46dd1b5f1a10256b4a9c279ba876dca3"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:sydney-temple-purity-route:temple-sydney",
+          "title": "Temple Sydney",
+          "naturalSource": "Temple",
+          "storyStart": "Temple Sydney",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=10837",
+            "Degrees of Lewdity.html#passage-pid=13929",
+            "static-link:Temple -> Temple Sydney",
+            "passage-sha256:30027410c79964b9f2e017ec45952a2c61b49c247541db7df2a1b0b4215d6cdd"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        }
+      ],
+      "evidenceQuality": "moderate",
+      "reviewNotes": "Major player-visible starts are partitioned from exact static source edges. Shared widgets, continuations, and choice-result passages are evidence/dependencies, not independent nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:sydney-temple-corruption-route",
+      "title": "Sydney temple corruption route",
+      "disposition": "partitioned",
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "title": "Nightmare Corrupt Sydney",
+          "pid": "13269",
+          "sha256": "ce47aa20170291f15a6cd24eff0cd5f55fe86c9993f035905004cb1545109f16",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Nightmare Test",
+          "pid": "13232",
+          "sha256": "18f8babeabf3a65a247bf0711988d419e592095f1999d693ea80bd7a9b0618ba",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Sydney Temple Corrupt",
+          "pid": "13943",
+          "sha256": "9eef30b11ae203141f698510aab4e51fe549c2ba176f4219368b0149f6020b2a",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Sydney Temple Punish Intro",
+          "pid": "13993",
+          "sha256": "d3328040f0b755ced26fe8ff569421b140eb6ba3592becdf19d3737791b26835",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Temple",
+          "pid": "10837",
+          "sha256": "dcf365352127b6f5eac33b2dabe5d3ae0fbbc1d868fca19c796f6f681aa79059",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Temple Confess",
+          "pid": "10741",
+          "sha256": "d42220cf062a2028d1b71a95360108f7377d9b3fd1a3f701dffbaf252873bb1f",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Temple Confess Sydney Tempt",
+          "pid": "10753",
+          "sha256": "10026cb4e6363b48401c8503189fbd9a37ec77abccdad635423a338934324094",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Widgets Sydney",
+          "pid": "14069",
+          "sha256": "6df984bc49dd974bb2be7176435b40660f3b3bc1d0f6e6d140c2469c04046f6b",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:sydney-temple-corruption-route:sydney-temple-corrupt",
+          "title": "Sydney Temple Corrupt",
+          "naturalSource": "Widgets Sydney",
+          "storyStart": "Sydney Temple Corrupt",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=14069",
+            "Degrees of Lewdity.html#passage-pid=13943",
+            "static-link:Widgets Sydney -> Sydney Temple Corrupt",
+            "passage-sha256:9eef30b11ae203141f698510aab4e51fe549c2ba176f4219368b0149f6020b2a"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            },
+            {
+              "code": "runtime-only-dependency",
+              "detail": "This high-risk route depends on mutable captivity, combat, pregnancy, trauma, or quest state.",
+              "nextAction": "Require typed state adapters, rollback coverage, and an explicit release risk decision."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "moderate",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:sydney-temple-corruption-route:temple-confess-sydney-tempt",
+          "title": "Temple Confess Sydney Tempt",
+          "naturalSource": "Temple Confess",
+          "storyStart": "Temple Confess Sydney Tempt",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=10741",
+            "Degrees of Lewdity.html#passage-pid=10753",
+            "static-link:Temple Confess -> Temple Confess Sydney Tempt",
+            "passage-sha256:10026cb4e6363b48401c8503189fbd9a37ec77abccdad635423a338934324094"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:sydney-temple-corruption-route:nightmare-corrupt-sydney",
+          "title": "Nightmare Corrupt Sydney",
+          "naturalSource": "Nightmare Test",
+          "storyStart": "Nightmare Corrupt Sydney",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=13232",
+            "Degrees of Lewdity.html#passage-pid=13269",
+            "static-link:Nightmare Test -> Nightmare Corrupt Sydney",
+            "passage-sha256:ce47aa20170291f15a6cd24eff0cd5f55fe86c9993f035905004cb1545109f16"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            },
+            {
+              "code": "runtime-only-dependency",
+              "detail": "This high-risk route depends on mutable captivity, combat, pregnancy, trauma, or quest state.",
+              "nextAction": "Require typed state adapters, rollback coverage, and an explicit release risk decision."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:sydney-temple-corruption-route:sydney-temple-punish-intro",
+          "title": "Sydney Temple Punish Intro",
+          "naturalSource": "Temple",
+          "storyStart": "Sydney Temple Punish Intro",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=10837",
+            "Degrees of Lewdity.html#passage-pid=13993",
+            "static-link:Temple -> Sydney Temple Punish Intro",
+            "passage-sha256:d3328040f0b755ced26fe8ff569421b140eb6ba3592becdf19d3737791b26835"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            },
+            {
+              "code": "runtime-only-dependency",
+              "detail": "This high-risk route depends on mutable captivity, combat, pregnancy, trauma, or quest state.",
+              "nextAction": "Require typed state adapters, rollback coverage, and an explicit release risk decision."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        }
+      ],
+      "evidenceQuality": "moderate",
+      "reviewNotes": "Major player-visible starts are partitioned from exact static source edges. Shared widgets, continuations, and choice-result passages are evidence/dependencies, not independent nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:sydney-walks-shopping-and-beach-dates",
+      "title": "Sydney walks, shopping and beach dates",
+      "disposition": "partitioned",
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "title": "Sydney Beach Start",
+          "pid": "14039",
+          "sha256": "f504228a78cdef84039336898acb70130d404bf2af6f1d7da6867c51eed0129c",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Sydney Walk",
+          "pid": "14010",
+          "sha256": "600b0d2f02c0f885d0fdd045d9ceb8944d1fc513dc9e4a7aa195fe836eab1a02",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Sydney Walk Beach",
+          "pid": "14012",
+          "sha256": "82a9bdef8bd8c0e87d670949cbb238c7b896df0b06941f129c25e920701501dc",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Sydney Walk Shopping",
+          "pid": "14011",
+          "sha256": "83f3c6c071c9255f27a4148e2908bbda1faea111781d696e25f3fadc553098a5",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Widgets Sydney",
+          "pid": "14069",
+          "sha256": "6df984bc49dd974bb2be7176435b40660f3b3bc1d0f6e6d140c2469c04046f6b",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:sydney-walks-shopping-and-beach-dates:sydney-walk",
+          "title": "Sydney Walk",
+          "naturalSource": "Widgets Sydney",
+          "storyStart": "Sydney Walk",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=14069",
+            "Degrees of Lewdity.html#passage-pid=14010",
+            "static-link:Widgets Sydney -> Sydney Walk",
+            "passage-sha256:600b0d2f02c0f885d0fdd045d9ceb8944d1fc513dc9e4a7aa195fe836eab1a02"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "moderate",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:sydney-walks-shopping-and-beach-dates:sydney-walk-shopping",
+          "title": "Sydney Walk Shopping",
+          "naturalSource": "Sydney Walk",
+          "storyStart": "Sydney Walk Shopping",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=14010",
+            "Degrees of Lewdity.html#passage-pid=14011",
+            "static-link:Sydney Walk -> Sydney Walk Shopping",
+            "passage-sha256:83f3c6c071c9255f27a4148e2908bbda1faea111781d696e25f3fadc553098a5"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:sydney-walks-shopping-and-beach-dates:sydney-walk-beach",
+          "title": "Sydney Walk Beach",
+          "naturalSource": "Sydney Walk",
+          "storyStart": "Sydney Walk Beach",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=14010",
+            "Degrees of Lewdity.html#passage-pid=14012",
+            "static-link:Sydney Walk -> Sydney Walk Beach",
+            "passage-sha256:82a9bdef8bd8c0e87d670949cbb238c7b896df0b06941f129c25e920701501dc"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:sydney-walks-shopping-and-beach-dates:sydney-beach-start",
+          "title": "Sydney Beach Start",
+          "naturalSource": "Sydney Walk Beach",
+          "storyStart": "Sydney Beach Start",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=14012",
+            "Degrees of Lewdity.html#passage-pid=14039",
+            "static-link:Sydney Walk Beach -> Sydney Beach Start",
+            "passage-sha256:f504228a78cdef84039336898acb70130d404bf2af6f1d7da6867c51eed0129c"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        }
+      ],
+      "evidenceQuality": "moderate",
+      "reviewNotes": "Major player-visible starts are partitioned from exact static source edges. Shared widgets, continuations, and choice-result passages are evidence/dependencies, not independent nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:sydney-library-school-and-leighton-incidents",
+      "title": "Sydney library, school and Leighton incidents",
+      "disposition": "partitioned",
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "title": "Canteen",
+          "pid": "8712",
+          "sha256": "1e75e12e8341243550d982acc06dd6eabf1b3c81d10688b135a002d79853fd8c",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Canteen Lunch Sydney",
+          "pid": "13905",
+          "sha256": "f64b9081e4ddf404caeef6cc30958ca93f3163087bf1dbdb829967aae9c8d1bb",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "English Classroom",
+          "pid": "8820",
+          "sha256": "cf3d4ac40c7d1362a6a765ccf10b660fed641dfd5181d9973b171f0aa62a2b90",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "English Play Intro Sydney",
+          "pid": "9159",
+          "sha256": "61213bee22faa098474924258bcd5e22382f8f3b3eccf9d12d194520d4429a1a",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "School Library",
+          "pid": "9405",
+          "sha256": "9571218cad832a0e3f5294c420b016d99fc91a04b8ab3ea1fbcf8c3932659a11",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Sydney Leighton Intervene",
+          "pid": "13878",
+          "sha256": "695aa742b169e5f65a1b32a628affd7dc2d44f87fa5b4a378960be468f7dfe58",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Sydney Library Intro",
+          "pid": "13849",
+          "sha256": "a7c5172c5c0c4cd318f282c70482bc50a5f94a9deb721a0e6729784dfd24a667",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:sydney-library-school-and-leighton-incidents:sydney-library-intro",
+          "title": "Sydney Library Intro",
+          "naturalSource": "School Library",
+          "storyStart": "Sydney Library Intro",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=9405",
+            "Degrees of Lewdity.html#passage-pid=13849",
+            "static-link:School Library -> Sydney Library Intro",
+            "passage-sha256:a7c5172c5c0c4cd318f282c70482bc50a5f94a9deb721a0e6729784dfd24a667"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:sydney-library-school-and-leighton-incidents:canteen-lunch-sydney",
+          "title": "Canteen Lunch Sydney",
+          "naturalSource": "Canteen",
+          "storyStart": "Canteen Lunch Sydney",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=8712",
+            "Degrees of Lewdity.html#passage-pid=13905",
+            "static-link:Canteen -> Canteen Lunch Sydney",
+            "passage-sha256:f64b9081e4ddf404caeef6cc30958ca93f3163087bf1dbdb829967aae9c8d1bb"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:sydney-library-school-and-leighton-incidents:english-play-intro-sydney",
+          "title": "English Play Intro Sydney",
+          "naturalSource": "English Classroom",
+          "storyStart": "English Play Intro Sydney",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=8820",
+            "Degrees of Lewdity.html#passage-pid=9159",
+            "static-link:English Classroom -> English Play Intro Sydney",
+            "passage-sha256:61213bee22faa098474924258bcd5e22382f8f3b3eccf9d12d194520d4429a1a"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:sydney-library-school-and-leighton-incidents:sydney-leighton-intervene",
+          "title": "Sydney Leighton Intervene",
+          "naturalSource": "School Library",
+          "storyStart": "Sydney Leighton Intervene",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=9405",
+            "Degrees of Lewdity.html#passage-pid=13878",
+            "static-link:School Library -> Sydney Leighton Intervene",
+            "passage-sha256:695aa742b169e5f65a1b32a628affd7dc2d44f87fa5b4a378960be468f7dfe58"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        }
+      ],
+      "evidenceQuality": "strong",
+      "reviewNotes": "Major player-visible starts are partitioned from exact static source edges. Shared widgets, continuations, and choice-result passages are evidence/dependencies, not independent nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:sydney-gifts-romance-and-sexual-branches",
+      "title": "Sydney gifts, romance and sexual branches",
+      "disposition": "partitioned",
+      "sourceEvidence": [
+        {
+          "kind": "passage-metadata",
+          "title": "Adult Shop Event Widgets",
+          "pid": "4417",
+          "sha256": "54afedd2e4cbed8d8c35b17d5f502385147a1b5255ef7bf893bd13c23e3fd79c",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Adult Shop Sydney Beads Sex",
+          "pid": "4456",
+          "sha256": "22ebefdbabe3c004896d89ccb1defff6ec1868dcd82b624f19a861deddf24191",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Sydney Gifts",
+          "pid": "13847",
+          "sha256": "58fe51319d94a5c2017f967ff71a5624bbb2c3729251db6f36204ec2093ecb7b",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Sydney Gifts List",
+          "pid": "13845",
+          "sha256": "4413c3fd0bf0759c0b2312f6c9afa44dae11ee690de45423b2773649ae5d1d3d",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Sydney Romance",
+          "pid": "13867",
+          "sha256": "db64d36c41944365eb21de99586110123fbd6d3509f73eea807c0777b76b48a4",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        },
+        {
+          "kind": "passage-metadata",
+          "title": "Widgets Sydney",
+          "pid": "14069",
+          "sha256": "6df984bc49dd974bb2be7176435b40660f3b3bc1d0f6e6d140c2469c04046f6b",
+          "hostSha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:sydney-gifts-romance-and-sexual-branches:sydney-gifts",
+          "title": "Sydney Gifts",
+          "naturalSource": "Sydney Gifts List",
+          "storyStart": "Sydney Gifts",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=13845",
+            "Degrees of Lewdity.html#passage-pid=13847",
+            "static-link:Sydney Gifts List -> Sydney Gifts",
+            "passage-sha256:58fe51319d94a5c2017f967ff71a5624bbb2c3729251db6f36204ec2093ecb7b"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:sydney-gifts-romance-and-sexual-branches:sydney-romance",
+          "title": "Sydney Romance",
+          "naturalSource": "Widgets Sydney",
+          "storyStart": "Sydney Romance",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=14069",
+            "Degrees of Lewdity.html#passage-pid=13867",
+            "static-link:Widgets Sydney -> Sydney Romance",
+            "passage-sha256:db64d36c41944365eb21de99586110123fbd6d3509f73eea807c0777b76b48a4"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "moderate",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        },
+        {
+          "eventId": "dol-0.5.10.12:sydney-gifts-romance-and-sexual-branches:adult-shop-sydney-beads-sex",
+          "title": "Adult Shop Sydney Beads Sex",
+          "naturalSource": "Adult Shop Event Widgets",
+          "storyStart": "Adult Shop Sydney Beads Sex",
+          "sourceRefs": [
+            "Degrees of Lewdity.html#passage-pid=4417",
+            "Degrees of Lewdity.html#passage-pid=4456",
+            "static-link:Adult Shop Event Widgets -> Adult Shop Sydney Beads Sex",
+            "passage-sha256:22ebefdbabe3c004896d89ccb1defff6ec1868dcd82b624f19a861deddf24191"
+          ],
+          "blockers": [
+            {
+              "code": "condition-source-unknown",
+              "detail": "All enclosing conditions and immediate bootstrap state have not yet been inventoried for this partitioned node.",
+              "nextAction": "Trace the enclosing branch and first-passage state reads before condition planning."
+            }
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "strong",
+          "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted."
+        }
+      ],
+      "evidenceQuality": "moderate",
+      "reviewNotes": "Major player-visible starts are partitioned from exact static source edges. Shared widgets, continuations, and choice-result passages are evidence/dependencies, not independent nodes."
+    }
+  ],
+  "summary": {
+    "assignedSeries": 10,
+    "partitionedSeries": 10,
+    "excludedSeries": 0,
+    "candidateNodes": 37,
+    "conditionPlannedNodes": 0,
+    "sourceAdaptedNodes": 0,
+    "totalNodes": 37,
+    "sourceEvidenceRecords": 63,
+    "verifiedNodes": 0,
+    "unresolvedSeries": 0,
+    "nodesWithBlockers": 37
+  }
+}

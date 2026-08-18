@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "batchIds": ["G0-06"],
+  "reviewStatus": "boundary-reviewed-with-blockers",
+  "host": {"version": "0.5.10.12", "sha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"},
+  "series": [
+    {
+      "seriesKey": "dol-0.5.10.12:adult-shop-opening-work-and-backroom",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Adult Shop Opening", "pid": "4576", "sha256": "1b2b081b489eb95cae4377e892bed903f2bb39a9f5fe185d5c19fa2b45200158"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:adult-shop:opening", "title": "Adult Shop opening", "naturalSource": "SV Adult Shop Opening", "storyStart": "Adult Shop Opening", "sourceRefs": ["host:d6b1e6ac8ba2:passage:4576"], "blockers": ["shop-opening-route-purity-and-clothing-gates-pending", "high-risk-state-confirmation-policy-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:adult-shop:clerk-job", "title": "Adult Shop clerk job", "naturalSource": "Adult Shop", "storyStart": "Adult Shop Clerk Job", "sourceRefs": ["host:d6b1e6ac8ba2:passage:4413"], "blockers": ["job-stage-money-and-customer-selector-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:adult-shop:dildo-lesson", "title": "Adult Shop dildo lesson", "naturalSource": "Adult Shop Store", "storyStart": "Adult Shop Dildo Lesson", "sourceRefs": ["host:d6b1e6acba2:passage:4478"], "blockers": ["item-ownership-consent-and-high-risk-route-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:adult-shop:night-guard", "title": "Adult Shop night guard encounter", "naturalSource": "Adult Shop", "storyStart": "Adult Shop Night Guard Found", "sourceRefs": ["host:d6b1e6acba2:passage:4625"], "blockers": ["night-state-guard-route-and-restraint-overlay-gates-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "high",
+      "reviewNotes": "Opening, job, lesson and night-guard routes have separate source roots. Backroom customer and result pages merge under the corresponding root; high-risk branches stay blocked."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:clothing-shop-and-forest-shop",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Clothing Shop", "pid": "9849", "sha256": "9406a135007dbb7f112e19d3dd0d70f105ce5d07abe97ecb45c00c85bf556542"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:clothing-shop:visit", "title": "Clothing Shop", "naturalSource": "Shopping Centre Top", "storyStart": "Clothing Shop", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9849"], "blockers": ["shop-hours-money-inventory-and-worn-clothing-transaction-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:forest-shop:visit", "title": "Forest Shop", "naturalSource": "Forest Shop Entrance", "storyStart": "Forest Shop", "sourceRefs": ["host:d6b1e6ac8ba2:passage:1740"], "blockers": ["forest-route-shop-hours-and-item-pool-gates-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "high",
+      "reviewNotes": "Clothing and Forest Shop are distinct locations despite shared shop widgets. Register/sneak/customer branches merge under each location."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:brothel-work-and-encounters",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Brothel Intro", "pid": "5000", "sha256": "a57da5e968ea2f18620a9b33b45490bfb1bec7d96354b86ab7d10ff8ac3361c8"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:brothel:intro", "title": "Brothel introduction", "naturalSource": "Harvest Street", "storyStart": "Brothel Intro", "sourceRefs": ["host:d6b1e6ac8ba2:passage:5000"], "blockers": ["brothel-hours-reputation-and-clothing-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:brothel:escort-job", "title": "Brothel escort job", "naturalSource": "Briar's Office", "storyStart": "Brothel Escort Job Intro", "sourceRefs": ["host:d6b1e6ac8ba2:passage:5070"], "blockers": ["job-contract-pay-and-captivity-route-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:brothel:show", "title": "Brothel show", "naturalSource": "Brothel Stage", "storyStart": "Brothel Show", "sourceRefs": ["host:d6b1e6ac8ba2:passage:5088"], "blockers": ["performance-selector-audience-and-consent-route-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:brothel:raid", "title": "Brothel raid", "naturalSource": "Brothel", "storyStart": "Brothel Raid", "sourceRefs": ["host:d6b1e6ac8ba2:passage:5039"], "blockers": ["raid-combat-arrest-and-overlay-cleanup-pending"], "adaptationStatus": "condition-planned"}
+      ],
+      "evidenceQuality": "high",
+      "reviewNotes": "Intro, escort work, stage show and raid are independent roots. Private, punishment, basement and sexual result pages are continuations with high-risk state."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:strip-club-work-and-performances",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Strip Club", "pid": "10624", "sha256": "6038104b4c33e8e8b578d74f2af7d2a983cd6630e0d90f001533cc09695bd17d"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:strip-club:bartending", "title": "Strip Club bartending", "naturalSource": "Strip Club", "storyStart": "Strip Club Bartending", "sourceRefs": ["host:d6b1e6ac8ba2:passage:10635"], "blockers": ["job-shift-pay-and-customer-selector-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:strip-club:dancing", "title": "Strip Club dancing", "naturalSource": "Strip Club", "storyStart": "Strip Club Dancing", "sourceRefs": ["host:d6b1e6ac8ba2:passage:10575"], "blockers": ["performance-shift-clothing-and-exposure-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:strip-club:private-dance", "title": "Strip Club private dance", "naturalSource": "Strip Club Dancing", "storyStart": "Strip Club Private Dance", "sourceRefs": ["host:d6b1e6ac8ba2:passage:10576"], "blockers": ["private-dance-consent-and-high-risk-route-gates-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "high",
+      "reviewNotes": "Bartending, stage dancing and private dance have separate roots. Wardrobe, bathroom, exposure and result pages merge under the selected work root."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:cafe-work-and-chef-route",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Chef Opening", "pid": "5230", "sha256": "613a0625b04abc3abf8532f9b2c1331f022f8536f1a677c63cfbb3e15e43cffc"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:cafe:coffee", "title": "Cafe coffee event", "naturalSource": "Ocean Breeze", "storyStart": "Cafe Coffee", "sourceRefs": ["host:d6b1e6ac8ba2:passage:5321"], "blockers": ["cafe-hours-money-and-random-customer-pool-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:cafe:chef-route", "title": "Chef route", "naturalSource": "Cliff Street", "storyStart": "Chef Opening", "sourceRefs": ["host:d6b1e6ac8ba2:passage:5230"], "blockers": ["chef-job-stage-recipe-and-fame-state-gates-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "medium",
+      "reviewNotes": "Cafe coffee and chef opening are distinct source roots; chef work and photography variants remain descendants of the chef route."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:pub-and-social-scenes",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Pub Intro", "pid": "8628", "sha256": "a6c3bf217c8f156821f663a764b339e76ab39a63534f7c4086d642aa6ae97637"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:pub:intro", "title": "Pub introduction", "naturalSource": "Harvest Street", "storyStart": "Pub Intro", "sourceRefs": ["host:d6b1e6ac8ba2:passage:8628"], "blockers": ["pub-hours-money-and-social-npc-priority-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:pub:music", "title": "Pub music", "naturalSource": "Pub", "storyStart": "Pub Music", "sourceRefs": ["host:d6b1e6ac8ba2:passage:8648"], "blockers": ["performance-skill-and-audience-selector-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:pub:fame", "title": "Pub fame route", "naturalSource": "Pub", "storyStart": "Pub Fame Intro", "sourceRefs": ["host:d6b1e6ac8ba2:passage:8613"], "blockers": ["fame-state-external-reputation-and-scope-overlap-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "high",
+      "reviewNotes": "Pub intro, music and fame have distinct roots. Pub social scenes and encounters merge beneath Pub; fame is retained as a proposed node but must not duplicate the photography series."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:arcade-and-amusement-encounters",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Arcade", "pid": "4769", "sha256": "f9ff3ce9373107cef038d0f3c426e9597ecdef68182d6bc7fc17a97428d09fc5"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:arcade:play", "title": "Arcade play", "naturalSource": "Arcade", "storyStart": "Arcade Play", "sourceRefs": ["host:d6b1e6ac8ba2:passage:4770"], "blockers": ["arcade-hours-money-and-machine-selector-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:arcade:dance-off", "title": "Arcade dance-off", "naturalSource": "Arcade Hang", "storyStart": "Arcade Dance Off", "sourceRefs": ["host:d6b1e6ac8ba2:passage:4764"], "blockers": ["opponent-selection-and-performance-state-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:arcade:hockey", "title": "Arcade hockey", "naturalSource": "Arcade", "storyStart": "Arcade Hockey Play", "sourceRefs": ["host:d6b1e6ac8ba2:passage:4806"], "blockers": ["rematch-score-and-npc-state-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:arcade:tenyclus", "title": "Tenyclus arcade route", "naturalSource": "Arcade", "storyStart": "Arcade Tenyclus Intro", "sourceRefs": ["host:d6b1e6ac8ba2:passage:4782"], "blockers": ["kidnapping-combat-and-captivity-overlay-cleanup-pending"], "adaptationStatus": "condition-planned"}
+      ],
+      "evidenceQuality": "high",
+      "reviewNotes": "Machine play, dance-off, hockey and Tenyclus have separate roots. Tenyclus kidnapping and combat paths remain explicitly blocked."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:beach-tanning-swimming-and-balloon-events",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Beach", "pid": "4868", "sha256": "de7bca5ed7dfc338650f3dfff87b5c5acba0333ad0cc3e88bf625f5f48819512"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:beach:visit", "title": "Beach visit", "naturalSource": "Beach", "storyStart": "Beach", "sourceRefs": ["host:d6b1e6ac8ba2:passage:4868"], "blockers": ["beach-weather-clothing-exposure-and-random-encounter-pool-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:beach:tanning", "title": "Tanning", "naturalSource": "Beach", "storyStart": "Tanning", "sourceRefs": ["host:d6b1e6ac8ba2:passage:4978"], "blockers": ["tanning-time-exposure-and-body-state-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:beach:balloon", "title": "Balloon stand", "naturalSource": "Beach", "storyStart": "Balloon Stand", "sourceRefs": ["host:d6b1e6ac8ba2:passage:4816"], "blockers": ["balloon-inventory-money-and-partner-selector-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:beach:party", "title": "Beach party", "naturalSource": "Beach", "storyStart": "Beach Party", "sourceRefs": ["host:d6b1e6ac8ba2:passage:4869"], "blockers": ["party-invitation-time-and-crowd-selector-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:beach:volleyball", "title": "Beach volleyball", "naturalSource": "Beach", "storyStart": "Beach Volleyball", "sourceRefs": ["host:d6b1e6ac8ba2:passage:4870"], "blockers": ["volleyball-opponent-and-skill-check-gates-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "high",
+      "reviewNotes": "Beach hub, tanning, balloon, party and volleyball are independent player-visible starts. Cave, dog, exhibition and sexual outcomes remain descendants and high-risk blockers."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:docks-and-sea-activities",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Docks", "pid": "5738", "sha256": "b5d575921118a50ec59fd37c4cbc551d44bf84a68d76a098eb6e0a6ade5d86b8"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:docks:activities", "title": "Docks activities", "naturalSource": "Docks", "storyStart": "Docks Start", "sourceRefs": ["host:d6b1e6ac8ba2:passage:5746"], "blockers": ["docks-job-and-robin-rescue-combat-overlay-contract-pending"], "adaptationStatus": "condition-planned"},
+        {"eventId": "dol-0.5.10.12:docks:work", "title": "Docks work", "naturalSource": "Docks", "storyStart": "Docks Work", "sourceRefs": ["host:d6b1e6ac8ba2:passage:5750"], "blockers": ["docks-work-stage-money-and-random-task-pool-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:sea:boat", "title": "Sea boat activity", "naturalSource": "Sea", "storyStart": "Sea Boat Call", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9797"], "blockers": ["sea-route-boat-crew-and-captivity-overlay-cleanup-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "high",
+      "reviewNotes": "Docks entry/work and Sea boat are distinct roots. Robin docks rescue is retained as condition-planned because combat/captivity compensation is not approved."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:photography-and-fame-events",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Photography Chef", "pid": "7615", "sha256": "fe2624d0fcdd68ab914d3a35e4ffccaaf3f508446600297a0a143b8716dd6148"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:photography:chef", "title": "Photography chef route", "naturalSource": "Nightingale Street", "storyStart": "Photography Chef", "sourceRefs": ["host:d6b1e6ac8ba2:passage:7615"], "blockers": ["photography-consent-fame-and-external-reputation-write-policy-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:photography:examine", "title": "Photography examination", "naturalSource": "Doctor Harper's Office", "storyStart": "Photo Examine", "sourceRefs": ["host:d6b1e6ac8ba2:passage:7600"], "blockers": ["medical-photo-consent-and-body-state-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:photography:pub-fame", "title": "Pub fame introduction", "naturalSource": "Pub", "storyStart": "Pub Fame Intro", "sourceRefs": ["host:d6b1e6ac8ba2:passage:8613"], "blockers": ["fame-state-ownership-overlap-with-pub-series", "external-reputation-write-policy-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "medium",
+      "reviewNotes": "Photography Chef and Photo Examine are separate source roots. Pub Fame is included as an overlap candidate only; catalog ownership must be resolved against the Pub series before any node is added."
+    }
+  ],
+  "summary": {
+    "seriesReviewed": 10,
+    "partitioned": 10,
+    "excluded": 0,
+    "proposedNodes": 33,
+    "sourceAdaptedNodes": 0,
+    "verifiedNodes": 0,
+    "reviewScope": "series boundaries and proposed native entry roots; high-risk, external-write, combat and cross-series ownership blockers remain explicit"
+  }
+}

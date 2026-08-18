@@ -1,0 +1,1094 @@
+{
+  "schemaVersion": 1,
+  "batchIds": [
+    "G0-09"
+  ],
+  "reviewStatus": "semantic-review-complete-e2e-deferred",
+  "host": {
+    "version": "0.5.10.12",
+    "sha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a",
+    "source": "DoL-0.5.10.12/Degrees of Lewdity.html"
+  },
+  "series": [
+    {
+      "seriesKey": "dol-0.5.10.12:island-resource-gathering-and-crafting-events",
+      "title": "Island resource gathering and crafting events",
+      "disposition": "partitioned",
+      "sourceArea": "`loc-island/events`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6659",
+          "pid": "6659",
+          "title": "Island Plumeria",
+          "passageSha256": "2f362cf24cdf5fbe289346f3a3b904ce2ec25612adbaf67bd6c5e5baee77a52b",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6659]",
+          "incomingSource": "Widgets Island"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6661",
+          "pid": "6661",
+          "title": "Island Walnut Punch",
+          "passageSha256": "92722d2206bb80f68440a86912f0a6f0228eae28897d9a485b1a91a18551e56c",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6661]",
+          "incomingSource": "Widgets Island"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6683",
+          "pid": "6683",
+          "title": "Island Walnut Gather",
+          "passageSha256": "ad71c7b1dfd6b420eefd7a63dfe99002223571670a41095bfbe321b2e0bc6ccf",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6683]",
+          "incomingSource": "Widgets Island"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6701",
+          "pid": "6701",
+          "title": "Island Rope",
+          "passageSha256": "1549f013b18334e593a0cc69a4671f316bce91bc691fc3dfaaa5fdde40fedcca",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6701]",
+          "incomingSource": "Widgets Island"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:island-resource-gathering-and-crafting-events:island-plumeria",
+          "title": "Island Plumeria",
+          "naturalSource": "Widgets Island",
+          "storyStart": "Island Plumeria",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6798]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6659]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-resource-gathering-and-crafting-events:island-walnut-punch",
+          "title": "Island Walnut Punch",
+          "naturalSource": "Widgets Island",
+          "storyStart": "Island Walnut Punch",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6798]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6661]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-resource-gathering-and-crafting-events:island-walnut-gather",
+          "title": "Island Walnut Gather",
+          "naturalSource": "Widgets Island",
+          "storyStart": "Island Walnut Gather",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6798]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6683]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-resource-gathering-and-crafting-events:island-rope",
+          "title": "Island Rope",
+          "naturalSource": "Widgets Island",
+          "storyStart": "Island Rope",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6798]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6701]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:island-animal-plant-and-hunting-encounters",
+      "title": "Island animal, plant and hunting encounters",
+      "disposition": "partitioned",
+      "sourceArea": "`loc-island/events`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6654",
+          "pid": "6654",
+          "title": "Island Snake Rape",
+          "passageSha256": "52f8abd89e584c1c1b33ba85c9074bc2196cb898d4f00e2d7371923577941464",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6654]",
+          "incomingSource": "Widgets Island"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6656",
+          "pid": "6656",
+          "title": "Island Trap Fight",
+          "passageSha256": "13bc9f31e6331c481523c6a09019569c552b41abfc68956ee2f28f1af5b08258",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6656]",
+          "incomingSource": "Island Trap Struggle"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6667",
+          "pid": "6667",
+          "title": "Island Wood Ask",
+          "passageSha256": "70d6a824169218db9367911f8fb5005ae535e739c92b150ec31b0fb6ede60f50",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6667]",
+          "incomingSource": "Widgets Island"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6674",
+          "pid": "6674",
+          "title": "Island Hunted Confront",
+          "passageSha256": "10cfc3fc8e2ec2d45cc4fab0181c01c9839c48595cfaaca9ca708336a6754882",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6674]",
+          "incomingSource": "Widgets Island"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6690",
+          "pid": "6690",
+          "title": "Island Cats Run",
+          "passageSha256": "0e31fc1e197dd674b975eca0b265de077b91c8af59ec85c073ac6c58d1b606ff",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6690]",
+          "incomingSource": "Widgets Island"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6699",
+          "pid": "6699",
+          "title": "Island Slugs",
+          "passageSha256": "737dde2b778ddd56e5c257af50ae97ca1376ac069274d78a9cba22776561f7d4",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6699]",
+          "incomingSource": "Widgets Island"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6705",
+          "pid": "6705",
+          "title": "Island Beach",
+          "passageSha256": "c4ed677ebc08b517cd00109b6db0120038709eb98902ba04042fc7b8e37e28c5",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6705]",
+          "incomingSource": "Pirate Passout Wake"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6713",
+          "pid": "6713",
+          "title": "Island Treeline",
+          "passageSha256": "c21cdcfbc9165501e671ae0cbc6b3c35715ae8e20f3841d21675e3cf2b3afe40",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6713]",
+          "incomingSource": "Island Beach Walk"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:island-animal-plant-and-hunting-encounters:island-snake-rape",
+          "title": "Island Snake Rape",
+          "naturalSource": "Widgets Island",
+          "storyStart": "Island Snake Rape",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6798]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6654]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-animal-plant-and-hunting-encounters:island-trap-fight",
+          "title": "Island Trap Fight",
+          "naturalSource": "Island Trap Struggle",
+          "storyStart": "Island Trap Fight",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6658]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6656]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-animal-plant-and-hunting-encounters:island-wood-ask",
+          "title": "Island Wood Ask",
+          "naturalSource": "Widgets Island",
+          "storyStart": "Island Wood Ask",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6798]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6667]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-animal-plant-and-hunting-encounters:island-hunted-confront",
+          "title": "Island Hunted Confront",
+          "naturalSource": "Widgets Island",
+          "storyStart": "Island Hunted Confront",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6798]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6674]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-animal-plant-and-hunting-encounters:island-cats-run",
+          "title": "Island Cats Run",
+          "naturalSource": "Widgets Island",
+          "storyStart": "Island Cats Run",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6798]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6690]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-animal-plant-and-hunting-encounters:island-slugs",
+          "title": "Island Slugs",
+          "naturalSource": "Widgets Island",
+          "storyStart": "Island Slugs",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6798]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6699]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-animal-plant-and-hunting-encounters:island-beach",
+          "title": "Island Beach",
+          "naturalSource": "Pirate Passout Wake",
+          "storyStart": "Island Beach",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7836]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6705]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-animal-plant-and-hunting-encounters:island-treeline",
+          "title": "Island Treeline",
+          "naturalSource": "Island Beach Walk",
+          "storyStart": "Island Treeline",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6706]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6713]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:island-rune-submission-and-supernatural-encounters",
+      "title": "Island rune, submission and supernatural encounters",
+      "disposition": "partitioned",
+      "sourceArea": "`loc-island/events`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6679",
+          "pid": "6679",
+          "title": "Island Runes Physique",
+          "passageSha256": "3a9e0856ba677e18ac283a7dae321f351cd472db421ff1b153327ef500af310a",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6679]",
+          "incomingSource": "Widgets Island"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6680",
+          "pid": "6680",
+          "title": "Island Runes Willpower",
+          "passageSha256": "6d532cb215a2ad635544d9b5262644370bfe1b279dc3f7c2600dcb4a5b4152e0",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6680]",
+          "incomingSource": "Widgets Island"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6681",
+          "pid": "6681",
+          "title": "Island Runes Submit",
+          "passageSha256": "bbda49f338dcd0df3e03888173b366af2046542ce127adffe15a196d9191e843",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6681]",
+          "incomingSource": "Island Runes Physique"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:island-rune-submission-and-supernatural-encounters:island-runes-physique",
+          "title": "Island Runes Physique",
+          "naturalSource": "Widgets Island",
+          "storyStart": "Island Runes Physique",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6798]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6679]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-rune-submission-and-supernatural-encounters:island-runes-willpower",
+          "title": "Island Runes Willpower",
+          "naturalSource": "Widgets Island",
+          "storyStart": "Island Runes Willpower",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6798]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6680]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-rune-submission-and-supernatural-encounters:island-runes-submit",
+          "title": "Island Runes Submit",
+          "naturalSource": "Island Runes Physique",
+          "storyStart": "Island Runes Submit",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6679]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6681]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:islander-contact-captivity-and-return",
+      "title": "Islander contact, captivity and return",
+      "disposition": "partitioned",
+      "sourceArea": "`loc-island/main`, `events`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6747",
+          "pid": "6747",
+          "title": "Islander",
+          "passageSha256": "d25cfd73185f18069385b31cfe4f71f9b2718a494e6a420ef87ae56bdffd6e73",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6747]",
+          "incomingSource": "Widgets Island"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6768",
+          "pid": "6768",
+          "title": "Islander Return Held",
+          "passageSha256": "1c850f71ab04d8ea557683cb6add2f6a83824c4c70e9d3cc05ab416fa59c1bae",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6768]",
+          "incomingSource": "Islander"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6763",
+          "pid": "6763",
+          "title": "Islander Pirate Return",
+          "passageSha256": "756782493e6caaf51b7a4ed408101572a7518a3eaf0ac030f49752a2490f22f7",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6763]",
+          "incomingSource": "Islander End Hand"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:islander-contact-captivity-and-return:islander",
+          "title": "Islander",
+          "naturalSource": "Widgets Island",
+          "storyStart": "Islander",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6798]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6747]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:islander-contact-captivity-and-return:islander-return-held",
+          "title": "Islander Return Held",
+          "naturalSource": "Islander",
+          "storyStart": "Islander Return Held",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6747]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6768]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:islander-contact-captivity-and-return:islander-pirate-return",
+          "title": "Islander Pirate Return",
+          "naturalSource": "Islander End Hand",
+          "storyStart": "Islander Pirate Return",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6762]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6763]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:pirate-arrival-and-ship-introduction",
+      "title": "Pirate arrival and ship introduction",
+      "disposition": "partitioned",
+      "sourceArea": "`loc-pirates/main`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7784",
+          "pid": "7784",
+          "title": "Pirate Intro",
+          "passageSha256": "cab01c1bf2c429e25e125a5701fd9600b52d3ac98373b5046617f86eef13d733",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7784]",
+          "incomingSource": "Passout Pirates Hot Cold"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7807",
+          "pid": "7807",
+          "title": "Pirate Deck",
+          "passageSha256": "f93c9a38862a59f93f5257a8b37369a2db35f94907c56481effef646badf0361",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7807]",
+          "incomingSource": "Pirate Intro"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7830",
+          "pid": "7830",
+          "title": "Pirate Passout",
+          "passageSha256": "fb8fb2d2ea0ab1cc10470a30bedf6e1a8090efe614bc73c639f37ab47073ced5",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7830]",
+          "incomingSource": "Widgets Pirates"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:pirate-arrival-and-ship-introduction:pirate-intro",
+          "title": "Pirate Intro",
+          "naturalSource": "Passout Pirates Hot Cold",
+          "storyStart": "Pirate Intro",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=398]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7784]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:pirate-arrival-and-ship-introduction:pirate-deck",
+          "title": "Pirate Deck",
+          "naturalSource": "Pirate Intro",
+          "storyStart": "Pirate Deck",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7784]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7807]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:pirate-arrival-and-ship-introduction:pirate-passout",
+          "title": "Pirate Passout",
+          "naturalSource": "Widgets Pirates",
+          "storyStart": "Pirate Passout",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7901]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7830]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:pirate-daily-activities-and-socialisation",
+      "title": "Pirate daily activities and socialisation",
+      "disposition": "partitioned",
+      "sourceArea": "`loc-pirates/activities`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7660",
+          "pid": "7660",
+          "title": "Pirate Dawn",
+          "passageSha256": "4e978d7b5de8a0fa5f8cd75b32dacd2cb073e74fb8aa2a421a0091289d5408a9",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7660]",
+          "incomingSource": "Pirate Deck"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7661",
+          "pid": "7661",
+          "title": "Pirate Dusk",
+          "passageSha256": "63267215651d24d7b8afeed2853e021fa31d7fdd4e9b7963f63bbacc54955644",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7661]",
+          "incomingSource": "Pirate Deck"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7662",
+          "pid": "7662",
+          "title": "Pirate Socialise",
+          "passageSha256": "f0f62001f6966838c2201731deb018b6689cead0e08ab01988bbef0f60926479",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7662]",
+          "incomingSource": "Pirate Cabin"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7692",
+          "pid": "7692",
+          "title": "Pirate Search",
+          "passageSha256": "618868e8d530cbe6d8949857cfc20ae3ab2ff60a6678a49f28165b6b3ba0177e",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7692]",
+          "incomingSource": "Pirate Bilge"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:pirate-daily-activities-and-socialisation:pirate-dawn",
+          "title": "Pirate Dawn",
+          "naturalSource": "Pirate Deck",
+          "storyStart": "Pirate Dawn",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7807]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7660]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:pirate-daily-activities-and-socialisation:pirate-dusk",
+          "title": "Pirate Dusk",
+          "naturalSource": "Pirate Deck",
+          "storyStart": "Pirate Dusk",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7807]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7661]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:pirate-daily-activities-and-socialisation:pirate-socialise",
+          "title": "Pirate Socialise",
+          "naturalSource": "Pirate Cabin",
+          "storyStart": "Pirate Socialise",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7815]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7662]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:pirate-daily-activities-and-socialisation:pirate-search",
+          "title": "Pirate Search",
+          "naturalSource": "Pirate Bilge",
+          "storyStart": "Pirate Search",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7817]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7692]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:pirate-work-rope-and-deck-encounters",
+      "title": "Pirate work, rope and deck encounters",
+      "disposition": "partitioned",
+      "sourceArea": "`loc-pirates/rope`, `events`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7814",
+          "pid": "7814",
+          "title": "Pirate Swab",
+          "passageSha256": "295368e122e4fc9af7ce34315f2d6938f96a5b1d7f6b57fb68afe3a4e6a0bb1f",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7814]",
+          "incomingSource": "Widgets Pirates"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7887",
+          "pid": "7887",
+          "title": "Pirate Rope",
+          "passageSha256": "193fd17c293568577a8bc29fb2334110cfa3cdeada85874e4b11663fc75aad01",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7887]",
+          "incomingSource": "Pirate Rope Focus"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7781",
+          "pid": "7781",
+          "title": "Pirate Work Refuse",
+          "passageSha256": "07d1db0a45123bfad73960c32b518a3630558ae5c085d4f664c74bc90865e558",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7781]",
+          "incomingSource": "Widgets Pirates"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7735",
+          "pid": "7735",
+          "title": "Pirate Scum Deck Rope",
+          "passageSha256": "e7c4107d07de6bf639e8aa22c6b3393355b3a1e8a1ff8cb84fc18e4cca1b2944",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7735]",
+          "incomingSource": "Widgets Pirates"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7746",
+          "pid": "7746",
+          "title": "Pirate Scum Deck Mop Kick",
+          "passageSha256": "c570f10c1d3b153ae9a6e37894901c50ed794aec6b7384f193acc93be0f98523",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7746]",
+          "incomingSource": "Widgets Pirates"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7750",
+          "pid": "7750",
+          "title": "Pirate Scum Deck Shanty Join",
+          "passageSha256": "1adeb495f0ea12e94b7ad4c45611ac164b5b8eb11f6e53fc27e9e3507a48579b",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7750]",
+          "incomingSource": "Widgets Pirates"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:pirate-work-rope-and-deck-encounters:pirate-swab",
+          "title": "Pirate Swab",
+          "naturalSource": "Widgets Pirates",
+          "storyStart": "Pirate Swab",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7901]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7814]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:pirate-work-rope-and-deck-encounters:pirate-rope",
+          "title": "Pirate Rope",
+          "naturalSource": "Pirate Rope Focus",
+          "storyStart": "Pirate Rope",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7900]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7887]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:pirate-work-rope-and-deck-encounters:pirate-work-refuse",
+          "title": "Pirate Work Refuse",
+          "naturalSource": "Widgets Pirates",
+          "storyStart": "Pirate Work Refuse",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7901]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7781]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:pirate-work-rope-and-deck-encounters:pirate-scum-deck-rope",
+          "title": "Pirate Scum Deck Rope",
+          "naturalSource": "Widgets Pirates",
+          "storyStart": "Pirate Scum Deck Rope",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7901]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7735]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:pirate-work-rope-and-deck-encounters:pirate-scum-deck-mop-kick",
+          "title": "Pirate Scum Deck Mop Kick",
+          "naturalSource": "Widgets Pirates",
+          "storyStart": "Pirate Scum Deck Mop Kick",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7901]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7746]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:pirate-work-rope-and-deck-encounters:pirate-scum-deck-shanty-join",
+          "title": "Pirate Scum Deck Shanty Join",
+          "naturalSource": "Widgets Pirates",
+          "storyStart": "Pirate Scum Deck Shanty Join",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7901]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7750]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:pirate-punishments-and-coercive-routes",
+      "title": "Pirate punishments and coercive routes",
+      "disposition": "partitioned",
+      "sourceArea": "`loc-pirates/punish`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7871",
+          "pid": "7871",
+          "title": "Pirate Punish",
+          "passageSha256": "636e0eb340d9fc94b3f95dc06cfbb3d0a1b7a3767ffd0e8b13415320a1156bc1",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7871]",
+          "incomingSource": "Pirate Work Fight Finish"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7881",
+          "pid": "7881",
+          "title": "Pirate Punish Figurehead",
+          "passageSha256": "383df81f5a51f74c8dd69dce475681074d6575311ee56647bd383d195322da39",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7881]",
+          "incomingSource": "Pirate Punish 2"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:pirate-punishments-and-coercive-routes:pirate-punish",
+          "title": "Pirate Punish",
+          "naturalSource": "Pirate Work Fight Finish",
+          "storyStart": "Pirate Punish",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7783]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7871]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:pirate-punishments-and-coercive-routes:pirate-punish-figurehead",
+          "title": "Pirate Punish Figurehead",
+          "naturalSource": "Pirate Punish 2",
+          "storyStart": "Pirate Punish Figurehead",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7872]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7881]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:pirate-attacks-fights-and-captivity",
+      "title": "Pirate attacks, fights and captivity",
+      "disposition": "partitioned",
+      "sourceArea": "`loc-pirates/attack`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7694",
+          "pid": "7694",
+          "title": "Pirate Attack",
+          "passageSha256": "bbf47c842b1f72171292ecdbdacc64217be32886afb7498544b89fe307ce48e4",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7694]",
+          "incomingSource": "Pirate Deck"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7764",
+          "pid": "7764",
+          "title": "Pirate Scum Bilge Endure",
+          "passageSha256": "a7f7cda3892d56edc61ac4b0a9e0e63380247d074d5cf2801bf872ee3da49b37",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7764]",
+          "incomingSource": "Widgets Pirates"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:pirate-attacks-fights-and-captivity:pirate-attack",
+          "title": "Pirate Attack",
+          "naturalSource": "Pirate Deck",
+          "storyStart": "Pirate Attack",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7807]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7694]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:pirate-attacks-fights-and-captivity:pirate-scum-bilge-endure",
+          "title": "Pirate Scum Bilge Endure",
+          "naturalSource": "Widgets Pirates",
+          "storyStart": "Pirate Scum Bilge Endure",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7901]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7764]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:pirate-return-escape-and-ending-routes",
+      "title": "Pirate return, escape and ending routes",
+      "disposition": "partitioned",
+      "sourceArea": "`loc-pirates/main`, `events`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7821",
+          "pid": "7821",
+          "title": "Pirate Return",
+          "passageSha256": "f73a901807a8e111eb7a9c935a92a49a3fa8124aabadf24e6600fee325de0cfd",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7821]",
+          "incomingSource": "Pirate Zephyr Return Ask"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7837",
+          "pid": "7837",
+          "title": "Pirate Smuggler Entrance",
+          "passageSha256": "09c63a91a11fc281d8cc0ea290c9a1b5088daf26500c57b6a7261f52f20f1e67",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7837]",
+          "incomingSource": "Smuggler Pub Zephyr"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7841",
+          "pid": "7841",
+          "title": "Pirate End",
+          "passageSha256": "65cbe41c37bddf91beb942f555ebf0a7c30c6c479f9160a8c3af0554dbe7b03f",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7841]",
+          "incomingSource": "Pirate Deck"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:pirate-return-escape-and-ending-routes:pirate-return",
+          "title": "Pirate Return",
+          "naturalSource": "Pirate Zephyr Return Ask",
+          "storyStart": "Pirate Return",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7820]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7821]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:pirate-return-escape-and-ending-routes:pirate-smuggler-entrance",
+          "title": "Pirate Smuggler Entrance",
+          "naturalSource": "Smuggler Pub Zephyr",
+          "storyStart": "Pirate Smuggler Entrance",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14811]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7837]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:pirate-return-escape-and-ending-routes:pirate-end",
+          "title": "Pirate End",
+          "naturalSource": "Pirate Deck",
+          "storyStart": "Pirate End",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7807]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7841]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    }
+  ],
+  "summary": {
+    "assignedSeries": 10,
+    "partitionedSeries": 10,
+    "excludedSeries": 0,
+    "candidateNodes": 38,
+    "unresolvedSeries": 0,
+    "unresolvedNodes": 0,
+    "verifiedNodes": 0,
+    "e2eDeferred": true
+  }
+}

@@ -41,10 +41,10 @@ class StoryDeliveryGateTest(unittest.TestCase):
         self.assertEqual(
             report["metrics"],
             {
-                "series": {"total": 99, "partitioned": 0, "excluded": 0, "unresolved": 99},
+                "series": {"total": 99, "partitioned": 99, "excluded": 0, "unresolved": 0},
                 "nodes": {
-                "included": 6,
-                "partitioned": 6,
+                "included": 453,
+                "partitioned": 453,
                     "excluded": 0,
                     "verifiedClaims": 0,
                     "exactHostE2E": 0,
@@ -69,7 +69,10 @@ class StoryDeliveryGateTest(unittest.TestCase):
         self.assertFalse(report["gates"]["G5"]["passed"])
 
     def test_unpartitioned_series_cannot_be_hidden_by_one_partitioned_node(self):
-        report = evaluate(self.series, self.nodes, self.events, {"denominatorFrozen": True})
+        series = copy.deepcopy(self.series)
+        for item in series["series"]:
+            item["status"] = "cataloged"
+        report = evaluate(series, self.nodes, self.events, {"denominatorFrozen": True})
 
         self.assertIn(
             "99 series are not partitioned or evidenced exclusions",

@@ -1,0 +1,1544 @@
+{
+  "schemaVersion": 1,
+  "batchIds": [
+    "G0-08"
+  ],
+  "reviewStatus": "semantic-review-complete-e2e-deferred",
+  "host": {
+    "version": "0.5.10.12",
+    "sha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a",
+    "source": "DoL-0.5.10.12/Degrees of Lewdity.html"
+  },
+  "series": [
+    {
+      "seriesKey": "dol-0.5.10.12:asylum-and-asylum-cell-route",
+      "title": "Asylum and asylum-cell route",
+      "disposition": "partitioned",
+      "sourceArea": "`loc-asylum`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:555",
+          "pid": "555",
+          "title": "Asylum Intro",
+          "passageSha256": "6710890ebb0422c2ce86267a6d661c0db058c06605a1e422581d94bb7e6e141b",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=555]",
+          "incomingSource": "Hospital Bed Examination"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:556",
+          "pid": "556",
+          "title": "Asylum Cell",
+          "passageSha256": "31417007f4f2fee5c5521e019bfa5169a15cd982936fd6629f5f9452ab9ce260",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=556]",
+          "incomingSource": "Asylum"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:489",
+          "pid": "489",
+          "title": "Asylum Button Press",
+          "passageSha256": "414c8e8a35552a7fd3fbe8af3a7ab5861d7e315f2d972456f8be9fcb16f53172",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=489]",
+          "incomingSource": "Asylum Button Refuse"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:495",
+          "pid": "495",
+          "title": "Asylum Inkblot Answer Honestly",
+          "passageSha256": "f1d329f5af997f6ac81ad71f14f4a7a43345ebb2a553efcfb73ab43dea177d55",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=495]",
+          "incomingSource": "Asylum Widgets"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:519",
+          "pid": "519",
+          "title": "Asylum Machine",
+          "passageSha256": "010edd8dc977b92f7b2754338a1bd77cf62770dd6522f62bcf6537d84d7ef329",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=519]",
+          "incomingSource": "Asylum Machine Refuse"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:524",
+          "pid": "524",
+          "title": "Asylum Pill Sit",
+          "passageSha256": "c99f1ebb682a8d513f23e2a18bca122a5870036306720c404274af3d5aa2eae4",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=524]",
+          "incomingSource": "Asylum Pill Refuse"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:578",
+          "pid": "578",
+          "title": "Asylum Socialise",
+          "passageSha256": "2e907e948ba180bfe9514a8048d2616cb00dd04c375da655eda7768a16174b4b",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=578]",
+          "incomingSource": "Asylum"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:580",
+          "pid": "580",
+          "title": "Asylum Study",
+          "passageSha256": "b032ce1e76161c63dd0be61ee97b04de94fafb759e9a045dad9c4d4a868f69ea",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=580]",
+          "incomingSource": "Asylum"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:591",
+          "pid": "591",
+          "title": "Asylum Shower",
+          "passageSha256": "219d654d55cfdaade98f5fd78a9ad8eaa91aacc4d3ab02c1a01f973f948f84d7",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=591]",
+          "incomingSource": "Asylum"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:614",
+          "pid": "614",
+          "title": "Asylum Garden",
+          "passageSha256": "8878f983be2a8d6ff41864ed02c9b7cb17565271fbc5bc6e4f63b20a6add2b96",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=614]",
+          "incomingSource": "Asylum"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:618",
+          "pid": "618",
+          "title": "Asylum Fake Treatment",
+          "passageSha256": "b6f38888936512d1e819f2aa20c55c384fa70164543bfb09749ddc7eaac62471",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=618]",
+          "incomingSource": "Asylum Fake Treatment Accept"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:589",
+          "pid": "589",
+          "title": "Asylum Escape",
+          "passageSha256": "1140e6343ce4a2ff9584fc90396197046f9d14ab5e150fa6420669c9fdfa578c",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=589]",
+          "incomingSource": "Asylum Cameras"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-intro",
+          "title": "Asylum Intro",
+          "naturalSource": "Hospital Bed Examination",
+          "storyStart": "Asylum Intro",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6569]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=555]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-cell",
+          "title": "Asylum Cell",
+          "naturalSource": "Asylum",
+          "storyStart": "Asylum Cell",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=566]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=556]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-button-press",
+          "title": "Asylum Button Press",
+          "naturalSource": "Asylum Button Refuse",
+          "storyStart": "Asylum Button Press",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=490]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=489]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-inkblot-answer-honestly",
+          "title": "Asylum Inkblot Answer Honestly",
+          "naturalSource": "Asylum Widgets",
+          "storyStart": "Asylum Inkblot Answer Honestly",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=636]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=495]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-machine",
+          "title": "Asylum Machine",
+          "naturalSource": "Asylum Machine Refuse",
+          "storyStart": "Asylum Machine",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=520]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=519]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-pill-sit",
+          "title": "Asylum Pill Sit",
+          "naturalSource": "Asylum Pill Refuse",
+          "storyStart": "Asylum Pill Sit",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=527]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=524]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-socialise",
+          "title": "Asylum Socialise",
+          "naturalSource": "Asylum",
+          "storyStart": "Asylum Socialise",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=566]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=578]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-study",
+          "title": "Asylum Study",
+          "naturalSource": "Asylum",
+          "storyStart": "Asylum Study",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=566]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=580]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-shower",
+          "title": "Asylum Shower",
+          "naturalSource": "Asylum",
+          "storyStart": "Asylum Shower",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=566]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=591]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-garden",
+          "title": "Asylum Garden",
+          "naturalSource": "Asylum",
+          "storyStart": "Asylum Garden",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=566]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=614]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-fake-treatment",
+          "title": "Asylum Fake Treatment",
+          "naturalSource": "Asylum Fake Treatment Accept",
+          "storyStart": "Asylum Fake Treatment",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=616]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=618]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-escape",
+          "title": "Asylum Escape",
+          "naturalSource": "Asylum Cameras",
+          "storyStart": "Asylum Escape",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=588]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=589]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:churchyard-and-cemetery-scenes",
+      "title": "Churchyard and cemetery scenes",
+      "disposition": "partitioned",
+      "sourceArea": "`loc-churchyard`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:1039",
+          "pid": "1039",
+          "title": "Churchyard",
+          "passageSha256": "e9428973469e382246329e8e6068fc008243091bd4a8a890cd5b9d4a2cc8305d",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1039]",
+          "incomingSource": "Forest"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:1044",
+          "pid": "1044",
+          "title": "Churchyard Catacombs Intro",
+          "passageSha256": "8cdc46e1b0e9cc3f75515749e19929b30b2dd3a305336e3c4db7ebe041a12f83",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1044]",
+          "incomingSource": "Churchyard Catacombs Peer Quick"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:churchyard-and-cemetery-scenes:churchyard",
+          "title": "Churchyard",
+          "naturalSource": "Forest",
+          "storyStart": "Churchyard",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1223]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1039]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:churchyard-and-cemetery-scenes:churchyard-catacombs-intro",
+          "title": "Churchyard Catacombs Intro",
+          "naturalSource": "Churchyard Catacombs Peer Quick",
+          "storyStart": "Churchyard Catacombs Intro",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1043]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1044]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:bog-and-moor-events",
+      "title": "Bog and moor events",
+      "disposition": "partitioned",
+      "sourceArea": "`loc-bog`, `loc-moor`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:637",
+          "pid": "637",
+          "title": "Bog Intro",
+          "passageSha256": "98d528421a28658a966967f36542eb020f6ddf02ea571341f77e69136c340688",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=637]",
+          "incomingSource": "Forest Brook"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:642",
+          "pid": "642",
+          "title": "Bog Lizard Stand",
+          "passageSha256": "2e4b57838f4d0090aea17a1b7c9c02445b8c0d4db4d670af58d94794c0d79e83",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=642]",
+          "incomingSource": "Widgets Bog"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:646",
+          "pid": "646",
+          "title": "Bog Tentacles",
+          "passageSha256": "dd00a01591e9813166ff4f021c16e1a06f8fceb8b3fd773dcdc8c8e826d4f549",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=646]",
+          "incomingSource": "Widgets Bog"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:648",
+          "pid": "648",
+          "title": "Bog Lost",
+          "passageSha256": "5c6d067ae5283f70537df45d54402628e7d88a9847efa5697fdaf17a03607dd7",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=648]",
+          "incomingSource": "Widgets Bog"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:4147",
+          "pid": "4147",
+          "title": "Moor Abduction",
+          "passageSha256": "429787b656d532fff363fffff97902227bdeb2fe00a325e6bab0e756deb10b55",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4147]",
+          "incomingSource": "Bird Hunt Tent Steal Alone Rape Finish"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:4202",
+          "pid": "4202",
+          "title": "Moor Quicksand",
+          "passageSha256": "c8551f83541fabbb9bd9db41163d23f6f77bb8dc019f798643b8e79142101362",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4202]",
+          "incomingSource": "Moor Widgets"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:4228",
+          "pid": "4228",
+          "title": "Moor Vehicle",
+          "passageSha256": "c9a84b5a0e556896fc12f95fdf023ea6b02e1b44582bde5505f5fb7ed8d544ed",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4228]",
+          "incomingSource": "Moor Widgets"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:4247",
+          "pid": "4247",
+          "title": "Moor Flower",
+          "passageSha256": "511b4714a0378dfd4666a69a4753136aef4dcfecd2fe397134fda581e8410518",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4247]",
+          "incomingSource": "Moor Flower Ignore"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:4255",
+          "pid": "4255",
+          "title": "Moor Tentacles",
+          "passageSha256": "f521166957e9636441d795d25e90a54ae0f24dcea3264854d3cd6e583030ec93",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4255]",
+          "incomingSource": "Scene Viewer Widgets"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:4300",
+          "pid": "4300",
+          "title": "Moor Youths",
+          "passageSha256": "8a7741f3616a369792d9f034870dff54e57485eca650b5deb42b3d4944fb5184",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4300]",
+          "incomingSource": "Moor Youths Exhibitionism"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:bog-and-moor-events:bog-intro",
+          "title": "Bog Intro",
+          "naturalSource": "Forest Brook",
+          "storyStart": "Bog Intro",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1232]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=637]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:bog-and-moor-events:bog-lizard-stand",
+          "title": "Bog Lizard Stand",
+          "naturalSource": "Widgets Bog",
+          "storyStart": "Bog Lizard Stand",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=658]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=642]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:bog-and-moor-events:bog-tentacles",
+          "title": "Bog Tentacles",
+          "naturalSource": "Widgets Bog",
+          "storyStart": "Bog Tentacles",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=658]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=646]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:bog-and-moor-events:bog-lost",
+          "title": "Bog Lost",
+          "naturalSource": "Widgets Bog",
+          "storyStart": "Bog Lost",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=658]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=648]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:bog-and-moor-events:moor-abduction",
+          "title": "Moor Abduction",
+          "naturalSource": "Bird Hunt Tent Steal Alone Rape Finish",
+          "storyStart": "Moor Abduction",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2407]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4147]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:bog-and-moor-events:moor-quicksand",
+          "title": "Moor Quicksand",
+          "naturalSource": "Moor Widgets",
+          "storyStart": "Moor Quicksand",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4361]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4202]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:bog-and-moor-events:moor-vehicle",
+          "title": "Moor Vehicle",
+          "naturalSource": "Moor Widgets",
+          "storyStart": "Moor Vehicle",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4361]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4228]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:bog-and-moor-events:moor-flower",
+          "title": "Moor Flower",
+          "naturalSource": "Moor Flower Ignore",
+          "storyStart": "Moor Flower",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4253]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4247]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:bog-and-moor-events:moor-tentacles",
+          "title": "Moor Tentacles",
+          "naturalSource": "Scene Viewer Widgets",
+          "storyStart": "Moor Tentacles",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=163]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4255]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:bog-and-moor-events:moor-youths",
+          "title": "Moor Youths",
+          "naturalSource": "Moor Youths Exhibitionism",
+          "storyStart": "Moor Youths",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4299]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4300]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:bird-tower-and-bird-events",
+      "title": "Bird Tower and bird events",
+      "disposition": "partitioned",
+      "sourceArea": "`loc-bird`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:2517",
+          "pid": "2517",
+          "title": "Bird Capture",
+          "passageSha256": "302bfabfe4716e13c8c7b9462b1a680e5c447c5201f5a48f59c43ceaac97199d",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2517]",
+          "incomingSource": "Moor Bird Emerge"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:2539",
+          "pid": "2539",
+          "title": "Bird Tower",
+          "passageSha256": "fcfad0ff8c93aac56660a08f266b347b1a639f8276ca59c175c566e52c2e333e",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2539]",
+          "incomingSource": "Bird Capture Punch"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:2336",
+          "pid": "2336",
+          "title": "Bird Hunt Intro",
+          "passageSha256": "7d95df66b6f3991c3b3c2021cc3a22baf05b68a2e6add35b527778a0cd85aef2",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2336]",
+          "incomingSource": "Bird Tower Hunt Ask"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:2628",
+          "pid": "2628",
+          "title": "Bird Tower Night Flight",
+          "passageSha256": "f8d8fae8ece0eb183fb191d399be706e332ec04a106eef2d1387c6c0f2e8c92c",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2628]",
+          "incomingSource": "Bird Tower"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:2636",
+          "pid": "2636",
+          "title": "Bird Tower Build",
+          "passageSha256": "7e861ee75b4b9fa8a423d7bfcd10d906418f446fc907d26fe22e90d9204e080f",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2636]",
+          "incomingSource": "Bird Tower"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:2671",
+          "pid": "2671",
+          "title": "Bird Tower Casual Flight",
+          "passageSha256": "4a6fe211838af47b7f22214f6bd7d14622bc19b568cddf9d681e1e3d9f48e308",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2671]",
+          "incomingSource": "Widgets Bird"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:2676",
+          "pid": "2676",
+          "title": "Bird Tower Mating Ritual Start",
+          "passageSha256": "03fb31138f9277c29b07370cfb31e3e7468b3296f8c4dabb903a296910cbc762",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2676]",
+          "incomingSource": "Bird Tower Casual Flight 2"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:bird-tower-and-bird-events:bird-capture",
+          "title": "Bird Capture",
+          "naturalSource": "Moor Bird Emerge",
+          "storyStart": "Bird Capture",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4272]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2517]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:bird-tower-and-bird-events:bird-tower",
+          "title": "Bird Tower",
+          "naturalSource": "Bird Capture Punch",
+          "storyStart": "Bird Tower",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2521]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2539]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:bird-tower-and-bird-events:bird-hunt-intro",
+          "title": "Bird Hunt Intro",
+          "naturalSource": "Bird Tower Hunt Ask",
+          "storyStart": "Bird Hunt Intro",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2335]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2336]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:bird-tower-and-bird-events:bird-tower-night-flight",
+          "title": "Bird Tower Night Flight",
+          "naturalSource": "Bird Tower",
+          "storyStart": "Bird Tower Night Flight",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2539]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2628]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:bird-tower-and-bird-events:bird-tower-build",
+          "title": "Bird Tower Build",
+          "naturalSource": "Bird Tower",
+          "storyStart": "Bird Tower Build",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2539]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2636]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:bird-tower-and-bird-events:bird-tower-casual-flight",
+          "title": "Bird Tower Casual Flight",
+          "naturalSource": "Widgets Bird",
+          "storyStart": "Bird Tower Casual Flight",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2704]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2671]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:bird-tower-and-bird-events:bird-tower-mating-ritual-start",
+          "title": "Bird Tower Mating Ritual Start",
+          "naturalSource": "Bird Tower Casual Flight 2",
+          "storyStart": "Bird Tower Mating Ritual Start",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2672]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2676]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:estate-and-manor-events",
+      "title": "Estate and manor events",
+      "disposition": "partitioned",
+      "sourceArea": "`loc-estate`, `loc-manors`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:2763",
+          "pid": "2763",
+          "title": "Estate",
+          "passageSha256": "badecfe230174341f111464f15099fa29d0a9c470f07a9f691687b7c2f397a3b",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2763]",
+          "incomingSource": "Estate Manor"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:2789",
+          "pid": "2789",
+          "title": "Estate Approach",
+          "passageSha256": "c19318a0026418c822a5949b2739dfa236930cccc6bba6bce2601db446947ec5",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2789]",
+          "incomingSource": "Moor"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:2714",
+          "pid": "2714",
+          "title": "Estate Cards Intro",
+          "passageSha256": "27558ea4d581a6fed620a66fc24a6824c0a08d597ac1dd12a4343a1220f94698",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]",
+          "incomingSource": "Estate Cards Enter"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:2764",
+          "pid": "2764",
+          "title": "Estate Stone Approach",
+          "passageSha256": "498a156a03d5b0c02dd0056b73d760234dccff042bd46571a8d5906676d6886f",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2764]",
+          "incomingSource": "Estate"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:2798",
+          "pid": "2798",
+          "title": "Estate Manor Approach",
+          "passageSha256": "a60df33905808ce1e637286fd109d8c4d8c3259769f1f9564d86597ca01470de",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2798]",
+          "incomingSource": "Estate Manor"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:estate-and-manor-events:estate",
+          "title": "Estate",
+          "naturalSource": "Estate Manor",
+          "storyStart": "Estate",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2797]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2763]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:estate-and-manor-events:estate-approach",
+          "title": "Estate Approach",
+          "naturalSource": "Moor",
+          "storyStart": "Estate Approach",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4343]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2789]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:estate-and-manor-events:estate-cards-intro",
+          "title": "Estate Cards Intro",
+          "naturalSource": "Estate Cards Enter",
+          "storyStart": "Estate Cards Intro",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2716]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:estate-and-manor-events:estate-stone-approach",
+          "title": "Estate Stone Approach",
+          "naturalSource": "Estate",
+          "storyStart": "Estate Stone Approach",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2763]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2764]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:estate-and-manor-events:estate-manor-approach",
+          "title": "Estate Manor Approach",
+          "naturalSource": "Estate Manor",
+          "storyStart": "Estate Manor Approach",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2797]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2798]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:riding-and-horse-events",
+      "title": "Riding and horse events",
+      "disposition": "partitioned",
+      "sourceArea": "`loc-riding`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:11103",
+          "pid": "11103",
+          "title": "Riding School Register",
+          "passageSha256": "5a1c2914644c2ff81c6ee8a6e814e5e4bbd7e6b21d76c7d07562129a0be14e2d",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=11103]",
+          "incomingSource": "Riding School"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:4364",
+          "pid": "4364",
+          "title": "Riding School Lesson",
+          "passageSha256": "6cb12a93be9c818672dc1de28f60712b0d71375002270367f5e87fb8538f4d99",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4364]",
+          "incomingSource": "Riding School"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:4393",
+          "pid": "4393",
+          "title": "Riding School Contact",
+          "passageSha256": "2e4f6fc188a5cb8e3a58bc35b99e8066f51c2b2713de3e83e9f4f1c3e43afcbe",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4393]",
+          "incomingSource": "Riding School"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:riding-and-horse-events:riding-school-register",
+          "title": "Riding School Register",
+          "naturalSource": "Riding School",
+          "storyStart": "Riding School Register",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4363]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=11103]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:riding-and-horse-events:riding-school-lesson",
+          "title": "Riding School Lesson",
+          "naturalSource": "Riding School",
+          "storyStart": "Riding School Lesson",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4363]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4364]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:riding-and-horse-events:riding-school-contact",
+          "title": "Riding School Contact",
+          "naturalSource": "Riding School",
+          "storyStart": "Riding School Contact",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4363]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4393]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:maze-and-special-plains-encounters",
+      "title": "Maze and special plains encounters",
+      "disposition": "partitioned",
+      "sourceArea": "`loc-maze`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:4082",
+          "pid": "4082",
+          "title": "Maze Intro Explain",
+          "passageSha256": "328cc5ee8d95e75469c515fe1f2e4ded1513cec746af5121471cb2f122fbdf49",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4082]",
+          "incomingSource": "Farmland Manors Sneak"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:4088",
+          "pid": "4088",
+          "title": "Maze Entrance",
+          "passageSha256": "a076c47be0f322e6377e8ee5b0f3348eb1369588fce87945f85e1cf5411e9940",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4088]",
+          "incomingSource": "Farmland"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:4125",
+          "pid": "4125",
+          "title": "Maze Painting",
+          "passageSha256": "8fe15e5ec4a398a7836ea71e6637efbe235c76a714506adf0383c436f9b0aa67",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4125]",
+          "incomingSource": "Maze 0 End"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:maze-and-special-plains-encounters:maze-intro-explain",
+          "title": "Maze Intro Explain",
+          "naturalSource": "Farmland Manors Sneak",
+          "storyStart": "Maze Intro Explain",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=3999]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4082]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:maze-and-special-plains-encounters:maze-entrance",
+          "title": "Maze Entrance",
+          "naturalSource": "Farmland",
+          "storyStart": "Maze Entrance",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=3319]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4088]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:maze-and-special-plains-encounters:maze-painting",
+          "title": "Maze Painting",
+          "naturalSource": "Maze 0 End",
+          "storyStart": "Maze Painting",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4123]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4125]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:island-arrival-exploration-and-return-voyage",
+      "title": "Island arrival, exploration and return voyage",
+      "disposition": "partitioned",
+      "sourceArea": "`loc-island/main`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6717",
+          "pid": "6717",
+          "title": "Island",
+          "passageSha256": "4e9e7cd7c8d5d04263f53deccf8a7aa0b8b76579a5cc9847873a5d23d5518f02",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6717]",
+          "incomingSource": "Island Bed"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6773",
+          "pid": "6773",
+          "title": "Island Explore",
+          "passageSha256": "26161e32701df92dc813536b303807311fe80cf3bf0370fae7ca071ca8c4922f",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6773]",
+          "incomingSource": "Island"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6781",
+          "pid": "6781",
+          "title": "Island Castle Approach",
+          "passageSha256": "1d5af47ee5e6b80b20187229eb23391ecc95b544cf1f384a8c64b7aba98cb234",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6781]",
+          "incomingSource": "Island Castle"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6794",
+          "pid": "6794",
+          "title": "Island Sail",
+          "passageSha256": "97c0e091c277d76435205d26aec97ae27dfab5b3067692402c485c50afed136d",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6794]",
+          "incomingSource": "Island Build Raft"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6772",
+          "pid": "6772",
+          "title": "Island Return Voyage",
+          "passageSha256": "d94571ed98e69612fff69bc796528a0ef4010be8b474b92aa5255a2f0711208b",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6772]",
+          "incomingSource": "Islander Return Held"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:island-arrival-exploration-and-return-voyage:island",
+          "title": "Island",
+          "naturalSource": "Island Bed",
+          "storyStart": "Island",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6719]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6717]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-arrival-exploration-and-return-voyage:island-explore",
+          "title": "Island Explore",
+          "naturalSource": "Island",
+          "storyStart": "Island Explore",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6717]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6773]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-arrival-exploration-and-return-voyage:island-castle-approach",
+          "title": "Island Castle Approach",
+          "naturalSource": "Island Castle",
+          "storyStart": "Island Castle Approach",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6780]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6781]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-arrival-exploration-and-return-voyage:island-sail",
+          "title": "Island Sail",
+          "naturalSource": "Island Build Raft",
+          "storyStart": "Island Sail",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6653]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6794]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-arrival-exploration-and-return-voyage:island-return-voyage",
+          "title": "Island Return Voyage",
+          "naturalSource": "Islander Return Held",
+          "storyStart": "Island Return Voyage",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6768]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6772]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:island-construction-shelter-and-raft",
+      "title": "Island construction, shelter and raft",
+      "disposition": "partitioned",
+      "sourceArea": "`loc-island/build`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6632",
+          "pid": "6632",
+          "title": "Island Build",
+          "passageSha256": "edf6aa426b6d28e1ba83a3dd4f51ad7b866e98525684357ff56a5bc6cd3fb932",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6632]",
+          "incomingSource": "Island"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6633",
+          "pid": "6633",
+          "title": "Island Build Simple Trap",
+          "passageSha256": "bdebb056c853008a39717479ba1cfff4fbe4c6f7469326fa119b8d40597d8636",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6633]",
+          "incomingSource": "Widgets Island"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6636",
+          "pid": "6636",
+          "title": "Island Build Simple Curtains",
+          "passageSha256": "b82622e3fc74590f704fae8d1e90bc6ec01c79303a9dfe98c075ba9bb1b9fce9",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6636]",
+          "incomingSource": "Widgets Island"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6649",
+          "pid": "6649",
+          "title": "Island Build Simple Camouflage",
+          "passageSha256": "ce181cbba913aecbc91a29d9c6cf9695b23aecf74efc12fe88647128b4efcdc1",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6649]",
+          "incomingSource": "Widgets Island"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6653",
+          "pid": "6653",
+          "title": "Island Build Raft",
+          "passageSha256": "b728b0d1f56e17db86a50cb986f74a76aba5e27f186254069131cd68aa0d27c8",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6653]",
+          "incomingSource": "Widgets Island"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:island-construction-shelter-and-raft:island-build",
+          "title": "Island Build",
+          "naturalSource": "Island",
+          "storyStart": "Island Build",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6717]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6632]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-construction-shelter-and-raft:island-build-simple-trap",
+          "title": "Island Build Simple Trap",
+          "naturalSource": "Widgets Island",
+          "storyStart": "Island Build Simple Trap",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6798]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6633]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-construction-shelter-and-raft:island-build-simple-curtains",
+          "title": "Island Build Simple Curtains",
+          "naturalSource": "Widgets Island",
+          "storyStart": "Island Build Simple Curtains",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6798]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6636]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-construction-shelter-and-raft:island-build-simple-camouflage",
+          "title": "Island Build Simple Camouflage",
+          "naturalSource": "Widgets Island",
+          "storyStart": "Island Build Simple Camouflage",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6798]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6649]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-construction-shelter-and-raft:island-build-raft",
+          "title": "Island Build Raft",
+          "naturalSource": "Widgets Island",
+          "storyStart": "Island Build Raft",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6798]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6653]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:island-survival-hunger-sleep-and-defeat",
+      "title": "Island survival: hunger, sleep and defeat",
+      "disposition": "partitioned",
+      "sourceArea": "`loc-island/main`, `events`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6795",
+          "pid": "6795",
+          "title": "Island Hunger",
+          "passageSha256": "b649ebeb0efb26a26eac38e1e4fa4a77afd691d433d1386a3b160ef18d1d6d00",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6795]",
+          "incomingSource": "Island"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6720",
+          "pid": "6720",
+          "title": "Island Sleep",
+          "passageSha256": "a18f80ad7760a5b1edd1608a2477a92f2f1720acf746bdbb6b012c702cf2c24a",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6720]",
+          "incomingSource": "Island Bed"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6774",
+          "pid": "6774",
+          "title": "Island Passout",
+          "passageSha256": "89cc6484d4bfa5d6932a1541decd4e57c29edba5bb533bb1f4ee582c7be0560d",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6774]",
+          "incomingSource": "Island"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6739",
+          "pid": "6739",
+          "title": "Island Defeat",
+          "passageSha256": "fa45c773064d675595fb01038e71804a107e2acb7b36f15753ee8905617ec182",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6739]",
+          "incomingSource": "Island Passout"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:island-survival-hunger-sleep-and-defeat:island-hunger",
+          "title": "Island Hunger",
+          "naturalSource": "Island",
+          "storyStart": "Island Hunger",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6717]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6795]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-survival-hunger-sleep-and-defeat:island-sleep",
+          "title": "Island Sleep",
+          "naturalSource": "Island Bed",
+          "storyStart": "Island Sleep",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6719]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6720]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-survival-hunger-sleep-and-defeat:island-passout",
+          "title": "Island Passout",
+          "naturalSource": "Island",
+          "storyStart": "Island Passout",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6717]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6774]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:island-survival-hunger-sleep-and-defeat:island-defeat",
+          "title": "Island Defeat",
+          "naturalSource": "Island Passout",
+          "storyStart": "Island Defeat",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6774]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6739]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    }
+  ],
+  "summary": {
+    "assignedSeries": 10,
+    "partitionedSeries": 10,
+    "excludedSeries": 0,
+    "candidateNodes": 56,
+    "unresolvedSeries": 0,
+    "unresolvedNodes": 0,
+    "verifiedNodes": 0,
+    "e2eDeferred": true
+  }
+}

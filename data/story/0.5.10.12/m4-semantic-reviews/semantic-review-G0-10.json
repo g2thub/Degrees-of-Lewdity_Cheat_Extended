@@ -1,0 +1,1682 @@
+{
+  "schemaVersion": 1,
+  "batchIds": [
+    "G0-10"
+  ],
+  "reviewStatus": "semantic-review-complete-e2e-deferred",
+  "host": {
+    "version": "0.5.10.12",
+    "sha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a",
+    "source": "DoL-0.5.10.12/Degrees of Lewdity.html"
+  },
+  "series": [
+    {
+      "seriesKey": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers",
+      "title": "Underground entry, caves, mines and sewers",
+      "disposition": "partitioned",
+      "sourceArea": "`overworld-underground/loc-*`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:15109",
+          "pid": "15109",
+          "title": "Underground Intro",
+          "passageSha256": "1874471053869923499603b719ae5dbce0b283faca6263ed731846ed52a0ca25",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15109]",
+          "incomingSource": "Briar Hack Fail"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:15111",
+          "pid": "15111",
+          "title": "Underground Cell",
+          "passageSha256": "7ea3f91fe4138861a735355ef51e1c351900fd529e0d6bd33c0ae3ae511d1cce",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15111]",
+          "incomingSource": "Underground Cell Dig"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:15117",
+          "pid": "15117",
+          "title": "Underground Escape",
+          "passageSha256": "9e31869880b8b246756f8c96cddb2746ff422e0cc779209816163a25d8705ed1",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15117]",
+          "incomingSource": "Underground Cell Dig"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:14845",
+          "pid": "14845",
+          "title": "Mines Intro",
+          "passageSha256": "5916bf0ddb12937df910a66cd44a6ba8cd791b5ed98cc07a7becf2d97025dd7c",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14845]",
+          "incomingSource": "Flats Auction 8"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:14868",
+          "pid": "14868",
+          "title": "Mines",
+          "passageSha256": "77426543cf13f756e7238f4d32550aabaf943328fc339f7d9f89befc6301fd87",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14868]",
+          "incomingSource": "Widgets Text"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:14882",
+          "pid": "14882",
+          "title": "Mines Escape",
+          "passageSha256": "2603e3d09fd0bd1c1272f6c5dcb58b5fd0172abee1b81a4825b23d53dcb36cfc",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14882]",
+          "incomingSource": "Mines Guards Gangrape Finish"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:14922",
+          "pid": "14922",
+          "title": "Sewers Descend",
+          "passageSha256": "a76cd44b707fd3f969dccc057cec7feb1e5371f33414e152a84fe5ba21cde450",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14922]",
+          "incomingSource": "Drain Ladder"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:14923",
+          "pid": "14923",
+          "title": "Sewers Intro",
+          "passageSha256": "e321519b851782ad41ccdc4141757dca185eb6613b9969d7ebf0c0322211bff6",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14923]",
+          "incomingSource": "Beach Slug Escape"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:14943",
+          "pid": "14943",
+          "title": "Sewers Escape",
+          "passageSha256": "652122b5520c9f0c0fba481cc5457057828925034a88f8a024b1f1cb6a2599e7",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14943]",
+          "incomingSource": "Sewers Intro Fight Finish"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:underground-intro",
+          "title": "Underground Intro",
+          "naturalSource": "Briar Hack Fail",
+          "storyStart": "Underground Intro",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=5062]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15109]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:underground-cell",
+          "title": "Underground Cell",
+          "naturalSource": "Underground Cell Dig",
+          "storyStart": "Underground Cell",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15114]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15111]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:underground-escape",
+          "title": "Underground Escape",
+          "naturalSource": "Underground Cell Dig",
+          "storyStart": "Underground Escape",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15114]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15117]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines-intro",
+          "title": "Mines Intro",
+          "naturalSource": "Flats Auction 8",
+          "storyStart": "Mines Intro",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6032]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14845]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines",
+          "title": "Mines",
+          "naturalSource": "Widgets Text",
+          "storyStart": "Mines",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=380]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14868]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines-escape",
+          "title": "Mines Escape",
+          "naturalSource": "Mines Guards Gangrape Finish",
+          "storyStart": "Mines Escape",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14864]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14882]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:sewers-descend",
+          "title": "Sewers Descend",
+          "naturalSource": "Drain Ladder",
+          "storyStart": "Sewers Descend",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14908]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14922]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:sewers-intro",
+          "title": "Sewers Intro",
+          "naturalSource": "Beach Slug Escape",
+          "storyStart": "Sewers Intro",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14790]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14923]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:sewers-escape",
+          "title": "Sewers Escape",
+          "naturalSource": "Sewers Intro Fight Finish",
+          "storyStart": "Sewers Escape",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14929]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14943]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:smuggler-route",
+      "title": "Smuggler route",
+      "disposition": "partitioned",
+      "sourceArea": "`special-smuggler`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:14791",
+          "pid": "14791",
+          "title": "Smuggler Pub Intro",
+          "passageSha256": "121f3efb51704e0ee675358c5defaaf6e8e189d1ed15dddccb972378f70fac97",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14791]",
+          "incomingSource": "Widgets Cave"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:14806",
+          "pid": "14806",
+          "title": "Smuggler Pub",
+          "passageSha256": "d734b96c7215f0b6a1f3202b6aa88feb6717f832062379ba8ae54aca24f66f04",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14806]",
+          "incomingSource": "Beach Cave"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:14804",
+          "pid": "14804",
+          "title": "Smuggler Pub Sewer Intro",
+          "passageSha256": "e3ea56780406ad2952b18a5b7b41b84fa5be636160aee87e6d26c30811b68bc3",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14804]",
+          "incomingSource": "Sewers Algae"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:14805",
+          "pid": "14805",
+          "title": "Smuggler Pub Beach Cave Intro",
+          "passageSha256": "e7270d3c805487bcb5df9288d970925a8bd9aa9e41a2a5029923fc96d705775c",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14805]",
+          "incomingSource": "Beach Cave"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:15159",
+          "pid": "15159",
+          "title": "Smuggler Forest",
+          "passageSha256": "087da3b0e939e52450e69dd2707e8055b115ff6ff16bef9ae02b048e7929d3ad",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15159]",
+          "incomingSource": "Forest"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:15158",
+          "pid": "15158",
+          "title": "Smuggler Steal",
+          "passageSha256": "525b8d62b7ba51898e6a263eab469116b194f3816608894b67d755eacfe5866b",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15158]",
+          "incomingSource": "Widgets Smuggler"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:smuggler-route:smuggler-pub-intro",
+          "title": "Smuggler Pub Intro",
+          "naturalSource": "Widgets Cave",
+          "storyStart": "Smuggler Pub Intro",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14844]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14791]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:smuggler-route:smuggler-pub",
+          "title": "Smuggler Pub",
+          "naturalSource": "Beach Cave",
+          "storyStart": "Smuggler Pub",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14742]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14806]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:smuggler-route:smuggler-pub-sewer-intro",
+          "title": "Smuggler Pub Sewer Intro",
+          "naturalSource": "Sewers Algae",
+          "storyStart": "Smuggler Pub Sewer Intro",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15029]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14804]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:smuggler-route:smuggler-pub-beach-cave-intro",
+          "title": "Smuggler Pub Beach Cave Intro",
+          "naturalSource": "Beach Cave",
+          "storyStart": "Smuggler Pub Beach Cave Intro",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14742]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14805]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:smuggler-route:smuggler-forest",
+          "title": "Smuggler Forest",
+          "naturalSource": "Forest",
+          "storyStart": "Smuggler Forest",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1223]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15159]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:smuggler-route:smuggler-steal",
+          "title": "Smuggler Steal",
+          "naturalSource": "Widgets Smuggler",
+          "storyStart": "Smuggler Steal",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15162]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15158]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:underground-robin-encounters",
+      "title": "Underground Robin encounters",
+      "disposition": "partitioned",
+      "sourceArea": "`loc-underground/robin`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:15121",
+          "pid": "15121",
+          "title": "Underground Cell Robin Talk",
+          "passageSha256": "c617a5993ffc36d96048661cff27a747fbe43f8cfb8d3a8a5a168c89fdc5a1f1",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15121]",
+          "incomingSource": "Widgets Underground"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:15123",
+          "pid": "15123",
+          "title": "Underground Robin Stage Intro",
+          "passageSha256": "72d1d5d2983e6732fd13f0e120c5f289822135efb1e423225a82fb3edd37c858",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15123]",
+          "incomingSource": "Underground Cell"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:15128",
+          "pid": "15128",
+          "title": "Underground Robin Dice Intro",
+          "passageSha256": "a0504daca716e1934a791c4c881c0eca6b89f46f9d8d947b8b2db1fb815d5caf",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15128]",
+          "incomingSource": "Underground Cell"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:15134",
+          "pid": "15134",
+          "title": "Underground Robin Tentacles Intro",
+          "passageSha256": "a10014e1dc7fe51ea05ffbca03ac6b214fbffe5807c4d53e7764a6830ebcc00d",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15134]",
+          "incomingSource": "Underground Cell"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:15137",
+          "pid": "15137",
+          "title": "Underground Robin Machine Intro",
+          "passageSha256": "e632f30d71e3441d5e5434ed84c1d9825db59bf1c6267d4dc3ee6a4951f8bb30",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15137]",
+          "incomingSource": "Underground Cell"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:15140",
+          "pid": "15140",
+          "title": "Underground Robin Kiss Intro",
+          "passageSha256": "148d2fe1369a73d1832172c7664229c2657b53730004c39ab47ae8db0fbbcee7",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15140]",
+          "incomingSource": "Underground Cell"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:15143",
+          "pid": "15143",
+          "title": "Underground Robin Hunt Intro",
+          "passageSha256": "7cc89691731c45ba52577232bf8e9baa3df73ddcf0ea216201c05abd8b0589b1",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15143]",
+          "incomingSource": "Underground Cell"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:15149",
+          "pid": "15149",
+          "title": "Underground Robin Escape Stalk",
+          "passageSha256": "60669688d24ea66f1b6dc516d223668bd51419ca39e975ed85bf71ee6aed1241",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15149]",
+          "incomingSource": "Widgets Underground Robin"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:underground-robin-encounters:underground-cell-robin-talk",
+          "title": "Underground Cell Robin Talk",
+          "naturalSource": "Widgets Underground",
+          "storyStart": "Underground Cell Robin Talk",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15157]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15121]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:underground-robin-encounters:underground-robin-stage-intro",
+          "title": "Underground Robin Stage Intro",
+          "naturalSource": "Underground Cell",
+          "storyStart": "Underground Robin Stage Intro",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15111]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15123]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:underground-robin-encounters:underground-robin-dice-intro",
+          "title": "Underground Robin Dice Intro",
+          "naturalSource": "Underground Cell",
+          "storyStart": "Underground Robin Dice Intro",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15111]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15128]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:underground-robin-encounters:underground-robin-tentacles-intro",
+          "title": "Underground Robin Tentacles Intro",
+          "naturalSource": "Underground Cell",
+          "storyStart": "Underground Robin Tentacles Intro",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15111]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15134]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:underground-robin-encounters:underground-robin-machine-intro",
+          "title": "Underground Robin Machine Intro",
+          "naturalSource": "Underground Cell",
+          "storyStart": "Underground Robin Machine Intro",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15111]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15137]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:underground-robin-encounters:underground-robin-kiss-intro",
+          "title": "Underground Robin Kiss Intro",
+          "naturalSource": "Underground Cell",
+          "storyStart": "Underground Robin Kiss Intro",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15111]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15140]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:underground-robin-encounters:underground-robin-hunt-intro",
+          "title": "Underground Robin Hunt Intro",
+          "naturalSource": "Underground Cell",
+          "storyStart": "Underground Robin Hunt Intro",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15111]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15143]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:underground-robin-encounters:underground-robin-escape-stalk",
+          "title": "Underground Robin Escape Stalk",
+          "naturalSource": "Widgets Underground Robin",
+          "storyStart": "Underground Robin Escape Stalk",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15120]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15149]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:pregnancy-and-children",
+      "title": "Pregnancy and children",
+      "disposition": "partitioned",
+      "sourceArea": "`base-system/pregnancy`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:317",
+          "pid": "317",
+          "title": "Pregnancy Introduction",
+          "passageSha256": "91cfa3b04526a3583abb698aca1bb8af01f432b1523fa51936fd999bddd28ba7",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=317]",
+          "incomingSource": "Hospital Foyer"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:359",
+          "pid": "359",
+          "title": "Pregnancy ultrasound",
+          "passageSha256": "42d5a90e410a41914fe21970410807c9fd8f1c8f6bdf8fd6ef6ef9bd551e5c40",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=359]",
+          "incomingSource": "Hospital Foyer"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:329",
+          "pid": "329",
+          "title": "Pregnancy Birth Hospital",
+          "passageSha256": "2bb72414ce7d5f1431e4a6f122a4b066d6e31fde84a158f5100c6ca749aad7f8",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=329]",
+          "incomingSource": "Farm PC Birth"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:342",
+          "pid": "342",
+          "title": "Pregnancy Birth Forest Shop",
+          "passageSha256": "47633eb14c847fb77f9076a13af244c8640e7405560a3b3f5dace41d6c3d4c8d",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=342]",
+          "incomingSource": "Pregnancy Birth Forest Shop Rescue"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:623",
+          "pid": "623",
+          "title": "Pregnancy Birth Asylum",
+          "passageSha256": "eb6c412380516e935bb32d80382c034f068f8938455514746d21568ad638d27a",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=623]",
+          "incomingSource": "Pregnancy2"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:301",
+          "pid": "301",
+          "title": "Children Activity Events",
+          "passageSha256": "7360dc6730febc1f265849c3028e133335b4a2a55c8fa6a4636779c394a1aee2",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=301]",
+          "incomingSource": "Widgets children"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:pregnancy-and-children:pregnancy-introduction",
+          "title": "Pregnancy Introduction",
+          "naturalSource": "Hospital Foyer",
+          "storyStart": "Pregnancy Introduction",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6559]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=317]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:pregnancy-and-children:pregnancy-ultrasound",
+          "title": "Pregnancy ultrasound",
+          "naturalSource": "Hospital Foyer",
+          "storyStart": "Pregnancy ultrasound",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6559]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=359]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:pregnancy-and-children:pregnancy-birth-hospital",
+          "title": "Pregnancy Birth Hospital",
+          "naturalSource": "Farm PC Birth",
+          "storyStart": "Pregnancy Birth Hospital",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2958]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=329]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:pregnancy-and-children:pregnancy-birth-forest-shop",
+          "title": "Pregnancy Birth Forest Shop",
+          "naturalSource": "Pregnancy Birth Forest Shop Rescue",
+          "storyStart": "Pregnancy Birth Forest Shop",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=341]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=342]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:pregnancy-and-children:pregnancy-birth-asylum",
+          "title": "Pregnancy Birth Asylum",
+          "naturalSource": "Pregnancy2",
+          "storyStart": "Pregnancy Birth Asylum",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=369]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=623]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:pregnancy-and-children:children-activity-events",
+          "title": "Children Activity Events",
+          "naturalSource": "Widgets children",
+          "storyStart": "Children Activity Events",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=314]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=301]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:nightmare-and-corruption-scenes",
+      "title": "Nightmare and corruption scenes",
+      "disposition": "partitioned",
+      "sourceArea": "`special-nightmares`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13233",
+          "pid": "13233",
+          "title": "Nightmare Eden",
+          "passageSha256": "b55b23fa83c025af357fa745b142b0a7d4bbe5efb1f085e4bb44fd31380ad2c5",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13233]",
+          "incomingSource": "Nightmare Test"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13243",
+          "pid": "13243",
+          "title": "Nightmare Wraith",
+          "passageSha256": "b48787f7eaea0187529ce9dea5182a99445f11c7554f51b15b2b1305abd29a84",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13243]",
+          "incomingSource": "Nightmare Test"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13253",
+          "pid": "13253",
+          "title": "Nightmare Bird",
+          "passageSha256": "50e9f30d02e509f367e0dc33cf19d244b436245e0eaa6328e604e9f4fc481169",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13253]",
+          "incomingSource": "Nightmare Test"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13259",
+          "pid": "13259",
+          "title": "Nightmare Harper",
+          "passageSha256": "019b7c18239d72aaaf517eb0363b28934b947f4a5b76737a1be8806106259df6",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13259]",
+          "incomingSource": "Nightmare Test"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13269",
+          "pid": "13269",
+          "title": "Nightmare Corrupt Sydney",
+          "passageSha256": "ce47aa20170291f15a6cd24eff0cd5f55fe86c9993f035905004cb1545109f16",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13269]",
+          "incomingSource": "Nightmare Test"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13286",
+          "pid": "13286",
+          "title": "Nightmare Alex",
+          "passageSha256": "e39c94282f6999ae00aa20c1c90668fb46b4ef7af4952d5baaa22f8ce8426a25",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13286]",
+          "incomingSource": "Nightmare Test"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13292",
+          "pid": "13292",
+          "title": "Nightmare Witch",
+          "passageSha256": "2809ad8fe61ab9b4aa0bf495c3c89579473e5d8d46a94cd3db1e8d2d81190826",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13292]",
+          "incomingSource": "Nightmare Test"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13306",
+          "pid": "13306",
+          "title": "Nightmare Gwylan",
+          "passageSha256": "90b309b750f2468380fa078e8e1f3c8e3f1f487ad8aead0dcaa2120ecba80ac2",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13306]",
+          "incomingSource": "Widgets Nightmares"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:13316",
+          "pid": "13316",
+          "title": "Nightmare Office",
+          "passageSha256": "5be4ddb2fb3ae3405f1050e15d051cdd06e56ec074b8eb53b937d35e0d437e1a",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13316]",
+          "incomingSource": "Nightmare Test"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:nightmare-and-corruption-scenes:nightmare-eden",
+          "title": "Nightmare Eden",
+          "naturalSource": "Nightmare Test",
+          "storyStart": "Nightmare Eden",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13232]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13233]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:nightmare-and-corruption-scenes:nightmare-wraith",
+          "title": "Nightmare Wraith",
+          "naturalSource": "Nightmare Test",
+          "storyStart": "Nightmare Wraith",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13232]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13243]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:nightmare-and-corruption-scenes:nightmare-bird",
+          "title": "Nightmare Bird",
+          "naturalSource": "Nightmare Test",
+          "storyStart": "Nightmare Bird",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13232]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13253]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:nightmare-and-corruption-scenes:nightmare-harper",
+          "title": "Nightmare Harper",
+          "naturalSource": "Nightmare Test",
+          "storyStart": "Nightmare Harper",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13232]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13259]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:nightmare-and-corruption-scenes:nightmare-corrupt-sydney",
+          "title": "Nightmare Corrupt Sydney",
+          "naturalSource": "Nightmare Test",
+          "storyStart": "Nightmare Corrupt Sydney",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13232]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13269]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:nightmare-and-corruption-scenes:nightmare-alex",
+          "title": "Nightmare Alex",
+          "naturalSource": "Nightmare Test",
+          "storyStart": "Nightmare Alex",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13232]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13286]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:nightmare-and-corruption-scenes:nightmare-witch",
+          "title": "Nightmare Witch",
+          "naturalSource": "Nightmare Test",
+          "storyStart": "Nightmare Witch",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13232]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13292]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:nightmare-and-corruption-scenes:nightmare-gwylan",
+          "title": "Nightmare Gwylan",
+          "naturalSource": "Widgets Nightmares",
+          "storyStart": "Nightmare Gwylan",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13323]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13306]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:nightmare-and-corruption-scenes:nightmare-office",
+          "title": "Nightmare Office",
+          "naturalSource": "Nightmare Test",
+          "storyStart": "Nightmare Office",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13232]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=13316]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:exhibition-and-public-exposure-events",
+      "title": "Exhibition and public-exposure events",
+      "disposition": "partitioned",
+      "sourceArea": "`special-exhibition`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:10412",
+          "pid": "10412",
+          "title": "Street Private Show Strip",
+          "passageSha256": "5fcaa2097439cfd27ddb3e87cbb667e9d830aea22a4322eb97cd66d1a2180c23",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10412]",
+          "incomingSource": "Widgets Street"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:10431",
+          "pid": "10431",
+          "title": "Street Private Photoshoot Alley",
+          "passageSha256": "f0f9785678b1a5d9b41cc03ce68c4782564ef9c1f61b0e5e7b34119a7e48358c",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10431]",
+          "incomingSource": "Street Private Photoshoot Resist"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:10376",
+          "pid": "10376",
+          "title": "Street Exhibitionism Fame Shamed",
+          "passageSha256": "e98cfc3314dfb3a2ac1d5bed25a242d77cffa9ff798a0f0aab3b53ee9a2f4db7",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10376]",
+          "incomingSource": "Widgets Street"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:1089",
+          "pid": "1089",
+          "title": "Forest Cutter Exhibitionism",
+          "passageSha256": "bbabc4bc5ba8b5bf569d8c42c392ac2c08ad50832ef82dc09c3af385fa2d266b",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1089]",
+          "incomingSource": "Widgets Forest"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:4299",
+          "pid": "4299",
+          "title": "Moor Youths Exhibitionism",
+          "passageSha256": "8a95714ae03c1357a05b7515ba93436868160ff06fb9caea86c2714bab893b0f",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4299]",
+          "incomingSource": "Moor Widgets"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:exhibition-and-public-exposure-events:street-private-show-strip",
+          "title": "Street Private Show Strip",
+          "naturalSource": "Widgets Street",
+          "storyStart": "Street Private Show Strip",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10557]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10412]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:exhibition-and-public-exposure-events:street-private-photoshoot-alley",
+          "title": "Street Private Photoshoot Alley",
+          "naturalSource": "Street Private Photoshoot Resist",
+          "storyStart": "Street Private Photoshoot Alley",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10432]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10431]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:exhibition-and-public-exposure-events:street-exhibitionism-fame-shamed",
+          "title": "Street Exhibitionism Fame Shamed",
+          "naturalSource": "Widgets Street",
+          "storyStart": "Street Exhibitionism Fame Shamed",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10557]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10376]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:exhibition-and-public-exposure-events:forest-cutter-exhibitionism",
+          "title": "Forest Cutter Exhibitionism",
+          "naturalSource": "Widgets Forest",
+          "storyStart": "Forest Cutter Exhibitionism",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1233]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1089]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:exhibition-and-public-exposure-events:moor-youths-exhibitionism",
+          "title": "Moor Youths Exhibitionism",
+          "naturalSource": "Moor Widgets",
+          "storyStart": "Moor Youths Exhibitionism",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4361]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4299]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:masturbation-and-body-state-scenes",
+      "title": "Masturbation and body-state scenes",
+      "disposition": "partitioned",
+      "sourceArea": "`special-masturbation`",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:15416",
+          "pid": "15416",
+          "title": "Masturbation",
+          "passageSha256": "0b1d13c4ca27366752f64ba1a5164d53c588b86ea2eb979380b554a77f3c91fe",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15416]",
+          "incomingSource": "Widgets Sleep"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:1787",
+          "pid": "1787",
+          "title": "Lake Masturbation",
+          "passageSha256": "0b1d13c4ca27366752f64ba1a5164d53c588b86ea2eb979380b554a77f3c91fe",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1787]",
+          "incomingSource": "Lake Insect"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:6776",
+          "pid": "6776",
+          "title": "Island Masturbation",
+          "passageSha256": "48075bc2137d4517af42c313b2d9bc4d95ea05260311ac7cc6ce0f59d41f8e1b",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6776]",
+          "incomingSource": "Island"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:549",
+          "pid": "549",
+          "title": "Asylum Masturbation",
+          "passageSha256": "34c0f87162451456a179714c5d8dd35d791c0e5dbaa3ed96c452c4103d6ac163",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=549]",
+          "incomingSource": "Asylum Widgets"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:4249",
+          "pid": "4249",
+          "title": "Moor Flower Masturbation",
+          "passageSha256": "1b2bd994008aa3c8cc2e8c69090f171d2d1263fdb84db35d73b101db9e2c47ef",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4249]",
+          "incomingSource": "Moor Flower"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:masturbation-and-body-state-scenes:masturbation",
+          "title": "Masturbation",
+          "naturalSource": "Widgets Sleep",
+          "storyStart": "Masturbation",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=376]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=15416]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:masturbation-and-body-state-scenes:lake-masturbation",
+          "title": "Lake Masturbation",
+          "naturalSource": "Lake Insect",
+          "storyStart": "Lake Masturbation",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1745]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1787]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:masturbation-and-body-state-scenes:island-masturbation",
+          "title": "Island Masturbation",
+          "naturalSource": "Island",
+          "storyStart": "Island Masturbation",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6717]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6776]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:masturbation-and-body-state-scenes:asylum-masturbation",
+          "title": "Asylum Masturbation",
+          "naturalSource": "Asylum Widgets",
+          "storyStart": "Asylum Masturbation",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=636]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=549]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:masturbation-and-body-state-scenes:moor-flower-masturbation",
+          "title": "Moor Flower Masturbation",
+          "naturalSource": "Moor Flower",
+          "storyStart": "Moor Flower Masturbation",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4247]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4249]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:seasonal-christmas-halloween-and-valentine-events",
+      "title": "Seasonal Christmas, Halloween and Valentine events",
+      "disposition": "partitioned",
+      "sourceArea": "seasonal files across locations",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:1829",
+          "pid": "1829",
+          "title": "Christmas Mirror",
+          "passageSha256": "bdb0d22363c4e7274d76b368f0217cfe308c5b8b697311a592e4bdf1a630dd79",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1829]",
+          "incomingSource": "Bedroom"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:1974",
+          "pid": "1974",
+          "title": "Lake Halloween Party",
+          "passageSha256": "dddf08c49e5accf5b714c427c724cb49f4fdffb256977a60a8c720cd659b6e22",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1974]",
+          "incomingSource": "Lake Halloween Wolves Ignore"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:794",
+          "pid": "794",
+          "title": "Eden Halloween",
+          "passageSha256": "bbcc94fa27afc92d8f36b2436dbc82b23329cd5c533f5704f5ba3037ac892004",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=794]",
+          "incomingSource": "Cabin Eden Actions"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:660",
+          "pid": "660",
+          "title": "Eden Christmas Meal",
+          "passageSha256": "5d98dcdf2a976cbd3e49b9a881f1417b1e28697c57421c0166dc7098887fef64",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=660]",
+          "incomingSource": "Eden Jacket"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:960",
+          "pid": "960",
+          "title": "Eden Valentines Bath",
+          "passageSha256": "911f27cccb4203363e4c857fb23ec021ca683430b7757de35a5da3dbe94aff30",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=960]",
+          "incomingSource": "Eden Cabin"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:1251",
+          "pid": "1251",
+          "title": "Gwylan Talk Clothes Halloween",
+          "passageSha256": "74749de0c91b7de18fae8ecbded56a98a8acf25fe327d4968756d28632aa1062",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1251]",
+          "incomingSource": "Gwylan Talk Clothes Halloween 2"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:1273",
+          "pid": "1273",
+          "title": "Gwylan Talk Clothes Valentines",
+          "passageSha256": "d6d4be63823c5fa9ee7b833c272d6c1da2bc3c8a17a5aa2031da60d145a1bf19",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1273]",
+          "incomingSource": "Gwylan Widgets"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:seasonal-christmas-halloween-and-valentine-events:christmas-mirror",
+          "title": "Christmas Mirror",
+          "naturalSource": "Bedroom",
+          "storyStart": "Christmas Mirror",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6353]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1829]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:seasonal-christmas-halloween-and-valentine-events:lake-halloween-party",
+          "title": "Lake Halloween Party",
+          "naturalSource": "Lake Halloween Wolves Ignore",
+          "storyStart": "Lake Halloween Party",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1976]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1974]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:seasonal-christmas-halloween-and-valentine-events:eden-halloween",
+          "title": "Eden Halloween",
+          "naturalSource": "Cabin Eden Actions",
+          "storyStart": "Eden Halloween",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=851]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=794]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:seasonal-christmas-halloween-and-valentine-events:eden-christmas-meal",
+          "title": "Eden Christmas Meal",
+          "naturalSource": "Eden Jacket",
+          "storyStart": "Eden Christmas Meal",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=659]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=660]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:seasonal-christmas-halloween-and-valentine-events:eden-valentines-bath",
+          "title": "Eden Valentines Bath",
+          "naturalSource": "Eden Cabin",
+          "storyStart": "Eden Valentines Bath",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=849]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=960]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:seasonal-christmas-halloween-and-valentine-events:gwylan-talk-clothes-halloween",
+          "title": "Gwylan Talk Clothes Halloween",
+          "naturalSource": "Gwylan Talk Clothes Halloween 2",
+          "storyStart": "Gwylan Talk Clothes Halloween",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1252]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1251]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:seasonal-christmas-halloween-and-valentine-events:gwylan-talk-clothes-valentines",
+          "title": "Gwylan Talk Clothes Valentines",
+          "naturalSource": "Gwylan Widgets",
+          "storyStart": "Gwylan Talk Clothes Valentines",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1742]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1273]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:hopeless-cycle-and-other-ending-routes",
+      "title": "Hopeless Cycle and other ending routes",
+      "disposition": "partitioned",
+      "sourceArea": "`loc-museum/painting-snake*`, ending-tag roots",
+      "sourceEvidence": [
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7228",
+          "pid": "7228",
+          "title": "Hopeless Cycle Ending F",
+          "passageSha256": "42d9d1a7c4e2926d260053ec99307f6d069098d34ab877ca4bbc66a9daaaa7e5",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7228]",
+          "incomingSource": "Hopeless Cycle Dungeon"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7229",
+          "pid": "7229",
+          "title": "Hopeless Cycle Ending E",
+          "passageSha256": "9e05506d8910de0b16a74ab010524ce0cc46ac92d43c57102c653ab34598c696",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7229]",
+          "incomingSource": "Hopeless Cycle Bunk"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7231",
+          "pid": "7231",
+          "title": "Hopeless Cycle Ending D",
+          "passageSha256": "6f76abccb1f0b6f7da597e59c4df347ac3f99a6b1a77016d45df3058a805db05",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7231]",
+          "incomingSource": "Hopeless Cycle Blood Choice"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7233",
+          "pid": "7233",
+          "title": "Hopeless Cycle Ending C",
+          "passageSha256": "ccae7230253954f5f701865642180faf9137c7fe14ca20709d830de761ff0553",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7233]",
+          "incomingSource": "Hopeless Cycle Prayer Report 4"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7236",
+          "pid": "7236",
+          "title": "Hopeless Cycle Ending B",
+          "passageSha256": "657e94626d34e9c94b4d3a40db9d065ff8f32ae2fb03b4aee9ecacd4aaa03ee8",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7236]",
+          "incomingSource": "Hopeless Cycle Ending S Attempt"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7242",
+          "pid": "7242",
+          "title": "Hopeless Cycle Ending A",
+          "passageSha256": "7a6eb80ca468eeaa50f73957bcf00245ee6f45fda141fe8c10a3c39237554efd",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7242]",
+          "incomingSource": "Hopeless Cycle Blood Heart"
+        },
+        {
+          "entityKey": "d6b1e6ac8ba2:passage:7251",
+          "pid": "7251",
+          "title": "Hopeless Cycle Ending S",
+          "passageSha256": "b8d3bccc66618ae9b231d94733375fd2b2deee9735c0ce4b32911fe245492498",
+          "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7251]",
+          "incomingSource": "Hopeless Cycle Blood Intervene 2"
+        }
+      ],
+      "nodes": [
+        {
+          "eventId": "dol-0.5.10.12:hopeless-cycle-and-other-ending-routes:hopeless-cycle-ending-f",
+          "title": "Hopeless Cycle Ending F",
+          "naturalSource": "Hopeless Cycle Dungeon",
+          "storyStart": "Hopeless Cycle Ending F",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7158]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7228]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:hopeless-cycle-and-other-ending-routes:hopeless-cycle-ending-e",
+          "title": "Hopeless Cycle Ending E",
+          "naturalSource": "Hopeless Cycle Bunk",
+          "storyStart": "Hopeless Cycle Ending E",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7198]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7229]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:hopeless-cycle-and-other-ending-routes:hopeless-cycle-ending-d",
+          "title": "Hopeless Cycle Ending D",
+          "naturalSource": "Hopeless Cycle Blood Choice",
+          "storyStart": "Hopeless Cycle Ending D",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7223]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7231]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:hopeless-cycle-and-other-ending-routes:hopeless-cycle-ending-c",
+          "title": "Hopeless Cycle Ending C",
+          "naturalSource": "Hopeless Cycle Prayer Report 4",
+          "storyStart": "Hopeless Cycle Ending C",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7207]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7233]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:hopeless-cycle-and-other-ending-routes:hopeless-cycle-ending-b",
+          "title": "Hopeless Cycle Ending B",
+          "naturalSource": "Hopeless Cycle Ending S Attempt",
+          "storyStart": "Hopeless Cycle Ending B",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7248]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7236]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:hopeless-cycle-and-other-ending-routes:hopeless-cycle-ending-a",
+          "title": "Hopeless Cycle Ending A",
+          "naturalSource": "Hopeless Cycle Blood Heart",
+          "storyStart": "Hopeless Cycle Ending A",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7224]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7242]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-static-link",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        },
+        {
+          "eventId": "dol-0.5.10.12:hopeless-cycle-and-other-ending-routes:hopeless-cycle-ending-s",
+          "title": "Hopeless Cycle Ending S",
+          "naturalSource": "Hopeless Cycle Blood Intervene 2",
+          "storyStart": "Hopeless Cycle Ending S",
+          "sourceRefs": [
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7226]",
+            "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7251]"
+          ],
+          "blockers": [
+            "condition-inventory-pending",
+            "exact-host-e2e-deferred"
+          ],
+          "adaptationStatus": "candidate",
+          "evidenceQuality": "exact-host-string-dispatch",
+          "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary."
+        }
+      ],
+      "evidenceQuality": "exact-host-passage-and-entry-trace",
+      "reviewNotes": "The series is partitioned at player-visible roots. Mechanical hubs, widgets and branch continuations are not independent launch nodes."
+    }
+  ],
+  "summary": {
+    "assignedSeries": 9,
+    "partitionedSeries": 9,
+    "excludedSeries": 0,
+    "candidateNodes": 62,
+    "unresolvedSeries": 0,
+    "unresolvedNodes": 0,
+    "verifiedNodes": 0,
+    "e2eDeferred": true
+  }
+}

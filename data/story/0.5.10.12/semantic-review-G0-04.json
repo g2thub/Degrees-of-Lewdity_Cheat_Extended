@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "batchIds": ["G0-04"],
+  "reviewStatus": "boundary-reviewed-with-blockers",
+  "host": {
+    "version": "0.5.10.12",
+    "sha256": "d6b1e6ac8ba29ea48154e5716121a05f73418039b407a82afa80fdebd3018c4a"
+  },
+  "series": [
+    {
+      "seriesKey": "dol-0.5.10.12:school-daily-classes-maths",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Maths Lesson", "pid": "9012", "sha256": "e0a44da625809ff2598213e01af010a82f8932b8c7d704b84b5903e1c417eb71"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:school-maths:daily-lesson", "title": "Maths daily lesson", "naturalSource": "Maths Classroom", "storyStart": "Maths Lesson", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9012"], "blockers": ["condition-inventory-pending", "random-class-event-selector-contract-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:school-maths:competition", "title": "Maths competition", "naturalSource": "Maths Competition Enter", "storyStart": "Maths Competition Intro", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9589"], "blockers": ["competition-stage-and-entry-gates-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "high",
+      "reviewNotes": "Daily lesson branches and Whitney/random lesson continuations merge into Maths Lesson; the competition has a separate player-visible entry chain."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:school-daily-classes-science",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Science Lesson", "pid": "9048", "sha256": "f4dc604e23ca6564df8dfa105af8f8fa47db1166365222fa2daa3b6b33d5a143"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:school-science:daily-lesson", "title": "Science daily lesson", "naturalSource": "Science Classroom", "storyStart": "Science Lesson", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9048"], "blockers": ["condition-inventory-pending", "random-class-event-selector-contract-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:school-science:fair", "title": "Science fair", "naturalSource": "Cliff Street", "storyStart": "Science Fair", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9656"], "blockers": ["science-project-stage-and-fair-date-gates-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "high",
+      "reviewNotes": "Dissection, terrarium, undress and ordinary classroom branches converge back through Science Lesson; Science Fair is a separate staged public event."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:school-daily-classes-swimming",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Swimming Lesson", "pid": "9085", "sha256": "cf990cc33034bf27144b466b2c236101c992d21b7acae3c7f58e824751bcd2eb"}],
+      "nodes": [{"eventId": "dol-0.5.10.12:school-swimming:daily-lesson", "title": "Swimming daily lesson", "naturalSource": "School Pool", "storyStart": "Swimming Lesson", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9085"], "blockers": ["condition-inventory-pending", "swimwear-and-random-event-selector-contract-pending"], "adaptationStatus": "candidate"}],
+      "evidenceQuality": "high",
+      "reviewNotes": "Pool clothing checks and random swimming encounters are bootstrap/continuation dependencies of the daily lesson, not independent roots."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:school-daily-classes-housekeeping",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "Housekeeping Lesson", "pid": "8933", "sha256": "c6b6c1d12a4a400a5719a9430e14885bfe569adc73c89c1b442a3e8e5e23cfbb"}],
+      "nodes": [{"eventId": "dol-0.5.10.12:school-housekeeping:daily-lesson", "title": "Housekeeping daily lesson", "naturalSource": "Housekeeping Classroom", "storyStart": "Housekeeping Lesson", "sourceRefs": ["host:d6b1e6ac8ba2:passage:8933"], "blockers": ["condition-inventory-pending", "housekeeping-task-selector-contract-pending"], "adaptationStatus": "candidate"}],
+      "evidenceQuality": "high",
+      "reviewNotes": "Bin, pans, rubbish, sink, trip and vacuum passages are selected lesson branches and merge into the daily lesson node."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:school-exams-and-inspections",
+      "disposition": "partitioned",
+      "sourceEvidence": [
+        {"passageTitle": "Maths Exam", "pid": "9220", "sha256": "f02f20f78c193009a41add0268b64b47248c266c117908377d12b608256a18e6"},
+        {"passageTitle": "Breast Inspection", "pid": "9382", "sha256": "2af2fdfdf24397b5023e16cd044b76f52672583df5d33ed73623b82bcefa9ced"}
+      ],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:school-exam:english", "title": "English exam", "naturalSource": "English Lesson", "storyStart": "English Exam", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9221"], "blockers": ["exam-date-and-skill-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:school-exam:history", "title": "History exam", "naturalSource": "History Lesson", "storyStart": "History Exam", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9222"], "blockers": ["exam-date-and-skill-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:school-exam:maths", "title": "Maths exam", "naturalSource": "Maths Lesson", "storyStart": "Maths Exam", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9220"], "blockers": ["exam-date-and-skill-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:school-exam:science", "title": "Science exam", "naturalSource": "Science Lesson", "storyStart": "Science Exam", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9219"], "blockers": ["exam-date-and-skill-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:school-exam:housekeeping", "title": "Housekeeping exam", "naturalSource": "Housekeeping Lesson", "storyStart": "Housekeeping Exam", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9223"], "blockers": ["exam-date-and-skill-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:school-inspection:breast", "title": "Breast inspection", "naturalSource": "Science Lesson", "storyStart": "Breast Inspection", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9382"], "blockers": ["anatomy-and-inspection-selector-gates-pending", "high-risk-state-confirmation-policy-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:school-inspection:penis", "title": "Penis inspection", "naturalSource": "Science Lesson", "storyStart": "Penis Inspection", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9378"], "blockers": ["anatomy-and-inspection-selector-gates-pending", "high-risk-state-confirmation-policy-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:school-inspection:pussy", "title": "Pussy inspection", "naturalSource": "Science Lesson", "storyStart": "Pussy Inspection", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9380"], "blockers": ["anatomy-and-inspection-selector-gates-pending", "high-risk-state-confirmation-policy-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "high",
+      "reviewNotes": "Subject exams have distinct opening passages. Anatomy inspections use distinct selector roots; their comply/forced/result pages merge into those roots. No separate Swimming Exam passage exists in the frozen host."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:school-english-play",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "English Play Role Select", "pid": "9155", "sha256": "434ec03dbd6895e29ce6e62b8eecafd8312107c18b0f137c33cce2f7722bf08e"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:english-play:signup", "title": "English play signup and role selection", "naturalSource": "English Play Intro Accept", "storyStart": "English Play Role Select", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9155"], "blockers": ["play-stage-role-and-school-date-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:english-play:performance", "title": "English play performance", "naturalSource": "Cliff Street", "storyStart": "English Play Attend", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9179"], "blockers": ["play-role-rehearsal-and-performance-date-gates-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "high",
+      "reviewNotes": "Signup/rehearsal setup and final performance are independently entered phases; act and backstage passages are continuations of the performance."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:school-science-and-maths-projects",
+      "disposition": "partitioned",
+      "sourceEvidence": [
+        {"passageTitle": "Maths Project", "pid": "9534", "sha256": "c0d05958a0efb19e012c152bb3e377104a4cc52044b8f32c98b5289ed60f0aaa"},
+        {"passageTitle": "Science Project", "pid": "9652", "sha256": "eb1cdf53a2e7e1a6f47bb4469c78c7fcdb6e20cc5c2402bb5869eb30b05a1c77"}
+      ],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:school-project:maths", "title": "Maths project work", "naturalSource": "School Library", "storyStart": "Maths Project", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9534"], "blockers": ["maths-project-task-bundle-and-location-selector-pending", "scope-overlap-with-river-soup-kitchen-series"], "adaptationStatus": "condition-planned"},
+        {"eventId": "dol-0.5.10.12:school-project:science", "title": "Science project work", "naturalSource": "School Library", "storyStart": "Science Project", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9652"], "blockers": ["science-project-task-bundle-and-specimen-selector-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "high",
+      "reviewNotes": "Maths and science projects have independent task roots. Home/mansion/library outcomes and specimen choices are continuations; Soup Kitchen Maths remains a different node owned by the River series."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:school-detention-and-special-nights",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "School Detention", "pid": "9116", "sha256": "86ed2b7e8b9bf6719cde41108bc58ad91cb1edae9980dac2d5f737d894483402"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:school:detention", "title": "School detention", "naturalSource": "Hallways", "storyStart": "School Detention", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9116"], "blockers": ["detention-count-time-and-punishment-selector-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:school:night-pool-party", "title": "School night pool party", "naturalSource": "School Pool", "storyStart": "School Night Pool Party", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9675"], "blockers": ["special-night-date-invitation-and-swimwear-gates-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "high",
+      "reviewNotes": "Ordinary detention and the scheduled pool party are separate source entries. Paddle/car/lines and party branches merge into their respective roots."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:school-infirmary-and-changing-room-events",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "School Infirmary", "pid": "9344", "sha256": "e9d8ad872545a23083f7919cc0b1f07faba9139ab2ec07128df3c8c4cf5391a9"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:school:infirmary-visit", "title": "School infirmary visit", "naturalSource": "Hallways", "storyStart": "School Infirmary", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9344"], "blockers": ["health-passout-npc-priority-and-treatment-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:school:changing-room-swap", "title": "School changing-room swap", "naturalSource": "School Changing Swap", "storyStart": "School Changing Wait", "sourceRefs": ["host:d6b1e6ac8ba2:passage:8775"], "blockers": ["sex-body-clothing-and-swap-selector-gates-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "high",
+      "reviewNotes": "Infirmary visits and changing-room swaps have separate hubs and state bundles. NPC treatment and changing-room encounter branches merge below these roots."
+    },
+    {
+      "seriesKey": "dol-0.5.10.12:school-library-and-toilets-encounters",
+      "disposition": "partitioned",
+      "sourceEvidence": [{"passageTitle": "School Library", "pid": "9405", "sha256": "9571218cad832a0e3f5294c420b016d99fc91a04b8ab3ea1fbcf8c3932659a11"}],
+      "nodes": [
+        {"eventId": "dol-0.5.10.12:school:library", "title": "School library", "naturalSource": "Hallways", "storyStart": "School Library", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9405"], "blockers": ["library-hours-project-and-npc-priority-gates-pending"], "adaptationStatus": "candidate"},
+        {"eventId": "dol-0.5.10.12:school:toilets", "title": "School toilets encounter", "naturalSource": "Hallways", "storyStart": "School Toilets", "sourceRefs": ["host:d6b1e6ac8ba2:passage:9740"], "blockers": ["toilet-encounter-selector-and-npc-priority-gates-pending"], "adaptationStatus": "candidate"}
+      ],
+      "evidenceQuality": "high",
+      "reviewNotes": "Library and toilets are distinct navigation sources; study, shop, harassment and toilet encounter result pages merge under their location root."
+    }
+  ],
+  "summary": {
+    "seriesReviewed": 10,
+    "partitioned": 10,
+    "excluded": 0,
+    "proposedNodes": 24,
+    "sourceAdaptedNodes": 0,
+    "verifiedNodes": 0,
+    "reviewScope": "series boundaries and proposed native entry roots; full condition/state inventory remains blocked"
+  }
+}
