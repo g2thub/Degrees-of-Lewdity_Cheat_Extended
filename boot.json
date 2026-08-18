@@ -59,6 +59,8 @@
     "scripts/CE_StoryAdapter_E1_Tenyclus.js",
     "scripts/CE_StoryAdapter_W2MathsProject.js",
     "scripts/CE_StoryAdapter_Wave2_CombatCaptivity.js",
+    "scripts/CE_StoryWave3AContracts.js",
+    "scripts/CE_StoryAdapter_Wave3A.js",
     "scripts/CE_StoryEventsTab.js"
   ],
   "tweeFileList": [

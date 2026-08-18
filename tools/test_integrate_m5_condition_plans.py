@@ -38,7 +38,7 @@ class IntegrateM5ConditionPlansTest(unittest.TestCase):
         counts = {}
         for node in result["nodes"]:
             counts[node["adaptationStatus"]] = counts.get(node["adaptationStatus"], 0) + 1
-        self.assertEqual(counts, {"candidate": 443, "condition-planned": 4, "source-adapted": 6})
+        self.assertEqual(counts, {"candidate": 443, "source-adapted": 10})
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@
 **生效日期：** 2026-08-18
 **宿主：** DoL `0.5.10.12`
 **模组：** Cheat Extended 1.22.1
-**当前阶段：** G3 节点适配（Wave 3 readiness）
+**当前阶段：** G3 节点适配（Wave 3 contract admission complete）
 **Wave 0：** 2026-08-18 关闭
 
 本文取代此前所有进度报告、剩余工作快照和“下一步摘要”。过程规范仍以 [STORY_FULL_DELIVERY_WORKFLOW.md](STORY_FULL_DELIVERY_WORKFLOW.md) 为准；本文只回答三件事：现在到哪了、数字以谁为准、接下来按什么顺序做。
@@ -60,7 +60,7 @@ candidate -> condition-planned -> source-adapted -> verified
 | **G0 分母收敛** | 部分完成 | 99 系列已分界，453 节点已入库。源实体尚未全部挂到节点/排除/blocker；这项改为后台清理，不再挡住 G3 |
 | **G1 平台硬化** | **关闭** | 六条失败路径、单一 catalog、运行时硬化与零 pending hook 均有可重复测试证据；裸 `true` 不能通过 gate |
 | **G2 适配器家族** | 关闭 | 8/10 已按单测批准；随机选择器、怀孕/结局延期。家族批准不再要求精确宿主 E2E |
-| **G3 节点适配** | **进行中** | 10/453 source-adapted，0/453 verified；Wave 3 readiness 已通过静态/合同门禁，不再要求 E2E |
+| **G3 节点适配** | **进行中** | 10/453 source-adapted，0/453 verified；Wave 3 风险分类与准入分流完成，3A 已集成 53 条无写入合同 |
 | **G4 产品完成** | 未开始 | 目录 / 注册表 / UI / 测试计数一致；正式 UI 只启用 verified |
 | **G5 全量回归** | 未开始 | 新/早/中/晚存档 + 五项节点检查 |
 | **G6 发布** | 未开始 | 可复现 ZIP、tag、干净安装 / 升级 / 卸载 |
@@ -167,24 +167,26 @@ Wave 2 新增的 4 个节点：
 - Tenyclus 的高风险 launch 在 overlay 清理合同未证明前始终 fail-closed；Brothel 和 Docks 只初始化已批准的原生 combat 事务，不伪造捕获或战斗结果。
 - 四个节点均为 `verified: false`。Wave 2 的剩余工作只包括真实技术 blocker 与统一合同证据收口，不包含浏览器/精确宿主 E2E。
 
-### Wave 3 — 按风险批量适配剩余节点（readiness 已通过）
+### Wave 3 — 按风险批量适配剩余节点（分类与准入已完成）
 
 在 443 个 candidate 上按风险切，不按“再扫一遍 99 个系列”切。
 
 | 子波 | 对象 | 大约规模 | 策略 |
 | --- | ---: | --- | --- |
-| 3A | R0 / R1 | 7 + 86 | 只用已批准家族；优先时间、服装、数值、库存 |
-| 3B | 未评级 | 76 | 先做风险分级，再进入 3A/3C/3D |
-| 3C | R2 | 152 | 必须确认框；关系/任务/一次性标记要成组写 |
-| 3D | R3 | 122 | 无 R3 政策就不写外部存储、结局、怀孕、成就 |
+| 3A | R0 / R1 | 114 | 53 个可进入无写入 source-link 合同，61 个需专用适配器/语义审查 |
+| 3B | 已分类 | 76 | R1 21、R2 46、R3 9；不改变节点晋级状态 |
+| 3C | R2 | 198 | 24 个可进入逐节点合同施工，174 个硬阻塞 |
+| 3D | R3 | 131 | 131 个硬阻塞；无 R3 政策就不写外部存储、结局、怀孕、成就 |
 
 依赖延期家族的节点停在 blocker，不插入假 remedy。
 
 Wave 3 readiness 证据见 `data/story/0.5.10.12/wave3-readiness-evidence.json`，由
 `tests/wave3_readiness.test.js` 从 99 系列目录、453 节点 worklist、boot manifest
-和正式六事件 registry 重算。所有 E2E 已按产品决策取消；该政策不把任何节点
-升级为 `verified`，也不伪造宿主运行证据。延期家族 blocker（random-selector 160、
-pregnancy-ending-external-write 64）继续作为 typed blocker 保留。
+和正式六事件 registry 重算。3A 合同见 `wave3a-contracts.json`，3C/3D 准入见
+`wave3cd-admission.json`。所有 E2E 已按产品决策取消；该政策不把任何节点升级为
+`verified`，也不伪造宿主运行证据。延期家族 blocker（random-selector 160、
+pregnancy-ending-external-write 64）以及 combat/captivity cleanup、外部写入政策
+继续作为 typed blocker 保留。
 
 批次文件 G0-01–10 仍可作为施工切片（每片约 24–79 节点），但汇报完成度时用节点状态，不用“批次审查完成”。
 

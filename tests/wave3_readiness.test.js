@@ -25,21 +25,43 @@ test('Wave 3 readiness evidence is reproducible from the current ledgers', () =>
   assert.equal(worklist.nodes.length, evidence.denominator.nodes);
   assert.deepEqual(statuses, evidence.denominator.statuses);
   assert.deepEqual(candidateRisks, evidence.candidateRiskBuckets);
-  assert.equal(evidence.status, 'ready-for-wave3');
+  assert.equal(evidence.status, 'wave3-admission-complete');
   assert.equal(evidence.e2ePolicy.status, 'cancelled-by-product-decision');
   assert.equal(evidence.e2ePolicy.usedForReadiness, false);
   assert.equal(worklist.nodes.some(node => node.adaptationStatus === 'condition-planned'), false);
   assert.equal(worklist.nodes.filter(node => node.adaptationStatus === 'source-adapted')
     .every(node => node.verified === false), true);
+  assert.equal(worklist.nodes.filter(node => node.adaptationStatus === 'candidate')
+    .every(node => ['R0', 'R1', 'R2', 'R3'].includes(node.riskLevel)), true);
+  assert.deepEqual(evidence.wave3BClassification.distribution,
+    { R0: 0, R1: 21, R2: 46, R3: 9 });
+  assert.equal(evidence.wave3BClassification.status, 'complete');
+  assert.equal(evidence.wave3BClassification.promotionEffect.includes('does not change'), true);
+  assert.deepEqual(evidence.wave3Execution, {
+    status: 'contract-admission-complete',
+    threeA: { candidates: 114, integrationReady: 53, held: 61, verified: 0 },
+    threeC: { candidates: 198, contractWorkAdmitted: 24, hardHold: 174 },
+    threeD: { candidates: 131, contractWorkAdmitted: 0, hardHold: 131 },
+    promotionEffect: 'no candidate is promoted to source-adapted or verified by readiness/admission alone',
+  });
 });
 
 test('Wave 3 readiness keeps manifest, formal catalog, and deferred-family boundaries coherent', () => {
   const boot = load('boot.json');
   const registry = load('story-events.json');
   const evidence = load('data/story/0.5.10.12/wave3-readiness-evidence.json');
+  const wave3a = load('data/story/0.5.10.12/wave3a-contracts.json');
+  const wave3cd = load('data/story/0.5.10.12/wave3cd-admission.json');
   const storyScripts = boot.scriptFileList.filter(file => file.includes('CE_Story'));
   assert.equal(storyScripts.length > 0, true);
   assert.equal(storyScripts.every(file => fs.existsSync(path.join(ROOT, file))), true);
+  assert.equal(wave3a.summary.integrationReady, 53);
+  assert.equal(wave3a.summary.held, 61);
+  assert.equal(wave3a.contracts.every(row => row.promotion.verified === false), true);
+  assert.deepEqual(wave3cd.summary.byDisposition, { 'contract-work-admitted': 24, 'hard-hold': 305 });
+  assert.equal(wave3cd.decisions.every(row => row.promotionAllowed === false), true);
+  assert.equal(boot.scriptFileList.indexOf('scripts/CE_StoryWave3AContracts.js')
+    < boot.scriptFileList.indexOf('scripts/CE_StoryAdapter_Wave3A.js'), true);
   assert.equal(registry.events.length, evidence.formalCatalog.events);
   assert.equal(registry.events.every(event => event.adaptationStatus === 'source-adapted'), true);
   assert.deepEqual(registry.events.map(event => event.eventId), [
@@ -63,6 +85,6 @@ test('Wave 3 readiness keeps manifest, formal catalog, and deferred-family bound
     'adapter-family-unapproved:random-selector': evidence.deferredFamilies['random-selector'],
     'adapter-family-unapproved:pregnancy-ending-external-write': evidence.deferredFamilies['pregnancy-ending-external-write'],
   });
-  assert.equal(worklist.nodes.filter(node => node.riskLevel === 'unassessed')
-    .every(node => node.blockers.includes('risk-classification-pending')), true);
+  assert.equal(worklist.nodes.some(node => node.riskLevel === 'unassessed'), false);
+  assert.equal(worklist.nodes.some(node => node.blockers.includes('risk-classification-pending')), false);
 });
