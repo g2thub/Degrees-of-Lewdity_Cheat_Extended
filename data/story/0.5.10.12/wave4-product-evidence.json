@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "wave": "G4",
+  "status": "product-contract-complete-awaiting-verified-nodes",
+  "gameVersion": "0.5.10.12",
+  "e2ePolicy": "cancelled-by-product-decision",
+  "catalog": {
+    "inventorySeries": 99,
+    "inventoryNodes": 453,
+    "launchableRegistryNodes": 6,
+    "source": "story-events.json",
+    "runtimeSource": "scripts/CE_StoryCatalog.js"
+  },
+  "product": {
+    "search": true,
+    "statusFilter": true,
+    "riskFilter": true,
+    "seriesGrouping": true,
+    "seriesProgress": true,
+    "favorites": true,
+    "recent": true,
+    "detailDiagnostics": true,
+    "verifiedOnlyEnabled": true,
+    "countParity": true,
+    "hardcodedDefinitions": false
+  },
+  "releaseDecision": {
+    "enabledNodeCount": 0,
+    "verifiedNodeCount": 0,
+    "blockedUntil": "at least one launchable node reaches verified status and catalog source parity is automated"
+  },
+  "evidence": {
+    "tests": [
+      "node --test tests/story_events_tab_product.test.js",
+      "node --test tests/story_events_tab.test.js"
+    ],
+    "checkedAt": "2026-08-18"
+  }
+}

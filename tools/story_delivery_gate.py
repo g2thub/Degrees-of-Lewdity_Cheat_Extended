@@ -292,11 +292,14 @@ def evaluate(series_catalog, worklist, registry, evidence, *, root=ROOT, queue_s
         event_id = node.get("eventId")
         item = node_contracts.get(event_id, {})
         missing_checks = NODE_CONTRACT_CHECKS - _passed_names(item.get("checks"))
-        missing_fixtures = set()
+        # Contract evidence must cover the lifecycle states that can expose
+        # stale writes or failed compensation.  Browser E2E is retired, so
+        # these fixture declarations are the portable regression evidence.
+        missing_fixtures = FIXTURE_CLASSES - set(item.get("fixtures", []))
         if missing_checks or missing_fixtures:
             g5.append(
                 f"node {event_id!r} incomplete regression evidence: "
-                f"checks={sorted(missing_checks)}"
+                f"checks={sorted(missing_checks)}, fixtures={sorted(missing_fixtures)}"
             )
     if included_nodes and len(included_series) == 0:
         g5.append("no included series is declared partitioned/series-complete")

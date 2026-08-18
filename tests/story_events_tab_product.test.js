@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const tab = require('../scripts/CE_StoryEventsTab.js');
+const catalog = require('../scripts/CE_StoryCatalog.js');
 
 const item = (index, overrides = {}) => ({
   definition: {
@@ -40,4 +41,17 @@ test('R2 launch requires explicit confirmation', () => {
   assert.equal(tab.launchEvent(definition.eventId, base).reason, 'confirmation-required');
   assert.equal(tab.launchEvent(definition.eventId, { ...base, confirmRisk: () => false }).reason, 'confirmation-required');
   assert.equal(tab.launchEvent(definition.eventId, { ...base, confirmRisk: () => true }).ok, true);
+});
+
+test('catalog contract validates identifiers and status fields', () => {
+  const result = catalog.validate(catalog.EVENTS);
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.errors, []);
+  assert.equal(catalog.enabledEvents(catalog.EVENTS).every(event => event.adaptationStatus === 'verified'), true);
+});
+
+test('tab exposes only verified items to an enablement layer', () => {
+  const items = [item(0), item(1), item(2)];
+  assert.deepEqual(tab.enabledItems(items).map(x => x.definition.eventId), ['event-1']);
+  assert.deepEqual(catalog.seriesProgress(catalog.EVENTS).map(x => x.total), [3, 1, 1, 1]);
 });

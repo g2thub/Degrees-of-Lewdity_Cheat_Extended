@@ -152,6 +152,43 @@
         return Object.freeze(result);
     }
 
+    function enabledEvents(events = EVENTS) {
+        return events.filter(event => event.adaptationStatus === "verified");
+    }
+
+    function seriesProgress(events = EVENTS) {
+        const groups = new Map();
+        for (const event of events) {
+            const current = groups.get(event.seriesId) || {
+                seriesId: event.seriesId, title: event.seriesTitle, titleZhCN: event.seriesTitleZhCN,
+                total: 0, verified: 0, adapted: 0,
+            };
+            current.total += 1;
+            if (event.adaptationStatus === "verified") current.verified += 1;
+            if (["source-adapted", "verified"].includes(event.adaptationStatus)) current.adapted += 1;
+            groups.set(event.seriesId, current);
+        }
+        return [...groups.values()].map(Object.freeze);
+    }
+
+    function validate(events = EVENTS) {
+        const errors = [];
+        const ids = new Set();
+        const statuses = new Set(["candidate", "cataloged", "condition-planned", "direct-safe", "source-adapted", "verified"]);
+        for (const event of events) {
+            if (!event || typeof event !== "object") { errors.push("event must be an object"); continue; }
+            if (!event.eventId || ids.has(event.eventId)) errors.push(`duplicate or missing eventId: ${event.eventId || "<unknown>"}`);
+            ids.add(event.eventId);
+            for (const field of ["seriesId", "seriesTitle", "title", "gameVersion", "entryPassage", "storyStart", "riskLevel", "adaptationStatus", "adapterKey"]) {
+                if (typeof event[field] !== "string" || !event[field].trim()) errors.push(`${event.eventId || "<unknown>"} requires ${field}`);
+            }
+            if (!["R0", "R1", "R2", "R3"].includes(event.riskLevel)) errors.push(`${event.eventId} has invalid riskLevel`);
+            if (!statuses.has(event.adaptationStatus)) errors.push(`${event.eventId} has invalid adaptationStatus`);
+            if (!Array.isArray(event.requirements)) errors.push(`${event.eventId} requires requirements[]`);
+        }
+        return Object.freeze({ valid: errors.length === 0, errors: Object.freeze(errors) });
+    }
+
     // The UMD wrapper attaches register() after factory creation.
-    return { SCHEMA_VERSION, EVENTS, counts };
+    return { SCHEMA_VERSION, EVENTS, counts, enabledEvents, seriesProgress, validate };
 });

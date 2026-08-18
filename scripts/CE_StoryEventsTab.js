@@ -154,6 +154,10 @@
         return EVENT_DEFINITIONS.map(definition => inspectEvent(definition, dependencies));
     }
 
+    function enabledItems(items) {
+        return items.filter(item => item.definition.adaptationStatus === "verified");
+    }
+
     function launchEvent(eventId, dependencies = {}) {
         const definition = EVENT_DEFINITIONS.find(event => event.eventId === eventId);
         if (!definition) return { ok: false, reason: "event-not-found" };
@@ -417,5 +421,6 @@
         render,
         createBrowserFacade,
         installTab,
+        enabledItems,
     };
 });

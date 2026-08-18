@@ -241,6 +241,7 @@ class StoryDeliveryGateTest(unittest.TestCase):
                     "eventId": "event-1",
                     "passed": True,
                     "checks": [{"id": name, "passed": True} for name in NODE_CONTRACT_CHECKS],
+                    "fixtures": sorted(FIXTURE_CLASSES),
                     "evidence": {
                         "passed": True,
                         "testCommand": "node --test tests/g3_wave1_contract.test.js",

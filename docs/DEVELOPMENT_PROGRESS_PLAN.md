@@ -61,9 +61,9 @@ candidate -> condition-planned -> source-adapted -> verified
 | **G1 平台硬化** | **关闭** | 六条失败路径、单一 catalog、运行时硬化与零 pending hook 均有可重复测试证据；裸 `true` 不能通过 gate |
 | **G2 适配器家族** | 关闭 | 8/10 已按单测批准；随机选择器、怀孕/结局延期。家族批准不再要求精确宿主 E2E |
 | **G3 节点适配** | **进行中** | 10/453 source-adapted，0/453 verified；Wave 3 风险分类与准入分流完成，3A 已集成 53 条无写入合同 |
-| **G4 产品完成** | 未开始 | 目录 / 注册表 / UI / 测试计数一致；正式 UI 只启用 verified |
-| **G5 全量回归** | 未开始 | 新/早/中/晚存档 + 五项节点检查 |
-| **G6 发布** | 未开始 | 可复现 ZIP、tag、干净安装 / 升级 / 卸载 |
+| **G4 产品完成** | **合同完成，等待节点** | catalog / registry / UI 合同与计数校验已落地；正式 UI 只启用 verified，当前启用 0 个 |
+| **G5 全量回归** | **流水线就绪，等待节点** | 无浏览器 E2E 的四类夹具合同、事务回归与发布生命周期检查已落地 |
+| **G6 发布** | **流程就绪，等待 G0-G5** | 可复现 ZIP、tag、干净安装 / 升级 / 卸载检查已自动化，未生成正式发布包 |
 
 ### 2.1 G2 家族现状（已冻结）
 
@@ -190,7 +190,7 @@ pregnancy-ending-external-write 64）以及 combat/captivity cleanup、外部写
 
 批次文件 G0-01–10 仍可作为施工切片（每片约 24–79 节点），但汇报完成度时用节点状态，不用“批次审查完成”。
 
-### Wave 4 — G4 产品完成
+### Wave 4 — G4 产品完成（产品合同已完成）
 
 在分母稳定、且至少 Wave 1 有 verified 节点之后开始：
 
@@ -200,12 +200,18 @@ pregnancy-ending-external-write 64）以及 combat/captivity cleanup、外部写
 - 正式 UI 只启用 `verified`
 - catalog、registry、UI、测试四套计数一致
 
-### Wave 5 — G5 回归 + G6 发布
+产品证据见 `data/story/0.5.10.12/wave4-product-evidence.json`；当前 0 个节点启用，
+因为节点尚未达到 `verified`。
+
+### Wave 5 — G5 回归 + G6 发布（浏览器-free 流程已就绪）
 
 - 每条纳入节点：planner、事务补偿、source-start 合同回归；风险适配器另加专项失败路径测试
 - 每个纳入系列：`series-complete` 或有证据的排除
 - 可复现 ZIP、CHANGELOG、tag、support-key、干净安装 / 升级 / 卸载
 - 只有 G0–G5 都关闭后，项目才算 100%
+
+回归和发布检查见 `docs/WAVE5_6_RELEASE_CHECKLIST.md` 与
+`tools/release_regression.py`。这些工具不会把未验证节点或临时 ZIP 当成正式发布。
 
 ---
 
