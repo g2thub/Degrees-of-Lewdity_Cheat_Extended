@@ -38,11 +38,11 @@ test('Wave 3 readiness evidence is reproducible from the current ledgers', () =>
   assert.equal(evidence.wave3BClassification.status, 'complete');
   assert.equal(evidence.wave3BClassification.promotionEffect.includes('does not change'), true);
   assert.deepEqual(evidence.wave3Execution, {
-    status: 'contract-admission-complete',
+    status: 'source-link-integration-complete',
     threeA: { candidates: 114, integrationReady: 53, held: 61, verified: 0 },
     threeC: { candidates: 198, contractWorkAdmitted: 24, hardHold: 174 },
     threeD: { candidates: 131, contractWorkAdmitted: 0, hardHold: 131 },
-    promotionEffect: 'no candidate is promoted to source-adapted or verified by readiness/admission alone',
+    promotionEffect: '53 low-risk no-write native-link contracts are source-adapted; no node is verified',
   });
 });
 

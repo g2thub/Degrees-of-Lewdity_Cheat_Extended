@@ -28,7 +28,11 @@ def validate(worklist: dict[str, Any], readiness: dict[str, Any], wave3a: dict[s
     decisions = wave3cd["decisions"]
     ids_3a = {row["eventId"] for row in contracts} | {row["eventId"] for row in held_3a}
     ids_3cd = {row["eventId"] for row in decisions}
-    expected_3a = {node["eventId"] for node in nodes if node.get("adaptationStatus") == "candidate" and node.get("riskLevel") in {"R0", "R1"}}
+    expected_3a = {
+        node["eventId"] for node in nodes
+        if node.get("riskLevel") in {"R0", "R1"}
+        and (node.get("adaptationStatus") == "candidate" or node.get("wave3AIntegration"))
+    }
     expected_3cd = {node["eventId"] for node in nodes if node.get("adaptationStatus") == "candidate" and node.get("riskLevel") in {"R2", "R3"}}
     if ids_3a != expected_3a:
         raise ValueError("Wave 3A ledger does not exactly cover candidate R0/R1 nodes")
@@ -44,6 +48,13 @@ def validate(worklist: dict[str, Any], readiness: dict[str, Any], wave3a: dict[s
         raise ValueError("Wave 3C/3D admission permits promotion")
     if any(node.get("adaptationStatus") == "verified" for node in nodes):
         raise ValueError("Wave 3 execution unexpectedly changed verified status")
+
+    integrated_3a = {
+        node["eventId"] for node in nodes
+        if node.get("wave3AIntegration") and node.get("adaptationStatus") == "source-adapted"
+    }
+    if integrated_3a != {row["eventId"] for row in contracts}:
+        raise ValueError("Wave 3A worklist integration does not match contract artifact")
 
     # A hard hold must retain at least one concrete blocker or policy reason.
     for row in wave3cd["decisions"]:

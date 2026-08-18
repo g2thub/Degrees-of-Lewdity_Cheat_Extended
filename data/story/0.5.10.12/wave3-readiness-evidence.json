@@ -14,15 +14,15 @@
     "series": 99,
     "nodes": 453,
     "statuses": {
-      "candidate": 443,
+      "candidate": 390,
       "condition-planned": 0,
-      "source-adapted": 10,
+      "source-adapted": 63,
       "verified": 0
     }
   },
   "candidateRiskBuckets": {
-    "R0": 7,
-    "R1": 107,
+    "R0": 4,
+    "R1": 57,
     "R2": 198,
     "R3": 131
   },
@@ -39,11 +39,11 @@
     "promotionEffect": "none; classification does not change adaptationStatus or verified"
   },
   "wave3Execution": {
-    "status": "contract-admission-complete",
+    "status": "source-link-integration-complete",
     "threeA": {"candidates": 114, "integrationReady": 53, "held": 61, "verified": 0},
     "threeC": {"candidates": 198, "contractWorkAdmitted": 24, "hardHold": 174},
     "threeD": {"candidates": 131, "contractWorkAdmitted": 0, "hardHold": 131},
-    "promotionEffect": "no candidate is promoted to source-adapted or verified by readiness/admission alone"
+    "promotionEffect": "53 low-risk no-write native-link contracts are source-adapted; no node is verified"
   },
   "wave3Sequence": [
     { "id": "3A", "risk": ["R0", "R1"], "nodes": 114, "policy": "adapt only with approved adapter families" },
@@ -65,7 +65,7 @@
     "99-series catalog and 453-node worklist denominator match",
     "worklist has no condition-planned nodes",
     "all source-adapted nodes remain explicitly unverified",
-    "all 443 candidates have deterministic R0-R3 risk classifications",
+    "all 390 remaining candidates have deterministic R0-R3 risk classifications",
     "all Story planner/adapter resources are declared by boot.json",
     "formal story-events registry contains only the six existing source-adapted definitions",
     "deferred adapter-family blockers are typed and counted"

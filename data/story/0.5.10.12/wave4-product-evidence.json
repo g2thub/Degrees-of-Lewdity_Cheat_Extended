@@ -21,7 +21,7 @@
     "recent": true,
     "detailDiagnostics": true,
     "verifiedOnlyEnabled": true,
-    "countParity": true,
+    "countParity": false,
     "hardcodedDefinitions": false
   },
   "releaseDecision": {

@@ -14,11 +14,12 @@ class BuildWave3AContractsTest(unittest.TestCase):
         cls.worklist = json.loads((ROOT / "data/story-node-worklist-0.5.10.12.json").read_text())
         cls.artifact = build(cls.worklist)
 
-    def test_every_r0_r1_candidate_is_ready_or_held(self):
+    def test_every_wave3a_node_is_ready_or_held_after_integration(self):
         validate(self.artifact)
         candidates = [
             node for node in self.worklist["nodes"]
-            if node.get("adaptationStatus") == "candidate" and node.get("riskLevel") in {"R0", "R1"}
+            if node.get("riskLevel") in {"R0", "R1"}
+            and (node.get("adaptationStatus") == "candidate" or node.get("wave3AIntegration"))
         ]
         self.assertEqual(self.artifact["summary"]["candidates"], len(candidates))
         self.assertGreater(self.artifact["summary"]["integrationReady"], 0)

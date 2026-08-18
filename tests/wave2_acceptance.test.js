@@ -24,7 +24,7 @@ test('Wave 2 has no remaining condition-planned nodes or E2E-only blockers', () 
   assert.deepEqual(worklist.nodes.reduce((counts, node) => {
     counts[node.adaptationStatus] = (counts[node.adaptationStatus] || 0) + 1;
     return counts;
-  }, {}), { candidate: 443, 'source-adapted': 10 });
+  }, {}), { candidate: 390, 'source-adapted': 63 });
 });
 
 test('Wave 2 evidence names the same four nodes and uses contract promotion policy', () => {

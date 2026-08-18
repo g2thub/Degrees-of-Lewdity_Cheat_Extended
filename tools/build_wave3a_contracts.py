@@ -85,9 +85,12 @@ def contract(node: dict[str, Any]) -> dict[str, Any]:
 
 
 def build(worklist: dict[str, Any]) -> dict[str, Any]:
+    # Keep already integrated Wave 3A nodes in the artifact so regeneration
+    # remains a complete audit after their worklist status advances.
     candidates = [
         node for node in worklist.get("nodes", [])
-        if node.get("adaptationStatus") == "candidate" and node.get("riskLevel") in {"R0", "R1"}
+        if node.get("riskLevel") in {"R0", "R1"}
+        and (node.get("adaptationStatus") == "candidate" or node.get("wave3AIntegration"))
     ]
     ready: list[dict[str, Any]] = []
     held: list[dict[str, Any]] = []

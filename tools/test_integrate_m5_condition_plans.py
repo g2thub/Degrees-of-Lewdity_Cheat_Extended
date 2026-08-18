@@ -1,5 +1,6 @@
 import json
 import unittest
+from collections import Counter
 from pathlib import Path
 
 from integrate_m5_condition_plans import PLAN_FIELDS, flatten, integrate
@@ -35,10 +36,10 @@ class IntegrateM5ConditionPlansTest(unittest.TestCase):
     def test_runtime_status_distribution_is_not_falsely_promoted(self):
         plans, _ = flatten(self.paths)
         result = integrate(self.worklist, plans)
-        counts = {}
-        for node in result["nodes"]:
-            counts[node["adaptationStatus"]] = counts.get(node["adaptationStatus"], 0) + 1
-        self.assertEqual(counts, {"candidate": 443, "source-adapted": 10})
+        before = Counter(node["adaptationStatus"] for node in self.worklist["nodes"])
+        after = Counter(node["adaptationStatus"] for node in result["nodes"])
+        self.assertEqual(after, before)
+        self.assertNotIn("verified", after)
 
 
 if __name__ == "__main__":

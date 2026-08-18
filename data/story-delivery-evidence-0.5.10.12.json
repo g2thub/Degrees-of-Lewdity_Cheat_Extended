@@ -294,8 +294,8 @@
   "nodeE2E": [],
   "product": {
     "uiCountParity": false,
-    "verifiedOnlyEnabled": false,
-    "noHardcodedDefinitions": false
+    "verifiedOnlyEnabled": true,
+    "noHardcodedDefinitions": true
   },
   "release": {
     "checks": []

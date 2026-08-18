@@ -10267,14 +10267,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:bailey-temple-and-school-route",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -10315,7 +10315,13 @@
         "Degrees of Lewdity.html#passage-pid=10837;sha256=dcf365352127b6f5eac33b2dabe5d3ae0fbbc1d868fca19c796f6f681aa79059",
         "Degrees of Lewdity.html#passage-pid=10655;sha256=8b6d0fea919a2aeaa33f4c6aa29f04299739c755ac3e7edd81d6363daa99dde7"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:bailey-temple-and-school-route:temple-bailey-pay",
@@ -17724,14 +17730,14 @@
         "typed-remedy-review-pending",
         "rollback-contract-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:bog-and-moor-events",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "req-001",
@@ -17881,7 +17887,13 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=637]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:bog-and-moor-events:bog-lizard-stand",
@@ -19310,14 +19322,14 @@
         "typed-remedy-review-pending",
         "rollback-contract-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:bog-and-moor-events",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "req-001",
@@ -19437,7 +19449,13 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4247]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:bog-and-moor-events:moor-quicksand",
@@ -28808,14 +28826,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:doren-apartment-and-relationship",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -28869,7 +28887,13 @@
         "Degrees of Lewdity.html#passage-pid=4868;sha256=de7bca5ed7dfc338650f3dfff87b5c5acba0333ad0cc3e88bf625f5f48819512",
         "Degrees of Lewdity.html#passage-pid=12682;sha256=bc24d606ddf364e1dfe73863830870f414344e2a76473874c14262b91a1ff27e"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:doren-apartment-and-relationship:doren-beach-volunteer",
@@ -28887,14 +28911,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:doren-apartment-and-relationship",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -29054,7 +29078,13 @@
         "Degrees of Lewdity.html#passage-pid=4868;sha256=de7bca5ed7dfc338650f3dfff87b5c5acba0333ad0cc3e88bf625f5f48819512",
         "Degrees of Lewdity.html#passage-pid=12684;sha256=2b81db0a5ab07c86a180b06174ee0deeb0cf2c01efff300d97fd89babc49e89e"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:doren-apartment-and-relationship:doren-entrance",
@@ -29072,14 +29102,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:doren-apartment-and-relationship",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -29134,7 +29164,13 @@
         "Degrees of Lewdity.html#passage-pid=10048;sha256=3ccbeba83a2bc88559dd0b07a134f93d1ed3c64acb82fdfc550e1a38a6f8883c",
         "Degrees of Lewdity.html#passage-pid=12666;sha256=29ff212bb48cf68789c3d2294d36a9cf87396f75f800b7a7eedef5c364056158"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:doren-apartment-and-relationship:doren-intro",
@@ -29152,14 +29188,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:doren-apartment-and-relationship",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [],
       "remedies": [],
       "allowedPaths": [],
@@ -29188,7 +29224,13 @@
         "Degrees of Lewdity.html#passage-pid=8812;sha256=ed403298228bc47f543dde91c371e3c90be46a13c2d30129966b2f95d2a4072b",
         "Degrees of Lewdity.html#passage-pid=12663;sha256=e412a7f83063b5b01d75c4e7546a14ecba35580b1edcef0d7d2effff1d238487"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:doren-apartment-and-relationship:doren-loft",
@@ -29206,14 +29248,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:doren-apartment-and-relationship",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -29256,7 +29298,13 @@
         "Degrees of Lewdity.html#passage-pid=4729;sha256=8c3bd91aea3dc6e02059618ca259637f86e8dd3c706bdc85ae8bb6947cf11ee5",
         "Degrees of Lewdity.html#passage-pid=12676;sha256=7360f906c71c69d98c09e1228f13c7116be358fea66709c1e868c31e6b5da73c"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:doren-apartment-and-relationship:hot-chocolate-doren",
@@ -29387,14 +29435,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:doren-apartment-and-relationship",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -29449,7 +29497,13 @@
         "Degrees of Lewdity.html#passage-pid=9355;sha256=59aa8ccb0b543fc79b6d9ec88ba8249666db19fede80adefecad5fe7f05e74dc",
         "Degrees of Lewdity.html#passage-pid=9356;sha256=b98d363f0a4c1ccc6b7b50ca6976b04574442996a8a8242b5743c288bc92bbcb"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:eden-cabin-and-gifts:eden-asylum-rescue",
@@ -29467,14 +29521,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:eden-cabin-and-gifts",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -29517,7 +29571,13 @@
         "Degrees of Lewdity.html#passage-pid=566;sha256=e716a7a3c5fd283491f9677bece72c6c8f4616daebac287ac519b3fbcb4fb62a",
         "Degrees of Lewdity.html#passage-pid=895;sha256=227752e58e616d7af7a62ccfd7923544152d395a6d28c609bc9652e25ca0ed90"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:eden-cabin-and-gifts:eden-cabin",
@@ -30520,14 +30580,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:eden-cabin-and-gifts",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [],
       "remedies": [],
       "allowedPaths": [],
@@ -30556,7 +30616,13 @@
         "Degrees of Lewdity.html#passage-pid=1196;sha256=f182d6580bd272ac914cf7b3725910d1041354c3c3c61520480c92dcfc8e4035",
         "Degrees of Lewdity.html#passage-pid=888;sha256=d125c763ec9919520778df64d6e391b4e480ccd0ecc43b3d02953c4ac960b564"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:eden-cabin-and-gifts:eden-spring-intro",
@@ -30664,14 +30730,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:eden-cabin-and-gifts",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -30728,7 +30794,13 @@
         "Degrees of Lewdity.html#passage-pid=9882;sha256=af4021ba6df0820ad4505b3742890239c2ef0c51d2fb8ec44cec177e6543dca8",
         "Degrees of Lewdity.html#passage-pid=897;sha256=577b4c5a73b4f4b976eb1cf8476d0cf3e8fc5c055ed9cc67b01c68ce2faf1576"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:eden-cabin-and-gifts:shop-eden-gift",
@@ -30746,14 +30818,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:eden-cabin-and-gifts",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -30796,7 +30868,13 @@
         "Degrees of Lewdity.html#passage-pid=9882;sha256=af4021ba6df0820ad4505b3742890239c2ef0c51d2fb8ec44cec177e6543dca8",
         "Degrees of Lewdity.html#passage-pid=9893;sha256=171a59736b79bbfbdaddde6c74b8a52ec62a12a35aba56fcceb3b74e7dd76a84"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:english-play:performance",
@@ -31660,14 +31738,14 @@
         "typed-remedy-review-pending",
         "rollback-contract-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:estate-and-manor-events",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "req-001",
@@ -31918,7 +31996,13 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2763]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:estate-and-manor-events:estate-approach",
@@ -71273,14 +71357,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:gwylan-forest-shop-and-ritual-route",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -71426,7 +71510,13 @@
         "Degrees of Lewdity.html#passage-pid=1234;sha256=8b4862246822e12f76e0a23d6d52f2dd5ee9aa32a8310704831d7636ebe370b5",
         "Degrees of Lewdity.html#passage-pid=1236;sha256=c1a6aeacda1cf9b6279a07df665a02f8343a81f8ed7c08f81b717dbdcbfeb3af"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:gwylan-forest-shop-and-ritual-route:gwylan-ocean-breeze",
@@ -71444,14 +71534,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:gwylan-forest-shop-and-ritual-route",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -71753,7 +71843,13 @@
         "Degrees of Lewdity.html#passage-pid=5285;sha256=b3f5e80deabb181e029540369b12a070085c35f8e6968f289ea9c62f6ed156fb",
         "Degrees of Lewdity.html#passage-pid=1373;sha256=04ed878cf39bd02c8289c10f1a1cdfa1a0305abe5a7750d9a0eac08f36f21b07"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:gwylan-forest-shop-and-ritual-route:gwylan-talk-shop",
@@ -72149,14 +72245,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:gwylan-forest-shop-and-ritual-route",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -72311,7 +72407,13 @@
         "Degrees of Lewdity.html#passage-pid=10130;sha256=11a37e9c5ce6e77e1c22f7f8a108b376fe733c0b3c70e7d714a5003726daad9f",
         "Degrees of Lewdity.html#passage-pid=1366;sha256=6480280faac1bb34443e6187fb58d8d602e9ff4c6f94f07069689879f4d332be"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:gwylan-forest-shop-and-ritual-route:gwylan-yearning-start",
@@ -72329,14 +72431,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:gwylan-forest-shop-and-ritual-route",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [],
       "remedies": [],
       "allowedPaths": [],
@@ -72365,7 +72467,13 @@
         "Degrees of Lewdity.html#passage-pid=1660;sha256=5827802b22b507666ad2ddc4791d9e6c437c5a9b5f954fc1197c0d3a3a676270",
         "Degrees of Lewdity.html#passage-pid=1418;sha256=3733411d6cbe306cf01865fb9fdd0991f321ade0c0234888f0d1262bd123d88a"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:home:garden",
@@ -83358,14 +83466,14 @@
         "typed-remedy-review-pending",
         "rollback-contract-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:island-arrival-exploration-and-return-voyage",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "req-001",
@@ -83490,7 +83598,13 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6781]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:island-arrival-exploration-and-return-voyage:island-explore",
@@ -84566,14 +84680,14 @@
         "typed-remedy-review-pending",
         "rollback-contract-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:island-arrival-exploration-and-return-voyage",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "req-001",
@@ -84714,7 +84828,13 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6794]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:island-construction-shelter-and-raft:island-build",
@@ -94141,14 +94261,14 @@
         "typed-remedy-review-pending",
         "rollback-contract-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:island-rune-submission-and-supernatural-encounters",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "req-001",
@@ -94226,7 +94346,13 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6681]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:island-rune-submission-and-supernatural-encounters:island-runes-willpower",
@@ -111230,14 +111356,14 @@
         "typed-remedy-review-pending",
         "rollback-contract-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:masturbation-and-body-state-scenes",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "req-001",
@@ -111341,7 +111467,13 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4249]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:maze-and-special-plains-encounters:maze-entrance",
@@ -120842,14 +120974,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:olive-school-route",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -120967,7 +121099,13 @@
         "Degrees of Lewdity.html#passage-pid=9405;sha256=9571218cad832a0e3f5294c420b016d99fc91a04b8ab3ea1fbcf8c3932659a11",
         "Degrees of Lewdity.html#passage-pid=9684;sha256=a0695d930bcd2911baa4e4d2ed02cb3d191be7413a578f06c6bd90306a66a413"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:orphanage:christmas",
@@ -140518,14 +140656,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:river-soup-kitchen-and-maths-project",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -140568,7 +140706,13 @@
         "Degrees of Lewdity.html#passage-pid=10999;sha256=300eb3f0f205a03bd1cb0feb98dd6bc76a560b96021379a7db838f318fe390b3",
         "Degrees of Lewdity.html#passage-pid=11000;sha256=0f8fc33e214a7a51c300dc824686a7a552a313492c6fd6764ec24a1b6a172c65"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:river-soup-kitchen-and-maths-project:school-infirmary-river",
@@ -140586,14 +140730,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:river-soup-kitchen-and-maths-project",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -140647,7 +140791,13 @@
         "Degrees of Lewdity.html#passage-pid=9355;sha256=59aa8ccb0b543fc79b6d9ec88ba8249666db19fede80adefecad5fe7f05e74dc",
         "Degrees of Lewdity.html#passage-pid=9358;sha256=eb8b9ae4f3cf9858d83ee482e30de38ef933a59b1f07df65bcf1880766b2590b"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:robin-amusement-park-and-cinema:robin-amusements",
@@ -140665,14 +140815,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:robin-amusement-park-and-cinema",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -140751,7 +140901,13 @@
         "Degrees of Lewdity.html#passage-pid=13693;sha256=1e9262e2e0350893e021c5b3481ff425449721998866f219986f94670425f67c",
         "Degrees of Lewdity.html#passage-pid=13778;sha256=42916e9f5caab22b0ee5d27713de196dc9391d1218055e7edcb83ca1cf1a093d"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:robin-amusement-park-and-cinema:robin-walk-cinema",
@@ -140769,14 +140925,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:robin-amusement-park-and-cinema",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -140906,7 +141062,13 @@
         "Degrees of Lewdity.html#passage-pid=13693;sha256=1e9262e2e0350893e021c5b3481ff425449721998866f219986f94670425f67c",
         "Degrees of Lewdity.html#passage-pid=13694;sha256=df294a3f3641d01cca4e5f7f4bda1e808f34d07fbf4d897b82b5d55e53fc517e"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:robin-bath-bedroom-and-intimacy:bath-robin-join",
@@ -141235,14 +141397,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:robin-core-relationship-and-orphanage",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -141294,7 +141456,13 @@
         "Degrees of Lewdity.html#passage-pid=6398;sha256=e62e700a93fde7ddab5cc4236b21bdcdba9a27920db128550433386f8102884a",
         "Degrees of Lewdity.html#passage-pid=6285;sha256=3d6b1e89efe62387ae39ae87ed06af6e3e458fe83a9cdc048acba8108e39ea5f"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:robin-core-relationship-and-orphanage:robin-cd-socialise",
@@ -141312,14 +141480,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:robin-core-relationship-and-orphanage",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -141362,7 +141530,13 @@
         "Degrees of Lewdity.html#passage-pid=6398;sha256=e62e700a93fde7ddab5cc4236b21bdcdba9a27920db128550433386f8102884a",
         "Degrees of Lewdity.html#passage-pid=13347;sha256=9ee79eb057e320ad43a46a931ce1e3538916b7078e4c7cec11f9755a4639bc65"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:robin-core-relationship-and-orphanage:robin-chocolate",
@@ -141380,14 +141554,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:robin-core-relationship-and-orphanage",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -141442,7 +141616,13 @@
         "Degrees of Lewdity.html#passage-pid=4729;sha256=8c3bd91aea3dc6e02059618ca259637f86e8dd3c706bdc85ae8bb6947cf11ee5",
         "Degrees of Lewdity.html#passage-pid=7538;sha256=5d90913177740c4b3f96999ac3f35933672723b0ec8463dd464293ce942c8445"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:robin-core-relationship-and-orphanage:robin-s-room-entrance",
@@ -141888,14 +142068,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:robin-forest-lake-and-hunting-encounters",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [],
       "remedies": [],
       "allowedPaths": [],
@@ -141924,7 +142104,13 @@
         "Degrees of Lewdity.html#passage-pid=13777;sha256=04337a96c31e51c819cbcebc29551099e8fb5c93160d5928e5516f852087dd52",
         "Degrees of Lewdity.html#passage-pid=939;sha256=9f80181fc8f6b7f2c48efa348f7c25864202616759e168f100c414a5749f7646"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:robin-forest-lake-and-hunting-encounters:forest-christmas-robin",
@@ -141942,14 +142128,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:robin-forest-lake-and-hunting-encounters",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -141992,7 +142178,13 @@
         "Degrees of Lewdity.html#passage-pid=1659;sha256=ca57b4b01c38d10438c66e45e51b69ae117ca3a7e01297a255d3e7c40a6d980a",
         "Degrees of Lewdity.html#passage-pid=1714;sha256=3a01afdb58989b3c4c18cc7cfcb3c45c2e5f001af84e705afbabd0cdab8eaa9a"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:robin-forest-lake-and-hunting-encounters:robin-forest-costume-intro",
@@ -142010,14 +142202,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:robin-forest-lake-and-hunting-encounters",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [],
       "remedies": [],
       "allowedPaths": [],
@@ -142046,7 +142238,13 @@
         "Degrees of Lewdity.html#passage-pid=1659;sha256=ca57b4b01c38d10438c66e45e51b69ae117ca3a7e01297a255d3e7c40a6d980a",
         "Degrees of Lewdity.html#passage-pid=13763;sha256=80ddc21a63753f12908d647afef6a2606d0cb513a73af43e3840a0e4da069e25"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:robin-forest-lake-and-hunting-encounters:robin-forest-shop-home",
@@ -142064,14 +142262,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:robin-forest-lake-and-hunting-encounters",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -142149,7 +142347,13 @@
         "Degrees of Lewdity.html#passage-pid=1659;sha256=ca57b4b01c38d10438c66e45e51b69ae117ca3a7e01297a255d3e7c40a6d980a",
         "Degrees of Lewdity.html#passage-pid=13762;sha256=d23ca48a19d0879140ff359bd4870cd76d193ae8476e71f97d6741879c6114a3"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:robin-pregnancy-and-child-related-scenes:robin-pregnancy-accident",
@@ -142773,14 +142977,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:robin-school-study-and-projects",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [],
       "remedies": [],
       "allowedPaths": [],
@@ -142809,7 +143013,13 @@
         "Degrees of Lewdity.html#passage-pid=8861;sha256=e8b6786a7ff3ccc9faafa428fd9ea8ba72170579c845b9b4c576a77b9c635756",
         "Degrees of Lewdity.html#passage-pid=8871;sha256=59fa04da173a6f091af47d9c2c932280c5359f9ad4bc311ff680db21403e56a1"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:robin-school-study-and-projects:maths-project-robin",
@@ -142827,14 +143037,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:robin-school-study-and-projects",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [],
       "remedies": [],
       "allowedPaths": [],
@@ -142863,7 +143073,13 @@
         "Degrees of Lewdity.html#passage-pid=9536;sha256=1a8cf17ed95827fdf7515973f74bf2df44ac3fd72900c94697b55ab6650f067b",
         "Degrees of Lewdity.html#passage-pid=9537;sha256=b5f61fe453eebe696d38c19463d2d5a519623046e0bb62a9619f9b72c0cebe3d"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:robin-school-study-and-projects:robin-after-class",
@@ -142982,14 +143198,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:robin-school-study-and-projects",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -143065,7 +143281,13 @@
         "Degrees of Lewdity.html#passage-pid=9355;sha256=59aa8ccb0b543fc79b6d9ec88ba8249666db19fede80adefecad5fe7f05e74dc",
         "Degrees of Lewdity.html#passage-pid=9360;sha256=4e9e8f626f1deec2222e467ac5185244d760e0e0e3eac8099179f72dad01bc9e"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:robin-trauma-pillory-dungeon-and-rescue:robin-pillory-failure",
@@ -144469,14 +144691,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:robin-walks-lemonade-and-local-outings",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -144632,7 +144854,13 @@
         "Degrees of Lewdity.html#passage-pid=4868;sha256=de7bca5ed7dfc338650f3dfff87b5c5acba0333ad0cc3e88bf625f5f48819512",
         "Degrees of Lewdity.html#passage-pid=13422;sha256=2331cd133a2fa5e46835ed1ba2f9e484e36de114b2bb0bf916037996085d7d4e"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:robin-walks-lemonade-and-local-outings:robin-walk-home",
@@ -145193,14 +145421,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:sam-relationship-and-park-scenes",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [],
       "remedies": [],
       "allowedPaths": [],
@@ -145229,7 +145457,13 @@
         "Degrees of Lewdity.html#passage-pid=5251;sha256=e779a930dcf84ce1fed9755a6f84c08bbe37f4b0a8207e114771faf2a916e82a",
         "Degrees of Lewdity.html#passage-pid=5255;sha256=7f5f5f337ba96fcb0502d342189249019cb877f9680a1b4deba65a1604f52071"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:sam-relationship-and-park-scenes:sam-park",
@@ -145247,14 +145481,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:sam-relationship-and-park-scenes",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [],
       "remedies": [],
       "allowedPaths": [],
@@ -145283,7 +145517,13 @@
         "Degrees of Lewdity.html#passage-pid=4729;sha256=8c3bd91aea3dc6e02059618ca259637f86e8dd3c706bdc85ae8bb6947cf11ee5",
         "Degrees of Lewdity.html#passage-pid=13819;sha256=f2dc590f4147bd102491c8f87cd28a7cd7073ac6cb54bf6c009327c29f7ab8dc"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:sam-relationship-and-park-scenes:sam-park-intro",
@@ -145301,14 +145541,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:sam-relationship-and-park-scenes",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -145371,7 +145611,13 @@
         "Degrees of Lewdity.html#passage-pid=4729;sha256=8c3bd91aea3dc6e02059618ca259637f86e8dd3c706bdc85ae8bb6947cf11ee5",
         "Degrees of Lewdity.html#passage-pid=13817;sha256=f857268ac7eb896215fff7c301d2172359eeeebf5483a1df4511fe8ff81e7101"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:scarlet-school-route:scarletbook1",
@@ -145389,14 +145635,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:scarlet-school-route",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -145484,7 +145730,13 @@
         "Degrees of Lewdity.html#passage-pid=9405;sha256=9571218cad832a0e3f5294c420b016d99fc91a04b8ab3ea1fbcf8c3932659a11",
         "Degrees of Lewdity.html#passage-pid=9708;sha256=790bc2619ca9cb0a1a06bb22c3d566ee8da4bb61f70374fea68a53cc09af8ace"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:school-daily-classes-english:english-classroom",
@@ -156332,14 +156584,14 @@
         "typed-remedy-review-pending",
         "rollback-contract-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:seasonal-christmas-halloween-and-valentine-events",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "req-001",
@@ -156493,7 +156745,13 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=660]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:seasonal-christmas-halloween-and-valentine-events:eden-halloween",
@@ -156509,14 +156767,14 @@
         "typed-remedy-review-pending",
         "rollback-contract-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:seasonal-christmas-halloween-and-valentine-events",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "req-001",
@@ -157244,7 +157502,13 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=794]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:seasonal-christmas-halloween-and-valentine-events:eden-valentines-bath",
@@ -164970,14 +165234,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:sydney-adult-shop-relationship",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [],
       "remedies": [],
       "allowedPaths": [],
@@ -165006,7 +165270,13 @@
         "Degrees of Lewdity.html#passage-pid=4405;sha256=55dece486ec0de92c8f32c18aa4458a9ee202c012c92f1c591f9528e16da7cc4",
         "Degrees of Lewdity.html#passage-pid=4410;sha256=45714cacd7855645d48f1944f5cbee6a2329222a31c833061d76de2e66b1e60c"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:sydney-adult-shop-relationship:sydney-backroom-intro",
@@ -165101,14 +165371,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:sydney-adult-shop-relationship",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -165173,7 +165443,13 @@
         "Degrees of Lewdity.html#passage-pid=4405;sha256=55dece486ec0de92c8f32c18aa4458a9ee202c012c92f1c591f9528e16da7cc4",
         "Degrees of Lewdity.html#passage-pid=13923;sha256=d498205bb73d9375909cf05a558d4a210c6094c145b447b6cb9d739a4fa2f63d"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:sydney-gifts-romance-and-sexual-branches:adult-shop-sydney-beads-sex",
@@ -166135,14 +166411,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:sydney-library-school-and-leighton-incidents",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -166192,7 +166468,13 @@
         "Degrees of Lewdity.html#passage-pid=8820;sha256=cf3d4ac40c7d1362a6a765ccf10b660fed641dfd5181d9973b171f0aa62a2b90",
         "Degrees of Lewdity.html#passage-pid=9159;sha256=61213bee22faa098474924258bcd5e22382f8f3b3eccf9d12d194520d4429a1a"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:sydney-library-school-and-leighton-incidents:sydney-leighton-intervene",
@@ -166332,14 +166614,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:sydney-library-school-and-leighton-incidents",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -166441,7 +166723,13 @@
         "Degrees of Lewdity.html#passage-pid=9405;sha256=9571218cad832a0e3f5294c420b016d99fc91a04b8ab3ea1fbcf8c3932659a11",
         "Degrees of Lewdity.html#passage-pid=13849;sha256=a7c5172c5c0c4cd318f282c70482bc50a5f94a9deb721a0e6729784dfd24a667"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:sydney-temple-corruption-route:nightmare-corrupt-sydney",
@@ -167199,14 +167487,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:sydney-temple-purity-route",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -167360,7 +167648,13 @@
         "Degrees of Lewdity.html#passage-pid=10837;sha256=dcf365352127b6f5eac33b2dabe5d3ae0fbbc1d868fca19c796f6f681aa79059",
         "Degrees of Lewdity.html#passage-pid=13929;sha256=30027410c79964b9f2e017ec45952a2c61b49c247541db7df2a1b0b4215d6cdd"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:sydney-walks-shopping-and-beach-dates:sydney-beach-start",
@@ -168551,14 +168845,14 @@
         "typed-remedy-review-pending",
         "rollback-contract-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:town-streets-alleys-and-scavenging-encounters",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "req-001",
@@ -169082,7 +169376,13 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4678]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:town-streets-alleys-and-scavenging-encounters:street-box",
@@ -180456,14 +180756,14 @@
         "typed-remedy-review-pending",
         "rollback-contract-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "req-001",
@@ -180583,7 +180883,13 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14922]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:sewers-escape",
@@ -188734,14 +189040,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:whitney-school-street-and-home-relationship",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -188945,7 +189251,13 @@
         "Degrees of Lewdity.html#passage-pid=9434;sha256=ddb168edb636fedfd79df093a40c1cc668b707e2e52a7ffade8f2fdf96d7ef46",
         "Degrees of Lewdity.html#passage-pid=14439;sha256=1690e6eba28403a05e9959fbba04402acf8d1b26003fc9aa09eede80820c95d1"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:whitney-school-street-and-home-relationship:whitney-abduction",
@@ -189031,14 +189343,14 @@
         "temporary-state-unknown",
         "rollback-unplanned"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "strong",
       "reviewNotes": "Static source-to-start edge and frozen passage fingerprint confirmed. Continuations and branch results remain merged into this node; no runtime verification is asserted.",
       "seriesKey": "dol-0.5.10.12:whitney-school-street-and-home-relationship",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3A native-link adapter",
+      "nextAction": "native-link contract is integrated; retain existing condition evidence for verification review",
       "requirements": [
         {
           "id": "observed-story-bootstrap-01",
@@ -189149,7 +189461,13 @@
         "Degrees of Lewdity.html#passage-pid=10048;sha256=3ccbeba83a2bc88559dd0b07a134f93d1ed3c64acb82fdfc550e1a38a6f8883c",
         "Degrees of Lewdity.html#passage-pid=14108;sha256=1a98554c4431bea1ad03432437b8f2b2f329f14c055320e4d47288486f897a27"
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3AIntegration": {
+        "contract": "data/story/0.5.10.12/wave3a-contracts.json",
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false
+      }
     },
     {
       "eventId": "dol-0.5.10.12:whitney-school-street-and-home-relationship:whitney-roof-fight",
