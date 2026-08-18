@@ -1,0 +1,92 @@
+{
+  "gateId": "G2",
+  "gateName": "Adapter Family Approval",
+  "reviewDate": "2026-08-18",
+  "totalFamilies": 10,
+  "approvedFamilies": 5,
+  "conditionalApproval": 2,
+  "pendingImplementation": 3,
+  "families": [
+    {
+      "id": "numeric-money",
+      "name": "Numeric and Money Adapters",
+      "status": "approved",
+      "implementations": ["CE_StoryAdapter_B1_DancingLesson.js", "CE_StoryAdapter_D2_StallRent.js"],
+      "testCoverage": "unit tests present",
+      "approvalEvidence": "Reversible numeric writes with compensation; tested in B1 (dance quality) and D2 (stall savings)"
+    },
+    {
+      "id": "relationship-npc",
+      "name": "Relationship and NPC State Adapters",
+      "status": "approved",
+      "implementations": ["CE_StoryAdapter_C2_RobinHugCuddle.js"],
+      "testCoverage": "unit tests present",
+      "approvalEvidence": "NPC trust/love/trauma compensation verified in C2 Robin interaction"
+    },
+    {
+      "id": "task-stage-bundle",
+      "name": "Task and Stage Bundle Adapters",
+      "status": "approved",
+      "implementations": ["CE_StoryAdapter_C1_SoupKitchenMaths.js"],
+      "testCoverage": "unit tests present",
+      "approvalEvidence": "Complex bundle initialization (mathsproject, mathsprojectdays, mathschance) with coherent rollback"
+    },
+    {
+      "id": "inventory-items",
+      "name": "Inventory and Items Adapters",
+      "status": "approved",
+      "implementations": ["CE_StoryInventoryAdapter.js"],
+      "testCoverage": "27 passing unit tests in tests/story_inventory_adapter.test.js",
+      "approvalEvidence": "Item ownership checks, wardrobe/store/worn reversibility, no invented inventory"
+    },
+    {
+      "id": "temporary-context",
+      "name": "Temporary and Component Context Adapters",
+      "status": "approved",
+      "implementations": ["CE_StoryAdapter_B1_DancingLesson.js", "CE_StoryAdapter_B2_YogaClass.js"],
+      "testCoverage": "unit tests present",
+      "approvalEvidence": "Temporary variables (_dancequality, _yoga_*) scoped to story execution; no persistent pollution"
+    },
+    {
+      "id": "time",
+      "name": "Time Adapters",
+      "status": "implemented-pending-e2e",
+      "implementations": ["CE_StoryTimeAdapter.js"],
+      "testCoverage": "27 passing unit tests in tests/story_time_adapter.test.js",
+      "approvalEvidence": "Opening hours (07:00-21:00), weekday targeting, absolute time compensation all tested; requires exact-host E2E approval"
+    },
+    {
+      "id": "clothing",
+      "name": "Clothing and Wardrobe Adapters",
+      "status": "implemented-pending-e2e",
+      "implementations": ["CE_StoryClothingAdapter.js"],
+      "testCoverage": "unit tests present in tests/story_clothing_adapter.test.js",
+      "approvalEvidence": "Conservative coverage planning, wet-state handling, exposure recalc compensation; requires exact-host E2E approval"
+    },
+    {
+      "id": "random-selector",
+      "name": "Random Selector Adapters",
+      "status": "pending-design",
+      "implementations": [],
+      "testCoverage": "none",
+      "blockers": ["No acceptable node identified in previous search", "Requires stable selector context and auditable candidate pool", "Must lock/replay native selector, not jump to result passage"]
+    },
+    {
+      "id": "combat-captivity",
+      "name": "Combat, Captivity, and Overlay Adapters",
+      "status": "pending-design",
+      "implementations": [],
+      "testCoverage": "none",
+      "representative": "Robin Docks Rescue",
+      "blockers": ["Fight initialization, combat globals, NPCList, overlay cleanup lack full compensation contract", "Victory/failure divergence needs approved snapshot strategy"]
+    },
+    {
+      "id": "pregnancy-endings",
+      "name": "Pregnancy, Endings, and External Writes Adapters",
+      "status": "r3-policy-required",
+      "implementations": [],
+      "testCoverage": "none",
+      "blockers": ["Requires R3 confirmation", "External-write inventory needed", "Manual rollback policy before implementation"]
+    }
+  ]
+}

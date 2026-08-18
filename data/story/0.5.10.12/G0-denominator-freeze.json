@@ -1,0 +1,43 @@
+{
+  "version": "0.5.10.12",
+  "freezeDate": "2026-08-18",
+  "gateId": "G0",
+  "gateName": "Denominator Convergence",
+  "totalSourceEntities": 20579,
+  "totalNodesInPlans": 235,
+  "denominator": {
+    "totalNodes": 235,
+    "nodesWithMappedEntities": 235,
+    "totalSeries": 39,
+    "mappedSourceEntities": 352,
+    "unmappedSourceEntities": 20227
+  },
+  "mappingStrategies": {
+    "titleMatch": 235,
+    "storyStartMatch": 0,
+    "naturalSourceMatch": 117,
+    "pidInSourceEvidence": 0
+  },
+  "unmappedClassification": {
+    "ending-not-in-G0": 20,
+    "event-not-in-G0-batch": 14517,
+    "mechanical-continuation": 115,
+    "ui-or-debug": 4,
+    "exit-check-bypass": 35,
+    "widget-shared-continuation": 4908,
+    "dynamic-target": 240,
+    "widget-passage": 388
+  },
+  "remarks": [
+    "G0 batch (07-10) contains 235 nodes across 4 adaptation plans",
+    "352 source entities (passages) mapped to these 235 nodes",
+    "20,227 source entities unmapped - primarily events not in G0 batch (14,517), widgets (4,908), and mechanical continuations",
+    "All 235 nodes in G0 batch have at least their entry passage mapped",
+    "Denominator frozen at 235 nodes for G0 gate measurement"
+  ],
+  "nextSteps": [
+    "Review G0 nodes for requirement approval",
+    "Begin adapter family assignment (G2 gate)",
+    "Track adaptation completion per node"
+  ]
+}

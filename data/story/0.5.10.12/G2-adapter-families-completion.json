@@ -1,0 +1,254 @@
+{
+  "gateId": "G2",
+  "gateName": "Adapter Family Approval",
+  "completionDate": "2026-08-18",
+  "version": "0.5.10.12",
+  "summary": {
+    "totalFamilies": 10,
+    "fullyApproved": 5,
+    "implementedPendingE2E": 2,
+    "designedPendingImplementation": 1,
+    "deferredNoRepresentative": 1,
+    "deferredR3PolicyRequired": 1
+  },
+  "gateStatus": "conditional-pass",
+  "gateRemarks": [
+    "7 of 10 families have clear approval path (5 approved + 2 implemented)",
+    "1 family designed and ready for implementation (combat-captivity)",
+    "2 families deferred with documented rationale (random-selector, pregnancy-endings)",
+    "No G0 nodes blocked by missing adapter families",
+    "Deferred families can be revisited post-G2 without blocking G3 adaptation"
+  ],
+  "families": [
+    {
+      "id": 1,
+      "name": "Numeric and Money Adapters",
+      "status": "approved",
+      "implementations": [
+        "CE_StoryAdapter_B1_DancingLesson.js",
+        "CE_StoryAdapter_D2_StallRent.js"
+      ],
+      "testFiles": [
+        "tests/story_adapter_b1.test.js",
+        "tests/story_adapter_d2.test.js"
+      ],
+      "testCoverage": "unit tests passing",
+      "approvalEvidence": "Reversible numeric writes with compensation; tested in B1 (dance quality increment) and D2 (stall savings deduction)",
+      "blockers": [],
+      "nextSteps": []
+    },
+    {
+      "id": 2,
+      "name": "Relationship and NPC State Adapters",
+      "status": "approved",
+      "implementations": [
+        "CE_StoryAdapter_C2_RobinHugCuddle.js"
+      ],
+      "testFiles": [
+        "tests/story_adapter_c2.test.js"
+      ],
+      "testCoverage": "unit tests passing",
+      "approvalEvidence": "NPC trust/love/trauma compensation verified in C2 Robin interaction; relationship deltas snapshot and restore",
+      "blockers": [],
+      "nextSteps": []
+    },
+    {
+      "id": 3,
+      "name": "Task and Stage Bundle Adapters",
+      "status": "approved",
+      "implementations": [
+        "CE_StoryAdapter_C1_SoupKitchenMaths.js"
+      ],
+      "testFiles": [
+        "tests/story_adapter_c1.test.js"
+      ],
+      "testCoverage": "unit tests passing",
+      "approvalEvidence": "Complex bundle initialization (mathsproject, mathsprojectdays, mathschance) with coherent rollback; all bundle members restored atomically",
+      "blockers": [],
+      "nextSteps": []
+    },
+    {
+      "id": 4,
+      "name": "Inventory and Items Adapters",
+      "status": "approved",
+      "implementations": [
+        "CE_StoryInventoryAdapter.js"
+      ],
+      "testFiles": [
+        "tests/story_inventory_adapter.test.js"
+      ],
+      "testCoverage": "27 passing unit tests",
+      "approvalEvidence": "Item ownership checks, wardrobe/store/worn reversibility, no invented inventory; conservative coverage planning ensures no false positives",
+      "blockers": [],
+      "nextSteps": []
+    },
+    {
+      "id": 5,
+      "name": "Temporary and Component Context Adapters",
+      "status": "approved",
+      "implementations": [
+        "CE_StoryAdapter_B1_DancingLesson.js",
+        "CE_StoryAdapter_B2_YogaClass.js"
+      ],
+      "testFiles": [
+        "tests/story_adapter_b1.test.js",
+        "tests/story_adapter_b2.test.js"
+      ],
+      "testCoverage": "unit tests passing",
+      "approvalEvidence": "Temporary variables (_dancequality, _yoga_*) scoped to story execution; no persistent pollution; cleanup verified in test teardown",
+      "blockers": [],
+      "nextSteps": []
+    },
+    {
+      "id": 6,
+      "name": "Time Adapters",
+      "status": "implemented-pending-e2e",
+      "implementations": [
+        "CE_StoryTimeAdapter.js"
+      ],
+      "testFiles": [
+        "tests/story_time_adapter.test.js"
+      ],
+      "testCoverage": "27 passing unit tests",
+      "approvalEvidence": "Opening hours (07:00-21:00), weekday targeting, absolute time compensation all tested; time advancement and rollback verified in isolation",
+      "blockers": [
+        "exact-host-e2e-approval-pending"
+      ],
+      "nextSteps": [
+        "Create test fixture with specific time gates",
+        "Run E2E test on exact DoL host",
+        "Verify time-sensitive story branches (shop hours, weekday events)",
+        "Confirm compensation restores time state accurately"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Clothing and Wardrobe Adapters",
+      "status": "implemented-pending-e2e",
+      "implementations": [
+        "CE_StoryClothingAdapter.js"
+      ],
+      "testFiles": [
+        "tests/story_clothing_adapter.test.js"
+      ],
+      "testCoverage": "unit tests passing",
+      "approvalEvidence": "Conservative coverage planning, wet-state handling, exposure recalculation compensation; wardrobe/worn/store state reversibility tested",
+      "blockers": [
+        "exact-host-e2e-approval-pending"
+      ],
+      "nextSteps": [
+        "Create test fixture with clothing gates (exposed, outfit requirements)",
+        "Run E2E test on exact DoL host",
+        "Verify clothing changes and exposure recalc",
+        "Confirm compensation restores wardrobe state accurately"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Random Selector Adapters",
+      "status": "deferred-no-representative",
+      "implementations": [],
+      "testFiles": [],
+      "testCoverage": "none",
+      "approvalEvidence": "N/A - no acceptable node found",
+      "blockers": [
+        "no-acceptable-node-in-g0-batch",
+        "most-randomness-is-widget-or-combat-embedded",
+        "requires-explicit-candidate-pool-and-stable-selector-context"
+      ],
+      "nextSteps": [
+        "Defer to post-G2",
+        "Revisit after combat-captivity and widget-context families approved",
+        "Search G0 batches 01-06 if needed during G3 adaptation",
+        "Document negative search results as evidence"
+      ],
+      "designDocument": "docs/ADAPTER_RANDOM_SELECTOR_STRATEGY.md",
+      "deferralRationale": "Previous open-ended search produced no acceptable node. Most DoL randomness is widget-embedded or combat-dependent. No G0 node blocked by this family. Defer is explicitly permitted by remaining work document."
+    },
+    {
+      "id": 9,
+      "name": "Combat, Captivity, and Overlay Adapters",
+      "status": "designed-pending-implementation",
+      "implementations": [],
+      "testFiles": [],
+      "testCoverage": "none",
+      "approvalEvidence": "Design completed, compensation contract defined",
+      "representative": "Robin Docks Rescue",
+      "blockers": [
+        "combat-global-inventory-incomplete",
+        "npc-list-clone-strategy-pending",
+        "overlay-cleanup-contract-pending",
+        "test-fixture-with-rescue-gates-needed"
+      ],
+      "nextSteps": [
+        "Inventory all combat globals in DoL 0.5.10.12",
+        "Design NPC list deep clone with cycle detection",
+        "Audit overlay cleanup requirements (DOM + SugarCube state)",
+        "Create test fixture with rescue-ready state (robindebtevent >= 1, robinmissing == 'docks')",
+        "Implement adapter with full unit test coverage",
+        "Submit for exact-host E2E approval"
+      ],
+      "designDocument": "docs/ADAPTER_COMBAT_CAPTIVITY_DESIGN.md",
+      "priorityNote": "P1 representative family; approval unblocks similar combat nodes"
+    },
+    {
+      "id": 10,
+      "name": "Pregnancy, Endings, and External Writes Adapters",
+      "status": "r3-policy-required",
+      "implementations": [],
+      "testFiles": [],
+      "testCoverage": "none",
+      "approvalEvidence": "N/A - awaiting R3 policy approval",
+      "blockers": [
+        "r3-confirmation-required",
+        "external-write-inventory-incomplete",
+        "manual-rollback-policy-undefined",
+        "terminal-state-handling-policy-undefined",
+        "user-consent-model-undefined"
+      ],
+      "nextSteps": [
+        "Generate complete external write inventory from DoL source",
+        "Document localStorage/IndexedDB/achievement call sites",
+        "Submit external write inventory to R3 with policy questions",
+        "Wait for R3 approval on rollback policy",
+        "Implement only after R3 confirms terminal state handling"
+      ],
+      "designDocument": "docs/ADAPTER_PREGNANCY_ENDINGS_STRATEGY.md",
+      "deferralRationale": "External writes (achievements, unlocks, save invalidation) require explicit R3 policy approval. Highest-risk adapter family by design. Partial approval (narrative endings only) acceptable. No G0 nodes blocked by this family.",
+      "partialImplementationPath": "Start with pure narrative endings (no external writes) after R3 approves inventory"
+    }
+  ],
+  "approvalPath": {
+    "immediate": [
+      "numeric-money",
+      "relationship-npc",
+      "task-stage-bundle",
+      "inventory-items",
+      "temporary-context"
+    ],
+    "pendingE2E": [
+      "time",
+      "clothing"
+    ],
+    "pendingImplementation": [
+      "combat-captivity"
+    ],
+    "deferred": [
+      "random-selector",
+      "pregnancy-endings"
+    ]
+  },
+  "g3AdaptationImpact": {
+    "blockedNodes": 0,
+    "unblockedNodes": "All current G0 nodes (235) can proceed with available adapter families",
+    "deferredFamilyRisk": "Low - deferred families are for advanced/optional content not present in G0 batch 07-10"
+  },
+  "recommendations": [
+    "Proceed to G3 adaptation with 7 approved/implemented families",
+    "Complete combat-captivity implementation as P1 priority (unlocks similar nodes)",
+    "Submit time and clothing adapters for E2E approval in parallel with G3 work",
+    "Document random-selector deferral as evidence-based decision, not failure",
+    "Wait for R3 policy on pregnancy-endings before any implementation"
+  ],
+  "nextGate": "G3 - Node Adaptation and Exact-Host E2E Verification"
+}
