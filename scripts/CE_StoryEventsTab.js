@@ -59,6 +59,8 @@
         "event-not-verified": "此事件尚未通过真实游戏验证，正式版本暂不可启动。",
         "event-in-testing": "⚠️ 测试模式：此事件未经完整验证，可能存在问题。请在测试存档上尝试并反馈 bug。",
         "game-version-mismatch": "当前游戏版本与事件适配版本不一致。",
+        "passage-api-unavailable": "游戏剧情索引尚未加载，请等待游戏初始化完成后重试。",
+        "story-start-unavailable": "当前游戏版本中找不到该剧情开头。",
         "inspect-failed": "读取当前角色条件时发生错误。",
     });
 

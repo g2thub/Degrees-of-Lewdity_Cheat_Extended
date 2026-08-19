@@ -9,13 +9,20 @@
     "use strict";
     const GAME_VERSION = "0.5.10.12";
     function currentVersion(root) { return root?.StartConfig?.version || null; }
-    function passageExists(root, title) { return typeof root?.Story?.has === "function" && root.Story.has(title); }
+    function storyApi(root) { return root?.SugarCube?.Story || root?.Story || null; }
+    function engineApi(root) { return root?.SugarCube?.Engine || root?.Engine || null; }
+    function passageExists(root, title) {
+        const story = storyApi(root);
+        return typeof story?.has === "function" && story.has(title);
+    }
     function inspect(root, event) {
         const diagnostics=[];
         if (event?.gameVersion !== GAME_VERSION) diagnostics.push({code:'unsupported-catalog-version', expected:GAME_VERSION, actual:event?.gameVersion||null});
         if (typeof event?.storyStart !== 'string' || !event.storyStart.trim()) diagnostics.push({code:'story-start-invalid'});
         if (currentVersion(root) !== event.gameVersion) diagnostics.push({code:'game-version-mismatch', expected:event.gameVersion, actual:currentVersion(root)});
-        if (!passageExists(root,event.storyStart)) diagnostics.push({code:'story-start-unavailable', passage:event.storyStart});
+        const story = storyApi(root);
+        if (typeof story?.has !== 'function') diagnostics.push({code:'passage-api-unavailable'});
+        else if (!passageExists(root,event.storyStart)) diagnostics.push({code:'story-start-unavailable', passage:event.storyStart});
         return Object.freeze({ok:diagnostics.length===0,eventId:event.eventId,storyStart:event.storyStart,writes:[],allowedPaths:[],diagnostics});
     }
     function createEventAdapter(root,event) {
@@ -24,8 +31,9 @@
             launch: () => {
                 const plan=inspect(root,event);
                 if (!plan.ok) return {ok:false,reason:'conditions-unresolved',plan};
-                if (typeof root.Engine?.play !== 'function') return {ok:false,reason:'native-navigation-unavailable',plan};
-                try { root.Engine.play(event.storyStart); return {ok:true,eventId:event.eventId,storyStart:event.storyStart,writes:[]}; }
+                const engine = engineApi(root);
+                if (typeof engine?.play !== 'function') return {ok:false,reason:'native-navigation-unavailable',plan};
+                try { engine.play(event.storyStart); return {ok:true,eventId:event.eventId,storyStart:event.storyStart,writes:[]}; }
                 catch (error) { return {ok:false,reason:'native-navigation-error',error:String(error?.message||error),plan}; }
             },
         });
@@ -39,5 +47,5 @@
             launch:eventId=>{const a=byId.get(eventId); return a?createEventAdapter(root,a).launch():{ok:false,reason:'event-not-found'};},
         });
     }
-    return {GAME_VERSION,inspect,createEventAdapter,createBrowserFacade};
+    return {GAME_VERSION,storyApi,engineApi,passageExists,inspect,createEventAdapter,createBrowserFacade};
 });

@@ -3,6 +3,8 @@
 ## [1.22.1] - 2026-08-19
 
 ## Added
+- 热修复：直达适配器同时解析 `window.SugarCube.Story/Engine` 与 `window.Story/Engine`，修复本地游戏中大量 `story-start-unavailable` 导致入口不可点击的问题。
+- `passage-api-unavailable` 与真正的 `story-start-unavailable` 现在使用不同诊断文案。
 - 剧情栏目现从完整 453 节点 worklist 生成，覆盖 99 个系列的主要与次要剧情入口；用户点击“进入剧情”后直接进入该节点声明的原版 `storyStart`。
 - 新增主要/次要、R0–R3、进度、搜索、收藏和最近入口筛选；99 个系列默认折叠，避免一次展开 453 张卡片。
 - R2/R3 入口保留一次确认；宿主版本不匹配或 passage 缺失时拒绝跳转。

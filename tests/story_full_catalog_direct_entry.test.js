@@ -67,6 +67,23 @@ test('direct-entry fails closed for missing passage or wrong game version', () =
   assert.deepEqual(wrong.played, []);
 });
 
+test('direct-entry resolves Story and Engine from the SugarCube namespace', () => {
+  const event = registry.events.find(item => item.directEntry);
+  const played = [];
+  const root = {
+    StartConfig: { version: event.gameVersion },
+    SugarCube: {
+      Story: { has: title => title === event.storyStart },
+      Engine: { play: title => { played.push(title); return true; } },
+    },
+  };
+  assert.equal(root.Story, undefined);
+  const eventAdapter = adapter.createEventAdapter(root, event);
+  assert.equal(eventAdapter.inspect().ok, true);
+  assert.equal(eventAdapter.launch().ok, true);
+  assert.deepEqual(played, [event.storyStart]);
+});
+
 test('R2 and R3 still require explicit confirmation in the Story tab', () => {
   const risky = registry.events.filter(event => ['R2', 'R3'].includes(event.riskLevel));
   assert.ok(risky.length > 0);
