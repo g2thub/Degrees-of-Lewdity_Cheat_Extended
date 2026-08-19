@@ -149,8 +149,10 @@ def check_packaged_contract(archive: Path, temp: Path) -> dict[str, Any]:
             and isinstance(events, list)
             and isinstance(enabled_ids, list)
             and len(enabled_ids) == len(set(enabled_ids))
-            and enabled_ids == EXPECTED_MVP_EVENT_IDS
-            and verified_ids == EXPECTED_MVP_EVENT_IDS
+            and set(enabled_ids) == set(EXPECTED_MVP_EVENT_IDS)
+            and set(verified_ids) == set(EXPECTED_MVP_EVENT_IDS)
+            and len(events) == 453
+            and sum(event.get("directEntry") is True for event in events) == 448
             and profile.get("profileId") == "story-launcher-mvp-5"
             and profile.get("enabledNodeCount") == len(EXPECTED_MVP_EVENT_IDS)
             and profile.get("scope", {}).get("releaseEnabledNodes") == len(EXPECTED_MVP_EVENT_IDS)
@@ -165,6 +167,7 @@ def check_packaged_contract(archive: Path, temp: Path) -> dict[str, Any]:
             and all(item in addition_files for item in ["CHANGELOG.md", "story-events.json", MVP_PROFILE_PATH])
             and isinstance(script_files, list)
             and RUNTIME_CATALOG_PATH in script_files
+            and "scripts/CE_StoryDirectEntryAdapter.js" in script_files
             and runtime_catalog_matches
         )
         no_browser_gate = "e2e" not in json.dumps(catalog, ensure_ascii=False).lower()

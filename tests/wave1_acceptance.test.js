@@ -25,13 +25,13 @@ test('Current denominator and node status counts match the active progress plan'
     assert.equal(worklist.nodes.filter(node => node.adaptationStatus === 'verified').length, 5);
 });
 
-test('Wave 1 registry is the same six-event set used by the runtime catalog', () => {
+test('runtime catalog contains the full 453-node worklist while retaining five mature nodes', () => {
     const registry = load('story-events.json');
     assert.deepEqual(registry.events, catalog.EVENTS);
-    assert.equal(registry.events.length, 6);
+    assert.equal(registry.events.length, 453);
     assert.equal(registry.events.filter(event => event.adaptationStatus === 'verified').length, 5);
-    assert.equal(registry.events.filter(event => event.adaptationStatus === 'source-adapted').length, 1);
-    assert.equal(new Set(registry.events.map(event => event.eventId)).size, 6);
+    assert.equal(registry.events.filter(event => event.adaptationStatus === 'source-adapted').length, 132);
+    assert.equal(new Set(registry.events.map(event => event.eventId)).size, 453);
 });
 
 test('formal Wave 1 UI enables only verified events', () => {

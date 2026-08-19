@@ -173,15 +173,18 @@ test('verified nodes can launch regardless of the testing-mode switch', () => {
   assert.equal(tab.inspectEvent(definition, unmet).canLaunch, false);
 });
 
-test('browser facade production default is off and only the window boolean opts in', () => {
-  const definition = tab.EVENT_DEFINITIONS.find(event => event.adaptationStatus === 'source-adapted');
+test('browser facade enables direct-entry catalog nodes in production', () => {
+  const definition = tab.EVENT_DEFINITIONS.find(event => event.directEntry && event.adaptationStatus === 'source-adapted');
   assert.ok(definition);
   const adapter = {
     inspect: () => ({ ok: true, diagnostics: [], writes: [] }),
     launch: () => ({ ok: true, source: 'adapter' }),
   };
   const root = {
-    setup: { [definition.adapterKey]: adapter },
+    setup: {
+      [definition.adapterKey]: adapter,
+      CEStoryDirectEntry: { createEventAdapter: () => adapter },
+    },
     StartConfig: { version: definition.gameVersion },
     State: { variables: { CE_ALLOW_UNVERIFIED_STORY_EVENTS: true, allowUnverifiedForTesting: true } },
     V: { CE_ALLOW_UNVERIFIED_STORY_EVENTS: true },
@@ -190,20 +193,19 @@ test('browser facade production default is off and only the window boolean opts 
 
   const facade = tab.createBrowserFacade(root);
   const listed = facade.list().find(item => item.definition.eventId === definition.eventId);
-  assert.equal(listed.canLaunch, false);
-  assert.equal(listed.diagnostics.at(-1).code, 'event-not-verified');
-  assert.equal(facade.launch(definition.eventId).ok, false);
+  assert.equal(listed.canLaunch, true);
+  assert.equal(facade.launch(definition.eventId).ok, true);
 
   for (const value of ['true', 1, '1', { enabled: true }]) {
     root.CE_ALLOW_UNVERIFIED_STORY_EVENTS = value;
     const stillBlocked = facade.list().find(item => item.definition.eventId === definition.eventId);
-    assert.equal(stillBlocked.canLaunch, false, `window flag=${String(value)}`);
+    assert.equal(stillBlocked.canLaunch, true, `window flag=${String(value)}`);
   }
 
   root.CE_ALLOW_UNVERIFIED_STORY_EVENTS = true;
   const testing = facade.list().find(item => item.definition.eventId === definition.eventId);
   assert.equal(testing.canLaunch, true);
-  assert.equal(testing.diagnostics.at(-1).code, 'event-in-testing');
+  assert.equal(testing.diagnostics.length, 0);
   assert.equal(facade.launch(definition.eventId).ok, true);
 
   const verified = { ...definition, adaptationStatus: 'verified' };

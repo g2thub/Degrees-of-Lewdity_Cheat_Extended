@@ -69,17 +69,10 @@ test('Wave 3 readiness keeps manifest, formal catalog, and deferred-family bound
     < boot.scriptFileList.indexOf('scripts/CE_StoryAdapter_Wave3A.js'), true);
   assert.equal(boot.scriptFileList.indexOf('scripts/CE_StoryLowRiskBulkContracts.js')
     < boot.scriptFileList.indexOf('scripts/CE_StoryAdapter_LowRiskBulk.js'), true);
-  assert.equal(registry.events.length, evidence.formalCatalog.events);
+  assert.equal(registry.events.length, 453);
   assert.equal(registry.events.filter(event => event.adaptationStatus === 'verified').length, 5);
-  assert.equal(registry.events.filter(event => event.adaptationStatus === 'source-adapted').length, 1);
-  assert.deepEqual(registry.events.map(event => event.eventId), [
-    'dol-0.5.10.12:dance-studio:dancing-lesson',
-    'dol-0.5.10.12:dance-studio:heel-lesson',
-    'dol-0.5.10.12:dance-studio:yoga-class',
-    'dol-0.5.10.12:soup-kitchen:maths-help',
-    'dol-0.5.10.12:robin:hug-cuddle',
-    'dol-0.5.10.12:market:stall-rent',
-  ]);
+  assert.equal(registry.events.filter(event => event.adaptationStatus === 'source-adapted').length, 132);
+  assert.equal(new Set(registry.events.map(event => event.eventId)).size, 453);
 
   const worklist = load('data/story-node-worklist-0.5.10.12.json');
   const deferred = {

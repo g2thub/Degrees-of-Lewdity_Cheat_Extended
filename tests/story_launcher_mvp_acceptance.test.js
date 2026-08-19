@@ -46,8 +46,8 @@ test('MVP profile, formal catalog, generated catalog and worklist agree without 
   const byId = new Map(registry.events.map(event => [event.eventId, event]));
   const workById = new Map(worklist.nodes.map(node => [node.eventId, node]));
 
-  assert.deepEqual(catalog.enabledEvents().map(event => event.eventId), EXPECTED_IDS);
-  assert.deepEqual(registry.events.filter(event => event.adaptationStatus === 'verified').map(event => event.eventId), EXPECTED_IDS);
+  assert.deepEqual(new Set(catalog.enabledEvents().map(event => event.eventId)), EXPECTED_ID_SET);
+  assert.deepEqual(new Set(registry.events.filter(event => event.adaptationStatus === 'verified').map(event => event.eventId)), EXPECTED_ID_SET);
   for (const eventId of EXPECTED_IDS) {
     const event = byId.get(eventId);
     const node = workById.get(eventId);

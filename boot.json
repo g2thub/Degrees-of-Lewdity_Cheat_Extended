@@ -12,7 +12,7 @@
     "scripts/CE_sideBarIcon.js",
     "scripts/CE_brothelBasementManager.js",
     "scripts/CE_forceAttendSchool.js",
-    "scripts/clearCEVars.js",    
+    "scripts/clearCEVars.js",
     "scripts/CE_tattoo.js",
     "scripts/CE_MoneyCheat.js",
     "scripts/CE_statControl.js",
@@ -67,10 +67,11 @@
     "scripts/CE_StoryWave3CContracts.js",
     "scripts/CE_StoryAdapter_Wave3C.js",
     "scripts/CE_StoryNativeLinkRegistry.js",
+    "scripts/CE_StoryDirectEntryAdapter.js",
     "scripts/CE_StoryEventsTab.js"
   ],
   "tweeFileList": [
-    "game/CEoverlayReplace.twee",   
+    "game/CEoverlayReplace.twee",
     "game/CE_teleportation.twee",
     "game/CE_fullMapTeleport.twee",
     "game/CE_yanling.twee",
@@ -195,13 +196,13 @@
         {
           "passage": "Pregnancy",
           "findString": "_args[0] lte 3",
-          "replace": "$_pregnancy.fetus[_args[0]] isnot undefined",         
+          "replace": "$_pregnancy.fetus[_args[0]] isnot undefined",
           "comments": "寄生物插槽擴充分娩相關代碼patch"
         },
         {
           "passage": "Widgets Text",
           "findString": "<<switch Skin.color.natural>>",
-          "replace": "<<skinColourFallback>><<switch Skin.color.natural>>",         
+          "replace": "<<skinColourFallback>><<switch Skin.color.natural>>",
           "comments": "針對自定義膚色輸出對應文字patch"
         }
       ]
@@ -235,7 +236,7 @@
             "from": "switch (V.sexStats[genital].pregnancy.motherStatus)",
             "to": "if (V.CE_parasiteControl){\n\t\t return CE_parasiteControlLimit(genital)\n\t};\n\tswitch (V.sexStats[genital].pregnancy.motherStatus)",
             "fileName": "pregnancy-types.js"
-          }                          
+          }
         ],
         "twee": [
           {

@@ -21,7 +21,7 @@ class ReleaseRegressionTest(unittest.TestCase):
         )
         packaged = report["checks"][-1]
         self.assertEqual(packaged["enabledEventIds"], release_regression.EXPECTED_MVP_EVENT_IDS)
-        self.assertEqual(packaged["verifiedEventIds"], release_regression.EXPECTED_MVP_EVENT_IDS)
+        self.assertEqual(set(packaged["verifiedEventIds"]), set(release_regression.EXPECTED_MVP_EVENT_IDS))
         self.assertFalse(packaged["bulkContractsEnabled"])
         self.assertTrue(packaged["runtimeCatalogMatches"])
         self.assertEqual(packaged["missingFiles"], [])

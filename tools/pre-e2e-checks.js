@@ -1,19 +1,19 @@
 #!/usr/bin/env node
-/** Static pre-flight checks for the six source-adapted Story Launcher nodes. */
+/** Static pre-flight checks for the full catalog plus mature typed adapters. */
 const fs = require("fs");
 const path = require("path");
 const childProcess = require("child_process");
 const PROJECT_ROOT = path.join(__dirname, "..");
 const SCRIPTS_DIR = path.join(PROJECT_ROOT, "scripts");
 const CATALOG_FILE = path.join(SCRIPTS_DIR, "CE_StoryCatalog.js");
-const NODE_FILES = ["CE_StoryAdapter_B1_DancingLesson.js", "CE_StoryAdapter_D1_HeelLesson.js", "CE_StoryAdapter_B2_YogaClass.js", "CE_StoryAdapter_C1_SoupKitchenMaths.js", "CE_StoryAdapter_C2_RobinHugCuddle.js", "CE_StoryAdapter_D2_StallRent.js"];
+const NODE_FILES = ["CE_StoryAdapter_B1_DancingLesson.js", "CE_StoryAdapter_D1_HeelLesson.js", "CE_StoryAdapter_B2_YogaClass.js", "CE_StoryAdapter_C1_SoupKitchenMaths.js", "CE_StoryAdapter_D2_StallRent.js"];
 const PLANNER_FILES = ["CE_StoryPlanner_D1_HeelLesson.js", "CE_StoryPlanner_B2_YogaClass.js", "CE_StoryPlanner_C1_SoupKitchenMaths.js", "CE_StoryPlanner_C2_RobinHugCuddle.js", "CE_StoryPlanner_D2_StallRent.js"];
-const CORE_FILES = ["CE_StoryRuntime.js", "CE_StoryEventsTab.js", "CE_StoryCatalog.js", "CE_StoryPlanner.js", "CE_StoryTimeAdapter.js", "CE_StoryClothingAdapter.js", "CE_StoryInventoryAdapter.js"];
+const CORE_FILES = ["CE_StoryRuntime.js", "CE_StoryEventsTab.js", "CE_StoryCatalog.js", "CE_StoryDirectEntryAdapter.js", "CE_StoryPlanner.js", "CE_StoryTimeAdapter.js", "CE_StoryClothingAdapter.js", "CE_StoryInventoryAdapter.js"];
 const ALL_FILES = [...new Set([...NODE_FILES, ...PLANNER_FILES, ...CORE_FILES])];
 const ADAPTER_KEYS = Object.freeze({
     CEStoryB1DancingLesson: "CE_StoryAdapter_B1_DancingLesson.js", CEStoryD1HeelLesson: "CE_StoryAdapter_D1_HeelLesson.js",
     CEStoryB2YogaClass: "CE_StoryAdapter_B2_YogaClass.js", CEStoryC1SoupKitchenMaths: "CE_StoryAdapter_C1_SoupKitchenMaths.js",
-    CEStoryC2RobinHugCuddle: "CE_StoryAdapter_C2_RobinHugCuddle.js", CEStoryD2StallRent: "CE_StoryAdapter_D2_StallRent.js",
+    CEStoryD2StallRent: "CE_StoryAdapter_D2_StallRent.js",
 });
 const VALID_STATUSES = new Set(["candidate", "condition-planned", "direct-safe", "source-adapted", "verified"]);
 function addIssue(issues, severity, file, message) { issues.push({ severity, file, message }); }

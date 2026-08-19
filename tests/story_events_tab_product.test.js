@@ -17,6 +17,8 @@ test('story tab filters by query, status, risk and favorite/recent views', () =>
   assert.deepEqual(tab.filterItems(items, { query: '事件 1' }).map(x => x.definition.eventId), ['event-1']);
   assert.deepEqual(tab.filterItems(items, { status: 'verified' }).map(x => x.definition.eventId), ['event-1']);
   assert.deepEqual(tab.filterItems(items, { risk: 'R2' }).map(x => x.definition.eventId), ['event-2']);
+  const importanceItems = [item(0, { importance: 'minor' }), item(1, { importance: 'major' })];
+  assert.deepEqual(tab.filterItems(importanceItems, { importance: 'major' }).map(x => x.definition.eventId), ['event-1']);
   assert.deepEqual(tab.filterItems(items, { view: 'favorites', favorites: ['event-2'] }).map(x => x.definition.eventId), ['event-2']);
   assert.deepEqual(tab.filterItems(items, { view: 'recent', recent: ['event-2', 'event-0'] }).map(x => x.definition.eventId), ['event-2', 'event-0']);
 });
@@ -53,5 +55,7 @@ test('catalog contract validates identifiers and status fields', () => {
 test('tab exposes only verified items to an enablement layer', () => {
   const items = [item(0), item(1), item(2)];
   assert.deepEqual(tab.enabledItems(items).map(x => x.definition.eventId), ['event-1']);
-  assert.deepEqual(catalog.seriesProgress(catalog.EVENTS).map(x => x.total), [3, 1, 1, 1]);
+  const progress = catalog.seriesProgress(catalog.EVENTS);
+  assert.equal(progress.length, 99);
+  assert.equal(progress.reduce((sum, row) => sum + row.total, 0), 453);
 });

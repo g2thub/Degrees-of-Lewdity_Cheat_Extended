@@ -116,7 +116,8 @@
             const plan = adapter.inspect();
             const diagnostics = Array.isArray(plan?.diagnostics) ? [...plan.diagnostics] : [];
             const allowUnverifiedForTesting = testingModeEnabled(dependencies);
-            if (definition.adaptationStatus !== "verified" && !allowUnverifiedForTesting) {
+            const allowDirectEntry = definition.directEntry === true && dependencies.allowDirectEntry === true;
+            if (definition.adaptationStatus !== "verified" && !allowDirectEntry && !allowUnverifiedForTesting) {
                 return {
                     definition,
                     plan,
@@ -128,7 +129,7 @@
                     canLaunch: false,
                 };
             }
-            if (definition.adaptationStatus !== "verified" && allowUnverifiedForTesting) {
+            if (definition.adaptationStatus !== "verified" && !allowDirectEntry && allowUnverifiedForTesting) {
                 diagnostics.push({
                     requirementId: null,
                     code: "event-in-testing",
@@ -174,7 +175,8 @@
         return {
             query: typeof value.query === "string" ? value.query : "",
             status: STATUS_FILTERS.includes(value.status) ? value.status : "all",
-            risk: ["all", "R1", "R2", "R3"].includes(value.risk) ? value.risk : "all",
+            risk: ["all", "R0", "R1", "R2", "R3"].includes(value.risk) ? value.risk : "all",
+            importance: ["all", "major", "minor"].includes(value.importance) ? value.importance : "all",
             view: ["all", "favorites", "recent"].includes(value.view) ? value.view : "all",
             favorites: [...new Set(Array.isArray(value.favorites) ? value.favorites.filter(Boolean) : [])],
             recent: [...new Set(Array.isArray(value.recent) ? value.recent.filter(Boolean) : [])].slice(0, RECENT_LIMIT),
@@ -191,6 +193,7 @@
             if (ids && !ids.has(d.eventId)) return false;
             if (state.status !== "all" && d.adaptationStatus !== state.status) return false;
             if (state.risk !== "all" && d.riskLevel !== state.risk) return false;
+            if (state.importance !== "all" && d.importance !== state.importance) return false;
             if (!query) return true;
             return [d.eventId, d.seriesId, d.seriesTitle, d.seriesTitleZhCN, d.title, d.titleZhCN,
                 d.entryPassage, d.storyStart].filter(Boolean).join(" ").toLocaleLowerCase().includes(query);
@@ -250,7 +253,7 @@
         heading.appendChild(risk);
         card.appendChild(heading);
         card.appendChild(element(document, "div", "dol-desc",
-            `节点进度：${item.definition.adaptationStatus} · 风险：${item.definition.riskLevel}`));
+            `${item.definition.importance === "major" ? "主要剧情" : "次要剧情"} · 风险：${item.definition.riskLevel} · 适配成熟度：${item.definition.adaptationStatus}`));
         card.appendChild(element(
             document,
             "div",
@@ -323,7 +326,7 @@
         const body = element(document, "div", "dol-body");
         const progress = catalogApi().counts();
         body.appendChild(element(document, "div", "dol-desc",
-            `节点验证：${progress.verified}/${progress.total}；已完成源码适配：${progress["source-adapted"]}/${progress.total}`));
+            `剧情入口：${progress.total}；成熟适配：${progress.verified}；源码适配：${progress["source-adapted"]}`));
         const controls = element(document, "div", "CE-story-controls");
         const search = element(document, "input", "CE-story-search");
         search.type = "search"; search.value = state.query; search.placeholder = "搜索剧情、系列或入口";
@@ -335,11 +338,19 @@
         }
         status.value = state.status; status.onchange = () => update({ ...state, status: status.value }); controls.appendChild(status);
         const risk = element(document, "select", "CE-story-risk-filter");
-        for (const value of ["all", "R1", "R2", "R3"]) {
+        for (const value of ["all", "R0", "R1", "R2", "R3"]) {
             const option = element(document, "option", "", value === "all" ? "全部风险" : value);
             option.value = value; option.selected = value === state.risk; risk.appendChild(option);
         }
         risk.value = state.risk; risk.onchange = () => update({ ...state, risk: risk.value }); controls.appendChild(risk);
+        const importance = element(document, "select", "CE-story-importance-filter");
+        for (const [value, label] of [["all", "全部剧情"], ["major", "主要剧情"], ["minor", "次要剧情"]]) {
+            const option = element(document, "option", "", label);
+            option.value = value; option.selected = value === state.importance; importance.appendChild(option);
+        }
+        importance.value = state.importance;
+        importance.onchange = () => update({ ...state, importance: importance.value });
+        controls.appendChild(importance);
         for (const [value, label] of [["all", "全部"], ["favorites", "收藏"], ["recent", "最近"]]) {
             const view = element(document, "button", `dol-btn CE-story-view${state.view === value ? " active" : ""}`, label);
             view.type = "button"; view.onclick = () => update({ ...state, view: value }); controls.appendChild(view);
@@ -349,9 +360,11 @@
         body.appendChild(element(document, "div", "dol-desc", `显示 ${inspected.length}/${progress.total} 个节点`));
         if (!inspected.length) body.appendChild(element(document, "div", "dol-status CE-story-empty", "没有符合条件的剧情节点。"));
         for (const group of groupBySeries(inspected)) {
-            const section = element(document, "section", "CE-story-series");
+            const section = element(document, "details", "CE-story-series");
             const p = seriesProgress(group);
-            section.appendChild(element(document, "div", "dol-label",
+            section.open = Boolean(state.query) || state.view !== "all" || state.status !== "all"
+                || state.risk !== "all" || state.importance !== "all";
+            section.appendChild(element(document, "summary", "dol-label",
                 `${group.titleZhCN || group.title} · 已验证 ${p.verified}/${p.total} · 已适配 ${p.adapted}/${p.total}`));
             for (const item of group.items) section.appendChild(renderEvent(document, item, state, eventId => {
                 const result = launchEvent(eventId, dependencies);
@@ -371,14 +384,20 @@
         const saveUiState = value => { const container = stateContainer(); if (container) container.CE_storyEventsUI = normalizeUiState(value); };
         const dependencies = {
             gameVersion: () => root.StartConfig?.version || null,
-            adapterFor: definition => root.setup?.[definition.adapterKey]
+            adapterFor: definition => (definition.directEntry
+                && typeof root.setup?.CEStoryDirectEntry?.createEventAdapter === "function"
+                    ? root.setup.CEStoryDirectEntry.createEventAdapter(root, definition)
+                    : null)
+                || root.setup?.[definition.adapterKey]
                 || root.setup?.CEStoryNativeLinkRegistry?.adapterFor?.(definition.eventId)
                 || null,
             confirmRisk: definition => typeof root.confirm === "function" && root.confirm(
                 `${definition.titleZhCN || definition.title} 为 ${definition.riskLevel} 剧情。确认使用当前存档启动？`),
             get uiState() { return loadUiState(); },
             saveUiState,
-            // Release/production stays off. Dev opt-in: window.CE_ALLOW_UNVERIFIED_STORY_EVENTS = true
+            allowDirectEntry: true,
+            // Legacy typed adapters still honour the test switch. Full catalog direct-entry
+            // nodes are intentionally launchable in production by the user's product decision.
             get allowUnverifiedForTesting() {
                 return root.CE_ALLOW_UNVERIFIED_STORY_EVENTS === true;
             },

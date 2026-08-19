@@ -36,7 +36,7 @@ test('Wave 2 evidence names the same four nodes and uses contract promotion poli
   assert.equal(evidence.nodes.every(node => !node.blockers.includes('real-host-E2E-not-run')), true);
 });
 
-test('Wave 2 adapters are included in boot manifest and remain outside formal six-event UI catalog', () => {
+test('Wave 2 adapters remain in boot and their nodes are present in the full catalog', () => {
   const boot = load('boot.json');
   for (const file of [
     'scripts/CE_StoryPlanner_E1_Tenyclus.js',
@@ -46,5 +46,5 @@ test('Wave 2 adapters are included in boot manifest and remain outside formal si
     'scripts/CE_StoryAdapter_Wave2_CombatCaptivity.js',
   ]) assert.equal(boot.scriptFileList.includes(file), true, file);
   const registry = load('story-events.json');
-  assert.equal(registry.events.some(event => ids.has(event.eventId)), false);
+  assert.equal([...ids].every(eventId => registry.events.some(event => event.eventId === eventId)), true);
 });

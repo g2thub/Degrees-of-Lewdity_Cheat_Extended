@@ -3,14 +3,18 @@
 ## [1.22.1] - 2026-08-19
 
 ## Added
+- 剧情栏目现从完整 453 节点 worklist 生成，覆盖 99 个系列的主要与次要剧情入口；用户点击“进入剧情”后直接进入该节点声明的原版 `storyStart`。
+- 新增主要/次要、R0–R3、进度、搜索、收藏和最近入口筛选；99 个系列默认折叠，避免一次展开 453 张卡片。
+- R2/R3 入口保留一次确认；宿主版本不匹配或 passage 缺失时拒绝跳转。
 - Story Launcher MVP：正式启用 Dancing Lesson、Heel Lesson、Yoga Classes Change Room、Soup Kitchen Maths、Stall Rent 五个已验证 R1 节点。
 - 新增机器可读的 `story-launcher-mvp-5` release profile，统一约束正式 catalog、worklist、manifest 和发布测试的五节点范围。
 - 新增统一 `CEStoryNativeLinkRegistry`：105 个低风险零写入合同共用一个声明式适配器，不再按节点编写重复 JS；支持严格结构化链接证据和源码指纹对两种模式。
 - Wave 3C：24 个已准入 R2 节点接入确认门控的零写入 native-link 适配器；22 个唯一链接升为 `source-adapted`（仍未 verified），2 个歧义链接 fail-closed。
 
 ## Changed
+- `story-events.json` 与生成的 `CE_StoryCatalog.js` 由 6 条扩展到 453 条。成熟适配状态仍按原 worklist 显示，不把 direct-entry 伪装成 typed-adapter verified。
 - Story Runtime 默认采用 `history-first`：进入目标剧情后由 DoL Back/Debug Back 回退，CE 负责清理 pending、watchdog 和生命周期 hook，并保留导航失败前的最小补偿。
-- 正式 UI 仍只启用 `verified` 节点；Robin Hug/Cuddle 和批量 native-link 合同不进入 MVP 启用集。
+- 正式 UI 展示并允许进入全部 453 个 direct-entry 节点；其中 5 个保留成熟 `verified` 标记，其余节点继续显示原有适配成熟度。
 - M4/M5 重建与交付门禁保留并校验 release profile 中的五个 `verified` 节点，避免旧的零验证基线将其降级。
 
 ## Testing

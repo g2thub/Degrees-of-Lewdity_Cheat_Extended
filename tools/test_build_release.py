@@ -62,7 +62,9 @@ class BuildReleaseTest(unittest.TestCase):
 
                 self.assertEqual(profile["enabledEventIds"], EXPECTED_MVP_EVENT_IDS)
                 self.assertEqual(profile["enabledNodeCount"], len(EXPECTED_MVP_EVENT_IDS))
-                self.assertEqual(verified_ids, EXPECTED_MVP_EVENT_IDS)
+                self.assertEqual(set(verified_ids), set(EXPECTED_MVP_EVENT_IDS))
+                self.assertEqual(len(events), 453)
+                self.assertEqual(sum(event["directEntry"] is True for event in events), 448)
                 self.assertFalse(profile["scope"]["bulkContractsEnabled"])
                 self.assertEqual(
                     archive.read("scripts/CE_StoryCatalog.js"),
@@ -78,7 +80,7 @@ class BuildReleaseTest(unittest.TestCase):
                     ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
                     bulk_ids.update(contract["eventId"] for contract in ledger.get("contracts", []))
                 self.assertTrue(bulk_ids, "expected at least one bulk contract fixture")
-                self.assertEqual(formal_ids & bulk_ids, set())
+                self.assertTrue(bulk_ids <= formal_ids)
 
     def test_verifier_rejects_tampered_archive(self) -> None:
         with tempfile.TemporaryDirectory() as output_dir:

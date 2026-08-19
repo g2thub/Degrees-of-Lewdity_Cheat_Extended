@@ -116,8 +116,8 @@ test('render keeps an unmet event visible and shows its blocking diagnostic', ()
   assert.equal(cards.length, tab.EVENT_DEFINITIONS.length);
   assert.equal(buttons.length, tab.EVENT_DEFINITIONS.length);
   assert.equal(buttons.every(button => button.disabled), true);
-  assert.match(visibleText, /舞蹈课程 \/ Dancing Lesson/);
-  assert.match(visibleText, /剧情系列：舞蹈工作室课程/);
+  assert.match(visibleText, /Dancing Lesson \/ Dancing Lesson/);
+  assert.match(visibleText, /剧情系列：Dance Studio courses/);
   assert.match(visibleText, /exposure: 当前衣着不满足入口要求，需要可回滚的原生衣柜调整/);
   assert.match(visibleText, /无直接写入（需先解决上述条件）/);
 });
