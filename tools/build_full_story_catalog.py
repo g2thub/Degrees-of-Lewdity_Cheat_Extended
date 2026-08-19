@@ -44,7 +44,7 @@ def build(root=ROOT):
             'title': n['title'], 'titleZhCN': title_zh(n['title']),
             'gameVersion': work['gameVersion'], 'entryPassage': n['naturalSource'],
             'storyStart': n['storyStart'], 'riskLevel': risk,
-            'importance': 'major' if risk in {'R2','R3'} else 'minor',
+            'importance': ('major' if series[n['seriesKey']].get('category') == 'Character and Relationship Series' else 'minor'),
             'adaptationStatus': n.get('adaptationStatus') or 'candidate',
             'adapterKey': KEEP.get(n['eventId'], 'CEStoryDirectEntry'),
             'requiresConfirmation': risk in {'R2','R3'},
