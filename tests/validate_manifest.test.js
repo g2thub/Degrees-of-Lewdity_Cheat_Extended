@@ -152,7 +152,14 @@ test('node partition worklist is explicit and does not imply verification', () =
   assert.equal(fs.existsSync(candidate), true);
   const worklist = JSON.parse(fs.readFileSync(candidate, 'utf8'));
   assert.equal(worklist.sourceType, 'partition-review-worklist');
-  assert.equal(worklist.nodes.every(node => node.partitionStatus === 'partitioned' && node.verified === false), true);
+  const profilePath = path.join(ROOT, 'data', 'story', '0.5.10.12', 'mvp-release-profile.json');
+  const profile = fs.existsSync(profilePath)
+    ? JSON.parse(fs.readFileSync(profilePath, 'utf8'))
+    : { enabledEventIds: [] };
+  const enabled = new Set(profile.enabledEventIds || []);
+  assert.equal(worklist.nodes.every(node => node.partitionStatus === 'partitioned'), true);
+  assert.equal(worklist.nodes.every(node => node.verified === enabled.has(node.eventId)), true,
+    'only explicitly enabled MVP IDs may be verified in the worklist');
 });
 
 module.exports = { collectManifestPaths, validateStoryRegistry, tweePassageNames };

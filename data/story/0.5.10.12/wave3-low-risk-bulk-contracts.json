@@ -1,0 +1,2989 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "0.5.10.12",
+  "wave": "3-low-risk-bulk",
+  "status": "contracts-integrated-no-promotion",
+  "policy": {
+    "e2e": "cancelled-by-product-decision",
+    "safety": "no guessed remedies, no random selection, no persistent writes"
+  },
+  "summary": {
+    "candidates": 61,
+    "integrationReady": 52,
+    "integrationReadyRisk": {
+      "R0": 4,
+      "R1": 48
+    },
+    "held": 9,
+    "heldReasons": {
+      "direct-native-source-link-not-observed": 4,
+      "structured-source-link-evidence-incomplete": 5
+    },
+    "verified": 0
+  },
+  "contracts": [
+    {
+      "eventId": "dol-0.5.10.12:adult-shop:clerk-job",
+      "riskLevel": "R1",
+      "entryPassage": "Adult Shop",
+      "storyStart": "Adult Shop Clerk Job",
+      "sourceFingerprints": [
+        "55dece486ec0de92c8f32c18aa4458a9ee202c012c92f1c591f9528e16da7cc4",
+        "95286615ac15336815445b27a1a411a2aafd4486100d939bae00b315bb73736f"
+      ],
+      "sourceLinkEvidence": null,
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "job-stage-money-and-customer-selector-gates-pending",
+        "observed-conditions-require-semantic-classification",
+        "automatic-remedy-not-approved",
+        "adapter-family-classification-pending",
+        "external-writes-not-inventoried",
+        "cleanup-and-reversibility-not-audited"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:arcade:play",
+      "riskLevel": "R1",
+      "entryPassage": "Arcade",
+      "storyStart": "Arcade Play",
+      "sourceFingerprints": [
+        "f9ff3ce9373107cef038d0f3c426e9597ecdef68182d6bc7fc17a97428d09fc5",
+        "383eb40c1ae2b5014d8451dc8f9555e735b6dcf41213be3e9f28d1601f2f7bef"
+      ],
+      "sourceLinkEvidence": null,
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "arcade-hours-money-and-machine-selector-gates-pending",
+        "observed-conditions-require-semantic-classification",
+        "automatic-remedy-not-approved",
+        "adapter-family-classification-pending",
+        "external-writes-not-inventoried",
+        "cleanup-and-reversibility-not-audited"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:bailey-temple-and-school-route:robin-bailey-subject",
+      "riskLevel": "R1",
+      "entryPassage": "Widgets Robin",
+      "storyStart": "Robin Bailey Subject",
+      "sourceFingerprints": [
+        "8b35b718e4a8c55ae52c035ec0913e25eb3975109fa942a802142474f613d511",
+        "612865ba95886929219186be23367cc3532c80507ce09f12dc4115b7795bd43d"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "13816",
+        "sourceSha256": "8b35b718e4a8c55ae52c035ec0913e25eb3975109fa942a802142474f613d511",
+        "targetPid": "13591",
+        "targetSha256": "612865ba95886929219186be23367cc3532c80507ce09f12dc4115b7795bd43d",
+        "label": "Change the subject|Robin Bailey Subject",
+        "target": "Robin Bailey Subject",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-source-unknown",
+        "temporary-state-unknown",
+        "rollback-unplanned"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:bailey-temple-and-school-route:temple-bailey-pay",
+      "riskLevel": "R1",
+      "entryPassage": "Widgets Temple",
+      "storyStart": "Temple Bailey Pay",
+      "sourceFingerprints": [
+        "a5533ed6d6cfb8ebeebad3693cef13e222fc62f68779662a9b9f7bf786a03947",
+        "f5eb869b3ffcdec2b79ee19088088e7eb11bb699267728ff35f5658e8d1e5532"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "11025",
+        "sourceSha256": "a5533ed6d6cfb8ebeebad3693cef13e222fc62f68779662a9b9f7bf786a03947",
+        "targetPid": "10660",
+        "targetSha256": "f5eb869b3ffcdec2b79ee19088088e7eb11bb699267728ff35f5658e8d1e5532",
+        "label": "Pay up|Temple Bailey Pay",
+        "target": "Temple Bailey Pay",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-source-unknown",
+        "temporary-state-unknown",
+        "rollback-unplanned"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:bird-tower-and-bird-events:bird-hunt-intro",
+      "riskLevel": "R1",
+      "entryPassage": "Bird Tower Hunt Ask",
+      "storyStart": "Bird Hunt Intro",
+      "sourceFingerprints": [
+        "32bf2c05aee601061a99f7ea3f0df9a296272ba3851db24be6a048cb58b360cb",
+        "7d95df66b6f3991c3b3c2021cc3a22baf05b68a2e6add35b527778a0cd85aef2"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "2335",
+        "sourceSha256": "32bf2c05aee601061a99f7ea3f0df9a296272ba3851db24be6a048cb58b360cb",
+        "targetPid": "2336",
+        "targetSha256": "7d95df66b6f3991c3b3c2021cc3a22baf05b68a2e6add35b527778a0cd85aef2",
+        "label": "Next (0:30)|Bird Hunt Intro",
+        "target": "Bird Hunt Intro",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:bird-tower-and-bird-events:bird-tower-mating-ritual-start",
+      "riskLevel": "R1",
+      "entryPassage": "Bird Tower Casual Flight 2",
+      "storyStart": "Bird Tower Mating Ritual Start",
+      "sourceFingerprints": [
+        "5e748d9403570c6f591621abb510f5be539a06cb668428e76fd956ca83e93b10",
+        "03fb31138f9277c29b07370cfb31e3e7468b3296f8c4dabb903a296910cbc762"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "2672",
+        "sourceSha256": "5e748d9403570c6f591621abb510f5be539a06cb668428e76fd956ca83e93b10",
+        "targetPid": "2676",
+        "targetSha256": "03fb31138f9277c29b07370cfb31e3e7468b3296f8c4dabb903a296910cbc762",
+        "label": "Attempt the mating ritual|Bird Tower Mating Ritual Start",
+        "target": "Bird Tower Mating Ritual Start",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "adapter-family-unapproved:random-selector",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:cafe:coffee",
+      "riskLevel": "R1",
+      "entryPassage": "Ocean Breeze",
+      "storyStart": "Cafe Coffee",
+      "sourceFingerprints": [
+        "b3f5e80deabb181e029540369b12a070085c35f8e6968f289ea9c62f6ed156fb",
+        "986b5d44e06a3e11255b8f71744b4ab726abb747601fd5cddd7447e3f4d3d304"
+      ],
+      "sourceLinkEvidence": null,
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "cafe-hours-money-and-random-customer-pool-gates-pending",
+        "observed-conditions-require-semantic-classification",
+        "automatic-remedy-not-approved",
+        "adapter-family-classification-pending",
+        "external-writes-not-inventoried",
+        "cleanup-and-reversibility-not-audited"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:churchyard-and-cemetery-scenes:churchyard-catacombs-intro",
+      "riskLevel": "R0",
+      "entryPassage": "Churchyard Catacombs Peer Quick",
+      "storyStart": "Churchyard Catacombs Intro",
+      "sourceFingerprints": [
+        "a448c01f3a021511d25191b83355dbc90a486b6a78c427fe0360374006f8f09a",
+        "8cdc46e1b0e9cc3f75515749e19929b30b2dd3a305336e3c4db7ebe041a12f83"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "1043",
+        "sourceSha256": "a448c01f3a021511d25191b83355dbc90a486b6a78c427fe0360374006f8f09a",
+        "targetPid": "1044",
+        "targetSha256": "8cdc46e1b0e9cc3f75515749e19929b30b2dd3a305336e3c4db7ebe041a12f83",
+        "label": "Descend|Churchyard Catacombs Intro",
+        "target": "Churchyard Catacombs Intro",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "source-condition-inventory-incomplete"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:clothing-shop:visit",
+      "riskLevel": "R1",
+      "entryPassage": "Shopping Centre Top",
+      "storyStart": "Clothing Shop",
+      "sourceFingerprints": [
+        "65a28439b9d1512c9f10793c5cff96655f688b35f65622d1e7b79718c2c3be74",
+        "9406a135007dbb7f112e19d3dd0d70f105ce5d07abe97ecb45c00c85bf556542"
+      ],
+      "sourceLinkEvidence": null,
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "shop-hours-money-inventory-and-worn-clothing-transaction-pending",
+        "observed-conditions-require-semantic-classification",
+        "automatic-remedy-not-approved",
+        "adapter-family-classification-pending",
+        "external-writes-not-inventoried",
+        "cleanup-and-reversibility-not-audited"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:dance-studio:dancing-job-intro",
+      "riskLevel": "R1",
+      "entryPassage": "Dancing Lesson Job Intro",
+      "storyStart": "Dancing Job Intro",
+      "sourceFingerprints": [
+        "ea3f62a1415a78efc0e27a6a22aec88e9957c576609e6f8573b49090d5388842",
+        "265263084a852fddae1a139a98c5f3eff3c911a6917a4c6dc1354f8cc2e696c2"
+      ],
+      "sourceLinkEvidence": null,
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "job-offer-stage-fame-and-course-gates-pending",
+        "observed-conditions-require-semantic-classification",
+        "automatic-remedy-not-approved",
+        "adapter-family-classification-pending",
+        "external-writes-not-inventoried",
+        "cleanup-and-reversibility-not-audited"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:eden-cabin-and-gifts:eden-caged-intro",
+      "riskLevel": "R1",
+      "entryPassage": "Widgets Rent",
+      "storyStart": "Eden Caged Intro",
+      "sourceFingerprints": [
+        "5061814d3189e880a7d3b80cb8bfa3daf06f003a68d120dade882bb707c3c35e",
+        "2f871110fc7c981364ee68416e31fe5b30009e87d6fb212f6629b98c1cd7f0cd"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "6496",
+        "sourceSha256": "5061814d3189e880a7d3b80cb8bfa3daf06f003a68d120dade882bb707c3c35e",
+        "targetPid": "940",
+        "targetSha256": "2f871110fc7c981364ee68416e31fe5b30009e87d6fb212f6629b98c1cd7f0cd",
+        "label": "Next (0:30)|Eden Caged Intro",
+        "target": "Eden Caged Intro",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "remedy-unapproved",
+        "temporary-state-unknown",
+        "rollback-unplanned"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:eden-cabin-and-gifts:eden-halloween",
+      "riskLevel": "R1",
+      "entryPassage": "Widgets Cabin",
+      "storyStart": "Eden Halloween",
+      "sourceFingerprints": [
+        "9a6a0b32c41c714f2e4bc7a1ae7dcadf404992ec10496c3d08f89d10a5b96dfe",
+        "bbcc94fa27afc92d8f36b2436dbc82b23329cd5c533f5704f5ba3037ac892004"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "980",
+        "sourceSha256": "9a6a0b32c41c714f2e4bc7a1ae7dcadf404992ec10496c3d08f89d10a5b96dfe",
+        "targetPid": "794",
+        "targetSha256": "bbcc94fa27afc92d8f36b2436dbc82b23329cd5c533f5704f5ba3037ac892004",
+        "label": "Give Eden the hamper|Eden Halloween",
+        "target": "Eden Halloween",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "remedy-unapproved",
+        "temporary-state-unknown",
+        "rollback-unplanned"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:eden-cabin-and-gifts:eden-radio-intro",
+      "riskLevel": "R1",
+      "entryPassage": "Widgets Cabin",
+      "storyStart": "Eden Radio Intro",
+      "sourceFingerprints": [
+        "9a6a0b32c41c714f2e4bc7a1ae7dcadf404992ec10496c3d08f89d10a5b96dfe",
+        "70785330a54eff217f7ac5d13c5238b23a336a3e68f9499bb1af4b2cc6165181"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "980",
+        "sourceSha256": "9a6a0b32c41c714f2e4bc7a1ae7dcadf404992ec10496c3d08f89d10a5b96dfe",
+        "targetPid": "902",
+        "targetSha256": "70785330a54eff217f7ac5d13c5238b23a336a3e68f9499bb1af4b2cc6165181",
+        "label": "Give Eden the radio|Eden Radio Intro",
+        "target": "Eden Radio Intro",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "remedy-unapproved",
+        "temporary-state-unknown",
+        "rollback-unplanned"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:eden-cabin-and-gifts:eden-spring-intro",
+      "riskLevel": "R1",
+      "entryPassage": "Widgets Cabin",
+      "storyStart": "Eden Spring Intro",
+      "sourceFingerprints": [
+        "9a6a0b32c41c714f2e4bc7a1ae7dcadf404992ec10496c3d08f89d10a5b96dfe",
+        "159da895603736c23f56a48cc43679e2d2071e4be4095538aa67a67534af4530"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "980",
+        "sourceSha256": "9a6a0b32c41c714f2e4bc7a1ae7dcadf404992ec10496c3d08f89d10a5b96dfe",
+        "targetPid": "735",
+        "targetSha256": "159da895603736c23f56a48cc43679e2d2071e4be4095538aa67a67534af4530",
+        "label": "Relax in the spring (0:30)|Eden Spring Intro",
+        "target": "Eden Spring Intro",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "remedy-unapproved",
+        "temporary-state-unknown",
+        "rollback-unplanned"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:flats-danube-domus-homes-and-neighbourhood-events:domus-tech-support-intro",
+      "riskLevel": "R1",
+      "entryPassage": "Domus House Knock",
+      "storyStart": "Domus Tech Support Intro",
+      "sourceFingerprints": [
+        "845181e4c119f5d6c4fc0cfc4924e13e53acc95792e375d304577e6829c3908c",
+        "fd2ec6178abf9b70deac23bd8f5b1c66bb8c829b072b971a192b09dc16503d57"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "5934",
+        "sourceSha256": "845181e4c119f5d6c4fc0cfc4924e13e53acc95792e375d304577e6829c3908c",
+        "targetPid": "5940",
+        "targetSha256": "fd2ec6178abf9b70deac23bd8f5b1c66bb8c829b072b971a192b09dc16503d57",
+        "label": "Ask for work|Domus Tech Support Intro",
+        "target": "Domus Tech Support Intro",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "adapter-family-unapproved:random-selector",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:forest-exploration-and-random-encounters:forest-wolf",
+      "riskLevel": "R1",
+      "entryPassage": "Forest Bully Help",
+      "storyStart": "Forest Wolf",
+      "sourceFingerprints": [
+        "1c9ff55e7e1eb95e732bf0224d51419b89b7bc5485baad6aa29b273f2ee07e4f",
+        "5886f74fd160d522d2503be2fb8d7d8602d119480f8bc7a0549144541f28bc65"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "1190",
+        "sourceSha256": "1c9ff55e7e1eb95e732bf0224d51419b89b7bc5485baad6aa29b273f2ee07e4f",
+        "targetPid": "1066",
+        "targetSha256": "5886f74fd160d522d2503be2fb8d7d8602d119480f8bc7a0549144541f28bc65",
+        "label": "Next|Forest Wolf",
+        "target": "Forest Wolf",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "adapter-family-unapproved:random-selector",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:forest-shop-and-gwylan-rituals:forest-shop-hunt-intro",
+      "riskLevel": "R1",
+      "entryPassage": "Forest Gwylan Eden Shop",
+      "storyStart": "Forest Shop Hunt Intro",
+      "sourceFingerprints": [
+        "cdbd648509e9e25df2eb8b14b9391d415753ee1d70b7c5fa6fd15d8790500442",
+        "4036a41e71787cdf03ee12634c4c5ca846dc512eb7614eb318dc44fd480caefc"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "1219",
+        "sourceSha256": "cdbd648509e9e25df2eb8b14b9391d415753ee1d70b7c5fa6fd15d8790500442",
+        "targetPid": "1732",
+        "targetSha256": "4036a41e71787cdf03ee12634c4c5ca846dc512eb7614eb318dc44fd480caefc",
+        "label": "Next|Forest Shop Hunt Intro",
+        "target": "Forest Shop Hunt Intro",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "adapter-family-unapproved:random-selector",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:forest-shop-and-gwylan-rituals:forest-shop-taken-start",
+      "riskLevel": "R1",
+      "entryPassage": "Forest Shop Reunion",
+      "storyStart": "Forest Shop Taken Start",
+      "sourceFingerprints": [
+        "e95cae5bc8016eeea36a2e853226b5c3b4874788a2b11afbedf1be3fd327aca6",
+        "90a96484a5ed542f5842ab183dc7824a408e3170bbfa4fc69be623d7a46db4d9"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "1703",
+        "sourceSha256": "e95cae5bc8016eeea36a2e853226b5c3b4874788a2b11afbedf1be3fd327aca6",
+        "targetPid": "1704",
+        "targetSha256": "90a96484a5ed542f5842ab183dc7824a408e3170bbfa4fc69be623d7a46db4d9",
+        "label": "Everything fades to black...|Forest Shop Taken Start",
+        "target": "Forest Shop Taken Start",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:island-arrival-exploration-and-return-voyage:island",
+      "riskLevel": "R1",
+      "entryPassage": "Island Bed",
+      "storyStart": "Island",
+      "sourceFingerprints": [
+        "6e795c6d7d67b3efb1ae205fb004680e0847657c1daf8a78014a7ad8157788c8",
+        "4e9e7cd7c8d5d04263f53deccf8a7aa0b8b76579a5cc9847873a5d23d5518f02"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "6719",
+        "sourceSha256": "6e795c6d7d67b3efb1ae205fb004680e0847657c1daf8a78014a7ad8157788c8",
+        "targetPid": "6717",
+        "targetSha256": "4e9e7cd7c8d5d04263f53deccf8a7aa0b8b76579a5cc9847873a5d23d5518f02",
+        "label": "Climb out of bed|Island",
+        "target": "Island",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "adapter-family-unapproved:random-selector",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:island-arrival-exploration-and-return-voyage:island-explore",
+      "riskLevel": "R1",
+      "entryPassage": "Island",
+      "storyStart": "Island Explore",
+      "sourceFingerprints": [
+        "4e9e7cd7c8d5d04263f53deccf8a7aa0b8b76579a5cc9847873a5d23d5518f02",
+        "26161e32701df92dc813536b303807311fe80cf3bf0370fae7ca071ca8c4922f"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "6717",
+        "sourceSha256": "4e9e7cd7c8d5d04263f53deccf8a7aa0b8b76579a5cc9847873a5d23d5518f02",
+        "targetPid": "6773",
+        "targetSha256": "26161e32701df92dc813536b303807311fe80cf3bf0370fae7ca071ca8c4922f",
+        "label": "Explore (1:00)|Island Explore",
+        "target": "Island Explore",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "adapter-family-unapproved:random-selector",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:island-arrival-exploration-and-return-voyage:island-return-voyage",
+      "riskLevel": "R0",
+      "entryPassage": "Islander Return Held",
+      "storyStart": "Island Return Voyage",
+      "sourceFingerprints": [
+        "1c850f71ab04d8ea557683cb6add2f6a83824c4c70e9d3cc05ab416fa59c1bae",
+        "d94571ed98e69612fff69bc796528a0ef4010be8b474b92aa5255a2f0711208b"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "6768",
+        "sourceSha256": "1c850f71ab04d8ea557683cb6add2f6a83824c4c70e9d3cc05ab416fa59c1bae",
+        "targetPid": "6772",
+        "targetSha256": "d94571ed98e69612fff69bc796528a0ef4010be8b474b92aa5255a2f0711208b",
+        "label": "Next|Island Return Voyage",
+        "target": "Island Return Voyage",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "source-condition-inventory-incomplete",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:island-construction-shelter-and-raft:island-build",
+      "riskLevel": "R1",
+      "entryPassage": "Island",
+      "storyStart": "Island Build",
+      "sourceFingerprints": [
+        "4e9e7cd7c8d5d04263f53deccf8a7aa0b8b76579a5cc9847873a5d23d5518f02",
+        "edf6aa426b6d28e1ba83a3dd4f51ad7b866e98525684357ff56a5bc6cd3fb932"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "6717",
+        "sourceSha256": "4e9e7cd7c8d5d04263f53deccf8a7aa0b8b76579a5cc9847873a5d23d5518f02",
+        "targetPid": "6632",
+        "targetSha256": "edf6aa426b6d28e1ba83a3dd4f51ad7b866e98525684357ff56a5bc6cd3fb932",
+        "label": "Build|Island Build",
+        "target": "Island Build",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "adapter-family-unapproved:random-selector",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:island-survival-hunger-sleep-and-defeat:island-hunger",
+      "riskLevel": "R1",
+      "entryPassage": "Island",
+      "storyStart": "Island Hunger",
+      "sourceFingerprints": [
+        "4e9e7cd7c8d5d04263f53deccf8a7aa0b8b76579a5cc9847873a5d23d5518f02",
+        "b649ebeb0efb26a26eac38e1e4fa4a77afd691d433d1386a3b160ef18d1d6d00"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "6717",
+        "sourceSha256": "4e9e7cd7c8d5d04263f53deccf8a7aa0b8b76579a5cc9847873a5d23d5518f02",
+        "targetPid": "6795",
+        "targetSha256": "b649ebeb0efb26a26eac38e1e4fa4a77afd691d433d1386a3b160ef18d1d6d00",
+        "label": "Next (0:30)|Island Hunger",
+        "target": "Island Hunger",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "adapter-family-unapproved:random-selector",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:islander-contact-captivity-and-return:islander-return-held",
+      "riskLevel": "R1",
+      "entryPassage": "Islander",
+      "storyStart": "Islander Return Held",
+      "sourceFingerprints": [
+        "d25cfd73185f18069385b31cfe4f71f9b2718a494e6a420ef87ae56bdffd6e73",
+        "1c850f71ab04d8ea557683cb6add2f6a83824c4c70e9d3cc05ab416fa59c1bae"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "6747",
+        "sourceSha256": "d25cfd73185f18069385b31cfe4f71f9b2718a494e6a420ef87ae56bdffd6e73",
+        "targetPid": "6768",
+        "targetSha256": "1c850f71ab04d8ea557683cb6add2f6a83824c4c70e9d3cc05ab416fa59c1bae",
+        "label": "Next|Islander Return Held",
+        "target": "Islander Return Held",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:lake-and-ivory-route:lake-mason-intro",
+      "riskLevel": "R1",
+      "entryPassage": "Lake Depths",
+      "storyStart": "Lake Mason Intro",
+      "sourceFingerprints": [
+        "131f753ce682d4ffe8cf90b47555c295459c8e5ece896cb1c25b027d9a305c07",
+        "6b3bebb63cbb8847f7c19b9326c0cf5d84c9bc4c963e3f3907c854ce7cb1019b"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "1967",
+        "sourceSha256": "131f753ce682d4ffe8cf90b47555c295459c8e5ece896cb1c25b027d9a305c07",
+        "targetPid": "1977",
+        "targetSha256": "6b3bebb63cbb8847f7c19b9326c0cf5d84c9bc4c963e3f3907c854ce7cb1019b",
+        "label": "Swim out to Mason (0:05)|Lake Mason Intro",
+        "target": "Lake Mason Intro",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "adapter-family-unapproved:random-selector",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:lake-and-ivory-route:lake-skate",
+      "riskLevel": "R1",
+      "entryPassage": "Lake Shallows Ice",
+      "storyStart": "Lake Skate",
+      "sourceFingerprints": [
+        "a8aae785f4eb96cae9f466c2ffc2708b10c5c67bdab1165004172bed2f5172e8",
+        "8455b1fdbc5eb58b1994a656ce5bcd45db2847375176ce3745f71a8c6a869d56"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "1964",
+        "sourceSha256": "a8aae785f4eb96cae9f466c2ffc2708b10c5c67bdab1165004172bed2f5172e8",
+        "targetPid": "2007",
+        "targetSha256": "8455b1fdbc5eb58b1994a656ce5bcd45db2847375176ce3745f71a8c6a869d56",
+        "label": "Ice skate (0:30)|Lake Skate",
+        "target": "Lake Skate",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "adapter-family-unapproved:random-selector",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:market:stall-manage",
+      "riskLevel": "R1",
+      "entryPassage": "Stall",
+      "storyStart": "Stall Manage",
+      "sourceFingerprints": [
+        "437604fb860091cad5b6cff40195206dd453fc6a9f8dfd5c67a68ed2d74fa59d",
+        "014dc12598be40eb3fbc878998ee3176e5f68508661114ab6e9e37462d71d8fc"
+      ],
+      "sourceLinkEvidence": null,
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "rental-state-inventory-sale-pool-and-time-gates-pending",
+        "observed-conditions-require-semantic-classification",
+        "automatic-remedy-not-approved",
+        "adapter-family-classification-pending",
+        "external-writes-not-inventoried",
+        "cleanup-and-reversibility-not-audited"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:masturbation-and-body-state-scenes:lake-masturbation",
+      "riskLevel": "R1",
+      "entryPassage": "Lake Insect",
+      "storyStart": "Lake Masturbation",
+      "sourceFingerprints": [
+        "6105adf69e7a0754b08ba34598c85af7cb16d525541f475845875a970c398a40",
+        "0b1d13c4ca27366752f64ba1a5164d53c588b86ea2eb979380b554a77f3c91fe"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "1745",
+        "sourceSha256": "6105adf69e7a0754b08ba34598c85af7cb16d525541f475845875a970c398a40",
+        "targetPid": "1787",
+        "targetSha256": "0b1d13c4ca27366752f64ba1a5164d53c588b86ea2eb979380b554a77f3c91fe",
+        "label": "Next|Lake Masturbation",
+        "target": "Lake Masturbation",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:maze-and-special-plains-encounters:maze-entrance",
+      "riskLevel": "R1",
+      "entryPassage": "Farmland",
+      "storyStart": "Maze Entrance",
+      "sourceFingerprints": [
+        "0f8b7e42dff297fd1121249433e9d83ee7bc096b3217547d127bfeff1741931e",
+        "a076c47be0f322e6377e8ee5b0f3348eb1369588fce87945f85e1cf5411e9940"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "3319",
+        "sourceSha256": "0f8b7e42dff297fd1121249433e9d83ee7bc096b3217547d127bfeff1741931e",
+        "targetPid": "4088",
+        "targetSha256": "a076c47be0f322e6377e8ee5b0f3348eb1369588fce87945f85e1cf5411e9940",
+        "label": "Maze (0:03)|Maze Entrance",
+        "target": "Maze Entrance",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "adapter-family-unapproved:random-selector",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:maze-and-special-plains-encounters:maze-painting",
+      "riskLevel": "R0",
+      "entryPassage": "Maze 0 End",
+      "storyStart": "Maze Painting",
+      "sourceFingerprints": [
+        "01f5f341e872a5c569cc98db6d4213ed95a98ad91fa4218fc6441f241b0e52a6",
+        "8fe15e5ec4a398a7836ea71e6637efbe235c76a714506adf0383c436f9b0aa67"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "4123",
+        "sourceSha256": "01f5f341e872a5c569cc98db6d4213ed95a98ad91fa4218fc6441f241b0e52a6",
+        "targetPid": "4125",
+        "targetSha256": "8fe15e5ec4a398a7836ea71e6637efbe235c76a714506adf0383c436f9b0aa67",
+        "label": "Next|Maze Painting",
+        "target": "Maze Painting",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:orphanage:loft",
+      "riskLevel": "R1",
+      "entryPassage": "Widgets Home Events",
+      "storyStart": "Orphanage Loft Intro",
+      "sourceFingerprints": [
+        "04facafd9227d51c90ffbdcaadab52a67e70539ff7e7157342d904a87c1e9b9b",
+        "3f46b5dbab042a5a5e7e475d0d5e78c95970bb8694772fe87f76a57d604e5991"
+      ],
+      "sourceLinkEvidence": null,
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "home-stage-doren-and-loft-event-priority-gates-pending",
+        "observed-conditions-require-semantic-classification",
+        "automatic-remedy-not-approved",
+        "adapter-family-classification-pending",
+        "external-writes-not-inventoried",
+        "cleanup-and-reversibility-not-audited"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:riding-and-horse-events:riding-school-lesson",
+      "riskLevel": "R1",
+      "entryPassage": "Riding School",
+      "storyStart": "Riding School Lesson",
+      "sourceFingerprints": [
+        "26535d562ff20b778c7f97b5de29d89f15e51d8613d85f4134b81baa919bb929",
+        "6cb12a93be9c818672dc1de28f60712b0d71375002270367f5e87fb8538f4d99"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "4363",
+        "sourceSha256": "26535d562ff20b778c7f97b5de29d89f15e51d8613d85f4134b81baa919bb929",
+        "targetPid": "4364",
+        "targetSha256": "6cb12a93be9c818672dc1de28f60712b0d71375002270367f5e87fb8538f4d99",
+        "label": "Take riding lesson (£25 1:00)|Riding School Lesson",
+        "target": "Riding School Lesson",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "adapter-family-unapproved:random-selector",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:river-soup-kitchen-and-maths-project:maths-whitney-river",
+      "riskLevel": "R1",
+      "entryPassage": "Widgets Events Maths",
+      "storyStart": "Maths Whitney River",
+      "sourceFingerprints": [
+        "1f3ac861feb561f39ec81ee0ea281531b38b5e52f35f815c9f59f220c8bd5f7c",
+        "abddc1b07b7eda9f3eac0b2f61a31723b09a7776455db0597b065406c1138483"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "9768",
+        "sourceSha256": "1f3ac861feb561f39ec81ee0ea281531b38b5e52f35f815c9f59f220c8bd5f7c",
+        "targetPid": "8976",
+        "targetSha256": "abddc1b07b7eda9f3eac0b2f61a31723b09a7776455db0597b065406c1138483",
+        "label": "Notify River|Maths Whitney River",
+        "target": "Maths Whitney River",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "remedy-unapproved",
+        "temporary-state-unknown",
+        "rollback-unplanned"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:robin-core-relationship-and-orphanage:robin-weekend-gift",
+      "riskLevel": "R1",
+      "entryPassage": "Widgets Home",
+      "storyStart": "Robin Weekend Gift",
+      "sourceFingerprints": [
+        "5c7e038b89401a204bdda17facfd1a41e3443411250ef81d8711ce3eaeefdb9a",
+        "fa6654670ae83382f99d2571bc71aa6cd041195bbc8865374b754ac95d51f141"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "6515",
+        "sourceSha256": "5c7e038b89401a204bdda17facfd1a41e3443411250ef81d8711ce3eaeefdb9a",
+        "targetPid": "13680",
+        "targetSha256": "fa6654670ae83382f99d2571bc71aa6cd041195bbc8865374b754ac95d51f141",
+        "label": "Leave orphanage (0:01)|Robin Weekend Gift",
+        "target": "Robin Weekend Gift",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "remedy-unapproved",
+        "temporary-state-unknown",
+        "rollback-unplanned"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:school-exam:english",
+      "riskLevel": "R1",
+      "entryPassage": "English Lesson",
+      "storyStart": "English Exam",
+      "sourceFingerprints": [
+        "7b025f323a4657d320dd87b00e13828c9f0170131f10b7611ca2403fd26eff14",
+        "1bc4f872a53cdfaf3b2c6994600dcc98893075ffbf7ac9ddc73206257e4dab2f"
+      ],
+      "sourceLinkEvidence": null,
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "exam-date-and-skill-gates-pending",
+        "observed-conditions-require-semantic-classification",
+        "automatic-remedy-not-approved",
+        "adapter-family-classification-pending",
+        "external-writes-not-inventoried",
+        "cleanup-and-reversibility-not-audited"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:school-exam:history",
+      "riskLevel": "R1",
+      "entryPassage": "History Lesson",
+      "storyStart": "History Exam",
+      "sourceFingerprints": [
+        "0abd8eada9f9b1a8ab62f7a7746e95aba4d746ef5666a7b934ec7424c16a9137",
+        "1770a69568e95b3d389ec9b9c5c5a4c13de30fa5f07a5306ad817d57d45fa3c8"
+      ],
+      "sourceLinkEvidence": null,
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "exam-date-and-skill-gates-pending",
+        "observed-conditions-require-semantic-classification",
+        "automatic-remedy-not-approved",
+        "adapter-family-classification-pending",
+        "external-writes-not-inventoried",
+        "cleanup-and-reversibility-not-audited"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:school-exam:housekeeping",
+      "riskLevel": "R1",
+      "entryPassage": "Housekeeping Lesson",
+      "storyStart": "Housekeeping Exam",
+      "sourceFingerprints": [
+        "c6b6c1d12a4a400a5719a9430e14885bfe569adc73c89c1b442a3e8e5e23cfbb",
+        "b2dd2b490dd6550eb808ccd8f767929ba29679b9dd01d357416938a41da6d792"
+      ],
+      "sourceLinkEvidence": null,
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "exam-date-and-skill-gates-pending",
+        "observed-conditions-require-semantic-classification",
+        "automatic-remedy-not-approved",
+        "adapter-family-classification-pending",
+        "external-writes-not-inventoried",
+        "cleanup-and-reversibility-not-audited"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:school-exam:maths",
+      "riskLevel": "R1",
+      "entryPassage": "Maths Lesson",
+      "storyStart": "Maths Exam",
+      "sourceFingerprints": [
+        "e0a44da625809ff2598213e01af010a82f8932b8c7d704b84b5903e1c417eb71",
+        "f02f20f78c193009a41add0268b64b47248c266c117908377d12b608256a18e6"
+      ],
+      "sourceLinkEvidence": null,
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "exam-date-and-skill-gates-pending",
+        "observed-conditions-require-semantic-classification",
+        "automatic-remedy-not-approved",
+        "adapter-family-classification-pending",
+        "external-writes-not-inventoried",
+        "cleanup-and-reversibility-not-audited"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:school-exam:science",
+      "riskLevel": "R1",
+      "entryPassage": "Science Lesson",
+      "storyStart": "Science Exam",
+      "sourceFingerprints": [
+        "f4dc604e23ca6564df8dfa105af8f8fa47db1166365222fa2daa3b6b33d5a143",
+        "11a3afc36cc3942bf17724fdc8cd5d4f0f05643361ad3efb3ca200b4ae1d7463"
+      ],
+      "sourceLinkEvidence": null,
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "exam-date-and-skill-gates-pending",
+        "observed-conditions-require-semantic-classification",
+        "automatic-remedy-not-approved",
+        "adapter-family-classification-pending",
+        "external-writes-not-inventoried",
+        "cleanup-and-reversibility-not-audited"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:school-swimming:daily-lesson",
+      "riskLevel": "R1",
+      "entryPassage": "School Pool",
+      "storyStart": "Swimming Lesson",
+      "sourceFingerprints": [
+        "8775d23cb3789617ad82d86945c5929ae4b4d445d03aa8fc33b9cee3a04b8850",
+        "cf990cc33034bf27144b466b2c236101c992d21b7acae3c7f58e824751bcd2eb"
+      ],
+      "sourceLinkEvidence": null,
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "swimwear-and-random-event-selector-contract-pending",
+        "observed-conditions-require-semantic-classification",
+        "automatic-remedy-not-approved",
+        "adapter-family-classification-pending",
+        "external-writes-not-inventoried",
+        "cleanup-and-reversibility-not-audited"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:school:changing-room-swap",
+      "riskLevel": "R1",
+      "entryPassage": "School Changing Swap",
+      "storyStart": "School Changing Wait",
+      "sourceFingerprints": [
+        "550f19d51d796c9819dd09c327a58f66fec25b0609ae2f3148fca5aea3d59078",
+        "4b2e43c3b11a148660df6b847402faf81f435b5bac79979cc027b07593b7763d"
+      ],
+      "sourceLinkEvidence": null,
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "sex-body-clothing-and-swap-selector-gates-pending",
+        "observed-conditions-require-semantic-classification",
+        "automatic-remedy-not-approved",
+        "adapter-family-classification-pending",
+        "external-writes-not-inventoried",
+        "cleanup-and-reversibility-not-audited"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:school:night-pool-party",
+      "riskLevel": "R1",
+      "entryPassage": "School Pool",
+      "storyStart": "School Night Pool Party",
+      "sourceFingerprints": [
+        "8775d23cb3789617ad82d86945c5929ae4b4d445d03aa8fc33b9cee3a04b8850",
+        "8ff020c405fffe5c0ff9902284a3c9b0bba8c3ef15fd50e4d9654a8bf948b2e4"
+      ],
+      "sourceLinkEvidence": null,
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "special-night-date-invitation-and-swimwear-gates-pending",
+        "observed-conditions-require-semantic-classification",
+        "automatic-remedy-not-approved",
+        "adapter-family-classification-pending",
+        "external-writes-not-inventoried",
+        "cleanup-and-reversibility-not-audited"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:seasonal-christmas-halloween-and-valentine-events:christmas-mirror",
+      "riskLevel": "R1",
+      "entryPassage": "Bedroom",
+      "storyStart": "Christmas Mirror",
+      "sourceFingerprints": [
+        "9bfa2b718131a687aa3873eac096bc93d7432b61a1b7b315e7ec2f89d962ba22",
+        "bdb0d22363c4e7274d76b368f0217cfe308c5b8b697311a592e4bdf1a630dd79"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "6353",
+        "sourceSha256": "9bfa2b718131a687aa3873eac096bc93d7432b61a1b7b315e7ec2f89d962ba22",
+        "targetPid": "1829",
+        "targetSha256": "bdb0d22363c4e7274d76b368f0217cfe308c5b8b697311a592e4bdf1a630dd79",
+        "label": "Mirror|Christmas Mirror",
+        "target": "Christmas Mirror",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:seasonal-christmas-halloween-and-valentine-events:lake-halloween-party",
+      "riskLevel": "R1",
+      "entryPassage": "Lake Halloween Wolves Ignore",
+      "storyStart": "Lake Halloween Party",
+      "sourceFingerprints": [
+        "42568c54cb773b6de0227e101de210b7ed50a71cb72c2fa2c26dd4011d820b16",
+        "dddf08c49e5accf5b714c427c724cb49f4fdffb256977a60a8c720cd659b6e22"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "1976",
+        "sourceSha256": "42568c54cb773b6de0227e101de210b7ed50a71cb72c2fa2c26dd4011d820b16",
+        "targetPid": "1974",
+        "targetSha256": "dddf08c49e5accf5b714c427c724cb49f4fdffb256977a60a8c720cd659b6e22",
+        "label": "Keep partying (0:10)|Lake Halloween Party",
+        "target": "Lake Halloween Party",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "adapter-family-unapproved:random-selector",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:smuggler-route:smuggler-pub-sewer-intro",
+      "riskLevel": "R1",
+      "entryPassage": "Sewers Algae",
+      "storyStart": "Smuggler Pub Sewer Intro",
+      "sourceFingerprints": [
+        "d9626ef0af9dbecc85fbbadee944ca741758ddd377339bb22f9cd557e42aaa43",
+        "e3ea56780406ad2952b18a5b7b41b84fa5be636160aee87e6d26c30811b68bc3"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "15029",
+        "sourceSha256": "d9626ef0af9dbecc85fbbadee944ca741758ddd377339bb22f9cd557e42aaa43",
+        "targetPid": "14804",
+        "targetSha256": "e3ea56780406ad2952b18a5b7b41b84fa5be636160aee87e6d26c30811b68bc3",
+        "label": "Crawl through the hole in the broken wall (0:05)|Smuggler Pub Sewer Intro",
+        "target": "Smuggler Pub Sewer Intro",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:strip-club:bartending",
+      "riskLevel": "R1",
+      "entryPassage": "Strip Club",
+      "storyStart": "Strip Club Bartending",
+      "sourceFingerprints": [
+        "6038104b4c33e8e8b578d74f2af7d2a983cd6630e0d90f001533cc09695bd17d",
+        "16d611bb86583952d52ae99ab6e7a89a4c1e3fd6b2b5d0f4d43bd888bfa4de18"
+      ],
+      "sourceLinkEvidence": null,
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "job-shift-pay-and-customer-selector-gates-pending",
+        "observed-conditions-require-semantic-classification",
+        "automatic-remedy-not-approved",
+        "adapter-family-classification-pending",
+        "external-writes-not-inventoried",
+        "cleanup-and-reversibility-not-audited"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:strip-club:dancing",
+      "riskLevel": "R1",
+      "entryPassage": "Strip Club",
+      "storyStart": "Strip Club Dancing",
+      "sourceFingerprints": [
+        "6038104b4c33e8e8b578d74f2af7d2a983cd6630e0d90f001533cc09695bd17d",
+        "ea8955f878b884772cd31ef8c24829c979d9c8e5656fbbbcb7e459ed458c772c"
+      ],
+      "sourceLinkEvidence": null,
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "performance-shift-clothing-and-exposure-gates-pending",
+        "observed-conditions-require-semantic-classification",
+        "automatic-remedy-not-approved",
+        "adapter-family-classification-pending",
+        "external-writes-not-inventoried",
+        "cleanup-and-reversibility-not-audited"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:sydney-adult-shop-relationship:sydney-backroom-intro",
+      "riskLevel": "R1",
+      "entryPassage": "Adult Shop Event Widgets",
+      "storyStart": "Sydney Backroom Intro",
+      "sourceFingerprints": [
+        "54afedd2e4cbed8d8c35b17d5f502385147a1b5255ef7bf893bd13c23e3fd79c",
+        "d47ebd4d104070fd076117212ba65e5d211f0badfe62cf28cf53414f56ec3239"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "4417",
+        "sourceSha256": "54afedd2e4cbed8d8c35b17d5f502385147a1b5255ef7bf893bd13c23e3fd79c",
+        "targetPid": "4422",
+        "targetSha256": "d47ebd4d104070fd076117212ba65e5d211f0badfe62cf28cf53414f56ec3239",
+        "label": "Follow Sydney|Sydney Backroom Intro",
+        "target": "Sydney Backroom Intro",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "remedy-unapproved",
+        "temporary-state-unknown",
+        "rollback-unplanned"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:sydney-temple-purity-route:sydney-temple-pure",
+      "riskLevel": "R1",
+      "entryPassage": "Widgets Sydney",
+      "storyStart": "Sydney Temple Pure",
+      "sourceFingerprints": [
+        "6df984bc49dd974bb2be7176435b40660f3b3bc1d0f6e6d140c2469c04046f6b",
+        "376b536585dbd0ae2dd0a2d6e77d22126d1063852158c92f09c03fd2bbd2d1d6"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "14069",
+        "sourceSha256": "6df984bc49dd974bb2be7176435b40660f3b3bc1d0f6e6d140c2469c04046f6b",
+        "targetPid": "13963",
+        "targetSha256": "376b536585dbd0ae2dd0a2d6e77d22126d1063852158c92f09c03fd2bbd2d1d6",
+        "label": "Ask about being promised|Sydney Temple Pure",
+        "target": "Sydney Temple Pure",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "remedy-unapproved",
+        "temporary-state-unknown",
+        "rollback-unplanned"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines-intro",
+      "riskLevel": "R0",
+      "entryPassage": "Flats Auction 8",
+      "storyStart": "Mines Intro",
+      "sourceFingerprints": [
+        "9a3193a499d58e1441fe4ca87ca076b56275bf01aa61a03a4eb2029a4792117f",
+        "5916bf0ddb12937df910a66cd44a6ba8cd791b5ed98cc07a7becf2d97025dd7c"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "6032",
+        "sourceSha256": "9a3193a499d58e1441fe4ca87ca076b56275bf01aa61a03a4eb2029a4792117f",
+        "targetPid": "14845",
+        "targetSha256": "5916bf0ddb12937df910a66cd44a6ba8cd791b5ed98cc07a7becf2d97025dd7c",
+        "label": "Next|Mines Intro",
+        "target": "Mines Intro",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "condition-inventory-pending",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "source-condition-inventory-incomplete"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:whitney-school-street-and-home-relationship:whitney-roof-fight",
+      "riskLevel": "R1",
+      "entryPassage": "Widgets School Events",
+      "storyStart": "Whitney Roof Fight",
+      "sourceFingerprints": [
+        "7ab974927a6ef1f5acfdf8858268208b4309dc831d61bece9a6b5f8914337d03",
+        "c12ee55497c8e345620332817c57788986a63c661395cda54b085084cbceef7e"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "9765",
+        "sourceSha256": "7ab974927a6ef1f5acfdf8858268208b4309dc831d61bece9a6b5f8914337d03",
+        "targetPid": "9601",
+        "targetSha256": "c12ee55497c8e345620332817c57788986a63c661395cda54b085084cbceef7e",
+        "label": "Fight|Whitney Roof Fight",
+        "target": "Whitney Roof Fight",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "remedy-unapproved",
+        "temporary-state-unknown",
+        "rollback-unplanned"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:whitney-school-street-and-home-relationship:whitney-shopping-centre",
+      "riskLevel": "R1",
+      "entryPassage": "Widgets Events Street",
+      "storyStart": "Whitney Shopping Centre",
+      "sourceFingerprints": [
+        "337a5990e22a707de574bdba111815814bc1ebb2152a8621b68eb5f0dc7e3d1d",
+        "fe0e0e73bf0048160098963047b0e4a50d9ff642dd9e67cc560b6da4700984d5"
+      ],
+      "sourceLinkEvidence": {
+        "hostRef": "pinned-host-html",
+        "sourcePid": "10573",
+        "sourceSha256": "337a5990e22a707de574bdba111815814bc1ebb2152a8621b68eb5f0dc7e3d1d",
+        "targetPid": "10469",
+        "targetSha256": "fe0e0e73bf0048160098963047b0e4a50d9ff642dd9e67cc560b6da4700984d5",
+        "label": "Remain still|Whitney Shopping Centre",
+        "target": "Whitney Shopping Centre",
+        "count": 1
+      },
+      "conditionContract": {
+        "mode": "native-link-presence",
+        "rule": "launch only when exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write"
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog"
+        ],
+        "hostSourceEffects": "owned-by-native-source-link-and-not-pre-applied-by-adapter"
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "targetStatus": "source-adapted",
+        "verified": false
+      },
+      "fixtureEvidence": {
+        "new": "not-verified; adapter only follows a visible native link",
+        "early": "not-verified; adapter only follows a visible native link",
+        "mid": "not-verified; adapter only follows a visible native link",
+        "late": "not-verified; adapter only follows a visible native link",
+        "coverage": "generic no-write adapter unit contract; no host E2E by product decision"
+      },
+      "originalBlockers": [
+        "remedy-unapproved",
+        "temporary-state-unknown",
+        "rollback-unplanned"
+      ]
+    }
+  ],
+  "held": [
+    {
+      "eventId": "dol-0.5.10.12:arcade:hockey",
+      "riskLevel": "R1",
+      "reason": "direct-native-source-link-not-observed",
+      "blockers": [
+        "rematch-score-and-npc-state-gates-pending",
+        "observed-conditions-require-semantic-classification",
+        "automatic-remedy-not-approved",
+        "adapter-family-classification-pending",
+        "external-writes-not-inventoried",
+        "cleanup-and-reversibility-not-audited",
+        "natural-source-to-story-start-direct-link-not-observed"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:docks:work",
+      "riskLevel": "R1",
+      "reason": "direct-native-source-link-not-observed",
+      "blockers": [
+        "docks-work-stage-money-and-random-task-pool-gates-pending",
+        "observed-conditions-require-semantic-classification",
+        "automatic-remedy-not-approved",
+        "adapter-family-classification-pending",
+        "external-writes-not-inventoried",
+        "cleanup-and-reversibility-not-audited",
+        "natural-source-to-story-start-direct-link-not-observed"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:exhibition-and-public-exposure-events:street-private-photoshoot-alley",
+      "riskLevel": "R1",
+      "reason": "structured-source-link-evidence-incomplete",
+      "blockers": [
+        "condition-inventory-pending",
+        "adapter-family-unapproved:random-selector",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:hospital:bed",
+      "riskLevel": "R1",
+      "reason": "direct-native-source-link-not-observed",
+      "blockers": [
+        "admission-cause-health-time-and-companion-context-gates-pending",
+        "observed-conditions-require-semantic-classification",
+        "automatic-remedy-not-approved",
+        "adapter-family-classification-pending",
+        "external-writes-not-inventoried",
+        "cleanup-and-reversibility-not-audited",
+        "natural-source-to-story-start-direct-link-not-observed"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:island-survival-hunger-sleep-and-defeat:island-sleep",
+      "riskLevel": "R1",
+      "reason": "structured-source-link-evidence-incomplete",
+      "blockers": [
+        "condition-inventory-pending",
+        "adapter-family-unapproved:random-selector",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:lake-and-ivory-route:lake-stroll",
+      "riskLevel": "R1",
+      "reason": "structured-source-link-evidence-incomplete",
+      "blockers": [
+        "condition-inventory-pending",
+        "adapter-family-unapproved:random-selector",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:masturbation-and-body-state-scenes:island-masturbation",
+      "riskLevel": "R1",
+      "reason": "structured-source-link-evidence-incomplete",
+      "blockers": [
+        "condition-inventory-pending",
+        "adapter-family-unapproved:random-selector",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending",
+        "selector-context-lock-and-seed-policy-pending"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:orphanage:ward",
+      "riskLevel": "R1",
+      "reason": "direct-native-source-link-not-observed",
+      "blockers": [
+        "ward-unlock-seasonal-and-wraith-priority-gates-pending",
+        "no-boundary-condition-observed-review-enclosing-source",
+        "automatic-remedy-not-approved",
+        "adapter-family-classification-pending",
+        "external-writes-not-inventoried",
+        "cleanup-and-reversibility-not-audited",
+        "natural-source-to-story-start-direct-link-not-observed"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:seasonal-christmas-halloween-and-valentine-events:gwylan-talk-clothes-halloween",
+      "riskLevel": "R1",
+      "reason": "structured-source-link-evidence-incomplete",
+      "blockers": [
+        "condition-inventory-pending",
+        "typed-remedy-review-pending",
+        "rollback-contract-pending"
+      ]
+    }
+  ]
+}

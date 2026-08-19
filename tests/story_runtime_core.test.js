@@ -41,16 +41,44 @@ test('begin registers pending and hooks before lifecycle writes', () => {
   const value = fixture();
   const before = structuredClone(value.V);
 
-  assert.equal(value.runtime.begin(value.plan).ok, true);
+  const begin = value.runtime.begin(value.plan);
+  assert.equal(begin.ok, true);
+  assert.equal(begin.recoveryPolicy, 'history-first');
   assert.deepEqual(value.V, before);
   assert.equal(value.played[0], 'Entry');
   assert.deepEqual([...value.handlers.keys()].sort(), [...storyRuntime.LIFECYCLE_EVENTS].sort());
+  assert.equal(value.runtime.getPending().recoveryPolicy, 'history-first');
 
   value.emit(':passageinit', 'Other');
   assert.deepEqual(value.V, before);
   value.emit(':passageinit', 'Entry');
   assert.equal(value.V.money, 120);
   assert.equal(value.T.phase, 0);
+});
+
+test('recovery policy defaults to history-first and is preserved on terminal results', () => {
+  const value = fixture();
+  value.runtime.begin(value.plan);
+  value.emit(':passageinit', 'Entry');
+
+  const result = value.runtime.cancel('history-first-cancel');
+
+  assert.equal(result.recoveryPolicy, 'history-first');
+  assert.equal(value.runtime.getPending(), null);
+  assert.equal(value.handlers.size, 0);
+});
+
+test('unsupported recovery policy fails before navigation or hook installation', () => {
+  const value = fixture();
+
+  const result = value.runtime.begin({ ...value.plan, recoveryPolicy: 'full-compensation' });
+
+  assert.equal(result.ok, false);
+  assert.equal(result.reason, 'invalid-plan');
+  assert.match(result.error, /unsupported recovery policy/);
+  assert.deepEqual(value.played, []);
+  assert.equal(value.handlers.size, 0);
+  assert.equal(value.runtime.getPending(), null);
 });
 
 test('allowlist preflight rejects unsafe, duplicate and parent-child writes atomically', () => {
@@ -101,6 +129,7 @@ test('successful display commits writes and one-shot hooks are cleaned', () => {
   assert.equal(value.runtime.getPending(), null);
   assert.equal(value.handlers.size, 0);
   assert.equal(value.runtime.getLastResult().status, 'committed');
+  assert.equal(value.runtime.getLastResult().recoveryPolicy, 'history-first');
   assert.equal(value.runtime.rollback().status, 'no-pending-transaction');
   assert.equal(value.V.money, 120);
 });
@@ -147,6 +176,66 @@ test('navigation failure and second begin cannot leak or replace transactions', 
   assert.equal(first.ok, true);
   assert.equal(second.reason, 'transaction-pending');
   assert.equal(active.runtime.getPending().eventId, 'test:event');
+});
+
+test('an explicit navigation rejection compensates pre-navigation work and clears hooks', () => {
+  let compensated = 0;
+  const value = fixture({ play: () => false });
+  value.plan.beforeNavigation = context => {
+    context.registerCompensation(() => { compensated += 1; });
+    return true;
+  };
+
+  const result = value.runtime.begin(value.plan);
+
+  assert.equal(result.ok, false);
+  assert.equal(result.reason, 'navigation-error');
+  assert.match(result.error, /navigation adapter rejected/);
+  assert.equal(result.recoveryPolicy, 'history-first');
+  assert.equal(compensated, 1);
+  assert.equal(value.runtime.getPending(), null);
+  assert.equal(value.handlers.size, 0);
+});
+
+test('a pre-navigation rejection compensates and clears pending lifecycle state', () => {
+  let compensated = 0;
+  const value = fixture();
+  value.plan.beforeNavigation = context => {
+    assert.equal(context.recoveryPolicy, 'history-first');
+    context.registerCompensation(() => { compensated += 1; });
+    return false;
+  };
+
+  const result = value.runtime.begin(value.plan);
+
+  assert.equal(result.reason, 'pre-navigation-rejected');
+  assert.equal(result.recoveryPolicy, 'history-first');
+  assert.equal(compensated, 1);
+  assert.deepEqual(value.played, []);
+  assert.equal(value.runtime.getPending(), null);
+  assert.equal(value.handlers.size, 0);
+});
+
+test('a stale lifecycle callback cannot retain or cancel a newer transaction', () => {
+  const value = fixture();
+  value.runtime.begin(value.plan);
+  const staleInit = value.handlers.get(':passageinit');
+  value.runtime.cancel('superseded');
+
+  assert.equal(value.runtime.getPending(), null);
+  assert.equal(value.handlers.size, 0);
+  assert.equal(staleInit('Entry').reason, 'stale-transaction');
+  assert.equal(value.runtime.getPending(), null);
+  assert.equal(value.handlers.size, 0);
+
+  value.runtime.begin({ ...value.plan, eventId: 'test:new-event' });
+  const current = value.runtime.getPending();
+  assert.equal(staleInit('Entry').reason, 'stale-transaction');
+  assert.equal(value.runtime.getPending().token, current.token);
+  assert.equal(value.handlers.size, storyRuntime.LIFECYCLE_EVENTS.length);
+  value.runtime.cancel('test-cleanup');
+  assert.equal(value.runtime.getPending(), null);
+  assert.equal(value.handlers.size, 0);
 });
 
 test('launch watchdog rolls back a stalled transaction and clears its hooks', () => {

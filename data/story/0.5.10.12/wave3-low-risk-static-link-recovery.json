@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "host": "../DoL-0.5.10.12-Lyra-1.0.8a-besc-hikari-ucb-0628-backup-20260814-1450/Degrees of Lewdity.html",
+  "policy": "unique-static-wikilink-only",
+  "summary": {
+    "candidates": 9,
+    "recovered": 0,
+    "held": 9
+  },
+  "rows": [
+    {
+      "eventId": "dol-0.5.10.12:arcade:hockey",
+      "status": "held",
+      "reason": "unique-static-link-not-observed",
+      "linkCount": 0
+    },
+    {
+      "eventId": "dol-0.5.10.12:docks:work",
+      "status": "held",
+      "reason": "unique-static-link-not-observed",
+      "linkCount": 0
+    },
+    {
+      "eventId": "dol-0.5.10.12:exhibition-and-public-exposure-events:street-private-photoshoot-alley",
+      "status": "held",
+      "reason": "ambiguous-static-link",
+      "linkCount": 3
+    },
+    {
+      "eventId": "dol-0.5.10.12:hospital:bed",
+      "status": "held",
+      "reason": "unique-static-link-not-observed",
+      "linkCount": 0
+    },
+    {
+      "eventId": "dol-0.5.10.12:island-survival-hunger-sleep-and-defeat:island-sleep",
+      "status": "held",
+      "reason": "unique-static-link-not-observed",
+      "linkCount": 0
+    },
+    {
+      "eventId": "dol-0.5.10.12:lake-and-ivory-route:lake-stroll",
+      "status": "held",
+      "reason": "ambiguous-static-link",
+      "linkCount": 4
+    },
+    {
+      "eventId": "dol-0.5.10.12:masturbation-and-body-state-scenes:island-masturbation",
+      "status": "held",
+      "reason": "ambiguous-static-link",
+      "linkCount": 2
+    },
+    {
+      "eventId": "dol-0.5.10.12:orphanage:ward",
+      "status": "held",
+      "reason": "unique-static-link-not-observed",
+      "linkCount": 0
+    },
+    {
+      "eventId": "dol-0.5.10.12:seasonal-christmas-halloween-and-valentine-events:gwylan-talk-clothes-halloween",
+      "status": "held",
+      "reason": "unique-static-link-not-observed",
+      "linkCount": 0
+    }
+  ]
+}

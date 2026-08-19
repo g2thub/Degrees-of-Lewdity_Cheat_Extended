@@ -30,6 +30,8 @@
     "use strict";
 
     const LIFECYCLE_EVENTS = Object.freeze([":passageinit", ":passagestart", ":passagedisplay"]);
+    const DEFAULT_RECOVERY_POLICY = "history-first";
+    const RECOVERY_POLICIES = Object.freeze([DEFAULT_RECOVERY_POLICY]);
     const FORBIDDEN_SEGMENTS = new Set(["__proto__", "prototype", "constructor"]);
     const PATH_PATTERN = /^(V|T)(?:\.(?:[A-Za-z_$][A-Za-z0-9_$]*|[0-9]+))+$/;
 
@@ -243,11 +245,20 @@
             throw new Error("timeoutMs must be a non-negative integer");
         }
         if (plan.verify != null && typeof plan.verify !== "function") throw new Error("verify must be a function");
+        // MVP is history-first: CE owns preparation/navigation cleanup; once the
+        // target commits, Back/Debug Back is the host's recovery path.
+        const recoveryPolicy = plan.recoveryPolicy == null
+            ? DEFAULT_RECOVERY_POLICY
+            : plan.recoveryPolicy;
+        if (!RECOVERY_POLICIES.includes(recoveryPolicy)) {
+            throw new Error(`unsupported recovery policy: ${String(recoveryPolicy)}`);
+        }
         const normalized = {
             eventId: plan.eventId,
             gameVersion: plan.gameVersion,
             entryPassage: plan.entryPassage,
             storyStart: plan.storyStart,
+            recoveryPolicy,
             allowedPaths: Object.freeze([...plan.allowedPaths]),
             triggerAllowedPaths: Object.freeze([...triggerAllowedPaths]),
             writes: Object.freeze(plan.writes.map(write => Object.freeze({
@@ -288,6 +299,7 @@
                 status: pending.status,
                 entryPassage: pending.plan.entryPassage,
                 storyStart: pending.plan.storyStart,
+                recoveryPolicy: pending.plan.recoveryPolicy,
                 appliedPaths: pending.receipt.map(item => item.path),
             });
         }
@@ -335,7 +347,13 @@
             }
             const cleanupErrors = removeHooks(transaction);
             pending = null;
-            lastResult = freezeValue({ ...result, rollback, compensationErrors, cleanupErrors });
+            lastResult = freezeValue({
+                ...result,
+                recoveryPolicy: transaction?.plan.recoveryPolicy || result.recoveryPolicy || DEFAULT_RECOVERY_POLICY,
+                rollback,
+                compensationErrors,
+                cleanupErrors,
+            });
             if (typeof env.log === "function") {
                 try {
                     env.log(lastResult);
@@ -348,6 +366,7 @@
             return Object.freeze({
                 token: transaction.token,
                 eventId: transaction.plan.eventId,
+                recoveryPolicy: transaction.plan.recoveryPolicy,
                 phase,
                 passage,
                 read: state.read,
@@ -552,8 +571,15 @@
                     if (!passed(result)) return finish({ ok: false, reason: "pre-navigation-rejected" }, { rollback: true });
                 }
                 if (typeof env.play !== "function") throw new Error("navigation adapter is unavailable");
-                env.play(plan.entryPassage);
-                return { ok: true, token: transaction.token };
+                const navigationResult = env.play(plan.entryPassage);
+                if (!passed(navigationResult)) {
+                    throw new Error("navigation adapter rejected entry passage");
+                }
+                return {
+                    ok: true,
+                    token: transaction.token,
+                    recoveryPolicy: transaction.plan.recoveryPolicy,
+                };
             } catch (error) {
                 return finish({ ok: false, reason: "navigation-error", error: String(error?.message || error) }, { rollback: true });
             }
@@ -569,6 +595,8 @@
         }
 
         return Object.freeze({
+            DEFAULT_RECOVERY_POLICY,
+            RECOVERY_POLICIES,
             read: state.read,
             begin,
             cancel,
@@ -603,6 +631,8 @@
     }
 
     return {
+        DEFAULT_RECOVERY_POLICY,
+        RECOVERY_POLICIES,
         LIFECYCLE_EVENTS,
         cloneValue,
         equalValue,

@@ -17,6 +17,8 @@ class IntegrateM5ConditionPlansTest(unittest.TestCase):
         cls.paths = [p for p in cls.paths if p.name != "m5-condition-plan-index.json"]
         cls.paths += sorted((data / "m5-adaptation-plans").glob("*.json"))
         cls.worklist = json.loads((ROOT / "data/story-node-worklist-0.5.10.12.json").read_text())
+        cls.profile = json.loads((data / "mvp-release-profile.json").read_text())
+        cls.enabled_ids = set(cls.profile["enabledEventIds"])
 
     def test_plans_cover_the_frozen_worklist(self):
         plans, _ = flatten(self.paths)
@@ -25,13 +27,13 @@ class IntegrateM5ConditionPlansTest(unittest.TestCase):
         self.assertEqual(len(result["nodes"]), 453)
         self.assertEqual(len({n["eventId"] for n in result["nodes"]}), 453)
 
-    def test_every_node_has_the_m5_contract_without_verification(self):
+    def test_every_node_has_the_m5_contract_with_only_mvp_verification(self):
         plans, _ = flatten(self.paths)
         result = integrate(self.worklist, plans)
         for node in result["nodes"]:
             self.assertTrue(all(field in node for field in PLAN_FIELDS), node["eventId"])
             self.assertEqual(node["m5PlanStatus"], "complete-with-explicit-blockers")
-            self.assertIsNot(node.get("verified"), True)
+            self.assertIs(node.get("verified"), node["eventId"] in self.enabled_ids)
 
     def test_runtime_status_distribution_is_not_falsely_promoted(self):
         plans, _ = flatten(self.paths)
@@ -39,7 +41,11 @@ class IntegrateM5ConditionPlansTest(unittest.TestCase):
         before = Counter(node["adaptationStatus"] for node in self.worklist["nodes"])
         after = Counter(node["adaptationStatus"] for node in result["nodes"])
         self.assertEqual(after, before)
-        self.assertNotIn("verified", after)
+        self.assertEqual(after["verified"], len(self.enabled_ids))
+        self.assertEqual(
+            {node["eventId"] for node in result["nodes"] if node["adaptationStatus"] == "verified"},
+            self.enabled_ids,
+        )
 
 
 if __name__ == "__main__":

@@ -3,8 +3,8 @@
 
 The review artifacts are evidence, not runtime verification.  This command
 updates the series-level partition status and rebuilds the worklist while
-preserving existing node definitions verbatim (in particular source-adapted
-definitions).  Candidate review nodes receive one accountable owner, next
+preserving existing runtime node definitions verbatim (source-adapted and
+verified definitions).  Candidate review nodes receive one accountable owner, next
 action, and blocker contract so they can be dispatched consistently.
 """
 
@@ -26,6 +26,7 @@ CANONICAL_BLOCKERS = ["condition-inventory-pending"]
 PLANNED_OWNER = "M5 condition planning"
 PLANNED_NEXT_ACTION = "complete typed requirements, remedies, and allowed paths before source adaptation"
 PLANNED_BLOCKERS = ["typed-condition-contract-pending"]
+PRESERVED_RUNTIME_STATUSES = {"source-adapted", "verified"}
 
 
 def load(path: Path) -> dict[str, Any]:
@@ -71,12 +72,16 @@ def integrate(catalog: dict[str, Any], worklist: dict[str, Any], reviews: list[d
     merged: list[dict[str, Any]] = []
     for event_id in sorted(nodes):
         reviewed_node = nodes[event_id]
-        if event_id in existing and existing[event_id].get("adaptationStatus") == "source-adapted":
+        existing_status = existing.get(event_id, {}).get("adaptationStatus")
+        if existing_status in PRESERVED_RUNTIME_STATUSES:
             # Existing runtime definitions are authoritative and are copied
             # without normalization or field loss.
             item = existing[event_id].copy()
-            if item.get("verified") is not False:
-                raise ValueError(f"existing node must remain verified=false: {event_id}")
+            expected_verified = existing_status == "verified"
+            if item.get("verified") is not expected_verified:
+                raise ValueError(
+                    f"existing node verification disagrees with adaptationStatus: {event_id}"
+                )
         else:
             item = reviewed_node.copy()
             item["partitionStatus"] = "partitioned"

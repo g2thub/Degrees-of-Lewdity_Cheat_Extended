@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "0.5.10.12",
+  "wave": "Wave3",
+  "evidenceKind": "unit-contract-audit",
+  "generatedBy": "tests/wave3_existing_safe_fixtures.test.js",
+  "e2ePolicy": "cancelled",
+  "promotionEligible": false,
+  "promotionRule": "verified requires planner, source-start, and compensation evidence across new, early, mid, and late fixtures; existing source-start and compensation coverage is not fixture-matrixed.",
+  "nodes": [
+    {"eventId": "dol-0.5.10.12:dance-studio:dancing-lesson", "verified": false, "fixtures": {"planner": ["new", "early", "mid", "late"], "sourceStart": "existing-unit-contract", "compensation": "existing-unit-contract"}, "gaps": ["four-fixture source-start-and-compensation matrix absent"]},
+    {"eventId": "dol-0.5.10.12:dance-studio:heel-lesson", "verified": false, "fixtures": {"planner": ["new", "early", "mid", "late"], "sourceStart": "existing-unit-contract", "compensation": "existing-unit-contract"}, "gaps": ["four-fixture source-start-and-compensation matrix absent"]},
+    {"eventId": "dol-0.5.10.12:dance-studio:yoga-class", "verified": false, "fixtures": {"planner": ["new", "early", "mid", "late"], "sourceStart": "existing-unit-contract", "compensation": "existing-unit-contract"}, "gaps": ["four-fixture source-start-and-compensation matrix absent"]},
+    {"eventId": "dol-0.5.10.12:soup-kitchen:maths-help", "verified": false, "fixtures": {"planner": ["new", "early", "mid", "late"], "sourceStart": "existing-unit-contract", "compensation": "existing-unit-contract"}, "gaps": ["four-fixture source-start-and-compensation matrix absent"]},
+    {"eventId": "dol-0.5.10.12:market:stall-rent", "verified": false, "fixtures": {"planner": ["new", "early", "mid", "late"], "sourceStart": "existing-unit-contract", "compensation": "existing-unit-contract"}, "gaps": ["four-fixture source-start-and-compensation matrix absent"]}
+  ]
+}

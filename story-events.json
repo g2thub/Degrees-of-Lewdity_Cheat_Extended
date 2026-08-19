@@ -12,7 +12,7 @@
       "entryPassage": "Dance Studio",
       "storyStart": "Dancing Lesson",
       "riskLevel": "R1",
-      "adaptationStatus": "source-adapted",
+      "adaptationStatus": "verified",
       "adapterKey": "CEStoryB1DancingLesson",
       "requirements": [
         { "id": "stress", "action": "set-below" },
@@ -33,7 +33,7 @@
       "entryPassage": "Dance Studio",
       "storyStart": "Heel Lesson",
       "riskLevel": "R1",
-      "adaptationStatus": "source-adapted",
+      "adaptationStatus": "verified",
       "adapterKey": "CEStoryD1HeelLesson",
       "requirements": [
         { "id": "weekday", "action": "native-weekday-transaction" },
@@ -53,7 +53,7 @@
       "entryPassage": "Dance Studio",
       "storyStart": "Yoga Classes Change Room",
       "riskLevel": "R1",
-      "adaptationStatus": "source-adapted",
+      "adaptationStatus": "verified",
       "adapterKey": "CEStoryB2YogaClass",
       "requirements": [
         {
@@ -77,7 +77,7 @@
       "entryPassage": "Soup Kitchen",
       "storyStart": "Soup Kitchen Maths",
       "riskLevel": "R1",
-      "adaptationStatus": "source-adapted",
+      "adaptationStatus": "verified",
       "adapterKey": "CEStoryC1SoupKitchenMaths",
       "requirements": [
         { "id": "maths-project-active", "action": "preserve-task-stage" },
@@ -126,7 +126,7 @@
       "entryPassage": "Connudatus Street",
       "storyStart": "Stall Rent",
       "riskLevel": "R1",
-      "adaptationStatus": "source-adapted",
+      "adaptationStatus": "verified",
       "adapterKey": "CEStoryD2StallRent",
       "requirements": [
         { "id": "dawn", "action": "native-time-transaction" },

@@ -17,9 +17,26 @@ from pathlib import Path
 from typing import Any, Callable
 
 from build_release import build_release
+from build_story_catalog import render as render_story_catalog
 
 
 ROOT = Path(__file__).resolve().parents[1]
+MVP_PROFILE_PATH = "data/story/0.5.10.12/mvp-release-profile.json"
+RUNTIME_CATALOG_PATH = "scripts/CE_StoryCatalog.js"
+EXPECTED_MVP_EVENT_IDS = [
+    "dol-0.5.10.12:dance-studio:dancing-lesson",
+    "dol-0.5.10.12:dance-studio:heel-lesson",
+    "dol-0.5.10.12:dance-studio:yoga-class",
+    "dol-0.5.10.12:soup-kitchen:maths-help",
+    "dol-0.5.10.12:market:stall-rent",
+]
+REQUIRED_MVP_PACKAGE_FILES = {
+    "boot.json",
+    "CHANGELOG.md",
+    "story-events.json",
+    MVP_PROFILE_PATH,
+    RUNTIME_CATALOG_PATH,
+}
 
 
 def _sha256(path: Path) -> str:
@@ -95,16 +112,77 @@ def check_uninstall(archive: Path, temp: Path) -> dict[str, Any]:
 
 def check_packaged_contract(archive: Path, temp: Path) -> dict[str, Any]:
     del temp
+    catalog: dict[str, Any] = {}
+    enabled_ids: list[str] = []
+    verified_ids: list[str] = []
+    missing_files: list[str] = []
+    runtime_catalog_matches = False
+    bulk_contracts_enabled: bool | None = None
     try:
         files = _archive_files(archive)
+        missing_files = sorted(REQUIRED_MVP_PACKAGE_FILES - files.keys())
         boot = json.loads(files["boot.json"])
-        catalog = json.loads(files["story-events.json"])
-        valid = isinstance(boot, dict) and isinstance(catalog, dict) and isinstance(catalog.get("events"), list)
+        catalog_payload = files["story-events.json"]
+        catalog = json.loads(catalog_payload)
+        profile = json.loads(files[MVP_PROFILE_PATH])
+        events = catalog.get("events") if isinstance(catalog, dict) else None
+        enabled_ids = profile.get("enabledEventIds") if isinstance(profile, dict) else None
+        verified_ids = (
+            [event.get("eventId") for event in events if event.get("adaptationStatus") == "verified"]
+            if isinstance(events, list) and all(isinstance(event, dict) for event in events)
+            else None
+        )
+        event_by_id = (
+            {event.get("eventId"): event for event in events if isinstance(event, dict)}
+            if isinstance(events, list)
+            else {}
+        )
+        addition_files = boot.get("additionFile") if isinstance(boot, dict) else None
+        script_files = boot.get("scriptFileList") if isinstance(boot, dict) else None
+        runtime_catalog_matches = files[RUNTIME_CATALOG_PATH] == render_story_catalog(
+            catalog, catalog_payload
+        ).encode("utf-8")
+        bulk_contracts_enabled = profile.get("scope", {}).get("bulkContractsEnabled")
+        valid = (
+            not missing_files
+            and isinstance(boot, dict)
+            and isinstance(events, list)
+            and isinstance(enabled_ids, list)
+            and len(enabled_ids) == len(set(enabled_ids))
+            and enabled_ids == EXPECTED_MVP_EVENT_IDS
+            and verified_ids == EXPECTED_MVP_EVENT_IDS
+            and profile.get("profileId") == "story-launcher-mvp-5"
+            and profile.get("enabledNodeCount") == len(EXPECTED_MVP_EVENT_IDS)
+            and profile.get("scope", {}).get("releaseEnabledNodes") == len(EXPECTED_MVP_EVENT_IDS)
+            and bulk_contracts_enabled is False
+            and profile.get("ceVersion") == boot.get("version")
+            and all(
+                event_by_id.get(event_id, {}).get("gameVersion") == profile.get("gameVersion")
+                and event_by_id.get(event_id, {}).get("riskLevel") == "R1"
+                for event_id in EXPECTED_MVP_EVENT_IDS
+            )
+            and isinstance(addition_files, list)
+            and all(item in addition_files for item in ["CHANGELOG.md", "story-events.json", MVP_PROFILE_PATH])
+            and isinstance(script_files, list)
+            and RUNTIME_CATALOG_PATH in script_files
+            and runtime_catalog_matches
+        )
         no_browser_gate = "e2e" not in json.dumps(catalog, ensure_ascii=False).lower()
-    except (KeyError, ValueError, json.JSONDecodeError, zipfile.BadZipFile):
+    except (AttributeError, KeyError, TypeError, ValueError, json.JSONDecodeError, zipfile.BadZipFile):
         valid = False
         no_browser_gate = False
-    return {"id": "packaged-contract-regression", "passed": valid and no_browser_gate, "catalogEvents": len(catalog.get("events", [])) if valid else 0, "e2ePolicy": "cancelled"}
+    catalog_events = catalog.get("events") if isinstance(catalog, dict) else []
+    return {
+        "id": "packaged-contract-regression",
+        "passed": valid and no_browser_gate,
+        "catalogEvents": len(catalog_events) if isinstance(catalog_events, list) else 0,
+        "enabledEventIds": enabled_ids or [],
+        "verifiedEventIds": verified_ids or [],
+        "bulkContractsEnabled": bulk_contracts_enabled,
+        "runtimeCatalogMatches": runtime_catalog_matches,
+        "missingFiles": missing_files,
+        "e2ePolicy": "cancelled",
+    }
 
 
 CHECKS: tuple[Callable[[Path, Path], dict[str, Any]], ...] = (

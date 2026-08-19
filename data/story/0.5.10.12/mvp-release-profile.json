@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "profileId": "story-launcher-mvp-5",
+  "profileVersion": "1.0.0",
+  "gameVersion": "0.5.10.12",
+  "ceVersion": "1.22.1",
+  "releaseTarget": "cheat-extended-story-launcher-mvp",
+  "enabledEventIds": [
+    "dol-0.5.10.12:dance-studio:dancing-lesson",
+    "dol-0.5.10.12:dance-studio:heel-lesson",
+    "dol-0.5.10.12:dance-studio:yoga-class",
+    "dol-0.5.10.12:soup-kitchen:maths-help",
+    "dol-0.5.10.12:market:stall-rent"
+  ],
+  "enabledNodeCount": 5,
+  "verificationProfile": "mvp-five-node-contract",
+  "recoveryPolicy": "history-first",
+  "e2ePolicy": "cancelled-by-product-decision",
+  "riskPolicy": {
+    "maximumEnabledRisk": "R1",
+    "confirmationRequired": ["R2", "R3"],
+    "deferredFamilies": [
+      "random-selector",
+      "combat-captivity",
+      "pregnancy-endings",
+      "external-writes"
+    ]
+  },
+  "scope": {
+    "longTermSeries": 99,
+    "longTermNodes": 453,
+    "releaseEnabledNodes": 5,
+    "bulkContractsEnabled": false
+  },
+  "sourceDocument": "docs/STORY_LAUNCHER_MVP_WORKFLOW.md"
+}

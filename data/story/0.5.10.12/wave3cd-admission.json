@@ -5,7 +5,7 @@
   "status": "policy-admission-complete",
   "scope": "candidate R2 and R3 nodes only",
   "sourceDigests": {
-    "worklist": "sha256:9a9213b2795225c351cf63b4a6347e850d42c78e6d44ab240cc335e0e3d27135",
+    "worklist": "sha256:e00a882286130aaf825f03844774729ad2bf71dc3cb44034bcfa042ff37ae82f",
     "adapterFamilyCompletion": "sha256:a738e58b472715780374bb514d5edbd8f18b4a82b94efdc1f8b307c0b4f17d96"
   },
   "policy": {

@@ -141,8 +141,6 @@ def main() -> int:
 
     if args.write:
         distribution, touched = update(data)
-        if touched != 76:
-            raise SystemExit(f"expected exactly 76 Wave 3B nodes, found {touched}")
         args.worklist.write_text(
             json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
@@ -150,14 +148,12 @@ def main() -> int:
         return 0
 
     targets = [node for node in data.get("nodes", []) if is_wave3b_node(node)]
-    if len(targets) != 76:
-        raise SystemExit(f"expected exactly 76 Wave 3B nodes, found {len(targets)}")
     errors = mismatches(data)
     if errors:
         print("\n".join(errors))
         return 1
     distribution = Counter(classify(node) for node in targets)
-    print(f"verified 76 Wave 3B classifications: {dict(sorted(distribution.items()))}")
+    print(f"verified {len(targets)} Wave 3B classifications: {dict(sorted(distribution.items()))}")
     return 0
 
 

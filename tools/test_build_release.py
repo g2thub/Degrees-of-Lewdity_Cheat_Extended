@@ -1,13 +1,23 @@
 import hashlib
+import json
 import tempfile
 import unittest
 import zipfile
 from pathlib import Path
 
 import build_release
+import build_story_catalog
 
 
 ROOT = Path(__file__).resolve().parents[1]
+MVP_PROFILE_PATH = "data/story/0.5.10.12/mvp-release-profile.json"
+EXPECTED_MVP_EVENT_IDS = [
+    "dol-0.5.10.12:dance-studio:dancing-lesson",
+    "dol-0.5.10.12:dance-studio:heel-lesson",
+    "dol-0.5.10.12:dance-studio:yoga-class",
+    "dol-0.5.10.12:soup-kitchen:maths-help",
+    "dol-0.5.10.12:market:stall-rent",
+]
 
 
 class BuildReleaseTest(unittest.TestCase):
@@ -32,7 +42,43 @@ class BuildReleaseTest(unittest.TestCase):
                 self.assertEqual(len(archive.namelist()), first["resourceCount"])
                 self.assertEqual(archive.namelist(), sorted(archive.namelist()))
                 self.assertIn("boot.json", archive.namelist())
+                self.assertIn("CHANGELOG.md", archive.namelist())
+                self.assertIn(MVP_PROFILE_PATH, archive.namelist())
                 self.assertNotIn("tools/build_release.py", archive.namelist())
+
+    def test_archive_freezes_the_five_node_mvp_without_bulk_ui_promotion(self) -> None:
+        with tempfile.TemporaryDirectory() as output_dir:
+            report = build_release.build_release(ROOT, Path(output_dir))
+            with zipfile.ZipFile(report["archive"]) as archive:
+                profile = json.loads(archive.read(MVP_PROFILE_PATH))
+                catalog_payload = archive.read("story-events.json")
+                catalog = json.loads(catalog_payload)
+                events = catalog["events"]
+                verified_ids = [
+                    event["eventId"]
+                    for event in events
+                    if event["adaptationStatus"] == "verified"
+                ]
+
+                self.assertEqual(profile["enabledEventIds"], EXPECTED_MVP_EVENT_IDS)
+                self.assertEqual(profile["enabledNodeCount"], len(EXPECTED_MVP_EVENT_IDS))
+                self.assertEqual(verified_ids, EXPECTED_MVP_EVENT_IDS)
+                self.assertFalse(profile["scope"]["bulkContractsEnabled"])
+                self.assertEqual(
+                    archive.read("scripts/CE_StoryCatalog.js"),
+                    build_story_catalog.render(catalog, catalog_payload).encode("utf-8"),
+                )
+
+                formal_ids = {event["eventId"] for event in events}
+                bulk_ids = set()
+                story_data = ROOT / "data/story/0.5.10.12"
+                contract_ledgers = [story_data / "wave3a-contracts.json"]
+                contract_ledgers.extend(story_data.glob("*bulk-contracts.json"))
+                for ledger_path in contract_ledgers:
+                    ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+                    bulk_ids.update(contract["eventId"] for contract in ledger.get("contracts", []))
+                self.assertTrue(bulk_ids, "expected at least one bulk contract fixture")
+                self.assertEqual(formal_ids & bulk_ids, set())
 
     def test_verifier_rejects_tampered_archive(self) -> None:
         with tempfile.TemporaryDirectory() as output_dir:

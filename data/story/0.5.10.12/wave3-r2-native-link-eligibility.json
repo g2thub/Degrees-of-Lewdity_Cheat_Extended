@@ -1,0 +1,887 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "0.5.10.12",
+  "wave": "3-R2-native-link-eligibility",
+  "status": "audit-only-fail-closed",
+  "policy": {
+    "e2e": "cancelled-by-product-decision",
+    "promotion": "This artifact never changes adaptationStatus or verified.",
+    "r2": "A caller must enforce explicit confirmation before launch."
+  },
+  "summary": {
+    "admitted": 24,
+    "uniqueNativeLinkObserved": 22,
+    "maximumSafeSourceAdaptedNow": 0,
+    "dispatchEligibleAfterConfirmedAdapterAndPerNodeCleanupProof": 22,
+    "heldForNoUniqueLink": 2,
+    "verified": 0
+  },
+  "rows": [
+    {
+      "eventId": "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-button-press",
+      "riskLevel": "R2",
+      "entryPassage": "Asylum Button Refuse",
+      "storyStart": "Asylum Button Press",
+      "nativeLink": {
+        "observed": false,
+        "count": 2,
+        "label": null,
+        "sourcePid": "490",
+        "targetPid": "489",
+        "sourceSha256": "700620c87a3102a88a586a02328853f3d9ad284932a18f216cf9d77656d9451d",
+        "targetSha256": "414c8e8a35552a7fd3fbe8af3a7ab5861d7e315f2d972456f8be9fcb16f53172",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "held",
+      "retainedBlockers": [
+        "native-link-ambiguous",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-intro",
+      "riskLevel": "R2",
+      "entryPassage": "Hospital Bed Examination",
+      "storyStart": "Asylum Intro",
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "label": "Next|Asylum Intro",
+        "sourcePid": "6569",
+        "targetPid": "555",
+        "sourceSha256": "7850cf595b04095d5fa7d327f131e0c402f3f21b80c79db2aa6fc2e349176582",
+        "targetSha256": "6710890ebb0422c2ce86267a6d661c0db058c06605a1e422581d94bb7e6e141b",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:bird-tower-and-bird-events:bird-capture",
+      "riskLevel": "R2",
+      "entryPassage": "Moor Bird Emerge",
+      "storyStart": "Bird Capture",
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "label": "Next|Bird Capture",
+        "sourcePid": "4272",
+        "targetPid": "2517",
+        "sourceSha256": "10adc1465800a4c703a5392ab79522fa4c0e551e85c80c3d48814d8e680bee46",
+        "targetSha256": "302bfabfe4716e13c8c7b9462b1a680e5c447c5201f5a48f59c43ceaac97199d",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:estate-and-manor-events:estate-cards-intro",
+      "riskLevel": "R2",
+      "entryPassage": "Estate Cards Enter",
+      "storyStart": "Estate Cards Intro",
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "label": "Next|Estate Cards Intro",
+        "sourcePid": "2716",
+        "targetPid": "2714",
+        "sourceSha256": "c97c5b8c9640709187c39b395fc1e8145a1a942d5192705729f09cff65b40602",
+        "targetSha256": "27558ea4d581a6fed620a66fc24a6824c0a08d597ac1dd12a4343a1220f94698",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:estate-and-manor-events:estate-manor-approach",
+      "riskLevel": "R2",
+      "entryPassage": "Estate Manor",
+      "storyStart": "Estate Manor Approach",
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "label": "Approach the guards|Estate Manor Approach",
+        "sourcePid": "2797",
+        "targetPid": "2798",
+        "sourceSha256": "cf45a2a6ed9fb50b278b482af9156c5e16eff8a19066ee8044ca97c8de61052d",
+        "targetSha256": "a60df33905808ce1e637286fd109d8c4d8c3259769f1f9564d86597ca01470de",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:estate-and-manor-events:estate-stone-approach",
+      "riskLevel": "R2",
+      "entryPassage": "Estate",
+      "storyStart": "Estate Stone Approach",
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "label": "Approach the stone building (0:02)|Estate Stone Approach",
+        "sourcePid": "2763",
+        "targetPid": "2764",
+        "sourceSha256": "badecfe230174341f111464f15099fa29d0a9c470f07a9f691687b7c2f397a3b",
+        "targetSha256": "498a156a03d5b0c02dd0056b73d760234dccff042bd46571a8d5906676d6886f",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:forest-exploration-and-random-encounters:forest-pitcher",
+      "riskLevel": "R2",
+      "entryPassage": "Forest Pitcher Give In",
+      "storyStart": "Forest Pitcher",
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "label": "Next|Forest Pitcher",
+        "sourcePid": "1115",
+        "targetPid": "1118",
+        "sourceSha256": "cfaf8f26cd96bb1cbac6b8fbd7ab9430845e926b3b0e0c380c3b4883999b8c79",
+        "targetSha256": "f0ecacbc80385b6175e4b27fb1acdd97b060179e382ec1f26a0242e12deaa6e8",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:forest-exploration-and-random-encounters:forest-wasps",
+      "riskLevel": "R2",
+      "entryPassage": "Forest Wasps Strip",
+      "storyStart": "Forest Wasps",
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "label": "Next|Forest Wasps",
+        "sourcePid": "1126",
+        "targetPid": "1127",
+        "sourceSha256": "78045687e4d847d2ca9e01b51a38eac129b9e89f3864fd12493ac92830e9bebf",
+        "targetSha256": "4bc6bff25fccbcca5875036d1bb4059be54bde2161680db9c67e50fbfd82400a",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:island-animal-plant-and-hunting-encounters:island-beach",
+      "riskLevel": "R2",
+      "entryPassage": "Pirate Passout Wake",
+      "storyStart": "Island Beach",
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "label": "Next|Island Beach",
+        "sourcePid": "7836",
+        "targetPid": "6705",
+        "sourceSha256": "cb2677daca26b03e43d4a34373e1e48b6593beb684f85be8866d9f52c0eb84c7",
+        "targetSha256": "c4ed677ebc08b517cd00109b6db0120038709eb98902ba04042fc7b8e37e28c5",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:island-survival-hunger-sleep-and-defeat:island-defeat",
+      "riskLevel": "R2",
+      "entryPassage": "Island Passout",
+      "storyStart": "Island Defeat",
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "label": "Next|Island Defeat",
+        "sourcePid": "6774",
+        "targetPid": "6739",
+        "sourceSha256": "89cc6484d4bfa5d6932a1541decd4e57c29edba5bb533bb1f4ee582c7be0560d",
+        "targetSha256": "fa45c773064d675595fb01038e71804a107e2acb7b36f15753ee8905617ec182",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:islander-contact-captivity-and-return:islander-pirate-return",
+      "riskLevel": "R2",
+      "entryPassage": "Islander End Hand",
+      "storyStart": "Islander Pirate Return",
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "label": "Next|Islander Pirate Return",
+        "sourcePid": "6762",
+        "targetPid": "6763",
+        "sourceSha256": "4b483f8ba46ac105add5cc71dea23f30a29e593c20b99642985f94f2cc69880f",
+        "targetSha256": "756782493e6caaf51b7a4ed408101572a7518a3eaf0ac030f49752a2490f22f7",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:maze-and-special-plains-encounters:maze-intro-explain",
+      "riskLevel": "R2",
+      "entryPassage": "Farmland Manors Sneak",
+      "storyStart": "Maze Intro Explain",
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "label": "Say what you know|Maze Intro Explain",
+        "sourcePid": "3999",
+        "targetPid": "4082",
+        "sourceSha256": "ede41f2cf91cf46ced6ce47febe86bc135877f4372cc3c33d30b698eb543f9f5",
+        "targetSha256": "328cc5ee8d95e75469c515fe1f2e4ded1513cec746af5121471cb2f122fbdf49",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:pirate-punishments-and-coercive-routes:pirate-punish",
+      "riskLevel": "R2",
+      "entryPassage": "Pirate Work Fight Finish",
+      "storyStart": "Pirate Punish",
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "label": "Next|Pirate Punish",
+        "sourcePid": "7783",
+        "targetPid": "7871",
+        "sourceSha256": "c19910a00e60cb4cae3f8750b9e1f82debf624613662e3217646b00194f27a0b",
+        "targetSha256": "636e0eb340d9fc94b3f95dc06cfbb3d0a1b7a3767ffd0e8b13415320a1156bc1",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:pirate-return-escape-and-ending-routes:pirate-return",
+      "riskLevel": "R2",
+      "entryPassage": "Pirate Zephyr Return Ask",
+      "storyStart": "Pirate Return",
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "label": "Return to mainland (3:00)|Pirate Return",
+        "sourcePid": "7820",
+        "targetPid": "7821",
+        "sourceSha256": "bfbba61e90cb941935296a542dc12d113564ea41e622c063787f292c989dc84b",
+        "targetSha256": "f73a901807a8e111eb7a9c935a92a49a3fa8124aabadf24e6600fee325de0cfd",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:pirate-return-escape-and-ending-routes:pirate-smuggler-entrance",
+      "riskLevel": "R2",
+      "entryPassage": "Smuggler Pub Zephyr",
+      "storyStart": "Pirate Smuggler Entrance",
+      "nativeLink": {
+        "observed": false,
+        "count": 4,
+        "label": null,
+        "sourcePid": "14811",
+        "targetPid": "7837",
+        "sourceSha256": "2c997b2bb2efa15736717b0961cebde9a4532a3c167c9042c520c82f981a3ab9",
+        "targetSha256": "09c63a91a11fc281d8cc0ea290c9a1b5088daf26500c57b6a7261f52f20f1e67",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "held",
+      "retainedBlockers": [
+        "native-link-ambiguous",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:pirate-work-rope-and-deck-encounters:pirate-rope",
+      "riskLevel": "R2",
+      "entryPassage": "Pirate Rope Focus",
+      "storyStart": "Pirate Rope",
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "label": "Next|Pirate Rope",
+        "sourcePid": "7900",
+        "targetPid": "7887",
+        "sourceSha256": "8a9e064d619ee3b0904e41c07e520060fced86bf5b2816a338a43b00d582ba7a",
+        "targetSha256": "193fd17c293568577a8bc29fb2334110cfa3cdeada85874e4b11663fc75aad01",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:pound-and-animal-related-rescue-encounters:pound-escape",
+      "riskLevel": "R2",
+      "entryPassage": "Pound Door Force",
+      "storyStart": "Pound Escape",
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "label": "Next|Pound Escape",
+        "sourcePid": "8024",
+        "targetPid": "8055",
+        "sourceSha256": "5cda0e4c3402eabf78fc28407380fe8ede015181b67e70b6c7825493861cfd23",
+        "targetSha256": "b24bbe5909f1ca8530608068b5f9c8fe8ebeeef3d778face13acaf66e37e4f35",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:pound-and-animal-related-rescue-encounters:pound-show",
+      "riskLevel": "R2",
+      "entryPassage": "Pound Show Crawl",
+      "storyStart": "Pound Show",
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "label": "Next|Pound Show",
+        "sourcePid": "8071",
+        "targetPid": "8072",
+        "sourceSha256": "237942e37ffe840141058528f0249a961fb29f72136d29f6fbe13d18fad05a44",
+        "targetSha256": "d955aa14d01713d7bfbaa14ddccee6badfb2f8568e9ea4e45116a3187a9a14e0",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:tentacle-world-and-tentacle-encounters:tentacle-world-intro",
+      "riskLevel": "R2",
+      "entryPassage": "Asylum Room",
+      "storyStart": "Tentacle World Intro",
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "label": "Open it|Tentacle World Intro",
+        "sourcePid": "508",
+        "targetPid": "2120",
+        "sourceSha256": "96b460d36f43210095d59b16a86c21fbfa6adece7ba6d897ea8722cc3dbe23f4",
+        "targetSha256": "796d442e88eae8403f7f832005a8ac05c76669acdc57a1c17895b592c42f42de",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:town-streets-alleys-and-scavenging-encounters:alleyways-capture",
+      "riskLevel": "R2",
+      "entryPassage": "Alleyways Rescue Victim",
+      "storyStart": "Alleyways Capture",
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "label": "Next|Alleyways Capture",
+        "sourcePid": "4682",
+        "targetPid": "4690",
+        "sourceSha256": "fd4f95659b2812e4eb4634a0cd3b3fac8901780fe0e0c754b5104190f95a9ec2",
+        "targetSha256": "e3d2d4334f64947ccd469f134f3afe38fa082a0724d3482df6ac03b0d3349040",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:town-streets-alleys-and-scavenging-encounters:street-dogs",
+      "riskLevel": "R2",
+      "entryPassage": "Street Dogs Ejaculation",
+      "storyStart": "Street Dogs",
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "label": "Next|Street Dogs",
+        "sourcePid": "10213",
+        "targetPid": "10212",
+        "sourceSha256": "47d95db82df463d4b2fe6ce399638b47336bbcba857d0269a303c24e76c3f45c",
+        "targetSha256": "f0bf29eb1ce5a6d13f402ab0ef2dca476ec901f7cc3fcfef30377e426bcec808",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:town-streets-alleys-and-scavenging-encounters:street-pair",
+      "riskLevel": "R2",
+      "entryPassage": "Street Pair Accept",
+      "storyStart": "Street Pair",
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "label": "Next|Street Pair",
+        "sourcePid": "10207",
+        "targetPid": "10208",
+        "sourceSha256": "1ac61036d982f4361d54f906e81e59c0886db6daaee902cc6facb061547e7d06",
+        "targetSha256": "127d11d6e285bd9120a248d8b635ef9e59f858284937cd736cd7c807eafdee21",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines-escape",
+      "riskLevel": "R2",
+      "entryPassage": "Mines Guards Gangrape Finish",
+      "storyStart": "Mines Escape",
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "label": "Next|Mines Escape",
+        "sourcePid": "14864",
+        "targetPid": "14882",
+        "sourceSha256": "bc080cb4b0a24480e0038bcd342923a853a5cd90e70171b1e4e88e57ba9d610f",
+        "targetSha256": "2603e3d09fd0bd1c1272f6c5dcb58b5fd0172abee1b81a4825b23d53dcb36cfc",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    },
+    {
+      "eventId": "dol-0.5.10.12:wolf-pack-hunts-and-attacks:wolf-pack",
+      "riskLevel": "R2",
+      "entryPassage": "Wolf Pack Ejaculation",
+      "storyStart": "Wolf Pack",
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "label": "Next|Wolf Pack",
+        "sourcePid": "206",
+        "targetPid": "204",
+        "sourceSha256": "fbf1824e576007f6b5ccf956729d62f1befe42a151221b1250e0108bec5f07f1",
+        "targetSha256": "5e20889b8d0526899609f664c85f44ebdc665fbaba576da425623bb5f52e1f33",
+        "fingerprintsMatchWorklist": true
+      },
+      "adapterContract": {
+        "strategy": "unique-native-source-link",
+        "adapterWrites": [],
+        "allowedPaths": [],
+        "confirmation": "must be requested and accepted before link activation",
+        "nativeEffects": "owned by the clicked source link; adapter must not pre-apply or replay them",
+        "rollback": "no adapter-owned state exists to restore; native cleanup remains a per-node proof obligation"
+      },
+      "fixtureEvidence": {
+        "new": "not-run",
+        "early": "not-run",
+        "mid": "not-run",
+        "late": "not-run"
+      },
+      "sourceAdapted": false,
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ]
+    }
+  ]
+}

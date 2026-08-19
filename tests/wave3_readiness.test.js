@@ -19,7 +19,7 @@ test('Wave 3 readiness evidence is reproducible from the current ledgers', () =>
       const risk = node.riskLevel || 'unassessed';
       out[risk] = (out[risk] || 0) + 1;
       return out;
-    }, {});
+    }, { R0: 0, R1: 0, R2: 0, R3: 0 });
 
   assert.equal(series.series.length, evidence.denominator.series);
   assert.equal(worklist.nodes.length, evidence.denominator.nodes);
@@ -31,6 +31,8 @@ test('Wave 3 readiness evidence is reproducible from the current ledgers', () =>
   assert.equal(worklist.nodes.some(node => node.adaptationStatus === 'condition-planned'), false);
   assert.equal(worklist.nodes.filter(node => node.adaptationStatus === 'source-adapted')
     .every(node => node.verified === false), true);
+  assert.equal(worklist.nodes.filter(node => node.adaptationStatus === 'verified')
+    .every(node => node.verified === true), true);
   assert.equal(worklist.nodes.filter(node => node.adaptationStatus === 'candidate')
     .every(node => ['R0', 'R1', 'R2', 'R3'].includes(node.riskLevel)), true);
   assert.deepEqual(evidence.wave3BClassification.distribution,
@@ -39,10 +41,10 @@ test('Wave 3 readiness evidence is reproducible from the current ledgers', () =>
   assert.equal(evidence.wave3BClassification.promotionEffect.includes('does not change'), true);
   assert.deepEqual(evidence.wave3Execution, {
     status: 'source-link-integration-complete',
-    threeA: { candidates: 114, integrationReady: 53, held: 61, verified: 0 },
+    threeA: { candidates: 114, integrationReady: 105, held: 9, verified: 5 },
     threeC: { candidates: 198, contractWorkAdmitted: 24, hardHold: 174 },
     threeD: { candidates: 131, contractWorkAdmitted: 0, hardHold: 131 },
-    promotionEffect: '53 low-risk no-write native-link contracts are source-adapted; no node is verified',
+    promotionEffect: '105 low-risk no-write native-link contracts are source-adapted; five R1 nodes are verified by the runtime matrix',
   });
 });
 
@@ -51,19 +53,25 @@ test('Wave 3 readiness keeps manifest, formal catalog, and deferred-family bound
   const registry = load('story-events.json');
   const evidence = load('data/story/0.5.10.12/wave3-readiness-evidence.json');
   const wave3a = load('data/story/0.5.10.12/wave3a-contracts.json');
+  const lowRiskBulk = load('data/story/0.5.10.12/wave3-low-risk-bulk-contracts.json');
   const wave3cd = load('data/story/0.5.10.12/wave3cd-admission.json');
   const storyScripts = boot.scriptFileList.filter(file => file.includes('CE_Story'));
   assert.equal(storyScripts.length > 0, true);
   assert.equal(storyScripts.every(file => fs.existsSync(path.join(ROOT, file))), true);
   assert.equal(wave3a.summary.integrationReady, 53);
   assert.equal(wave3a.summary.held, 61);
+  assert.equal(lowRiskBulk.summary.integrationReady, 52);
+  assert.equal(lowRiskBulk.summary.held, 9);
   assert.equal(wave3a.contracts.every(row => row.promotion.verified === false), true);
   assert.deepEqual(wave3cd.summary.byDisposition, { 'contract-work-admitted': 24, 'hard-hold': 305 });
   assert.equal(wave3cd.decisions.every(row => row.promotionAllowed === false), true);
   assert.equal(boot.scriptFileList.indexOf('scripts/CE_StoryWave3AContracts.js')
     < boot.scriptFileList.indexOf('scripts/CE_StoryAdapter_Wave3A.js'), true);
+  assert.equal(boot.scriptFileList.indexOf('scripts/CE_StoryLowRiskBulkContracts.js')
+    < boot.scriptFileList.indexOf('scripts/CE_StoryAdapter_LowRiskBulk.js'), true);
   assert.equal(registry.events.length, evidence.formalCatalog.events);
-  assert.equal(registry.events.every(event => event.adaptationStatus === 'source-adapted'), true);
+  assert.equal(registry.events.filter(event => event.adaptationStatus === 'verified').length, 5);
+  assert.equal(registry.events.filter(event => event.adaptationStatus === 'source-adapted').length, 1);
   assert.deepEqual(registry.events.map(event => event.eventId), [
     'dol-0.5.10.12:dance-studio:dancing-lesson',
     'dol-0.5.10.12:dance-studio:heel-lesson',

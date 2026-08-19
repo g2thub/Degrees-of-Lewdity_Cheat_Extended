@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "0.5.10.12",
+  "wave": "Wave3",
+  "evidenceKind": "runtime-source-start-and-compensation-matrix",
+  "generatedBy": "tests/wave3_safe_runtime_matrix.test.js",
+  "e2ePolicy": "cancelled",
+  "promotionEligible": true,
+  "promotionRule": "Each listed source-adapted R1 node has successful source-start and target-miss compensation coverage through CE_StoryRuntime for all four host-shaped progress fixtures.",
+  "nodes": [
+    {"eventId":"dol-0.5.10.12:dance-studio:dancing-lesson","fixtures":["new","early","mid","late"],"sourceStart":"CE_StoryRuntime","compensation":"CE_StoryRuntime","promotionEligible":true,"gaps":[]},
+    {"eventId":"dol-0.5.10.12:dance-studio:heel-lesson","fixtures":["new","early","mid","late"],"sourceStart":"CE_StoryRuntime","compensation":"CE_StoryRuntime","promotionEligible":true,"gaps":[]},
+    {"eventId":"dol-0.5.10.12:dance-studio:yoga-class","fixtures":["new","early","mid","late"],"sourceStart":"CE_StoryRuntime","compensation":"CE_StoryRuntime","promotionEligible":true,"gaps":[]},
+    {"eventId":"dol-0.5.10.12:soup-kitchen:maths-help","fixtures":["new","early","mid","late"],"sourceStart":"CE_StoryRuntime","compensation":"CE_StoryRuntime","promotionEligible":true,"gaps":[]},
+    {"eventId":"dol-0.5.10.12:market:stall-rent","fixtures":["new","early","mid","late"],"sourceStart":"CE_StoryRuntime","compensation":"CE_StoryRuntime","promotionEligible":true,"gaps":[]}
+  ]
+}

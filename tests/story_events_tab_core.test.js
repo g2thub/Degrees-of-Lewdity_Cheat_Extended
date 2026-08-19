@@ -38,17 +38,17 @@ test('B1, D1, B2 and C1 registry metadata match their adapters and shipped JSON 
   assert.equal(heel.entryPassage, d1.ENTRY_PASSAGE);
   assert.equal(heel.storyStart, d1.STORY_START);
   assert.equal(heel.adapterKey, 'CEStoryD1HeelLesson');
-  assert.equal(heel.adaptationStatus, 'source-adapted');
+  assert.equal(heel.adaptationStatus, 'verified');
   assert.equal(yoga.gameVersion, b2.GAME_VERSION);
   assert.equal(yoga.entryPassage, b2.ENTRY_PASSAGE);
   assert.equal(yoga.storyStart, b2.STORY_START);
   assert.equal(yoga.adapterKey, 'CEStoryB2YogaClass');
-  assert.equal(yoga.adaptationStatus, 'source-adapted');
+  assert.equal(yoga.adaptationStatus, 'verified');
   assert.equal(maths.gameVersion, c1.GAME_VERSION);
   assert.equal(maths.entryPassage, c1.ENTRY_PASSAGE);
   assert.equal(maths.storyStart, c1.STORY_START);
   assert.equal(maths.adapterKey, 'CEStoryC1SoupKitchenMaths');
-  assert.equal(maths.adaptationStatus, 'source-adapted');
+  assert.equal(maths.adaptationStatus, 'verified');
   assert.deepEqual(registry.events, tab.EVENT_DEFINITIONS);
 });
 
@@ -68,7 +68,7 @@ test('unmet events remain listed with diagnostics and cannot launch', () => {
 test('source-adapted event remains disabled until real-host verification', () => {
   const calls = [];
   const value = dependencies({ ok: true, diagnostics: [], writes: [] }, calls);
-  const result = tab.launchEvent(b1.EVENT_ID, value);
+  const result = tab.launchEvent('dol-0.5.10.12:robin:hug-cuddle', value);
   assert.equal(result.reason, 'conditions-unresolved');
   assert.equal(result.inspected.canLaunch, false);
   assert.equal(result.inspected.diagnostics.at(-1).code, 'event-not-verified');
@@ -84,8 +84,8 @@ test('testing mode defaults off and rejects non-boolean opt-in values', () => {
   }
   assert.equal(tab.testingModeEnabled({ allowUnverifiedForTesting: true }), true);
 
-  const definition = tab.EVENT_DEFINITIONS[0];
-  assert.equal(definition.adaptationStatus, 'source-adapted');
+  const definition = tab.EVENT_DEFINITIONS.find(event => event.adaptationStatus === 'source-adapted');
+  assert.ok(definition);
   const omitted = tab.inspectEvent(definition, dependencies({ ok: true, diagnostics: [], writes: [] }));
   assert.equal(omitted.canLaunch, false);
   assert.equal(omitted.diagnostics.at(-1).code, 'event-not-verified');
@@ -99,15 +99,18 @@ test('testing mode defaults off and rejects non-boolean opt-in values', () => {
 });
 
 test('unverified testing requires an explicit boolean opt-in and reports a warning', () => {
+  const definition = tab.EVENT_DEFINITIONS.find(event => event.adaptationStatus === 'source-adapted');
+  assert.ok(definition);
   const rejectedCalls = [];
   const rejected = dependencies({ ok: true, diagnostics: [], writes: [] }, rejectedCalls);
   rejected.allowUnverifiedForTesting = 'true';
-  assert.equal(tab.inspectEvent(tab.EVENT_DEFINITIONS[0], rejected).canLaunch, false);
+  assert.equal(tab.inspectEvent(definition, rejected).canLaunch, false);
 
   const calls = [];
   const value = dependencies({ ok: true, diagnostics: [], writes: [] }, calls);
   value.allowUnverifiedForTesting = true;
-  const inspected = tab.inspectEvent(tab.EVENT_DEFINITIONS[0], value);
+  value.confirmRisk = () => true;
+  const inspected = tab.inspectEvent(definition, value);
   assert.equal(inspected.canLaunch, true);
   assert.equal(inspected.diagnostics.at(-1).code, 'event-in-testing');
   assert.equal(tab.launchEvent(inspected.definition.eventId, value).ok, true);
@@ -115,13 +118,15 @@ test('unverified testing requires an explicit boolean opt-in and reports a warni
 });
 
 test('opt-in testing still cannot launch when the plan is not ok', () => {
+  const definition = tab.EVENT_DEFINITIONS.find(event => event.adaptationStatus === 'source-adapted');
+  assert.ok(definition);
   const calls = [];
   const value = dependencies({
     ok: false,
     diagnostics: [{ requirementId: 'exposure', code: 'clothing-adapter-required' }],
   }, calls);
   value.allowUnverifiedForTesting = true;
-  const inspected = tab.inspectEvent(tab.EVENT_DEFINITIONS[0], value);
+  const inspected = tab.inspectEvent(definition, value);
   assert.equal(inspected.canLaunch, false);
   assert.equal(inspected.diagnostics.at(-1).code, 'event-in-testing');
   assert.equal(tab.launchEvent(inspected.definition.eventId, value).reason, 'conditions-unresolved');
@@ -129,12 +134,14 @@ test('opt-in testing still cannot launch when the plan is not ok', () => {
 });
 
 test('testing diagnostics do not mutate the adapter plan', () => {
+  const definition = tab.EVENT_DEFINITIONS.find(event => event.adaptationStatus === 'source-adapted');
+  assert.ok(definition);
   const diagnostics = [];
   const plan = { ok: true, diagnostics, writes: [] };
   const value = dependencies(plan);
   value.allowUnverifiedForTesting = true;
 
-  const inspected = tab.inspectEvent(tab.EVENT_DEFINITIONS[0], value);
+  const inspected = tab.inspectEvent(definition, value);
   assert.equal(inspected.diagnostics.at(-1).code, 'event-in-testing');
   assert.deepEqual(diagnostics, []);
 });
@@ -167,8 +174,8 @@ test('verified nodes can launch regardless of the testing-mode switch', () => {
 });
 
 test('browser facade production default is off and only the window boolean opts in', () => {
-  const definition = tab.EVENT_DEFINITIONS[0];
-  assert.equal(definition.adaptationStatus, 'source-adapted');
+  const definition = tab.EVENT_DEFINITIONS.find(event => event.adaptationStatus === 'source-adapted');
+  assert.ok(definition);
   const adapter = {
     inspect: () => ({ ok: true, diagnostics: [], writes: [] }),
     launch: () => ({ ok: true, source: 'adapter' }),
@@ -178,6 +185,7 @@ test('browser facade production default is off and only the window boolean opts 
     StartConfig: { version: definition.gameVersion },
     State: { variables: { CE_ALLOW_UNVERIFIED_STORY_EVENTS: true, allowUnverifiedForTesting: true } },
     V: { CE_ALLOW_UNVERIFIED_STORY_EVENTS: true },
+    confirm: () => true,
   };
 
   const facade = tab.createBrowserFacade(root);

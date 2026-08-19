@@ -23,10 +23,10 @@ class Wave3BRiskClassifierTests(unittest.TestCase):
         cls.targets = [node for node in cls.data["nodes"] if is_wave3b_node(node)]
 
     def test_target_cohort_and_distribution_are_stable(self):
-        self.assertEqual(len(self.targets), 76)
         distribution = {risk: sum(classify(node) == risk for node in self.targets)
                         for risk in ("R0", "R1", "R2", "R3")}
-        self.assertEqual(distribution, {"R0": 0, "R1": 21, "R2": 46, "R3": 9})
+        self.assertEqual(len(self.targets), sum(distribution.values()))
+        self.assertEqual(distribution, {"R0": 0, "R1": 4, "R2": 46, "R3": 9})
 
     def test_committed_worklist_matches_classifier(self):
         self.assertEqual(mismatches(self.data), [])
@@ -38,8 +38,8 @@ class Wave3BRiskClassifierTests(unittest.TestCase):
         before = {node["eventId"]: (node["adaptationStatus"], node["verified"])
                   for node in data["nodes"]}
         distribution, touched = update(data)
-        self.assertEqual(touched, 76)
-        self.assertEqual(distribution, {"R1": 21, "R2": 46, "R3": 9})
+        self.assertEqual(touched, len(self.targets))
+        self.assertEqual(dict(distribution), {"R1": 4, "R2": 46, "R3": 9})
         after = {node["eventId"]: (node["adaptationStatus"], node["verified"])
                  for node in data["nodes"]}
         self.assertEqual(after, before)

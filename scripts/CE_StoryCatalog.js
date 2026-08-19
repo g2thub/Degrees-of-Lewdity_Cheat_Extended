@@ -1,6 +1,6 @@
 /**
  * Generated from story-events.json by tools/build_story_catalog.py.
- * Source SHA-256: fc97791947abc60dc401c4ff6133a4c03298e504e9b9cf6d55ef9a0676b0a7b1
+ * Source SHA-256: 9b689eae2eec4e0686390f26dec240e807674d1ef1e46f4da6588947f30b87e1
  * Do not edit event definitions in this file.
  */
 (function (root, factory) {
@@ -39,7 +39,7 @@
                 "entryPassage": "Dance Studio",
                 "storyStart": "Dancing Lesson",
                 "riskLevel": "R1",
-                "adaptationStatus": "source-adapted",
+                "adaptationStatus": "verified",
                 "adapterKey": "CEStoryB1DancingLesson",
                 "requirements": [
                     {
@@ -75,7 +75,7 @@
                 "entryPassage": "Dance Studio",
                 "storyStart": "Heel Lesson",
                 "riskLevel": "R1",
-                "adaptationStatus": "source-adapted",
+                "adaptationStatus": "verified",
                 "adapterKey": "CEStoryD1HeelLesson",
                 "requirements": [
                     {
@@ -107,7 +107,7 @@
                 "entryPassage": "Dance Studio",
                 "storyStart": "Yoga Classes Change Room",
                 "riskLevel": "R1",
-                "adaptationStatus": "source-adapted",
+                "adaptationStatus": "verified",
                 "adapterKey": "CEStoryB2YogaClass",
                 "requirements": [
                     {
@@ -131,7 +131,7 @@
                 "entryPassage": "Soup Kitchen",
                 "storyStart": "Soup Kitchen Maths",
                 "riskLevel": "R1",
-                "adaptationStatus": "source-adapted",
+                "adaptationStatus": "verified",
                 "adapterKey": "CEStoryC1SoupKitchenMaths",
                 "requirements": [
                     {
@@ -231,7 +231,7 @@
                 "entryPassage": "Connudatus Street",
                 "storyStart": "Stall Rent",
                 "riskLevel": "R1",
-                "adaptationStatus": "source-adapted",
+                "adaptationStatus": "verified",
                 "adapterKey": "CEStoryD2StallRent",
                 "requirements": [
                     {

@@ -1,13 +1,13 @@
 # Story Launcher 开发进度计划书
 
 **地位：** 现行唯一进度与计划文件
-**生效日期：** 2026-08-18
+**生效日期：** 2026-08-19
 **宿主：** DoL `0.5.10.12`
 **模组：** Cheat Extended 1.22.1
-**当前阶段：** G3 节点适配（Wave 3 contract admission complete）
+**当前阶段：** MVP-3 发布完成，长期 G3/G4 节点施工持续进行
 **Wave 0：** 2026-08-18 关闭
 
-本文取代此前所有进度报告、剩余工作快照和“下一步摘要”。过程规范仍以 [STORY_FULL_DELIVERY_WORKFLOW.md](STORY_FULL_DELIVERY_WORKFLOW.md) 为准；本文只回答三件事：现在到哪了、数字以谁为准、接下来按什么顺序做。
+本文取代此前所有进度报告、剩余工作快照和“下一步摘要”。长期过程规范仍以 [STORY_FULL_DELIVERY_WORKFLOW.md](STORY_FULL_DELIVERY_WORKFLOW.md) 为准；首版交付按 [STORY_LAUNCHER_MVP_WORKFLOW.md](STORY_LAUNCHER_MVP_WORKFLOW.md) 执行。本文只回答三件事：现在到哪了、数字以谁为准、接下来按什么顺序做。
 
 ---
 
@@ -36,10 +36,15 @@ candidate -> condition-planned -> source-adapted -> verified
 
 | 状态 | 数量 | 含义 |
 | --- | ---: | --- |
-| candidate | 443 | 已分界、规划字段已挂上，条件/remedy/回滚仍有 blocker |
+| candidate | 338 | 已分界、规划字段已挂上，条件/remedy/回滚仍有 blocker |
 | condition-planned | 0 | 当前 Wave 2 条件计划已进入适配器合同 |
-| source-adapted | 10 | 适配器已落地，合同证据已记录，仍可能有技术 blocker |
-| verified | **0** | 完整单元/合同证据通过且无技术 blocker，可对用户启用 |
+| source-adapted | 110 | 适配器或批量合同已落地，仍可能有技术 blocker |
+| verified | **5** | 完整 MVP 合同证据通过且无技术 blocker，可对用户启用 |
+
+以上数字以当前工作树的 `data/story-node-worklist-0.5.10.12.json` 重算结果为准：
+`candidate=338 / source-adapted=110 / verified=5`。正式运行时 registry 当前包含 5 个
+可启用节点和 1 个仍为 `source-adapted` 的代表节点；其余 worklist 节点仍是产品库存，
+不等于已经进入正式 UI。
 
 ### 1.3 退役的进度体系
 
@@ -60,10 +65,10 @@ candidate -> condition-planned -> source-adapted -> verified
 | **G0 分母收敛** | 部分完成 | 99 系列已分界，453 节点已入库。源实体尚未全部挂到节点/排除/blocker；这项改为后台清理，不再挡住 G3 |
 | **G1 平台硬化** | **关闭** | 六条失败路径、单一 catalog、运行时硬化与零 pending hook 均有可重复测试证据；裸 `true` 不能通过 gate |
 | **G2 适配器家族** | 关闭 | 8/10 已按单测批准；随机选择器、怀孕/结局延期。家族批准不再要求精确宿主 E2E |
-| **G3 节点适配** | **进行中** | 63/453 source-adapted，0/453 verified；Wave 3 风险分类与准入分流完成，3A 的 53 条无写入合同已写回工作清单 |
-| **G4 产品完成** | **合同完成，等待节点** | catalog / registry / UI 合同与计数校验已落地；正式 UI 只启用 verified，当前启用 0 个 |
-| **G5 全量回归** | **流水线就绪，等待节点** | 无浏览器 E2E 的四类夹具合同、事务回归与发布生命周期检查已落地 |
-| **G6 发布** | **流程就绪，等待 G0-G5** | 可复现 ZIP、tag、干净安装 / 升级 / 卸载检查已自动化，未生成正式发布包 |
+| **G3 节点适配** | **进行中** | 110/453 source-adapted，5/453 verified；Wave 3 风险分类与低风险批量合同已落地，105 个合同已接入统一 registry，但长期节点施工继续 |
+| **G4 产品完成** | **MVP 已关闭，长期进行中** | MVP UI 与 packaged catalog 精确启用 5 个 verified 节点；453 节点全量 catalog/registry 对齐仍是长期目标 |
+| **G5 全量回归** | **MVP 已关闭，长期进行中** | Node 261/261、Python 113/113、history-first/native-link 合同和浏览器-free release regression 均通过；全量节点回归仍等待适配 |
+| **G6 发布** | **MVP 已关闭，长期进行中** | 1.22.1 MVP ZIP 已构建并独立验证；全量 453 节点发布仍不在本次范围 |
 
 ### 2.1 G2 家族现状（已冻结）
 
@@ -82,14 +87,14 @@ candidate -> condition-planned -> source-adapted -> verified
 
 延期家族不挡当前 453 节点里能用已批准家族落地的部分。碰到必须用延期家族的节点，记为 typed blocker，不准猜。
 
-### 2.2 已落地的 10 个源适配节点
+### 2.2 MVP 启用集与已落地代表节点
 
-1. B1 Dancing Lesson — `dol-0.5.10.12:dance-studio:dancing-lesson`
-2. D1 Heel Lesson — `dol-0.5.10.12:dance-studio:heel-lesson`
-3. B2 Yoga Classes Change Room — `dol-0.5.10.12:dance-studio:yoga-class`
-4. C1 Soup Kitchen Maths — `dol-0.5.10.12:soup-kitchen:maths-help`
-5. C2 Robin Hug/Cuddle — `dol-0.5.10.12:robin:hug-cuddle`
-6. D2 Stall Rent — `dol-0.5.10.12:market:stall-rent`
+1. B1 Dancing Lesson — `dol-0.5.10.12:dance-studio:dancing-lesson`（MVP verified）
+2. D1 Heel Lesson — `dol-0.5.10.12:dance-studio:heel-lesson`（MVP verified）
+3. B2 Yoga Classes Change Room — `dol-0.5.10.12:dance-studio:yoga-class`（MVP verified）
+4. C1 Soup Kitchen Maths — `dol-0.5.10.12:soup-kitchen:maths-help`（MVP verified）
+5. D2 Stall Rent — `dol-0.5.10.12:market:stall-rent`（MVP verified）
+6. C2 Robin Hug/Cuddle — `dol-0.5.10.12:robin:hug-cuddle`（source-adapted，测试模式）
 
 Wave 2 新增的 4 个节点：
 
@@ -107,12 +112,44 @@ Wave 2 新增的 4 个节点：
 3. **不准为了可点击而写派生值、发明库存、清路线冲突或跳过源初始化。**
 4. **浏览器/精确宿主 E2E 已取消。** `nodeE2E` 仅作历史审计字段，不再阻塞 G1、G2、G3、G5 或节点晋级，也不得伪造为已执行。
 5. **进度必须分四列报：** 系列、节点状态、适配器家族、源实体证据。禁止再把这四件事揉成一个百分比。
+6. **MVP 采用 history-first 恢复策略。** 进入 `storyStart` 后的错误由 DoL 游戏/Debug
+   的历史回退处理；CE 负责清理自身 hook 和 pending 状态。低风险、零写入节点不实现逐节点
+   补偿器。导航前发生的原生时间/服装调整若无法延迟到目标 passage，才保留最小的失败清理。
+7. **低风险节点使用声明式 native-link 合同。** 通用适配器只验证宿主版本、来源指纹、入口/目标
+   passage 和唯一可见原生链接；一次通用矩阵验证适配器，节点证据由合同生成，不重复编写节点级 JS。
+8. **验证按 profile 区分。** `verificationProfile=native-link` 与 `verificationProfile=typed-remedy`
+   使用不同证据门槛；前者不能因为通用适配器通过就跳过该节点的来源证据和唯一链接检查。
+9. **简化行为不等于放开动态猜测。** 随机、战斗/囚禁、怀孕、结局和外部写入仍停在 typed
+   blocker，直到有明确合同；不使用 `Engine.play(storyStart)` 替代原生初始化。
 
 ---
 
 ## 4. 从现在起的计划
 
 工作按波次推进。每一波结束时更新本文第 2 节数字，不再另写一份“进度报告”。
+
+### 4.0 MVP 交付目标（新增现行目标）
+
+首个可交付版本不等待 453 个节点全部完成，目标是交付一个可用、可回退的 Story Launcher
+MVP。MVP 的正式启用集合固定为下面 5 个 `verified` R1 节点：
+
+1. Dancing Lesson
+2. Heel Lesson
+3. Yoga Classes Change Room
+4. Soup Kitchen Maths
+5. Stall Rent
+
+MVP 的产品承诺是：用户可查看节点入口和条件诊断，点击后沿原版入口进入 `storyStart`；
+发生剧情错误时使用 DoL 的 Back/Debug Back 返回历史状态。MVP 不承诺 99 系列或 453 节点
+全部可启动；全量 worklist 仍是长期交付目标。
+
+MVP 采用三条实现规则：
+
+- 5 个已验证 R1 节点沿现有 typed planner/family adapter 运行，默认 `history-first`；
+- 低风险零写入节点统一走 `NativeLinkAdapter`，不再为每个节点创建 JS adapter；
+- R2/R3、随机、战斗/囚禁、怀孕/结局和外部写入节点不进入 MVP 正式启用集合。
+
+详细角色、输入输出、门禁、命令和交付物见 [STORY_LAUNCHER_MVP_WORKFLOW.md](STORY_LAUNCHER_MVP_WORKFLOW.md)。
 
 ### Wave 0 — 台账与门禁对齐 ✅ 已关闭（2026-08-18）
 
@@ -125,29 +162,32 @@ Wave 2 新增的 4 个节点：
 | 3. G1 证据骨架 | `data/story-delivery-evidence-0.5.10.12.json` 列出六条失败路径，全部 pending；`story_delivery_gate.py` G1 按预期 FAIL（exit 1） |
 | 4. 测试模式默认关 | `CE_ALLOW_UNVERIFIED_STORY_EVENTS === true` 才开启；Tab 测试 24/24 通过 |
 
-完成标准已满足：worklist 家族 blocker 与 G2 一致；453 / 99 / candidate 443 / condition-planned 0 / source-adapted 10 / verified 0 可从 worklist 复算。
+完成标准已满足：worklist 家族 blocker 与 G2 一致；当前基线为 453 / 99 /
+`candidate=338 / condition-planned=0 / source-adapted=110 / verified=5`，可从 worklist 复算。
 
-### Wave 1 — 关掉 G1，收口 6 个已适配节点
+### Wave 1 — MVP-1 五节点交付 ✅ 已关闭（2026-08-19）
 
-目标：第一条可对用户启用的事件，同时把运行时失败路径做实。
+目标：交付首个可用 Story Launcher MVP，同时把 history-first 生命周期路径做实。
 
 并行两轨，**任一节点升 `verified` 前 G1 必须过**：
 
 | 轨 | 工作 | 完成标准 |
 | --- | --- | --- |
 | G1 | 导航失败、错 passage、渲染失败、超时、双击、清理失败 | `story_delivery_gate.py` 的 G1 检查通过 |
-| G3-6 | B1 → D1 → B2 → C1 → C2 → D2 合同证据收口 | 每节点 planner、事务补偿、source-start 合同有可重复证据；无技术 blocker 的升 `verified` |
+| MVP-1 | B1 → D1 → B2 → C1 → D2 五节点 | 每节点 planner、source-start、history-first 清理合同通过；五个 ID 保持 `verified` |
 
-建议顺序不要改：B1/D1 先验时间和服装，B2 验工作日事务，C1/C2 验关系和任务捆绑，D2 验组合场景。
+建议顺序不要改：B1/D1 先验时间和服装，B2 验工作日事务，C1 验任务捆绑，D2 验组合场景。
 
 完不成验证的节点保持 `source-adapted`，写下一条具体 blocker，禁止改成 verified。
 
-当前进展（2026-08-18）：
+关闭证据（2026-08-19）：
 
-- G1 已关闭：六条失败路径、单一 catalog、运行时硬化、零 pending hook 和冻结分母均有带命令、测试文件与时间戳的证据；G0/G1 gate PASS。
-- 六个节点的 planner、事务补偿和 source-start 合同测试均通过，并记录在 `data/story/0.5.10.12/g3-wave1-contract-evidence.json`。
+- G1 已关闭：六条失败路径、单一 catalog、运行时硬化、零 pending hook 和冻结分母均有带命令、测试文件与时间戳的证据；M0/G1 gate PASS（长期 G0 仍按源实体清理口径进行）。
+- 五个 MVP 节点的 planner/source-start/history-first 合同证据已通过；MVP release profile
+  固定且只含 5 个 `verified` ID，不再要求低风险节点保留重复的逐节点事后补偿器。
 - 项目已取消浏览器/精确宿主 E2E；合同证据是正式晋级证据，不再记录 `real-host-E2E-not-run` 这类非技术 blocker。
-- Wave 1 的剩余关闭条件是把六节点合同证据纳入统一 `nodeContracts` 包，并清理真实的安全/审查 blocker；不以未执行 E2E 为由保持未完成。
+- M0-M3 已全部通过：正式 UI 和 packaged catalog 均只启用五节点；浏览器/精确宿主 E2E
+  仍按产品决策取消，bulk 合同没有被自动提升为 `verified`。
 
 ### Wave 2 — 4 个 condition-planned 节点 ✅ 合同适配完成
 
@@ -169,7 +209,7 @@ Wave 2 新增的 4 个节点：
 
 ### Wave 3 — 按风险批量适配剩余节点（分类与准入已完成）
 
-在 443 个 candidate 上按风险切，不按“再扫一遍 99 个系列”切。
+在当前 338 个 candidate 上按风险切，不按“再扫一遍 99 个系列”切。
 
 | 子波 | 对象 | 大约规模 | 策略 |
 | --- | ---: | --- | --- |
@@ -182,7 +222,8 @@ Wave 2 新增的 4 个节点：
 
 Wave 3 readiness 证据见 `data/story/0.5.10.12/wave3-readiness-evidence.json`，由
 `tests/wave3_readiness.test.js` 从 99 系列目录、453 节点 worklist、boot manifest
-和正式六事件 registry 重算。3A 合同见 `wave3a-contracts.json`，3C/3D 准入见
+和当前正式 registry 重算。3A 合同见 `wave3a-contracts.json`，低风险批量合同见
+`wave3-low-risk-bulk-contracts.json`，3C/3D 准入见
 `wave3cd-admission.json`。所有 E2E 已按产品决策取消；该政策不把任何节点升级为
 `verified`，也不伪造宿主运行证据。延期家族 blocker（random-selector 160、
 pregnancy-ending-external-write 64）以及 combat/captivity cleanup、外部写入政策
@@ -190,25 +231,27 @@ pregnancy-ending-external-write 64）以及 combat/captivity cleanup、外部写
 
 批次文件 G0-01–10 仍可作为施工切片（每片约 24–79 节点），但汇报完成度时用节点状态，不用“批次审查完成”。
 
-### Wave 4 — G4 产品完成（产品合同已完成）
+### Wave 4 — MVP 产品完成与长期 G4 ✅ MVP 部分已关闭（2026-08-19）
 
-在分母稳定、且至少 Wave 1 有 verified 节点之后开始：
+MVP 先完成最小产品合同；全量 G4 继续作为长期目标：
 
 - 单一 JSON catalog 驱动 Tab / 测试 / 进度
-- 系列分组、搜索、过滤、收藏、最近启动
+- 系列分组、搜索、过滤、收藏、最近启动（全量 UI 增强可后置）
 - 详情页展示来源、缺口条件、计划 diff、风险
 - 正式 UI 只启用 `verified`
 - catalog、registry、UI、测试四套计数一致
 
-产品证据见 `data/story/0.5.10.12/wave4-product-evidence.json`；当前 0 个节点启用，
-因为节点尚未达到 `verified`。
+产品证据见 `data/story/0.5.10.12/wave4-product-evidence.json`；MVP 启用 5 个节点，
+其余节点继续由 worklist 和测试模式承载。正式包资源数为 106，SHA-256 为
+`1fa374e385b39104803c6a848d6c78cda447de24ee4ee62dc8ab3238dce1f173`。
 
-### Wave 5 — G5 回归 + G6 发布（浏览器-free 流程已就绪）
+### Wave 5 — G5 回归 + G6 发布 ✅ MVP 部分已关闭（2026-08-19）
 
-- 每条纳入节点：planner、事务补偿、source-start 合同回归；风险适配器另加专项失败路径测试
+- MVP 五节点：planner、source-start、history-first 清理合同回归；native-link 批量节点使用
+  参数化合同矩阵；风险适配器另加专项失败路径测试
 - 每个纳入系列：`series-complete` 或有证据的排除
-- 可复现 ZIP、CHANGELOG、tag、support-key、干净安装 / 升级 / 卸载
-- 只有 G0–G5 都关闭后，项目才算 100%
+- 可复现 ZIP、CHANGELOG、干净安装 / 升级 / 卸载已通过；正式包精确验证 5 个启用 ID。
+- 本次只关闭 MVP 发布范围；只有长期 G0–G5 都关闭后，453 节点项目才算 100%。
 
 回归和发布检查见 `docs/WAVE5_6_RELEASE_CHECKLIST.md` 与
 `tools/release_regression.py`。这些工具不会把未验证节点或临时 ZIP 当成正式发布。
@@ -221,7 +264,7 @@ pregnancy-ending-external-write 64）以及 combat/captivity cleanup、外部写
 
 ```text
 分界 -> 源证据 -> 条件清单 -> 最小 remedy
-  -> 原生触发 -> 回滚/逃生 -> 单元/合同证据 -> verified
+  -> 原生触发 -> history-first 清理/逃生 -> 分层合同证据 -> verified
 ```
 
 单节点完成定义：
@@ -231,7 +274,7 @@ pregnancy-ending-external-write 64）以及 combat/captivity cleanup、外部写
 - 只写 allowlist，优先宿主 API
 - 原生入口副作用只发生一次
 - 声明的 `storyStart` 合同在 0.5.10.12 源码基线上通过
-- 准备失败 / 启动失败可补偿，hook 清零
+- 准备失败 / 启动失败按 profile 清理；MVP 以 history-first 为主，hook 必须清零
 - 风险、可逆性、外部写入已记录
 
 ---
@@ -244,13 +287,13 @@ pregnancy-ending-external-write 64）以及 combat/captivity cleanup、外部写
 | --- | ---: | ---: |
 | 系列 partitioned | 99 | 99 |
 | 系列 series-complete | 0 | 99 |
-| 节点 candidate | 443 | 0 |
+| 节点 candidate | 338 | 0 |
 | 节点 condition-planned | 0 | 过渡态 |
-| 节点 source-adapted | 10 | 过渡态 |
-| 节点 verified | 0 | 453 |
+| 节点 source-adapted | 110 | 过渡态 |
+| 节点 verified | 5 | 453 |
 | 家族已批准 / 延期 | 8 / 2 | 8 / 2，或延期转正 |
 | G1 证据 | 6 条失败路径通过，G1 已关闭 | 6 条失败路径通过 |
-| 发布包 | 无 Story Launcher 正式启用 | G6 通过 |
+| 发布包 | MVP-5 已发布；无全量正式包 | MVP 发布通过；长期 G6 通过 |
 
 源实体 20,579 只作为审查工作量，不进完成百分比。
 

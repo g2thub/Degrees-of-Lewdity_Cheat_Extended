@@ -18,6 +18,8 @@ class IntegrateStoryM4WorklistTest(unittest.TestCase):
     def setUpClass(cls):
         cls.catalog = load("data/story-series-catalog-0.5.10.12.json")
         cls.worklist = load("data/story-node-worklist-0.5.10.12.json")
+        cls.profile = load("data/story/0.5.10.12/mvp-release-profile.json")
+        cls.enabled_ids = set(cls.profile["enabledEventIds"])
         paths = sorted((ROOT / "data/story/0.5.10.12").glob("*semantic-review*.json"))
         paths += sorted((ROOT / "data/story/0.5.10.12/m4-semantic-reviews").glob("*.json"))
         cls.reviews = [json.loads(path.read_text(encoding="utf-8")) for path in paths]
@@ -28,10 +30,13 @@ class IntegrateStoryM4WorklistTest(unittest.TestCase):
         old = {node["eventId"]: node for node in self.worklist["nodes"]}
         new = {node["eventId"]: node for node in result["nodes"]}
         for event_id, node in old.items():
-            if node["adaptationStatus"] == "source-adapted":
+            if node["adaptationStatus"] in {"source-adapted", "verified"}:
                 self.assertEqual(new[event_id], node)
         self.assertEqual(len(set(new)), 453)
-        self.assertTrue(all(node["verified"] is False for node in result["nodes"]))
+        self.assertEqual(
+            {node["eventId"] for node in result["nodes"] if node["verified"] is True},
+            self.enabled_ids,
+        )
 
     def test_candidate_contract_is_uniform(self):
         result = integrate(self.catalog, self.worklist, self.reviews)
@@ -50,7 +55,7 @@ class IntegrateStoryM4WorklistTest(unittest.TestCase):
         result = integrate(self.catalog, self.worklist, self.reviews)
         self.assertTrue(all(node.get("owner") and node.get("nextAction") for node in result["nodes"]))
         self.assertTrue(all(
-            node.get("blockers") or node.get("adaptationStatus") == "source-adapted"
+            node.get("blockers") or node.get("adaptationStatus") in {"source-adapted", "verified"}
             for node in result["nodes"]
         ))
 

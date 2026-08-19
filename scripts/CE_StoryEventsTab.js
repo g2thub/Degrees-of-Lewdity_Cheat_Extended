@@ -371,7 +371,9 @@
         const saveUiState = value => { const container = stateContainer(); if (container) container.CE_storyEventsUI = normalizeUiState(value); };
         const dependencies = {
             gameVersion: () => root.StartConfig?.version || null,
-            adapterFor: definition => root.setup?.[definition.adapterKey] || null,
+            adapterFor: definition => root.setup?.[definition.adapterKey]
+                || root.setup?.CEStoryNativeLinkRegistry?.adapterFor?.(definition.eventId)
+                || null,
             confirmRisk: definition => typeof root.confirm === "function" && root.confirm(
                 `${definition.titleZhCN || definition.title} 为 ${definition.riskLevel} 剧情。确认使用当前存档启动？`),
             get uiState() { return loadUiState(); },

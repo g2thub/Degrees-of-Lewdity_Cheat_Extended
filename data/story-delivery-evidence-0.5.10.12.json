@@ -233,26 +233,30 @@
     {
       "eventId": "dol-0.5.10.12:dance-studio:dancing-lesson",
       "passed": true,
+      "fixtures": ["new", "early", "mid", "late"],
       "checks": [{"id": "planner-contract", "passed": true}, {"id": "transaction-compensation", "passed": true}, {"id": "source-start-contract", "passed": true}],
-      "evidence": {"passed": true, "testCommand": "node --test tests/story_planner_b1.test.js", "testFiles": ["tests/story_planner_b1.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+      "evidence": {"passed": true, "testCommand": "node --test tests/wave3_safe_runtime_matrix.test.js", "testFiles": ["tests/wave3_safe_runtime_matrix.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
     },
     {
       "eventId": "dol-0.5.10.12:dance-studio:heel-lesson",
       "passed": true,
+      "fixtures": ["new", "early", "mid", "late"],
       "checks": [{"id": "planner-contract", "passed": true}, {"id": "transaction-compensation", "passed": true}, {"id": "source-start-contract", "passed": true}],
-      "evidence": {"passed": true, "testCommand": "node --test tests/story_adapter_d1.test.js", "testFiles": ["tests/story_adapter_d1.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+      "evidence": {"passed": true, "testCommand": "node --test tests/wave3_safe_runtime_matrix.test.js", "testFiles": ["tests/wave3_safe_runtime_matrix.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
     },
     {
       "eventId": "dol-0.5.10.12:dance-studio:yoga-class",
       "passed": true,
+      "fixtures": ["new", "early", "mid", "late"],
       "checks": [{"id": "planner-contract", "passed": true}, {"id": "transaction-compensation", "passed": true}, {"id": "source-start-contract", "passed": true}],
-      "evidence": {"passed": true, "testCommand": "node --test tests/story_adapter_b2_yoga.test.js", "testFiles": ["tests/story_adapter_b2_yoga.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+      "evidence": {"passed": true, "testCommand": "node --test tests/wave3_safe_runtime_matrix.test.js", "testFiles": ["tests/wave3_safe_runtime_matrix.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
     },
     {
       "eventId": "dol-0.5.10.12:soup-kitchen:maths-help",
       "passed": true,
+      "fixtures": ["new", "early", "mid", "late"],
       "checks": [{"id": "planner-contract", "passed": true}, {"id": "transaction-compensation", "passed": true}, {"id": "source-start-contract", "passed": true}],
-      "evidence": {"passed": true, "testCommand": "node --test tests/story_adapter_c1.test.js", "testFiles": ["tests/story_adapter_c1.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+      "evidence": {"passed": true, "testCommand": "node --test tests/wave3_safe_runtime_matrix.test.js", "testFiles": ["tests/wave3_safe_runtime_matrix.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
     },
     {
       "eventId": "dol-0.5.10.12:robin:hug-cuddle",
@@ -263,8 +267,9 @@
     {
       "eventId": "dol-0.5.10.12:market:stall-rent",
       "passed": true,
+      "fixtures": ["new", "early", "mid", "late"],
       "checks": [{"id": "planner-contract", "passed": true}, {"id": "transaction-compensation", "passed": true}, {"id": "source-start-contract", "passed": true}],
-      "evidence": {"passed": true, "testCommand": "node --test tests/story_adapter_d2.test.js", "testFiles": ["tests/story_adapter_d2.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
+      "evidence": {"passed": true, "testCommand": "node --test tests/wave3_safe_runtime_matrix.test.js", "testFiles": ["tests/wave3_safe_runtime_matrix.test.js"], "testedAt": "2026-08-18T00:00:00Z"}
     },
     {
       "eventId": "dol-0.5.10.12:arcade:tenyclus",

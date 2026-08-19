@@ -14,23 +14,23 @@ test('node worklist references known series and keeps verification explicit', ()
   for (const node of worklist.nodes) {
     assert.equal(series.has(node.seriesKey), true, node.seriesKey);
     assert.equal(node.partitionStatus, 'partitioned');
-    assert.equal(node.verified, false);
+    assert.equal(node.verified, node.adaptationStatus === 'verified');
     assert.ok(Array.isArray(node.sourceRefs) && node.sourceRefs.length > 0);
     assert.ok(Array.isArray(node.blockers));
     assert.ok(node.owner && node.nextAction);
   }
   const d1 = worklist.nodes.find(node => node.eventId === 'dol-0.5.10.12:dance-studio:heel-lesson');
-  assert.equal(d1.adaptationStatus, 'source-adapted');
+  assert.equal(d1.adaptationStatus, 'verified');
   assert.equal(d1.triggerStrategy, 'source-link');
   assert.equal(d1.sourceRefs.some(ref => ref.includes('passage=Heel Lesson')), true);
   assert.equal(d1.blockers.includes('real-host-E2E-not-run'), false);
   const b2 = worklist.nodes.find(node => node.eventId === 'dol-0.5.10.12:dance-studio:yoga-class');
-  assert.equal(b2.adaptationStatus, 'source-adapted');
+  assert.equal(b2.adaptationStatus, 'verified');
   assert.equal(b2.triggerStrategy, 'source-link');
   assert.equal(b2.sourceRefs.some(ref => ref.includes('passage=Yoga Classes Change Room')), true);
   assert.equal(b2.blockers.includes('real-host-E2E-not-run'), false);
   const c1 = worklist.nodes.find(node => node.eventId === 'dol-0.5.10.12:soup-kitchen:maths-help');
-  assert.equal(c1.adaptationStatus, 'source-adapted');
+  assert.equal(c1.adaptationStatus, 'verified');
   assert.equal(c1.naturalSource, 'Soup Kitchen');
   assert.equal(c1.storyStart, 'Soup Kitchen Maths');
   assert.equal(c1.triggerStrategy, 'source-link');

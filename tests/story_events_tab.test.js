@@ -179,8 +179,10 @@ test('source-adapted event remains blocked even when its conditions are satisfie
   const probes = { navigations: 0 };
   const value = dependencies({ ok: true, diagnostics: [], writes: [] }, probes);
   value.navigate = () => { probes.navigations += 1; };
+  const definition = tab.EVENT_DEFINITIONS.find(event => event.adaptationStatus === 'source-adapted');
+  assert.ok(definition);
 
-  const result = tab.launchEvent(b1.EVENT_ID, value);
+  const result = tab.launchEvent(definition.eventId, value);
   assert.equal(result.ok, false);
   assert.equal(result.reason, 'conditions-unresolved');
   assert.equal(result.inspected.canLaunch, false);
@@ -194,14 +196,17 @@ test('opt-in testing launches a source-adapted event and reports event-in-testin
   const probes = { navigations: 0 };
   const value = dependencies({ ok: true, diagnostics: [], writes: [] }, probes);
   value.allowUnverifiedForTesting = true;
+  value.confirmRisk = () => true;
   value.navigate = () => { probes.navigations += 1; };
+  const definition = tab.EVENT_DEFINITIONS.find(event => event.adaptationStatus === 'source-adapted');
+  assert.ok(definition);
 
-  const inspected = tab.inspectEvent(tab.EVENT_DEFINITIONS[0], value);
-  assert.equal(tab.EVENT_DEFINITIONS[0].adaptationStatus, 'source-adapted');
+  const inspected = tab.inspectEvent(definition, value);
+  assert.equal(definition.adaptationStatus, 'source-adapted');
   assert.equal(inspected.canLaunch, true);
   assert.equal(inspected.diagnostics.at(-1).code, 'event-in-testing');
 
-  const result = tab.launchEvent(b1.EVENT_ID, value);
+  const result = tab.launchEvent(definition.eventId, value);
   assert.equal(result.ok, true);
   assert.equal(probes.inspections, 2);
   assert.equal(probes.launches, 1);

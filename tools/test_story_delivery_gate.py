@@ -34,6 +34,8 @@ class StoryDeliveryGateTest(unittest.TestCase):
         cls.nodes = json.loads((ROOT / "data/story-node-worklist-0.5.10.12.json").read_text())
         cls.events = json.loads((ROOT / "story-events.json").read_text())
         cls.queue = json.loads((ROOT / "data/story/0.5.10.12/source-entity-queue.summary.json").read_text())
+        cls.profile = json.loads((ROOT / "data/story/0.5.10.12/mvp-release-profile.json").read_text())
+        cls.enabled_ids = set(cls.profile["enabledEventIds"])
 
     def test_current_repository_reports_exact_incomplete_counts(self):
         report = evaluate(self.series, self.nodes, self.events, {}, queue_summary=self.queue)
@@ -47,7 +49,7 @@ class StoryDeliveryGateTest(unittest.TestCase):
                 "included": 453,
                 "partitioned": 453,
                     "excluded": 0,
-                    "verifiedClaims": 0,
+                    "verifiedClaims": len(self.enabled_ids),
                     "exactHostE2E": 0,
                     "verifiedWithEvidence": 0,
                 },
@@ -59,12 +61,13 @@ class StoryDeliveryGateTest(unittest.TestCase):
 
     def test_verified_flag_without_contract_evidence_is_rejected(self):
         nodes = copy.deepcopy(self.nodes)
-        nodes["nodes"][0]["verified"] = True
-        nodes["nodes"][0]["adaptationStatus"] = "verified"
+        unverified = next(node for node in nodes["nodes"] if not node.get("verified"))
+        unverified["verified"] = True
+        unverified["adaptationStatus"] = "verified"
 
         report = evaluate(self.series, nodes, self.events, {})
 
-        self.assertEqual(report["metrics"]["nodes"]["verifiedClaims"], 1)
+        self.assertEqual(report["metrics"]["nodes"]["verifiedClaims"], len(self.enabled_ids) + 1)
         self.assertEqual(report["metrics"]["nodes"]["verifiedWithEvidence"], 0)
         self.assertFalse(report["gates"]["G3"]["passed"])
         self.assertFalse(report["gates"]["G5"]["passed"])

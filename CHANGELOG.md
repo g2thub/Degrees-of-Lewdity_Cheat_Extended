@@ -1,5 +1,39 @@
 # Changelog
 
+## [1.22.1] - 2026-08-19
+
+## Added
+- Story Launcher MVP：正式启用 Dancing Lesson、Heel Lesson、Yoga Classes Change Room、Soup Kitchen Maths、Stall Rent 五个已验证 R1 节点。
+- 新增机器可读的 `story-launcher-mvp-5` release profile，统一约束正式 catalog、worklist、manifest 和发布测试的五节点范围。
+- 新增统一 `CEStoryNativeLinkRegistry`：105 个低风险零写入合同共用一个声明式适配器，不再按节点编写重复 JS；支持严格结构化链接证据和源码指纹对两种模式。
+
+## Changed
+- Story Runtime 默认采用 `history-first`：进入目标剧情后由 DoL Back/Debug Back 回退，CE 负责清理 pending、watchdog 和生命周期 hook，并保留导航失败前的最小补偿。
+- 正式 UI 仍只启用 `verified` 节点；Robin Hug/Cuddle 和批量 native-link 合同不进入 MVP 启用集。
+- M4/M5 重建与交付门禁保留并校验 release profile 中的五个 `verified` 节点，避免旧的零验证基线将其降级。
+
+## Testing
+- `node --test tests/*.test.js`
+- `/usr/bin/python3 -m unittest discover -s tools -p 'test_*.py' -v` (113/113)
+- `python3 tools/build_story_catalog.py --check`
+- `python3 tools/release_regression.py --json`
+- `python3 tools/build_release.py`
+
+## Compatibility
+- Story Launcher MVP 固定适配 DoL `0.5.10.12`；其他宿主版本会在启动前关闭事件入口。
+- 既有 ModLoader / maplebirch>=4.1.14 / TweeReplacer / ReplacePatcher / SweetAlert2Mod / GameVersion 依赖不变。
+
+## Known Limitations
+- 本版仅交付五节点 MVP，不代表 99 系列、453 节点已全部可启动。
+- R2/R3、随机选择器、战斗/囚禁、怀孕/结局和外部写入节点仍不在正式启用集。
+- `fingerprint-pair` 合同在运行时才检查唯一可见原生链接；不满足时会拒绝启动且不写入状态。
+
+## Rollback
+- 回退到 `cheat-extended-1.22.0.zip`，或移除 Story Launcher 的 manifest 项及 `StoryCaption` 注册入口。
+
+## Package
+- 使用 manifest 驱动的确定性 ZIP；发布包内含五节点 MVP profile，并生成相邻 SHA-256 校验文件。
+
 ## [1.22.0] - 2026-08-12
 
 ## Added
