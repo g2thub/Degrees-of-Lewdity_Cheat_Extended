@@ -1,8 +1,10 @@
+> **已退役（2026-08-19）**：本文的 G0–G6 完成合同和操作规则不再适用，仅作历史参考。不得据此派工、晋级节点或判断完成度；代码、数据和架构保留不变。
+
 # Story Launcher Full Delivery Workflow
 
-**进度与计划不在本文维护。** 现行唯一进度文件：[DEVELOPMENT_PROGRESS_PLAN.md](DEVELOPMENT_PROGRESS_PLAN.md)。本文只保留 G0–G6 完成合同和操作规则。
+**历史说明：** 本文曾保存 G0–G6 完成合同和操作规则，现已退役；[DEVELOPMENT_PROGRESS_PLAN.md](DEVELOPMENT_PROGRESS_PLAN.md) 也仅作历史参考。
 
-This is the active end-to-end workflow for the DoL `0.5.10.12` Story Launcher.
+This was the end-to-end workflow used for the DoL `0.5.10.12` Story Launcher.
 It supersedes the limited representative-node workflow as the delivery plan, and
 uses the blueprint, review ledger and series catalog as inputs. The project is
 complete only when every included launchable node in every included series is

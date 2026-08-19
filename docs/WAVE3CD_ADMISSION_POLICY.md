@@ -1,3 +1,5 @@
+> **已退役（2026-08-19）**：本文的 Wave 3C/3D 准入政策不再适用，仅作历史参考。不得据此继续准入、晋级或派工；现有合同和代码保留。
+
 # Wave 3C/3D Admission Policy
 
 Wave 3C/3D admission is a construction-planning decision, not node promotion. The authoritative machine-readable ledger is `data/story/0.5.10.12/wave3cd-admission.json`; it is regenerated and checked by `tools/build_wave3cd_admission.py`.

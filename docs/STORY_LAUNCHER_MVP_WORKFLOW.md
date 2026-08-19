@@ -1,6 +1,8 @@
+> **已退役（2026-08-19）**：本文的 MVP 交付流程和门禁不再作为执行计划，仅作历史参考。正式 UI、代码和数据不因本声明自动改变；后续范围由用户另行指定。
+
 # Story Launcher MVP Delivery Workflow
 
-**Status:** MVP complete; long-term 453-node program remains active
+**Status:** retired historical MVP workflow; existing implementation remains
 **Effective date:** 2026-08-19
 **Host:** DoL `0.5.10.12`
 **Release target:** Cheat Extended 1.22.1 Story Launcher MVP

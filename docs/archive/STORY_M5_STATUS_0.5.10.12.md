@@ -1,6 +1,5 @@
 > **已废弃（2026-08-18）**
-> 本文不再作为项目进度或计划依据。现行唯一进度与计划文件：
-> [docs/DEVELOPMENT_PROGRESS_PLAN.md](../DEVELOPMENT_PROGRESS_PLAN.md)
+> 本文不再作为项目进度或计划依据。所有计划均已退役，见 [规划状态声明](../PLANNING_RETIRED.md)。
 > M4/M5 规划层已并入历史，不再单独作为里程碑。节点完成度以 worklist 与新计划书为准。
 
 # Story Launcher M5 Status

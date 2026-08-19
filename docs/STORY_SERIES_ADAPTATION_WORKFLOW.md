@@ -1,7 +1,8 @@
+> **已退役（2026-08-19）**：本文的节点适配工序不再作为当前执行流程，仅作历史参考。保留现有适配器、合同、测试和台账；不得自动据此继续施工。
+
 # Story Series Adaptation Workflow
 
-This is the active workflow for the next implementation cycle. It inherits the
-scope and safety decisions from:
+This was the adaptation workflow used by an earlier implementation cycle. It is now retained only as historical context and does not authorize new work. It referenced:
 
 - [PROJECT_BLUEPRINT_STORY_EVENT_LAUNCHER.md](PROJECT_BLUEPRINT_STORY_EVENT_LAUNCHER.md)
 - [STORY_EVENT_CATALOG.md](STORY_EVENT_CATALOG.md)

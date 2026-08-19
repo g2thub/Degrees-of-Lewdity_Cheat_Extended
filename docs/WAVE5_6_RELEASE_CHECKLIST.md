@@ -1,3 +1,5 @@
+> **已退役（2026-08-19）**：本文的 Wave 5/6 发布检查单不再适用，仅作历史参考。不得据此执行发布或判定 G5/G6；现有代码和发布工具保留。
+
 # Wave 5/6 Release Checklist
 
 This checklist is the browser-free release path. Browser/host E2E is

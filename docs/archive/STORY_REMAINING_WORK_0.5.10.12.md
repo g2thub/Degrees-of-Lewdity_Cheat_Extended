@@ -1,6 +1,5 @@
 > **已废弃（2026-08-18）**
-> 本文不再作为项目进度或计划依据。现行唯一进度与计划文件：
-> [docs/DEVELOPMENT_PROGRESS_PLAN.md](../DEVELOPMENT_PROGRESS_PLAN.md)
+> 本文不再作为项目进度或计划依据。所有计划均已退役，见 [规划状态声明](../PLANNING_RETIRED.md)。
 > 文中“6 个纳入节点、0 个已批准家族、G0 未冻结”等数字全部过期。
 
 # Story Launcher Remaining Work
