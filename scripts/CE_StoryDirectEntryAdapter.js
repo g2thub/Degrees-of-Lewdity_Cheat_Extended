@@ -8,6 +8,30 @@
 })(typeof window !== "undefined" ? window : globalThis, function () {
     "use strict";
     const GAME_VERSION = "0.5.10.12";
+
+    /**
+     * Check if two game versions are compatible.
+     * Allows build number differences (0.5.10.X) but blocks major/minor/patch changes.
+     */
+    function isVersionCompatible(eventVersion, gameVersion) {
+        if (eventVersion === gameVersion) return true;
+        if (!eventVersion || !gameVersion) return false;
+
+        const eventParts = String(eventVersion).split('.');
+        const gameParts = String(gameVersion).split('.');
+
+        // Must have at least 3 parts (major.minor.patch)
+        if (eventParts.length < 3 || gameParts.length < 3) return false;
+
+        // Compare major.minor.patch (indices 0, 1, 2)
+        // Allow build number (index 3) to differ
+        for (let i = 0; i < 3; i++) {
+            if (eventParts[i] !== gameParts[i]) return false;
+        }
+
+        return true;
+    }
+
     function currentVersion(root) { return root?.StartConfig?.version || null; }
     function storyApi(root) { return root?.SugarCube?.Story || root?.Story || null; }
     function engineApi(root) { return root?.SugarCube?.Engine || root?.Engine || null; }
@@ -17,9 +41,9 @@
     }
     function inspect(root, event) {
         const diagnostics=[];
-        if (event?.gameVersion !== GAME_VERSION) diagnostics.push({code:'unsupported-catalog-version', expected:GAME_VERSION, actual:event?.gameVersion||null});
+        if (!isVersionCompatible(event?.gameVersion, GAME_VERSION)) diagnostics.push({code:'unsupported-catalog-version', expected:GAME_VERSION, actual:event?.gameVersion||null});
         if (typeof event?.storyStart !== 'string' || !event.storyStart.trim()) diagnostics.push({code:'story-start-invalid'});
-        if (currentVersion(root) !== event.gameVersion) diagnostics.push({code:'game-version-mismatch', expected:event.gameVersion, actual:currentVersion(root)});
+        if (!isVersionCompatible(event?.gameVersion, currentVersion(root))) diagnostics.push({code:'game-version-mismatch', expected:event.gameVersion, actual:currentVersion(root)});
         const story = storyApi(root);
         if (typeof story?.has !== 'function') diagnostics.push({code:'passage-api-unavailable'});
         else if (!passageExists(root,event.storyStart)) diagnostics.push({code:'story-start-unavailable', passage:event.storyStart});
@@ -47,5 +71,5 @@
             launch:eventId=>{const a=byId.get(eventId); return a?createEventAdapter(root,a).launch():{ok:false,reason:'event-not-found'};},
         });
     }
-    return {GAME_VERSION,storyApi,engineApi,passageExists,inspect,createEventAdapter,createBrowserFacade};
+    return {GAME_VERSION,isVersionCompatible,storyApi,engineApi,passageExists,inspect,createEventAdapter,createBrowserFacade};
 });
