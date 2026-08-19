@@ -5391,19 +5391,19 @@
         "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=555]"
       ],
       "blockers": [
-        "condition-inventory-pending",
-        "typed-remedy-review-pending",
-        "rollback-contract-pending",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
         "high-risk-manual-approval-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:asylum-and-asylum-cell-route",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3C R2 native-link adapter",
+      "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
       "requirements": [
         {
           "id": "req-001",
@@ -5883,7 +5883,17 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=555]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3CIntegration": {
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false,
+        "confirmationRequired": true,
+        "sourceFingerprints": [
+          "7850cf595b04095d5fa7d327f131e0c402f3f21b80c79db2aa6fc2e349176582",
+          "6710890ebb0422c2ce86267a6d661c0db058c06605a1e422581d94bb7e6e141b"
+        ]
+      }
     },
     {
       "eventId": "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-machine",
@@ -13042,19 +13052,19 @@
         "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2517]"
       ],
       "blockers": [
-        "condition-inventory-pending",
-        "typed-remedy-review-pending",
-        "rollback-contract-pending",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
         "high-risk-manual-approval-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:bird-tower-and-bird-events",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3C R2 native-link adapter",
+      "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
       "requirements": [
         {
           "id": "req-001",
@@ -13227,7 +13237,17 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2517]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3CIntegration": {
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false,
+        "confirmationRequired": true,
+        "sourceFingerprints": [
+          "10adc1465800a4c703a5392ab79522fa4c0e551e85c80c3d48814d8e680bee46",
+          "302bfabfe4716e13c8c7b9462b1a680e5c447c5201f5a48f59c43ceaac97199d"
+        ]
+      }
     },
     {
       "eventId": "dol-0.5.10.12:bird-tower-and-bird-events:bird-hunt-intro",
@@ -33126,19 +33146,19 @@
         "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
       ],
       "blockers": [
-        "condition-inventory-pending",
-        "typed-remedy-review-pending",
-        "rollback-contract-pending",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
         "high-risk-manual-approval-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:estate-and-manor-events",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3C R2 native-link adapter",
+      "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
       "requirements": [
         {
           "id": "req-001",
@@ -33762,7 +33782,17 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3CIntegration": {
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false,
+        "confirmationRequired": true,
+        "sourceFingerprints": [
+          "c97c5b8c9640709187c39b395fc1e8145a1a942d5192705729f09cff65b40602",
+          "27558ea4d581a6fed620a66fc24a6824c0a08d597ac1dd12a4343a1220f94698"
+        ]
+      }
     },
     {
       "eventId": "dol-0.5.10.12:estate-and-manor-events:estate-manor-approach",
@@ -33774,20 +33804,20 @@
         "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2798]"
       ],
       "blockers": [
-        "condition-inventory-pending",
-        "typed-remedy-review-pending",
-        "rollback-contract-pending",
         "source-condition-inventory-incomplete",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
         "high-risk-manual-approval-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:estate-and-manor-events",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3C R2 native-link adapter",
+      "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
       "requirements": [
         {
           "id": "req-runtime-context",
@@ -33869,7 +33899,17 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2798]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3CIntegration": {
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false,
+        "confirmationRequired": true,
+        "sourceFingerprints": [
+          "cf45a2a6ed9fb50b278b482af9156c5e16eff8a19066ee8044ca97c8de61052d",
+          "a60df33905808ce1e637286fd109d8c4d8c3259769f1f9564d86597ca01470de"
+        ]
+      }
     },
     {
       "eventId": "dol-0.5.10.12:estate-and-manor-events:estate-stone-approach",
@@ -33881,19 +33921,19 @@
         "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2764]"
       ],
       "blockers": [
-        "condition-inventory-pending",
-        "typed-remedy-review-pending",
-        "rollback-contract-pending",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
         "high-risk-manual-approval-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:estate-and-manor-events",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3C R2 native-link adapter",
+      "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
       "requirements": [
         {
           "id": "req-001",
@@ -34338,7 +34378,17 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2764]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3CIntegration": {
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false,
+        "confirmationRequired": true,
+        "sourceFingerprints": [
+          "badecfe230174341f111464f15099fa29d0a9c470f07a9f691687b7c2f397a3b",
+          "498a156a03d5b0c02dd0056b73d760234dccff042bd46571a8d5906676d6886f"
+        ]
+      }
     },
     {
       "eventId": "dol-0.5.10.12:exhibition-and-public-exposure-events:forest-cutter-exhibitionism",
@@ -59270,19 +59320,19 @@
         "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1118]"
       ],
       "blockers": [
-        "condition-inventory-pending",
-        "typed-remedy-review-pending",
-        "rollback-contract-pending",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
         "high-risk-manual-approval-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:forest-exploration-and-random-encounters",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3C R2 native-link adapter",
+      "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
       "requirements": [
         {
           "id": "req-001",
@@ -59413,7 +59463,17 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1118]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3CIntegration": {
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false,
+        "confirmationRequired": true,
+        "sourceFingerprints": [
+          "cfaf8f26cd96bb1cbac6b8fbd7ab9430845e926b3b0e0c380c3b4883999b8c79",
+          "f0ecacbc80385b6175e4b27fb1acdd97b060179e382ec1f26a0242e12deaa6e8"
+        ]
+      }
     },
     {
       "eventId": "dol-0.5.10.12:forest-exploration-and-random-encounters:forest-plant-snare",
@@ -62383,19 +62443,19 @@
         "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1127]"
       ],
       "blockers": [
-        "condition-inventory-pending",
-        "typed-remedy-review-pending",
-        "rollback-contract-pending",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
         "high-risk-manual-approval-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:forest-exploration-and-random-encounters",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3C R2 native-link adapter",
+      "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
       "requirements": [
         {
           "id": "req-001",
@@ -62563,7 +62623,17 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1127]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3CIntegration": {
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false,
+        "confirmationRequired": true,
+        "sourceFingerprints": [
+          "78045687e4d847d2ca9e01b51a38eac129b9e89f3864fd12493ac92830e9bebf",
+          "4bc6bff25fccbcca5875036d1bb4059be54bde2161680db9c67e50fbfd82400a"
+        ]
+      }
     },
     {
       "eventId": "dol-0.5.10.12:forest-exploration-and-random-encounters:forest-wolf",
@@ -77407,19 +77477,19 @@
         "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6705]"
       ],
       "blockers": [
-        "condition-inventory-pending",
-        "typed-remedy-review-pending",
-        "rollback-contract-pending",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
         "high-risk-manual-approval-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:island-animal-plant-and-hunting-encounters",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3C R2 native-link adapter",
+      "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
       "requirements": [
         {
           "id": "req-001",
@@ -77499,7 +77569,17 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6705]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3CIntegration": {
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false,
+        "confirmationRequired": true,
+        "sourceFingerprints": [
+          "cb2677daca26b03e43d4a34373e1e48b6593beb684f85be8866d9f52c0eb84c7",
+          "c4ed677ebc08b517cd00109b6db0120038709eb98902ba04042fc7b8e37e28c5"
+        ]
+      }
     },
     {
       "eventId": "dol-0.5.10.12:island-animal-plant-and-hunting-encounters:island-cats-run",
@@ -95607,19 +95687,19 @@
         "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6739]"
       ],
       "blockers": [
-        "condition-inventory-pending",
-        "typed-remedy-review-pending",
-        "rollback-contract-pending",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
         "high-risk-manual-approval-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:island-survival-hunger-sleep-and-defeat",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3C R2 native-link adapter",
+      "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
       "requirements": [
         {
           "id": "req-001",
@@ -95841,7 +95921,17 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6739]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3CIntegration": {
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false,
+        "confirmationRequired": true,
+        "sourceFingerprints": [
+          "89cc6484d4bfa5d6932a1541decd4e57c29edba5bb533bb1f4ee582c7be0560d",
+          "fa45c773064d675595fb01038e71804a107e2acb7b36f15753ee8905617ec182"
+        ]
+      }
     },
     {
       "eventId": "dol-0.5.10.12:island-survival-hunger-sleep-and-defeat:island-hunger",
@@ -98976,19 +99066,19 @@
         "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6763]"
       ],
       "blockers": [
-        "condition-inventory-pending",
-        "typed-remedy-review-pending",
-        "rollback-contract-pending",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
         "high-risk-manual-approval-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:islander-contact-captivity-and-return",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3C R2 native-link adapter",
+      "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
       "requirements": [
         {
           "id": "req-001",
@@ -99118,7 +99208,17 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6763]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3CIntegration": {
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false,
+        "confirmationRequired": true,
+        "sourceFingerprints": [
+          "4b483f8ba46ac105add5cc71dea23f30a29e593c20b99642985f94f2cc69880f",
+          "756782493e6caaf51b7a4ed408101572a7518a3eaf0ac030f49752a2490f22f7"
+        ]
+      }
     },
     {
       "eventId": "dol-0.5.10.12:islander-contact-captivity-and-return:islander-return-held",
@@ -112588,19 +112688,19 @@
         "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4082]"
       ],
       "blockers": [
-        "condition-inventory-pending",
-        "typed-remedy-review-pending",
-        "rollback-contract-pending",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
         "high-risk-manual-approval-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:maze-and-special-plains-encounters",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3C R2 native-link adapter",
+      "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
       "requirements": [
         {
           "id": "req-001",
@@ -112760,7 +112860,17 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4082]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3CIntegration": {
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false,
+        "confirmationRequired": true,
+        "sourceFingerprints": [
+          "ede41f2cf91cf46ced6ce47febe86bc135877f4372cc3c33d30b698eb543f9f5",
+          "328cc5ee8d95e75469c515fe1f2e4ded1513cec746af5121471cb2f122fbdf49"
+        ]
+      }
     },
     {
       "eventId": "dol-0.5.10.12:maze-and-special-plains-encounters:maze-painting",
@@ -128373,19 +128483,19 @@
         "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7871]"
       ],
       "blockers": [
-        "condition-inventory-pending",
-        "typed-remedy-review-pending",
-        "rollback-contract-pending",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
         "high-risk-manual-approval-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-string-dispatch",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:pirate-punishments-and-coercive-routes",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3C R2 native-link adapter",
+      "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
       "requirements": [
         {
           "id": "req-001",
@@ -128511,7 +128621,17 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7871]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3CIntegration": {
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false,
+        "confirmationRequired": true,
+        "sourceFingerprints": [
+          "c19910a00e60cb4cae3f8750b9e1f82debf624613662e3217646b00194f27a0b",
+          "636e0eb340d9fc94b3f95dc06cfbb3d0a1b7a3767ffd0e8b13415320a1156bc1"
+        ]
+      }
     },
     {
       "eventId": "dol-0.5.10.12:pirate-punishments-and-coercive-routes:pirate-punish-figurehead",
@@ -129159,19 +129279,19 @@
         "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7821]"
       ],
       "blockers": [
-        "condition-inventory-pending",
-        "typed-remedy-review-pending",
-        "rollback-contract-pending",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
         "high-risk-manual-approval-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:pirate-return-escape-and-ending-routes",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3C R2 native-link adapter",
+      "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
       "requirements": [
         {
           "id": "req-001",
@@ -129249,7 +129369,17 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7821]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3CIntegration": {
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false,
+        "confirmationRequired": true,
+        "sourceFingerprints": [
+          "bfbba61e90cb941935296a542dc12d113564ea41e622c063787f292c989dc84b",
+          "f73a901807a8e111eb7a9c935a92a49a3fa8124aabadf24e6600fee325de0cfd"
+        ]
+      }
     },
     {
       "eventId": "dol-0.5.10.12:pirate-return-escape-and-ending-routes:pirate-smuggler-entrance",
@@ -129415,19 +129545,19 @@
         "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7887]"
       ],
       "blockers": [
-        "condition-inventory-pending",
-        "typed-remedy-review-pending",
-        "rollback-contract-pending",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
         "high-risk-manual-approval-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:pirate-work-rope-and-deck-encounters",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3C R2 native-link adapter",
+      "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
       "requirements": [
         {
           "id": "req-001",
@@ -129587,7 +129717,17 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7887]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3CIntegration": {
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false,
+        "confirmationRequired": true,
+        "sourceFingerprints": [
+          "8a9e064d619ee3b0904e41c07e520060fced86bf5b2816a338a43b00d582ba7a",
+          "193fd17c293568577a8bc29fb2334110cfa3cdeada85874e4b11663fc75aad01"
+        ]
+      }
     },
     {
       "eventId": "dol-0.5.10.12:pirate-work-rope-and-deck-encounters:pirate-scum-deck-mop-kick",
@@ -133500,19 +133640,19 @@
         "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=8055]"
       ],
       "blockers": [
-        "condition-inventory-pending",
-        "typed-remedy-review-pending",
-        "rollback-contract-pending",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
         "high-risk-manual-approval-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:pound-and-animal-related-rescue-encounters",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3C R2 native-link adapter",
+      "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
       "requirements": [
         {
           "id": "req-001",
@@ -133658,7 +133798,17 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=8055]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3CIntegration": {
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false,
+        "confirmationRequired": true,
+        "sourceFingerprints": [
+          "5cda0e4c3402eabf78fc28407380fe8ede015181b67e70b6c7825493861cfd23",
+          "b24bbe5909f1ca8530608068b5f9c8fe8ebeeef3d778face13acaf66e37e4f35"
+        ]
+      }
     },
     {
       "eventId": "dol-0.5.10.12:pound-and-animal-related-rescue-encounters:pound-food-event",
@@ -133934,20 +134084,20 @@
         "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=8072]"
       ],
       "blockers": [
-        "condition-inventory-pending",
-        "typed-remedy-review-pending",
-        "rollback-contract-pending",
         "source-condition-inventory-incomplete",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
         "high-risk-manual-approval-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:pound-and-animal-related-rescue-encounters",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3C R2 native-link adapter",
+      "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
       "requirements": [
         {
           "id": "req-runtime-context",
@@ -134024,7 +134174,17 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=8072]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3CIntegration": {
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false,
+        "confirmationRequired": true,
+        "sourceFingerprints": [
+          "237942e37ffe840141058528f0249a961fb29f72136d29f6fbe13d18fad05a44",
+          "d955aa14d01713d7bfbaa14ddccee6badfb2f8568e9ea4e45116a3187a9a14e0"
+        ]
+      }
     },
     {
       "eventId": "dol-0.5.10.12:pregnancy-and-children:children-activity-events",
@@ -169188,19 +169348,19 @@
         "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2120]"
       ],
       "blockers": [
-        "condition-inventory-pending",
-        "typed-remedy-review-pending",
-        "rollback-contract-pending",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
         "high-risk-manual-approval-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:tentacle-world-and-tentacle-encounters",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3C R2 native-link adapter",
+      "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
       "requirements": [
         {
           "id": "req-001",
@@ -169315,7 +169475,17 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2120]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3CIntegration": {
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false,
+        "confirmationRequired": true,
+        "sourceFingerprints": [
+          "96b460d36f43210095d59b16a86c21fbfa6adece7ba6d897ea8722cc3dbe23f4",
+          "796d442e88eae8403f7f832005a8ac05c76669acdc57a1c17895b592c42f42de"
+        ]
+      }
     },
     {
       "eventId": "dol-0.5.10.12:town-streets-alleys-and-scavenging-encounters:alleyways-capture",
@@ -169327,19 +169497,19 @@
         "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4690]"
       ],
       "blockers": [
-        "condition-inventory-pending",
-        "typed-remedy-review-pending",
-        "rollback-contract-pending",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
         "high-risk-manual-approval-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:town-streets-alleys-and-scavenging-encounters",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3C R2 native-link adapter",
+      "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
       "requirements": [
         {
           "id": "req-001",
@@ -169443,7 +169613,17 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4690]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3CIntegration": {
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false,
+        "confirmationRequired": true,
+        "sourceFingerprints": [
+          "fd4f95659b2812e4eb4634a0cd3b3fac8901780fe0e0c754b5104190f95a9ec2",
+          "e3d2d4334f64947ccd469f134f3afe38fa082a0724d3482df6ac03b0d3349040"
+        ]
+      }
     },
     {
       "eventId": "dol-0.5.10.12:town-streets-alleys-and-scavenging-encounters:alleyways-rescue",
@@ -173966,19 +174146,19 @@
         "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10212]"
       ],
       "blockers": [
-        "condition-inventory-pending",
-        "typed-remedy-review-pending",
-        "rollback-contract-pending",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
         "high-risk-manual-approval-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:town-streets-alleys-and-scavenging-encounters",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3C R2 native-link adapter",
+      "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
       "requirements": [
         {
           "id": "req-001",
@@ -174120,7 +174300,17 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10212]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3CIntegration": {
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false,
+        "confirmationRequired": true,
+        "sourceFingerprints": [
+          "47d95db82df463d4b2fe6ce399638b47336bbcba857d0269a303c24e76c3f45c",
+          "f0bf29eb1ce5a6d13f402ab0ef2dca476ec901f7cc3fcfef30377e426bcec808"
+        ]
+      }
     },
     {
       "eventId": "dol-0.5.10.12:town-streets-alleys-and-scavenging-encounters:street-follow",
@@ -177068,19 +177258,19 @@
         "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10208]"
       ],
       "blockers": [
-        "condition-inventory-pending",
-        "typed-remedy-review-pending",
-        "rollback-contract-pending",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
         "high-risk-manual-approval-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:town-streets-alleys-and-scavenging-encounters",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3C R2 native-link adapter",
+      "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
       "requirements": [
         {
           "id": "req-001",
@@ -177269,7 +177459,17 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10208]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3CIntegration": {
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false,
+        "confirmationRequired": true,
+        "sourceFingerprints": [
+          "1ac61036d982f4361d54f906e81e59c0886db6daaee902cc6facb061547e7d06",
+          "127d11d6e285bd9120a248d8b635ef9e59f858284937cd736cd7c807eafdee21"
+        ]
+      }
     },
     {
       "eventId": "dol-0.5.10.12:town-streets-alleys-and-scavenging-encounters:street-rainy-follow",
@@ -181141,19 +181341,19 @@
         "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14882]"
       ],
       "blockers": [
-        "condition-inventory-pending",
-        "typed-remedy-review-pending",
-        "rollback-contract-pending",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
         "high-risk-manual-approval-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-string-dispatch",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3C R2 native-link adapter",
+      "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
       "requirements": [
         {
           "id": "req-001",
@@ -181253,7 +181453,17 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14882]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3CIntegration": {
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false,
+        "confirmationRequired": true,
+        "sourceFingerprints": [
+          "bc080cb4b0a24480e0038bcd342923a853a5cd90e70171b1e4e88e57ba9d610f",
+          "2603e3d09fd0bd1c1272f6c5dcb58b5fd0172abee1b81a4825b23d53dcb36cfc"
+        ]
+      }
     },
     {
       "eventId": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines-intro",
@@ -190335,19 +190545,19 @@
         "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=204]"
       ],
       "blockers": [
-        "condition-inventory-pending",
-        "typed-remedy-review-pending",
-        "rollback-contract-pending",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
         "high-risk-manual-approval-pending"
       ],
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "evidenceQuality": "exact-host-static-link",
       "reviewNotes": "Player-visible root retained; numbered/choice/sex/finish/result continuations are merged into this node boundary.",
       "seriesKey": "dol-0.5.10.12:wolf-pack-hunts-and-attacks",
       "partitionStatus": "partitioned",
       "verified": false,
-      "owner": "Wave 3 adapter backlog",
-      "nextAction": "resolve typed condition, remedy, temporary-state, and rollback blockers before source adaptation",
+      "owner": "Wave 3C R2 native-link adapter",
+      "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
       "requirements": [
         {
           "id": "req-001",
@@ -190510,7 +190720,17 @@
           "sourceRef": "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=204]"
         }
       ],
-      "m5PlanStatus": "complete-with-explicit-blockers"
+      "m5PlanStatus": "complete-with-explicit-blockers",
+      "wave3CIntegration": {
+        "strategy": "unique-native-source-link",
+        "writes": 0,
+        "verified": false,
+        "confirmationRequired": true,
+        "sourceFingerprints": [
+          "fbf1824e576007f6b5ccf956729d62f1befe42a151221b1250e0108bec5f07f1",
+          "5e20889b8d0526899609f664c85f44ebdc665fbaba576da425623bb5f52e1f33"
+        ]
+      }
     },
     {
       "eventId": "dol-0.5.10.12:wren-underground-and-prison-route:moor-wren-meeting",

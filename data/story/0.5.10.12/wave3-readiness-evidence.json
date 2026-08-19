@@ -14,16 +14,16 @@
     "series": 99,
     "nodes": 453,
     "statuses": {
-      "candidate": 338,
+      "candidate": 316,
       "condition-planned": 0,
-      "source-adapted": 110,
+      "source-adapted": 132,
       "verified": 5
     }
   },
   "candidateRiskBuckets": {
     "R0": 0,
     "R1": 9,
-    "R2": 198,
+    "R2": 176,
     "R3": 131
   },
   "wave3BClassification": {
@@ -43,7 +43,7 @@
     "threeA": {"candidates": 114, "integrationReady": 105, "held": 9, "verified": 5},
     "threeC": {"candidates": 198, "contractWorkAdmitted": 24, "hardHold": 174},
     "threeD": {"candidates": 131, "contractWorkAdmitted": 0, "hardHold": 131},
-    "promotionEffect": "105 low-risk no-write native-link contracts are source-adapted; five R1 nodes are verified by the runtime matrix"
+    "promotionEffect": "105 low-risk no-write native-link contracts are source-adapted; 22 admitted R2 unique-link contracts are source-adapted and unverified; two ambiguous R2 links remain candidate; five R1 nodes are verified by the runtime matrix"
   },
   "wave3Sequence": [
     { "id": "3A", "risk": ["R0", "R1"], "nodes": 114, "policy": "adapt only with approved adapter families" },

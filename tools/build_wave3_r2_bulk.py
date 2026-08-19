@@ -98,7 +98,8 @@ def contract(node: dict[str, Any], decision: dict[str, Any]) -> dict[str, Any]:
 def build(worklist: dict[str, Any], admission: dict[str, Any]) -> dict[str, Any]:
     candidates = [
         node for node in worklist.get("nodes", [])
-        if node.get("adaptationStatus") == "candidate" and node.get("riskLevel") == "R2"
+        if node.get("riskLevel") == "R2"
+        and (node.get("adaptationStatus") == "candidate" or node.get("wave3CIntegration"))
     ]
     nodes = {node["eventId"]: node for node in candidates}
     decisions = {
@@ -146,7 +147,8 @@ def build(worklist: dict[str, Any], admission: dict[str, Any]) -> dict[str, Any]
 def validate(artifact: dict[str, Any], worklist: dict[str, Any]) -> None:
     candidates = {
         node["eventId"] for node in worklist.get("nodes", [])
-        if node.get("adaptationStatus") == "candidate" and node.get("riskLevel") == "R2"
+        if node.get("riskLevel") == "R2"
+        and (node.get("adaptationStatus") == "candidate" or node.get("wave3CIntegration"))
     }
     contracts = artifact["contracts"]
     held = artifact["held"]

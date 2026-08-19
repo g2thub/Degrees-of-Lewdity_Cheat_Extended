@@ -5,7 +5,7 @@
   "status": "policy-admission-complete",
   "scope": "candidate R2 and R3 nodes only",
   "sourceDigests": {
-    "worklist": "sha256:e00a882286130aaf825f03844774729ad2bf71dc3cb44034bcfa042ff37ae82f",
+    "worklist": "sha256:a0c0eca742253838ef18166f17841414d09e8e236cb15def5452269f16a19476",
     "adapterFamilyCompletion": "sha256:a738e58b472715780374bb514d5edbd8f18b4a82b94efdc1f8b307c0b4f17d96"
   },
   "policy": {
@@ -701,11 +701,10 @@
       "unknownFamilies": [],
       "hardHoldReasons": [],
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ],
       "constructionContract": "inventory conditions and typed remedies; implement atomic snapshot/rollback; prove combat, captivity, and overlay cleanup before source adaptation",
       "promotionAllowed": false
@@ -1000,11 +999,10 @@
       "unknownFamilies": [],
       "hardHoldReasons": [],
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ],
       "constructionContract": "inventory conditions and typed remedies; implement atomic snapshot/rollback; prove combat, captivity, and overlay cleanup before source adaptation",
       "promotionAllowed": false
@@ -1403,11 +1401,10 @@
       "unknownFamilies": [],
       "hardHoldReasons": [],
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ],
       "constructionContract": "inventory conditions and typed remedies; implement atomic snapshot/rollback; prove combat, captivity, and overlay cleanup before source adaptation",
       "promotionAllowed": false
@@ -1425,12 +1422,11 @@
       "unknownFamilies": [],
       "hardHoldReasons": [],
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "source-condition-inventory-incomplete",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required",
+        "source-condition-inventory-incomplete"
       ],
       "constructionContract": "inventory conditions and typed remedies; implement atomic snapshot/rollback; prove combat, captivity, and overlay cleanup before source adaptation",
       "promotionAllowed": false
@@ -1449,11 +1445,10 @@
       "unknownFamilies": [],
       "hardHoldReasons": [],
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ],
       "constructionContract": "inventory conditions and typed remedies; implement atomic snapshot/rollback; prove combat, captivity, and overlay cleanup before source adaptation",
       "promotionAllowed": false
@@ -1900,11 +1895,10 @@
       "unknownFamilies": [],
       "hardHoldReasons": [],
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ],
       "constructionContract": "inventory conditions and typed remedies; implement atomic snapshot/rollback; prove combat, captivity, and overlay cleanup before source adaptation",
       "promotionAllowed": false
@@ -1922,11 +1916,10 @@
       "unknownFamilies": [],
       "hardHoldReasons": [],
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ],
       "constructionContract": "inventory conditions and typed remedies; implement atomic snapshot/rollback; prove combat, captivity, and overlay cleanup before source adaptation",
       "promotionAllowed": false
@@ -2207,11 +2200,10 @@
       "unknownFamilies": [],
       "hardHoldReasons": [],
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ],
       "constructionContract": "inventory conditions and typed remedies; implement atomic snapshot/rollback; prove combat, captivity, and overlay cleanup before source adaptation",
       "promotionAllowed": false
@@ -2768,11 +2760,10 @@
       "unknownFamilies": [],
       "hardHoldReasons": [],
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ],
       "constructionContract": "inventory conditions and typed remedies; implement atomic snapshot/rollback; prove combat, captivity, and overlay cleanup before source adaptation",
       "promotionAllowed": false
@@ -2853,11 +2844,10 @@
       "unknownFamilies": [],
       "hardHoldReasons": [],
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ],
       "constructionContract": "inventory conditions and typed remedies; implement atomic snapshot/rollback; prove combat, captivity, and overlay cleanup before source adaptation",
       "promotionAllowed": false
@@ -3279,11 +3269,10 @@
       "unknownFamilies": [],
       "hardHoldReasons": [],
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ],
       "constructionContract": "inventory conditions and typed remedies; implement atomic snapshot/rollback; prove combat, captivity, and overlay cleanup before source adaptation",
       "promotionAllowed": false
@@ -3899,11 +3888,10 @@
       "unknownFamilies": [],
       "hardHoldReasons": [],
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ],
       "constructionContract": "inventory conditions and typed remedies; implement atomic snapshot/rollback; prove combat, captivity, and overlay cleanup before source adaptation",
       "promotionAllowed": false
@@ -3981,11 +3969,10 @@
       "unknownFamilies": [],
       "hardHoldReasons": [],
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ],
       "constructionContract": "inventory conditions and typed remedies; implement atomic snapshot/rollback; prove combat, captivity, and overlay cleanup before source adaptation",
       "promotionAllowed": false
@@ -4029,11 +4016,10 @@
       "unknownFamilies": [],
       "hardHoldReasons": [],
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ],
       "constructionContract": "inventory conditions and typed remedies; implement atomic snapshot/rollback; prove combat, captivity, and overlay cleanup before source adaptation",
       "promotionAllowed": false
@@ -4289,11 +4275,10 @@
       "unknownFamilies": [],
       "hardHoldReasons": [],
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ],
       "constructionContract": "inventory conditions and typed remedies; implement atomic snapshot/rollback; prove combat, captivity, and overlay cleanup before source adaptation",
       "promotionAllowed": false
@@ -4341,12 +4326,11 @@
       "unknownFamilies": [],
       "hardHoldReasons": [],
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "source-condition-inventory-incomplete",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required",
+        "source-condition-inventory-incomplete"
       ],
       "constructionContract": "inventory conditions and typed remedies; implement atomic snapshot/rollback; prove combat, captivity, and overlay cleanup before source adaptation",
       "promotionAllowed": false
@@ -5388,11 +5372,10 @@
       "unknownFamilies": [],
       "hardHoldReasons": [],
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ],
       "constructionContract": "inventory conditions and typed remedies; implement atomic snapshot/rollback; prove combat, captivity, and overlay cleanup before source adaptation",
       "promotionAllowed": false
@@ -5410,11 +5393,10 @@
       "unknownFamilies": [],
       "hardHoldReasons": [],
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ],
       "constructionContract": "inventory conditions and typed remedies; implement atomic snapshot/rollback; prove combat, captivity, and overlay cleanup before source adaptation",
       "promotionAllowed": false
@@ -5431,11 +5413,10 @@
       "unknownFamilies": [],
       "hardHoldReasons": [],
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ],
       "constructionContract": "inventory conditions and typed remedies; implement atomic snapshot/rollback; prove combat, captivity, and overlay cleanup before source adaptation",
       "promotionAllowed": false
@@ -5453,11 +5434,10 @@
       "unknownFamilies": [],
       "hardHoldReasons": [],
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ],
       "constructionContract": "inventory conditions and typed remedies; implement atomic snapshot/rollback; prove combat, captivity, and overlay cleanup before source adaptation",
       "promotionAllowed": false
@@ -5508,11 +5488,10 @@
       "unknownFamilies": [],
       "hardHoldReasons": [],
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ],
       "constructionContract": "inventory conditions and typed remedies; implement atomic snapshot/rollback; prove combat, captivity, and overlay cleanup before source adaptation",
       "promotionAllowed": false
@@ -5896,11 +5875,10 @@
       "unknownFamilies": [],
       "hardHoldReasons": [],
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ],
       "constructionContract": "inventory conditions and typed remedies; implement atomic snapshot/rollback; prove combat, captivity, and overlay cleanup before source adaptation",
       "promotionAllowed": false

@@ -6,6 +6,7 @@
 - Story Launcher MVP：正式启用 Dancing Lesson、Heel Lesson、Yoga Classes Change Room、Soup Kitchen Maths、Stall Rent 五个已验证 R1 节点。
 - 新增机器可读的 `story-launcher-mvp-5` release profile，统一约束正式 catalog、worklist、manifest 和发布测试的五节点范围。
 - 新增统一 `CEStoryNativeLinkRegistry`：105 个低风险零写入合同共用一个声明式适配器，不再按节点编写重复 JS；支持严格结构化链接证据和源码指纹对两种模式。
+- Wave 3C：24 个已准入 R2 节点接入确认门控的零写入 native-link 适配器；22 个唯一链接升为 `source-adapted`（仍未 verified），2 个歧义链接 fail-closed。
 
 ## Changed
 - Story Runtime 默认采用 `history-first`：进入目标剧情后由 DoL Back/Debug Back 回退，CE 负责清理 pending、watchdog 和生命周期 hook，并保留导航失败前的最小补偿。

@@ -1,0 +1,3301 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "0.5.10.12",
+  "wave": "G3-Wave3C",
+  "status": "r2-unique-link-contracts-ready",
+  "policy": {
+    "e2e": "cancelled-by-product-decision",
+    "promotion": "source-adapted only; verified remains false",
+    "confirmation": "R2 launch requires accepted === true",
+    "writes": "adapter writes stay empty"
+  },
+  "summary": {
+    "admitted": 24,
+    "integrationReady": 22,
+    "held": 2,
+    "verified": 0
+  },
+  "contracts": [
+    {
+      "eventId": "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-button-press",
+      "riskLevel": "R2",
+      "entryPassage": "Asylum Button Refuse",
+      "storyStart": "Asylum Button Press",
+      "sourceFingerprints": [
+        "700620c87a3102a88a586a02328853f3d9ad284932a18f216cf9d77656d9451d",
+        "414c8e8a35552a7fd3fbe8af3a7ab5861d7e315f2d972456f8be9fcb16f53172"
+      ],
+      "nativeLink": {
+        "observed": false,
+        "count": 2,
+        "sourcePid": "490",
+        "targetPid": "489",
+        "sourceSha256": "700620c87a3102a88a586a02328853f3d9ad284932a18f216cf9d77656d9451d",
+        "targetSha256": "414c8e8a35552a7fd3fbe8af3a7ab5861d7e315f2d972456f8be9fcb16f53172",
+        "label": null
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-001",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$phase is 0",
+            "predicateSha256": "07b475aa59d60eeec663507b17463d518c065d8f7f7b9d90a122e6910d2265ff",
+            "variables": [
+              "$phase"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=490]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-002",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$phase is 0",
+            "predicateSha256": "07b475aa59d60eeec663507b17463d518c065d8f7f7b9d90a122e6910d2265ff",
+            "variables": [
+              "$phase"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=489]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-003",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$NPCList[1].penis isnot \"none\"",
+            "predicateSha256": "790214580f8dc0ee2a9f8dbc9f257902e123b17c07c6b2845ad77df496699b52",
+            "variables": [
+              "$NPCList[1]"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=489]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-004",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$phase is 1",
+            "predicateSha256": "2ed33070baf226488403be3aaa822e63b727bba88484d0434d5fb2bddec7673d",
+            "variables": [
+              "$phase"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=489]"
+            ],
+            "status": "evidenced-unapproved"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "held",
+        "verified": false,
+        "sourceAdaptedRecommended": false
+      },
+      "retainedBlockers": [
+        "native-link-ambiguous",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ],
+      "eligibility": "held",
+      "title": "Asylum Button Press",
+      "seriesKey": "dol-0.5.10.12:asylum-and-asylum-cell-route"
+    },
+    {
+      "eventId": "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-intro",
+      "riskLevel": "R2",
+      "entryPassage": "Hospital Bed Examination",
+      "storyStart": "Asylum Intro",
+      "sourceFingerprints": [
+        "7850cf595b04095d5fa7d327f131e0c402f3f21b80c79db2aa6fc2e349176582",
+        "6710890ebb0422c2ce86267a6d661c0db058c06605a1e422581d94bb7e6e141b"
+      ],
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "sourcePid": "6569",
+        "targetPid": "555",
+        "sourceSha256": "7850cf595b04095d5fa7d327f131e0c402f3f21b80c79db2aa6fc2e349176582",
+        "targetSha256": "6710890ebb0422c2ce86267a6d661c0db058c06605a1e422581d94bb7e6e141b",
+        "label": "Next|Asylum Intro"
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-001",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "pcAreArmsBound(\"both\")",
+            "predicateSha256": "b894ceb163f1880f5e97b3df27d02efd97dc8ed67d75fd3e9a448627ce7de1d6",
+            "variables": [],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6569]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-002",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$worn.face.type.includes(\"gag\") or $worn.face.type.includes(\"blindfold\")",
+            "predicateSha256": "97df9fd9fcc89293b14c7540f13ffeb2ffa64ce3f186d987981e71fab2e2053b",
+            "variables": [
+              "$worn.face.type.includes"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6569]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-003",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$exposed gte 1",
+            "predicateSha256": "ea3ce98665a63322a1d8be7ee49023126fe7f2f16aef7a6ab8b4ea2c1dd85054",
+            "variables": [
+              "$exposed"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6569]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-004",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "!$worn.upper.type.includes(\"naked\") and !$worn.under_upper.type.includes(\"naked\")",
+            "predicateSha256": "5ba8b495a192c785daeaa64c3dc0bb8699090f25fc4fa26d01b04d50a7eb80a1",
+            "variables": [
+              "$worn.under_upper.type.includes",
+              "$worn.upper.type.includes"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6569]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-005",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$player.sex is \"m\" and $backgroundTraits.includes(\"crossdresser\")",
+            "predicateSha256": "aacfb7e9a69e490cb08140314014b78cf50130b51aa1b3e8083a6ff88dad2574",
+            "variables": [
+              "$backgroundTraits.includes",
+              "$player.sex"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6569]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-006",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$player.sex is \"f\" and $backgroundTraits.includes(\"crossdresser\")",
+            "predicateSha256": "1ad5a72b1740885afe55e2a743e1d515e747e6b6821199796928bd6709fee8dd",
+            "variables": [
+              "$backgroundTraits.includes",
+              "$player.sex"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6569]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-007",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$clothingselector is \"m\"",
+            "predicateSha256": "b59844a6cf002dd47ae9a5392c000724213c20fff899db867214716931476a6e",
+            "variables": [
+              "$clothingselector"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6569]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-008",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$passoutReason",
+            "predicateSha256": "6e482674705a912f2172d2c9c12725dd5714bb8e338834c49687be7bae05d602",
+            "variables": [
+              "$passoutReason"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6569]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-009",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "Weather.dayState is \"night\"",
+            "predicateSha256": "860ed245c7e2f83e92036ffa31b3813102c5ebd2d67367325a2c455bc658a5f4",
+            "variables": [],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6569]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-010",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$renttime lte 0",
+            "predicateSha256": "e1bf4ae27527f021a4efdb71e80d0d19503393a0ddbd9097036ea14d91ddf483",
+            "variables": [
+              "$renttime"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6569]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-011",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "crimeSumCurrent() gte 1000",
+            "predicateSha256": "65ccdbe77a2608d87677a9e7e5a717eeb45f3a31bbf59c6d7928d856832ede81",
+            "variables": [],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6569]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-012",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$baileyhospital lte 2",
+            "predicateSha256": "7fa2828b09ef0bbd3175fb10c2fbd5eaeb52749710bac0e032532de555ced4cc",
+            "variables": [
+              "$baileyhospital"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6569]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-013",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$trauma lte ($traumamax / 10) * 2",
+            "predicateSha256": "ea1e2d78268aa9048cc88ebb5704e2a14bdd4f0e42022978ad9559ddd05682ae",
+            "variables": [
+              "$trauma",
+              "$traumamax"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6569]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-014",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$trauma lt ($traumamax / 10) * 9",
+            "predicateSha256": "d2f1d3bba3b51af2d2de0812e957cb1b563c364816d4daa545b5311c103fdda4",
+            "variables": [
+              "$trauma",
+              "$traumamax"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6569]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-015",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "!$harper_appointments.enabled",
+            "predicateSha256": "16d51f1399f280e1755f9680d831c24fef55c6fd4fe91ecb811eec8f33f6a1c7",
+            "variables": [
+              "$harper_appointments.enabled"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6569]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-016",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$gamemode is \"hard\"",
+            "predicateSha256": "d7e0daff4aee7712d4bfcbd3cef5c0b9a04b5e0186ab23ca5b3e28d7ef32590c",
+            "variables": [
+              "$gamemode"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=555]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-017",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$asylumescaped is 1",
+            "predicateSha256": "7f03e357f69970613414a46247cb21a3122689b649853ad5b3c3edf84786beee",
+            "variables": [
+              "$asylumescaped"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=555]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-018",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$asylumintro is 1",
+            "predicateSha256": "f8e93e206671300049ddbd321224422680e745a88530b5ce87bbc48f45c2680c",
+            "variables": [
+              "$asylumintro"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=555]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-019",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$asylumstate is \"sleep\"",
+            "predicateSha256": "1db06f5f1fcaac3e6c98070dee9ed2ff9753592e73f06eb983a8c4a4a319614f",
+            "variables": [
+              "$asylumstate"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=555]"
+            ],
+            "status": "evidenced-unapproved"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "verified": false,
+        "sourceAdaptedRecommended": true
+      },
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
+        "high-risk-manual-approval-pending"
+      ],
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "title": "Asylum Intro",
+      "seriesKey": "dol-0.5.10.12:asylum-and-asylum-cell-route"
+    },
+    {
+      "eventId": "dol-0.5.10.12:bird-tower-and-bird-events:bird-capture",
+      "riskLevel": "R2",
+      "entryPassage": "Moor Bird Emerge",
+      "storyStart": "Bird Capture",
+      "sourceFingerprints": [
+        "10adc1465800a4c703a5392ab79522fa4c0e551e85c80c3d48814d8e680bee46",
+        "302bfabfe4716e13c8c7b9462b1a680e5c447c5201f5a48f59c43ceaac97199d"
+      ],
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "sourcePid": "4272",
+        "targetPid": "2517",
+        "sourceSha256": "10adc1465800a4c703a5392ab79522fa4c0e551e85c80c3d48814d8e680bee46",
+        "targetSha256": "302bfabfe4716e13c8c7b9462b1a680e5c447c5201f5a48f59c43ceaac97199d",
+        "label": "Next|Bird Capture"
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-001",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$harpy gte 6",
+            "predicateSha256": "4829447478e59842d35e8b1d944cb2d26a71ceb36f35bde86e0b30b6555a4347",
+            "variables": [
+              "$harpy"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2517]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-002",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$birdescaped gte 1",
+            "predicateSha256": "3bfc55826a49f53b978e53aeb50d14af30af032ae158adc96dd471486c65dd5b",
+            "variables": [
+              "$birdescaped"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2517]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-003",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$monster is 1",
+            "predicateSha256": "be7fb324cde3e0aa0a64b16aa6229ae0916e4261f803f38972b6a957f9fd9f97",
+            "variables": [
+              "$monster"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2517]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-004",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "understandsBirdBehaviour()",
+            "predicateSha256": "ed1f34e6a7ea7853d629943b1d23f643fc0c9225d896067c6a4cd8451827b221",
+            "variables": [],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2517]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-005",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "C.npc[\"Great Hawk\"].love gte 60",
+            "predicateSha256": "1faec140bf28d4e60ee19126ee008ff5780aad6551b0e8a540c5b8b207581844",
+            "variables": [],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2517]"
+            ],
+            "status": "evidenced-unapproved"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "verified": false,
+        "sourceAdaptedRecommended": true
+      },
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
+        "high-risk-manual-approval-pending"
+      ],
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "title": "Bird Capture",
+      "seriesKey": "dol-0.5.10.12:bird-tower-and-bird-events"
+    },
+    {
+      "eventId": "dol-0.5.10.12:estate-and-manor-events:estate-cards-intro",
+      "riskLevel": "R2",
+      "entryPassage": "Estate Cards Enter",
+      "storyStart": "Estate Cards Intro",
+      "sourceFingerprints": [
+        "c97c5b8c9640709187c39b395fc1e8145a1a942d5192705729f09cff65b40602",
+        "27558ea4d581a6fed620a66fc24a6824c0a08d597ac1dd12a4343a1220f94698"
+      ],
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "sourcePid": "2716",
+        "targetPid": "2714",
+        "sourceSha256": "c97c5b8c9640709187c39b395fc1e8145a1a942d5192705729f09cff65b40602",
+        "targetSha256": "27558ea4d581a6fed620a66fc24a6824c0a08d597ac1dd12a4343a1220f94698",
+        "label": "Next|Estate Cards Intro"
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-001",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$wren_intro is undefined",
+            "predicateSha256": "26008f25fbb3b007d8018e12e6adf13835bc2d2e421c77d7c1946a14ee7ea82c",
+            "variables": [
+              "$wren_intro"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-002",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$pronoun is \"m\"",
+            "predicateSha256": "867136ef1c966b0b4109e2e90bbcca552de4f50f4800f10de8c98ec1125d8a6e",
+            "variables": [
+              "$pronoun"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-003",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$wrenSeenLast is \"pregnancy\"",
+            "predicateSha256": "310c1ef78f5f63518c9af3931fe14d04fd6b3de92a9ddc275866f547bde5a480",
+            "variables": [
+              "$wrenSeenLast"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-004",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$wrenSeenLast is \"catsuit\"",
+            "predicateSha256": "c0ba356bbc521a164206157189dafbb97a85bfd6cbe4953782e8404006f3db16",
+            "variables": [
+              "$wrenSeenLast"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-005",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$wrenSeenLast is \"prison\"",
+            "predicateSha256": "63bc9ba58da4c85b577513fb5edbd5d2f098035518927c3c2478a60418216ca8",
+            "variables": [
+              "$wrenSeenLast"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-006",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$farm_stage lte 4 or $farm_stage is undefined",
+            "predicateSha256": "5e7e449c0049eab75fbc232824fe50c79920b74c9684277af3871706f4954c52",
+            "variables": [
+              "$farm_stage"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-007",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$wrenHeistMissed is true or ($wrenHeist is true and $wrenHeistDance.attended isnot true and Time.hour gte 21)",
+            "predicateSha256": "8182cb6afc0595c5881e6041e0326874948c72ef3490c34453ad310a1cd676ee",
+            "variables": [
+              "$wrenHeist",
+              "$wrenHeistDance.attended",
+              "$wrenHeistMissed",
+              "Time.hour"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-008",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$wrenSeenLast is \"letter\"",
+            "predicateSha256": "af3f201167ad5b38f5015359f3490ca4d74b36172c8398d3f8cccc08100e89ea",
+            "variables": [
+              "$wrenSeenLast"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-009",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$farm_stage gte 5",
+            "predicateSha256": "b494118db8401ff25b1aa1f85003257cf5d33246e2b4df0f70c5cfb07d9c15ab",
+            "variables": [
+              "$farm_stage"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-010",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$wrenSeenLast is \"winter\"",
+            "predicateSha256": "a3c34a8fbe38592bafa81630d8d1c3b0e64e6aa5c504a6879a573f51abc6422a",
+            "variables": [
+              "$wrenSeenLast"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-011",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "playerBellyVisible()",
+            "predicateSha256": "207221da600f08e26f1a20f9ebd88a86899ae13b60ee4359ffc6ff7c8f2889f6",
+            "variables": [],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-012",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$wrenSeenLast is \"heist\"",
+            "predicateSha256": "99f73fbb3b68063116bc73eafb1bc7b90be3d70ff24e59118b0fd5e9fa3de08c",
+            "variables": [
+              "$wrenSeenLast"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-013",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$wrenHeistCricketBall is true",
+            "predicateSha256": "66e6209bfe1f631fe15294a17cc5da6e5dd40ba4d4268d0ba08744475acc4e87",
+            "variables": [
+              "$wrenHeistCricketBall"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-014",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$estate_cards_end is \"naked\"",
+            "predicateSha256": "b34d7bfd9492a62c77c7ace0add871a9b6e45a77c6bd3c01fe4c5835ac4c332f",
+            "variables": [
+              "$estate_cards_end"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-015",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$estate_cards_end is \"left_early\"",
+            "predicateSha256": "1bf710c629a8b079f757d39b130ff5acd97ca0590ded874b72783d641b53b8f1",
+            "variables": [
+              "$estate_cards_end"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-016",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$estate_cards_end is \"wren_finished_early\"",
+            "predicateSha256": "72110247e585333dae8ed468bc4b623505bd6ef8aaca9ef59610ad1ee8bcf644",
+            "variables": [
+              "$estate_cards_end"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-017",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$estate_cards_end is \"chaos\"",
+            "predicateSha256": "aeb4abc28c2c2da6c0879e0e9d9f415a8238f2953e6edfa504d200b64172c391",
+            "variables": [
+              "$estate_cards_end"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-018",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$estate_cards_end is \"run\"",
+            "predicateSha256": "3c97dca409b7bffc738b5158dfd34fc8dc8fa3443b2b281faa0ce542be3a8fbd",
+            "variables": [
+              "$estate_cards_end"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-019",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$estate_cards_end is \"sex\"",
+            "predicateSha256": "310212ffe4b21ccffc5accb746a1b1cad697cece6969648e2083063cfe7b1bf3",
+            "variables": [
+              "$estate_cards_end"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-020",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$estate_cards_end is \"sex_safe\"",
+            "predicateSha256": "b736ceffd7b0b58431205465595b84c65b9a090200f79be5b0837a1bd5a67797",
+            "variables": [
+              "$estate_cards_end"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-021",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$estate_cards_end is \"oral\" or $estate_cards_end is \"pc_won_and_oral\"",
+            "predicateSha256": "2d69cbd37868b2f233e14fbcbbb4560741752b8b7973c626caaf757983becb24",
+            "variables": [
+              "$estate_cards_end"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-022",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$estate_cards_end is \"cheat_run\"",
+            "predicateSha256": "fce921638e78adebdbd7c751b23f65c33eb7bf38be8467b19183f6350fb9b6ac",
+            "variables": [
+              "$estate_cards_end"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-023",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$estate_cards_end is \"cheat_moor\"",
+            "predicateSha256": "c3c5f068f6284d014033de5eb0196dac927a6bf892787d1fb6aac140717185d9",
+            "variables": [
+              "$estate_cards_end"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-024",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$estate_cards_end is \"pc_won\"",
+            "predicateSha256": "9243b9488afaa2c351cea28023e689416c270c09b6e500b9f0d64c62d8b9ccf6",
+            "variables": [
+              "$estate_cards_end"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-025",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$estate_cards_end is \"cheat_remy\"",
+            "predicateSha256": "ce8eec5c560295c524ff839b1ae898dd217921050074cbcacbd88c75ac583b42",
+            "variables": [
+              "$estate_cards_end"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-026",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "C.npc.Wren.love gte 20",
+            "predicateSha256": "024f14955cb5b5d968bb5682f7790fb86afe6725d462fbb787e73d7cc327dbec",
+            "variables": [
+              "C.npc.Wren.love"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2714]"
+            ],
+            "status": "evidenced-unapproved"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "verified": false,
+        "sourceAdaptedRecommended": true
+      },
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
+        "high-risk-manual-approval-pending"
+      ],
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "title": "Estate Cards Intro",
+      "seriesKey": "dol-0.5.10.12:estate-and-manor-events"
+    },
+    {
+      "eventId": "dol-0.5.10.12:estate-and-manor-events:estate-manor-approach",
+      "riskLevel": "R2",
+      "entryPassage": "Estate Manor",
+      "storyStart": "Estate Manor Approach",
+      "sourceFingerprints": [
+        "cf45a2a6ed9fb50b278b482af9156c5e16eff8a19066ee8044ca97c8de61052d",
+        "a60df33905808ce1e637286fd109d8c4d8c3259769f1f9564d86597ca01470de"
+      ],
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "sourcePid": "2797",
+        "targetPid": "2798",
+        "sourceSha256": "cf45a2a6ed9fb50b278b482af9156c5e16eff8a19066ee8044ca97c8de61052d",
+        "targetSha256": "a60df33905808ce1e637286fd109d8c4d8c3259769f1f9564d86597ca01470de",
+        "label": "Approach the guards|Estate Manor Approach"
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-runtime-context",
+            "kind": "runtime-context",
+            "macro": null,
+            "predicate": null,
+            "predicateSha256": null,
+            "variables": [],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2797]",
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2798]"
+            ],
+            "status": "blocked-no-explicit-predicate-in-reviewed-passages"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "verified": false,
+        "sourceAdaptedRecommended": true
+      },
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
+        "high-risk-manual-approval-pending"
+      ],
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "title": "Estate Manor Approach",
+      "seriesKey": "dol-0.5.10.12:estate-and-manor-events"
+    },
+    {
+      "eventId": "dol-0.5.10.12:estate-and-manor-events:estate-stone-approach",
+      "riskLevel": "R2",
+      "entryPassage": "Estate",
+      "storyStart": "Estate Stone Approach",
+      "sourceFingerprints": [
+        "badecfe230174341f111464f15099fa29d0a9c470f07a9f691687b7c2f397a3b",
+        "498a156a03d5b0c02dd0056b73d760234dccff042bd46571a8d5906676d6886f"
+      ],
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "sourcePid": "2763",
+        "targetPid": "2764",
+        "sourceSha256": "badecfe230174341f111464f15099fa29d0a9c470f07a9f691687b7c2f397a3b",
+        "targetSha256": "498a156a03d5b0c02dd0056b73d760234dccff042bd46571a8d5906676d6886f",
+        "label": "Approach the stone building (0:02)|Estate Stone Approach"
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-001",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$estate.chaos gte 100",
+            "predicateSha256": "d5808f32cd3d9a1d043b57e0910211b603ebd50b0d04daf52e3acbb1dd06e117",
+            "variables": [
+              "$estate.chaos"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2763]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-002",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$estate.cards.cattle is 1",
+            "predicateSha256": "71f56e3ea9520edec8811e649bf1b3dbae0f09da8d2b062c8c5b2f44573fc958",
+            "variables": [
+              "$estate.cards.cattle"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2763]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-003",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$estate.chaos gte 80",
+            "predicateSha256": "24eaea164549a9d42be60250e483ade0282983ab120333eb244cc5b6be43fe1e",
+            "variables": [
+              "$estate.chaos"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2763]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-004",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$estate.chaos gte 60",
+            "predicateSha256": "d3e35199a61334903be67ed945c0421b5f983fe8b72fadd4690faf42b5e73998",
+            "variables": [
+              "$estate.chaos"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2763]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-005",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$estate.chaos gte 40",
+            "predicateSha256": "39c96fd9bba08c4d44fef63e35aea3b37e9f4ffad020d135edc5a489d17418d6",
+            "variables": [
+              "$estate.chaos"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2763]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-006",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$estate.chaos gte 20",
+            "predicateSha256": "a0649685d97638850184c46be864d2c6eb38064bb6fa89dbb7522bc4427c7ddf",
+            "variables": [
+              "$estate.chaos"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2763]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-007",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$estate.cards.fire is 1",
+            "predicateSha256": "663930f2eab72e33c5f0382599f89822e772538ac28b2ada4c94723cf0787f32",
+            "variables": [
+              "$estate.cards.fire"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2763]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-008",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$estate.cards_done isnot true",
+            "predicateSha256": "1c6d6e9ef5a5488c42d72927cca6e2942bba5e01c491189317eb96b134fff334",
+            "variables": [
+              "$estate.cards_done"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2763]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-009",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$estate.entrance is \"gate\"",
+            "predicateSha256": "28e816a5e3a62076b7854c514ce3b65e502734d9cde938b7a0ed01f2b416dcda",
+            "variables": [
+              "$estate.entrance"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2763]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-010",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$estate.chaos gte 100",
+            "predicateSha256": "d5808f32cd3d9a1d043b57e0910211b603ebd50b0d04daf52e3acbb1dd06e117",
+            "variables": [
+              "$estate.chaos"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2764]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-011",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$estate.chaos lt 80",
+            "predicateSha256": "829ebbf62067ffaf098a3dbd3842a49cdd3bc66c5af529965bbfad44ab7b9aae",
+            "variables": [
+              "$estate.chaos"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2764]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-012",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$estate.chaos lt 60",
+            "predicateSha256": "420bbc44c142eb5438e9947927535a91f1c9845d1b6620b0591f2c9475f7958b",
+            "variables": [
+              "$estate.chaos"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2764]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-013",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$estate.chaos lt 40",
+            "predicateSha256": "20ee1acdf2c663077aebac2305601348506fa05f26d72767fa25e78e314c1c94",
+            "variables": [
+              "$estate.chaos"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2764]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-014",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$estate.chaos lt 20",
+            "predicateSha256": "04a37f08bd84e4bc079d7efff5583842d6d5dc6eacd667e0efa9d2c095854e85",
+            "variables": [
+              "$estate.chaos"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2764]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-015",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$estate.chaos gte 80",
+            "predicateSha256": "24eaea164549a9d42be60250e483ade0282983ab120333eb244cc5b6be43fe1e",
+            "variables": [
+              "$estate.chaos"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2764]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-016",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$estate.chaos gte 60",
+            "predicateSha256": "d3e35199a61334903be67ed945c0421b5f983fe8b72fadd4690faf42b5e73998",
+            "variables": [
+              "$estate.chaos"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2764]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-017",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$estate.chaos gte 40",
+            "predicateSha256": "39c96fd9bba08c4d44fef63e35aea3b37e9f4ffad020d135edc5a489d17418d6",
+            "variables": [
+              "$estate.chaos"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2764]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-018",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$estate.chaos gte 20",
+            "predicateSha256": "a0649685d97638850184c46be864d2c6eb38064bb6fa89dbb7522bc4427c7ddf",
+            "variables": [
+              "$estate.chaos"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=2764]"
+            ],
+            "status": "evidenced-unapproved"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "verified": false,
+        "sourceAdaptedRecommended": true
+      },
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
+        "high-risk-manual-approval-pending"
+      ],
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "title": "Estate Stone Approach",
+      "seriesKey": "dol-0.5.10.12:estate-and-manor-events"
+    },
+    {
+      "eventId": "dol-0.5.10.12:forest-exploration-and-random-encounters:forest-pitcher",
+      "riskLevel": "R2",
+      "entryPassage": "Forest Pitcher Give In",
+      "storyStart": "Forest Pitcher",
+      "sourceFingerprints": [
+        "cfaf8f26cd96bb1cbac6b8fbd7ab9430845e926b3b0e0c380c3b4883999b8c79",
+        "f0ecacbc80385b6175e4b27fb1acdd97b060179e382ec1f26a0242e12deaa6e8"
+      ],
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "sourcePid": "1115",
+        "targetPid": "1118",
+        "sourceSha256": "cfaf8f26cd96bb1cbac6b8fbd7ab9430845e926b3b0e0c380c3b4883999b8c79",
+        "targetSha256": "f0ecacbc80385b6175e4b27fb1acdd97b060179e382ec1f26a0242e12deaa6e8",
+        "label": "Next|Forest Pitcher"
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-001",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$worn.handheld.name isnot \"naked\"",
+            "predicateSha256": "f228761f8688dcbae8617ccd975d35a3638a786717e94d961e87e8f2d555de0f",
+            "variables": [
+              "$worn.handheld.name"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1118]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-002",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$slimeObey isnot true",
+            "predicateSha256": "8e59bd1003418af3117664044061ba48f172acf4a1fad850c7ded4c2ee1b0549",
+            "variables": [
+              "$slimeObey"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1118]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-003",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$parasite.left_ear.name isnot \"slime\" and $parasite.right_ear.name isnot \"slime\"",
+            "predicateSha256": "39606f48c8cc5d45d191ff4bec5fd29c80764590f4de93105010f02cc91ac75c",
+            "variables": [
+              "$parasite.left_ear.name",
+              "$parasite.right_ear.name"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1118]"
+            ],
+            "status": "evidenced-unapproved"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "verified": false,
+        "sourceAdaptedRecommended": true
+      },
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
+        "high-risk-manual-approval-pending"
+      ],
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "title": "Forest Pitcher",
+      "seriesKey": "dol-0.5.10.12:forest-exploration-and-random-encounters"
+    },
+    {
+      "eventId": "dol-0.5.10.12:forest-exploration-and-random-encounters:forest-wasps",
+      "riskLevel": "R2",
+      "entryPassage": "Forest Wasps Strip",
+      "storyStart": "Forest Wasps",
+      "sourceFingerprints": [
+        "78045687e4d847d2ca9e01b51a38eac129b9e89f3864fd12493ac92830e9bebf",
+        "4bc6bff25fccbcca5875036d1bb4059be54bde2161680db9c67e50fbfd82400a"
+      ],
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "sourcePid": "1126",
+        "targetPid": "1127",
+        "sourceSha256": "78045687e4d847d2ca9e01b51a38eac129b9e89f3864fd12493ac92830e9bebf",
+        "targetSha256": "4bc6bff25fccbcca5875036d1bb4059be54bde2161680db9c67e50fbfd82400a",
+        "label": "Next|Forest Wasps"
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-001",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$settings.analEnabled",
+            "predicateSha256": "495cb74ae6190d51c1cc6da9fefc2e5b706309ae38c5d68ee8ba8c5f0a0b5ced",
+            "variables": [
+              "$settings.analEnabled"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1126]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-002",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$struggle_start is 1",
+            "predicateSha256": "e6815d2b0bff6f22e83c1335be578de8cfc94c5d977807e256a50c4c041d4c36",
+            "variables": [
+              "$struggle_start"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1127]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-003",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$settings.analEnabled",
+            "predicateSha256": "495cb74ae6190d51c1cc6da9fefc2e5b706309ae38c5d68ee8ba8c5f0a0b5ced",
+            "variables": [
+              "$settings.analEnabled"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1127]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-004",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$struggle_start is 2",
+            "predicateSha256": "e0ae62ceb2667ea2c61e9d2225a0774c9109708f26e14cd1c793b0961aa1698d",
+            "variables": [
+              "$struggle_start"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1127]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-005",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$struggle.done gte $struggle.number",
+            "predicateSha256": "bb59cf9c0195f0172911f48b9ada5a58ba6a84cedcb454ecd227d498b70fec0d",
+            "variables": [
+              "$struggle.done",
+              "$struggle.number"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=1127]"
+            ],
+            "status": "evidenced-unapproved"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "verified": false,
+        "sourceAdaptedRecommended": true
+      },
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
+        "high-risk-manual-approval-pending"
+      ],
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "title": "Forest Wasps",
+      "seriesKey": "dol-0.5.10.12:forest-exploration-and-random-encounters"
+    },
+    {
+      "eventId": "dol-0.5.10.12:island-animal-plant-and-hunting-encounters:island-beach",
+      "riskLevel": "R2",
+      "entryPassage": "Pirate Passout Wake",
+      "storyStart": "Island Beach",
+      "sourceFingerprints": [
+        "cb2677daca26b03e43d4a34373e1e48b6593beb684f85be8866d9f52c0eb84c7",
+        "c4ed677ebc08b517cd00109b6db0120038709eb98902ba04042fc7b8e37e28c5"
+      ],
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "sourcePid": "7836",
+        "targetPid": "6705",
+        "sourceSha256": "cb2677daca26b03e43d4a34373e1e48b6593beb684f85be8866d9f52c0eb84c7",
+        "targetSha256": "c4ed677ebc08b517cd00109b6db0120038709eb98902ba04042fc7b8e37e28c5",
+        "label": "Next|Island Beach"
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-001",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$settings.tentaclesEnabled and ($hallucinations gte 2 or $world_corruption_soft gte 50)",
+            "predicateSha256": "6d87a2e1760c36ba79f99f7a69007952dcd642ea8fee758dad309beae48f537b",
+            "variables": [
+              "$hallucinations",
+              "$settings.tentaclesEnabled",
+              "$world_corruption_soft"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6705]"
+            ],
+            "status": "evidenced-unapproved"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "verified": false,
+        "sourceAdaptedRecommended": true
+      },
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
+        "high-risk-manual-approval-pending"
+      ],
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "title": "Island Beach",
+      "seriesKey": "dol-0.5.10.12:island-animal-plant-and-hunting-encounters"
+    },
+    {
+      "eventId": "dol-0.5.10.12:island-survival-hunger-sleep-and-defeat:island-defeat",
+      "riskLevel": "R2",
+      "entryPassage": "Island Passout",
+      "storyStart": "Island Defeat",
+      "sourceFingerprints": [
+        "89cc6484d4bfa5d6932a1541decd4e57c29edba5bb533bb1f4ee582c7be0560d",
+        "fa45c773064d675595fb01038e71804a107e2acb7b36f15753ee8905617ec182"
+      ],
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "sourcePid": "6774",
+        "targetPid": "6739",
+        "sourceSha256": "89cc6484d4bfa5d6932a1541decd4e57c29edba5bb533bb1f4ee582c7be0560d",
+        "targetSha256": "fa45c773064d675595fb01038e71804a107e2acb7b36f15753ee8905617ec182",
+        "label": "Next|Island Defeat"
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-001",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$enemyno is 6",
+            "predicateSha256": "d7dbd27c831409da841ed962020b19c5a297e64d73910f3acefb6562b8165401",
+            "variables": [
+              "$enemyno"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6739]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-002",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$enemyno is 5",
+            "predicateSha256": "641c3f0a76eb1bd1875903396846d9d2446404d8253d9510665bae98e027bfed",
+            "variables": [
+              "$enemyno"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6739]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-003",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$enemyno is 4",
+            "predicateSha256": "8a47d5911d77dee8c4ac88bdcf5b1c1d84acda1342073065300cc1f27aa8ed45",
+            "variables": [
+              "$enemyno"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6739]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-004",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$enemyno is 3",
+            "predicateSha256": "7b5f7f87b6e140435b0cc5f73c48633cfa490525d889b7b65305b3ce0791be1c",
+            "variables": [
+              "$enemyno"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6739]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-005",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$worn.upper.name isnot \"naked\" or $worn.under_upper.name isnot \"naked\" or $worn.lower.name isnot \"naked\" or $worn.under_lower.name isnot \"naked\"",
+            "predicateSha256": "7a70b12a212daf97257170afdacfdca837472caee949ee695765d7fe51bf0b6d",
+            "variables": [
+              "$worn.lower.name",
+              "$worn.under_lower.name",
+              "$worn.under_upper.name",
+              "$worn.upper.name"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6739]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-006",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$worn.handheld.name isnot \"naked\"",
+            "predicateSha256": "f228761f8688dcbae8617ccd975d35a3638a786717e94d961e87e8f2d555de0f",
+            "variables": [
+              "$worn.handheld.name"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6739]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-007",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$island.defeat_intro is undefined",
+            "predicateSha256": "82a9ecd9bec1e9bf7c54e793fd52e81f6281b71ed9e30d746081ef6902e2bef3",
+            "variables": [
+              "$island.defeat_intro"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6739]"
+            ],
+            "status": "evidenced-unapproved"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "verified": false,
+        "sourceAdaptedRecommended": true
+      },
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
+        "high-risk-manual-approval-pending"
+      ],
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "title": "Island Defeat",
+      "seriesKey": "dol-0.5.10.12:island-survival-hunger-sleep-and-defeat"
+    },
+    {
+      "eventId": "dol-0.5.10.12:islander-contact-captivity-and-return:islander-pirate-return",
+      "riskLevel": "R2",
+      "entryPassage": "Islander End Hand",
+      "storyStart": "Islander Pirate Return",
+      "sourceFingerprints": [
+        "4b483f8ba46ac105add5cc71dea23f30a29e593c20b99642985f94f2cc69880f",
+        "756782493e6caaf51b7a4ed408101572a7518a3eaf0ac030f49752a2490f22f7"
+      ],
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "sourcePid": "6762",
+        "targetPid": "6763",
+        "sourceSha256": "4b483f8ba46ac105add5cc71dea23f30a29e593c20b99642985f94f2cc69880f",
+        "targetSha256": "756782493e6caaf51b7a4ed408101572a7518a3eaf0ac030f49752a2490f22f7",
+        "label": "Next|Islander Pirate Return"
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-001",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$pirate_rank is 0",
+            "predicateSha256": "89b52089b359a01c5f1b44cd979356f99754ce58285ffbf69843f6770aaa12bb",
+            "variables": [
+              "$pirate_rank"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6762]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-002",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$phase is 1",
+            "predicateSha256": "2ed33070baf226488403be3aaa822e63b727bba88484d0434d5fb2bddec7673d",
+            "variables": [
+              "$phase"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6762]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-003",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$pirate_rank is undefined",
+            "predicateSha256": "8a89b9e7591bf876461ffcf3b390532287aee7b1a9b2d27302ff45212cbd8605",
+            "variables": [
+              "$pirate_rank"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=6762]"
+            ],
+            "status": "evidenced-unapproved"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "verified": false,
+        "sourceAdaptedRecommended": true
+      },
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
+        "high-risk-manual-approval-pending"
+      ],
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "title": "Islander Pirate Return",
+      "seriesKey": "dol-0.5.10.12:islander-contact-captivity-and-return"
+    },
+    {
+      "eventId": "dol-0.5.10.12:maze-and-special-plains-encounters:maze-intro-explain",
+      "riskLevel": "R2",
+      "entryPassage": "Farmland Manors Sneak",
+      "storyStart": "Maze Intro Explain",
+      "sourceFingerprints": [
+        "ede41f2cf91cf46ced6ce47febe86bc135877f4372cc3c33d30b698eb543f9f5",
+        "328cc5ee8d95e75469c515fe1f2e4ded1513cec746af5121471cb2f122fbdf49"
+      ],
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "sourcePid": "3999",
+        "targetPid": "4082",
+        "sourceSha256": "ede41f2cf91cf46ced6ce47febe86bc135877f4372cc3c33d30b698eb543f9f5",
+        "targetSha256": "328cc5ee8d95e75469c515fe1f2e4ded1513cec746af5121471cb2f122fbdf49",
+        "label": "Say what you know|Maze Intro Explain"
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-001",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$monster is 1 or $settings.bestialityEnabled",
+            "predicateSha256": "f84b57f5fe66cc92a7a2e7005fa8e9f55a8a82bf51c6ae1594e2f1110725c069",
+            "variables": [
+              "$monster",
+              "$settings.bestialityEnabled"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=3999]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-002",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "hasSexStat(\"deviancy\", 3)",
+            "predicateSha256": "09daa883fe6e8b149114a211b1c7a743b6f5171a8ebc53fb355179ed073a73e6",
+            "variables": [],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=3999]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-003",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$farmland_maze_found isnot true",
+            "predicateSha256": "7c35103d2b1a711e1b72e30da67cedc8397dca8f272f359fa4ee7bf2282600f1",
+            "variables": [
+              "$farmland_maze_found"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=3999]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-004",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$historytrait gte 4",
+            "predicateSha256": "632fb9c72fde2fe97ab3104c7dbf1b8c8d8e5bf78faa1438dc02902511e149ed",
+            "variables": [
+              "$historytrait"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=3999]"
+            ],
+            "status": "evidenced-unapproved"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "verified": false,
+        "sourceAdaptedRecommended": true
+      },
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
+        "high-risk-manual-approval-pending"
+      ],
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "title": "Maze Intro Explain",
+      "seriesKey": "dol-0.5.10.12:maze-and-special-plains-encounters"
+    },
+    {
+      "eventId": "dol-0.5.10.12:pirate-punishments-and-coercive-routes:pirate-punish",
+      "riskLevel": "R2",
+      "entryPassage": "Pirate Work Fight Finish",
+      "storyStart": "Pirate Punish",
+      "sourceFingerprints": [
+        "c19910a00e60cb4cae3f8750b9e1f82debf624613662e3217646b00194f27a0b",
+        "636e0eb340d9fc94b3f95dc06cfbb3d0a1b7a3767ffd0e8b13415320a1156bc1"
+      ],
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "sourcePid": "7783",
+        "targetPid": "7871",
+        "sourceSha256": "c19910a00e60cb4cae3f8750b9e1f82debf624613662e3217646b00194f27a0b",
+        "targetSha256": "636e0eb340d9fc94b3f95dc06cfbb3d0a1b7a3767ffd0e8b13415320a1156bc1",
+        "label": "Next|Pirate Punish"
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-001",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$enemyarousal gte $enemyarousalmax",
+            "predicateSha256": "16fb18a2fe343ec6d20e9a6d0fe4db8ae14683369c6bfd07de4a9d11173fc2a0",
+            "variables": [
+              "$enemyarousal",
+              "$enemyarousalmax"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7783]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-002",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$enemyhealth lte 0",
+            "predicateSha256": "d118a189898e094816e89141cd019a9d2c9eac1f2e026ffab7d21908fcc497f5",
+            "variables": [
+              "$enemyhealth"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7783]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-003",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$exposed lte 1",
+            "predicateSha256": "96d1ecd03a349aeb5ad032fae354eceedb5722b695a07bfed5494f37d2a12dbd",
+            "variables": [
+              "$exposed"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7871]"
+            ],
+            "status": "evidenced-unapproved"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "verified": false,
+        "sourceAdaptedRecommended": true
+      },
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
+        "high-risk-manual-approval-pending"
+      ],
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "title": "Pirate Punish",
+      "seriesKey": "dol-0.5.10.12:pirate-punishments-and-coercive-routes"
+    },
+    {
+      "eventId": "dol-0.5.10.12:pirate-return-escape-and-ending-routes:pirate-return",
+      "riskLevel": "R2",
+      "entryPassage": "Pirate Zephyr Return Ask",
+      "storyStart": "Pirate Return",
+      "sourceFingerprints": [
+        "bfbba61e90cb941935296a542dc12d113564ea41e622c063787f292c989dc84b",
+        "f73a901807a8e111eb7a9c935a92a49a3fa8124aabadf24e6600fee325de0cfd"
+      ],
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "sourcePid": "7820",
+        "targetPid": "7821",
+        "sourceSha256": "bfbba61e90cb941935296a542dc12d113564ea41e622c063787f292c989dc84b",
+        "targetSha256": "f73a901807a8e111eb7a9c935a92a49a3fa8124aabadf24e6600fee325de0cfd",
+        "label": "Return to mainland (3:00)|Pirate Return"
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-001",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$pirate_rank gte 1",
+            "predicateSha256": "7a00d8268d8c265e0375bce16ab22653b7a424678ba984ec61aeca16d7412873",
+            "variables": [
+              "$pirate_rank"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7820]"
+            ],
+            "status": "evidenced-unapproved"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "verified": false,
+        "sourceAdaptedRecommended": true
+      },
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
+        "high-risk-manual-approval-pending"
+      ],
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "title": "Pirate Return",
+      "seriesKey": "dol-0.5.10.12:pirate-return-escape-and-ending-routes"
+    },
+    {
+      "eventId": "dol-0.5.10.12:pirate-return-escape-and-ending-routes:pirate-smuggler-entrance",
+      "riskLevel": "R2",
+      "entryPassage": "Smuggler Pub Zephyr",
+      "storyStart": "Pirate Smuggler Entrance",
+      "sourceFingerprints": [
+        "2c997b2bb2efa15736717b0961cebde9a4532a3c167c9042c520c82f981a3ab9",
+        "09c63a91a11fc281d8cc0ea290c9a1b5088daf26500c57b6a7261f52f20f1e67"
+      ],
+      "nativeLink": {
+        "observed": false,
+        "count": 4,
+        "sourcePid": "14811",
+        "targetPid": "7837",
+        "sourceSha256": "2c997b2bb2efa15736717b0961cebde9a4532a3c167c9042c520c82f981a3ab9",
+        "targetSha256": "09c63a91a11fc281d8cc0ea290c9a1b5088daf26500c57b6a7261f52f20f1e67",
+        "label": null
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-001",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$pirate_rank gte 1",
+            "predicateSha256": "7a00d8268d8c265e0375bce16ab22653b7a424678ba984ec61aeca16d7412873",
+            "variables": [
+              "$pirate_rank"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14811]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-002",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$money gte 1500000",
+            "predicateSha256": "28a99205689ad660c7c3417ec7a3828ed81f8af0d46384109cb81c7b0853af86",
+            "variables": [
+              "$money"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14811]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-003",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$pirate_rank is 0",
+            "predicateSha256": "89b52089b359a01c5f1b44cd979356f99754ce58285ffbf69843f6770aaa12bb",
+            "variables": [
+              "$pirate_rank"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14811]"
+            ],
+            "status": "evidenced-unapproved"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "held",
+        "verified": false,
+        "sourceAdaptedRecommended": false
+      },
+      "retainedBlockers": [
+        "native-link-ambiguous",
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required"
+      ],
+      "eligibility": "held",
+      "title": "Pirate Smuggler Entrance",
+      "seriesKey": "dol-0.5.10.12:pirate-return-escape-and-ending-routes"
+    },
+    {
+      "eventId": "dol-0.5.10.12:pirate-work-rope-and-deck-encounters:pirate-rope",
+      "riskLevel": "R2",
+      "entryPassage": "Pirate Rope Focus",
+      "storyStart": "Pirate Rope",
+      "sourceFingerprints": [
+        "8a9e064d619ee3b0904e41c07e520060fced86bf5b2816a338a43b00d582ba7a",
+        "193fd17c293568577a8bc29fb2334110cfa3cdeada85874e4b11663fc75aad01"
+      ],
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "sourcePid": "7900",
+        "targetPid": "7887",
+        "sourceSha256": "8a9e064d619ee3b0904e41c07e520060fced86bf5b2816a338a43b00d582ba7a",
+        "targetSha256": "193fd17c293568577a8bc29fb2334110cfa3cdeada85874e4b11663fc75aad01",
+        "label": "Next|Pirate Rope"
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-001",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "Time.dayState is \"night\"",
+            "predicateSha256": "970d07391ad563a70e656779e43018b22c00bcc9482d9edd21c7e00483f1d628",
+            "variables": [
+              "Time.dayState"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7887]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-002",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "Weather.precipitation is \"rain\"",
+            "predicateSha256": "d8f3797ea400307e2e425709a613319cb3bbbd4dfbc99094e4da267748abd462",
+            "variables": [],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7887]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-003",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$exposed gte 1",
+            "predicateSha256": "ea3ce98665a63322a1d8be7ee49023126fe7f2f16aef7a6ab8b4ea2c1dd85054",
+            "variables": [
+              "$exposed"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7887]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-004",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "(dangerEvent() or $eventforced) and $eventskip is 0",
+            "predicateSha256": "9a547afca29c5348495fd918320f20e9ea3ee18eb3b0a618df672af02ac93816",
+            "variables": [
+              "$eventforced",
+              "$eventskip"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=7887]"
+            ],
+            "status": "evidenced-unapproved"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "verified": false,
+        "sourceAdaptedRecommended": true
+      },
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
+        "high-risk-manual-approval-pending"
+      ],
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "title": "Pirate Rope",
+      "seriesKey": "dol-0.5.10.12:pirate-work-rope-and-deck-encounters"
+    },
+    {
+      "eventId": "dol-0.5.10.12:pound-and-animal-related-rescue-encounters:pound-escape",
+      "riskLevel": "R2",
+      "entryPassage": "Pound Door Force",
+      "storyStart": "Pound Escape",
+      "sourceFingerprints": [
+        "5cda0e4c3402eabf78fc28407380fe8ede015181b67e70b6c7825493861cfd23",
+        "b24bbe5909f1ca8530608068b5f9c8fe8ebeeef3d778face13acaf66e37e4f35"
+      ],
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "sourcePid": "8024",
+        "targetPid": "8055",
+        "sourceSha256": "5cda0e4c3402eabf78fc28407380fe8ede015181b67e70b6c7825493861cfd23",
+        "targetSha256": "b24bbe5909f1ca8530608068b5f9c8fe8ebeeef3d778face13acaf66e37e4f35",
+        "label": "Next|Pound Escape"
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-001",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$physique gte 14000",
+            "predicateSha256": "b279b070191275aa6a97b05a18538dfc8b028c43ab03f13acbf5880271d2368b",
+            "variables": [
+              "$physique"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=8024]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-002",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$physique gte 8000",
+            "predicateSha256": "fa634bf888a35280c3722af5aeabb4406969fad718249ed58e7492d3a629ab64",
+            "variables": [
+              "$physique"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=8024]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-003",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$physique gte 4000",
+            "predicateSha256": "5d626ec3f49ab3ec85dfab75c9ddd6f2d577d3197507c860abf210e9bdc639cf",
+            "variables": [
+              "$physique"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=8024]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-004",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$pound.door gte 120000",
+            "predicateSha256": "3bde9c0886bed5814518d43d1f1c15e05c4da8e19b5b19fdaa474096675ea3e4",
+            "variables": [
+              "$pound.door"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=8024]"
+            ],
+            "status": "evidenced-unapproved"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "verified": false,
+        "sourceAdaptedRecommended": true
+      },
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
+        "high-risk-manual-approval-pending"
+      ],
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "title": "Pound Escape",
+      "seriesKey": "dol-0.5.10.12:pound-and-animal-related-rescue-encounters"
+    },
+    {
+      "eventId": "dol-0.5.10.12:pound-and-animal-related-rescue-encounters:pound-show",
+      "riskLevel": "R2",
+      "entryPassage": "Pound Show Crawl",
+      "storyStart": "Pound Show",
+      "sourceFingerprints": [
+        "237942e37ffe840141058528f0249a961fb29f72136d29f6fbe13d18fad05a44",
+        "d955aa14d01713d7bfbaa14ddccee6badfb2f8568e9ea4e45116a3187a9a14e0"
+      ],
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "sourcePid": "8071",
+        "targetPid": "8072",
+        "sourceSha256": "237942e37ffe840141058528f0249a961fb29f72136d29f6fbe13d18fad05a44",
+        "targetSha256": "d955aa14d01713d7bfbaa14ddccee6badfb2f8568e9ea4e45116a3187a9a14e0",
+        "label": "Next|Pound Show"
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-runtime-context",
+            "kind": "runtime-context",
+            "macro": null,
+            "predicate": null,
+            "predicateSha256": null,
+            "variables": [],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=8071]",
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=8072]"
+            ],
+            "status": "blocked-no-explicit-predicate-in-reviewed-passages"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "verified": false,
+        "sourceAdaptedRecommended": true
+      },
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
+        "high-risk-manual-approval-pending"
+      ],
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "title": "Pound Show",
+      "seriesKey": "dol-0.5.10.12:pound-and-animal-related-rescue-encounters"
+    },
+    {
+      "eventId": "dol-0.5.10.12:tentacle-world-and-tentacle-encounters:tentacle-world-intro",
+      "riskLevel": "R2",
+      "entryPassage": "Asylum Room",
+      "storyStart": "Tentacle World Intro",
+      "sourceFingerprints": [
+        "96b460d36f43210095d59b16a86c21fbfa6adece7ba6d897ea8722cc3dbe23f4",
+        "796d442e88eae8403f7f832005a8ac05c76669acdc57a1c17895b592c42f42de"
+      ],
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "sourcePid": "508",
+        "targetPid": "2120",
+        "sourceSha256": "96b460d36f43210095d59b16a86c21fbfa6adece7ba6d897ea8722cc3dbe23f4",
+        "targetSha256": "796d442e88eae8403f7f832005a8ac05c76669acdc57a1c17895b592c42f42de",
+        "label": "Open it|Tentacle World Intro"
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-001",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$hallucinations gte 1 and $settings.tentaclesEnabled",
+            "predicateSha256": "2e31bc7c49da46fcf2e55bb327f67764b4308dfa65843d380fa6dc9cff95cfcf",
+            "variables": [
+              "$hallucinations",
+              "$settings.tentaclesEnabled"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=508]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-002",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$asylumstate is \"sleep\"",
+            "predicateSha256": "1db06f5f1fcaac3e6c98070dee9ed2ff9753592e73f06eb983a8c4a4a319614f",
+            "variables": [
+              "$asylumstate"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=508]"
+            ],
+            "status": "evidenced-unapproved"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "verified": false,
+        "sourceAdaptedRecommended": true
+      },
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
+        "high-risk-manual-approval-pending"
+      ],
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "title": "Tentacle World Intro",
+      "seriesKey": "dol-0.5.10.12:tentacle-world-and-tentacle-encounters"
+    },
+    {
+      "eventId": "dol-0.5.10.12:town-streets-alleys-and-scavenging-encounters:alleyways-capture",
+      "riskLevel": "R2",
+      "entryPassage": "Alleyways Rescue Victim",
+      "storyStart": "Alleyways Capture",
+      "sourceFingerprints": [
+        "fd4f95659b2812e4eb4634a0cd3b3fac8901780fe0e0c754b5104190f95a9ec2",
+        "e3d2d4334f64947ccd469f134f3afe38fa082a0724d3482df6ac03b0d3349040"
+      ],
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "sourcePid": "4682",
+        "targetPid": "4690",
+        "sourceSha256": "fd4f95659b2812e4eb4634a0cd3b3fac8901780fe0e0c754b5104190f95a9ec2",
+        "targetSha256": "e3d2d4334f64947ccd469f134f3afe38fa082a0724d3482df6ac03b0d3349040",
+        "label": "Next|Alleyways Capture"
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-001",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$speech_attitude is \"meek\"",
+            "predicateSha256": "517363eaacd3d9a19bb33205eee118d4a53a0f67491b6dc62e8a186f845f5fcd",
+            "variables": [
+              "$speech_attitude"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4682]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-002",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$speech_attitude is \"bratty\"",
+            "predicateSha256": "d1b6dac5f5e13f522981132f5992451b61971327fe305f0fb8319d3224f60e55",
+            "variables": [
+              "$speech_attitude"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=4682]"
+            ],
+            "status": "evidenced-unapproved"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "verified": false,
+        "sourceAdaptedRecommended": true
+      },
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
+        "high-risk-manual-approval-pending"
+      ],
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "title": "Alleyways Capture",
+      "seriesKey": "dol-0.5.10.12:town-streets-alleys-and-scavenging-encounters"
+    },
+    {
+      "eventId": "dol-0.5.10.12:town-streets-alleys-and-scavenging-encounters:street-dogs",
+      "riskLevel": "R2",
+      "entryPassage": "Street Dogs Ejaculation",
+      "storyStart": "Street Dogs",
+      "sourceFingerprints": [
+        "47d95db82df463d4b2fe6ce399638b47336bbcba857d0269a303c24e76c3f45c",
+        "f0bf29eb1ce5a6d13f402ab0ef2dca476ec901f7cc3fcfef30377e426bcec808"
+      ],
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "sourcePid": "10213",
+        "targetPid": "10212",
+        "sourceSha256": "47d95db82df463d4b2fe6ce399638b47336bbcba857d0269a303c24e76c3f45c",
+        "targetSha256": "f0bf29eb1ce5a6d13f402ab0ef2dca476ec901f7cc3fcfef30377e426bcec808",
+        "label": "Next|Street Dogs"
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-001",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$combatTrain.length gt 0",
+            "predicateSha256": "ac4437bfc2a86b7ae41a04108b51f7c7f9453381d294fb063afb4cb9beb5cee3",
+            "variables": [
+              "$combatTrain.length"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10213]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-002",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$molestationstart is 1",
+            "predicateSha256": "58be8dd84c6b641c519cb82e67dbae74abc565d52836a8d9744349f66c43d54e",
+            "variables": [
+              "$molestationstart"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10212]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-003",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$enemyarousal gte $enemyarousalmax",
+            "predicateSha256": "16fb18a2fe343ec6d20e9a6d0fe4db8ae14683369c6bfd07de4a9d11173fc2a0",
+            "variables": [
+              "$enemyarousal",
+              "$enemyarousalmax"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10212]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-004",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$enemyhealth lte 0",
+            "predicateSha256": "d118a189898e094816e89141cd019a9d2c9eac1f2e026ffab7d21908fcc497f5",
+            "variables": [
+              "$enemyhealth"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10212]"
+            ],
+            "status": "evidenced-unapproved"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "verified": false,
+        "sourceAdaptedRecommended": true
+      },
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
+        "high-risk-manual-approval-pending"
+      ],
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "title": "Street Dogs",
+      "seriesKey": "dol-0.5.10.12:town-streets-alleys-and-scavenging-encounters"
+    },
+    {
+      "eventId": "dol-0.5.10.12:town-streets-alleys-and-scavenging-encounters:street-pair",
+      "riskLevel": "R2",
+      "entryPassage": "Street Pair Accept",
+      "storyStart": "Street Pair",
+      "sourceFingerprints": [
+        "1ac61036d982f4361d54f906e81e59c0886db6daaee902cc6facb061547e7d06",
+        "127d11d6e285bd9120a248d8b635ef9e59f858284937cd736cd7c807eafdee21"
+      ],
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "sourcePid": "10207",
+        "targetPid": "10208",
+        "sourceSha256": "1ac61036d982f4361d54f906e81e59c0886db6daaee902cc6facb061547e7d06",
+        "targetSha256": "127d11d6e285bd9120a248d8b635ef9e59f858284937cd736cd7c807eafdee21",
+        "label": "Next|Street Pair"
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-001",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$molestationstart is 1",
+            "predicateSha256": "58be8dd84c6b641c519cb82e67dbae74abc565d52836a8d9744349f66c43d54e",
+            "variables": [
+              "$molestationstart"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10208]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-002",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "Time.dayState isnot \"night\"",
+            "predicateSha256": "4318ef6c5c5d3207b0d488ee888240fcfce9631f5974ef3ac955f183bfaa1727",
+            "variables": [
+              "Time.dayState"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10208]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-003",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$alarm is 1",
+            "predicateSha256": "a23bd14da6db8f7c869885d33ebc505e2314be5782cd3374a3fe3f11b386a96d",
+            "variables": [
+              "$alarm"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10208]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-004",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$rescue is 1",
+            "predicateSha256": "4c9af10355d93ce5440c143e5ec6e53a7f5505a47b30f9e612ecbee01a7128ac",
+            "variables": [
+              "$rescue"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10208]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-005",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$enemyarousal gte $enemyarousalmax",
+            "predicateSha256": "16fb18a2fe343ec6d20e9a6d0fe4db8ae14683369c6bfd07de4a9d11173fc2a0",
+            "variables": [
+              "$enemyarousal",
+              "$enemyarousalmax"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10208]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-006",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$enemyhealth lte 0",
+            "predicateSha256": "d118a189898e094816e89141cd019a9d2c9eac1f2e026ffab7d21908fcc497f5",
+            "variables": [
+              "$enemyhealth"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=10208]"
+            ],
+            "status": "evidenced-unapproved"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "verified": false,
+        "sourceAdaptedRecommended": true
+      },
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
+        "high-risk-manual-approval-pending"
+      ],
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "title": "Street Pair",
+      "seriesKey": "dol-0.5.10.12:town-streets-alleys-and-scavenging-encounters"
+    },
+    {
+      "eventId": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines-escape",
+      "riskLevel": "R2",
+      "entryPassage": "Mines Guards Gangrape Finish",
+      "storyStart": "Mines Escape",
+      "sourceFingerprints": [
+        "bc080cb4b0a24480e0038bcd342923a853a5cd90e70171b1e4e88e57ba9d610f",
+        "2603e3d09fd0bd1c1272f6c5dcb58b5fd0172abee1b81a4825b23d53dcb36cfc"
+      ],
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "sourcePid": "14864",
+        "targetPid": "14882",
+        "sourceSha256": "bc080cb4b0a24480e0038bcd342923a853a5cd90e70171b1e4e88e57ba9d610f",
+        "targetSha256": "2603e3d09fd0bd1c1272f6c5dcb58b5fd0172abee1b81a4825b23d53dcb36cfc",
+        "label": "Next|Mines Escape"
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-001",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$enemyarousal gte $enemyarousalmax",
+            "predicateSha256": "16fb18a2fe343ec6d20e9a6d0fe4db8ae14683369c6bfd07de4a9d11173fc2a0",
+            "variables": [
+              "$enemyarousal",
+              "$enemyarousalmax"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14864]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-002",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$enemyhealth lte 0",
+            "predicateSha256": "d118a189898e094816e89141cd019a9d2c9eac1f2e026ffab7d21908fcc497f5",
+            "variables": [
+              "$enemyhealth"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=14864]"
+            ],
+            "status": "evidenced-unapproved"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "verified": false,
+        "sourceAdaptedRecommended": true
+      },
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
+        "high-risk-manual-approval-pending"
+      ],
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "title": "Mines Escape",
+      "seriesKey": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers"
+    },
+    {
+      "eventId": "dol-0.5.10.12:wolf-pack-hunts-and-attacks:wolf-pack",
+      "riskLevel": "R2",
+      "entryPassage": "Wolf Pack Ejaculation",
+      "storyStart": "Wolf Pack",
+      "sourceFingerprints": [
+        "fbf1824e576007f6b5ccf956729d62f1befe42a151221b1250e0108bec5f07f1",
+        "5e20889b8d0526899609f664c85f44ebdc665fbaba576da425623bb5f52e1f33"
+      ],
+      "nativeLink": {
+        "observed": true,
+        "count": 1,
+        "sourcePid": "206",
+        "targetPid": "204",
+        "sourceSha256": "fbf1824e576007f6b5ccf956729d62f1befe42a151221b1250e0108bec5f07f1",
+        "targetSha256": "5e20889b8d0526899609f664c85f44ebdc665fbaba576da425623bb5f52e1f33",
+        "label": "Next|Wolf Pack"
+      },
+      "confirmation": {
+        "required": true,
+        "failClosedWithoutAccept": true
+      },
+      "conditionContract": {
+        "mode": "native-link-presence-plus-source-predicates-diagnostic",
+        "rule": "launch only when confirmation accepted AND exactly one visible native link targets storyStart",
+        "failure": "fail-closed-without-state-write",
+        "requirements": [
+          {
+            "id": "req-001",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$combatTrain.length gt 0",
+            "predicateSha256": "ac4437bfc2a86b7ae41a04108b51f7c7f9453381d294fb063afb4cb9beb5cee3",
+            "variables": [
+              "$combatTrain.length"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=206]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-002",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$molestationstart is 1",
+            "predicateSha256": "58be8dd84c6b641c519cb82e67dbae74abc565d52836a8d9744349f66c43d54e",
+            "variables": [
+              "$molestationstart"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=204]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-003",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$alarm is 1",
+            "predicateSha256": "a23bd14da6db8f7c869885d33ebc505e2314be5782cd3374a3fe3f11b386a96d",
+            "variables": [
+              "$alarm"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=204]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-004",
+            "kind": "source-predicate",
+            "macro": "if",
+            "predicate": "$enemyarousal gte $enemyarousalmax",
+            "predicateSha256": "16fb18a2fe343ec6d20e9a6d0fe4db8ae14683369c6bfd07de4a9d11173fc2a0",
+            "variables": [
+              "$enemyarousal",
+              "$enemyarousalmax"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=204]"
+            ],
+            "status": "evidenced-unapproved"
+          },
+          {
+            "id": "req-005",
+            "kind": "source-predicate",
+            "macro": "elseif",
+            "predicate": "$enemyhealth lte 0",
+            "predicateSha256": "d118a189898e094816e89141cd019a9d2c9eac1f2e026ffab7d21908fcc497f5",
+            "variables": [
+              "$enemyhealth"
+            ],
+            "sourceEvidence": [
+              "DoL-0.5.10.12/Degrees of Lewdity.html#tw-passagedata[pid=204]"
+            ],
+            "status": "evidenced-unapproved"
+          }
+        ]
+      },
+      "remedyContract": {
+        "mode": "already-satisfied-or-native-link-only",
+        "allowedPaths": [],
+        "writes": [],
+        "inventedState": false
+      },
+      "rollbackContract": {
+        "adapterWrites": 0,
+        "recoveryPolicy": "history-first",
+        "cleanup": [
+          "remove-runtime-lifecycle-hooks",
+          "clear-launch-watchdog",
+          "clear-pending-transaction"
+        ]
+      },
+      "promotion": {
+        "status": "integration-ready",
+        "verified": false,
+        "sourceAdaptedRecommended": true
+      },
+      "retainedBlockers": [
+        "r2-explicit-confirmation-required",
+        "per-node-native-cleanup-proof-required",
+        "per-node-combat-rollback-contract-required",
+        "high-risk-manual-approval-pending"
+      ],
+      "eligibility": "dispatch-eligible-pending-r2-confirmation-and-native-cleanup",
+      "title": "Wolf Pack",
+      "seriesKey": "dol-0.5.10.12:wolf-pack-hunts-and-attacks"
+    }
+  ]
+}

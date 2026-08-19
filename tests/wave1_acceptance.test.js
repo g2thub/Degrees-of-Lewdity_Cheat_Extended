@@ -21,7 +21,7 @@ test('Current denominator and node status counts match the active progress plan'
 
     assert.equal(seriesCatalog.series.length, 99);
     assert.equal(worklist.nodes.length, 453);
-    assert.deepEqual(statuses, { candidate: 338, 'source-adapted': 110, verified: 5 });
+    assert.deepEqual(statuses, { candidate: 316, 'source-adapted': 132, verified: 5 });
     assert.equal(worklist.nodes.filter(node => node.adaptationStatus === 'verified').length, 5);
 });
 

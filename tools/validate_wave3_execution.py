@@ -34,7 +34,11 @@ def validate(worklist: dict[str, Any], readiness: dict[str, Any], wave3a: dict[s
         if node.get("riskLevel") in {"R0", "R1"}
         and (node.get("adaptationStatus") == "candidate" or node.get("wave3AIntegration") or node.get("wave3LowRiskBulkIntegration"))
     }
-    expected_3cd = {node["eventId"] for node in nodes if node.get("adaptationStatus") == "candidate" and node.get("riskLevel") in {"R2", "R3"}}
+    expected_3cd = {
+        node["eventId"] for node in nodes
+        if node.get("riskLevel") in {"R2", "R3"}
+        and (node.get("adaptationStatus") == "candidate" or node.get("wave3CIntegration"))
+    }
     if ids_3a != expected_3a:
         raise ValueError("Wave 3A ledger does not exactly cover candidate R0/R1 nodes")
     if ids_3cd != expected_3cd:

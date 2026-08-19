@@ -44,7 +44,7 @@ test('Wave 3 readiness evidence is reproducible from the current ledgers', () =>
     threeA: { candidates: 114, integrationReady: 105, held: 9, verified: 5 },
     threeC: { candidates: 198, contractWorkAdmitted: 24, hardHold: 174 },
     threeD: { candidates: 131, contractWorkAdmitted: 0, hardHold: 131 },
-    promotionEffect: '105 low-risk no-write native-link contracts are source-adapted; five R1 nodes are verified by the runtime matrix',
+    promotionEffect: '105 low-risk no-write native-link contracts are source-adapted; 22 admitted R2 unique-link contracts are source-adapted and unverified; two ambiguous R2 links remain candidate; five R1 nodes are verified by the runtime matrix',
   });
 });
 

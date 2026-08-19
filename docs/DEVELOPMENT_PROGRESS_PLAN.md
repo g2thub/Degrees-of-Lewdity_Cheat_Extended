@@ -36,13 +36,13 @@ candidate -> condition-planned -> source-adapted -> verified
 
 | 状态 | 数量 | 含义 |
 | --- | ---: | --- |
-| candidate | 338 | 已分界、规划字段已挂上，条件/remedy/回滚仍有 blocker |
+| candidate | 316 | 已分界、规划字段已挂上，条件/remedy/回滚仍有 blocker |
 | condition-planned | 0 | 当前 Wave 2 条件计划已进入适配器合同 |
-| source-adapted | 110 | 适配器或批量合同已落地，仍可能有技术 blocker |
+| source-adapted | 132 | 适配器或批量合同已落地，仍可能有技术 blocker |
 | verified | **5** | 完整 MVP 合同证据通过且无技术 blocker，可对用户启用 |
 
 以上数字以当前工作树的 `data/story-node-worklist-0.5.10.12.json` 重算结果为准：
-`candidate=338 / source-adapted=110 / verified=5`。正式运行时 registry 当前包含 5 个
+`candidate=316 / source-adapted=132 / verified=5`。正式运行时 registry 当前包含 5 个
 可启用节点和 1 个仍为 `source-adapted` 的代表节点；其余 worklist 节点仍是产品库存，
 不等于已经进入正式 UI。
 
@@ -65,7 +65,7 @@ candidate -> condition-planned -> source-adapted -> verified
 | **G0 分母收敛** | 部分完成 | 99 系列已分界，453 节点已入库。源实体尚未全部挂到节点/排除/blocker；这项改为后台清理，不再挡住 G3 |
 | **G1 平台硬化** | **关闭** | 六条失败路径、单一 catalog、运行时硬化与零 pending hook 均有可重复测试证据；裸 `true` 不能通过 gate |
 | **G2 适配器家族** | 关闭 | 8/10 已按单测批准；随机选择器、怀孕/结局延期。家族批准不再要求精确宿主 E2E |
-| **G3 节点适配** | **进行中** | 110/453 source-adapted，5/453 verified；Wave 3 风险分类与低风险批量合同已落地，105 个合同已接入统一 registry，但长期节点施工继续 |
+| **G3 节点适配** | **进行中** | 132/453 source-adapted，5/453 verified；Wave 3 低风险 105 + 已准入 R2 唯一链接 22 已 source-adapted；2 个歧义链接和 305 个硬阻塞仍 fail-closed |
 | **G4 产品完成** | **MVP 已关闭，长期进行中** | MVP UI 与 packaged catalog 精确启用 5 个 verified 节点；453 节点全量 catalog/registry 对齐仍是长期目标 |
 | **G5 全量回归** | **MVP 已关闭，长期进行中** | Node 261/261、Python 113/113、history-first/native-link 合同和浏览器-free release regression 均通过；全量节点回归仍等待适配 |
 | **G6 发布** | **MVP 已关闭，长期进行中** | 1.22.1 MVP ZIP 已构建并独立验证；全量 453 节点发布仍不在本次范围 |
@@ -163,7 +163,7 @@ MVP 采用三条实现规则：
 | 4. 测试模式默认关 | `CE_ALLOW_UNVERIFIED_STORY_EVENTS === true` 才开启；Tab 测试 24/24 通过 |
 
 完成标准已满足：worklist 家族 blocker 与 G2 一致；当前基线为 453 / 99 /
-`candidate=338 / condition-planned=0 / source-adapted=110 / verified=5`，可从 worklist 复算。
+`candidate=316 / condition-planned=0 / source-adapted=132 / verified=5`，可从 worklist 复算。
 
 ### Wave 1 — MVP-1 五节点交付 ✅ 已关闭（2026-08-19）
 
@@ -207,24 +207,25 @@ MVP 采用三条实现规则：
 - Tenyclus 的高风险 launch 在 overlay 清理合同未证明前始终 fail-closed；Brothel 和 Docks 只初始化已批准的原生 combat 事务，不伪造捕获或战斗结果。
 - 四个节点均为 `verified: false`。Wave 2 的剩余工作只包括真实技术 blocker 与统一合同证据收口，不包含浏览器/精确宿主 E2E。
 
-### Wave 3 — 按风险批量适配剩余节点（分类与准入已完成）
+### Wave 3 — 按风险批量适配剩余节点 ✅ 可施工面已关闭（2026-08-19）
 
-在当前 338 个 candidate 上按风险切，不按“再扫一遍 99 个系列”切。
+在当时 338 个 candidate 上按风险切，不按“再扫一遍 99 个系列”切。
 
-| 子波 | 对象 | 大约规模 | 策略 |
+| 子波 | 对象 | 大约规模 | 结果 |
 | --- | ---: | --- | --- |
-| 3A | R0 / R1 | 114 | 53 个可进入无写入 source-link 合同，61 个需专用适配器/语义审查 |
+| 3A | R0 / R1 | 114 | 105 个无写入 native-link 合同已 source-adapted；9 个仍 held |
 | 3B | 已分类 | 76 | R1 21、R2 46、R3 9；不改变节点晋级状态 |
-| 3C | R2 | 198 | 24 个可进入逐节点合同施工，174 个硬阻塞 |
+| 3C | R2 | 198 | 24 个准入写合同：22 个唯一链接已 source-adapted（未 verified），2 个歧义链接仍 candidate；174 硬阻塞 |
 | 3D | R3 | 131 | 131 个硬阻塞；无 R3 政策就不写外部存储、结局、怀孕、成就 |
 
-依赖延期家族的节点停在 blocker，不插入假 remedy。
+依赖延期家族的节点停在 blocker，不插入假 remedy。R2 启动必须确认；适配器写入为空。
 
 Wave 3 readiness 证据见 `data/story/0.5.10.12/wave3-readiness-evidence.json`，由
 `tests/wave3_readiness.test.js` 从 99 系列目录、453 节点 worklist、boot manifest
 和当前正式 registry 重算。3A 合同见 `wave3a-contracts.json`，低风险批量合同见
 `wave3-low-risk-bulk-contracts.json`，3C/3D 准入见
-`wave3cd-admission.json`。所有 E2E 已按产品决策取消；该政策不把任何节点升级为
+`wave3cd-admission.json`，3C 可执行合同见 `wave3c-r2-contracts.json`。
+所有 E2E 已按产品决策取消；该政策不把任何节点升级为
 `verified`，也不伪造宿主运行证据。延期家族 blocker（random-selector 160、
 pregnancy-ending-external-write 64）以及 combat/captivity cleanup、外部写入政策
 继续作为 typed blocker 保留。
@@ -287,9 +288,9 @@ MVP 先完成最小产品合同；全量 G4 继续作为长期目标：
 | --- | ---: | ---: |
 | 系列 partitioned | 99 | 99 |
 | 系列 series-complete | 0 | 99 |
-| 节点 candidate | 338 | 0 |
+| 节点 candidate | 316 | 0 |
 | 节点 condition-planned | 0 | 过渡态 |
-| 节点 source-adapted | 110 | 过渡态 |
+| 节点 source-adapted | 132 | 过渡态 |
 | 节点 verified | 5 | 453 |
 | 家族已批准 / 延期 | 8 / 2 | 8 / 2，或延期转正 |
 | G1 证据 | 6 条失败路径通过，G1 已关闭 | 6 条失败路径通过 |

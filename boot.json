@@ -64,6 +64,8 @@
     "scripts/CE_StoryAdapter_Wave3A.js",
     "scripts/CE_StoryLowRiskBulkContracts.js",
     "scripts/CE_StoryAdapter_LowRiskBulk.js",
+    "scripts/CE_StoryWave3CContracts.js",
+    "scripts/CE_StoryAdapter_Wave3C.js",
     "scripts/CE_StoryNativeLinkRegistry.js",
     "scripts/CE_StoryEventsTab.js"
   ],

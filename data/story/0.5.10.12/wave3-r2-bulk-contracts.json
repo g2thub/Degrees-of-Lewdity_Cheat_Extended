@@ -793,11 +793,10 @@
         ]
       },
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ]
     },
     {
@@ -1009,11 +1008,10 @@
         ]
       },
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ]
     },
     {
@@ -1672,11 +1670,10 @@
         ]
       },
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ]
     },
     {
@@ -1805,12 +1802,11 @@
         ]
       },
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "source-condition-inventory-incomplete",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required",
+        "source-condition-inventory-incomplete"
       ]
     },
     {
@@ -2298,11 +2294,10 @@
         ]
       },
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ]
     },
     {
@@ -2476,11 +2471,10 @@
         ]
       },
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ]
     },
     {
@@ -2695,11 +2689,10 @@
         ]
       },
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ]
     },
     {
@@ -2830,11 +2823,10 @@
         ]
       },
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ]
     },
     {
@@ -3095,11 +3087,10 @@
         ]
       },
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ]
     },
     {
@@ -3272,11 +3263,10 @@
         ]
       },
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ]
     },
     {
@@ -3471,11 +3461,10 @@
         ]
       },
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ]
     },
     {
@@ -3648,11 +3637,10 @@
         ]
       },
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ]
     },
     {
@@ -3781,11 +3769,10 @@
         ]
       },
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ]
     },
     {
@@ -4157,11 +4144,10 @@
         ]
       },
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ]
     },
     {
@@ -4354,11 +4340,10 @@
         ]
       },
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ]
     },
     {
@@ -4486,12 +4471,11 @@
         ]
       },
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "source-condition-inventory-incomplete",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required",
+        "source-condition-inventory-incomplete"
       ]
     },
     {
@@ -4645,11 +4629,10 @@
         ]
       },
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ]
     },
     {
@@ -4800,11 +4783,10 @@
         ]
       },
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ]
     },
     {
@@ -4997,11 +4979,10 @@
         ]
       },
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ]
     },
     {
@@ -5237,11 +5218,10 @@
         ]
       },
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ]
     },
     {
@@ -5392,11 +5372,10 @@
         ]
       },
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ]
     },
     {
@@ -5610,11 +5589,10 @@
         ]
       },
       "retainedBlockers": [
-        "condition-inventory-pending",
         "high-risk-manual-approval-pending",
         "per-node-combat-rollback-contract-required",
-        "rollback-contract-pending",
-        "typed-remedy-review-pending"
+        "per-node-native-cleanup-proof-required",
+        "r2-explicit-confirmation-required"
       ]
     }
   ],

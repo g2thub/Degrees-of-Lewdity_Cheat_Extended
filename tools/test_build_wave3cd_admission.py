@@ -18,7 +18,8 @@ class Wave3CdAdmissionTest(unittest.TestCase):
         summary = ARTIFACT["summary"]
         candidates = [
             node for node in WORKLIST["nodes"]
-            if node.get("adaptationStatus") == "candidate" and node.get("riskLevel") in {"R2", "R3"}
+            if node.get("riskLevel") in {"R2", "R3"}
+            and (node.get("adaptationStatus") == "candidate" or node.get("wave3CIntegration"))
         ]
         self.assertEqual(summary["nodes"], len(candidates))
         for risk in ("R2", "R3"):

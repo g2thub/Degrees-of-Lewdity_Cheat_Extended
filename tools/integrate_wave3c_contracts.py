@@ -82,27 +82,20 @@ def integrate(worklist: dict[str, Any], *packets: dict[str, Any]) -> dict[str, A
             raise ValueError(f"Wave 3C contract has invalid starting status: {contract['eventId']}")
         if node.get("riskLevel") != "R2":
             raise ValueError(f"Wave 3C contract is not R2: {contract['eventId']}")
-        blockers = [
-            blocker for blocker in (node.get("blockers") or [])
-            if blocker not in {
-                "condition-inventory-pending",
-                "typed-remedy-review-pending",
-                "rollback-contract-pending",
-                "high-risk-manual-approval-pending",
-            }
-        ]
-        retained = list(contract.get("retainedBlockers") or [])
-        if "r2-explicit-confirmation-required" not in retained:
-            retained.append("r2-explicit-confirmation-required")
-        if "per-node-native-cleanup-proof-required" not in retained:
-            retained.append("per-node-native-cleanup-proof-required")
-        merged = list(dict.fromkeys([*blockers, *retained]))
+        blockers = list(node.get("blockers") or [])
+        for extra in (
+            "r2-explicit-confirmation-required",
+            "per-node-native-cleanup-proof-required",
+            *list(contract.get("retainedBlockers") or []),
+        ):
+            if extra not in blockers:
+                blockers.append(extra)
         node.update({
             "adaptationStatus": "source-adapted",
             "verified": False,
             "owner": "Wave 3C R2 native-link adapter",
             "nextAction": "R2 confirmation and unique native-link contract are integrated; overlay cleanup remains a typed blocker",
-            "blockers": merged,
+            "blockers": blockers,
             "wave3CIntegration": {
                 "strategy": "unique-native-source-link",
                 "writes": 0,

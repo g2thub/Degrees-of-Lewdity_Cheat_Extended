@@ -173,7 +173,8 @@ def build_admission(worklist: dict[str, Any], family_completion: dict[str, Any])
 
     source_nodes = [
         node for node in worklist.get("nodes", [])
-        if node.get("adaptationStatus") == "candidate" and node.get("riskLevel") in TARGET_RISKS
+        if node.get("riskLevel") in TARGET_RISKS
+        and (node.get("adaptationStatus") == "candidate" or node.get("wave3CIntegration"))
     ]
     decisions = sorted(
         (classify_node(node, approved) for node in source_nodes),
