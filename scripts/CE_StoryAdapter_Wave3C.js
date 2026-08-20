@@ -151,7 +151,7 @@
     function inspect(contract, state, host) {
         const diagnostics = [];
         if (contract.held) diagnostics.push({ code: "native-link-ambiguous", eventId: contract.eventId });
-        if (host?.gameVersion && !isVersionCompatible(GAME_VERSION, host.gameVersion)) {
+        if (host?.gameVersion && host.gameVersion !== GAME_VERSION) {
             diagnostics.push({ code: "game-version-mismatch", expected: GAME_VERSION, actual: host.gameVersion });
         }
         if (host?.passageExists) {

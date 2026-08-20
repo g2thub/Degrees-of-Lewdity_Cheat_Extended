@@ -203,10 +203,10 @@
 
     function createEventAdapter(root, contract) {
         const adapter = browserAdapter(root);
-        function inspect(root) {
+        const inspect = () => {
             const diagnostics = [];
             const actualVersion = root.StartConfig?.version || null;
-            if (!isVersionCompatible(GAME_VERSION, actualVersion)) {
+            if (actualVersion !== contract.gameVersion) {
                 diagnostics.push({ code: "game-version-mismatch", expected: contract.gameVersion, actual: actualVersion });
             }
             if (typeof root.Story?.has !== "function") {
@@ -236,7 +236,7 @@
                 diagnostics,
                 contract,
             });
-        }
+        };
         const launch = () => {
             const plan = inspect();
             if (!plan.ok) return { ok: false, reason: "conditions-unresolved", plan };

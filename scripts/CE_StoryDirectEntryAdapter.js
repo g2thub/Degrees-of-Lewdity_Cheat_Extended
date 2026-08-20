@@ -41,9 +41,9 @@
     }
     function inspect(root, event) {
         const diagnostics=[];
-        if (!isVersionCompatible(event?.gameVersion, GAME_VERSION)) diagnostics.push({code:'unsupported-catalog-version', expected:GAME_VERSION, actual:event?.gameVersion||null});
+        if (event?.gameVersion !== GAME_VERSION) diagnostics.push({code:'unsupported-catalog-version', expected:GAME_VERSION, actual:event?.gameVersion||null});
         if (typeof event?.storyStart !== 'string' || !event.storyStart.trim()) diagnostics.push({code:'story-start-invalid'});
-        if (!isVersionCompatible(event?.gameVersion, currentVersion(root))) diagnostics.push({code:'game-version-mismatch', expected:event.gameVersion, actual:currentVersion(root)});
+        if (currentVersion(root) !== event.gameVersion) diagnostics.push({code:'game-version-mismatch', expected:event.gameVersion, actual:currentVersion(root)});
         const story = storyApi(root);
         if (typeof story?.has !== 'function') diagnostics.push({code:'passage-api-unavailable'});
         else if (!passageExists(root,event.storyStart)) diagnostics.push({code:'story-start-unavailable', passage:event.storyStart});

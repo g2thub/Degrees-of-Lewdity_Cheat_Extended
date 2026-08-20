@@ -119,7 +119,7 @@
 
     function inspectEvent(definition, dependencies = {}) {
         const actualVersion = gameVersionOf(dependencies);
-        if (!isVersionCompatible(definition.gameVersion, actualVersion)) {
+        if (actualVersion !== definition.gameVersion) {
             const diagnostic = {
                 requirementId: null,
                 code: "game-version-mismatch",
