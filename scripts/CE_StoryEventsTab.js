@@ -30,6 +30,29 @@
     const RECENT_LIMIT = 10;
     const STATUS_FILTERS = Object.freeze(["all", "verified", "source-adapted", "direct-safe", "condition-planned", "cataloged", "candidate"]);
 
+    /**
+     * Check if two game versions are compatible.
+     * Allows build number differences (0.5.10.X) but blocks major/minor/patch changes.
+     */
+    function isVersionCompatible(eventVersion, gameVersion) {
+        if (eventVersion === gameVersion) return true;
+        if (!eventVersion || !gameVersion) return false;
+
+        const eventParts = String(eventVersion).split('.');
+        const gameParts = String(gameVersion).split('.');
+
+        // Must have at least 3 parts (major.minor.patch)
+        if (eventParts.length < 3 || gameParts.length < 3) return false;
+
+        // Compare major.minor.patch (indices 0, 1, 2)
+        // Allow build number (index 3) to differ
+        for (let i = 0; i < 3; i++) {
+            if (eventParts[i] !== gameParts[i]) return false;
+        }
+
+        return true;
+    }
+
     function catalogApi() {
         if (typeof require === "function") return require("./CE_StoryCatalog.js");
         if (typeof window !== "undefined" && window.setup?.CEStoryCatalog) return window.setup.CEStoryCatalog;

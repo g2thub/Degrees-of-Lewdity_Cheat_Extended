@@ -32,6 +32,29 @@
         "clear-pending-transaction",
     ];
 
+    /**
+     * Check if two game versions are compatible.
+     * Allows build number differences (0.5.10.X) but blocks major/minor/patch changes.
+     */
+    function isVersionCompatible(eventVersion, gameVersion) {
+        if (eventVersion === gameVersion) return true;
+        if (!eventVersion || !gameVersion) return false;
+
+        const eventParts = String(eventVersion).split('.');
+        const gameParts = String(gameVersion).split('.');
+
+        // Must have at least 3 parts (major.minor.patch)
+        if (eventParts.length < 3 || gameParts.length < 3) return false;
+
+        // Compare major.minor.patch (indices 0, 1, 2)
+        // Allow build number (index 3) to differ
+        for (let i = 0; i < 3; i++) {
+            if (eventParts[i] !== gameParts[i]) return false;
+        }
+
+        return true;
+    }
+
     function clone(value, seen = new Map()) {
         if (value === null || typeof value !== "object") return value;
         if (seen.has(value)) return seen.get(value);
@@ -246,6 +269,7 @@
     return {
         GAME_VERSION,
         REQUIRED_CLEANUP,
+        isVersionCompatible,
         normalizeContract,
         inspect,
         runtimePlan,

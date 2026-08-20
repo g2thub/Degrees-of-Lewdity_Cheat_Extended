@@ -37,6 +37,29 @@
     const LINK_RULE = "launch only when exactly one visible native link targets storyStart";
     const RISK_LEVELS = new Set(["R0", "R1", "R2", "R3"]);
 
+    /**
+     * Check if two game versions are compatible.
+     * Allows build number differences (0.5.10.X) but blocks major/minor/patch changes.
+     */
+    function isVersionCompatible(eventVersion, gameVersion) {
+        if (eventVersion === gameVersion) return true;
+        if (!eventVersion || !gameVersion) return false;
+
+        const eventParts = String(eventVersion).split('.');
+        const gameParts = String(gameVersion).split('.');
+
+        // Must have at least 3 parts (major.minor.patch)
+        if (eventParts.length < 3 || gameParts.length < 3) return false;
+
+        // Compare major.minor.patch (indices 0, 1, 2)
+        // Allow build number (index 3) to differ
+        for (let i = 0; i < 3; i++) {
+            if (eventParts[i] !== gameParts[i]) return false;
+        }
+
+        return true;
+    }
+
     function clone(value, seen = new Map()) {
         if (value === null || typeof value !== "object") return value;
         if (seen.has(value)) return seen.get(value);
@@ -65,7 +88,7 @@
         requiredString(input.eventId, "eventId");
         requiredString(input.entryPassage, "entryPassage");
         requiredString(input.storyStart, "storyStart");
-        if (input.gameVersion != null && input.gameVersion !== GAME_VERSION) {
+        if (input.gameVersion != null && !isVersionCompatible(input.gameVersion, GAME_VERSION)) {
             throw new Error(`unsupported native-link game version: ${input.gameVersion}`);
         }
         if (!RISK_LEVELS.has(input.riskLevel)) throw new Error(`invalid native-link risk level: ${input.eventId}`);
@@ -270,6 +293,7 @@
     return {
         GAME_VERSION,
         LINK_RULE,
+        isVersionCompatible,
         normalizeContract,
         browserAdapter,
         createRuntimePlan,
