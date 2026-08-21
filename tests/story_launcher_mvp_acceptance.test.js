@@ -26,7 +26,7 @@ test('MVP profile freezes exactly five verified R1 launch IDs', () => {
   assert.equal(profile.schemaVersion, 1);
   assert.equal(profile.profileId, 'story-launcher-mvp-5');
   assert.equal(profile.gameVersion, '0.5.10.12');
-  assert.equal(profile.ceVersion, '1.22.1');
+  assert.equal(profile.ceVersion, '1.22.2');
   assert.equal(profile.recoveryPolicy, 'history-first');
   assert.equal(profile.e2ePolicy, 'cancelled-by-product-decision');
   assert.equal(profile.enabledNodeCount, EXPECTED_IDS.length);

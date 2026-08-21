@@ -29,28 +29,17 @@
     const TAB_ID = "storyEvents";
     const RECENT_LIMIT = 10;
     const STATUS_FILTERS = Object.freeze(["all", "verified", "source-adapted", "direct-safe", "condition-planned", "cataloged", "candidate"]);
+    const nodeVersionPolicy = typeof require === "function"
+        ? require("./CE_StoryVersionPolicy.js")
+        : null;
 
-    /**
-     * Check if two game versions are compatible.
-     * Allows build number differences (0.5.10.X) but blocks major/minor/patch changes.
-     */
-    function isVersionCompatible(eventVersion, gameVersion) {
-        if (eventVersion === gameVersion) return true;
-        if (!eventVersion || !gameVersion) return false;
-
-        const eventParts = String(eventVersion).split('.');
-        const gameParts = String(gameVersion).split('.');
-
-        // Must have at least 3 parts (major.minor.patch)
-        if (eventParts.length < 3 || gameParts.length < 3) return false;
-
-        // Compare major.minor.patch (indices 0, 1, 2)
-        // Allow build number (index 3) to differ
-        for (let i = 0; i < 3; i++) {
-            if (eventParts[i] !== gameParts[i]) return false;
-        }
-
-        return true;
+    function resolveVersionPolicy(dependencies) {
+        const supplied = typeof dependencies?.versionPolicy === "function"
+            ? dependencies.versionPolicy()
+            : dependencies?.versionPolicy;
+        return supplied
+            || (typeof window !== "undefined" ? window.setup?.CEStoryVersionPolicy : null)
+            || nodeVersionPolicy;
     }
 
     function catalogApi() {
@@ -81,7 +70,9 @@
         "adapter-unavailable": "此事件的启动适配器尚未加载。",
         "event-not-verified": "此事件尚未通过真实游戏验证，正式版本暂不可启动。",
         "event-in-testing": "⚠️ 测试模式：此事件未经完整验证，可能存在问题。请在测试存档上尝试并反馈 bug。",
-        "game-version-mismatch": "当前游戏版本与事件适配版本不一致。",
+        "game-version-mismatch": "当前游戏版本不在剧情启动器的宽容支持范围内。",
+        "unsupported-catalog-version": "剧情目录并非来自已验证的 0.5.10.12 基线。",
+        "version-policy-unavailable": "剧情版本兼容策略尚未加载。",
         "passage-api-unavailable": "游戏剧情索引尚未加载，请等待游戏初始化完成后重试。",
         "story-start-unavailable": "当前游戏版本中找不到该剧情开头。",
         "inspect-failed": "读取当前角色条件时发生错误。",
@@ -119,14 +110,41 @@
 
     function inspectEvent(definition, dependencies = {}) {
         const actualVersion = gameVersionOf(dependencies);
-        if (actualVersion !== definition.gameVersion) {
+        const policy = resolveVersionPolicy(dependencies);
+        if (!policy || typeof policy.assessHostVersion !== "function") {
+            return {
+                definition,
+                plan: null,
+                diagnostics: [{ requirementId: null, code: "version-policy-unavailable" }],
+                canLaunch: false,
+                versionAssessment: null,
+            };
+        }
+        if (!policy.validateCatalogVersion(definition.gameVersion)) {
+            return {
+                definition,
+                plan: null,
+                diagnostics: [{
+                    requirementId: null,
+                    code: "unsupported-catalog-version",
+                    expected: policy.BASELINE_VERSION,
+                    actual: definition.gameVersion || null,
+                }],
+                canLaunch: false,
+                versionAssessment: null,
+            };
+        }
+        const versionAssessment = policy.assessHostVersion(actualVersion, definition.gameVersion);
+        if (!versionAssessment.supported) {
             const diagnostic = {
                 requirementId: null,
                 code: "game-version-mismatch",
+                reason: versionAssessment.code,
                 expected: definition.gameVersion,
                 actual: actualVersion || null,
+                supportedRange: versionAssessment.range,
             };
-            return { definition, plan: null, diagnostics: [diagnostic], canLaunch: false };
+            return { definition, plan: null, diagnostics: [diagnostic], canLaunch: false, versionAssessment };
         }
         const adapter = adapterFor(definition, dependencies);
         if (!adapter || typeof adapter.inspect !== "function" || typeof adapter.launch !== "function") {
@@ -135,6 +153,7 @@
                 plan: null,
                 diagnostics: [{ requirementId: null, code: "adapter-unavailable" }],
                 canLaunch: false,
+                versionAssessment,
             };
         }
         try {
@@ -152,6 +171,7 @@
                         adaptationStatus: definition.adaptationStatus,
                     }],
                     canLaunch: false,
+                    versionAssessment,
                 };
             }
             if (definition.adaptationStatus !== "verified" && !allowDirectEntry && allowUnverifiedForTesting) {
@@ -161,7 +181,7 @@
                     adaptationStatus: definition.adaptationStatus,
                 });
             }
-            return { definition, plan, diagnostics, canLaunch: plan?.ok === true };
+            return { definition, plan, diagnostics, canLaunch: plan?.ok === true, versionAssessment };
         } catch (error) {
             return {
                 definition,
@@ -172,6 +192,7 @@
                     message: String(error?.message || error),
                 }],
                 canLaunch: false,
+                versionAssessment,
             };
         }
     }
@@ -279,6 +300,10 @@
         card.appendChild(heading);
         card.appendChild(element(document, "div", "dol-desc",
             `${item.definition.importance === "major" ? "主要剧情" : "次要剧情"} · 风险：${item.definition.riskLevel} · 适配成熟度：${item.definition.adaptationStatus}`));
+        if (item.versionAssessment?.status === "compatible-forward") {
+            card.appendChild(element(document, "div", "dol-status",
+                `兼容模式：当前宿主 ${item.versionAssessment.actual}；已验证基线 ${item.versionAssessment.expected}`));
+        }
         card.appendChild(element(
             document,
             "div",
@@ -409,6 +434,7 @@
         const saveUiState = value => { const container = stateContainer(); if (container) container.CE_storyEventsUI = normalizeUiState(value); };
         const dependencies = {
             gameVersion: () => root.StartConfig?.version || null,
+            versionPolicy: () => root.setup?.CEStoryVersionPolicy || null,
             adapterFor: definition => (definition.directEntry
                 && typeof root.setup?.CEStoryDirectEntry?.createEventAdapter === "function"
                     ? root.setup.CEStoryDirectEntry.createEventAdapter(root, definition)
@@ -468,5 +494,6 @@
         createBrowserFacade,
         installTab,
         enabledItems,
+        resolveVersionPolicy,
     };
 });

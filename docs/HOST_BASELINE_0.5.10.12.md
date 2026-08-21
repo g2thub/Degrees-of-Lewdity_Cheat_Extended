@@ -74,7 +74,14 @@ GitHub release API 返回的 ZIP digest 与本地下载后计算的值一致。
 }
 ```
 
-本地整合 HTML 的 SHA 和内嵌 ZIP inventory 可以静态复现；最终启用状态、依赖处理后的加载顺序和加载后 `Story`/`setup` 指纹只能由真实浏览器采集。版本或支持键任一部分不匹配时，剧情强制触发功能必须降级为禁用。`setupSurfaceFingerprintSha256` 是粗粒度 API 兼容门禁，不能代替逐事件的 passage/widget/函数指纹。
+本地整合 HTML 的 SHA 和内嵌 ZIP inventory 可以静态复现；最终启用状态、依赖处理后的加载顺序和加载后 `Story`/`setup` 指纹只能由真实浏览器采集。`setupSurfaceFingerprintSha256` 是粗粒度 API 兼容门禁，不能代替逐事件的 passage/widget/函数指纹。
+
+从 CE `1.22.2` 起，必须区分“验证基线”和“宽容运行支持”：
+
+- `0.5.10.12` 仍是唯一的目录来源、合同、内容指纹和完整支持键验证基线；其它宿主不得冒充该来源版本或继承其已验证声明。
+- 运行宿主采用完整四段数值区间 `>=0.5.10.12 <0.5.11.0`。基线后的同线版本属于 capability-gated best-effort 支持，不代表其宿主 SHA、Mod inventory 或全局 Story 指纹已经获批。
+- 版本范围匹配只允许继续执行逐入口门禁；目标 passage、SugarCube API、唯一原生链接、风险确认、写入 allowlist、补偿和看门狗任一检查失败，仍必须在副作用前禁用该入口。
+- `0.5.10.11` 及更早版本、`0.5.11.0` 及以后版本，以及缺失、非四段或带后缀的版本字符串一律 fail closed。后续扩大窗口必须显式修改统一版本策略并补齐回归矩阵。
 
 ### 1.4 内嵌 Mod inventory
 
@@ -124,7 +131,7 @@ Lyra@0.5.10.12-1.0.8a-0628-besc-hikari-ucb
 maplebirch 和 CE 没有嵌入当前 HTML，而是在测试时外部加载：
 
 - maplebirch 源码 HEAD/tag `maplebirch-release-v4.1.14`：`cf57f88cfaac9536bdf8d28b6ada64724dd1fead`；`package.json` 与本地 Mod ZIP manifest 均声明 `4.1.14`。本地 `package/maplebirch-0.5.10.12-v4.1.14.mod.zip` SHA-256 为 `a95583750131c718a236a3a925e294f7b2b373452b499b6ef3b103d3cbef1f8a`。
-- CE `boot.json` 声明版本 `1.22.1`，要求 maplebirch `>=4.1.14` 和 GameVersion `>=0.5.5.9`。本地 release tag `v1.22.1` 解析到 `71dab2df286807429a41a566bba17e8b1b5c15e3`；当前开发 HEAD 会继续前进，测试报告必须另记实际 HEAD。原始 ZIP SHA-256 为 `9eeeb909dbb9bb3c57a81b8e68e97995a0ca31710488bcdaf2841a01a4d28626`。
+- CE `boot.json` 声明版本 `1.22.2`，要求 maplebirch `>=4.1.14` 和 GameVersion `>=0.5.5.9`。本节保留的 `v1.22.1` commit 与 ZIP SHA-256 仅是上一版基线证据；`1.22.2` 测试报告和 Release 必须另记实际 tag commit 与新 ZIP SHA-256。
 
 ## 3. 复现命令
 

@@ -10,11 +10,16 @@
         let installed = false;
         const mount = () => {
             if (!target.setup || !Object.isExtensible(target.setup)) return false;
-            const contracts = [
-                ...(target.setup.CEStoryWave3AContracts || []),
-                ...(target.setup.CEStoryLowRiskBulkContracts || []),
-            ];
-            const facade = pluginApi.createBrowserFacade(target, contracts);
+            const facade = pluginApi.createBrowserFacadeFromRegistries(target, [
+                {
+                    registryId: "wave3a",
+                    registry: target.setup.CEStoryWave3AContractRegistry,
+                },
+                {
+                    registryId: "low-risk-bulk",
+                    registry: target.setup.CEStoryLowRiskBulkContractRegistry,
+                },
+            ]);
             target.setup.CEStoryNativeLinkRegistry = facade;
             target.setup.CEStoryNativeLinkContractRegistry = pluginApi;
             installed = true;
@@ -36,28 +41,18 @@
     const SHA256 = /^[a-f0-9]{64}$/i;
     const LINK_RULE = "launch only when exactly one visible native link targets storyStart";
     const RISK_LEVELS = new Set(["R0", "R1", "R2", "R3"]);
+    const nodeVersionPolicy = typeof require === "function"
+        ? require("./CE_StoryVersionPolicy.js")
+        : null;
 
-    /**
-     * Check if two game versions are compatible.
-     * Allows build number differences (0.5.10.X) but blocks major/minor/patch changes.
-     */
+    function versionPolicy(root) {
+        return root?.setup?.CEStoryVersionPolicy
+            || (typeof window !== "undefined" ? window.setup?.CEStoryVersionPolicy : null)
+            || nodeVersionPolicy;
+    }
+    // Backward-compatible alias for callers of the short-lived 2026-08-20 API.
     function isVersionCompatible(eventVersion, gameVersion) {
-        if (eventVersion === gameVersion) return true;
-        if (!eventVersion || !gameVersion) return false;
-
-        const eventParts = String(eventVersion).split('.');
-        const gameParts = String(gameVersion).split('.');
-
-        // Must have at least 3 parts (major.minor.patch)
-        if (eventParts.length < 3 || gameParts.length < 3) return false;
-
-        // Compare major.minor.patch (indices 0, 1, 2)
-        // Allow build number (index 3) to differ
-        for (let i = 0; i < 3; i++) {
-            if (eventParts[i] !== gameParts[i]) return false;
-        }
-
-        return true;
+        return versionPolicy()?.isHostVersionSupported?.(gameVersion, eventVersion) === true;
     }
 
     function clone(value, seen = new Map()) {
@@ -81,6 +76,27 @@
         return value;
     }
 
+    function contractsFromRegistry(registry, registryId = "native-link") {
+        if (!registry || typeof registry !== "object" || Array.isArray(registry)) {
+            throw new Error(`${registryId} contract registry must be an object`);
+        }
+        const policy = versionPolicy();
+        if (!policy || typeof policy.validateCatalogVersion !== "function") {
+            throw new Error("story version policy is unavailable");
+        }
+        if (!policy.validateCatalogVersion(registry.gameVersion)) {
+            throw new Error(`unsupported ${registryId} registry game version: ${registry.gameVersion ?? "missing"}`);
+        }
+        if (!Array.isArray(registry.contracts)) {
+            throw new Error(`${registryId} contract registry requires contracts`);
+        }
+        return registry.contracts.map(contract => {
+            if (!contract || typeof contract !== "object" || Array.isArray(contract)
+                || Object.prototype.hasOwnProperty.call(contract, "gameVersion")) return contract;
+            return { ...contract, gameVersion: registry.gameVersion };
+        });
+    }
+
     function normalizeContract(input) {
         if (!input || typeof input !== "object" || Array.isArray(input)) {
             throw new Error("native-link contract must be an object");
@@ -88,7 +104,11 @@
         requiredString(input.eventId, "eventId");
         requiredString(input.entryPassage, "entryPassage");
         requiredString(input.storyStart, "storyStart");
-        if (input.gameVersion != null && !isVersionCompatible(input.gameVersion, GAME_VERSION)) {
+        const policy = versionPolicy();
+        if (!policy || typeof policy.validateCatalogVersion !== "function") {
+            throw new Error("story version policy is unavailable");
+        }
+        if (!policy.validateCatalogVersion(input.gameVersion)) {
             throw new Error(`unsupported native-link game version: ${input.gameVersion}`);
         }
         if (!RISK_LEVELS.has(input.riskLevel)) throw new Error(`invalid native-link risk level: ${input.eventId}`);
@@ -206,14 +226,28 @@
         const inspect = () => {
             const diagnostics = [];
             const actualVersion = root.StartConfig?.version || null;
-            if (actualVersion !== contract.gameVersion) {
-                diagnostics.push({ code: "game-version-mismatch", expected: contract.gameVersion, actual: actualVersion });
+            const policy = versionPolicy(root);
+            let versionAssessment = null;
+            if (!policy || typeof policy.assessHostVersion !== "function") {
+                diagnostics.push({ code: "version-policy-unavailable" });
+            } else {
+                versionAssessment = policy.assessHostVersion(actualVersion, contract.gameVersion);
+                if (!versionAssessment.supported) {
+                    diagnostics.push({
+                        code: "game-version-mismatch",
+                        reason: versionAssessment.code,
+                        expected: contract.gameVersion,
+                        actual: actualVersion,
+                        supportedRange: versionAssessment.range,
+                    });
+                }
             }
-            if (typeof root.Story?.has !== "function") {
+            const story = root.SugarCube?.Story || root.Story;
+            if (typeof story?.has !== "function") {
                 diagnostics.push({ code: "passage-api-unavailable" });
             } else {
-                if (!root.Story.has(contract.entryPassage)) diagnostics.push({ code: "entry-passage-unavailable", passage: contract.entryPassage });
-                if (!root.Story.has(contract.storyStart)) diagnostics.push({ code: "story-start-unavailable", passage: contract.storyStart });
+                if (!story.has(contract.entryPassage)) diagnostics.push({ code: "entry-passage-unavailable", passage: contract.entryPassage });
+                if (!story.has(contract.storyStart)) diagnostics.push({ code: "story-start-unavailable", passage: contract.storyStart });
             }
             if (!root.setup?.CEStoryRuntime || typeof root.setup.CEStoryRuntime.begin !== "function") {
                 diagnostics.push({ code: "runtime-adapter-unavailable" });
@@ -234,6 +268,7 @@
                 writes: [],
                 allowedPaths: [],
                 diagnostics,
+                versionAssessment,
                 contract,
             });
         };
@@ -249,9 +284,9 @@
         return Object.freeze({ inspect, launch });
     }
 
-    function createBrowserFacade(root, inputs = []) {
+    function createBrowserFacade(root, inputs = [], initialErrors = []) {
         const byId = new Map();
-        const errors = [];
+        const errors = initialErrors.map(error => ({ ...error }));
         for (const input of inputs || []) {
             let contract;
             try { contract = normalizeContract(input); }
@@ -290,14 +325,39 @@
         });
     }
 
+    function createBrowserFacadeFromRegistries(root, sources = []) {
+        const inputs = [];
+        const errors = [];
+        for (const source of sources || []) {
+            const registryId = typeof source?.registryId === "string" && source.registryId.trim()
+                ? source.registryId : "native-link";
+            try {
+                inputs.push(...contractsFromRegistry(source?.registry, registryId));
+            } catch (error) {
+                const message = String(error?.message || error);
+                errors.push({
+                    eventId: null,
+                    registryId,
+                    code: "invalid-native-link-registry",
+                    error: message,
+                    reason: message,
+                });
+            }
+        }
+        return createBrowserFacade(root, inputs, errors);
+    }
+
     return {
         GAME_VERSION,
         LINK_RULE,
         isVersionCompatible,
+        versionPolicy,
+        contractsFromRegistry,
         normalizeContract,
         browserAdapter,
         createRuntimePlan,
         createEventAdapter,
         createBrowserFacade,
+        createBrowserFacadeFromRegistries,
     };
 });

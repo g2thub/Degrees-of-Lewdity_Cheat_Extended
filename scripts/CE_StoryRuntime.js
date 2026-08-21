@@ -34,6 +34,16 @@
     const RECOVERY_POLICIES = Object.freeze([DEFAULT_RECOVERY_POLICY]);
     const FORBIDDEN_SEGMENTS = new Set(["__proto__", "prototype", "constructor"]);
     const PATH_PATTERN = /^(V|T)(?:\.(?:[A-Za-z_$][A-Za-z0-9_$]*|[0-9]+))+$/;
+    const nodeVersionPolicy = typeof require === "function"
+        ? require("./CE_StoryVersionPolicy.js")
+        : null;
+
+    function resolveVersionPolicy(env) {
+        const supplied = typeof env?.versionPolicy === "function" ? env.versionPolicy() : env?.versionPolicy;
+        return supplied
+            || (typeof window !== "undefined" ? window.setup?.CEStoryVersionPolicy : null)
+            || nodeVersionPolicy;
+    }
 
     function cloneValue(value, seen = new Map()) {
         if (value === null || typeof value !== "object") return value;
@@ -539,8 +549,16 @@
             try {
                 plan = normalizePlan(input);
                 const actualVersion = typeof env.gameVersion === "function" ? env.gameVersion() : null;
-                if (actualVersion !== plan.gameVersion) {
-                    throw new Error(`unsupported game version: expected ${plan.gameVersion}, got ${actualVersion || "unknown"}`);
+                const policy = resolveVersionPolicy(env);
+                if (!policy || typeof policy.assessHostVersion !== "function") {
+                    throw new Error("story version policy is unavailable");
+                }
+                if (!policy.validateCatalogVersion(plan.gameVersion)) {
+                    throw new Error(`unsupported catalog version: ${plan.gameVersion}`);
+                }
+                const versionAssessment = policy.assessHostVersion(actualVersion, plan.gameVersion);
+                if (!versionAssessment.supported) {
+                    throw new Error(`unsupported game version: expected ${versionAssessment.range.label}, got ${actualVersion || "unknown"} (${versionAssessment.code})`);
                 }
                 if (typeof env.passageExists !== "function" || !env.passageExists(plan.entryPassage)) {
                     throw new Error(`entry passage does not exist: ${plan.entryPassage}`);
@@ -614,7 +632,11 @@
                 T: () => root.State?.temporary || root.T || {},
             },
             gameVersion: () => root.StartConfig?.version || null,
-            passageExists: name => !!(root.Story && typeof root.Story.has === "function" && root.Story.has(name)),
+            versionPolicy: () => root.setup?.CEStoryVersionPolicy || null,
+            passageExists: name => {
+                const story = root.SugarCube?.Story || root.Story;
+                return typeof story?.has === "function" && story.has(name);
+            },
             play: name => {
                 const engine = root.Engine || root.SugarCube?.Engine;
                 if (!engine || typeof engine.play !== "function") throw new Error("Engine.play is unavailable");
@@ -641,5 +663,6 @@
         createStateAdapter,
         createRuntime,
         browserEnvironment,
+        resolveVersionPolicy,
     };
 });

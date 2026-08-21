@@ -9,27 +9,17 @@
     "use strict";
     const GAME_VERSION = "0.5.10.12";
 
-    /**
-     * Check if two game versions are compatible.
-     * Allows build number differences (0.5.10.X) but blocks major/minor/patch changes.
-     */
+    const nodeVersionPolicy = typeof require === "function"
+        ? require("./CE_StoryVersionPolicy.js")
+        : null;
+    function versionPolicy(root) {
+        return root?.setup?.CEStoryVersionPolicy
+            || (typeof window !== "undefined" ? window.setup?.CEStoryVersionPolicy : null)
+            || nodeVersionPolicy;
+    }
+    // Backward-compatible alias for callers of the short-lived 2026-08-20 API.
     function isVersionCompatible(eventVersion, gameVersion) {
-        if (eventVersion === gameVersion) return true;
-        if (!eventVersion || !gameVersion) return false;
-
-        const eventParts = String(eventVersion).split('.');
-        const gameParts = String(gameVersion).split('.');
-
-        // Must have at least 3 parts (major.minor.patch)
-        if (eventParts.length < 3 || gameParts.length < 3) return false;
-
-        // Compare major.minor.patch (indices 0, 1, 2)
-        // Allow build number (index 3) to differ
-        for (let i = 0; i < 3; i++) {
-            if (eventParts[i] !== gameParts[i]) return false;
-        }
-
-        return true;
+        return versionPolicy()?.isHostVersionSupported?.(gameVersion, eventVersion) === true;
     }
 
     function currentVersion(root) { return root?.StartConfig?.version || null; }
@@ -41,13 +31,30 @@
     }
     function inspect(root, event) {
         const diagnostics=[];
-        if (event?.gameVersion !== GAME_VERSION) diagnostics.push({code:'unsupported-catalog-version', expected:GAME_VERSION, actual:event?.gameVersion||null});
+        const policy = versionPolicy(root);
+        let versionAssessment = null;
+        if (!policy || typeof policy.assessHostVersion !== "function") {
+            diagnostics.push({code:'version-policy-unavailable'});
+        } else {
+            if (!policy.validateCatalogVersion(event?.gameVersion)) {
+                diagnostics.push({code:'unsupported-catalog-version', expected:GAME_VERSION, actual:event?.gameVersion||null});
+            }
+            versionAssessment = policy.assessHostVersion(currentVersion(root), event?.gameVersion);
+            if (!versionAssessment.supported) {
+                diagnostics.push({
+                    code:'game-version-mismatch',
+                    reason:versionAssessment.code,
+                    expected:event?.gameVersion||GAME_VERSION,
+                    actual:currentVersion(root),
+                    supportedRange:versionAssessment.range,
+                });
+            }
+        }
         if (typeof event?.storyStart !== 'string' || !event.storyStart.trim()) diagnostics.push({code:'story-start-invalid'});
-        if (currentVersion(root) !== event.gameVersion) diagnostics.push({code:'game-version-mismatch', expected:event.gameVersion, actual:currentVersion(root)});
         const story = storyApi(root);
         if (typeof story?.has !== 'function') diagnostics.push({code:'passage-api-unavailable'});
         else if (!passageExists(root,event.storyStart)) diagnostics.push({code:'story-start-unavailable', passage:event.storyStart});
-        return Object.freeze({ok:diagnostics.length===0,eventId:event.eventId,storyStart:event.storyStart,writes:[],allowedPaths:[],diagnostics});
+        return Object.freeze({ok:diagnostics.length===0,eventId:event?.eventId,storyStart:event?.storyStart,writes:[],allowedPaths:[],diagnostics,versionAssessment});
     }
     function createEventAdapter(root,event) {
         return Object.freeze({
@@ -71,5 +78,5 @@
             launch:eventId=>{const a=byId.get(eventId); return a?createEventAdapter(root,a).launch():{ok:false,reason:'event-not-found'};},
         });
     }
-    return {GAME_VERSION,isVersionCompatible,storyApi,engineApi,passageExists,inspect,createEventAdapter,createBrowserFacade};
+    return {GAME_VERSION,isVersionCompatible,versionPolicy,storyApi,engineApi,passageExists,inspect,createEventAdapter,createBrowserFacade};
 });

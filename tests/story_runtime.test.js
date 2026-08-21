@@ -46,6 +46,7 @@ function harness(overrides = {}) {
 test('invalid plans fail before navigation, hooks, or state changes', () => {
   for (const changes of [
     { gameVersion: '0.5.10.11' },
+    { gameVersion: '0.5.10.13' },
     { entryPassage: 'Missing' },
     { storyStart: 'Missing' },
     { allowedPaths: ['V.money'], writes: [{ path: 'V.nested.stage', value: 4 }] },
@@ -60,6 +61,32 @@ test('invalid plans fail before navigation, hooks, or state changes', () => {
     assert.deepEqual(value.played, []);
     assert.equal(value.active.size, 0);
     assert.equal(value.runtime.getPending(), null);
+  }
+});
+
+test('runtime accepts audited plans on supported forward host revisions', () => {
+  for (const hostVersion of ['0.5.10.12', '0.5.10.13', '0.5.10.99', ' V0.5.10.13 ']) {
+    const value = harness({ gameVersion: () => hostVersion });
+    const result = value.runtime.begin(value.plan());
+    assert.equal(result.ok, true, hostVersion);
+    assert.deepEqual(value.played, ['Entry'], hostVersion);
+    assert.equal(value.runtime.getPending().eventId, 'fixture:event', hostVersion);
+    assert.deepEqual(value.V, { money: 100, nested: { stage: 2 } }, hostVersion);
+    value.runtime.cancel('matrix-cleanup');
+  }
+});
+
+test('runtime rejects unsupported, malformed, and missing host versions before side effects', () => {
+  for (const hostVersion of ['0.5.10.11', '0.5.11.0', '0.6.0.0', '0.5.10', 'bad', '', null, undefined]) {
+    const value = harness({ gameVersion: () => hostVersion });
+    const before = structuredClone(value.V);
+    const result = value.runtime.begin(value.plan());
+    assert.equal(result.ok, false, String(hostVersion));
+    assert.equal(result.reason, 'invalid-plan', String(hostVersion));
+    assert.deepEqual(value.V, before, String(hostVersion));
+    assert.deepEqual(value.played, [], String(hostVersion));
+    assert.equal(value.active.size, 0, String(hostVersion));
+    assert.equal(value.runtime.getPending(), null, String(hostVersion));
   }
 });
 

@@ -225,15 +225,42 @@ test('browser facade enables direct-entry catalog nodes in production', () => {
   assert.equal(verifiedOn.diagnostics.some(item => item.code === 'event-in-testing'), false);
 });
 
-test('version mismatch disables B1 without inspecting or launching it', () => {
+test('forward-compatible host revisions can inspect and launch B1', () => {
+  const calls = [];
+  const value = dependencies({ ok: true, diagnostics: [], writes: [] }, calls);
+  value.gameVersion = '0.5.10.13';
+  const definition = tab.EVENT_DEFINITIONS.find(event => event.eventId === b1.EVENT_ID);
+  const inspected = tab.inspectEvent(definition, value);
+  assert.equal(inspected.canLaunch, true);
+  assert.equal(inspected.diagnostics.some(item => item.code === 'game-version-mismatch'), false);
+  assert.equal(tab.launchEvent(b1.EVENT_ID, value).ok, true);
+  assert.deepEqual(calls, ['inspect', 'inspect', 'launch']);
+});
+
+test('version outside the supported line disables B1 without inspecting or launching it', () => {
   const calls = [];
   const value = dependencies({ ok: true }, calls);
-  value.gameVersion = '0.5.10.13';
+  value.gameVersion = '0.5.11.0';
   const listed = tab.inspectAll(value);
   assert.equal(listed.length, tab.EVENT_DEFINITIONS.length);
   assert.equal(listed[0].canLaunch, false);
   assert.equal(listed[0].diagnostics[0].code, 'game-version-mismatch');
+  assert.equal(listed[0].diagnostics[0].reason, 'game-version-outside-supported-range');
   assert.equal(tab.launchEvent(b1.EVENT_ID, value).reason, 'conditions-unresolved');
+  assert.deepEqual(calls, []);
+});
+
+test('catalog provenance stays pinned to the audited baseline', () => {
+  const calls = [];
+  const value = dependencies({ ok: true }, calls);
+  value.gameVersion = '0.5.10.13';
+  const definition = {
+    ...tab.EVENT_DEFINITIONS.find(event => event.eventId === b1.EVENT_ID),
+    gameVersion: '0.5.10.13',
+  };
+  const inspected = tab.inspectEvent(definition, value);
+  assert.equal(inspected.canLaunch, false);
+  assert.equal(inspected.diagnostics[0].code, 'unsupported-catalog-version');
   assert.deepEqual(calls, []);
 });
 
