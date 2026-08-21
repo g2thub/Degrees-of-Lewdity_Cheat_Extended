@@ -1,10 +1,12 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const adapter = require("../scripts/CE_StoryAdapter_Wave3C.js");
+const registry = require("../scripts/CE_StoryWave3CContracts.js");
 
 function readyContract(overrides = {}) {
     return {
         eventId: "dol-0.5.10.12:estate-and-manor-events:estate-manor-approach",
+        gameVersion: "0.5.10.12",
         riskLevel: "R2",
         entryPassage: "Estate Manor",
         storyStart: "Estate Manor Approach",
@@ -47,6 +49,43 @@ test("normalizeContract accepts ready unique-link R2 contracts and rejects write
     assert.throws(() => adapter.normalizeContract(readyContract({
         promotion: { status: "integration-ready", verified: true, sourceAdaptedRecommended: true },
     })), /cannot claim verified/);
+    assert.throws(() => adapter.normalizeContract(readyContract({
+        gameVersion: "0.5.10.13",
+    })), /unsupported.*game version/i);
+    const missingVersion = readyContract();
+    delete missingVersion.gameVersion;
+    assert.throws(() => adapter.normalizeContract(missingVersion), /unsupported.*game version/i);
+    assert.throws(() => adapter.normalizeContract(readyContract({
+        gameVersion: null,
+    })), /unsupported.*game version/i);
+});
+
+test("Wave 3C registry envelope provenance is exact and injected into generated rows", () => {
+    const projected = adapter.contractsFromRegistry(registry);
+    assert.equal(projected.length, registry.contracts.length);
+    assert.equal(projected.every(contract => contract.gameVersion === adapter.GAME_VERSION), true);
+
+    const facade = adapter.createFacadeFromRegistry({ setup: {} }, registry);
+    assert.equal(facade.eventIds().length, registry.contracts.length);
+    assert.deepEqual(facade.errors(), []);
+
+    const target = { setup: { CEStoryWave3CContractRegistry: registry } };
+    adapter.register(target);
+    assert.equal(target.setup.CEStoryWave3C.eventIds().length, registry.contracts.length);
+    assert.deepEqual(target.setup.CEStoryWave3C.errors(), []);
+
+    for (const [name, value] of [
+        ["missing envelope version", { contracts: [] }],
+        ["null envelope version", { gameVersion: null, contracts: [] }],
+        ["wrong envelope version", { gameVersion: "0.5.10.13", contracts: [] }],
+        ["missing contracts", { gameVersion: adapter.GAME_VERSION }],
+    ]) {
+        assert.throws(() => adapter.contractsFromRegistry(value), /registry (game version|requires contracts)/, name);
+        const rejected = adapter.createFacadeFromRegistry({ setup: {} }, value);
+        assert.deepEqual(rejected.eventIds(), [], name);
+        assert.equal(rejected.errors().length, 1, name);
+        assert.equal(rejected.errors()[0].code, "invalid-wave3c-registry", name);
+    }
 });
 
 test("inspect is read-only and held contracts stay fail-closed", () => {
@@ -61,6 +100,32 @@ test("inspect is read-only and held contracts stay fail-closed", () => {
     assert.equal(adapter.inspect(ready, state, { gameVersion: "0.5.10.12", passageExists: () => true, visibleLinkCount: 1 }).ok, true);
     assert.equal(adapter.inspect(held, state, { gameVersion: "0.5.10.12", passageExists: () => true, visibleLinkCount: 2 }).ok, false);
     assert.deepEqual(state, snapshot);
+});
+
+test("inspect accepts forward host revisions and rejects old, cross-line, invalid, or missing versions", () => {
+    const contract = adapter.normalizeContract(readyContract());
+    const host = gameVersion => ({
+        gameVersion,
+        passageExists: () => true,
+        visibleLinkCount: 1,
+    });
+    for (const version of ["0.5.10.12", "0.5.10.13", "0.5.10.99", " v0.5.10.13 "]) {
+        const result = adapter.inspect(contract, {}, host(version));
+        assert.equal(result.ok, true, version);
+        assert.deepEqual(result.diagnostics, [], version);
+    }
+    const cases = [
+        ["0.5.10.11", "game-version-too-old"],
+        ["0.5.11.0", "game-version-outside-supported-range"],
+        ["other", "game-version-invalid"],
+        [null, "game-version-unavailable"],
+    ];
+    for (const [version, reason] of cases) {
+        const result = adapter.inspect(contract, {}, host(version));
+        const diagnostic = result.diagnostics.find(item => item.code === "game-version-mismatch");
+        assert.equal(result.ok, false, String(version));
+        assert.equal(diagnostic.reason, reason, String(version));
+    }
 });
 
 test("confirmAndLaunch requires confirmation and a unique visible native link", () => {

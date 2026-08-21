@@ -22,9 +22,12 @@ function link(target) {
 function rootFor(event, options = {}) {
   const played = [];
   const existing = new Set(options.passages || [event.storyStart]);
+  const version = Object.prototype.hasOwnProperty.call(options, 'version')
+    ? options.version
+    : event.gameVersion;
   return {
     root: {
-      StartConfig: { version: options.version || event.gameVersion },
+      StartConfig: { version },
       Story: { has: title => existing.has(title) },
       Engine: { play: title => { played.push(title); return true; } },
       setup: {},
@@ -57,14 +60,48 @@ test('direct-entry adapter enters storyStart for every catalog event', () => {
   }
 });
 
-test('direct-entry fails closed for missing passage or wrong game version', () => {
+test('direct-entry launches on supported forward host revisions', () => {
+  const event = registry.events[0];
+  for (const version of ['0.5.10.13', '0.5.10.99', ' v0.5.10.13 ']) {
+    const value = rootFor(event, { version });
+    const inspected = adapter.createEventAdapter(value.root, event).inspect();
+    assert.equal(inspected.ok, true, version);
+    assert.deepEqual(inspected.diagnostics, [], version);
+    assert.equal(adapter.createEventAdapter(value.root, event).launch().ok, true, version);
+    assert.deepEqual(value.played, [event.storyStart], version);
+  }
+});
+
+test('direct-entry fails closed for missing passage or unsupported host version', () => {
   const event = registry.events[0];
   const missing = rootFor(event, { passages: [] });
   assert.equal(adapter.createEventAdapter(missing.root, event).launch().reason, 'conditions-unresolved');
   assert.deepEqual(missing.played, []);
-  const wrong = rootFor(event, { version: 'other' });
-  assert.equal(adapter.createEventAdapter(wrong.root, event).launch().reason, 'conditions-unresolved');
-  assert.deepEqual(wrong.played, []);
+  const cases = [
+    ['0.5.10.11', 'game-version-too-old'],
+    ['0.5.11.0', 'game-version-outside-supported-range'],
+    ['other', 'game-version-invalid'],
+    [null, 'game-version-unavailable'],
+  ];
+  for (const [version, reason] of cases) {
+    const wrong = rootFor(event, { version });
+    const inspected = adapter.createEventAdapter(wrong.root, event).inspect();
+    const diagnostic = inspected.diagnostics.find(item => item.code === 'game-version-mismatch');
+    assert.equal(inspected.ok, false, String(version));
+    assert.equal(diagnostic.reason, reason, String(version));
+    assert.equal(adapter.createEventAdapter(wrong.root, event).launch().reason, 'conditions-unresolved');
+    assert.deepEqual(wrong.played, []);
+  }
+});
+
+test('direct-entry rejects catalog provenance outside the audited baseline', () => {
+  const event = { ...registry.events[0], gameVersion: '0.5.10.13' };
+  const value = rootFor(event, { version: '0.5.10.13' });
+  const inspected = adapter.createEventAdapter(value.root, event).inspect();
+  assert.equal(inspected.ok, false);
+  assert.equal(inspected.diagnostics.some(item => item.code === 'unsupported-catalog-version'), true);
+  assert.equal(adapter.createEventAdapter(value.root, event).launch().reason, 'conditions-unresolved');
+  assert.deepEqual(value.played, []);
 });
 
 test('direct-entry resolves Story and Engine from the SugarCube namespace', () => {

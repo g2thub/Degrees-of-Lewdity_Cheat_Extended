@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 
 const storyRuntime = require('../scripts/CE_StoryRuntime.js');
+const versionPolicy = require('../scripts/CE_StoryVersionPolicy.js');
 
 function fixture(options = {}) {
   const V = { money: 100, nested: { stage: 2 }, unchanged: ['a'] };
@@ -387,4 +388,24 @@ test('trigger restorer failures are diagnosed while ordinary receipt rollback co
   assert.equal(value.V.nested.stage, 2);
   assert.equal(Object.hasOwn(value.T, 'phase'), false);
   assert.equal(value.runtime.getPending(), null);
+});
+
+test('browser environment resolves Story and Engine from the SugarCube namespace', () => {
+  const played = [];
+  const root = {
+    StartConfig: { version: '0.5.10.13' },
+    setup: { CEStoryVersionPolicy: versionPolicy },
+    State: { variables: {}, temporary: {}, passage: 'Entry' },
+    SugarCube: {
+      Story: { has: name => ['Entry', 'Start'].includes(name) },
+      Engine: { play: name => { played.push(name); } },
+    },
+  };
+  const env = storyRuntime.browserEnvironment(root);
+
+  assert.equal(env.versionPolicy(), versionPolicy);
+  assert.equal(env.passageExists('Entry'), true);
+  assert.equal(env.passageExists('Missing'), false);
+  env.play('Start');
+  assert.deepEqual(played, ['Start']);
 });

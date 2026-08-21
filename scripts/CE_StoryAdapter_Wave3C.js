@@ -9,8 +9,10 @@
     function register(target, pluginApi) {
         const mount = () => {
             if (!target.setup || !Object.isExtensible(target.setup)) return false;
-            const contracts = target.setup.CEStoryWave3CContracts || [];
-            target.setup.CEStoryWave3C = pluginApi.createFacade(target, contracts);
+            target.setup.CEStoryWave3C = pluginApi.createFacadeFromRegistry(
+                target,
+                target.setup.CEStoryWave3CContractRegistry
+            );
             return true;
         };
         if (mount() || !target.document || typeof target.jQuery !== "function") return;
@@ -31,28 +33,18 @@
         "clear-launch-watchdog",
         "clear-pending-transaction",
     ];
+    const nodeVersionPolicy = typeof require === "function"
+        ? require("./CE_StoryVersionPolicy.js")
+        : null;
 
-    /**
-     * Check if two game versions are compatible.
-     * Allows build number differences (0.5.10.X) but blocks major/minor/patch changes.
-     */
+    function versionPolicy(root) {
+        return root?.setup?.CEStoryVersionPolicy
+            || (typeof window !== "undefined" ? window.setup?.CEStoryVersionPolicy : null)
+            || nodeVersionPolicy;
+    }
+    // Backward-compatible alias for callers of the short-lived 2026-08-20 API.
     function isVersionCompatible(eventVersion, gameVersion) {
-        if (eventVersion === gameVersion) return true;
-        if (!eventVersion || !gameVersion) return false;
-
-        const eventParts = String(eventVersion).split('.');
-        const gameParts = String(gameVersion).split('.');
-
-        // Must have at least 3 parts (major.minor.patch)
-        if (eventParts.length < 3 || gameParts.length < 3) return false;
-
-        // Compare major.minor.patch (indices 0, 1, 2)
-        // Allow build number (index 3) to differ
-        for (let i = 0; i < 3; i++) {
-            if (eventParts[i] !== gameParts[i]) return false;
-        }
-
-        return true;
+        return versionPolicy()?.isHostVersionSupported?.(gameVersion, eventVersion) === true;
     }
 
     function clone(value, seen = new Map()) {
@@ -85,6 +77,27 @@
         return true;
     }
 
+    function contractsFromRegistry(registry) {
+        if (!registry || typeof registry !== "object" || Array.isArray(registry)) {
+            throw new Error("Wave 3C contract registry must be an object");
+        }
+        const policy = versionPolicy();
+        if (!policy || typeof policy.validateCatalogVersion !== "function") {
+            throw new Error("story version policy is unavailable");
+        }
+        if (!policy.validateCatalogVersion(registry.gameVersion)) {
+            throw new Error(`unsupported Wave 3C registry game version: ${registry.gameVersion ?? "missing"}`);
+        }
+        if (!Array.isArray(registry.contracts)) {
+            throw new Error("Wave 3C contract registry requires contracts");
+        }
+        return registry.contracts.map(contract => {
+            if (!contract || typeof contract !== "object" || Array.isArray(contract)
+                || Object.prototype.hasOwnProperty.call(contract, "gameVersion")) return contract;
+            return { ...contract, gameVersion: registry.gameVersion };
+        });
+    }
+
     function normalizeContract(input) {
         if (!input || typeof input !== "object" || Array.isArray(input)) {
             throw new Error("Wave 3C contract must be an object");
@@ -95,6 +108,13 @@
         }
         if (typeof input.storyStart !== "string" || !input.storyStart.trim()) {
             throw new Error(`Wave 3C contract requires storyStart: ${input.eventId}`);
+        }
+        const policy = versionPolicy();
+        if (!policy || typeof policy.validateCatalogVersion !== "function") {
+            throw new Error("story version policy is unavailable");
+        }
+        if (!policy.validateCatalogVersion(input.gameVersion)) {
+            throw new Error(`unsupported Wave 3C game version: ${input.gameVersion}`);
         }
         if (input.riskLevel !== "R2") throw new Error(`Wave 3C contract is not R2: ${input.eventId}`);
         if (input.promotion?.verified === true) throw new Error(`Wave 3C contract cannot claim verified: ${input.eventId}`);
@@ -151,8 +171,18 @@
     function inspect(contract, state, host) {
         const diagnostics = [];
         if (contract.held) diagnostics.push({ code: "native-link-ambiguous", eventId: contract.eventId });
-        if (host?.gameVersion && host.gameVersion !== GAME_VERSION) {
-            diagnostics.push({ code: "game-version-mismatch", expected: GAME_VERSION, actual: host.gameVersion });
+        const policy = versionPolicy();
+        const versionAssessment = policy?.assessHostVersion?.(host?.gameVersion ?? null, contract.gameVersion);
+        if (!versionAssessment) {
+            diagnostics.push({ code: "version-policy-unavailable" });
+        } else if (!versionAssessment.supported) {
+            diagnostics.push({
+                code: "game-version-mismatch",
+                reason: versionAssessment.code,
+                expected: contract.gameVersion,
+                actual: host?.gameVersion ?? null,
+                supportedRange: versionAssessment.range,
+            });
         }
         if (host?.passageExists) {
             if (!host.passageExists(contract.entryPassage)) {
@@ -173,6 +203,7 @@
             allowedPaths: [],
             confirmationRequired: true,
             diagnostics,
+            versionAssessment,
             contract,
             statePresent: state != null,
         });
@@ -220,9 +251,9 @@
         }
     }
 
-    function createFacade(root, inputs = []) {
+    function createFacade(root, inputs = [], initialErrors = []) {
         const byId = new Map();
-        const errors = [];
+        const errors = initialErrors.map(error => ({ ...error }));
         for (const input of inputs || []) {
             let contract;
             try { contract = normalizeContract(input); }
@@ -248,7 +279,7 @@
                 if (!contract) return { ok: false, reason: "unknown-wave3c-event", diagnostics: [{ code: "unknown-wave3c-event" }] };
                 const liveHost = host || {
                     gameVersion: root.StartConfig?.version,
-                    passageExists: name => root.Story?.has?.(name) === true,
+                    passageExists: name => (root.SugarCube?.Story || root.Story)?.has?.(name) === true,
                     visibleLinkCount: adapter.visibleLinks(contract.storyStart).length,
                 };
                 return inspect(contract, state, liveHost);
@@ -266,15 +297,32 @@
         });
     }
 
+    function createFacadeFromRegistry(root, registry) {
+        try {
+            return createFacade(root, contractsFromRegistry(registry));
+        } catch (error) {
+            const message = String(error?.message || error);
+            return createFacade(root, [], [{
+                eventId: null,
+                code: "invalid-wave3c-registry",
+                error: message,
+                reason: message,
+            }]);
+        }
+    }
+
     return {
         GAME_VERSION,
         REQUIRED_CLEANUP,
         isVersionCompatible,
+        versionPolicy,
+        contractsFromRegistry,
         normalizeContract,
         inspect,
         runtimePlan,
         confirmAndLaunch,
         browserAdapter,
         createFacade,
+        createFacadeFromRegistry,
     };
 });

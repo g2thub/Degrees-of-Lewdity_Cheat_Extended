@@ -1,5 +1,36 @@
 # Changelog
 
+## [1.22.2] - 2026-08-21
+
+## Added
+- 新增统一 `CEStoryVersionPolicy`，集中解析、比较并审计剧情启动器的宿主版本范围，取代四处容易漂移的兼容判断副本。
+- 新增完整版本矩阵回归，覆盖精确基线、前向修订、旧版、跨版本线、缺失与畸形版本，以及 Tab、Runtime、DirectEntry、NativeLink 和 Wave 3C 五层门禁。
+
+## Changed
+- 剧情目录、合同、指纹和已验证证据继续严格固定 DoL `0.5.10.12`；运行时宿主改为前向宽容范围 `>=0.5.10.12 <0.5.11.0`。
+- `0.5.10.13` 及后续同线四段版本可在逐入口能力检查通过后启动；`0.5.10.11` 及更早版本、`0.5.11.0` 及以后版本仍安全拒绝。
+- `StoryRuntime` 现在执行最终版本策略门禁，补上 2026-08-20 初次兼容改动遗漏的事务型入口检查。
+- NativeLink 与 Wave 3C 合同保持严格来源版本，不再把其它版本的合同静默重写成 `0.5.10.12`；SugarCube `Story` API 继续作为全局 API 的兼容回退。
+- 剧情 Tab 会对前向宿主显示“兼容模式”提示；版本范围只解除版本号阻断，不绕过 passage、Engine、唯一链接、风险确认、状态 allowlist、回滚和看门狗门禁。
+
+## Testing
+- `node --test tests/*.test.js`
+- `node tools/pre-e2e-checks.js`
+- `node tools/test_capture_runtime_story_fingerprint.js`
+- `python -m unittest discover -s tools -p 'test_*.py' -v`
+- `python tools/release_regression.py --json`
+- `python tools/build_release.py`
+
+## Compatibility
+- 唯一已验证基线仍为 DoL `0.5.10.12`；`0.5.10.13+` 到 `<0.5.11.0` 属于 capability-gated best-effort 支持，不宣称具备相同的宿主指纹验证。
+- 宿主版本必须是完整四段非负整数；仅容忍首尾空白和可选 `v` 前缀。缺段、多段、预发布后缀或非数字版本全部 fail closed。
+
+## Rollback
+- 回退到 `v1.22.1`；剧情入口将恢复为仅允许精确 `0.5.10.12`。
+
+## Package
+- 发布包继续由 manifest 驱动确定性构建，并附相邻 SHA-256 校验文件。
+
 ## [1.22.1] - 2026-08-19
 
 ## Added

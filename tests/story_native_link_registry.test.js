@@ -9,12 +9,15 @@ const lowRisk = require('../scripts/CE_StoryLowRiskBulkContracts.js');
 const storyTab = require('../scripts/CE_StoryEventsTab.js');
 
 const ROOT = path.resolve(__dirname, '..');
-const ALL_CONTRACTS = [...wave3a.contracts, ...lowRisk.contracts];
+const ALL_CONTRACTS = [
+  ...wave3a.contracts.map(contract => ({ ...contract, gameVersion: wave3a.gameVersion })),
+  ...lowRisk.contracts.map(contract => ({ ...contract, gameVersion: lowRisk.gameVersion })),
+];
 const BASE_CONTRACT = lowRisk.contracts.find(contract => contract.sourceLinkEvidence);
 
 function copyContract() {
   assert.ok(BASE_CONTRACT, 'fixture requires one contract with source-link evidence');
-  return structuredClone(BASE_CONTRACT);
+  return { ...structuredClone(BASE_CONTRACT), gameVersion: lowRisk.gameVersion };
 }
 
 function makeLink(target, options = {}) {
@@ -45,9 +48,12 @@ function browserRoot(contract, options = {}) {
     };
   }
   const available = new Set(options.availablePassages || [contract.entryPassage, contract.storyStart]);
+  const version = Object.prototype.hasOwnProperty.call(options, 'version')
+    ? options.version
+    : nativeLinks.GAME_VERSION;
   return {
     root: {
-      StartConfig: { version: options.version || nativeLinks.GAME_VERSION },
+      StartConfig: { version },
       State: { passage: options.currentPassage || contract.entryPassage, variables: {} },
       Story: { has: passage => available.has(passage) },
       setup,
@@ -86,6 +92,9 @@ test('normalizeContract accepts fingerprint-only evidence and rejects malformed 
     ['non-unique source link', contract => { contract.sourceLinkEvidence.count = 2; }, /source-link evidence is incomplete/],
     ['wrong source target', contract => { contract.sourceLinkEvidence.target = 'Other Passage'; }, /source-link evidence is incomplete/],
     ['incomplete fingerprint pair', contract => { contract.sourceFingerprints.pop(); }, /requires SHA-256 sourceFingerprints/],
+    ['missing catalog provenance', contract => { delete contract.gameVersion; }, /unsupported native-link game version/],
+    ['null catalog provenance', contract => { contract.gameVersion = null; }, /unsupported native-link game version/],
+    ['wrong catalog provenance', contract => { contract.gameVersion = '0.5.10.13'; }, /unsupported native-link game version/],
     ['verified promotion', contract => { contract.promotion.verified = true; }, /cannot claim verified/],
     ['state write', contract => { contract.remedyContract.writes.push({ path: 'V.money', value: 1 }); }, /permits state writes/],
   ];
@@ -159,21 +168,79 @@ test('event adapter fails closed unless exactly one visible target link exists',
   }
 });
 
-test('event adapter fails closed for wrong version, missing passage, or missing runtime', () => {
+test('event adapter accepts supported forward host revisions', () => {
+  const contract = copyContract();
+  for (const version of ['0.5.10.13', '0.5.10.99', ' V0.5.10.13 ']) {
+    const visible = makeLink(contract.storyStart);
+    const { root, probes } = browserRoot(contract, { version, links: [visible] });
+    const adapter = nativeLinks.createBrowserFacade(root, [contract]).adapterFor(contract.eventId);
+    assert.equal(adapter.inspect().ok, true, version);
+    assert.equal(adapter.launch().ok, true, version);
+    assert.equal(probes.begins, 1, version);
+  }
+});
+
+test('registry envelopes require exact provenance and inject it only into versionless generated rows', () => {
+  const projected = nativeLinks.contractsFromRegistry(wave3a, 'wave3a');
+  assert.equal(projected.length, wave3a.contracts.length);
+  assert.equal(projected.every(contract => contract.gameVersion === nativeLinks.GAME_VERSION), true);
+
+  const facade = nativeLinks.createBrowserFacadeFromRegistries({ setup: {} }, [
+    { registryId: 'wave3a', registry: wave3a },
+    { registryId: 'low-risk-bulk', registry: lowRisk },
+  ]);
+  assert.equal(facade.eventIds().length, 105);
+  assert.deepEqual(facade.errors(), []);
+
+  const target = {
+    setup: {
+      CEStoryWave3AContractRegistry: wave3a,
+      CEStoryLowRiskBulkContractRegistry: lowRisk,
+    },
+  };
+  assert.equal(nativeLinks.register(target), true);
+  assert.equal(target.setup.CEStoryNativeLinkRegistry.eventIds().length, 105);
+  assert.deepEqual(target.setup.CEStoryNativeLinkRegistry.errors(), []);
+
+  for (const [name, registry] of [
+    ['missing envelope version', { contracts: [] }],
+    ['null envelope version', { gameVersion: null, contracts: [] }],
+    ['wrong envelope version', { gameVersion: '0.5.10.13', contracts: [] }],
+    ['missing contracts', { gameVersion: nativeLinks.GAME_VERSION }],
+  ]) {
+    assert.throws(() => nativeLinks.contractsFromRegistry(registry, name), /registry (game version|requires contracts)/, name);
+  }
+
+  const rejected = nativeLinks.createBrowserFacadeFromRegistries({ setup: {} }, [{
+    registryId: 'wrong-source',
+    registry: { gameVersion: '0.5.10.13', contracts: [copyContract()] },
+  }]);
+  assert.deepEqual(rejected.eventIds(), []);
+  assert.equal(rejected.errors().length, 1);
+  assert.equal(rejected.errors()[0].code, 'invalid-native-link-registry');
+});
+
+test('event adapter fails closed for unsupported version, missing passage, or missing runtime', () => {
   const contract = copyContract();
   const cases = [
-    ['wrong version', { version: '0.5.10.13' }, 'game-version-mismatch'],
+    ['old version', { version: '0.5.10.11' }, 'game-version-mismatch', 'game-version-too-old'],
+    ['outside range', { version: '0.5.11.0' }, 'game-version-mismatch', 'game-version-outside-supported-range'],
+    ['invalid version', { version: 'other' }, 'game-version-mismatch', 'game-version-invalid'],
+    ['missing version', { version: null }, 'game-version-mismatch', 'game-version-unavailable'],
     ['missing entry', { availablePassages: [contract.storyStart] }, 'entry-passage-unavailable'],
     ['missing target', { availablePassages: [contract.entryPassage] }, 'story-start-unavailable'],
     ['missing runtime', { runtime: false }, 'runtime-adapter-unavailable'],
   ];
 
-  for (const [name, options, code] of cases) {
+  for (const [name, options, code, reason] of cases) {
     const { root, probes } = browserRoot(contract, { links: [makeLink(contract.storyStart)], ...options });
     const adapter = nativeLinks.createBrowserFacade(root, [contract]).adapterFor(contract.eventId);
     const inspected = adapter.inspect();
     assert.equal(inspected.ok, false, name);
     assert.equal(inspected.diagnostics.some(diagnostic => diagnostic.code === code), true, name);
+    if (reason) {
+      assert.equal(inspected.diagnostics.find(diagnostic => diagnostic.code === code).reason, reason, name);
+    }
     assert.equal(adapter.launch().reason, 'conditions-unresolved', name);
     assert.equal(probes.begins, 0, name);
   }

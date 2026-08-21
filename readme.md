@@ -14,6 +14,12 @@
 - [Degrees of Lewdity 中文本地化][DOLCN]  
 - [Simple Framework][SF] 或 [maplebirchframework][MF]  
 
+## 剧情事件启动器兼容范围
+
+- 剧情目录、合同与验证证据以 DoL `0.5.10.12` 为固定基线。
+- CE `1.22.2` 对完整四段宿主版本提供 `>=0.5.10.12 <0.5.11.0` 的前向宽容支持；基线以外属于 best-effort 兼容模式。
+- 兼容模式仍逐入口检查原版 passage、SugarCube API、唯一原生链接和事务安全；任何能力缺失都会拒绝启动，不会绕过风险确认或状态回滚。
+
 ---
 
 ## 功能概覽
