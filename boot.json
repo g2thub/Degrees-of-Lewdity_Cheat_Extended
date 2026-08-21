@@ -1,6 +1,6 @@
 {
   "name": "cheat extended",
-  "version": "1.22.2",
+  "version": "1.22.3",
   "styleFileList": [
     "css/CE_CSS.css",
     "css/CE_EnemyStateCss.css",
@@ -280,10 +280,6 @@
     {
       "modName": "SweetAlert2Mod",
       "version": "^1.0.0"
-    },
-    {
-      "modName": "GameVersion",
-      "version": ">=0.5.5.9"
     }
   ]
 }

@@ -168,9 +168,9 @@ test('event adapter fails closed unless exactly one visible target link exists',
   }
 });
 
-test('event adapter accepts supported forward host revisions', () => {
+test('event adapter ignores host version values', () => {
   const contract = copyContract();
-  for (const version of ['0.5.10.13', '0.5.10.99', ' V0.5.10.13 ']) {
+  for (const version of ['0.5.10.13', '0.5.10.11', '0.5.11.0', 'other', null]) {
     const visible = makeLink(contract.storyStart);
     const { root, probes } = browserRoot(contract, { version, links: [visible] });
     const adapter = nativeLinks.createBrowserFacade(root, [contract]).adapterFor(contract.eventId);
@@ -220,27 +220,20 @@ test('registry envelopes require exact provenance and inject it only into versio
   assert.equal(rejected.errors()[0].code, 'invalid-native-link-registry');
 });
 
-test('event adapter fails closed for unsupported version, missing passage, or missing runtime', () => {
+test('event adapter fails closed for missing passage or runtime', () => {
   const contract = copyContract();
   const cases = [
-    ['old version', { version: '0.5.10.11' }, 'game-version-mismatch', 'game-version-too-old'],
-    ['outside range', { version: '0.5.11.0' }, 'game-version-mismatch', 'game-version-outside-supported-range'],
-    ['invalid version', { version: 'other' }, 'game-version-mismatch', 'game-version-invalid'],
-    ['missing version', { version: null }, 'game-version-mismatch', 'game-version-unavailable'],
     ['missing entry', { availablePassages: [contract.storyStart] }, 'entry-passage-unavailable'],
     ['missing target', { availablePassages: [contract.entryPassage] }, 'story-start-unavailable'],
     ['missing runtime', { runtime: false }, 'runtime-adapter-unavailable'],
   ];
 
-  for (const [name, options, code, reason] of cases) {
+  for (const [name, options, code] of cases) {
     const { root, probes } = browserRoot(contract, { links: [makeLink(contract.storyStart)], ...options });
     const adapter = nativeLinks.createBrowserFacade(root, [contract]).adapterFor(contract.eventId);
     const inspected = adapter.inspect();
     assert.equal(inspected.ok, false, name);
     assert.equal(inspected.diagnostics.some(diagnostic => diagnostic.code === code), true, name);
-    if (reason) {
-      assert.equal(inspected.diagnostics.find(diagnostic => diagnostic.code === code).reason, reason, name);
-    }
     assert.equal(adapter.launch().reason, 'conditions-unresolved', name);
     assert.equal(probes.begins, 0, name);
   }

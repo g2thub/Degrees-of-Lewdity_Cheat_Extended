@@ -29,12 +29,11 @@
     "use strict";
 
     const BASELINE_VERSION = "0.5.10.12";
-    const MIN_SUPPORTED_VERSION = BASELINE_VERSION;
-    const MAX_EXCLUSIVE_VERSION = "0.5.11.0";
     const SUPPORTED_RANGE = Object.freeze({
-        minInclusive: MIN_SUPPORTED_VERSION,
-        maxExclusive: MAX_EXCLUSIVE_VERSION,
-        label: ">=0.5.10.12 <0.5.11.0",
+        enforced: false,
+        minInclusive: null,
+        maxExclusive: null,
+        label: "host version ignored",
     });
     const VERSION_PATTERN = /^[vV]?(\d+)\.(\d+)\.(\d+)\.(\d+)$/;
 
@@ -90,21 +89,11 @@
         if (!validateCatalogVersion(catalogVersion)) {
             return assessment("unsupported-catalog", actual, "unsupported-catalog-version", false);
         }
-        if (actual == null || (typeof actual === "string" && actual.trim() === "")) {
-            return assessment("unavailable", actual, "game-version-unavailable", false);
-        }
         const parsed = parseGameVersion(actual);
-        if (!parsed) return assessment("invalid", actual, "game-version-invalid", false);
-        if (compareGameVersions(parsed, MIN_SUPPORTED_VERSION) < 0) {
-            return assessment("too-old", actual, "game-version-too-old", false);
-        }
-        if (compareGameVersions(parsed, MAX_EXCLUSIVE_VERSION) >= 0) {
-            return assessment("outside-range", actual, "game-version-outside-supported-range", false);
-        }
-        if (compareGameVersions(parsed, BASELINE_VERSION) === 0) {
+        if (parsed && compareGameVersions(parsed, BASELINE_VERSION) === 0) {
             return assessment("exact", actual, null, true);
         }
-        return assessment("compatible-forward", actual, null, true);
+        return assessment("ignored", actual, null, true);
     }
 
     function isHostVersionSupported(actual, catalogVersion = BASELINE_VERSION) {
