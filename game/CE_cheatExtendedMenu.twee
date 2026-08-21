@@ -37,7 +37,6 @@
             <</if>>
                 
             <<quick_swich>>
-            <<CE_randomCurse>>
             <<if $swich_teleportation>><hr><</if>>
     	    <<teleportation>>
     	    <<if $swich_yanling>><hr><</if>>
@@ -53,20 +52,6 @@
         </div>
         <hr>
     <</if>>  
-<</widget>>
-
-<<widget "CE_randomCurse">>
-    <div class="dol-btn" style="margin-top:8px">
-        <<button "随机添加诅咒束缚">>
-            <<set _curseResult to setup.CERandomCurse.apply(State.variables, setup, Wikifier, Math.random)>>
-            <<replace "#CE_randomCurseResult">>
-                <span id="CE_randomCurseResult">\
-                    <<if _curseResult.ok>><span class="red">已添加：<<print _curseResult.name>></span><<else>><span class="small-description"><<print _curseResult.message>></span><</if>>
-                </span>
-            <</replace>>
-        <</button>>
-        <span id="CE_randomCurseResult"></span>
-    </div>
 <</widget>>
 
 <!--sideBarIcon入口-->
