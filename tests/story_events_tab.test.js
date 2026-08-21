@@ -227,32 +227,35 @@ test('forward-compatible host revision keeps the verified Story button enabled',
   const button = descendants(card).find(node => node.className.split(/\s+/).includes('CE-story-launch'));
   assert.equal(button.disabled, false);
   assert.match(descendants(card).map(node => node.textContent).join('\n'),
-    /兼容模式：当前宿主 0\.5\.10\.13；已验证基线 0\.5\.10\.12/);
+    /宿主版本号已忽略：0\.5\.10\.13；仅按实际运行能力检查/);
   assert.equal(tab.launchEvent(b1.EVENT_ID, value).ok, true);
   assert.equal(probes.inspections, tab.EVENT_DEFINITIONS.length + 1);
   assert.equal(probes.launches, 1);
 });
 
-test('host version outside the supported line disables UI without touching the adapter or state', () => {
+test('unrecognized host versions do not disable the UI', () => {
   const target = new FakeElement('main');
   const state = { money: 1200, marker: { stage: 4 } };
   const before = structuredClone(state);
   const probes = {};
   const value = dependencies({ ok: true, diagnostics: [] }, probes);
-  value.gameVersion = '0.5.11.0';
+  value.gameVersion = 'custom-unversioned-build';
 
   const listed = tab.inspectAll(value);
   assert.equal(listed.length, tab.EVENT_DEFINITIONS.length);
-  assert.equal(listed[0].canLaunch, false);
-  assert.equal(listed[0].diagnostics[0].code, 'game-version-mismatch');
-  assert.equal(listed[0].diagnostics[0].reason, 'game-version-outside-supported-range');
+  const b1Item = listed.find(item => item.definition.eventId === b1.EVENT_ID);
+  assert.equal(b1Item.canLaunch, true);
+  assert.equal(b1Item.diagnostics.some(item => item.code === 'game-version-mismatch'), false);
   assert.equal(tab.render(document, target, value), true);
-  const button = descendants(target).find(node => node.className.split(/\s+/).includes('CE-story-launch'));
-  assert.equal(button.disabled, true);
+  const card = descendants(target).find(node => node.className.split(/\s+/).includes('CE-story-event')
+    && descendants(node).some(child => child.className.split(/\s+/).includes('dol-label')
+      && child.textContent === 'Dancing Lesson / Dancing Lesson'));
+  const button = descendants(card).find(node => node.className.split(/\s+/).includes('CE-story-launch'));
+  assert.equal(button.disabled, false);
   assert.match(descendants(target).map(node => node.textContent).join('\n'),
-    /当前游戏版本不在剧情启动器的宽容支持范围内/);
-  assert.equal(tab.launchEvent(b1.EVENT_ID, value).reason, 'conditions-unresolved');
+    /宿主版本号已忽略：custom-unversioned-build/);
+  assert.equal(tab.launchEvent(b1.EVENT_ID, value).ok, true);
   assert.deepEqual(state, before);
-  assert.equal(probes.inspections || 0, 0);
-  assert.equal(probes.launches || 0, 0);
+  assert.ok(probes.inspections > 0);
+  assert.equal(probes.launches, 1);
 });

@@ -300,9 +300,9 @@
         card.appendChild(heading);
         card.appendChild(element(document, "div", "dol-desc",
             `${item.definition.importance === "major" ? "主要剧情" : "次要剧情"} · 风险：${item.definition.riskLevel} · 适配成熟度：${item.definition.adaptationStatus}`));
-        if (item.versionAssessment?.status === "compatible-forward") {
+        if (item.versionAssessment?.status === "ignored") {
             card.appendChild(element(document, "div", "dol-status",
-                `兼容模式：当前宿主 ${item.versionAssessment.actual}；已验证基线 ${item.versionAssessment.expected}`));
+                `宿主版本号已忽略：${item.versionAssessment.actual ?? "未知"}；仅按实际运行能力检查`));
         }
         card.appendChild(element(
             document,

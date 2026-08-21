@@ -5,12 +5,13 @@ const path = require('node:path');
 
 const policy = require('../scripts/CE_StoryVersionPolicy.js');
 
-test('version policy publishes the frozen 0.5.10 forward-compatibility window', () => {
+test('version policy publishes a disabled host-version gate', () => {
   assert.equal(policy.BASELINE_VERSION, '0.5.10.12');
   assert.deepEqual(policy.SUPPORTED_RANGE, {
-    minInclusive: '0.5.10.12',
-    maxExclusive: '0.5.11.0',
-    label: '>=0.5.10.12 <0.5.11.0',
+    enforced: false,
+    minInclusive: null,
+    maxExclusive: null,
+    label: 'host version ignored',
   });
   assert.equal(Object.isFrozen(policy.SUPPORTED_RANGE), true);
   for (const name of [
@@ -85,7 +86,7 @@ test('compareGameVersions orders all four numeric components and rejects invalid
   assert.throws(() => policy.compareGameVersions('0.5.10.12', undefined), TypeError);
 });
 
-test('catalog provenance remains exact even though newer hosts are tolerated', () => {
+test('catalog provenance remains exact even though host versions are ignored', () => {
   assert.equal(policy.validateCatalogVersion('0.5.10.12'), true);
   for (const value of [
     '0.5.10.11',
@@ -111,25 +112,19 @@ test('catalog provenance remains exact even though newer hosts are tolerated', (
   assert.equal(policy.isHostVersionSupported('0.5.10.13', '0.5.10.13'), false);
 });
 
-test('host compatibility matrix accepts only forward revisions before 0.5.11.0', () => {
+test('host compatibility never blocks a valid baseline catalog', () => {
   const cases = [
     ['0.5.10.12', true, 'exact', null],
-    ['0.5.10.13', true, 'compatible-forward', null],
-    ['0.5.10.99', true, 'compatible-forward', null],
-    [' v0.5.10.13 ', true, 'compatible-forward', null],
-    ['V0.5.10.99', true, 'compatible-forward', null],
-    ['0.5.10.11', false, 'too-old', 'game-version-too-old'],
-    ['0.5.9.99', false, 'too-old', 'game-version-too-old'],
-    ['0.5.11.0', false, 'outside-range', 'game-version-outside-supported-range'],
-    ['0.6.0.0', false, 'outside-range', 'game-version-outside-supported-range'],
-    ['1.0.0.0', false, 'outside-range', 'game-version-outside-supported-range'],
-    ['0.5.10', false, 'invalid', 'game-version-invalid'],
-    ['0.5.10.12.1', false, 'invalid', 'game-version-invalid'],
-    ['0.5.10.13-beta', false, 'invalid', 'game-version-invalid'],
-    ['not-a-version', false, 'invalid', 'game-version-invalid'],
-    ['', false, 'unavailable', 'game-version-unavailable'],
-    [null, false, 'unavailable', 'game-version-unavailable'],
-    [undefined, false, 'unavailable', 'game-version-unavailable'],
+    ['0.5.10.13', true, 'ignored', null],
+    ['0.5.10.11', true, 'ignored', null],
+    ['0.5.11.0', true, 'ignored', null],
+    ['1.0.0.0', true, 'ignored', null],
+    ['0.5.10', true, 'ignored', null],
+    ['0.5.10.13-beta', true, 'ignored', null],
+    ['not-a-version', true, 'ignored', null],
+    ['', true, 'ignored', null],
+    [null, true, 'ignored', null],
+    [undefined, true, 'ignored', null],
   ];
 
   for (const [version, supported, status, code] of cases) {

@@ -102,29 +102,17 @@ test("inspect is read-only and held contracts stay fail-closed", () => {
     assert.deepEqual(state, snapshot);
 });
 
-test("inspect accepts forward host revisions and rejects old, cross-line, invalid, or missing versions", () => {
+test("inspect ignores old, new, invalid, and missing host versions", () => {
     const contract = adapter.normalizeContract(readyContract());
     const host = gameVersion => ({
         gameVersion,
         passageExists: () => true,
         visibleLinkCount: 1,
     });
-    for (const version of ["0.5.10.12", "0.5.10.13", "0.5.10.99", " v0.5.10.13 "]) {
+    for (const version of ["0.5.10.12", "0.5.10.11", "0.5.11.0", "other", null]) {
         const result = adapter.inspect(contract, {}, host(version));
         assert.equal(result.ok, true, version);
         assert.deepEqual(result.diagnostics, [], version);
-    }
-    const cases = [
-        ["0.5.10.11", "game-version-too-old"],
-        ["0.5.11.0", "game-version-outside-supported-range"],
-        ["other", "game-version-invalid"],
-        [null, "game-version-unavailable"],
-    ];
-    for (const [version, reason] of cases) {
-        const result = adapter.inspect(contract, {}, host(version));
-        const diagnostic = result.diagnostics.find(item => item.code === "game-version-mismatch");
-        assert.equal(result.ok, false, String(version));
-        assert.equal(diagnostic.reason, reason, String(version));
     }
 });
 
