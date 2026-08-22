@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.22.5] - 2026-08-22
+
+## Added
+- 新增“特殊住所”开关，可将象牙项链地下水牢和触手平原作为常驻住所使用。
+- 两个住所提供轻量休息恢复，以及各自的粉雾/豌豆荚 kinky 互动。
+
+## Testing
+- `node --test tests/*.test.js`（299/299）
+- `python tools/release_regression.py --json`
+- `python tools/build_release.py`
+
+## Rollback
+- 回退到 `v1.22.4` 可移除本功能。
+
 ## [1.22.4] - 2026-08-22
 
 ## Added
