@@ -41,6 +41,10 @@
         "Adult Shop Store",
     ];
     const BAD_END_SOURCES = ["Livestock Field"];
+    const SPECIAL_HOME_TARGETS = Object.freeze({
+        ivoryPrison: "Lake Ruin Prison",
+        tentaclePlains: "Tentacle Plains",
+    });
 
     let embeddedCatalog = null;
     let embeddedLabels = null;
@@ -302,6 +306,39 @@
         return { action: "confirm", reason: "非安全主区域目标，需确认 / Non-major target requires confirmation.", risky: true };
     }
 
+    function prepareSpecialHome(V, home) {
+        const target = SPECIAL_HOME_TARGETS[home];
+        if (!V || !target) return null;
+
+        V.outside = 0;
+        if (home === "ivoryPrison") {
+            V.location = "lake_ruin";
+            V.bus = "lake_ruin_prison";
+            V.wraith = V.wraith && typeof V.wraith === "object" ? V.wraith : {};
+            V.wraith.exit = "lake_ruin";
+            V.wraithPrison = Object.assign({
+                timer: 0,
+                timePassed: 0,
+                search: 0,
+                state: "gone",
+                possession: false,
+                masturbation: false,
+            }, V.wraithPrison || {});
+            V.wraithPrison.state = "gone";
+        } else {
+            V.location = "tentworld";
+            V.tentacleEntrance = "mirror";
+            V.tentnorth = 0;
+            V.tenteast = 0;
+            V.tentportalnorth = 5;
+            V.tentportaleast = 5;
+            V.phase = 0;
+            V.eventskip = 0;
+            V.tentacleorgasmignore = 1;
+        }
+        return target;
+    }
+
     function createBrowserAdapter(win) {
         win = win || (typeof window !== "undefined" ? window : null);
         return {
@@ -401,7 +438,7 @@
             await adapter.alert?.(decision.reason);
             return { ok: false, reason: "block", decision };
         }
-        if (decision.action === "confirm") {
+        if (decision.action === "confirm" && !options.skipConfirmation) {
             const ok = await adapter.confirm?.(decision.reason + "\n→ " + dest);
             if (!ok) return { ok: false, reason: "cancelled", decision };
         }
@@ -431,6 +468,17 @@
         const display = localizeText(dest, dest);
         pushRecent(V, { label: display, passage: dest });
         return { ok: true, decision };
+    }
+
+    async function teleportHome(home, options = {}) {
+        const adapter = options.adapter || createBrowserAdapter(options.window);
+        const V = adapter.getV() || {};
+        const target = prepareSpecialHome(V, home);
+        if (!target) {
+            await adapter.alert?.("特殊住所无效。");
+            return { ok: false, reason: "invalid-home" };
+        }
+        return teleportTo(target, Object.assign({}, options, { adapter, skipConfirmation: true }));
     }
 
     async function enableDangerMode(V, adapter) {
@@ -482,7 +530,10 @@
         listDangerPassages,
         searchItems,
         classifyTeleport,
+        SPECIAL_HOME_TARGETS,
+        prepareSpecialHome,
         teleportTo,
+        teleportHome,
         pushRecent,
         addFavorite,
         removeFavorite,

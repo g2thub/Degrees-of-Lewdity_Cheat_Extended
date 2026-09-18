@@ -165,6 +165,7 @@
         "CE_parasiteMultiplierLog",
         "CE_combatRestraintConfig",
         "CE_combatRestraintState",
+        "CE_analPreferenceEnabled",
         "CE_fullMapTeleport",
 
     ];

@@ -1,5 +1,33 @@
 # Changelog
 
+## [1.22.5] - 2026-08-22
+
+## Added
+- 新增“特殊住所”开关，可将象牙项链地下水牢和触手平原作为常驻住所使用。
+- 两个住所提供轻量休息恢复，以及各自的粉雾/豌豆荚 kinky 互动。
+
+## Testing
+- `node --test tests/*.test.js`（299/299）
+- `python tools/release_regression.py --json`
+- `python tools/build_release.py`
+
+## Rollback
+- 回退到 `v1.22.4` 可移除本功能。
+
+## [1.22.4] - 2026-08-22
+
+## Added
+- 综合设置新增“贞操带强制肛交倾向”开关，默认关闭并随 SugarCube 存档保存。
+- 玩家佩戴任意 `chastity` 类型贞操带时，敌方在肛交条件满足的情况下固定选择肛交分支。
+- 肛交不可用时自动回退到宿主原本的敌方行动逻辑。
+
+## Testing
+- `node --test`（299/299）
+- `python tools/build_release.py`
+
+## Rollback
+- 回退到 `v1.22.3` 可移除本功能。
+
 ## [1.22.3] - 2026-08-21
 
 ## Changed

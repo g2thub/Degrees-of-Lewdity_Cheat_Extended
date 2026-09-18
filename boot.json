@@ -1,6 +1,6 @@
 {
   "name": "cheat extended",
-  "version": "1.22.3",
+  "version": "1.22.5",
   "styleFileList": [
     "css/CE_CSS.css",
     "css/CE_EnemyStateCss.css",
@@ -34,6 +34,7 @@
     "scripts/CE_CombatSkill.js",
     "scripts/CE_portableWardrobe.js",
     "scripts/CE_combatRestraint.js",
+    "scripts/CE_analPreference.js",
     "scripts/CE_hostLocationCatalog.js",
     "scripts/CE_locationLabelsZhCN.js",
     "scripts/CE_fullMapTeleport.js",
@@ -126,6 +127,12 @@
       "addonName": "TweeReplacerAddon",
       "modVersion": "1.0.0",
       "params": [
+        {
+          "passage": "Widgets Combat Man-Combat",
+          "findString": "<<widget \"penisinit\">>\n\t<<rng>>",
+          "replace": "<<widget \"penisinit\">>\n\t<<rng>>\n\t<<run setup.CEAnalPreference.forceEnemyChoice(State.variables, _n)>>",
+          "comments": "玩家佩戴贞操带时强制可行的敌方肛交选择"
+        },
         {
           "passage": "Widgets",
           "findString": "\t\t\t<<set $pain += (_violence * _painMod * (1 - ($masochism / 1200)) * (1 - ($sciencetrait / 10)) / _possessMod / _clothesMod)>>",

@@ -16,6 +16,7 @@
         </div>
         <br>
         <<if $swich_teleportation is undefined>><<set $swich_teleportation to 0>><</if>>
+        <<if $CE_specialHomesEnabled is undefined>><<set $CE_specialHomesEnabled to 0>><</if>>
         
         <div class = "dol-btn">
             <<button "瞬間移動開關">>
@@ -29,6 +30,23 @@
             <<button "打开全图传送">><<run CE_renderSettings('<<CE_fullMapTeleportPanel>>')>><</button>>
         </div>
         <br>
+
+        <div class="dol-desc">
+            特殊住所：把两个高浓度 kinky 地点当作常驻家使用。
+            <div class="dol-btn">
+                <<button "特殊住所开关">>
+                    <<set $CE_specialHomesEnabled = $CE_specialHomesEnabled == 0 ? 1 : 0>>
+                    <<replace #CE_settingsDiv>><<swich_teleportation>><br><br><</replace>>
+                    <<replace #CEstatebox>><<CE_UiLists>><</replace>>
+                <</button>>
+                &nbsp;
+                <<if $CE_specialHomesEnabled is 1>><span class="green">开</span><<else>><span class="red">关</span><</if>>
+            </div>
+            <<if $CE_specialHomesEnabled is 1>>
+                <br><<CE_specialHomes>>
+            <</if>>
+        </div>
+        <hr>
 
         <div class="dol-desc">
             空間節點狀態：
@@ -63,6 +81,7 @@
 		    <br>
 			可用傳送節點：<br>
 			<<button "回孤儿院卧室">><<run setup.CEFullMapTeleport.teleportTo("Bedroom")>><</button>>
+            <<if $CE_specialHomesEnabled is 1>><br><<CE_specialHomes>><</if>>
 			<br>
 			◁[[随身衣柜|CE_Wardrobe]]▷
 			<br>
@@ -115,7 +134,36 @@
 		    <span class="red"><b>當前無法傳送</b></span>
 		    <mouse class="tooltip linkBlue">(?)<span class="red">在你目前所處的區域中傳送可能會破壞你的存檔，或者你目前正在進行一項活動，在傳送之前，請先返回到世界範圍內。完整目录见「全图传送」。</span></mouse>
 		    <br>
+		    <<if $CE_specialHomesEnabled is 1 and ["Lake Ruin Prison", "Tentacle Plains"].includes($passage)>><<CE_specialHomes>><br><</if>>
 		    <<button "打开全图传送（危险模式可强行跳转）">><<run CE_renderSettings('<<CE_fullMapTeleportPanel>>')>><</button>>
 		<</if>>
 	<</if>>
 <</widget>>	
+
+<<widget "CE_specialHomes">>
+    <span class="gold">特殊住所</span><br>
+    <<button "象牙项链地下水牢之家">><<run setup.CEFullMapTeleport.teleportHome("ivoryPrison")>><</button>><br>
+    <<button "触手平原之家">><<run setup.CEFullMapTeleport.teleportHome("tentaclePlains")>><</button>>
+    <br>
+    <<button "在这里休息">>
+        <<set $tiredness = Math.max(0, ($tiredness || 0) - 20)>>
+        <<set $stress = Math.max(0, ($stress || 0) - 10)>>
+        <<set $pain = Math.max(0, ($pain || 0) - 5)>>
+        你在自己的特殊住所里休息了一会儿。
+    <</button>>
+    <<if $passage is "Lake Ruin Prison">>
+        <br><br><span class="blue">粉雾会让这里不像普通卧室那样安静。</span><br>
+        <<button "让粉雾贴近身体">>
+            <<set $arousal = Math.min($arousalmax || 10000, ($arousal || 0) + 500)>>
+            <<set $tiredness = Math.min(100, ($tiredness || 0) + 1)>>
+            粉雾在皮肤上留下短暂的麻痒感。
+        <</button>>
+    <<elseif $passage is "Tentacle Plains">>
+        <br><br><span class="blue">豌豆荚会把这里变成一间会呼吸的卧室。</span><br>
+        <<button "让豌豆荚包裹你">>
+            <<set $arousal = Math.min($arousalmax || 10000, ($arousal || 0) + 700)>>
+            <<set $tiredness = Math.min(100, ($tiredness || 0) + 1)>>
+            柔软的触手把你托在半空，片刻后才松开。
+        <</button>>
+    <</if>>
+<</widget>>
