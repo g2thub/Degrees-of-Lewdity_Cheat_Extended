@@ -128,6 +128,38 @@ test('rejected entry callback and thrown story verification rollback and clean h
   }
 });
 
+test('a chained passage display callback reaches the final native story before commit', () => {
+  const value = harness({ passageExists: name => ['Entry', 'Intermediate', 'Story Start'].includes(name) });
+  const displayed = [];
+  value.runtime.begin(value.plan({
+    triggerPassages: ['Entry', 'Intermediate'],
+    onPassageDisplay: ({ passage }) => {
+      displayed.push(passage);
+      if (passage === 'Intermediate') return true;
+      return passage === 'Entry' || passage === 'Story Start';
+    },
+  }));
+  value.emit(':passageinit', 'Entry');
+  value.emit(':passagestart', 'Entry');
+  assert.equal(value.emit(':passagedisplay', 'Intermediate').status, 'ignored');
+  assert.equal(value.runtime.getPending().eventId, 'fixture:event');
+  assert.equal(value.emit(':passagedisplay', 'Story Start').status, 'committed');
+  assert.deepEqual(displayed, ['Intermediate']);
+  assert.equal(value.active.size, 0);
+});
+
+test('a rejected chained passage callback rolls back and removes lifecycle hooks', () => {
+  const value = harness();
+  value.runtime.begin(value.plan({ triggerPassages: ['Story Start'], onPassageDisplay: () => false }));
+  value.emit(':passageinit', 'Entry');
+  value.emit(':passagestart', 'Entry');
+  const result = value.emit(':passagedisplay', 'Story Start');
+  assert.equal(result.reason, 'passage-display-trigger-rejected');
+  assert.equal(value.V.money, 100);
+  assert.equal(value.active.size, 0);
+  assert.equal(value.runtime.getPending(), null);
+});
+
 test('a setter failure in the middle of apply rolls back earlier writes atomically', () => {
   const value = harness();
   Object.defineProperty(value.V.nested, 'stage', {

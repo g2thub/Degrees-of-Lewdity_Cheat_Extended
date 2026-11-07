@@ -35,7 +35,6 @@
             { id: "school-day", condition: { kind: "equals", left: { path: "Host.Time.schoolDay" }, right: { value: true } }, remedy: { kind: "unsupported", code: "school-hours-not-eligible" } },
             { id: "school-state", condition: { kind: "in-set", left: { path: "Host.Time.schoolState" }, right: { value: ["morning", "afternoon", "lunch"] } }, remedy: { kind: "unsupported", code: "school-hours-not-eligible" } },
             { id: "not-exposed", condition: { kind: "lt", left: { path: "V.exposed" }, right: { value: 1 } }, remedy: { kind: "unsupported", code: "clothing-adapter-required" } },
-            { id: "school-location", condition: { kind: "equals", left: { path: "V.location" }, right: { value: "school" } }, remedy: { kind: "unsupported", code: "location-selector-required" } },
         ];
     }
 

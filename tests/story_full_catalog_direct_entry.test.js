@@ -42,7 +42,7 @@ test('formal story catalog contains every major and minor worklist node', () => 
   assert.deepEqual(new Set(registry.events.map(event => event.eventId)), new Set(worklist.nodes.map(node => node.eventId)));
   assert.deepEqual(new Set(registry.events.map(event => event.seriesId)), new Set(series.series.map(item => item.seriesKey)));
   assert.equal(registry.events.every(event => ['major', 'minor'].includes(event.importance)), true);
-  assert.equal(registry.events.every(event => ['CEStoryDirectEntry', 'CEStoryB1DancingLesson', 'CEStoryD1HeelLesson', 'CEStoryB2YogaClass', 'CEStoryC1SoupKitchenMaths', 'CEStoryD2StallRent', 'CEStoryC2RobinHugCuddle'].includes(event.adapterKey)), true);
+  assert.equal(registry.events.every(event => ['CEStoryDirectEntry', 'CEStoryMineAdapter', 'CEStoryW2MathsProject', 'CEStoryB1DancingLesson', 'CEStoryD1HeelLesson', 'CEStoryB2YogaClass', 'CEStoryC1SoupKitchenMaths', 'CEStoryD2StallRent', 'CEStoryC2RobinHugCuddle'].includes(event.adapterKey)), true);
   assert.equal(registry.events.every(event => ['candidate', 'source-adapted', 'verified'].includes(event.adaptationStatus)), true);
   assert.equal(registry.events.filter(event => event.directEntry).length, 448);
 });

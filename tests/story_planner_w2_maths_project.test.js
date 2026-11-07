@@ -29,15 +29,11 @@ test('Wave 2 Maths Project reports all unsafe source conditions without writes',
   assert.deepEqual(result.writes, []);
   const codes = new Set(result.diagnostics.map(item => item.code));
   for (const code of ['task-stage-not-eligible', 'invalid-number', 'source-session-already-seen',
-    'source-session-active', 'school-hours-not-eligible', 'clothing-adapter-required',
-    'location-selector-required']) assert.equal(codes.has(code), true, code);
+    'source-session-active', 'school-hours-not-eligible', 'clothing-adapter-required']) assert.equal(codes.has(code), true, code);
 });
 
-test('Wave 2 does not auto-repair school state, exposure, or location', () => {
-  const result = planner.plan(state({ schoolState: 'early', exposed: 1, location: 'home' }));
-  assert.equal(result.ok, false);
+test('library entry initializes location natively instead of blocking on the current location', () => {
+  const result = planner.plan(state({ location: 'home' }));
+  assert.equal(result.ok, true);
   assert.deepEqual(result.writes, []);
-  assert.equal(result.diagnostics.some(item => item.code === 'school-hours-not-eligible'), true);
-  assert.equal(result.diagnostics.some(item => item.code === 'clothing-adapter-required'), true);
-  assert.equal(result.diagnostics.some(item => item.code === 'location-selector-required'), true);
 });

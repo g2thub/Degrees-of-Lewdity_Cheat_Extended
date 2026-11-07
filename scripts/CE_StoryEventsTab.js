@@ -435,13 +435,22 @@
         const dependencies = {
             gameVersion: () => root.StartConfig?.version || null,
             versionPolicy: () => root.setup?.CEStoryVersionPolicy || null,
-            adapterFor: definition => (definition.directEntry
-                && typeof root.setup?.CEStoryDirectEntry?.createEventAdapter === "function"
-                    ? root.setup.CEStoryDirectEntry.createEventAdapter(root, definition)
-                    : null)
-                || root.setup?.[definition.adapterKey]
-                || root.setup?.CEStoryNativeLinkRegistry?.adapterFor?.(definition.eventId)
-                || null,
+            adapterFor: definition => {
+                const specialized = root.setup?.[definition.adapterKey];
+                if (typeof specialized?.adapterFor === "function") {
+                    const adapter = specialized.adapterFor(definition.eventId);
+                    if (adapter) return adapter;
+                }
+                if (specialized && typeof specialized.inspect === "function" && typeof specialized.launch === "function") {
+                    return specialized;
+                }
+                return (definition.directEntry === true && definition.adapterKey === "CEStoryDirectEntry"
+                    && typeof root.setup?.CEStoryDirectEntry?.createEventAdapter === "function"
+                        ? root.setup.CEStoryDirectEntry.createEventAdapter(root, definition)
+                        : null)
+                    || root.setup?.CEStoryNativeLinkRegistry?.adapterFor?.(definition.eventId)
+                    || null;
+            },
             confirmRisk: definition => typeof root.confirm === "function" && root.confirm(
                 `${definition.titleZhCN || definition.title} 为 ${definition.riskLevel} 剧情。确认使用当前存档启动？`),
             get uiState() { return loadUiState(); },

@@ -1,6 +1,6 @@
 /**
  * Generated from story-events.json by tools/build_story_catalog.py.
- * Source SHA-256: b0a5fad1b300dcc9b9e9fea214b9211c87d153b61f48c9a1d6c8472fad398dd7
+ * Source SHA-256: 87c27112e9536ec041ce8324170f17ca4572a1bb57d6ca5cc913136547900913
  * Do not edit event definitions in this file.
  */
 (function (root, factory) {
@@ -26898,7 +26898,7 @@
                 "riskLevel": "R1",
                 "importance": "minor",
                 "adaptationStatus": "source-adapted",
-                "adapterKey": "CEStoryDirectEntry",
+                "adapterKey": "CEStoryW2MathsProject",
                 "requiresConfirmation": false,
                 "directEntry": true,
                 "requirements": [
@@ -32022,12 +32022,12 @@
                 "title": "Mines",
                 "titleZhCN": "Mines",
                 "gameVersion": "0.5.10.12",
-                "entryPassage": "Widgets Text",
-                "storyStart": "Mines",
+                "entryPassage": "Mine",
+                "storyStart": "Mine",
                 "riskLevel": "R2",
                 "importance": "minor",
                 "adaptationStatus": "candidate",
-                "adapterKey": "CEStoryDirectEntry",
+                "adapterKey": "CEStoryMineAdapter",
                 "requiresConfirmation": true,
                 "directEntry": true,
                 "requirements": [
@@ -32202,12 +32202,12 @@
                 "title": "Mines Escape",
                 "titleZhCN": "Mines Escape",
                 "gameVersion": "0.5.10.12",
-                "entryPassage": "Mines Guards Gangrape Finish",
-                "storyStart": "Mines Escape",
+                "entryPassage": "Mine Escape",
+                "storyStart": "Mine Escape",
                 "riskLevel": "R2",
                 "importance": "minor",
                 "adaptationStatus": "source-adapted",
-                "adapterKey": "CEStoryDirectEntry",
+                "adapterKey": "CEStoryMineAdapter",
                 "requiresConfirmation": true,
                 "directEntry": true,
                 "requirements": [
@@ -32230,12 +32230,12 @@
                 "title": "Mines Intro",
                 "titleZhCN": "Mines Intro",
                 "gameVersion": "0.5.10.12",
-                "entryPassage": "Flats Auction 8",
-                "storyStart": "Mines Intro",
+                "entryPassage": "Mine Intro",
+                "storyStart": "Mine Intro",
                 "riskLevel": "R0",
                 "importance": "minor",
                 "adaptationStatus": "source-adapted",
-                "adapterKey": "CEStoryDirectEntry",
+                "adapterKey": "CEStoryMineAdapter",
                 "requiresConfirmation": false,
                 "directEntry": true,
                 "requirements": [

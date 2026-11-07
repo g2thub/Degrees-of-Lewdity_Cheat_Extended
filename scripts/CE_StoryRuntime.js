@@ -246,11 +246,18 @@
         if (plan.onEntryDisplay != null && typeof plan.onEntryDisplay !== "function") {
             throw new Error("onEntryDisplay must be a function");
         }
+        if (plan.onPassageDisplay != null && typeof plan.onPassageDisplay !== "function") {
+            throw new Error("onPassageDisplay must be a function");
+        }
         if (plan.beforeNavigation != null && typeof plan.beforeNavigation !== "function") {
             throw new Error("beforeNavigation must be a function");
         }
         const triggerAllowedPaths = plan.triggerAllowedPaths || [];
         validateWrites([], triggerAllowedPaths);
+        const triggerPassages = plan.triggerPassages || [plan.entryPassage];
+        if (!Array.isArray(triggerPassages) || triggerPassages.some(passage => typeof passage !== "string" || !passage.trim())) {
+            throw new Error("triggerPassages must be an array of passage titles");
+        }
         if (plan.timeoutMs != null && (!Number.isInteger(plan.timeoutMs) || plan.timeoutMs < 0)) {
             throw new Error("timeoutMs must be a non-negative integer");
         }
@@ -271,6 +278,7 @@
             recoveryPolicy,
             allowedPaths: Object.freeze([...plan.allowedPaths]),
             triggerAllowedPaths: Object.freeze([...triggerAllowedPaths]),
+            triggerPassages: Object.freeze([...triggerPassages]),
             writes: Object.freeze(plan.writes.map(write => Object.freeze({
                 path: write.path,
                 value: freezeValue(cloneValue(write.value)),
@@ -278,6 +286,7 @@
             assertions: Object.freeze((plan.assertions || []).map(normalizeAssertion)),
             onPassageStart: plan.onPassageStart || null,
             onEntryDisplay: plan.onEntryDisplay || null,
+            onPassageDisplay: plan.onPassageDisplay || null,
             beforeNavigation: plan.beforeNavigation || null,
             verify: plan.verify || null,
             timeoutMs: plan.timeoutMs == null ? null : plan.timeoutMs,
@@ -385,8 +394,8 @@
                     transaction.compensations.push(handler);
                 },
                 applyTriggerAction: (paths, action, restorers = {}) => {
-                    if (phase !== ":passagedisplay" || passage !== transaction.plan.entryPassage) {
-                        throw new Error("trigger actions are only allowed during entry display");
+                    if (phase !== ":passagedisplay" || !transaction.plan.triggerPassages.includes(passage)) {
+                        throw new Error("trigger actions are only allowed during declared passage displays");
                     }
                     if (typeof action !== "function") throw new Error("trigger action must be a function");
                     const requested = Array.isArray(paths) ? paths : [];
@@ -470,6 +479,16 @@
                     return { ok: true, status: "started" };
                 }
                 if (phase === ":passagedisplay") {
+                    if (transaction.plan.onPassageDisplay && transaction.plan.triggerPassages.includes(passage)) {
+                        const result = transaction.plan.onPassageDisplay(context(transaction, phase, passage));
+                        if (result && typeof result.then === "function") {
+                            throw new Error("async lifecycle callbacks are not supported");
+                        }
+                        if (!passed(result)) {
+                            return finish({ ok: false, reason: "passage-display-trigger-rejected", passage }, { rollback: true });
+                        }
+                        if (!pending || pending.token !== transaction.token) return lastResult;
+                    }
                     if (passage === transaction.plan.entryPassage
                         && passage !== transaction.plan.storyStart
                         && transaction.status === "started"

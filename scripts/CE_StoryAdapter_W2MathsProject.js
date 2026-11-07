@@ -23,6 +23,7 @@
     const GAME_VERSION = "0.5.10.12";
     const ENTRY_PASSAGE = "School Library";
     const STORY_START = "Maths Project";
+    const WORK_PASSAGE = "Maths Project Work";
     const REMEDY_PATHS = Object.freeze([]);
     const TRIGGER_PATHS = Object.freeze(["V.location", "V.outside", "V.bus", "V.phase"]);
     function getPlanner(explicit) { if (explicit) return explicit; if (plannerApi) return plannerApi; if (typeof window !== "undefined" && window.setup?.CEStoryPlannerW2MathsProject) return window.setup.CEStoryPlannerW2MathsProject; throw new Error("CEStoryPlannerW2MathsProject is unavailable"); }
@@ -42,17 +43,36 @@
             { id: "school-day", test: () => adapter.time()?.schoolDay === true },
             { id: "school-state", test: () => ["morning", "afternoon", "lunch"].includes(adapter.time()?.schoolState) },
             { id: "not-exposed", test: ({ read }) => Number(read("V.exposed").value) <= 0 },
-            { id: "school-location", test: ({ read }) => read("V.location").value === "school" },
         ];
     }
     function runSourceLink(adapter, context) {
         if (typeof context?.applyTriggerAction !== "function") throw new Error("controlled trigger action interface is unavailable");
         return context.applyTriggerAction(TRIGGER_PATHS, () => adapter.followPassageLink(STORY_START));
     }
-    function runtimePlan(planned, adapter) { if (!planned?.ok) throw new Error("cannot create a runtime plan with unresolved conditions"); return { eventId: EVENT_ID, gameVersion: GAME_VERSION, entryPassage: ENTRY_PASSAGE, storyStart: STORY_START, allowedPaths: [...REMEDY_PATHS], triggerAllowedPaths: [...TRIGGER_PATHS], writes: [], assertions: conditionAssertions(adapter), onEntryDisplay: context => runSourceLink(adapter, context), verify: context => context.passage === STORY_START }; }
+    function runWorkLink(adapter, context) {
+        if (typeof context?.applyTriggerAction !== "function") throw new Error("controlled trigger action interface is unavailable");
+        return context.applyTriggerAction([], () => adapter.followPassageLink(WORK_PASSAGE));
+    }
+    function runtimePlan(planned, adapter) {
+        if (!planned?.ok) throw new Error("cannot create a runtime plan with unresolved conditions");
+        return {
+            eventId: EVENT_ID,
+            gameVersion: GAME_VERSION,
+            entryPassage: ENTRY_PASSAGE,
+            storyStart: WORK_PASSAGE,
+            allowedPaths: [...REMEDY_PATHS],
+            triggerAllowedPaths: [...TRIGGER_PATHS],
+            triggerPassages: [ENTRY_PASSAGE, STORY_START],
+            writes: [],
+            assertions: conditionAssertions(adapter),
+            onEntryDisplay: context => runSourceLink(adapter, context),
+            onPassageDisplay: context => context.passage === STORY_START ? runWorkLink(adapter, context) : true,
+            verify: context => context.passage === WORK_PASSAGE,
+        };
+    }
     function resolvePlan(state, options = {}) { const result = getPlanner(options.planner).plan(state, { planner: options.corePlanner }); return result; }
     function launch(options) { const adapter = options.adapter; const runtime = options.runtime; if (!adapter || !runtime || typeof runtime.begin !== "function") return { ok: false, reason: "runtime-adapter-unavailable" }; const planned = resolvePlan(capture(adapter), { planner: options.planner, corePlanner: options.corePlanner }); if (!planned.ok) return { ok: false, reason: "conditions-unresolved", plan: planned }; return runtime.begin(runtimePlan(planned, adapter)); }
     function browserAdapter(root) { return { getV: () => root.State?.variables || root.V, time: () => { const t = root.Time; return { schoolDay: !!t?.schoolDay, schoolState: (root.State?.variables || root.V)?.schoolstate }; }, followPassageLink: passage => { const nodes = root.document?.querySelectorAll?.("#passages .passage:last-child a[data-passage]") || []; const links = [...nodes].filter(node => node.getAttribute("data-passage") === passage); if (links.length !== 1 || typeof links[0].click !== "function") throw new Error(`expected exactly one source link for ${passage}; found ${links.length}`); links[0].click(); return true; } }; }
     function createBrowserFacade(root) { const adapter = browserAdapter(root); return Object.freeze({ inspect: () => resolvePlan(capture(adapter), { planner: root.setup?.CEStoryPlannerW2MathsProject, corePlanner: root.setup?.CEStoryPlanner }), launch: () => launch({ adapter, runtime: root.setup?.CEStoryRuntime, planner: root.setup?.CEStoryPlannerW2MathsProject, corePlanner: root.setup?.CEStoryPlanner }) }); }
-    return { EVENT_ID, GAME_VERSION, ENTRY_PASSAGE, STORY_START, REMEDY_PATHS, TRIGGER_PATHS, capture, conditionAssertions, runSourceLink, runtimePlan, resolvePlan, launch, browserAdapter, createBrowserFacade };
+    return { EVENT_ID, GAME_VERSION, ENTRY_PASSAGE, STORY_START, WORK_PASSAGE, REMEDY_PATHS, TRIGGER_PATHS, capture, conditionAssertions, runSourceLink, runWorkLink, runtimePlan, resolvePlan, launch, browserAdapter, createBrowserFacade };
 });
