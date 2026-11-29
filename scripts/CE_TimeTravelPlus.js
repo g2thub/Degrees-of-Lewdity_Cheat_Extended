@@ -270,7 +270,6 @@ function jumpToDay(offset = 0) {
  * ========================================================= */
 function jumpToHour(hour) {
     TimeTravelAdapter.absolute({ year: Time.year, month: Time.month, day: Time.monthDay, hour, minute: 0, second: 0 });
-    Engine.play(V.passage);
 }
 
 /* =========================================================

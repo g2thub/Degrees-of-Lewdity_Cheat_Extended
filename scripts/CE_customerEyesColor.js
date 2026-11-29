@@ -36,6 +36,9 @@ function pushCustomEyesToSetup(){
     // 原版顏色定義後會執行這段建立setup.colours.eyes_map，供後續使用
     setup.colours.eyes_map = {};
     buildColourMap("eyes");
+    if (Array.isArray(V.custom_eyecolours) && V.custom_eyecolours.length) {
+        buildColourMap("eyes", "custom_eyecolours");
+    }
 }
 
 function setPlayerEyeColour(variable, which='both'){
@@ -58,8 +61,8 @@ $(document).one(':passageinit', () => {
 $(document).on(':passagedisplay', () => {
 	if(!setup.eyeCustomInit) return;
 
-	if(Array.isArray(V.customSkin)){	
-	    console.log('[cheat extended][eyesCustom] 🔹 初始化自訂瞳色...');	
+	if(Array.isArray(V.customEye)){
+	    console.log('[cheat extended][eyesCustom] 🔹 初始化自訂瞳色...');
 		pushCustomEyesToSetup();
 		delete setup.eyeCustomInit;
 	}
@@ -224,6 +227,9 @@ Macro.add('eyeCustomManager', {
                     // 重新建立 map
                     setup.colours.eyes_map = {};
                     buildColourMap("eyes");
+                    if (Array.isArray(V.custom_eyecolours) && V.custom_eyecolours.length) {
+                        buildColourMap("eyes", "custom_eyecolours");
+                    }
                     
                     refreshEyesSidebar();
 

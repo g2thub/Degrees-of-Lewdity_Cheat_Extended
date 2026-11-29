@@ -56,7 +56,7 @@ def _install(files: dict[str, bytes], destination: Path) -> None:
 
 
 def _tree_files(root: Path) -> set[str]:
-    return {str(path.relative_to(root)) for path in root.rglob("*") if path.is_file()}
+    return {path.relative_to(root).as_posix() for path in root.rglob("*") if path.is_file()}
 
 
 def check_reproducible(ce_root: Path, temp: Path) -> dict[str, Any]:

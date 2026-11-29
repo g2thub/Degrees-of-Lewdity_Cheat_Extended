@@ -173,10 +173,15 @@
 
 <<widget "catch_index">>
 
-<<set _index = setup.bodywriting>>  <!-- 將 setup.bodywriting 的數組賦值給區域變量 _index -->
-<<set _tattoolength = Object.keys(_index).length>>  <!-- 生成區域變數 _tattoolength 並獲取 _index 數組的長度 -->
-<<set $index_max to _tattoolength -1>> <!--紋身添加至setup.bodywriting最尾端，依此判斷index-->
-<<set $index_min to _tattoolength -13>> <!--總共添加了13個紋身，依此推斷imdex-->  
+<<if setup.bodywriting and setup.bodywriting.tattoo_CE0 and setup.bodywriting.tattoo_CE12>>
+	<<set $index_min to setup.bodywriting.tattoo_CE0.index>>
+	<<set $index_max to setup.bodywriting.tattoo_CE12.index>>
+<<else>>
+	<<set _index = setup.bodywriting>>  <!-- 將 setup.bodywriting 的數組賦值給區域變量 _index -->
+	<<set _tattoolength = Object.keys(_index).length>>  <!-- 生成區域變數 _tattoolength 並獲取 _index 數組的長度 -->
+	<<set $index_max to _tattoolength - 1>> <!--紋身添加至setup.bodywriting最尾端，依此判斷index-->
+	<<set $index_min to _tattoolength - 13>> <!--總共添加了13個紋身，依此推斷index-->
+<</if>>
 
 <</widget>>
 
@@ -330,6 +335,7 @@
                                 <div class="dol-btn"><<button "產生魔術迴路">>
                                     <<add_bodywriting _bodyPartSelected $CE_tattoo_index _penstyle>>
                                     <<set $skin[_bodyPartSelected].color to _CE_tattoo_color>>
+                                    <<set $skin[_bodyPartSelected].writing to _CE_tattoo_text>>
                                     <<set $skin[_bodyPartSelected].writ_cn to _CE_tattoo_text>>
                                     <<if _lover_tattoo_swich is 0>>
                                         <<set $skin[_bodyPartSelected].special to _special_tattoo>>
@@ -373,51 +379,54 @@
 <</widget>>
 
 <<widget "CE_tattoo_color">>
-	    <<if $skin[_active_bodypart].index gte 1000 and $skin[_active_bodypart].index lte 1012>>
-			<<if $skin[_active_bodypart].color is "red">>
-				"<span class="red"><<print $skin[_active_bodypart].writ_cn>></span>"
-			<<elseif $skin[_active_bodypart].color is "orange">>
-				"<span class="orange"><<print $skin[_active_bodypart].writ_cn>></span>"
-			<<elseif $skin[_active_bodypart].color is "burntorange">>
-				"<span class="burntorange"><<print $skin[_active_bodypart].writ_cn>></span>"
-			<<elseif $skin[_active_bodypart].color is "yellow">>
-				"<span class="yellow"><<print $skin[_active_bodypart].writ_cn>></span>"
-			<<elseif $skin[_active_bodypart].color is "tangerine">>
-				"<span class="tangerine"><<print $skin[_active_bodypart].writ_cn>></span>"
-			<<elseif $skin[_active_bodypart].color is "ashy">>
-				"<span class="ashy"><<print $skin[_active_bodypart].writ_cn>></span>"
-			<<elseif $skin[_active_bodypart].color is "platinum">>
-				"<span class="platinum"><<print $skin[_active_bodypart].writ_cn>></span>"
-			<<elseif $skin[_active_bodypart].color is "softblond">>
-				"<span class="softblond"><<print $skin[_active_bodypart].writ_cn>></span>"
-			<<elseif $skin[_active_bodypart].color is "strawberry">>
-				"<span class="strawberry"><<print $skin[_active_bodypart].writ_cn>></span>"
-			<<elseif $skin[_active_bodypart].color is "gold">>
-				"<span class="gold"><<print $skin[_active_bodypart].writ_cn>></span>"
-			<<elseif $skin[_active_bodypart].color is "green">>
-				"<span class="green"><<print $skin[_active_bodypart].writ_cn>></span>"
-			<<elseif $skin[_active_bodypart].color is "lime-green">>
-				"<span class="lime-green"><<print $skin[_active_bodypart].writ_cn>></span>"
-			<<elseif $skin[_active_bodypart].color is "lblue">>
-				"<span class="lblue"><<print $skin[_active_bodypart].writ_cn>></span>"
-			<<elseif $skin[_active_bodypart].color is "blue">>
-				"<span class="blue"><<print $skin[_active_bodypart].writ_cn>></span>"
-			<<elseif $skin[_active_bodypart].color is "pink">>
-				"<span class="pink"><<print $skin[_active_bodypart].writ_cn>></span>"
-			<<elseif $skin[_active_bodypart].color is "purple">>
-				"<span class="purple"><<print $skin[_active_bodypart].writ_cn>></span>"
-			<<elseif $skin[_active_bodypart].color is "black">>
-				"<span class="black"><<print $skin[_active_bodypart].writ_cn>></span>"
-			<<elseif $skin[_active_bodypart].color is "white">>
-				"<span class="white"><<print $skin[_active_bodypart].writ_cn>></span>"
-			<<elseif $skin[_active_bodypart].color is "lustful">>
-				"<span class="lustful"><<print $skin[_active_bodypart].writ_cn>></span>"
-			<<else>>
-				"<span class="red"><<print $skin[_active_bodypart].writ_cn>></span>"
-			<</if>>
+	<<set _ce_bw_text to $skin[_active_bodypart].writ_cn || $skin[_active_bodypart].writing>>
+	<<set _ce_bw_key to setup.bodywriting_namebyindex?.[$skin[_active_bodypart].index] || "">>
+	<<set _ce_is_custom_tattoo to _ce_bw_key.startsWith("tattoo_CE") or ($skin[_active_bodypart].index gte 1000 and $skin[_active_bodypart].index lte 1012)>>
+	<<if _ce_is_custom_tattoo>>
+		<<if $skin[_active_bodypart].color is "red">>
+			"<span class="red"><<print _ce_bw_text>></span>"
+		<<elseif $skin[_active_bodypart].color is "orange">>
+			"<span class="orange"><<print _ce_bw_text>></span>"
+		<<elseif $skin[_active_bodypart].color is "burntorange">>
+			"<span class="burntorange"><<print _ce_bw_text>></span>"
+		<<elseif $skin[_active_bodypart].color is "yellow">>
+			"<span class="yellow"><<print _ce_bw_text>></span>"
+		<<elseif $skin[_active_bodypart].color is "tangerine">>
+			"<span class="tangerine"><<print _ce_bw_text>></span>"
+		<<elseif $skin[_active_bodypart].color is "ashy">>
+			"<span class="ashy"><<print _ce_bw_text>></span>"
+		<<elseif $skin[_active_bodypart].color is "platinum">>
+			"<span class="platinum"><<print _ce_bw_text>></span>"
+		<<elseif $skin[_active_bodypart].color is "softblond">>
+			"<span class="softblond"><<print _ce_bw_text>></span>"
+		<<elseif $skin[_active_bodypart].color is "strawberry">>
+			"<span class="strawberry"><<print _ce_bw_text>></span>"
+		<<elseif $skin[_active_bodypart].color is "gold">>
+			"<span class="gold"><<print _ce_bw_text>></span>"
+		<<elseif $skin[_active_bodypart].color is "green">>
+			"<span class="green"><<print _ce_bw_text>></span>"
+		<<elseif $skin[_active_bodypart].color is "lime-green">>
+			"<span class="lime-green"><<print _ce_bw_text>></span>"
+		<<elseif $skin[_active_bodypart].color is "lblue">>
+			"<span class="lblue"><<print _ce_bw_text>></span>"
+		<<elseif $skin[_active_bodypart].color is "blue">>
+			"<span class="blue"><<print _ce_bw_text>></span>"
+		<<elseif $skin[_active_bodypart].color is "pink">>
+			"<span class="pink"><<print _ce_bw_text>></span>"
+		<<elseif $skin[_active_bodypart].color is "purple">>
+			"<span class="purple"><<print _ce_bw_text>></span>"
+		<<elseif $skin[_active_bodypart].color is "black">>
+			"<span class="black"><<print _ce_bw_text>></span>"
+		<<elseif $skin[_active_bodypart].color is "white">>
+			"<span class="white"><<print _ce_bw_text>></span>"
+		<<elseif $skin[_active_bodypart].color is "lustful">>
+			"<span class="lustful"><<print _ce_bw_text>></span>"
 		<<else>>
-		    "<span class="purple"><<print $skin[_active_bodypart].writ_cn>></span>"
-		<</if>>	
+			"<span class="red"><<print _ce_bw_text>></span>"
+		<</if>>
+	<<else>>
+		"<span class="purple"><<print _ce_bw_text>></span>"
+	<</if>>
 <</widget>>
 
 <<widget "CE_tattoo_result_text">>
@@ -454,7 +463,7 @@
 	<<elseif _args[0] is "right_bottom">>	
 		屁股右側
 	<<elseif _args[0] is "pubic">>		
-		<<<<genitals true>>>>
+		<<genitals true>>
 	<<elseif _args[0] is "left_thigh">>		
 		左腿
 	<<elseif _args[0] is "right_thigh">>	

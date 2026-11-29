@@ -756,8 +756,14 @@ setup.myModCombatSkill.modEnemyStat = function (
                     : '';
             };
 
+            const combatAction = typeof maplebirch !== 'undefined' ? maplebirch?.combat?.CombatAction : null;
+            if (typeof combatAction?.reg !== 'function') {
+                warn('maplebirch.combat.CombatAction.reg 不可用，略過戰鬥技能按鈕註冊', skill.id);
+                return;
+            }
+
             actionTypes.forEach(type => {
-                maplebirch.combat.CombatAction.reg({
+                combatAction.reg({
                     id: `${skill.id}.${type}`,
 
                     actionType: [type],

@@ -376,7 +376,7 @@ Cheat Extended - VarHook 變數監聽框架
 
                             for (const cb of events[path]){
                                 try{
-                                    cb(old, newValue, appliedDiff);
+                                    cb(old, newValueFinal, adjustedDiff);
                                 }catch(e){
                                     error("VarHook event error:", path, e);
                                 }

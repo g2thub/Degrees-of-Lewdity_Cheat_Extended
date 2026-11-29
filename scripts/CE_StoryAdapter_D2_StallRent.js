@@ -29,7 +29,7 @@
     const ENTRY_PASSAGE = "Connudatus Street";
     const STORY_START = "Stall Rent";
     const REMEDY_PATHS = Object.freeze(["V.money"]);
-    const TRIGGER_PATHS = Object.freeze(["V.money", "V.daily.stallRented", "V.stall_money", "V.stall_stats"]);
+    const TRIGGER_PATHS = Object.freeze(["V.money", "V.daily.stallRented", "V.stall_money", "V.stall_stats", "V.daily.stall_lewdity"]);
 
     function getPlanner(explicit) {
         if (explicit) return explicit;

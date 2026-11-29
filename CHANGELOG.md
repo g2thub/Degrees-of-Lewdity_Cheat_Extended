@@ -1,5 +1,23 @@
 # Changelog
 
+## [Unreleased]
+
+## Changed
+- 适配最新 **Degrees of Lewdity `0.5.13.8`** 与 **MapleBirchFramework `v5.6.3`**：
+  - 将 `boot.json` 中 `maplebirch` 依赖及启动检测最低版本更新为 `>=5.6.3`，补全 `additionFile` 中的 `addon-replace/Widgets_6.txt`。
+  - 修复 `CERegist.js` 与 `framework_detector.js` 在 MapleBirch `v5.6.3` 下的生命周期注册时机（提前到 `afterRegisterMod2Addon` 幂等注册，保留 `ModLoaderLoadEnd` 兜底）、移除 `modList.pushUnique` 依赖，并统一改用 `getAnyModByNameNoAlias` 避免 `Simple Frameworks` 别名误判。
+  - 重写 `addon-replace/Widgets_5.txt` 与 `addon-replace/Widgets_6.txt`，确保与 MapleBirch `v5.6.3` `defiance` 战斗同伴补丁在双加载顺序下均无冲突；保护 `CE_CombatSkill.js` 对 `maplebirch.combat.CombatAction.reg` 的调用。
+  - 适配 DoL `0.5.13.8` 宿主补丁：`ingame.js` 改锚定 `V.semen_amount < released`、`maxParasites` 迁移至 `parasite.js`（参数 `orifice`）并显式导出 `window.CE_parasiteControlLimit`、`FeatsUI` 适配 `<<elseif $debug>>`、`Widgets Market` 切换至 `$foodstuff[$stall_foodstuff].amount`、`Widgets Bodywriting` 改用 `findRegex` 同时兼容英/汉文本、`Widgets Text` 精确锚定 `<<widget "skincolourtext">>` 避免与 `skintonetext` 冲突。
+  - 适配 DoL `0.5.13.8` 怀孕系统重构（`CE_Pregnancy.twee` 优先使用 `<<sceneInseminate>>`、`clearPlayerPregnancies()`、`$cumLoads`、`$pendingPregnancies` 与物种开关保护，保留旧版回退）。
+  - 适配 MapleBirch `v5.6.3` 官方 `maplebirch.tool.patch.bodywriting.add` 纹身接口并修复 `Ce_tattoo_widget.twee` 索引读取、英汉双语写入与颜色判定；同步更新 `CE_StoryAdapter_D2_StallRent.js`（放行 `V.daily.stall_lewdity`）、`CE_featUnlocker.js`（排除/初始化 `seeds`）、`CE_customerEyesColor.js`（修复 `V.customEye` 读档初始化并保留 `V.custom_eyecolours`）、`CE_addAllClothes.js` / `CE_getAllCothes.twee`（英文服装备用名称）、`CE_statControl.js`（`VarHook.on` 回调参数）、`CE_TimeTravelPlus.js`（去除 `jumpToHour` 重复跳转）、`CE_hostLocationCatalog.js` / `CE_locationLabelsZhCN.js`（同步 `0.5.13.8` `Lake: Shore` 与新增调试目的地）及 `tools/release_regression.py`（跨平台 POSIX 路径比对）。
+
+## Testing
+- `node --test tests/*.test.js`（321/321，新增 `tests/dol_0_5_13_8_maplebirch_5_6_3_compat.test.js` 及 `tests/story_adapter_d2.test.js` 回归）
+- `node tools/pre-e2e-checks.js`、`node tools/test_capture_runtime_story_fingerprint.js`
+- `python tools/build_story_catalog.py --check`、`python tools/story_state_fixtures.py check`、`python tools/test_build_release.py`
+- `python tools/release_regression.py --json`、`python tools/build_release.py --ce-root .`
+- 上游 DoL `0.5.13.8` 源码与 MapleBirch `v5.6.3` 补丁双顺序模拟验证（未执行真实浏览器实机 E2E）
+
 ## [1.22.5] - 2026-08-22
 
 ## Added

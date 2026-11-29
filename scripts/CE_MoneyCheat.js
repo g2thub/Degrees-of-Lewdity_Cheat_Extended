@@ -173,9 +173,15 @@
 
 function registerMoneyWatchEvent() {
 
-    const logger = window.modUtils.getLogger();
-    const maplebirchMod = window.modUtils.getMod('maplebirch');
-    const simpleMod = window.modUtils.getMod('Simple Frameworks');
+    const modUtils = window.modUtils;
+    const logger = modUtils?.getLogger?.() || console;
+    const getModExact = name => (
+        typeof modUtils?.getAnyModByNameNoAlias === 'function'
+            ? modUtils.getAnyModByNameNoAlias(name)
+            : modUtils?.getMod?.(name)
+    );
+    const maplebirchMod = getModExact('maplebirch');
+    const simpleMod = maplebirchMod ? undefined : getModExact('Simple Frameworks');
 
     let lastMoney =null;
         
@@ -228,8 +234,8 @@ function registerMoneyWatchEvent() {
     }
 
 
-    if (maplebirchMod) {
-        maplebirch.dynamic.regTimeEvent('onSec', 'CE_money_Watch', {
+    if (maplebirchMod && typeof window.maplebirch?.dynamic?.regTimeEvent === 'function') {
+        window.maplebirch.dynamic.regTimeEvent('onSec', 'CE_money_Watch', {
             action: moneyWatchAction,
             priority: 0,
             once: false
@@ -237,7 +243,7 @@ function registerMoneyWatchEvent() {
       //  logger.log('[Cheat Extended] ✅ Maplebirch 已註冊金錢變化監控事件');
         console.log('[Cheat Extended] ✅ Maplebirch 已註冊金錢變化監控事件');
 
-    } else if (simpleMod) {
+    } else if (simpleMod && typeof window.TimeEvent === 'function') {
         new TimeEvent('onSec', 'CE_money_Watch').Action(moneyWatchAction);
       //  logger.log('[Cheat Extended] ✅ Simple Frameworks 已註冊金錢變化監控事件');
         console.log('[Cheat Extended] ✅ Simple Frameworks 已註冊金錢變化監控事件');

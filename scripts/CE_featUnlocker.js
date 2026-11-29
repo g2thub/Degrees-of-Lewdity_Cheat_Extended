@@ -5,7 +5,7 @@ function unlockAllFeats() {
     // Unlock achievements
     V.feats.locked = false;
     Object.keys(setup.feats).forEach(feat => {
-        if (["points", "specialClothes"].includes(feat)) return;
+        if (["points", "specialClothes", "seeds"].includes(feat)) return;
         V.feats.currentSave[feat] = new Date();
     });
     
@@ -20,6 +20,7 @@ function unlockAllFeats() {
     }
     if (!V.feats.allSaves) V.feats.allSaves = {};
     V.feats.allSaves.specialClothes = specialClothes;
+    if (!Array.isArray(V.feats.allSaves.seeds)) V.feats.allSaves.seeds = [];
     
     updateFeats();
     localStorage.setItem("dolFeats", JSON.stringify(V.feats.allSaves));
@@ -30,7 +31,7 @@ window.unlockAllFeats = unlockAllFeats;
 function resetAllFeats() {
     if (!V.feats) V.feats = {};
     V.feats.currentSave = {};
-    V.feats.allSaves = { points: 0, specialClothes: [] };
+    V.feats.allSaves = { points: 0, specialClothes: [], seeds: [] };
     localStorage.setItem("dolFeats", JSON.stringify(V.feats.allSaves));
     updateFeats();
     console.log('[cheat Extended] 🔒 已重置全部成就并清空全局存档');
@@ -40,7 +41,7 @@ window.resetAllFeats = resetAllFeats;
 function toggleFeat(featName, unlock) {
     if (!V.feats) V.feats = {};
     if (!V.feats.currentSave) V.feats.currentSave = {};
-    if (!V.feats.allSaves) V.feats.allSaves = { points: 0, specialClothes: [] };
+    if (!V.feats.allSaves) V.feats.allSaves = { points: 0, specialClothes: [], seeds: [] };
 
     if (unlock) {
         V.feats.locked = false;
@@ -123,7 +124,7 @@ Macro.add("CE_FeatUnlockerPanel", {
 		 * 可以改用 refreshPassage()。
 		 * =============================== */
 		const refreshPassage = () => {
-			$("#CE_settingsDiv").empty().wiki("<<CE_featUnlockerPanel>>");
+			$("#CE_settingsDiv").empty().wiki("<<CE_FeatUnlockerPanel>>");
 		};
 
 		/* ===============================

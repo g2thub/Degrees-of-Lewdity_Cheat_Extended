@@ -6,19 +6,24 @@
 
 ## 已做
 
-- `/tmp/dol-extension-venv/bin/python tools/build_release.py --ce-root .` 已生成并验证 `dist/cheat-extended.mod.zip` 与 SHA-256 文件。版本 `1.22.5`，112 个资源，SHA-256 `3324f92b5d53e9a9cb4ec9e4a867e98549ec04099e9fbc7f22be1adfdcf4c06f`。
-- 已从官方 GitGud 源码仓库检出 DoL `0.5.13.8` tag（commit `fa81d94d1d2cdb582e957c9ff40ec7c1a5c343ad`），源码仅放在 `/tmp/dol-0.5.13.8-source`，没有复制或提交游戏源码。
-- 矿井菜单保持原 event ID 与收藏/最近状态关联，改为 `Mine Intro`、`Mine Return` -> `Mine`、`Mine Escape`；复用原版 Mine Intro 的 `mine_init` 和 Mine Return 的状态转换，拒绝缺失 Mine setup/tunnel 的普通进入/逃脱，不重置既有 mine 状态。R2 逃脱取消确认时不导航。
-- Maths project 菜单启动改为沿原版 School Library 初始化和链接进入 `Maths Project`，再沿原版 `Work on solution` 链接到 `Maths Project Work`；保留原版状态、时间和技能变化，并在成功或条件失败分支验证。未升级目录适配成熟度。
-- 两条功能路径通过 Story Tab facade 与模拟 SugarCube 生命周期测试；实际 DoL 0.5.13.8 游戏/ModLoader 短路径尚未运行，不能描述为游戏内验证。
+- `python tools/build_release.py --ce-root .` 已生成并验证 `dist/cheat-extended.mod.zip` 与 SHA-256 文件。版本 `1.22.5`，112 个资源，SHA-256 `d6dd8479be25eb1aea718c34c90b8bbf2f5e855f170f911fb93bb0ce26bf61fe`。
+- 已对照官方 DoL `0.5.13.8` tag（commit `fa81d94d1d2cdb582e957c9ff40ec7c1a5c343ad`）和 MapleBirchFramework `v5.6.3` 源码完成核对；参考源码仅保留在临时目录，没有复制或提交游戏源码。
+- 完成 **MapleBirchFramework `v5.6.3` 集成适配**：
+  - 将 `boot.json`、`CERegist.js`、`framework_detector.js` 依赖版本统一更新至 `maplebirch >=5.6.3`，补全 `additionFile` 遗漏的 `addon-replace/Widgets_6.txt`。
+  - 修复 `CERegist.js` 区域注册生命周期（提前至 `afterRegisterMod2Addon` 并保留 `ModLoaderLoadEnd` 幂等兜底）、移除 `modList.pushUnique`，全仓库框架检测统一改用 `getAnyModByNameNoAlias` 避免 `Simple Frameworks` 别名冲突。
+  - 调整 `addon-replace/Widgets_5.txt` 与 `addon-replace/Widgets_6.txt` 以与 MapleBirch `v5.6.3` `defiance` 战斗同伴补丁在双加载顺序下共存；`CE_tattoo.js` 优先接入 `maplebirch.tool.patch.bodywriting.add`；`CE_CombatSkill.js` 增加安全判空。
+- 完成 **DoL `0.5.13.8` 宿主补丁与主要功能适配**：
+  - 修复 `boot.json` 中 6 处宿主补丁（`ingame.js` 改锚定 `V.semen_amount < released`、`maxParasites` 迁移至 `parasite.js` 并改用参数 `orifice`、`FeatsUI` 适配 `<<elseif $debug>>`、`Widgets Market` 切至 `$foodstuff[$stall_foodstuff].amount`、`Widgets Bodywriting` 改用 `findRegex` 同时匹配英/汉文本、`Widgets Text` 精确锚定 `<<widget "skincolourtext">>`）。
+  - 适配怀孕系统重构（`game/CE_Pregnancy.twee` 优先使用 `<<sceneInseminate>>` 与 `clearPlayerPregnancies()`，兼容旧版回退）；同步修复 `Ce_tattoo_widget.twee`、`CE_StoryAdapter_D2_StallRent.js`（放行 `V.daily.stall_lewdity`）、`CE_featUnlocker.js`（`seeds`）、`CE_customerEyesColor.js`（`V.customEye` / `V.custom_eyecolours`）、`CE_addAllClothes.js` & `CE_getAllCothes.twee`（英文名称回退）、`CE_parasiteControl.js`、`CE_statControl.js`、`CE_TimeTravelPlus.js`、`CE_hostLocationCatalog.js` / `CE_locationLabelsZhCN.js` 及 `tools/release_regression.py` 跨平台路径检查。
+- 矿井入口与 Maths Project 启动已沿用上一轮适配，本轮新增 `tests/dol_0_5_13_8_maplebirch_5_6_3_compat.test.js` 及 `tests/story_adapter_d2.test.js` 回归，通过 Node 全量测试（321/321）、`pre-e2e-checks.js`、源码双顺序补丁模拟和 `release_regression.py`（5/5 项全绿）。
 
 ## 已知问题
 
-- 仍未在真实 0.5.13.8 游戏/ModLoader 会话中执行三个矿井入口和 Maths project 的操作路径；当前结论基于官方 tag 源码及模拟宿主回归。
-- 产包基于当前 CE 1.22.5 代码；打包验证不代表其他剧情或主要功能已适配 DoL 0.5.13.8。
+- 仍未在真实 DoL `0.5.13.8` + MapleBirchFramework `v5.6.3` 浏览器/ModLoader 会话中执行实机游戏 E2E；当前结论基于官方 tag 源码、单元测试、补丁双顺序模拟和打包回归。
+- 产包版本号仍沿用 CE `1.22.5`（与 `mvp-release-profile.json` 保持同步），后续如正式发版可统一升版本号并更新 `CHANGELOG.md`。
 
 ## 接下来
 
-1. 可运行 DoL 0.5.13.8 ModLoader 时短路径试用三个矿井入口和 Maths project 单次 Work on solution；只按实际覆盖范围记录验证。
-2. 从本次官方 0.5.13.8 源码差异开始，挑选下一项影响实际使用的兼容问题，或继续一个具体剧情小批。
+1. 在可运行 DoL `0.5.13.8` + `maplebirch-0.5.13.8-v5.6.3.mod.zip` 的浏览器/ModLoader 中实机冒烟测试 CE 入口、怀孕/纹身/黑心商店/成就/眼色/拳皇伤害、三个矿井入口、Maths Project 和 Stall Rent。
+2. 根据实机反馈处理剩余兼容细节，并按系列小批继续推进下一批剧情适配。
 3. 需要新安装包时复用现有 `python3 tools/build_release.py --ce-root .` 命令。

@@ -142,6 +142,39 @@ test('D2 follows the native source link and retains its four success side effect
   assert.equal(value.emit(':passagedisplay', 'Stall Rent').status, 'committed');
 });
 
+test('D2 allows DoL 0.5.13.8 stall_lewdity initialization and rolls it back on cancel', () => {
+  const value = fixture({ money: 1500 });
+  const before = structuredClone(value.V);
+  const baseFollow = value.adapter.followPassageLink;
+  value.adapter.followPassageLink = passage => {
+    baseFollow(passage);
+    value.V.daily.stall_lewdity = 0;
+    return true;
+  };
+  assert.equal(d2.launch({ runtime: value.runtime, adapter: value.adapter }).ok, true);
+  value.emit(':passageinit', 'Connudatus Street');
+  value.emit(':passagestart', 'Connudatus Street');
+  assert.equal(value.emit(':passagedisplay', 'Connudatus Street').status, 'triggered');
+  assert.equal(value.V.daily.stall_lewdity, 0);
+  assert.equal(value.emit(':passagedisplay', 'Stall Rent').status, 'committed');
+
+  const rollbackFixture = fixture({ money: 1200 });
+  const beforeRollback = structuredClone(rollbackFixture.V);
+  const baseRollbackFollow = rollbackFixture.adapter.followPassageLink;
+  rollbackFixture.adapter.followPassageLink = passage => {
+    baseRollbackFollow(passage);
+    rollbackFixture.V.daily.stall_lewdity = 0;
+    return true;
+  };
+  assert.equal(d2.launch({ runtime: rollbackFixture.runtime, adapter: rollbackFixture.adapter }).ok, true);
+  rollbackFixture.emit(':passageinit', 'Connudatus Street');
+  rollbackFixture.emit(':passagestart', 'Connudatus Street');
+  assert.equal(rollbackFixture.emit(':passagedisplay', 'Connudatus Street').status, 'triggered');
+  rollbackFixture.runtime.cancel('target-not-reached');
+  assert.deepEqual(rollbackFixture.V, beforeRollback);
+  assert.equal(before.daily.stall_lewdity, undefined);
+});
+
 test('D2 compensates money, daily and stall initialization when storyStart is not reached', () => {
   const value = fixture({ money: 1200 });
   const before = structuredClone(value.V);

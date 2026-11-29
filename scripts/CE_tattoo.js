@@ -20,7 +20,7 @@ function createCETattoos() {
 }
 
 // ----------------------------
-// 2. Maplebirch 專用：添加紋身資料到 setup
+// 2. Maplebirch 專用：添加紋身資料到 setup（fallback 路徑）
 // ----------------------------
 function addBodyWritingForMaplebirch(tattoos) {
     if (!window.setup) {
@@ -29,14 +29,21 @@ function addBodyWritingForMaplebirch(tattoos) {
     }
 
     setup.bodywriting = setup.bodywriting || {};
-    setup.bodywriting_namebyindex = setup.bodywriting_namebyindex || {};
+    setup.bodywriting_namebyindex = setup.bodywriting_namebyindex || [];
 
+    let nextIndex = Math.max(
+        0,
+        ...Object.values(setup.bodywriting).map(entry => Number(entry?.index) || 0)
+    ) + 1;
     let addedCount = 0;
 
     tattoos.forEach(obj => {
         if (!setup.bodywriting[obj.key]) { // 避免重複添加
+            while (setup.bodywriting_namebyindex[nextIndex] !== undefined) {
+                nextIndex++;
+            }
             const item = {
-                index   : Object.keys(setup.bodywriting).length,
+                index   : nextIndex++,
                 writing : obj.name,
                 type    : obj.type ?? 'text',
                 writ_cn : obj.cn ?? obj.name,
@@ -45,6 +52,7 @@ function addBodyWritingForMaplebirch(tattoos) {
                 gender  : obj.gender ?? 'n',
                 lewd    : typeof obj.lewd === 'number' ? obj.lewd : 1,
                 degree  : obj.degree ?? 0,
+                featSkip: true,
                 key     : obj.key,
                 sprites : obj.sprites ?? []
             };
@@ -59,36 +67,64 @@ function addBodyWritingForMaplebirch(tattoos) {
 }
 
 // ----------------------------
-// 3. 註冊函數，兼容兩個框架
+// 3. 註冊函數，兼容兩個框架（優先使用 Maplebirch v5.6+ 官方 Patch API）
 // ----------------------------
 function registerCETattoos() {
-    const logger = window.modUtils.getLogger();
-    const maplebirchMod = window.modUtils.getAnyModByNameNoAlias('maplebirch');
-    const simpleMod = window.modUtils.getAnyModByNameNoAlias('Simple Frameworks');
+    const modUtils = window.modUtils;
+    const logger = modUtils?.getLogger?.() || console;
+    const getModExact = name => (
+        typeof modUtils?.getAnyModByNameNoAlias === 'function'
+            ? modUtils.getAnyModByNameNoAlias(name)
+            : modUtils?.getMod?.(name)
+    );
+    const maplebirchMod = getModExact('maplebirch');
+    const simpleMod = maplebirchMod ? undefined : getModExact('Simple Frameworks');
 
     const tattoos = createCETattoos();
 
     if (simpleMod) {
         setup.modTattoos = setup.modTattoos || [];
         setup.modTattoos.push(...tattoos);
-       // logger.log(`[Cheat Extended] ✅ Simple Frameworks 已註冊 CE 紋身，總數 ${setup.modTattoos.length}`);
         console.log(`[Cheat Extended] ✅ Simple Frameworks 已註冊 CE 紋身，總數 ${setup.modTattoos.length}`);
+        return;
     }
 
     if (maplebirchMod) {
-        // 等待 setup.bodywriting 初始化且已有資料後再添加
+        const bodywritingPatch = window.maplebirch?.tool?.patch?.bodywriting;
+        if (typeof bodywritingPatch?.add === 'function') {
+            tattoos.forEach(obj => {
+                bodywritingPatch.add(obj.key, {
+                    writing : obj.name,
+                    writ_cn : obj.cn ?? obj.name,
+                    type    : obj.type ?? 'text',
+                    arrow   : obj.arrow ?? 0,
+                    special : obj.special ?? 'none',
+                    gender  : obj.gender ?? 'n',
+                    lewd    : typeof obj.lewd === 'number' ? obj.lewd : 0,
+                    degree  : obj.degree ?? 0,
+                    featSkip: true,
+                    sprites : obj.sprites ?? []
+                });
+            });
+            if (window.setup?.bodywriting && Object.keys(window.setup.bodywriting).length > 0 && typeof bodywritingPatch.apply === 'function') {
+                bodywritingPatch.apply();
+            }
+            console.log(`[Cheat Extended] ✅ 已透過 maplebirch.tool.patch.bodywriting 註冊 ${tattoos.length} 個 CE 紋身`);
+            return;
+        }
+
+        // 兼容舊版 Maplebirch：等待 setup.bodywriting 初始化且已有資料後再添加
         const interval = setInterval(() => {
-            if (setup.bodywriting && Object.keys(setup.bodywriting).length > 0) {
+            if (window.setup?.bodywriting && Object.keys(window.setup.bodywriting).length > 0) {
                 addBodyWritingForMaplebirch(tattoos);
                 clearInterval(interval);
             }
         }, 50);
+        return;
     }
 
-    if (!simpleMod && !maplebirchMod) {
-        logger.error('[Cheat Extended] ❌ 未檢測到 Maplebirch 或 Simple Frameworks，無法註冊 CE 紋身');
-        console.error('[Cheat Extended] ❌ 未檢測到 Maplebirch 或 Simple Frameworks，無法註冊 CE 紋身');
-    }
+    logger.error('[Cheat Extended] ❌ 未檢測到 Maplebirch 或 Simple Frameworks，無法註冊 CE 紋身');
+    console.error('[Cheat Extended] ❌ 未檢測到 Maplebirch 或 Simple Frameworks，無法註冊 CE 紋身');
 }
 
 // ----------------------------

@@ -28,8 +28,9 @@
 		<<set _accessorycolouraction to ["black", "blue", "brown", "green", "pink", "purple", "red", "tangerine", "teal"]>>
 		<<set _j to 1>>
 		<<for _i to 0; _i lte _var; _i++>>
-			<<if setup.clothes[_clothes_type][_i].cn_name_cap isnot "赤裸">>
-				<<set _clothes_name[_i] to setup.clothes[_clothes_type][_i].cn_name_cap>>
+			<<set _item to setup.clothes[_clothes_type][_i]>>
+			<<if _item and _item.name isnot "naked" and _item.cn_name_cap isnot "赤裸">>
+				<<set _clothes_name[_i] to (_item.cn_name_cap || _item.name_cap || _item.name)>>
 			<</if>>	
 		<</for>>
 		<<replace #clothes_type>>
@@ -74,7 +75,8 @@
 						<<set _clothes_accessorycolouraction to ["black", "blue", "brown", "green", "pink", "purple", "red", "tangerine", "teal"][random(0, 8)]>>
 					<</if>>	
 					<<for _i to 0; _i lte _var; _i++>>
-						<<if _clothes_name_list is setup.clothes[_clothes_type][_i].cn_name_cap>>
+						<<set _item to setup.clothes[_clothes_type][_i]>>
+						<<if _item and _clothes_name_list is (_item.cn_name_cap || _item.name_cap || _item.name)>>
 							<<generalSend "wardrobe" _clothes_type _i _clothes_coloraction _clothes_accessorycolouraction>>
 						<</if>>	
 					<</for>>
@@ -137,7 +139,8 @@
 				<<button "穿上指定genitals">>
 					<<if _clothes_name_list isnot "none">>
 						<<for _i to 0; _i lte _var; _i++>>
-							<<if _clothes_name_list is setup.clothes[_clothes_type][_i].cn_name_cap>>
+							<<set _item to setup.clothes[_clothes_type][_i]>>
+							<<if _item and _clothes_name_list is (_item.cn_name_cap || _item.name_cap || _item.name)>>
 								<<genitalswear _i>>
 								<<set $worn.genitals.origin to "Temple">>
 							<</if>>	

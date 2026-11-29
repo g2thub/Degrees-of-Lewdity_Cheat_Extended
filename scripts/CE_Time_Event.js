@@ -1,18 +1,24 @@
 // 通用時間事件註冊函數
 function registerCE_genericTimeEvent(eventType, eventName, callback) {
-    const logger = window.modUtils.getLogger();
-    const maplebirchMod = window.modUtils.getMod('maplebirch');
-    const simpleMod = window.modUtils.getMod('Simple Frameworks');
+    const modUtils = window.modUtils;
+    const logger = modUtils?.getLogger?.() || console;
+    const getModExact = name => (
+        typeof modUtils?.getAnyModByNameNoAlias === 'function'
+            ? modUtils.getAnyModByNameNoAlias(name)
+            : modUtils?.getMod?.(name)
+    );
+    const maplebirchMod = getModExact('maplebirch');
+    const simpleMod = maplebirchMod ? undefined : getModExact('Simple Frameworks');
 
-    if (maplebirchMod) {
-        maplebirch.dynamic.regTimeEvent(eventType, eventName, {
+    if (maplebirchMod && typeof window.maplebirch?.dynamic?.regTimeEvent === 'function') {
+        window.maplebirch.dynamic.regTimeEvent(eventType, eventName, {
             action: callback,
             priority: 0,
             once: false
         });
         console.log(`[Cheat Extended] ✅ Maplebirch 已註冊事件: ${eventName} (${eventType})`);
 
-    } else if (simpleMod) {
+    } else if (simpleMod && typeof window.TimeEvent === 'function') {
         new TimeEvent(eventType, eventName).Action(callback);
         console.log(`[Cheat Extended] ✅ Simple Frameworks 已註冊事件: ${eventName} (${eventType})`);
 

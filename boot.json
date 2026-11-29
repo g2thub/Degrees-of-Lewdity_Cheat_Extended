@@ -115,6 +115,7 @@
     "addon-replace/Widgets_3.txt",
     "addon-replace/Widgets_4.txt",
     "addon-replace/Widgets_5.txt",
+    "addon-replace/Widgets_6.txt",
     "addon-replace/StoryCaption.txt",
     "story-events.json",
     "data/story/0.5.10.12/mvp-release-profile.json",
@@ -160,7 +161,7 @@
         },
         {
           "passage": "Widgets Bodywriting",
-          "findString": "\"<span class=\"purple\"><<print $skin[_active_bodypart].writ_cn>></span>\"",
+          "findRegex": "\"<span class=\"purple\"><<print \\$skin\\[_active_bodypart\\]\\.(?:writ_cn|writing)>></span>\"",
           "replace": "<<CE_tattoo_color>>",
           "comments": "魔術迴路紋身顏色添加"
         },
@@ -172,7 +173,7 @@
         },
         {
           "passage": "Widgets Market",
-          "findString": "\t<<if $stall_amount gte $plants[$stall_plant].amount>>",
+          "findString": "\t<<if $stall_amount gte $foodstuff[$stall_foodstuff].amount>>",
           "replaceFile": "addon-replace/Widgets Market_2.txt",
           "all": true,
           "comments": "黑心商店"
@@ -210,8 +211,8 @@
         },
         {
           "passage": "Widgets Text",
-          "findString": "<<switch Skin.color.natural>>",
-          "replace": "<<skinColourFallback>><<switch Skin.color.natural>>",
+          "findString": "<<widget \"skincolourtext\">>\n\t<<switch Skin.color.natural>>",
+          "replace": "<<widget \"skincolourtext\">>\n\t<<skinColourFallback>><<switch Skin.color.natural>>",
           "comments": "針對自定義膚色輸出對應文字patch"
         }
       ]
@@ -224,8 +225,8 @@
         "js": [
           {
             "TODO": "semen_releasedFIX",
-            "from": "\tif (V.cow >= 6) released *= 2;",
-            "to": "\tif (V.cow >= 6) released *= 2;\n\tif (V.semen_releasedFIX > 1) released *= V.semen_releasedFIX;\n",
+            "from": "\tif (V.semen_amount < released) released = V.semen_amount;",
+            "to": "\tif (V.semen_releasedFIX > 1) released *= V.semen_releasedFIX;\n\tif (V.semen_amount < released) released = V.semen_amount;",
             "fileName": "ingame.js"
           },
           {
@@ -242,9 +243,9 @@
           },
           {
             "TODO": "patch => maxParasites",
-            "from": "switch (V.sexStats[genital].pregnancy.motherStatus)",
-            "to": "if (V.CE_parasiteControl){\n\t\t return CE_parasiteControlLimit(genital)\n\t};\n\tswitch (V.sexStats[genital].pregnancy.motherStatus)",
-            "fileName": "pregnancy-types.js"
+            "from": "switch (V.sexStats[orifice].pregnancy.motherStatus)",
+            "to": "if (V.CE_parasiteControl) {\n\t\treturn CE_parasiteControlLimit(orifice);\n\t}\n\tswitch (V.sexStats[orifice].pregnancy.motherStatus)",
+            "fileName": "parasite.js"
           }
         ],
         "twee": [
@@ -257,8 +258,8 @@
           {
             "TODO": "調試模式解鎖成就系統",
             "passageName": "FeatsUI",
-            "from": "<<elseif $debug is 1>>",
-            "to": "<<elseif $debug is 1 and !$CE_featBypass>>"
+            "from": "<<elseif $debug>>",
+            "to": "<<elseif $debug and !$CE_featBypass>>"
           }
         ]
       }
@@ -271,7 +272,7 @@
     },
     {
       "modName": "maplebirch",
-      "version": ">=4.1.14"
+      "version": ">=5.6.3"
     },
     {
       "modName": "ModLoader DoL ImageLoaderHook",
