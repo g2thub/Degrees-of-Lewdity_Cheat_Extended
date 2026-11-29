@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.22.6] - 2026-11-29
 
 ## Changed
 - 适配最新 **Degrees of Lewdity `0.5.13.8`** 与 **MapleBirchFramework `v5.6.3`**：
@@ -10,6 +10,7 @@
   - 适配 DoL `0.5.13.8` 宿主补丁：`ingame.js` 改锚定 `V.semen_amount < released`、`maxParasites` 迁移至 `parasite.js`（参数 `orifice`）并显式导出 `window.CE_parasiteControlLimit`、`FeatsUI` 适配 `<<elseif $debug>>`、`Widgets Market` 切换至 `$foodstuff[$stall_foodstuff].amount`、`Widgets Bodywriting` 改用 `findRegex` 同时兼容英/汉文本、`Widgets Text` 精确锚定 `<<widget "skincolourtext">>` 避免与 `skintonetext` 冲突。
   - 适配 DoL `0.5.13.8` 怀孕系统重构（`CE_Pregnancy.twee` 优先使用 `<<sceneInseminate>>`、`clearPlayerPregnancies()`、`$cumLoads`、`$pendingPregnancies` 与物种开关保护，保留旧版回退）。
   - 适配 MapleBirch `v5.6.3` 官方 `maplebirch.tool.patch.bodywriting.add` 纹身接口并修复 `Ce_tattoo_widget.twee` 索引读取、英汉双语写入与颜色判定；同步更新 `CE_StoryAdapter_D2_StallRent.js`（放行 `V.daily.stall_lewdity`）、`CE_featUnlocker.js`（排除/初始化 `seeds`）、`CE_customerEyesColor.js`（修复 `V.customEye` 读档初始化并保留 `V.custom_eyecolours`）、`CE_addAllClothes.js` / `CE_getAllCothes.twee`（英文服装备用名称）、`CE_statControl.js`（`VarHook.on` 回调参数）、`CE_TimeTravelPlus.js`（去除 `jumpToHour` 重复跳转）、`CE_hostLocationCatalog.js` / `CE_locationLabelsZhCN.js`（同步 `0.5.13.8` `Lake: Shore` 与新增调试目的地）及 `tools/release_regression.py`（跨平台 POSIX 路径比对）。
+  - 包含矿井三个入口（`Mine Intro` / `Mine Return` / `Mine Escape`）与 `Maths Project` 经由 `School Library` 原生启动路径的 DoL `0.5.13.8` 适配。
 
 ## Testing
 - `node --test tests/*.test.js`（321/321，新增 `tests/dol_0_5_13_8_maplebirch_5_6_3_compat.test.js` 及 `tests/story_adapter_d2.test.js` 回归）
@@ -17,6 +18,9 @@
 - `python tools/build_story_catalog.py --check`、`python tools/story_state_fixtures.py check`、`python tools/test_build_release.py`
 - `python tools/release_regression.py --json`、`python tools/build_release.py --ce-root .`
 - 上游 DoL `0.5.13.8` 源码与 MapleBirch `v5.6.3` 补丁双顺序模拟验证（未执行真实浏览器实机 E2E）
+
+## Rollback
+- 回退到 `v1.22.5` 可恢复升级前的版本与 `maplebirch >=4.1.14` 依赖配置。
 
 ## [1.22.5] - 2026-08-22
 

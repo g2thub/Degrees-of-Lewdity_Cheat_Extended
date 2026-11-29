@@ -3,7 +3,7 @@
   "profileId": "story-launcher-mvp-5",
   "profileVersion": "1.0.0",
   "gameVersion": "0.5.10.12",
-  "ceVersion": "1.22.5",
+  "ceVersion": "1.22.6",
   "releaseTarget": "cheat-extended-story-launcher-mvp",
   "enabledEventIds": [
     "dol-0.5.10.12:dance-studio:dancing-lesson",

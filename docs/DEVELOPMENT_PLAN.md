@@ -6,7 +6,7 @@
 
 ## 已做
 
-- `python tools/build_release.py --ce-root .` 已生成并验证 `dist/cheat-extended.mod.zip` 与 SHA-256 文件。版本 `1.22.5`，112 个资源，SHA-256 `d6dd8479be25eb1aea718c34c90b8bbf2f5e855f170f911fb93bb0ce26bf61fe`。
+- `python tools/build_release.py --ce-root .` 已生成并验证 `dist/cheat-extended.mod.zip` 与 SHA-256 文件。版本 `1.22.6`，112 个资源，SHA-256 `db8761b78b276305617f0d1f23ecbca5874f4f9f05f77cc6d250ed397ff26736`。
 - 已对照官方 DoL `0.5.13.8` tag（commit `fa81d94d1d2cdb582e957c9ff40ec7c1a5c343ad`）和 MapleBirchFramework `v5.6.3` 源码完成核对；参考源码仅保留在临时目录，没有复制或提交游戏源码。
 - 完成 **MapleBirchFramework `v5.6.3` 集成适配**：
   - 将 `boot.json`、`CERegist.js`、`framework_detector.js` 依赖版本统一更新至 `maplebirch >=5.6.3`，补全 `additionFile` 遗漏的 `addon-replace/Widgets_6.txt`。
@@ -20,7 +20,6 @@
 ## 已知问题
 
 - 仍未在真实 DoL `0.5.13.8` + MapleBirchFramework `v5.6.3` 浏览器/ModLoader 会话中执行实机游戏 E2E；当前结论基于官方 tag 源码、单元测试、补丁双顺序模拟和打包回归。
-- 产包版本号仍沿用 CE `1.22.5`（与 `mvp-release-profile.json` 保持同步），后续如正式发版可统一升版本号并更新 `CHANGELOG.md`。
 
 ## 接下来
 
