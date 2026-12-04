@@ -1,6 +1,6 @@
 /**
  * Generated Schema v2 Launch Recipe catalog by tools/build_story_catalog.py.
- * Source SHA-256: 01e97fd08a806853329b54be34ca976bcd666e08b191e2a87f539d2235427b19
+ * Source SHA-256: 5d75d1572768259faf9ffa9dc943fc58278b240f8929a4bfe0eeb31d32d56db3
  * Do not edit event definitions in this file.
  */
 (function (root, factory) {
@@ -32,7 +32,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:farm-alex-birth",
                 "title": "Farm Alex Birth",
-                "titleZhCN": "Farm Alex Birth",
+                "titleZhCN": "农庄 · Alex 分娩（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:alex",
                 "groupTitle": "Alex",
@@ -41,8 +41,8 @@
                     "alex",
                     "farm"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -51,9 +51,19 @@
                 },
                 "setup": {
                     "location": "farm",
-                    "npcs": [
-                        "Alex"
-                    ]
+                    "npcs": {
+                        "Alex": {
+                            "init": 1,
+                            "love": 80,
+                            "pregnancy": {
+                                "nursery": true
+                            }
+                        }
+                    },
+                    "flags": {
+                        "farm_stage": 7,
+                        "alexBabiesCount": 1
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Farm Alex Birth",
@@ -65,7 +75,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:farm-alex-forgotten-birth",
                 "title": "Farm Alex Forgotten Birth",
-                "titleZhCN": "Farm Alex Forgotten Birth",
+                "titleZhCN": "农庄 · Alex 遗忘分娩后续（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:alex",
                 "groupTitle": "Alex",
@@ -74,8 +84,8 @@
                     "alex",
                     "farm"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -83,7 +93,16 @@
                     "passage": "Farm Alex Forgotten Birth"
                 },
                 "setup": {
-                    "location": "farm"
+                    "location": "farm",
+                    "npcs": {
+                        "Alex": {
+                            "init": 1,
+                            "love": 50
+                        }
+                    },
+                    "flags": {
+                        "farm_stage": 7
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Farm Alex Forgotten Birth",
@@ -95,7 +114,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:farm-alex-missed-birth",
                 "title": "Farm Alex Missed Birth",
-                "titleZhCN": "Farm Alex Missed Birth",
+                "titleZhCN": "农庄 · 错过 Alex 分娩（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:alex",
                 "groupTitle": "Alex",
@@ -104,8 +123,8 @@
                     "alex",
                     "farm"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -114,10 +133,22 @@
                 },
                 "setup": {
                     "location": "farm",
-                    "npcs": [
-                        "Alex",
-                        "Bailey"
-                    ]
+                    "npcs": {
+                        "Alex": {
+                            "init": 1,
+                            "love": 40,
+                            "pregnancy": {
+                                "nursery": false
+                            }
+                        },
+                        "Bailey": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "farm_stage": 7,
+                        "phase": 1
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Farm Alex Missed Birth",
@@ -129,7 +160,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:farm-horses-wait",
                 "title": "Farm Horses Wait",
-                "titleZhCN": "Farm Horses Wait",
+                "titleZhCN": "Alex 农庄马厩守候（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:alex",
                 "groupTitle": "Alex",
@@ -138,7 +169,7 @@
                     "alex",
                     "farm"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -147,7 +178,31 @@
                     "passage": "Farm Horses Wait"
                 },
                 "setup": {
-                    "location": "farm"
+                    "location": "alex_farm",
+                    "time": {
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 1,
+                    "npcs": {
+                        "Alex": {
+                            "init": 1,
+                            "love": 50,
+                            "dom": 30
+                        }
+                    },
+                    "flags": {
+                        "farm_stage": 7,
+                        "farm": {
+                            "beasts": {
+                                "horses": 3
+                            }
+                        },
+                        "farm_work": {
+                            "horses_out": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Farm Horses Wait",
@@ -159,7 +214,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:farm-intro",
                 "title": "Farm Intro",
-                "titleZhCN": "Farm Intro",
+                "titleZhCN": "Alex 农庄初访（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:alex",
                 "groupTitle": "Alex",
@@ -168,7 +223,7 @@
                     "alex",
                     "farm"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -178,9 +233,22 @@
                 },
                 "setup": {
                     "location": "alex_cottage",
-                    "npcs": [
-                        "Alex"
-                    ]
+                    "npcs": {
+                        "Alex": {
+                            "init": 1,
+                            "love": 10,
+                            "dom": 20,
+                            "lust": 5
+                        }
+                    },
+                    "time": {
+                        "hour": 11,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "bus": "farm",
+                    "outside": 1,
+                    "clothing": "casual"
                 },
                 "allowCommit": true,
                 "storyStart": "Farm Intro",
@@ -192,7 +260,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:farm-pc-birth",
                 "title": "Farm PC Birth",
-                "titleZhCN": "Farm PC Birth",
+                "titleZhCN": "农庄 · 主角临产（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:alex",
                 "groupTitle": "Alex",
@@ -201,8 +269,8 @@
                     "alex",
                     "farm"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -210,7 +278,17 @@
                     "passage": "Farm PC Birth"
                 },
                 "setup": {
-                    "location": "farm"
+                    "location": "farm",
+                    "npcs": {
+                        "Alex": {
+                            "init": 1,
+                            "love": 80
+                        }
+                    },
+                    "flags": {
+                        "farm_stage": 7,
+                        "pcBabyCount": 1
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Farm PC Birth",
@@ -222,7 +300,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:farm-pc-ultrasound-pics-show",
                 "title": "Farm PC Ultrasound Pics Show",
-                "titleZhCN": "Farm PC Ultrasound Pics Show",
+                "titleZhCN": "向 Alex 展示 B 超照片（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:alex",
                 "groupTitle": "Alex",
@@ -231,7 +309,7 @@
                     "alex",
                     "farm"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -240,10 +318,23 @@
                     "passage": "Farm PC Ultrasound Pics Show"
                 },
                 "setup": {
-                    "location": "farm",
-                    "npcs": [
-                        "Alex"
-                    ]
+                    "location": "alex_cottage",
+                    "npcs": {
+                        "Alex": {
+                            "init": 1,
+                            "love": 75,
+                            "dom": 35
+                        }
+                    },
+                    "time": {
+                        "hour": 18,
+                        "minute": 0,
+                        "daystate": "dusk"
+                    },
+                    "outside": 0,
+                    "flags": {
+                        "farm_stage": 7
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Farm PC Ultrasound Pics Show",
@@ -255,7 +346,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:farm-spank-wait",
                 "title": "Farm Spank Wait",
-                "titleZhCN": "Farm Spank Wait",
+                "titleZhCN": "Alex 农庄惩罚等待（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:alex",
                 "groupTitle": "Alex",
@@ -264,7 +355,7 @@
                     "alex",
                     "farm"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -273,7 +364,24 @@
                     "passage": "Farm Spank Wait"
                 },
                 "setup": {
-                    "location": "farm"
+                    "location": "alex_farm",
+                    "time": {
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 0,
+                    "npcs": {
+                        "Alex": {
+                            "init": 1,
+                            "love": 50,
+                            "dom": 40,
+                            "rage": 10
+                        }
+                    },
+                    "flags": {
+                        "farm_stage": 7
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Farm Spank Wait",
@@ -285,7 +393,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:farm-woodland",
                 "title": "Farm woodland work",
-                "titleZhCN": "Farm woodland work",
+                "titleZhCN": "Alex 农庄林地（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:alex",
                 "groupTitle": "Alex",
@@ -294,7 +402,7 @@
                     "alex",
                     "farm"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -305,9 +413,40 @@
                 },
                 "setup": {
                     "location": "alex_farm",
-                    "npcs": [
-                        "Alex"
-                    ]
+                    "npcs": {
+                        "Alex": {
+                            "init": 1,
+                            "love": 70,
+                            "dom": 35
+                        }
+                    },
+                    "time": {
+                        "hour": 12,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "bus": "farm_woodland",
+                    "outside": 1,
+                    "flags": {
+                        "farm_stage": 9,
+                        "farm": {
+                            "woodland": 1,
+                            "clearing": 0,
+                            "beasts": {
+                                "pigs": 2,
+                                "horses": 2,
+                                "cattle": 4,
+                                "dogs": 2
+                            },
+                            "build_finished": [
+                                "woodland 1"
+                            ]
+                        },
+                        "farm_work": {
+                            "alex": "tending",
+                            "tending": 0
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Farm Work",
@@ -323,7 +462,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:farm-work",
                 "title": "Farm work",
-                "titleZhCN": "Farm work",
+                "titleZhCN": "Alex 农庄经营与防卫（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:alex",
                 "groupTitle": "Alex",
@@ -332,7 +471,7 @@
                     "alex",
                     "farm"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -342,9 +481,58 @@
                 },
                 "setup": {
                     "location": "alex_farm",
-                    "npcs": [
-                        "Alex"
-                    ]
+                    "npcs": {
+                        "Alex": {
+                            "init": 1,
+                            "love": 65,
+                            "dom": 35,
+                            "lust": 25
+                        }
+                    },
+                    "time": {
+                        "hour": 10,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "bus": "farm",
+                    "outside": 1,
+                    "clothing": "casual",
+                    "flags": {
+                        "farm_stage": 7,
+                        "farm_attack_timer": 2,
+                        "farm_attacked": 0,
+                        "alex_countdown": 0,
+                        "alex_bed": "none",
+                        "farm": {
+                            "wage": 15,
+                            "clearing": 0,
+                            "build": 0,
+                            "build_timer": 0,
+                            "wall": 2,
+                            "aggro": 5,
+                            "beasts": {
+                                "pigs": 2,
+                                "horses": 2,
+                                "cattle": 4,
+                                "dogs": 2
+                            },
+                            "milking": {
+                                "caught": false,
+                                "alexNightEvent": false,
+                                "catchChance": 0,
+                                "dayMilking": false
+                            },
+                            "build_finished": []
+                        },
+                        "farm_work": {
+                            "horses_out": 1,
+                            "chickens_fed": 1,
+                            "cattle_out": 1,
+                            "cattle_milked": 6,
+                            "alex": "tending",
+                            "tending": 0
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Farm Work",
@@ -357,15 +545,71 @@
             },
             {
                 "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:street-alex-cafe",
+                "title": "Street Alex Cafe",
+                "titleZhCN": "街头偶遇 Alex 咖啡馆（L2）",
+                "interactionForm": "named-npc",
+                "groupId": "npc:alex",
+                "groupTitle": "Alex",
+                "groupTitleZhCN": "Alex",
+                "tags": [
+                    "alex",
+                    "town",
+                    "whitney"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "live",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "entryPassage": "Town Street",
+                "storyStart": "Street Alex Cafe",
+                "sourceFile": "overworld-town/special-alex/main.twee",
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Street Alex Cafe",
+                    "entryPassage": "Town Street"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "location": "town",
+                    "outside": 0,
+                    "clothing": "casual",
+                    "npcs": {
+                        "Alex": {
+                            "init": 1,
+                            "love": 35,
+                            "dom": 25
+                        },
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "flags": {
+                        "farm_stage": 7,
+                        "phase": 1,
+                        "whitneySeen": []
+                    }
+                },
+                "allowCommit": true,
+                "requirements": [],
+                "adapterKey": "CEStoryDirectEntry"
+            },
+            {
+                "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:farm-tending-alex-events:farm-tending-alex-general-1",
                 "title": "farm_tending_alex_events: Farm Tending Alex General 1",
-                "titleZhCN": "Alex：Farm Tending Alex General 1",
+                "titleZhCN": "Alex 农田受惊事件（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:alex",
                 "groupTitle": "Alex",
                 "groupTitleZhCN": "Alex",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -376,10 +620,24 @@
                     "poolEventId": "farm_tending_alex_general_1"
                 },
                 "setup": {
-                    "location": "farm",
-                    "npcs": [
-                        "Alex"
-                    ]
+                    "location": "alex_farm",
+                    "npcs": {
+                        "Alex": {
+                            "init": 1,
+                            "love": 50,
+                            "dom": 30
+                        }
+                    },
+                    "time": {
+                        "hour": 11,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "bus": "farm",
+                    "outside": 1,
+                    "flags": {
+                        "farm_stage": 7
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -389,13 +647,13 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:farm-tending-alex-events:farm-tending-alex-general-2",
                 "title": "farm_tending_alex_events: Farm Tending Alex General 2",
-                "titleZhCN": "Alex：Farm Tending Alex General 2",
+                "titleZhCN": "Alex 农田偷瞄调情（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:alex",
                 "groupTitle": "Alex",
                 "groupTitleZhCN": "Alex",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -406,10 +664,25 @@
                     "poolEventId": "farm_tending_alex_general_2"
                 },
                 "setup": {
-                    "location": "farm",
-                    "npcs": [
-                        "Alex"
-                    ]
+                    "location": "alex_farm",
+                    "npcs": {
+                        "Alex": {
+                            "init": 1,
+                            "love": 50,
+                            "dom": 30,
+                            "lust": 15
+                        }
+                    },
+                    "time": {
+                        "hour": 11,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "bus": "farm",
+                    "outside": 1,
+                    "flags": {
+                        "farm_stage": 7
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -419,13 +692,13 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:farm-tending-alex-events:farm-tending-alex-general-4",
                 "title": "farm_tending_alex_events: Farm Tending Alex General 4",
-                "titleZhCN": "Alex：Farm Tending Alex General 4",
+                "titleZhCN": "Alex 农艺指导（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:alex",
                 "groupTitle": "Alex",
                 "groupTitleZhCN": "Alex",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -436,10 +709,25 @@
                     "poolEventId": "farm_tending_alex_general_4"
                 },
                 "setup": {
-                    "location": "farm",
-                    "npcs": [
-                        "Alex"
-                    ]
+                    "location": "alex_farm",
+                    "npcs": {
+                        "Alex": {
+                            "init": 1,
+                            "love": 50,
+                            "dom": 30
+                        }
+                    },
+                    "time": {
+                        "hour": 11,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "bus": "farm",
+                    "outside": 1,
+                    "flags": {
+                        "farm_stage": 7,
+                        "tending": 400
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -449,13 +737,13 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:farm-tending-alex-events:farm-tending-alex-summer-1",
                 "title": "farm_tending_alex_events: Farm Tending Alex Summer 1",
-                "titleZhCN": "Alex：Farm Tending Alex Summer 1",
+                "titleZhCN": "Alex 盛夏农田纳凉（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:alex",
                 "groupTitle": "Alex",
                 "groupTitleZhCN": "Alex",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -466,10 +754,28 @@
                     "poolEventId": "farm_tending_alex_summer_1"
                 },
                 "setup": {
-                    "location": "farm",
-                    "npcs": [
-                        "Alex"
-                    ]
+                    "location": "alex_farm",
+                    "npcs": {
+                        "Alex": {
+                            "init": 1,
+                            "love": 60,
+                            "dom": 30,
+                            "lust": 20
+                        }
+                    },
+                    "time": {
+                        "month": 7,
+                        "monthDay": 15,
+                        "hour": 14,
+                        "daystate": "day"
+                    },
+                    "bus": "farm",
+                    "weather": "clear",
+                    "outside": 1,
+                    "flags": {
+                        "farm_stage": 7,
+                        "promiscuity": 25
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -1811,7 +2117,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:wolf-cave",
                 "title": "Wolf Cave",
-                "titleZhCN": "Black Wolf 森林狼洞",
+                "titleZhCN": "狼洞日常与领地（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:black-wolf",
                 "groupTitle": "Black Wolf",
@@ -1819,7 +2125,7 @@
                 "tags": [
                     "black-wolf"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -1829,9 +2135,31 @@
                 },
                 "setup": {
                     "location": "wolf_cave",
-                    "npcs": [
-                        "Black Wolf"
-                    ]
+                    "npcs": {
+                        "Black Wolf": {
+                            "init": 1,
+                            "love": 50,
+                            "dom": 40,
+                            "lust": 20
+                        }
+                    },
+                    "time": {
+                        "hour": 13,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "bus": "wolfcave",
+                    "outside": 0,
+                    "flags": {
+                        "syndromewolves": 1,
+                        "wolfpackleader": 1,
+                        "wolfpacktrust": 25,
+                        "wolfpackfear": 5,
+                        "wolfpackharmony": 15,
+                        "wolfpackferocity": 5,
+                        "wolfstate": "cave",
+                        "wolfevent": 0
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Wolf Cave",
@@ -1843,7 +2171,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:wolf-cave-hurt-pup",
                 "title": "Wolf Cave Hurt Pup",
-                "titleZhCN": "照顾受伤的小狼崽",
+                "titleZhCN": "受伤幼狼照料（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:black-wolf",
                 "groupTitle": "Black Wolf",
@@ -1852,7 +2180,7 @@
                     "black-wolf",
                     "0.5.11"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -1862,9 +2190,26 @@
                 },
                 "setup": {
                     "location": "wolf_cave",
-                    "npcs": [
-                        "Black Wolf"
-                    ]
+                    "npcs": {
+                        "Black Wolf": {
+                            "init": 1,
+                            "love": 55,
+                            "dom": 35
+                        }
+                    },
+                    "time": {
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "bus": "wolfcave",
+                    "outside": 0,
+                    "flags": {
+                        "syndromewolves": 1,
+                        "wolfpacktrust": 30,
+                        "wolfpackfear": 5,
+                        "knowsAboutDen": 1
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Wolf Cave Hurt Pup",
@@ -1876,7 +2221,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:wolf-patrol-intro",
                 "title": "Wolf Patrol Intro",
-                "titleZhCN": "Wolf Patrol Intro",
+                "titleZhCN": "狼群巡逻触发（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:black-wolf",
                 "groupTitle": "Black Wolf",
@@ -1884,7 +2229,7 @@
                 "tags": [
                     "black-wolf"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -1893,10 +2238,27 @@
                     "passage": "Wolf Patrol Intro"
                 },
                 "setup": {
-                    "location": "wolf_cave",
-                    "npcs": [
-                        "Black Wolf"
-                    ]
+                    "location": "forest",
+                    "npcs": {
+                        "Black Wolf": {
+                            "init": 1,
+                            "love": 40,
+                            "dom": 40
+                        }
+                    },
+                    "time": {
+                        "hour": 15,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 1,
+                    "flags": {
+                        "syndromewolves": 1,
+                        "wolfpackleader": 1,
+                        "wolfpacktrust": 25,
+                        "wolfpackfear": 5,
+                        "wolfpatrolsent": 0
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Wolf Patrol Intro",
@@ -1936,13 +2298,13 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:wolfcaveevent:blackwolfpresentspregnancytoplayer",
                 "title": "wolfcaveevent: Black Wolf Presents Pregnancy To Player",
-                "titleZhCN": "Black Wolf：Black Wolf Presents Pregnancy To Player",
+                "titleZhCN": "黑狼展示孕肚（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:black-wolf",
                 "groupTitle": "Black Wolf",
                 "groupTitleZhCN": "Black Wolf",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -1954,7 +2316,26 @@
                     "entryPassage": "Wolf Cave"
                 },
                 "setup": {
-                    "location": "wolf_cave"
+                    "location": "wolf_cave",
+                    "time": {
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "bus": "wolfcave",
+                    "outside": 0,
+                    "npcs": {
+                        "Black Wolf": {
+                            "init": 1,
+                            "love": 60,
+                            "dom": 40
+                        }
+                    },
+                    "flags": {
+                        "syndromewolves": 1,
+                        "wolfpackharmony": 16,
+                        "wolfstate": "cave"
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -1964,13 +2345,13 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:wolfcaveevent:cavehumanpregnancydiscovered",
                 "title": "wolfcaveevent: Cave Human Pregnancy Discovered",
-                "titleZhCN": "Black Wolf：Cave Human Pregnancy Discovered",
+                "titleZhCN": "狼群察觉玩家怀孕（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:black-wolf",
                 "groupTitle": "Black Wolf",
                 "groupTitleZhCN": "Black Wolf",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -1982,7 +2363,26 @@
                     "entryPassage": "Wolf Cave"
                 },
                 "setup": {
-                    "location": "wolf_cave"
+                    "location": "wolf_cave",
+                    "time": {
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "bus": "wolfcave",
+                    "outside": 0,
+                    "npcs": {
+                        "Black Wolf": {
+                            "init": 1,
+                            "love": 55,
+                            "dom": 40
+                        }
+                    },
+                    "flags": {
+                        "syndromewolves": 1,
+                        "wolfpackharmony": 16,
+                        "wolfstate": "cave"
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -2025,14 +2425,14 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:wolfcaveevent:wolf-cave-black-kiss",
                 "title": "wolfcaveevent: Wolf Cave Black Kiss",
-                "titleZhCN": "Black Wolf：Wolf Cave Black Kiss",
+                "titleZhCN": "黑狼舔吻亲昵（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:black-wolf",
                 "groupTitle": "Black Wolf",
                 "groupTitleZhCN": "Black Wolf",
                 "tags": [],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-forest/loc-wolfpack/widgets.twee",
@@ -2044,9 +2444,30 @@
                 },
                 "setup": {
                     "location": "wolf_cave",
-                    "npcs": [
-                        "Black Wolf"
-                    ]
+                    "npcs": {
+                        "Black Wolf": {
+                            "init": 1,
+                            "love": 60,
+                            "dom": 40,
+                            "lust": 25
+                        }
+                    },
+                    "time": {
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "bus": "wolfcave",
+                    "outside": 0,
+                    "flags": {
+                        "syndromewolves": 1,
+                        "wolfpackleader": 1,
+                        "wolfpackharmony": 22,
+                        "wolfpackferocity": 5,
+                        "wolfpacktrust": 30,
+                        "wolfpackfear": 0,
+                        "wolfstate": "cave"
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -2087,13 +2508,13 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:wolfcaveevent:wolf-cave-fight",
                 "title": "wolfcaveevent: Wolf Cave Fight",
-                "titleZhCN": "Black Wolf：Wolf Cave Fight",
+                "titleZhCN": "狼洞嬉斗（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:black-wolf",
                 "groupTitle": "Black Wolf",
                 "groupTitleZhCN": "Black Wolf",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -2105,7 +2526,27 @@
                     "entryPassage": "Wolf Cave"
                 },
                 "setup": {
-                    "location": "wolf_cave"
+                    "location": "wolf_cave",
+                    "time": {
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "bus": "wolfcave",
+                    "outside": 0,
+                    "npcs": {
+                        "Black Wolf": {
+                            "init": 1,
+                            "love": 40,
+                            "dom": 40
+                        }
+                    },
+                    "flags": {
+                        "syndromewolves": 1,
+                        "wolfpackharmony": 12,
+                        "wolfpackferocity": 14,
+                        "wolfstate": "cave"
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -2115,13 +2556,13 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:wolfcaveevent:wolf-cave-howl-chorus",
                 "title": "wolfcaveevent: Wolf Cave Howl Chorus",
-                "titleZhCN": "Black Wolf：Wolf Cave Howl Chorus",
+                "titleZhCN": "狼群齐声嚎叫（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:black-wolf",
                 "groupTitle": "Black Wolf",
                 "groupTitleZhCN": "Black Wolf",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -2134,9 +2575,26 @@
                 },
                 "setup": {
                     "location": "wolf_cave",
-                    "npcs": [
-                        "Black Wolf"
-                    ]
+                    "npcs": {
+                        "Black Wolf": {
+                            "init": 1,
+                            "love": 50,
+                            "dom": 40
+                        }
+                    },
+                    "time": {
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "bus": "wolfcave",
+                    "outside": 0,
+                    "flags": {
+                        "syndromewolves": 1,
+                        "wolfpackharmony": 16,
+                        "wolfpackferocity": 8,
+                        "wolfstate": "cave"
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -2174,13 +2632,13 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:wolfcaveevent:wolf-cave-play-fight",
                 "title": "wolfcaveevent: Wolf Cave Play Fight",
-                "titleZhCN": "Black Wolf：Wolf Cave Play Fight",
+                "titleZhCN": "狼洞群狼嬉戏（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:black-wolf",
                 "groupTitle": "Black Wolf",
                 "groupTitleZhCN": "Black Wolf",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -2192,7 +2650,27 @@
                     "entryPassage": "Wolf Cave"
                 },
                 "setup": {
-                    "location": "wolf_cave"
+                    "location": "wolf_cave",
+                    "time": {
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "bus": "wolfcave",
+                    "outside": 0,
+                    "npcs": {
+                        "Black Wolf": {
+                            "init": 1,
+                            "love": 50,
+                            "dom": 40
+                        }
+                    },
+                    "flags": {
+                        "syndromewolves": 1,
+                        "wolfpackharmony": 20,
+                        "wolfpackferocity": 12,
+                        "wolfstate": "cave"
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -2230,13 +2708,13 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:wolfcaveevent:wolfwetnurse",
                 "title": "wolfcaveevent: Wolfwetnurse",
-                "titleZhCN": "Black Wolf：Wolfwetnurse",
+                "titleZhCN": "狼洞哺乳幼崽（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:black-wolf",
                 "groupTitle": "Black Wolf",
                 "groupTitleZhCN": "Black Wolf",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -2248,7 +2726,27 @@
                     "entryPassage": "Wolf Cave"
                 },
                 "setup": {
-                    "location": "wolf_cave"
+                    "location": "wolf_cave",
+                    "time": {
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "bus": "wolfcave",
+                    "outside": 0,
+                    "npcs": {
+                        "Black Wolf": {
+                            "init": 1,
+                            "love": 55,
+                            "dom": 40
+                        }
+                    },
+                    "flags": {
+                        "syndromewolves": 1,
+                        "wolfpackharmony": 16,
+                        "wolfstate": "cave",
+                        "lactating": 1
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -2258,13 +2756,13 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:wolfcaveevent:wolve-mating-rank",
                 "title": "wolfcaveevent: Wolve Mating Rank",
-                "titleZhCN": "Black Wolf：Wolve Mating Rank",
+                "titleZhCN": "狼群阶层求偶（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:black-wolf",
                 "groupTitle": "Black Wolf",
                 "groupTitleZhCN": "Black Wolf",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -2276,7 +2774,29 @@
                     "entryPassage": "Wolf Cave"
                 },
                 "setup": {
-                    "location": "wolf_cave"
+                    "location": "wolf_cave",
+                    "time": {
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "bus": "wolfcave",
+                    "outside": 0,
+                    "npcs": {
+                        "Black Wolf": {
+                            "init": 1,
+                            "love": 40,
+                            "dom": 40
+                        }
+                    },
+                    "flags": {
+                        "syndromewolves": 1,
+                        "wolfpackleader": 1,
+                        "wolfpackharmony": 14,
+                        "wolfpackferocity": 10,
+                        "wolfstate": "cave",
+                        "deviancy": 25
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -2715,7 +3235,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:eden-asylum-rescue",
                 "title": "Eden Asylum Rescue",
-                "titleZhCN": "Eden Asylum Rescue",
+                "titleZhCN": "Eden 精神病院破窗营救（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:eden",
                 "groupTitle": "Eden",
@@ -2723,8 +3243,8 @@
                 "tags": [
                     "eden"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -2733,9 +3253,33 @@
                     "entryPassage": "Asylum"
                 },
                 "setup": {
-                    "location": "cabin"
+                    "location": "asylum",
+                    "time": {
+                        "hour": 22,
+                        "minute": 0,
+                        "daystate": "night"
+                    },
+                    "outside": 0,
+                    "npcs": {
+                        "Eden": {
+                            "init": 1,
+                            "love": 135,
+                            "dom": 85,
+                            "trust": 85
+                        },
+                        "Harper": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "syndromeeden": 1,
+                        "eden_asylum_window": 1,
+                        "asylumintro": 1,
+                        "asylumstatus": 20,
+                        "suspicion": 30
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Asylum",
                 "storyStart": "Eden Asylum Rescue",
                 "sourceFile": "overworld-forest/loc-cabin/main.twee",
@@ -2749,7 +3293,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:eden-cabin",
                 "title": "Eden Cabin",
-                "titleZhCN": "Eden Cabin",
+                "titleZhCN": "Eden 小屋日常（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:eden",
                 "groupTitle": "Eden",
@@ -2757,7 +3301,7 @@
                 "tags": [
                     "eden"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -2768,9 +3312,38 @@
                 },
                 "setup": {
                     "location": "cabin",
-                    "npcs": [
-                        "Eden"
-                    ]
+                    "npcs": {
+                        "Eden": {
+                            "init": 1,
+                            "love": 120,
+                            "dom": 80,
+                            "lust": 40,
+                            "trust": 80
+                        }
+                    },
+                    "time": {
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "bus": "edencabin",
+                    "outside": 0,
+                    "clothing": "casual",
+                    "flags": {
+                        "syndromeeden": 1,
+                        "edenfreedom": 0,
+                        "edenCagedEscape": false,
+                        "edencoat": 2,
+                        "edencoatjacket": 1,
+                        "edenscarf": 1,
+                        "edenpillow": 2,
+                        "edencushions": 2,
+                        "edenloveseat": 9,
+                        "edenshrooms": 0,
+                        "edengarden": 0,
+                        "edenspring": 0,
+                        "wardrobes.edensCabin.unlocked": true
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Forest Cabin",
@@ -2786,7 +3359,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:eden-caged",
                 "title": "Eden Caged",
-                "titleZhCN": "Eden Caged",
+                "titleZhCN": "Eden 关笼惩罚（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:eden",
                 "groupTitle": "Eden",
@@ -2794,7 +3367,7 @@
                 "tags": [
                     "eden"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -2804,11 +3377,31 @@
                 },
                 "setup": {
                     "location": "cabin",
-                    "npcs": [
-                        "Eden"
-                    ]
+                    "npcs": {
+                        "Eden": {
+                            "init": 1,
+                            "love": 90,
+                            "dom": 95,
+                            "trust": 40,
+                            "rage": 30
+                        }
+                    },
+                    "time": {
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "bus": "edencabin",
+                    "outside": 0,
+                    "flags": {
+                        "syndromeeden": 1,
+                        "edenCaged": {
+                            "escape": 0,
+                            "days": 0
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Eden Caged",
                 "sourceFile": "overworld-forest/loc-cabin/punishment.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -2818,7 +3411,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:eden-caged-intro",
                 "title": "Eden Caged Intro",
-                "titleZhCN": "Eden Caged Intro",
+                "titleZhCN": "Eden 关笼开场（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:eden",
                 "groupTitle": "Eden",
@@ -2826,8 +3419,8 @@
                 "tags": [
                     "eden"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -2837,11 +3430,27 @@
                 },
                 "setup": {
                     "location": "cabin",
-                    "npcs": [
-                        "Eden"
-                    ]
+                    "npcs": {
+                        "Eden": {
+                            "init": 1,
+                            "love": 90,
+                            "dom": 95,
+                            "rage": 40
+                        }
+                    },
+                    "time": {
+                        "hour": 2,
+                        "minute": 0,
+                        "daystate": "night"
+                    },
+                    "bus": "edencabin",
+                    "outside": 0,
+                    "flags": {
+                        "syndromeeden": 1,
+                        "edenCagedEscape": true
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Rent",
                 "storyStart": "Eden Caged Intro",
                 "sourceFile": "overworld-forest/loc-cabin/punishment.twee",
@@ -2855,7 +3464,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:eden-christmas-turn",
                 "title": "Eden Christmas Turn",
-                "titleZhCN": "Eden Christmas Turn",
+                "titleZhCN": "Eden 圣诞夜对峙（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:eden",
                 "groupTitle": "Eden",
@@ -2863,7 +3472,7 @@
                 "tags": [
                     "eden"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -2872,7 +3481,24 @@
                     "passage": "Eden Christmas Turn"
                 },
                 "setup": {
-                    "location": "cabin"
+                    "location": "cabin",
+                    "time": {
+                        "month": 12,
+                        "monthDay": 25,
+                        "hour": 20,
+                        "daystate": "dusk"
+                    },
+                    "outside": 0,
+                    "npcs": {
+                        "Eden": {
+                            "init": 1,
+                            "love": 130,
+                            "dom": 75
+                        }
+                    },
+                    "flags": {
+                        "syndromeeden": 1
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Eden Christmas Turn",
@@ -2882,9 +3508,64 @@
             },
             {
                 "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:eden-fence-rescue",
+                "title": "Eden Fence Rescue",
+                "titleZhCN": "Eden 栅栏营救（L2）",
+                "interactionForm": "named-npc",
+                "groupId": "npc:eden",
+                "groupTitle": "Eden",
+                "groupTitleZhCN": "Eden",
+                "tags": [
+                    "eden",
+                    "livestock",
+                    "rescue"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
+                "gameVersion": "0.5.13.8",
+                "entryPassage": "Livestock Field",
+                "storyStart": "Eden Fence Rescue",
+                "sourceFile": "overworld-plains/loc-livestock/field.twee",
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Eden Fence Rescue",
+                    "entryPassage": "Livestock Field"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "location": "farm",
+                    "outside": 1,
+                    "npcs": {
+                        "Eden": {
+                            "init": 1,
+                            "love": 130,
+                            "dom": 80,
+                            "trust": 85
+                        }
+                    },
+                    "flags": {
+                        "syndromeeden": 1,
+                        "edenfreedom": 1,
+                        "livestock": {
+                            "intro": true,
+                            "obey": 40
+                        }
+                    }
+                },
+                "allowCommit": false,
+                "requirements": [],
+                "adapterKey": "CEStoryDirectEntry"
+            },
+            {
+                "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:eden-nightmare",
                 "title": "Eden Nightmare",
-                "titleZhCN": "Eden Nightmare",
+                "titleZhCN": "Eden 梦魇安慰（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:eden",
                 "groupTitle": "Eden",
@@ -2892,7 +3573,7 @@
                 "tags": [
                     "eden"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -2901,7 +3582,24 @@
                     "passage": "Eden Nightmare"
                 },
                 "setup": {
-                    "location": "cabin"
+                    "location": "cabin",
+                    "time": {
+                        "hour": 2,
+                        "minute": 0,
+                        "daystate": "night"
+                    },
+                    "outside": 0,
+                    "npcs": {
+                        "Eden": {
+                            "init": 1,
+                            "love": 145,
+                            "dom": 75,
+                            "trust": 90
+                        }
+                    },
+                    "flags": {
+                        "syndromeeden": 1
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Eden Nightmare",
@@ -2911,9 +3609,58 @@
             },
             {
                 "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:eden-passout-rescue",
+                "title": "Eden Passout Rescue",
+                "titleZhCN": "Eden 昏厥营救（L2）",
+                "interactionForm": "named-npc",
+                "groupId": "npc:eden",
+                "groupTitle": "Eden",
+                "groupTitleZhCN": "Eden",
+                "tags": [
+                    "eden",
+                    "rescue"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
+                "gameVersion": "0.5.13.8",
+                "entryPassage": "Forest",
+                "storyStart": "Eden Passout Rescue",
+                "sourceFile": "overworld-town/special-eden/main.twee",
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Eden Passout Rescue",
+                    "entryPassage": "Forest"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 15,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "location": "forest",
+                    "outside": 1,
+                    "npcs": {
+                        "Eden": {
+                            "init": 1,
+                            "love": 120,
+                            "dom": 80,
+                            "trust": 80
+                        }
+                    },
+                    "flags": {
+                        "syndromeeden": 1
+                    }
+                },
+                "allowCommit": true,
+                "requirements": [],
+                "adapterKey": "CEStoryDirectEntry"
+            },
+            {
+                "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:eden-radio-intro",
                 "title": "Eden Radio Intro",
-                "titleZhCN": "Eden Radio Intro",
+                "titleZhCN": "Eden 收音机剧情（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:eden",
                 "groupTitle": "Eden",
@@ -2921,7 +3668,7 @@
                 "tags": [
                     "eden"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -2932,9 +3679,23 @@
                 },
                 "setup": {
                     "location": "cabin",
-                    "npcs": [
-                        "Eden"
-                    ]
+                    "npcs": {
+                        "Eden": {
+                            "init": 1,
+                            "love": 125,
+                            "dom": 75,
+                            "trust": 85
+                        }
+                    },
+                    "time": {
+                        "hour": 18,
+                        "minute": 0,
+                        "daystate": "dusk"
+                    },
+                    "outside": 0,
+                    "flags": {
+                        "syndromeeden": 1
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Widgets Cabin",
@@ -2950,7 +3711,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:eden-raft-intro",
                 "title": "Eden Raft Intro",
-                "titleZhCN": "Eden Raft Intro",
+                "titleZhCN": "Eden 湖畔木筏（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:eden",
                 "groupTitle": "Eden",
@@ -2958,7 +3719,7 @@
                 "tags": [
                     "eden"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -2967,7 +3728,24 @@
                     "passage": "Eden Raft Intro"
                 },
                 "setup": {
-                    "location": "lake"
+                    "location": "lake",
+                    "time": {
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 1,
+                    "npcs": {
+                        "Eden": {
+                            "init": 1,
+                            "love": 130,
+                            "dom": 75,
+                            "trust": 85
+                        }
+                    },
+                    "flags": {
+                        "syndromeeden": 1
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Eden Raft Intro",
@@ -2979,7 +3757,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:eden-recaptured",
                 "title": "Eden Recaptured",
-                "titleZhCN": "Eden Recaptured",
+                "titleZhCN": "Eden 寻回带回小屋（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:eden",
                 "groupTitle": "Eden",
@@ -2987,8 +3765,8 @@
                 "tags": [
                     "eden"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -2997,9 +3775,26 @@
                     "entryPassage": "Forest Snow Call"
                 },
                 "setup": {
-                    "location": "cabin"
+                    "location": "cabin",
+                    "time": {
+                        "hour": 20,
+                        "minute": 0,
+                        "daystate": "dusk"
+                    },
+                    "outside": 0,
+                    "npcs": {
+                        "Eden": {
+                            "init": 1,
+                            "love": 90,
+                            "dom": 90,
+                            "rage": 30
+                        }
+                    },
+                    "flags": {
+                        "syndromeeden": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Forest Snow Call",
                 "storyStart": "Eden Recaptured",
                 "sourceFile": "overworld-forest/loc-cabin/main.twee",
@@ -3013,7 +3808,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:eden-robin-caged-caught",
                 "title": "Eden Robin Caged Caught",
-                "titleZhCN": "Eden Robin Caged Caught",
+                "titleZhCN": "Eden 与 Robin 森林被抓（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:eden",
                 "groupTitle": "Eden",
@@ -3021,8 +3816,8 @@
                 "tags": [
                     "eden"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -3032,11 +3827,29 @@
                 },
                 "setup": {
                     "location": "cabin",
-                    "npcs": [
-                        "Eden"
-                    ]
+                    "npcs": {
+                        "Eden": {
+                            "init": 1,
+                            "love": 100,
+                            "dom": 90
+                        },
+                        "Robin": {
+                            "init": 1,
+                            "love": 80,
+                            "dom": 40
+                        }
+                    },
+                    "time": {
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 0,
+                    "flags": {
+                        "syndromeeden": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Robin Forest Crash Taken",
                 "storyStart": "Eden Robin Caged Caught",
                 "sourceFile": "overworld-forest/loc-cabin/punishment.twee",
@@ -3050,7 +3863,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:eden-spring-intro",
                 "title": "Eden Spring Intro",
-                "titleZhCN": "Eden Spring Intro",
+                "titleZhCN": "Eden 温泉修建（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:eden",
                 "groupTitle": "Eden",
@@ -3058,7 +3871,7 @@
                 "tags": [
                     "eden"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -3068,7 +3881,25 @@
                     "entryPassage": "Widgets Cabin"
                 },
                 "setup": {
-                    "location": "cabin"
+                    "location": "cabin",
+                    "time": {
+                        "hour": 15,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 0,
+                    "npcs": {
+                        "Eden": {
+                            "init": 1,
+                            "love": 120,
+                            "dom": 75,
+                            "trust": 80
+                        }
+                    },
+                    "flags": {
+                        "syndromeeden": 1,
+                        "edenspring": 0
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Widgets Cabin",
@@ -3084,7 +3915,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:eden-supplies",
                 "title": "Eden Supplies",
-                "titleZhCN": "Eden Supplies",
+                "titleZhCN": "Eden 采购物资（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:eden",
                 "groupTitle": "Eden",
@@ -3092,7 +3923,7 @@
                 "tags": [
                     "eden"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -3103,9 +3934,25 @@
                 },
                 "setup": {
                     "location": "cabin",
-                    "npcs": [
-                        "Eden"
-                    ]
+                    "npcs": {
+                        "Eden": {
+                            "init": 1,
+                            "love": 120,
+                            "dom": 75,
+                            "trust": 80
+                        }
+                    },
+                    "time": {
+                        "hour": 13,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 0,
+                    "clothing": "casual",
+                    "flags": {
+                        "syndromeeden": 1,
+                        "eden_plot_intro": 1
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Shopping Centre",
@@ -3121,7 +3968,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:bird-capture",
                 "title": "Bird Capture",
-                "titleZhCN": "Bird Capture",
+                "titleZhCN": "巨鹰掳往高塔（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:great-hawk",
                 "groupTitle": "Great Hawk",
@@ -3129,7 +3976,7 @@
                 "tags": [
                     "great-hawk"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -3140,9 +3987,23 @@
                 },
                 "setup": {
                     "location": "tower",
-                    "npcs": [
-                        "Great Hawk"
-                    ]
+                    "npcs": {
+                        "Great Hawk": {
+                            "init": 1,
+                            "love": 15,
+                            "dom": 35
+                        }
+                    },
+                    "time": {
+                        "hour": 13,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 0,
+                    "flags": {
+                        "moor_hunt": 10,
+                        "birdescaped": 0
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Moor Bird Emerge",
@@ -3158,7 +4019,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:bird-hunt-ambush-wait",
                 "title": "Bird Hunt Ambush Wait",
-                "titleZhCN": "Bird Hunt Ambush Wait",
+                "titleZhCN": "高空伏击等待（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:great-hawk",
                 "groupTitle": "Great Hawk",
@@ -3166,7 +4027,7 @@
                 "tags": [
                     "great-hawk"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -3175,10 +4036,32 @@
                     "passage": "Bird Hunt Ambush Wait"
                 },
                 "setup": {
-                    "location": "bird_tower",
-                    "npcs": [
-                        "Great Hawk"
-                    ]
+                    "location": "moor",
+                    "npcs": {
+                        "Great Hawk": {
+                            "init": 1,
+                            "love": 60
+                        }
+                    },
+                    "time": {
+                        "hour": 12,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 1,
+                    "flags": {
+                        "syndromebird": 1,
+                        "birdFly": 1,
+                        "bird": {
+                            "state": "hunting",
+                            "hunts": {
+                                "unlocked": true,
+                                "duo": true,
+                                "distanceNorth": 2,
+                                "distanceEast": 1
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Bird Hunt Ambush Wait",
@@ -3190,7 +4073,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:bird-hunt-estate-steal-intro",
                 "title": "Bird Hunt Estate Steal Intro",
-                "titleZhCN": "Bird Hunt Estate Steal Intro",
+                "titleZhCN": "荒原庄园掠夺开场（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:great-hawk",
                 "groupTitle": "Great Hawk",
@@ -3198,7 +4081,7 @@
                 "tags": [
                     "great-hawk"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -3207,10 +4090,30 @@
                     "passage": "Bird Hunt Estate Steal Intro"
                 },
                 "setup": {
-                    "location": "bird_tower",
-                    "npcs": [
-                        "Great Hawk"
-                    ]
+                    "location": "moor",
+                    "npcs": {
+                        "Great Hawk": {
+                            "init": 1,
+                            "love": 60
+                        }
+                    },
+                    "time": {
+                        "hour": 13,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 1,
+                    "flags": {
+                        "syndromebird": 1,
+                        "birdFly": 1,
+                        "bird": {
+                            "hunts": {
+                                "unlocked": true,
+                                "estate": true,
+                                "duo": true
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Bird Hunt Estate Steal Intro",
@@ -3222,7 +4125,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:bird-hunt-intro",
                 "title": "Bird Hunt Intro",
-                "titleZhCN": "Bird Hunt Intro",
+                "titleZhCN": "巨鹰狩猎教学（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:great-hawk",
                 "groupTitle": "Great Hawk",
@@ -3230,7 +4133,7 @@
                 "tags": [
                     "great-hawk"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -3240,7 +4143,34 @@
                     "entryPassage": "Bird Tower Hunt Ask"
                 },
                 "setup": {
-                    "location": "bird_tower"
+                    "location": "moor",
+                    "time": {
+                        "hour": 11,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 1,
+                    "npcs": {
+                        "Great Hawk": {
+                            "init": 1,
+                            "love": 55,
+                            "dom": 35
+                        }
+                    },
+                    "flags": {
+                        "syndromebird": 1,
+                        "birdFly": 1,
+                        "transformations": {
+                            "harpy": 6
+                        },
+                        "birdbuild": 35,
+                        "bird": {
+                            "state": "home",
+                            "hunts": {
+                                "unlocked": false
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Bird Tower Hunt Ask",
@@ -3256,7 +4186,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:bird-hunt-silver-escape",
                 "title": "Bird Hunt Silver Escape",
-                "titleZhCN": "Bird Hunt Silver Escape",
+                "titleZhCN": "携带银器逃脱（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:great-hawk",
                 "groupTitle": "Great Hawk",
@@ -3264,7 +4194,7 @@
                 "tags": [
                     "great-hawk"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -3273,7 +4203,30 @@
                     "passage": "Bird Hunt Silver Escape"
                 },
                 "setup": {
-                    "location": "bird_tower"
+                    "location": "moor",
+                    "time": {
+                        "hour": 13,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 1,
+                    "npcs": {
+                        "Great Hawk": {
+                            "init": 1,
+                            "love": 60
+                        }
+                    },
+                    "flags": {
+                        "syndromebird": 1,
+                        "birdFly": 1,
+                        "bird": {
+                            "hunts": {
+                                "unlocked": true,
+                                "estate": true,
+                                "duo": true
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Bird Hunt Silver Escape",
@@ -3285,7 +4238,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:bird-hunt-silver-steal-wait",
                 "title": "Bird Hunt Silver Steal Wait",
-                "titleZhCN": "Bird Hunt Silver Steal Wait",
+                "titleZhCN": "庄园偷取银器潜伏（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:great-hawk",
                 "groupTitle": "Great Hawk",
@@ -3293,7 +4246,7 @@
                 "tags": [
                     "great-hawk"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -3302,7 +4255,30 @@
                     "passage": "Bird Hunt Silver Steal Wait"
                 },
                 "setup": {
-                    "location": "bird_tower"
+                    "location": "moor",
+                    "time": {
+                        "hour": 13,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 1,
+                    "npcs": {
+                        "Great Hawk": {
+                            "init": 1,
+                            "love": 60
+                        }
+                    },
+                    "flags": {
+                        "syndromebird": 1,
+                        "birdFly": 1,
+                        "bird": {
+                            "hunts": {
+                                "unlocked": true,
+                                "estate": true,
+                                "duo": true
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Bird Hunt Silver Steal Wait",
@@ -3314,7 +4290,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:bird-hunt-start",
                 "title": "Bird Hunt Start",
-                "titleZhCN": "Bird Hunt Start",
+                "titleZhCN": "巨鹰共同狩猎起飞（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:great-hawk",
                 "groupTitle": "Great Hawk",
@@ -3322,7 +4298,7 @@
                 "tags": [
                     "great-hawk"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -3331,10 +4307,42 @@
                     "passage": "Bird Hunt Start"
                 },
                 "setup": {
-                    "location": "bird_tower",
-                    "npcs": [
-                        "Great Hawk"
-                    ]
+                    "location": "moor",
+                    "npcs": {
+                        "Great Hawk": {
+                            "init": 1,
+                            "love": 60,
+                            "dom": 35
+                        }
+                    },
+                    "time": {
+                        "hour": 11,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 1,
+                    "flags": {
+                        "syndromebird": 1,
+                        "birdFly": 1,
+                        "transformations": {
+                            "harpy": 6
+                        },
+                        "birdbuild": 35,
+                        "bird": {
+                            "state": "home",
+                            "hunts": {
+                                "unlocked": true,
+                                "lurkers": true,
+                                "materials": true,
+                                "valuables": true,
+                                "estate": true,
+                                "duo": true,
+                                "weight": 0,
+                                "distanceNorth": 0,
+                                "distanceEast": 0
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Bird Hunt Start",
@@ -3346,7 +4354,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:bird-tower",
                 "title": "Bird Tower",
-                "titleZhCN": "Great Hawk 荒原鹰塔",
+                "titleZhCN": "巨鹰高塔巢穴日常（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:great-hawk",
                 "groupTitle": "Great Hawk",
@@ -3354,7 +4362,7 @@
                 "tags": [
                     "great-hawk"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -3364,9 +4372,69 @@
                 },
                 "setup": {
                     "location": "tower",
-                    "npcs": [
-                        "Great Hawk"
-                    ]
+                    "npcs": {
+                        "Great Hawk": {
+                            "init": 1,
+                            "love": 60,
+                            "dom": 40
+                        }
+                    },
+                    "time": {
+                        "hour": 13,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 0,
+                    "flags": {
+                        "syndromebird": 1,
+                        "birdFly": 1,
+                        "transformations": {
+                            "harpy": 6
+                        },
+                        "birdbuild": 35,
+                        "bird": {
+                            "state": "home",
+                            "activity": "sing",
+                            "timer": 20,
+                            "lock": 0,
+                            "rope": 0,
+                            "clean": 0,
+                            "syndrome": 15,
+                            "injured": 0,
+                            "hunts": {
+                                "unlocked": true,
+                                "lurkers": true,
+                                "materials": true,
+                                "valuables": true,
+                                "estate": true
+                            },
+                            "materials": {
+                                "wood": 2,
+                                "fabric": 1,
+                                "sticks": 4,
+                                "leaves": 4,
+                                "junk": 0,
+                                "lurkers": 1,
+                                "leather": 1,
+                                "feathers": 4,
+                                "valuables": {}
+                            },
+                            "upgrades": {
+                                "mirror": 1,
+                                "tools": 1,
+                                "tarp": 1,
+                                "telescope": 1,
+                                "shelter": 2,
+                                "nest": 2,
+                                "firepit": 1,
+                                "pot": 1,
+                                "rack": 1,
+                                "snare": 1,
+                                "decor": 2,
+                                "wardrobe": 1
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Bird Tower",
@@ -3381,7 +4449,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:bird-tower-build",
                 "title": "Bird Tower Build",
-                "titleZhCN": "Bird Tower Build",
+                "titleZhCN": "高塔筑巢与升级（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:great-hawk",
                 "groupTitle": "Great Hawk",
@@ -3389,7 +4457,7 @@
                 "tags": [
                     "great-hawk"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -3399,7 +4467,44 @@
                     "entryPassage": "Bird Tower"
                 },
                 "setup": {
-                    "location": "bird_tower"
+                    "location": "tower",
+                    "time": {
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 0,
+                    "npcs": {
+                        "Great Hawk": {
+                            "init": 1,
+                            "love": 55,
+                            "dom": 35
+                        }
+                    },
+                    "flags": {
+                        "syndromebird": 1,
+                        "bird": {
+                            "state": "home",
+                            "hunts": {
+                                "unlocked": true,
+                                "materials": true
+                            },
+                            "materials": {
+                                "wood": 3,
+                                "fabric": 2,
+                                "sticks": 6,
+                                "leaves": 6,
+                                "lurkers": 1,
+                                "leather": 2,
+                                "feathers": 4,
+                                "valuables": {}
+                            },
+                            "upgrades": {
+                                "decor": 2,
+                                "tools": 1
+                            }
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Bird Tower",
@@ -3415,7 +4520,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:bird-tower-casual-flight",
                 "title": "Bird Tower Casual Flight",
-                "titleZhCN": "Bird Tower Casual Flight",
+                "titleZhCN": "与巨鹰双飞巡游（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:great-hawk",
                 "groupTitle": "Great Hawk",
@@ -3423,7 +4528,7 @@
                 "tags": [
                     "great-hawk"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -3433,10 +4538,36 @@
                     "entryPassage": "Widgets Bird"
                 },
                 "setup": {
-                    "location": "bird_tower",
-                    "npcs": [
-                        "Great Hawk"
-                    ]
+                    "location": "tower",
+                    "npcs": {
+                        "Great Hawk": {
+                            "init": 1,
+                            "love": 65,
+                            "dom": 35
+                        }
+                    },
+                    "time": {
+                        "hour": 15,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 1,
+                    "flags": {
+                        "syndromebird": 1,
+                        "birdFly": 1,
+                        "transformations": {
+                            "harpy": 6
+                        },
+                        "birdbuild": 35,
+                        "dateCount": {
+                            "Total": 0,
+                            "GreatHawkCasual": 2
+                        },
+                        "bird": {
+                            "state": "home",
+                            "activity": "rest"
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Widgets Bird",
@@ -3452,7 +4583,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:bird-tower-mating-ritual-start",
                 "title": "Bird Tower Mating Ritual Start",
-                "titleZhCN": "Bird Tower Mating Ritual Start",
+                "titleZhCN": "巨鹰求偶仪式（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:great-hawk",
                 "groupTitle": "Great Hawk",
@@ -3460,8 +4591,8 @@
                 "tags": [
                     "great-hawk"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -3470,10 +4601,33 @@
                     "entryPassage": "Bird Tower Casual Flight 2"
                 },
                 "setup": {
-                    "location": "bird_tower",
-                    "npcs": [
-                        "Great Hawk"
-                    ]
+                    "location": "tower",
+                    "npcs": {
+                        "Great Hawk": {
+                            "init": 1,
+                            "love": 80,
+                            "dom": 40,
+                            "lust": 30
+                        }
+                    },
+                    "time": {
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 0,
+                    "flags": {
+                        "syndromebird": 1,
+                        "birdFly": 1,
+                        "dateCount": {
+                            "Total": 3,
+                            "GreatHawkCasual": 4
+                        },
+                        "bird": {
+                            "state": "home",
+                            "ritual": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Bird Tower Casual Flight 2",
@@ -3489,7 +4643,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:bird-tower-night-flight",
                 "title": "Bird Tower Night Flight",
-                "titleZhCN": "Bird Tower Night Flight",
+                "titleZhCN": "与巨鹰夜空翱翔（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:great-hawk",
                 "groupTitle": "Great Hawk",
@@ -3497,7 +4651,7 @@
                 "tags": [
                     "great-hawk"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -3507,10 +4661,32 @@
                     "entryPassage": "Bird Tower"
                 },
                 "setup": {
-                    "location": "moor",
-                    "npcs": [
-                        "Great Hawk"
-                    ]
+                    "location": "tower",
+                    "npcs": {
+                        "Great Hawk": {
+                            "init": 1,
+                            "love": 70,
+                            "dom": 35
+                        }
+                    },
+                    "time": {
+                        "hour": 22,
+                        "minute": 0,
+                        "daystate": "night"
+                    },
+                    "outside": 1,
+                    "flags": {
+                        "syndromebird": 1,
+                        "birdFly": 1,
+                        "transformations": {
+                            "harpy": 6
+                        },
+                        "birdbuild": 35,
+                        "bird": {
+                            "state": "home",
+                            "activity": "rest"
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Bird Tower",
@@ -3646,13 +4822,13 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:bird-hunt-event:bird-hunt-animals-1",
                 "title": "Bird Hunt Event: Bird Hunt Animals 1",
-                "titleZhCN": "Great Hawk：Bird Hunt Animals 1",
+                "titleZhCN": "空中狩猎发现野兽（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:great-hawk",
                 "groupTitle": "Great Hawk",
                 "groupTitleZhCN": "Great Hawk",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -3664,7 +4840,37 @@
                     "entryPassage": "Bird Tower"
                 },
                 "setup": {
-                    "location": "bird_tower"
+                    "location": "moor",
+                    "time": {
+                        "hour": 13,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 1,
+                    "npcs": {
+                        "Great Hawk": {
+                            "init": 1,
+                            "love": 60
+                        }
+                    },
+                    "flags": {
+                        "syndromebird": 1,
+                        "birdFly": 1,
+                        "bird": {
+                            "hunts": {
+                                "unlocked": true,
+                                "duo": true,
+                                "goal": "lurkers",
+                                "direction": "north",
+                                "distanceNorth": 2,
+                                "distanceEast": 1,
+                                "weight": 0,
+                                "loot": {
+                                    "lurkers": 0
+                                }
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -3730,13 +4936,13 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:bird-hunt-event:bird-hunt-camp",
                 "title": "Bird Hunt Event: Bird Hunt Camp",
-                "titleZhCN": "Great Hawk：Bird Hunt Camp",
+                "titleZhCN": "空中狩猎发现荒原营地（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:great-hawk",
                 "groupTitle": "Great Hawk",
                 "groupTitleZhCN": "Great Hawk",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -3748,7 +4954,37 @@
                     "entryPassage": "Bird Tower"
                 },
                 "setup": {
-                    "location": "bird_tower"
+                    "location": "moor",
+                    "time": {
+                        "hour": 13,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 1,
+                    "npcs": {
+                        "Great Hawk": {
+                            "init": 1,
+                            "love": 60
+                        }
+                    },
+                    "flags": {
+                        "syndromebird": 1,
+                        "birdFly": 1,
+                        "bird": {
+                            "hunts": {
+                                "unlocked": true,
+                                "duo": true,
+                                "goal": "materials",
+                                "direction": "west",
+                                "distanceNorth": 1,
+                                "distanceEast": -2,
+                                "weight": 0,
+                                "loot": {
+                                    "lurkers": 0
+                                }
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -3842,7 +5078,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:bird-hunt-event:bird-hunt-lurkers-1",
                 "title": "Bird Hunt Event: Bird Hunt Lurkers 1",
-                "titleZhCN": "Great Hawk：Bird Hunt Lurkers 1",
+                "titleZhCN": "空中狩猎发现潜伏者（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:great-hawk",
                 "groupTitle": "Great Hawk",
@@ -3850,7 +5086,7 @@
                 "tags": [
                     "lurker"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -3862,10 +5098,38 @@
                     "entryPassage": "Bird Tower"
                 },
                 "setup": {
-                    "location": "bird_tower",
-                    "npcs": [
-                        "Great Hawk"
-                    ]
+                    "location": "moor",
+                    "npcs": {
+                        "Great Hawk": {
+                            "init": 1,
+                            "love": 60
+                        }
+                    },
+                    "time": {
+                        "hour": 13,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 1,
+                    "flags": {
+                        "syndromebird": 1,
+                        "birdFly": 1,
+                        "bird": {
+                            "hunts": {
+                                "unlocked": true,
+                                "lurkers": true,
+                                "duo": true,
+                                "goal": "lurkers",
+                                "direction": "north",
+                                "distanceNorth": 2,
+                                "distanceEast": 1,
+                                "weight": 0,
+                                "loot": {
+                                    "lurkers": 0
+                                }
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -4023,13 +5287,13 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:bird-hunt-event:bird-hunt-shiny",
                 "title": "Bird Hunt Event: Bird Hunt Shiny",
-                "titleZhCN": "Great Hawk：Bird Hunt Shiny",
+                "titleZhCN": "空中狩猎发现闪亮物件（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:great-hawk",
                 "groupTitle": "Great Hawk",
                 "groupTitleZhCN": "Great Hawk",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -4041,7 +5305,38 @@
                     "entryPassage": "Bird Tower"
                 },
                 "setup": {
-                    "location": "bird_tower"
+                    "location": "moor",
+                    "time": {
+                        "hour": 13,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 1,
+                    "npcs": {
+                        "Great Hawk": {
+                            "init": 1,
+                            "love": 60
+                        }
+                    },
+                    "flags": {
+                        "syndromebird": 1,
+                        "birdFly": 1,
+                        "bird": {
+                            "hunts": {
+                                "unlocked": true,
+                                "valuables": true,
+                                "duo": true,
+                                "goal": "valuables",
+                                "direction": "east",
+                                "distanceNorth": 1,
+                                "distanceEast": 2,
+                                "weight": 0,
+                                "loot": {
+                                    "lurkers": 0
+                                }
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -4194,13 +5489,13 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:bird-tower-telescope-moor:telescope-people-lewd",
                 "title": "Bird Tower Telescope Moor: Telescope People Lewd",
-                "titleZhCN": "Great Hawk：Telescope People Lewd",
+                "titleZhCN": "高塔望远镜窥见荒原（L2）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:great-hawk",
                 "groupTitle": "Great Hawk",
                 "groupTitleZhCN": "Great Hawk",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -4211,7 +5506,27 @@
                     "poolEventId": "telescope_people_lewd"
                 },
                 "setup": {
-                    "location": "bird_tower"
+                    "location": "tower",
+                    "time": {
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "outside": 0,
+                    "npcs": {
+                        "Great Hawk": {
+                            "init": 1,
+                            "love": 60
+                        }
+                    },
+                    "flags": {
+                        "syndromebird": 1,
+                        "bird": {
+                            "upgrades": {
+                                "telescope": 1
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48890,7 +50205,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:school-lesson-slime",
                 "title": "School Lesson Slime",
-                "titleZhCN": "耳史莱姆课堂强制失控事件",
+                "titleZhCN": "耳史莱姆课堂命令结算（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:ear-slime",
                 "groupTitle": "Ear Slime",
@@ -48900,8 +50215,8 @@
                     "school",
                     "slime"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -48909,7 +50224,16 @@
                     "passage": "School Lesson Slime"
                 },
                 "setup": {
-                    "location": "school"
+                    "location": "school",
+                    "flags": {
+                        "phase": 0,
+                        "lessonPassage": "Maths Classroom",
+                        "earSlime": {
+                            "corruption": 70,
+                            "growth": 50,
+                            "defyCooldown": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "School Lesson Slime",
@@ -48921,7 +50245,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:sleepslimeeventdefy",
                 "title": "SleepSlimeEventDefy",
-                "titleZhCN": "耳史莱姆睡前指令：选择反抗",
+                "titleZhCN": "睡前耳史莱姆命令 · 违抗（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:ear-slime",
                 "groupTitle": "Ear Slime",
@@ -48930,8 +50254,8 @@
                     "ear-slime",
                     "slime"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -48939,7 +50263,18 @@
                     "passage": "SleepSlimeEventDefy"
                 },
                 "setup": {
-                    "location": "bedroom"
+                    "location": "bedroom",
+                    "flags": {
+                        "phase": 0,
+                        "slimeBedExit": "Bed",
+                        "slimeBedroomExit": "Bedroom",
+                        "earSlime": {
+                            "corruption": 75,
+                            "growth": 60,
+                            "defyCooldown": 0,
+                            "event": "go commando"
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "SleepSlimeEventDefy",
@@ -48951,7 +50286,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:sleepslimeeventobey",
                 "title": "SleepSlimeEventObey",
-                "titleZhCN": "耳史莱姆睡前指令：选择服从",
+                "titleZhCN": "睡前耳史莱姆命令 · 服从（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:ear-slime",
                 "groupTitle": "Ear Slime",
@@ -48960,8 +50295,8 @@
                     "ear-slime",
                     "slime"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -48969,7 +50304,16 @@
                     "passage": "SleepSlimeEventObey"
                 },
                 "setup": {
-                    "location": "bedroom"
+                    "location": "bedroom",
+                    "flags": {
+                        "slimeBedExit": "Bed",
+                        "slimeBedroomExit": "Bedroom",
+                        "earSlime": {
+                            "corruption": 75,
+                            "growth": 60,
+                            "event": "go commando"
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "SleepSlimeEventObey",
@@ -48981,7 +50325,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:widget:classroomearslime",
                 "title": "Ear Slime Classroom Override",
-                "titleZhCN": "耳史莱姆课堂翘课控制",
+                "titleZhCN": "耳史莱姆校园课堂触发（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:ear-slime",
                 "groupTitle": "Ear Slime",
@@ -48990,16 +50334,34 @@
                     "ear-slime",
                     "school"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
                     "kind": "widget",
-                    "widget": "classRoomEarSlime"
+                    "widget": "classRoomEarSlime",
+                    "widgetArgs": [
+                        "maths"
+                    ],
+                    "entryPassage": "Maths Classroom"
                 },
                 "setup": {
-                    "location": "school"
+                    "location": "school",
+                    "flags": {
+                        "justEntered": 1,
+                        "daily": {
+                            "earSlimeSkipLesson": false
+                        },
+                        "weekly": {
+                            "earSlimeSkipLesson": false
+                        },
+                        "earSlime": {
+                            "corruption": 80,
+                            "growth": 50,
+                            "startedThreats": true
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -49007,9 +50369,56 @@
             },
             {
                 "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:widget:earslimepregnancy",
+                "title": "Ear Slime Pregnancy Reaction",
+                "titleZhCN": "耳史莱姆分娩嘉奖反应（earSlimePregnancy · L2）",
+                "interactionForm": "physiology-supernatural",
+                "groupId": "state:ear-slime",
+                "groupTitle": "Ear Slime",
+                "groupTitleZhCN": "耳史莱姆",
+                "tags": [
+                    "ear-slime",
+                    "pregnancy"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "base-system/pregnancy/pregnancy.twee",
+                "trigger": {
+                    "kind": "widget",
+                    "widget": "earSlimePregnancy",
+                    "widgetArgs": [
+                        "human",
+                        false
+                    ]
+                },
+                "setup": {
+                    "location": "hospital",
+                    "flags": {
+                        "parasite": {
+                            "left_ear": {
+                                "name": "slime"
+                            },
+                            "right_ear": {
+                                "name": "slime"
+                            }
+                        },
+                        "earSlime": {
+                            "corruption": 85,
+                            "growth": 60
+                        }
+                    }
+                },
+                "allowCommit": true,
+                "requirements": [],
+                "adapterKey": "CEStoryDirectEntry"
+            },
+            {
+                "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:widget:setslimesleepevents",
                 "title": "Ear Slime Sleep Command",
-                "titleZhCN": "耳史莱姆睡前强制指令",
+                "titleZhCN": "睡前耳史莱姆命令分配（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:ear-slime",
                 "groupTitle": "Ear Slime",
@@ -49017,7 +50426,7 @@
                 "tags": [
                     "ear-slime"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -49026,10 +50435,28 @@
                     "widget": "setSlimeSleepEvents"
                 },
                 "setup": {
-                    "location": "bedroom",
+                    "location": "home",
                     "variables": {
                         "earSlime": {
-                            "corruption": 50
+                            "corruption": 85,
+                            "growth": 70,
+                            "eventTimer": 0,
+                            "defyCooldown": 0,
+                            "exhibitionism": 2
+                        }
+                    },
+                    "time": {
+                        "hour": 22,
+                        "minute": 0,
+                        "daystate": "night"
+                    },
+                    "flags": {
+                        "earSlime": {
+                            "corruption": 85,
+                            "growth": 70,
+                            "eventTimer": 0,
+                            "defyCooldown": 0,
+                            "exhibitionism": 2
                         }
                     }
                 },
@@ -49041,7 +50468,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:widget:slimewakealleyway",
                 "title": "Ear Slime Wake: Alleyway Sleepwalk",
-                "titleZhCN": "耳史莱姆梦游醒在小巷",
+                "titleZhCN": "耳史莱姆梦游暗巷醒来（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:ear-slime",
                 "groupTitle": "Ear Slime",
@@ -49049,7 +50476,7 @@
                 "tags": [
                     "ear-slime"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -49058,7 +50485,15 @@
                     "widget": "slimeWakeAlleyway"
                 },
                 "setup": {
-                    "location": "alley"
+                    "location": "alley",
+                    "flags": {
+                        "earSlime": {
+                            "corruption": 85,
+                            "growth": 70,
+                            "deviancy": 3,
+                            "promiscuity": 3
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -49068,7 +50503,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:widget:slimewakebodyliquid",
                 "title": "Ear Slime Wake: Bodyliquid Task",
-                "titleZhCN": "耳史莱姆醒后体液任务结算",
+                "titleZhCN": "耳史莱姆醒后体液任务结算（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:ear-slime",
                 "groupTitle": "Ear Slime",
@@ -49076,16 +50511,25 @@
                 "tags": [
                     "ear-slime"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
                     "kind": "widget",
-                    "widget": "slimeWakeBodyliquid"
+                    "widget": "slimeWakeBodyliquid",
+                    "widgetArgs": [
+                        "semen"
+                    ]
                 },
                 "setup": {
-                    "location": "bedroom"
+                    "location": "bedroom",
+                    "flags": {
+                        "earSlime": {
+                            "corruption": 80,
+                            "growth": 60
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -49095,7 +50539,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:widget:slimewakemasturbation",
                 "title": "Ear Slime Wake: Compulsive Masturbation",
-                "titleZhCN": "耳史莱姆醒后强迫自慰",
+                "titleZhCN": "耳史莱姆催情自慰醒来（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:ear-slime",
                 "groupTitle": "Ear Slime",
@@ -49103,7 +50547,7 @@
                 "tags": [
                     "ear-slime"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -49112,7 +50556,14 @@
                     "widget": "slimeWakeMasturbation"
                 },
                 "setup": {
-                    "location": "bedroom"
+                    "location": "bedroom",
+                    "flags": {
+                        "sleephour": 4,
+                        "earSlime": {
+                            "corruption": 85,
+                            "growth": 70
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -49383,7 +50834,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:nightmare:nightmare-alex",
                 "title": "Nightmare Alex",
-                "titleZhCN": "主题噩梦：Alex",
+                "titleZhCN": "噩梦 · Alex（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:nightmares",
                 "groupTitle": "Nightmares",
@@ -49391,7 +50842,7 @@
                 "tags": [
                     "nightmare"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -49401,11 +50852,18 @@
                 },
                 "setup": {
                     "location": "alex_cottage",
-                    "npcs": [
-                        "Alex"
-                    ]
+                    "npcs": {
+                        "Alex": {
+                            "init": 1,
+                            "love": 50
+                        }
+                    },
+                    "flags": {
+                        "nightmares": 1,
+                        "controlled": 0
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Nightmare Alex",
                 "sourceFile": "overworld-town/special-nightmares/main.twee",
                 "legacyEventIds": [
@@ -49418,7 +50876,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:nightmare:nightmare-bird",
                 "title": "Nightmare Bird",
-                "titleZhCN": "主题噩梦：Bird",
+                "titleZhCN": "噩梦 · 大鹰（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:nightmares",
                 "groupTitle": "Nightmares",
@@ -49426,7 +50884,7 @@
                 "tags": [
                     "nightmare"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -49436,11 +50894,19 @@
                 },
                 "setup": {
                     "location": "tower",
-                    "npcs": [
-                        "Great Hawk"
-                    ]
+                    "npcs": {
+                        "Great Hawk": {
+                            "init": 1,
+                            "love": 60
+                        }
+                    },
+                    "flags": {
+                        "nightmares": 1,
+                        "controlled": 0,
+                        "syndromebird": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Nightmare Bird",
                 "sourceFile": "overworld-town/special-nightmares/main.twee",
                 "legacyEventIds": [
@@ -49453,7 +50919,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:nightmare:nightmare-corrupt-sydney",
                 "title": "Nightmare Corrupt Sydney",
-                "titleZhCN": "主题噩梦：Corrupt Sydney",
+                "titleZhCN": "噩梦 · 堕落悉尼（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:nightmares",
                 "groupTitle": "Nightmares",
@@ -49461,7 +50927,7 @@
                 "tags": [
                     "nightmare"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -49471,11 +50937,21 @@
                 },
                 "setup": {
                     "location": "temple",
-                    "npcs": [
-                        "Sydney"
-                    ]
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 50
+                        }
+                    },
+                    "flags": {
+                        "nightmares": 1,
+                        "controlled": 0,
+                        "sydneySeen": [
+                            "corruptroom"
+                        ]
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Nightmare Corrupt Sydney",
                 "sourceFile": "overworld-town/special-nightmares/main.twee",
                 "legacyEventIds": [
@@ -49489,7 +50965,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:nightmare:nightmare-eden",
                 "title": "Nightmare Eden",
-                "titleZhCN": "主题噩梦：Eden",
+                "titleZhCN": "噩梦 · Eden（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:nightmares",
                 "groupTitle": "Nightmares",
@@ -49497,7 +50973,7 @@
                 "tags": [
                     "nightmare"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -49507,11 +50983,19 @@
                 },
                 "setup": {
                     "location": "cabin",
-                    "npcs": [
-                        "Eden"
-                    ]
+                    "npcs": {
+                        "Eden": {
+                            "init": 1,
+                            "love": 150
+                        }
+                    },
+                    "flags": {
+                        "nightmares": 1,
+                        "controlled": 0,
+                        "syndromeeden": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Nightmare Eden",
                 "sourceFile": "overworld-town/special-nightmares/main.twee",
                 "legacyEventIds": [
@@ -49524,7 +51008,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:nightmare:nightmare-gwylan",
                 "title": "Nightmare Gwylan",
-                "titleZhCN": "主题噩梦：Gwylan",
+                "titleZhCN": "噩梦 · Gwylan（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:nightmares",
                 "groupTitle": "Nightmares",
@@ -49532,7 +51016,7 @@
                 "tags": [
                     "nightmare"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -49542,11 +51026,21 @@
                 },
                 "setup": {
                     "location": "docks",
-                    "npcs": [
-                        "Gwylan"
-                    ]
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "love": 30
+                        }
+                    },
+                    "flags": {
+                        "nightmares": 1,
+                        "controlled": 0,
+                        "gwylanSeen": [
+                            "yearning"
+                        ]
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Nightmare Gwylan",
                 "sourceFile": "overworld-town/special-nightmares/main.twee",
                 "legacyEventIds": [
@@ -49559,7 +51053,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:nightmare:nightmare-harper",
                 "title": "Nightmare Harper",
-                "titleZhCN": "主题噩梦：Harper",
+                "titleZhCN": "噩梦 · 哈珀医生（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:nightmares",
                 "groupTitle": "Nightmares",
@@ -49567,7 +51061,7 @@
                 "tags": [
                     "nightmare"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -49577,11 +51071,18 @@
                 },
                 "setup": {
                     "location": "asylum",
-                    "npcs": [
-                        "Harper"
-                    ]
+                    "npcs": {
+                        "Harper": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "nightmares": 1,
+                        "controlled": 0,
+                        "asylumstatus": 50
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Nightmare Harper",
                 "sourceFile": "overworld-town/special-nightmares/main.twee",
                 "legacyEventIds": [
@@ -49594,7 +51095,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:nightmare:nightmare-mine",
                 "title": "Nightmare Mine",
-                "titleZhCN": "主题噩梦：Mine",
+                "titleZhCN": "噩梦 · 深渊矿井（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:nightmares",
                 "groupTitle": "Nightmares",
@@ -49602,7 +51103,7 @@
                 "tags": [
                     "nightmare"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -49611,9 +51112,14 @@
                     "passage": "Nightmare Mine"
                 },
                 "setup": {
-                    "location": "mines"
+                    "location": "mines",
+                    "flags": {
+                        "nightmares": 1,
+                        "controlled": 0,
+                        "mine": true
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Nightmare Mine",
                 "sourceFile": "overworld-town/special-nightmares/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -49623,7 +51129,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:nightmare:nightmare-office",
                 "title": "Nightmare Office",
-                "titleZhCN": "主题噩梦：Office",
+                "titleZhCN": "噩梦 · 写字楼（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:nightmares",
                 "groupTitle": "Nightmares",
@@ -49631,7 +51137,7 @@
                 "tags": [
                     "nightmare"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -49640,9 +51146,16 @@
                     "passage": "Nightmare Office"
                 },
                 "setup": {
-                    "location": "office"
+                    "location": "office",
+                    "flags": {
+                        "nightmares": 1,
+                        "controlled": 0,
+                        "daily": {
+                            "officeHoursWorked": 3
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Nightmare Office",
                 "sourceFile": "overworld-town/special-nightmares/main.twee",
                 "legacyEventIds": [
@@ -49655,7 +51168,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:nightmare:nightmare-witch",
                 "title": "Nightmare Witch",
-                "titleZhCN": "主题噩梦：Witch",
+                "titleZhCN": "噩梦 · 女巫（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:nightmares",
                 "groupTitle": "Nightmares",
@@ -49663,7 +51176,7 @@
                 "tags": [
                     "nightmare"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -49672,9 +51185,16 @@
                     "passage": "Nightmare Witch"
                 },
                 "setup": {
-                    "location": "old_temple"
+                    "location": "old_temple",
+                    "flags": {
+                        "nightmares": 1,
+                        "controlled": 0,
+                        "hcEndings": [
+                            "F"
+                        ]
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Nightmare Witch",
                 "sourceFile": "overworld-town/special-nightmares/main.twee",
                 "legacyEventIds": [
@@ -49687,7 +51207,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:nightmare:nightmare-wraith",
                 "title": "Nightmare Wraith",
-                "titleZhCN": "主题噩梦：Wraith",
+                "titleZhCN": "噩梦 · 苍白怨灵（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:nightmares",
                 "groupTitle": "Nightmares",
@@ -49696,7 +51216,7 @@
                     "nightmare",
                     "wraith"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -49705,9 +51225,16 @@
                     "passage": "Nightmare Wraith"
                 },
                 "setup": {
-                    "location": "temple"
+                    "location": "temple",
+                    "flags": {
+                        "nightmares": 1,
+                        "controlled": 0,
+                        "wraithPrison": {
+                            "vision": 1
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Nightmare Wraith",
                 "sourceFile": "overworld-town/special-nightmares/main.twee",
                 "legacyEventIds": [
@@ -49720,7 +51247,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:widget:nightmarecheck",
                 "title": "Nightmare Sleep Redirection",
-                "titleZhCN": "睡前噩梦随机劫持触发器",
+                "titleZhCN": "噩梦判定检查（nightmareCheck · L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:nightmares",
                 "groupTitle": "Nightmares",
@@ -49728,29 +51255,95 @@
                 "tags": [
                     "nightmare"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
                     "kind": "widget",
-                    "widget": "nightmareCheck"
+                    "widget": "nightmareCheck",
+                    "widgetArgs": [
+                        "Sleep"
+                    ],
+                    "entryPassage": "Bed",
+                    "followOverride": true
                 },
                 "setup": {
                     "location": "bedroom",
                     "variables": {
-                        "nightmares": 1
+                        "nightmares": 1,
+                        "controlled": 0,
+                        "nightmareTimer": 0
+                    },
+                    "flags": {
+                        "nightmares": 1,
+                        "controlled": 0,
+                        "nightmareTimer": 0,
+                        "asylumstatus": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
             {
                 "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:bird-tower-player-egg-laying",
+                "title": "Bird Tower Player Egg Laying",
+                "titleZhCN": "高塔产卵剧情（哈比卵 · L2）",
+                "interactionForm": "physiology-supernatural",
+                "groupId": "state:pregnancy-birth",
+                "groupTitle": "Pregnancy & Birth",
+                "groupTitleZhCN": "怀孕与分娩",
+                "tags": [
+                    "great-hawk",
+                    "pregnancy",
+                    "harpy",
+                    "egg"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
+                "gameVersion": "0.5.13.8",
+                "entryPassage": "Bird Tower",
+                "storyStart": "Bird Tower Player Egg Laying",
+                "sourceFile": "overworld-plains/loc-bird/main.twee",
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Bird Tower Player Egg Laying",
+                    "entryPassage": "Bird Tower"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "location": "tower",
+                    "outside": 0,
+                    "npcs": {
+                        "Great Hawk": {
+                            "init": 1,
+                            "love": 70
+                        }
+                    },
+                    "flags": {
+                        "syndromebird": 1,
+                        "monster": 0,
+                        "phase": 0,
+                        "eggLayNumber": 2,
+                        "arousalmax": 10000
+                    }
+                },
+                "allowCommit": true,
+                "requirements": [],
+                "adapterKey": "CEStoryDirectEntry"
+            },
+            {
+                "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:children-activity-events",
                 "title": "Children Activity Events",
-                "titleZhCN": "Children Activity Events",
+                "titleZhCN": "育儿日常互动事件（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:pregnancy-birth",
                 "groupTitle": "Pregnancy & Birth",
@@ -49758,7 +51351,7 @@
                 "tags": [
                     "pregnancy"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -49768,12 +51361,27 @@
                     "entryPassage": "Widgets children"
                 },
                 "setup": {
-                    "location": "hospital",
-                    "npcs": [
-                        "Great Hawk",
-                        "Ivory Wraith",
-                        "Robin"
-                    ]
+                    "location": "home",
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 40
+                        }
+                    },
+                    "flags": {
+                        "childActivityEvent": {
+                            "childid": "child-1",
+                            "event": "stroke"
+                        },
+                        "childRecords": {
+                            "child-1": {
+                                "development": {
+                                    "event": true,
+                                    "activity": "sleeping"
+                                }
+                            }
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Widgets children",
@@ -49789,7 +51397,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:childrens-home",
                 "title": "Childrens Home",
-                "titleZhCN": "孤儿院育儿室互动",
+                "titleZhCN": "育儿室（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:pregnancy-birth",
                 "groupTitle": "Pregnancy & Birth",
@@ -49798,8 +51406,8 @@
                     "pregnancy",
                     "children"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -49807,7 +51415,7 @@
                     "passage": "Childrens Home"
                 },
                 "setup": {
-                    "location": "orphanage"
+                    "location": "home"
                 },
                 "allowCommit": true,
                 "storyStart": "Childrens Home",
@@ -49819,7 +51427,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:farm-cottage-nighttime-nursery",
                 "title": "Farm Cottage Nighttime Nursery",
-                "titleZhCN": "Alex 农舍夜间育儿室",
+                "titleZhCN": "农庄小屋夜间育儿房（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:pregnancy-birth",
                 "groupTitle": "Pregnancy & Birth",
@@ -49828,8 +51436,8 @@
                     "pregnancy",
                     "alex"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -49838,9 +51446,22 @@
                 },
                 "setup": {
                     "location": "farm",
-                    "npcs": [
-                        "Alex"
-                    ]
+                    "npcs": {
+                        "Alex": {
+                            "init": 1,
+                            "love": 70
+                        }
+                    },
+                    "time": {
+                        "hour": 23,
+                        "minute": 0,
+                        "daystate": "night"
+                    },
+                    "bus": "farm_alex_room",
+                    "flags": {
+                        "farm_stage": 7,
+                        "phase": 1
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Farm Cottage Nighttime Nursery",
@@ -49852,7 +51473,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:givebirth",
                 "title": "GiveBirth",
-                "titleZhCN": "常规分娩触发总入口",
+                "titleZhCN": "寄生体分娩（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:pregnancy-birth",
                 "groupTitle": "Pregnancy & Birth",
@@ -49860,7 +51481,7 @@
                 "tags": [
                     "pregnancy"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -49869,7 +51490,36 @@
                     "passage": "GiveBirth"
                 },
                 "setup": {
-                    "location": "hospital"
+                    "location": "hospital",
+                    "flags": {
+                        "giveBirthLocation": "vagina",
+                        "parasiteBirthDebug": 1,
+                        "container": {
+                            "lastLocation": "hospital"
+                        },
+                        "pregnancyStats": {
+                            "namesParasitesChild": true,
+                            "parasiteTypesSeen": [],
+                            "parasiteVariantsSeen": []
+                        },
+                        "sexStats": {
+                            "vagina": {
+                                "pregnancy": {
+                                    "motherStatus": 2,
+                                    "parasiteFeltMovement": false,
+                                    "fetus": [
+                                        {
+                                            "stats": {
+                                                "gender": "Male"
+                                            },
+                                            "fertilised": true,
+                                            "daysLeft": 0
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "GiveBirth",
@@ -49915,7 +51565,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:pregnancy-birth-forest-shop",
                 "title": "Pregnancy Birth Forest Shop",
-                "titleZhCN": "Pregnancy Birth Forest Shop",
+                "titleZhCN": "森林商店分娩（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:pregnancy-birth",
                 "groupTitle": "Pregnancy & Birth",
@@ -49923,7 +51573,7 @@
                 "tags": [
                     "pregnancy"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -49934,9 +51584,21 @@
                 },
                 "setup": {
                     "location": "forest_shop_garden",
-                    "npcs": [
-                        "Gwylan"
-                    ]
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "love": 30
+                        }
+                    },
+                    "flags": {
+                        "gwylanSeen": [
+                            "garden",
+                            "ritual_beast"
+                        ],
+                        "pregnancyStats": {
+                            "humanToysUnlocked": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Pregnancy Birth Forest Shop Rescue",
@@ -49952,7 +51614,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:pregnancy-birth-hospital",
                 "title": "Pregnancy Birth Hospital",
-                "titleZhCN": "医院分娩",
+                "titleZhCN": "医院分娩（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:pregnancy-birth",
                 "groupTitle": "Pregnancy & Birth",
@@ -49961,7 +51623,7 @@
                     "pregnancy",
                     "贞操带"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -49971,11 +51633,22 @@
                 },
                 "setup": {
                     "location": "hospital",
-                    "npcs": [
-                        "Harper"
-                    ],
+                    "npcs": {
+                        "Harper": {
+                            "init": 1
+                        }
+                    },
                     "chastity": {
                         "required": false
+                    },
+                    "flags": {
+                        "phase": 0,
+                        "harperSeen": [
+                            "hospital"
+                        ],
+                        "pregnancyStats": {
+                            "humanToysUnlocked": true
+                        }
                     }
                 },
                 "allowCommit": true,
@@ -49991,7 +51664,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:pregnancy-birth-hospital-alex",
                 "title": "Pregnancy Birth Hospital Alex",
-                "titleZhCN": "医院分娩（Alex 陪同）",
+                "titleZhCN": "医院分娩 · Alex 陪护接回（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:pregnancy-birth",
                 "groupTitle": "Pregnancy & Birth",
@@ -50000,7 +51673,7 @@
                     "pregnancy",
                     "alex"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -50010,9 +51683,20 @@
                 },
                 "setup": {
                     "location": "hospital",
-                    "npcs": [
-                        "Alex"
-                    ]
+                    "npcs": {
+                        "Alex": {
+                            "init": 1,
+                            "love": 60
+                        }
+                    },
+                    "flags": {
+                        "alexRescued": true,
+                        "recentBirthId": "alex-birth-1",
+                        "litter_size": 1,
+                        "bornChildrenIds": [
+                            "alex-child-1"
+                        ]
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Pregnancy Birth Hospital Alex",
@@ -50024,7 +51708,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:pregnancy-birth-wolf-rescue",
                 "title": "Pregnancy Birth Wolf Rescue",
-                "titleZhCN": "狼群洞穴产子",
+                "titleZhCN": "荒野分娩 · 狼群营救（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:pregnancy-birth",
                 "groupTitle": "Pregnancy & Birth",
@@ -50033,7 +51717,7 @@
                     "pregnancy",
                     "black-wolf"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -50043,9 +51727,15 @@
                 },
                 "setup": {
                     "location": "forest",
-                    "npcs": [
-                        "Black Wolf"
-                    ]
+                    "npcs": {
+                        "Black Wolf": {
+                            "init": 1,
+                            "love": 40
+                        }
+                    },
+                    "flags": {
+                        "syndromewolves": 1
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Pregnancy Birth Wolf Rescue",
@@ -50057,7 +51747,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:pregnancy-introduction",
                 "title": "Pregnancy Introduction",
-                "titleZhCN": "Pregnancy Introduction",
+                "titleZhCN": "寄生怀孕初诊（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:pregnancy-birth",
                 "groupTitle": "Pregnancy & Birth",
@@ -50065,7 +51755,7 @@
                 "tags": [
                     "pregnancy"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -50075,7 +51765,17 @@
                     "entryPassage": "Hospital Foyer"
                 },
                 "setup": {
-                    "location": "town"
+                    "location": "town",
+                    "npcs": {
+                        "Harper": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "pregnancyStats": {
+                            "parasiteDoctorEvents": 1
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Hospital Foyer",
@@ -50091,7 +51791,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:pregnancy-ultrasound",
                 "title": "Pregnancy ultrasound",
-                "titleZhCN": "Pregnancy ultrasound",
+                "titleZhCN": "医院产检 B 超（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:pregnancy-birth",
                 "groupTitle": "Pregnancy & Birth",
@@ -50099,7 +51799,7 @@
                 "tags": [
                     "pregnancy"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -50110,9 +51810,16 @@
                 },
                 "setup": {
                     "location": "hospital",
-                    "npcs": [
-                        "Harper"
-                    ]
+                    "npcs": {
+                        "Harper": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "pregnancyStats": {
+                            "humanToysUnlocked": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Hospital Foyer",
@@ -50128,13 +51835,13 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:childrenevents:wolfcavemultiple",
                 "title": "childrenEvents: Wolf Cave Multiple",
-                "titleZhCN": "怀孕与分娩：Wolf Cave Multiple",
+                "titleZhCN": "狼穴多胎育儿事件（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:pregnancy-birth",
                 "groupTitle": "Pregnancy & Birth",
                 "groupTitleZhCN": "怀孕与分娩",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -50142,10 +51849,29 @@
                 "trigger": {
                     "kind": "pool-pin",
                     "pool": "childrenEvents",
-                    "poolEventId": "wolfCaveMultiple"
+                    "poolEventId": "wolfCaveMultiple",
+                    "widgetArgs": [
+                        "wolf_cave",
+                        "Wolf Cave"
+                    ],
+                    "entryPassage": "Wolf Cave"
                 },
                 "setup": {
-                    "location": "hospital"
+                    "location": "wolf_cave",
+                    "npcs": {
+                        "Black Wolf": {
+                            "init": 1,
+                            "love": 40
+                        }
+                    },
+                    "flags": {
+                        "syndromewolves": 1,
+                        "childrenIds": [
+                            "wolf-pup-1",
+                            "wolf-pup-2"
+                        ],
+                        "childPassageExit": "Wolf Cave"
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -51176,7 +52902,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:widget:angeltransform",
                 "title": "Angel Transformation",
-                "titleZhCN": "天使转化激活",
+                "titleZhCN": "天使形态蜕变（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:transformations",
                 "groupTitle": "Transformations",
@@ -51185,7 +52911,7 @@
                     "transformation",
                     "angel"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -51197,7 +52923,16 @@
                     "flags": {
                         "transformations": {
                             "angel": 6
-                        }
+                        },
+                        "settings": {
+                            "transformDivineEnabled": true
+                        },
+                        "angelbuild": 50,
+                        "timeMessages": []
+                    },
+                    "variables": {
+                        "angelbuild": 50,
+                        "timeMessages": []
                     }
                 },
                 "allowCommit": true,
@@ -51208,7 +52943,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:widget:cattransform",
                 "title": "Cat Transformation",
-                "titleZhCN": "猫娘转化激活",
+                "titleZhCN": "猫形态蜕变（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:transformations",
                 "groupTitle": "Transformations",
@@ -51217,7 +52952,7 @@
                     "transformation",
                     "cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -51229,7 +52964,16 @@
                     "flags": {
                         "transformations": {
                             "cat": 6
-                        }
+                        },
+                        "settings": {
+                            "transformAnimalEnabled": true
+                        },
+                        "catbuild": 55,
+                        "timeMessages": []
+                    },
+                    "variables": {
+                        "catbuild": 55,
+                        "timeMessages": []
                     }
                 },
                 "allowCommit": true,
@@ -51240,7 +52984,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:widget:cowtransform",
                 "title": "Cow Transformation",
-                "titleZhCN": "乳牛转化激活",
+                "titleZhCN": "牛形态蜕变（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:transformations",
                 "groupTitle": "Transformations",
@@ -51249,7 +52993,7 @@
                     "transformation",
                     "cow"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -51261,7 +53005,16 @@
                     "flags": {
                         "transformations": {
                             "cow": 6
-                        }
+                        },
+                        "settings": {
+                            "transformAnimalEnabled": true
+                        },
+                        "cowbuild": 30,
+                        "timeMessages": []
+                    },
+                    "variables": {
+                        "cowbuild": 30,
+                        "timeMessages": []
                     }
                 },
                 "allowCommit": true,
@@ -51272,7 +53025,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:widget:demontransform",
                 "title": "Demon Transformation",
-                "titleZhCN": "恶魔转化激活",
+                "titleZhCN": "恶魔形态蜕变（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:transformations",
                 "groupTitle": "Transformations",
@@ -51281,7 +53034,7 @@
                     "transformation",
                     "demon"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -51293,7 +53046,16 @@
                     "flags": {
                         "transformations": {
                             "demon": 6
-                        }
+                        },
+                        "settings": {
+                            "transformDivineEnabled": true
+                        },
+                        "demonbuild": 30,
+                        "timeMessages": []
+                    },
+                    "variables": {
+                        "demonbuild": 30,
+                        "timeMessages": []
                     }
                 },
                 "allowCommit": true,
@@ -51304,7 +53066,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:widget:fallentransform",
                 "title": "Fallen Angel Transformation",
-                "titleZhCN": "堕天使转化激活",
+                "titleZhCN": "堕落天使形态蜕变（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:transformations",
                 "groupTitle": "Transformations",
@@ -51313,7 +53075,7 @@
                     "transformation",
                     "fallen-angel"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -51324,8 +53086,24 @@
                 "setup": {
                     "flags": {
                         "transformations": {
-                            "fallenangel": 2
-                        }
+                            "fallenangel": 0,
+                            "angel": 6
+                        },
+                        "settings": {
+                            "transformDivineEnabled": true
+                        },
+                        "angelbuild": 0,
+                        "fallenbuild": 30,
+                        "purity": 0,
+                        "traumamax": 5000,
+                        "timeMessages": []
+                    },
+                    "variables": {
+                        "angel": 6,
+                        "fallenangel": 0,
+                        "angelbuild": 0,
+                        "fallenbuild": 30,
+                        "timeMessages": []
                     }
                 },
                 "allowCommit": true,
@@ -51336,7 +53114,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:widget:foxtransform",
                 "title": "Fox Transformation",
-                "titleZhCN": "狐妖转化激活",
+                "titleZhCN": "狐形态蜕变（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:transformations",
                 "groupTitle": "Transformations",
@@ -51345,7 +53123,7 @@
                     "transformation",
                     "fox"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -51357,7 +53135,16 @@
                     "flags": {
                         "transformations": {
                             "fox": 6
-                        }
+                        },
+                        "settings": {
+                            "transformAnimalEnabled": true
+                        },
+                        "foxbuild": 30,
+                        "timeMessages": []
+                    },
+                    "variables": {
+                        "foxbuild": 30,
+                        "timeMessages": []
                     }
                 },
                 "allowCommit": true,
@@ -51368,7 +53155,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:widget:harpytransform",
                 "title": "Harpy Transformation",
-                "titleZhCN": "鹰身女妖转化激活",
+                "titleZhCN": "哈比鸟人形态蜕变（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:transformations",
                 "groupTitle": "Transformations",
@@ -51377,7 +53164,7 @@
                     "transformation",
                     "harpy"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -51389,7 +53176,16 @@
                     "flags": {
                         "transformations": {
                             "harpy": 6
-                        }
+                        },
+                        "settings": {
+                            "transformAnimalEnabled": true
+                        },
+                        "birdbuild": 35,
+                        "timeMessages": []
+                    },
+                    "variables": {
+                        "birdbuild": 35,
+                        "timeMessages": []
                     }
                 },
                 "allowCommit": true,
@@ -51400,7 +53196,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:widget:wolftransform",
                 "title": "Wolf Transformation",
-                "titleZhCN": "狼人转化激活",
+                "titleZhCN": "狼人形态蜕变（L2）",
                 "interactionForm": "physiology-supernatural",
                 "groupId": "state:transformations",
                 "groupTitle": "Transformations",
@@ -51409,7 +53205,7 @@
                     "transformation",
                     "wolf"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -51421,7 +53217,16 @@
                     "flags": {
                         "transformations": {
                             "wolf": 6
-                        }
+                        },
+                        "settings": {
+                            "transformAnimalEnabled": true
+                        },
+                        "wolfbuild": 35,
+                        "timeMessages": []
+                    },
+                    "variables": {
+                        "wolfbuild": 35,
+                        "timeMessages": []
                     }
                 },
                 "allowCommit": true,
@@ -52774,7 +54579,7 @@
                     "asylum",
                     "harper"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -52784,9 +54589,19 @@
                     "entryPassage": "Asylum Button Refuse"
                 },
                 "setup": {
-                    "location": "asylum"
+                    "location": "asylum",
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Asylum Button Refuse",
                 "storyStart": "Asylum Button Press",
                 "sourceFile": "overworld-forest/loc-asylum/events.twee",
@@ -52809,7 +54624,7 @@
                     "asylum",
                     "harper"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -52820,11 +54635,23 @@
                 },
                 "setup": {
                     "location": "asylum",
-                    "npcs": [
-                        "Eden"
-                    ]
+                    "npcs": {
+                        "Eden": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Asylum",
                 "storyStart": "Asylum Cell",
                 "sourceFile": "overworld-forest/loc-asylum/main.twee",
@@ -52833,6 +54660,62 @@
                 ],
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:asylum-depths",
+                "title": "Asylum Depths",
+                "titleZhCN": "精神病院废弃深层（L2）",
+                "interactionForm": "captivity-ending",
+                "groupId": "captivity:asylum",
+                "groupTitle": "Asylum",
+                "groupTitleZhCN": "精神病院",
+                "tags": [
+                    "asylum",
+                    "depths"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
+                "gameVersion": "0.5.13.8",
+                "entryPassage": "Asylum",
+                "storyStart": "Asylum Depths",
+                "sourceFile": "overworld-forest/loc-asylum/depths.twee",
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Asylum Depths",
+                    "entryPassage": "Asylum"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "location": "asylum",
+                    "outside": 0,
+                    "npcs": {
+                        "Harper": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "asylum_mirror": 0,
+                        "asylum_office": 0,
+                        "asylum_garden": 0,
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
+                },
+                "allowCommit": false,
+                "requirements": [],
+                "adapterKey": "CEStoryDirectEntry"
             },
             {
                 "schemaVersion": 2,
@@ -52847,7 +54730,7 @@
                     "asylum",
                     "harper"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -52857,9 +54740,19 @@
                     "entryPassage": "Asylum Cameras"
                 },
                 "setup": {
-                    "location": "asylum"
+                    "location": "asylum",
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Asylum Cameras",
                 "storyStart": "Asylum Escape",
                 "sourceFile": "overworld-forest/loc-asylum/main.twee",
@@ -52883,7 +54776,7 @@
                     "harper",
                     "贞操带"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -52896,9 +54789,19 @@
                     "location": "asylum",
                     "chastity": {
                         "required": false
+                    },
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Asylum Fake Treatment Accept",
                 "storyStart": "Asylum Fake Treatment",
                 "sourceFile": "overworld-forest/loc-asylum/main.twee",
@@ -52921,7 +54824,7 @@
                     "asylum",
                     "harper"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -52931,9 +54834,19 @@
                     "entryPassage": "Asylum"
                 },
                 "setup": {
-                    "location": "asylum"
+                    "location": "asylum",
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Asylum",
                 "storyStart": "Asylum Garden",
                 "sourceFile": "overworld-forest/loc-asylum/main.twee",
@@ -52956,7 +54869,7 @@
                     "asylum",
                     "harper"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -52966,9 +54879,19 @@
                     "entryPassage": "Asylum Widgets"
                 },
                 "setup": {
-                    "location": "asylum"
+                    "location": "asylum",
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Asylum Widgets",
                 "storyStart": "Asylum Inkblot Answer Honestly",
                 "sourceFile": "overworld-forest/loc-asylum/events.twee",
@@ -52991,7 +54914,7 @@
                     "asylum",
                     "captivity"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53001,11 +54924,23 @@
                 },
                 "setup": {
                     "location": "asylum",
-                    "npcs": [
-                        "Harper"
-                    ]
+                    "npcs": {
+                        "Harper": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Asylum Intro",
                 "sourceFile": "overworld-forest/loc-asylum/main.twee",
                 "legacyEventIds": [
@@ -53027,7 +54962,7 @@
                     "asylum",
                     "harper"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53037,9 +54972,19 @@
                     "entryPassage": "Asylum Machine Refuse"
                 },
                 "setup": {
-                    "location": "asylum"
+                    "location": "asylum",
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Asylum Machine Refuse",
                 "storyStart": "Asylum Machine",
                 "sourceFile": "overworld-forest/loc-asylum/events.twee",
@@ -53063,7 +55008,7 @@
                     "harper",
                     "贞操带"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53076,9 +55021,19 @@
                     "location": "asylum",
                     "chastity": {
                         "required": false
+                    },
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Asylum Widgets",
                 "storyStart": "Asylum Masturbation",
                 "sourceFile": "overworld-forest/loc-asylum/events.twee",
@@ -53101,7 +55056,7 @@
                     "asylum",
                     "harper"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53111,9 +55066,19 @@
                     "entryPassage": "Asylum Pill Refuse"
                 },
                 "setup": {
-                    "location": "asylum"
+                    "location": "asylum",
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Asylum Pill Refuse",
                 "storyStart": "Asylum Pill Sit",
                 "sourceFile": "overworld-forest/loc-asylum/events.twee",
@@ -53136,7 +55101,7 @@
                     "asylum",
                     "harper"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53146,9 +55111,19 @@
                     "entryPassage": "Asylum"
                 },
                 "setup": {
-                    "location": "asylum"
+                    "location": "asylum",
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Asylum",
                 "storyStart": "Asylum Shower",
                 "sourceFile": "overworld-forest/loc-asylum/main.twee",
@@ -53171,7 +55146,7 @@
                     "asylum",
                     "harper"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53182,14 +55157,32 @@
                 },
                 "setup": {
                     "location": "asylum",
-                    "npcs": [
-                        "Eden",
-                        "Harper",
-                        "Kylar",
-                        "Winter"
-                    ]
+                    "npcs": {
+                        "Eden": {
+                            "init": 1
+                        },
+                        "Harper": {
+                            "init": 1
+                        },
+                        "Kylar": {
+                            "init": 1
+                        },
+                        "Winter": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Asylum",
                 "storyStart": "Asylum Socialise",
                 "sourceFile": "overworld-forest/loc-asylum/main.twee",
@@ -53212,7 +55205,7 @@
                     "asylum",
                     "harper"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53222,9 +55215,19 @@
                     "entryPassage": "Asylum"
                 },
                 "setup": {
-                    "location": "asylum"
+                    "location": "asylum",
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Asylum",
                 "storyStart": "Asylum Study",
                 "sourceFile": "overworld-forest/loc-asylum/main.twee",
@@ -53238,7 +55241,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:pregnancy-birth-asylum",
                 "title": "Pregnancy Birth Asylum",
-                "titleZhCN": "Pregnancy Birth Asylum",
+                "titleZhCN": "精神病院囚禁分娩（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "captivity:asylum",
                 "groupTitle": "Asylum",
@@ -53248,7 +55251,7 @@
                     "harper",
                     "贞操带"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -53259,11 +55262,18 @@
                 },
                 "setup": {
                     "location": "asylum",
-                    "npcs": [
-                        "Harper"
-                    ],
+                    "npcs": {
+                        "Harper": {
+                            "init": 1
+                        }
+                    },
                     "chastity": {
                         "required": false
+                    },
+                    "flags": {
+                        "pregnancyStats": {
+                            "humanToysUnlocked": true
+                        }
                     }
                 },
                 "allowCommit": false,
@@ -53286,7 +55296,7 @@
                 "groupTitle": "Asylum",
                 "groupTitleZhCN": "精神病院",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53297,9 +55307,19 @@
                     "poolEventId": "asylum_answer"
                 },
                 "setup": {
-                    "location": "asylum"
+                    "location": "asylum",
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -53313,7 +55333,7 @@
                 "groupTitle": "Asylum",
                 "groupTitleZhCN": "精神病院",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53324,9 +55344,19 @@
                     "poolEventId": "asylum_exposure"
                 },
                 "setup": {
-                    "location": "asylum"
+                    "location": "asylum",
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -53340,7 +55370,7 @@
                 "groupTitle": "Asylum",
                 "groupTitleZhCN": "精神病院",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53351,9 +55381,19 @@
                     "poolEventId": "asylum_fake_treatment"
                 },
                 "setup": {
-                    "location": "asylum"
+                    "location": "asylum",
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -53367,7 +55407,7 @@
                 "groupTitle": "Asylum",
                 "groupTitleZhCN": "精神病院",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53378,9 +55418,19 @@
                     "poolEventId": "asylum_flirt"
                 },
                 "setup": {
-                    "location": "asylum"
+                    "location": "asylum",
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -53394,7 +55444,7 @@
                 "groupTitle": "Asylum",
                 "groupTitleZhCN": "精神病院",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53405,9 +55455,19 @@
                     "poolEventId": "asylum_flower_patch"
                 },
                 "setup": {
-                    "location": "asylum"
+                    "location": "asylum",
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -53421,7 +55481,7 @@
                 "groupTitle": "Asylum",
                 "groupTitleZhCN": "精神病院",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53432,9 +55492,19 @@
                     "poolEventId": "asylum_nurse_grope"
                 },
                 "setup": {
-                    "location": "asylum"
+                    "location": "asylum",
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -53448,7 +55518,7 @@
                 "groupTitle": "Asylum",
                 "groupTitleZhCN": "精神病院",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53459,9 +55529,19 @@
                     "poolEventId": "asylum_puzzle"
                 },
                 "setup": {
-                    "location": "asylum"
+                    "location": "asylum",
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -53475,7 +55555,7 @@
                 "groupTitle": "Asylum",
                 "groupTitleZhCN": "精神病院",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53487,11 +55567,23 @@
                 },
                 "setup": {
                     "location": "asylum",
-                    "npcs": [
-                        "Harper"
-                    ]
+                    "npcs": {
+                        "Harper": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -53505,7 +55597,7 @@
                 "groupTitle": "Asylum",
                 "groupTitleZhCN": "精神病院",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53517,11 +55609,23 @@
                 },
                 "setup": {
                     "location": "asylum",
-                    "npcs": [
-                        "Harper"
-                    ]
+                    "npcs": {
+                        "Harper": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -53535,7 +55639,7 @@
                 "groupTitle": "Asylum",
                 "groupTitleZhCN": "精神病院",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53547,11 +55651,23 @@
                 },
                 "setup": {
                     "location": "asylum",
-                    "npcs": [
-                        "Harper"
-                    ]
+                    "npcs": {
+                        "Harper": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -53565,7 +55681,7 @@
                 "groupTitle": "Asylum",
                 "groupTitleZhCN": "精神病院",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53577,11 +55693,23 @@
                 },
                 "setup": {
                     "location": "asylum",
-                    "npcs": [
-                        "Harper"
-                    ]
+                    "npcs": {
+                        "Harper": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -53595,7 +55723,7 @@
                 "groupTitle": "Asylum",
                 "groupTitleZhCN": "精神病院",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53607,11 +55735,23 @@
                 },
                 "setup": {
                     "location": "asylum",
-                    "npcs": [
-                        "Harper"
-                    ]
+                    "npcs": {
+                        "Harper": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -53625,7 +55765,7 @@
                 "groupTitle": "Asylum",
                 "groupTitleZhCN": "精神病院",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53637,11 +55777,23 @@
                 },
                 "setup": {
                     "location": "asylum",
-                    "npcs": [
-                        "Harper"
-                    ]
+                    "npcs": {
+                        "Harper": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -53655,7 +55807,7 @@
                 "groupTitle": "Asylum",
                 "groupTitleZhCN": "精神病院",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53667,11 +55819,23 @@
                 },
                 "setup": {
                     "location": "asylum",
-                    "npcs": [
-                        "Harper"
-                    ]
+                    "npcs": {
+                        "Harper": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "asylumstatus": 50,
+                        "asylumsuspicion": 0,
+                        "asylumstate": "free",
+                        "wardrobes": {
+                            "asylum": {
+                                "unlocked": true
+                            }
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -53688,7 +55852,7 @@
                     "island",
                     "captivity"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53697,9 +55861,17 @@
                     "passage": "Island"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Island",
                 "sourceFile": "overworld-town/loc-island/main.twee",
                 "legacyEventIds": [
@@ -53720,7 +55892,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53730,9 +55902,17 @@
                     "entryPassage": "Pirate Passout Wake"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Pirate Passout Wake",
                 "storyStart": "Island Beach",
                 "sourceFile": "overworld-town/loc-island/main.twee",
@@ -53754,7 +55934,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -53764,9 +55944,17 @@
                     "entryPassage": "Island"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Island",
                 "storyStart": "Island Build",
                 "sourceFile": "overworld-town/loc-island/build.twee",
@@ -53788,7 +55976,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53798,9 +55986,17 @@
                     "entryPassage": "Widgets Island"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Island",
                 "storyStart": "Island Build Raft",
                 "sourceFile": "overworld-town/loc-island/build.twee",
@@ -53822,7 +56018,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53832,9 +56028,17 @@
                     "entryPassage": "Widgets Island"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Island",
                 "storyStart": "Island Build Simple Camouflage",
                 "sourceFile": "overworld-town/loc-island/build.twee",
@@ -53856,7 +56060,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53866,9 +56070,17 @@
                     "entryPassage": "Widgets Island"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Island",
                 "storyStart": "Island Build Simple Curtains",
                 "sourceFile": "overworld-town/loc-island/build.twee",
@@ -53890,7 +56102,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53900,9 +56112,17 @@
                     "entryPassage": "Widgets Island"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Island",
                 "storyStart": "Island Build Simple Trap",
                 "sourceFile": "overworld-town/loc-island/build.twee",
@@ -53924,7 +56144,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -53934,9 +56154,17 @@
                     "entryPassage": "Island Castle"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Island Castle",
                 "storyStart": "Island Castle Approach",
                 "sourceFile": "overworld-town/loc-island/main.twee",
@@ -53959,7 +56187,7 @@
                     "island",
                     "stray-cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -53969,9 +56197,17 @@
                     "entryPassage": "Widgets Island"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Island",
                 "storyStart": "Island Cats Run",
                 "sourceFile": "overworld-town/loc-island/events.twee",
@@ -53993,7 +56229,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54003,9 +56239,17 @@
                     "entryPassage": "Island Passout"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Island Passout",
                 "storyStart": "Island Defeat",
                 "sourceFile": "overworld-town/loc-island/main.twee",
@@ -54027,7 +56271,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -54037,9 +56281,17 @@
                     "entryPassage": "Island"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Island",
                 "storyStart": "Island Explore",
                 "sourceFile": "overworld-town/loc-island/main.twee",
@@ -54061,7 +56313,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -54071,9 +56323,17 @@
                     "entryPassage": "Island"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Island",
                 "storyStart": "Island Hunger",
                 "sourceFile": "overworld-town/loc-island/main.twee",
@@ -54095,7 +56355,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54105,9 +56365,17 @@
                     "entryPassage": "Widgets Island"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Island",
                 "storyStart": "Island Hunted Confront",
                 "sourceFile": "overworld-town/loc-island/events.twee",
@@ -54129,7 +56397,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -54139,9 +56407,17 @@
                     "entryPassage": "Island"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Island",
                 "storyStart": "Island Masturbation",
                 "sourceFile": "overworld-town/loc-island/main.twee",
@@ -54163,7 +56439,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54173,9 +56449,17 @@
                     "entryPassage": "Island"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Island",
                 "storyStart": "Island Passout",
                 "sourceFile": "overworld-town/loc-island/main.twee",
@@ -54197,7 +56481,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54207,9 +56491,17 @@
                     "entryPassage": "Widgets Island"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Island",
                 "storyStart": "Island Plumeria",
                 "sourceFile": "overworld-town/loc-island/events.twee",
@@ -54231,7 +56523,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R0",
                 "gameVersion": "0.5.13.8",
@@ -54241,9 +56533,17 @@
                     "entryPassage": "Islander Return Held"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Islander Return Held",
                 "storyStart": "Island Return Voyage",
                 "sourceFile": "overworld-town/loc-island/main.twee",
@@ -54265,7 +56565,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54275,9 +56575,17 @@
                     "entryPassage": "Widgets Island"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Island",
                 "storyStart": "Island Rope",
                 "sourceFile": "overworld-town/loc-island/events.twee",
@@ -54299,7 +56607,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54309,9 +56617,17 @@
                     "entryPassage": "Widgets Island"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Island",
                 "storyStart": "Island Runes Physique",
                 "sourceFile": "overworld-town/loc-island/events.twee",
@@ -54333,7 +56649,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R0",
                 "gameVersion": "0.5.13.8",
@@ -54343,9 +56659,17 @@
                     "entryPassage": "Island Runes Physique"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Island Runes Physique",
                 "storyStart": "Island Runes Submit",
                 "sourceFile": "overworld-town/loc-island/events.twee",
@@ -54367,7 +56691,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54377,9 +56701,17 @@
                     "entryPassage": "Widgets Island"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Island",
                 "storyStart": "Island Runes Willpower",
                 "sourceFile": "overworld-town/loc-island/events.twee",
@@ -54401,7 +56733,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R0",
                 "gameVersion": "0.5.13.8",
@@ -54411,9 +56743,17 @@
                     "entryPassage": "Island Build Raft"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Island Build Raft",
                 "storyStart": "Island Sail",
                 "sourceFile": "overworld-town/loc-island/main.twee",
@@ -54435,7 +56775,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -54445,9 +56785,17 @@
                     "entryPassage": "Island Bed"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Island Bed",
                 "storyStart": "Island Sleep",
                 "sourceFile": "overworld-town/loc-island/main.twee",
@@ -54469,7 +56817,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54479,9 +56827,17 @@
                     "entryPassage": "Widgets Island"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Island",
                 "storyStart": "Island Slugs",
                 "sourceFile": "overworld-town/loc-island/events.twee",
@@ -54503,7 +56859,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54513,9 +56869,17 @@
                     "entryPassage": "Widgets Island"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Island",
                 "storyStart": "Island Snake Rape",
                 "sourceFile": "overworld-town/loc-island/events.twee",
@@ -54537,7 +56901,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54547,9 +56911,17 @@
                     "entryPassage": "Island Trap Struggle"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Island Trap Struggle",
                 "storyStart": "Island Trap Fight",
                 "sourceFile": "overworld-town/loc-island/events.twee",
@@ -54571,7 +56943,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54581,9 +56953,17 @@
                     "entryPassage": "Island Beach Walk"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Island Beach Walk",
                 "storyStart": "Island Treeline",
                 "sourceFile": "overworld-town/loc-island/main.twee",
@@ -54605,7 +56985,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54615,9 +56995,17 @@
                     "entryPassage": "Widgets Island"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Island",
                 "storyStart": "Island Walnut Gather",
                 "sourceFile": "overworld-town/loc-island/events.twee",
@@ -54639,7 +57027,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54649,9 +57037,17 @@
                     "entryPassage": "Widgets Island"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Island",
                 "storyStart": "Island Walnut Punch",
                 "sourceFile": "overworld-town/loc-island/events.twee",
@@ -54673,7 +57069,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54683,9 +57079,17 @@
                     "entryPassage": "Widgets Island"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Island",
                 "storyStart": "Island Wood Ask",
                 "sourceFile": "overworld-town/loc-island/events.twee",
@@ -54707,7 +57111,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54718,11 +57122,21 @@
                 },
                 "setup": {
                     "location": "island",
-                    "npcs": [
-                        "Zephyr"
-                    ]
+                    "npcs": {
+                        "Zephyr": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Island",
                 "storyStart": "Islander",
                 "sourceFile": "overworld-town/loc-island/main.twee",
@@ -54744,7 +57158,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54754,9 +57168,17 @@
                     "entryPassage": "Islander End Hand"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Islander End Hand",
                 "storyStart": "Islander Pirate Return",
                 "sourceFile": "overworld-town/loc-island/main.twee",
@@ -54778,7 +57200,7 @@
                 "tags": [
                     "island"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -54788,9 +57210,17 @@
                     "entryPassage": "Islander"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Islander",
                 "storyStart": "Islander Return Held",
                 "sourceFile": "overworld-town/loc-island/main.twee",
@@ -54812,7 +57242,7 @@
                 "tags": [
                     "stray-cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54823,9 +57253,17 @@
                     "poolEventId": "island_events_arrow"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -54841,7 +57279,7 @@
                 "tags": [
                     "stray-cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54852,9 +57290,17 @@
                     "poolEventId": "island_events_broken_mask"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -54870,7 +57316,7 @@
                 "tags": [
                     "stray-cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54881,9 +57327,17 @@
                     "poolEventId": "island_events_trilobite"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -54899,7 +57353,7 @@
                 "tags": [
                     "stray-cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54910,9 +57364,17 @@
                     "poolEventId": "island_events_battle"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -54928,7 +57390,7 @@
                 "tags": [
                     "stray-cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54939,9 +57401,17 @@
                     "poolEventId": "island_events_duel"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -54957,7 +57427,7 @@
                 "tags": [
                     "stray-cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54968,9 +57438,17 @@
                     "poolEventId": "island_events_overhear"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -54986,7 +57464,7 @@
                 "tags": [
                     "stray-cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -54997,9 +57475,17 @@
                     "poolEventId": "island_events_sing"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55015,7 +57501,7 @@
                 "tags": [
                     "stray-cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55026,9 +57512,17 @@
                     "poolEventId": "island_events_walnut"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55044,7 +57538,7 @@
                 "tags": [
                     "stray-cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55055,9 +57549,17 @@
                     "poolEventId": "island_events_walnut_2"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55073,7 +57575,7 @@
                 "tags": [
                     "stray-cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55084,9 +57586,17 @@
                     "poolEventId": "island_events_walnut_3"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55102,7 +57612,7 @@
                 "tags": [
                     "stray-cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55113,9 +57623,17 @@
                     "poolEventId": "island_events_wood_1"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55131,7 +57649,7 @@
                 "tags": [
                     "stray-cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55142,9 +57660,17 @@
                     "poolEventId": "island_events_wood_2"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55160,7 +57686,7 @@
                 "tags": [
                     "stray-cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55171,9 +57697,17 @@
                     "poolEventId": "island_events_wood_3"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55189,7 +57723,7 @@
                 "tags": [
                     "stray-cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55200,9 +57734,17 @@
                     "poolEventId": "island_events_wood_4"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55218,7 +57760,7 @@
                 "tags": [
                     "stray-cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55229,9 +57771,17 @@
                     "poolEventId": "island_events_cat"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55247,7 +57797,7 @@
                 "tags": [
                     "stray-cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55258,9 +57808,17 @@
                     "poolEventId": "island_events_cat_2"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55276,7 +57834,7 @@
                 "tags": [
                     "stray-cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55287,9 +57845,17 @@
                     "poolEventId": "island_events_category_antiques"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55305,7 +57871,7 @@
                 "tags": [
                     "stray-cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55316,9 +57882,17 @@
                     "poolEventId": "island_events_category_islanders"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55334,7 +57908,7 @@
                 "tags": [
                     "stray-cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55345,9 +57919,17 @@
                     "poolEventId": "island_events_category_miscellaneous"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55363,7 +57945,7 @@
                 "tags": [
                     "stray-cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55374,9 +57956,17 @@
                     "poolEventId": "island_events_category_walnuts"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55392,7 +57982,7 @@
                 "tags": [
                     "stray-cat"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55403,9 +57993,17 @@
                     "poolEventId": "island_events_category_wood"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55419,7 +58017,7 @@
                 "groupTitle": "Lost Island",
                 "groupTitleZhCN": "神秘孤岛",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55430,9 +58028,17 @@
                     "poolEventId": "island_events_duel"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55446,7 +58052,7 @@
                 "groupTitle": "Lost Island",
                 "groupTitleZhCN": "神秘孤岛",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55457,9 +58063,17 @@
                     "poolEventId": "island_events_flower"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55473,7 +58087,7 @@
                 "groupTitle": "Lost Island",
                 "groupTitleZhCN": "神秘孤岛",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55484,9 +58098,17 @@
                     "poolEventId": "island_events_hunted"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55500,7 +58122,7 @@
                 "groupTitle": "Lost Island",
                 "groupTitleZhCN": "神秘孤岛",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55511,9 +58133,17 @@
                     "poolEventId": "island_events_mosquitoes"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55527,7 +58157,7 @@
                 "groupTitle": "Lost Island",
                 "groupTitleZhCN": "神秘孤岛",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55538,9 +58168,17 @@
                     "poolEventId": "island_events_rope"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55554,7 +58192,7 @@
                 "groupTitle": "Lost Island",
                 "groupTitleZhCN": "神秘孤岛",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55565,9 +58203,17 @@
                     "poolEventId": "island_events_slugs"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55581,7 +58227,7 @@
                 "groupTitle": "Lost Island",
                 "groupTitleZhCN": "神秘孤岛",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55592,9 +58238,17 @@
                     "poolEventId": "island_events_snake"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55608,7 +58262,7 @@
                 "groupTitle": "Lost Island",
                 "groupTitleZhCN": "神秘孤岛",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55619,9 +58273,17 @@
                     "poolEventId": "island_events_tear"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55635,7 +58297,7 @@
                 "groupTitle": "Lost Island",
                 "groupTitleZhCN": "神秘孤岛",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55646,9 +58308,17 @@
                     "poolEventId": "island_events_trap"
                 },
                 "setup": {
-                    "location": "island"
+                    "location": "island",
+                    "flags": {
+                        "island": {
+                            "explored": 1,
+                            "tide": 0,
+                            "tide_distance": 5,
+                            "raft": 100
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -55665,7 +58335,7 @@
                     "livestock",
                     "remy"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55675,11 +58345,20 @@
                 },
                 "setup": {
                     "location": "livestock",
-                    "npcs": [
-                        "Remy"
-                    ]
+                    "npcs": {
+                        "Remy": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "livestock": {
+                            "intro": true,
+                            "obey": 40,
+                            "job": "milk"
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Livestock Barn",
                 "sourceFile": "overworld-plains/loc-livestock/barn.twee",
                 "legacyEventIds": [
@@ -55701,7 +58380,7 @@
                     "livestock",
                     "remy"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55710,9 +58389,16 @@
                     "passage": "Livestock Dig Escape"
                 },
                 "setup": {
-                    "location": "livestock"
+                    "location": "livestock",
+                    "flags": {
+                        "livestock": {
+                            "intro": true,
+                            "obey": 40,
+                            "job": "milk"
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Livestock Dig Escape",
                 "sourceFile": "overworld-plains/loc-livestock/field.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -55731,7 +58417,7 @@
                     "livestock",
                     "remy"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55741,11 +58427,20 @@
                 },
                 "setup": {
                     "location": "livestock",
-                    "npcs": [
-                        "Remy"
-                    ]
+                    "npcs": {
+                        "Remy": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "livestock": {
+                            "intro": true,
+                            "obey": 40,
+                            "job": "milk"
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Livestock Eden Escape",
                 "sourceFile": "overworld-plains/loc-livestock/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -55764,7 +58459,7 @@
                     "livestock",
                     "remy"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55774,11 +58469,20 @@
                 },
                 "setup": {
                     "location": "livestock",
-                    "npcs": [
-                        "Remy"
-                    ]
+                    "npcs": {
+                        "Remy": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "livestock": {
+                            "intro": true,
+                            "obey": 40,
+                            "job": "milk"
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Livestock Escape",
                 "sourceFile": "overworld-plains/loc-livestock/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -55797,7 +58501,7 @@
                     "livestock",
                     "remy"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55807,11 +58511,20 @@
                 },
                 "setup": {
                     "location": "livestock",
-                    "npcs": [
-                        "Remy"
-                    ]
+                    "npcs": {
+                        "Remy": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "livestock": {
+                            "intro": true,
+                            "obey": 40,
+                            "job": "milk"
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Livestock Field",
                 "sourceFile": "overworld-plains/loc-livestock/field.twee",
                 "legacyEventIds": [
@@ -55833,7 +58546,7 @@
                     "livestock",
                     "remy"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55842,9 +58555,16 @@
                     "passage": "Livestock Harper Medical Exam"
                 },
                 "setup": {
-                    "location": "livestock"
+                    "location": "livestock",
+                    "flags": {
+                        "livestock": {
+                            "intro": true,
+                            "obey": 40,
+                            "job": "milk"
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Livestock Harper Medical Exam",
                 "sourceFile": "overworld-plains/loc-livestock/jobs.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -55863,7 +58583,7 @@
                     "livestock",
                     "captivity"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55873,11 +58593,20 @@
                 },
                 "setup": {
                     "location": "farm",
-                    "npcs": [
-                        "Remy"
-                    ]
+                    "npcs": {
+                        "Remy": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "livestock": {
+                            "intro": true,
+                            "obey": 40,
+                            "job": "milk"
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Livestock Intro",
                 "sourceFile": "overworld-plains/loc-livestock/intro.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -55897,7 +58626,7 @@
                     "remy",
                     "贞操带"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55907,16 +58636,29 @@
                 },
                 "setup": {
                     "location": "livestock",
-                    "npcs": [
-                        "Harper",
-                        "Niki",
-                        "Remy"
-                    ],
+                    "npcs": {
+                        "Harper": {
+                            "init": 1
+                        },
+                        "Niki": {
+                            "init": 1
+                        },
+                        "Remy": {
+                            "init": 1
+                        }
+                    },
                     "chastity": {
                         "required": false
+                    },
+                    "flags": {
+                        "livestock": {
+                            "intro": true,
+                            "obey": 40,
+                            "job": "milk"
+                        }
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Livestock Job",
                 "sourceFile": "overworld-plains/loc-livestock/jobs.twee",
                 "legacyEventIds": [
@@ -55938,7 +58680,7 @@
                     "livestock",
                     "remy"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55947,9 +58689,16 @@
                     "passage": "Livestock Lock Intro"
                 },
                 "setup": {
-                    "location": "livestock"
+                    "location": "livestock",
+                    "flags": {
+                        "livestock": {
+                            "intro": true,
+                            "obey": 40,
+                            "job": "milk"
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Livestock Lock Intro",
                 "sourceFile": "overworld-plains/loc-livestock/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -55968,7 +58717,7 @@
                     "livestock",
                     "remy"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -55977,9 +58726,16 @@
                     "passage": "Livestock Wait"
                 },
                 "setup": {
-                    "location": "livestock"
+                    "location": "livestock",
+                    "flags": {
+                        "livestock": {
+                            "intro": true,
+                            "obey": 40,
+                            "job": "milk"
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Livestock Wait",
                 "sourceFile": "overworld-plains/loc-livestock/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -55989,7 +58745,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:pregnancy-birth-livestock",
                 "title": "Pregnancy Birth Livestock",
-                "titleZhCN": "Pregnancy Birth Livestock",
+                "titleZhCN": "牧场囚禁转院分娩（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "captivity:livestock",
                 "groupTitle": "Livestock Farm",
@@ -55998,7 +58754,7 @@
                     "livestock",
                     "remy"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -56008,11 +58764,21 @@
                 },
                 "setup": {
                     "location": "livestock",
-                    "npcs": [
-                        "Remy"
-                    ]
+                    "npcs": {
+                        "Remy": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "harper_appointments": {
+                            "hypnosis_intro": true
+                        },
+                        "livestock": {
+                            "escape": "birth"
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Pregnancy Birth Livestock",
                 "sourceFile": "overworld-plains/loc-livestock/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -57613,7 +60379,7 @@
                 "tags": [
                     "tentacle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -57622,9 +60388,18 @@
                     "passage": "Tentacle Escape"
                 },
                 "setup": {
-                    "location": "tentworld"
+                    "location": "tentworld",
+                    "flags": {
+                        "tentnorth": 0,
+                        "tenteast": 0,
+                        "tentportalnorth": 4,
+                        "tentportaleast": 0,
+                        "settings": {
+                            "tentaclesEnabled": true
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Tentacle Escape",
                 "sourceFile": "overworld-forest/loc-tentacle-world/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -57642,7 +60417,7 @@
                 "tags": [
                     "tentacle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -57652,11 +60427,23 @@
                 },
                 "setup": {
                     "location": "tentworld",
-                    "npcs": [
-                        "Black Wolf"
-                    ]
+                    "npcs": {
+                        "Black Wolf": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "tentnorth": 0,
+                        "tenteast": 0,
+                        "tentportalnorth": 4,
+                        "tentportaleast": 0,
+                        "settings": {
+                            "tentaclesEnabled": true
+                        },
+                        "wolfgirl": 6
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Tentacle Wolf Escape",
                 "sourceFile": "overworld-forest/loc-tentacle-world/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -57675,7 +60462,7 @@
                     "tentacle",
                     "captivity"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -57684,9 +60471,18 @@
                     "passage": "Tentacle World Intro"
                 },
                 "setup": {
-                    "location": "tentworld"
+                    "location": "tentworld",
+                    "flags": {
+                        "tentnorth": 0,
+                        "tenteast": 0,
+                        "tentportalnorth": 4,
+                        "tentportaleast": 0,
+                        "settings": {
+                            "tentaclesEnabled": true
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Tentacle World Intro",
                 "sourceFile": "overworld-forest/loc-tentacle-world/main.twee",
                 "legacyEventIds": [
@@ -58914,7 +61710,7 @@
                     "pirates",
                     "zephyr"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -58925,11 +61721,20 @@
                 },
                 "setup": {
                     "location": "pirate_ship",
-                    "npcs": [
-                        "Zephyr"
-                    ]
+                    "npcs": {
+                        "Zephyr": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Pirate Deck",
                 "storyStart": "Pirate Attack",
                 "sourceFile": "overworld-town/loc-pirates/attack.twee",
@@ -58952,7 +61757,7 @@
                     "pirates",
                     "zephyr"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -58962,9 +61767,16 @@
                     "entryPassage": "Pirate Deck"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Pirate Deck",
                 "storyStart": "Pirate Dawn",
                 "sourceFile": "overworld-town/loc-pirates/activities.twee",
@@ -58987,7 +61799,7 @@
                     "pirates",
                     "zephyr"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -58998,11 +61810,20 @@
                 },
                 "setup": {
                     "location": "pirate_ship",
-                    "npcs": [
-                        "Zephyr"
-                    ]
+                    "npcs": {
+                        "Zephyr": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Pirate Intro",
                 "storyStart": "Pirate Deck",
                 "sourceFile": "overworld-town/loc-pirates/main.twee",
@@ -59025,7 +61846,7 @@
                     "pirates",
                     "zephyr"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59035,9 +61856,16 @@
                     "entryPassage": "Pirate Deck"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Pirate Deck",
                 "storyStart": "Pirate Dusk",
                 "sourceFile": "overworld-town/loc-pirates/activities.twee",
@@ -59060,7 +61888,7 @@
                     "pirates",
                     "zephyr"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59070,9 +61898,16 @@
                     "entryPassage": "Pirate Deck"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Pirate Deck",
                 "storyStart": "Pirate End",
                 "sourceFile": "overworld-town/loc-pirates/main.twee",
@@ -59095,7 +61930,7 @@
                     "pirates",
                     "captivity"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59105,11 +61940,20 @@
                 },
                 "setup": {
                     "location": "pirate_ship",
-                    "npcs": [
-                        "Zephyr"
-                    ]
+                    "npcs": {
+                        "Zephyr": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Pirate Intro",
                 "sourceFile": "overworld-town/loc-pirates/main.twee",
                 "legacyEventIds": [
@@ -59131,7 +61975,7 @@
                     "pirates",
                     "zephyr"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59141,9 +61985,16 @@
                     "entryPassage": "Widgets Pirates"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Pirates",
                 "storyStart": "Pirate Passout",
                 "sourceFile": "overworld-town/loc-pirates/main.twee",
@@ -59166,7 +62017,7 @@
                     "pirates",
                     "zephyr"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59176,9 +62027,16 @@
                     "entryPassage": "Pirate Work Fight Finish"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Pirate Work Fight Finish",
                 "storyStart": "Pirate Punish",
                 "sourceFile": "overworld-town/loc-pirates/punish.twee",
@@ -59201,7 +62059,7 @@
                     "pirates",
                     "zephyr"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59212,11 +62070,20 @@
                 },
                 "setup": {
                     "location": "pirate_ship",
-                    "npcs": [
-                        "Zephyr"
-                    ]
+                    "npcs": {
+                        "Zephyr": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Pirate Punish 2",
                 "storyStart": "Pirate Punish Figurehead",
                 "sourceFile": "overworld-town/loc-pirates/punish.twee",
@@ -59239,7 +62106,7 @@
                     "pirates",
                     "zephyr"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59249,9 +62116,16 @@
                     "entryPassage": "Pirate Zephyr Return Ask"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Pirate Zephyr Return Ask",
                 "storyStart": "Pirate Return",
                 "sourceFile": "overworld-town/loc-pirates/main.twee",
@@ -59274,7 +62148,7 @@
                     "pirates",
                     "zephyr"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59284,9 +62158,16 @@
                     "entryPassage": "Pirate Rope Focus"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Pirate Rope Focus",
                 "storyStart": "Pirate Rope",
                 "sourceFile": "overworld-town/loc-pirates/rope.twee",
@@ -59309,7 +62190,7 @@
                     "pirates",
                     "zephyr"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59319,9 +62200,16 @@
                     "entryPassage": "Widgets Pirates"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Pirates",
                 "storyStart": "Pirate Scum Bilge Endure",
                 "sourceFile": "overworld-town/loc-pirates/events.twee",
@@ -59344,7 +62232,7 @@
                     "pirates",
                     "zephyr"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59353,9 +62241,16 @@
                     "passage": "Pirate Scum Cabin Show"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Pirate Scum Cabin Show",
                 "sourceFile": "overworld-town/loc-pirates/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -59374,7 +62269,7 @@
                     "pirates",
                     "zephyr"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59384,9 +62279,16 @@
                     "entryPassage": "Widgets Pirates"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Pirates",
                 "storyStart": "Pirate Scum Deck Mop Kick",
                 "sourceFile": "overworld-town/loc-pirates/events.twee",
@@ -59409,7 +62311,7 @@
                     "pirates",
                     "zephyr"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59419,9 +62321,16 @@
                     "entryPassage": "Widgets Pirates"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Pirates",
                 "storyStart": "Pirate Scum Deck Rope",
                 "sourceFile": "overworld-town/loc-pirates/events.twee",
@@ -59444,7 +62353,7 @@
                     "pirates",
                     "zephyr"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59454,9 +62363,16 @@
                     "entryPassage": "Widgets Pirates"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Pirates",
                 "storyStart": "Pirate Scum Deck Shanty Join",
                 "sourceFile": "overworld-town/loc-pirates/events.twee",
@@ -59479,7 +62395,7 @@
                     "pirates",
                     "zephyr"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59489,9 +62405,16 @@
                     "entryPassage": "Pirate Bilge"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Pirate Bilge",
                 "storyStart": "Pirate Search",
                 "sourceFile": "overworld-town/loc-pirates/activities.twee",
@@ -59514,7 +62437,7 @@
                     "pirates",
                     "zephyr"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59524,9 +62447,16 @@
                     "entryPassage": "Smuggler Pub Zephyr"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Smuggler Pub Zephyr",
                 "storyStart": "Pirate Smuggler Entrance",
                 "sourceFile": "overworld-town/loc-pirates/main.twee",
@@ -59549,7 +62479,7 @@
                     "pirates",
                     "zephyr"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59559,9 +62489,16 @@
                     "entryPassage": "Pirate Cabin"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Pirate Cabin",
                 "storyStart": "Pirate Socialise",
                 "sourceFile": "overworld-town/loc-pirates/activities.twee",
@@ -59584,7 +62521,7 @@
                     "pirates",
                     "zephyr"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59594,9 +62531,16 @@
                     "entryPassage": "Widgets Pirates"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Pirates",
                 "storyStart": "Pirate Swab",
                 "sourceFile": "overworld-town/loc-pirates/main.twee",
@@ -59619,7 +62563,7 @@
                     "pirates",
                     "zephyr"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59629,9 +62573,16 @@
                     "entryPassage": "Widgets Pirates"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Pirates",
                 "storyStart": "Pirate Work Refuse",
                 "sourceFile": "overworld-town/loc-pirates/events.twee",
@@ -59651,7 +62602,7 @@
                 "groupTitle": "Pirate Ship",
                 "groupTitleZhCN": "Zephyr 海盗船",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59662,9 +62613,16 @@
                     "poolEventId": "pirate_scum_bilge_1"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -59678,7 +62636,7 @@
                 "groupTitle": "Pirate Ship",
                 "groupTitleZhCN": "Zephyr 海盗船",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59689,9 +62647,16 @@
                     "poolEventId": "pirate_scum_bilge_2"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -59705,7 +62670,7 @@
                 "groupTitle": "Pirate Ship",
                 "groupTitleZhCN": "Zephyr 海盗船",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59716,9 +62681,16 @@
                     "poolEventId": "pirate_scum_bilge_3"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -59732,7 +62704,7 @@
                 "groupTitle": "Pirate Ship",
                 "groupTitleZhCN": "Zephyr 海盗船",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59743,9 +62715,16 @@
                     "poolEventId": "pirate_scum_bilge_4"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -59759,7 +62738,7 @@
                 "groupTitle": "Pirate Ship",
                 "groupTitleZhCN": "Zephyr 海盗船",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59770,9 +62749,16 @@
                     "poolEventId": "pirate_scum_cabin_1"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -59786,7 +62772,7 @@
                 "groupTitle": "Pirate Ship",
                 "groupTitleZhCN": "Zephyr 海盗船",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59797,9 +62783,16 @@
                     "poolEventId": "pirate_scum_cabin_2"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -59813,7 +62806,7 @@
                 "groupTitle": "Pirate Ship",
                 "groupTitleZhCN": "Zephyr 海盗船",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59824,9 +62817,16 @@
                     "poolEventId": "pirate_scum_cabin_3"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -59840,7 +62840,7 @@
                 "groupTitle": "Pirate Ship",
                 "groupTitleZhCN": "Zephyr 海盗船",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59851,9 +62851,16 @@
                     "poolEventId": "pirate_scum_cabin_4"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -59867,7 +62874,7 @@
                 "groupTitle": "Pirate Ship",
                 "groupTitleZhCN": "Zephyr 海盗船",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59878,9 +62885,16 @@
                     "poolEventId": "pirate_scum_deck_1"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -59894,7 +62908,7 @@
                 "groupTitle": "Pirate Ship",
                 "groupTitleZhCN": "Zephyr 海盗船",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59905,9 +62919,16 @@
                     "poolEventId": "pirate_scum_deck_2"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -59921,7 +62942,7 @@
                 "groupTitle": "Pirate Ship",
                 "groupTitleZhCN": "Zephyr 海盗船",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59932,9 +62953,16 @@
                     "poolEventId": "pirate_scum_deck_3"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -59948,7 +62976,7 @@
                 "groupTitle": "Pirate Ship",
                 "groupTitleZhCN": "Zephyr 海盗船",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59959,9 +62987,16 @@
                     "poolEventId": "pirate_scum_deck_4"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -59975,7 +63010,7 @@
                 "groupTitle": "Pirate Ship",
                 "groupTitleZhCN": "Zephyr 海盗船",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -59986,9 +63021,16 @@
                     "poolEventId": "pirate_rope_day_1"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -60002,7 +63044,7 @@
                 "groupTitle": "Pirate Ship",
                 "groupTitleZhCN": "Zephyr 海盗船",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -60013,9 +63055,16 @@
                     "poolEventId": "pirate_rope_day_2"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -60029,7 +63078,7 @@
                 "groupTitle": "Pirate Ship",
                 "groupTitleZhCN": "Zephyr 海盗船",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -60040,9 +63089,16 @@
                     "poolEventId": "pirate_rope_day_3"
                 },
                 "setup": {
-                    "location": "pirate_ship"
+                    "location": "pirate_ship",
+                    "flags": {
+                        "pirates": {
+                            "active": true
+                        },
+                        "pirate_status": 50,
+                        "pirate_rank": 1
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -60058,7 +63114,7 @@
                 "tags": [
                     "prison"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -60068,11 +63124,24 @@
                 },
                 "setup": {
                     "location": "town",
-                    "npcs": [
-                        "Bailey"
-                    ]
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "prison": {
+                            "schedule": "free",
+                            "guards": 50,
+                            "inmates": 50,
+                            "active": true,
+                            "teeth": 5,
+                            "kylar": 0,
+                            "wren": 0
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Police Prison Intro",
                 "sourceFile": "overworld-town/loc-prison/intro.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -60082,7 +63151,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:pregnancy-birth-prison",
                 "title": "Pregnancy Birth Prison",
-                "titleZhCN": "Pregnancy Birth Prison",
+                "titleZhCN": "监狱囚禁分娩（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "captivity:prison",
                 "groupTitle": "Prison",
@@ -60091,7 +63160,7 @@
                     "prison",
                     "贞操带"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -60103,9 +63172,14 @@
                     "location": "prison",
                     "chastity": {
                         "required": false
+                    },
+                    "flags": {
+                        "pregnancyStats": {
+                            "humanToysUnlocked": true
+                        }
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Pregnancy Birth Prison",
                 "sourceFile": "overworld-town/loc-prison/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -60125,7 +63199,7 @@
                     "wren",
                     "persistent-npc"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -60142,9 +63216,20 @@
                         "relaxed_guard",
                         "scarred_inmate",
                         "veteran_guard"
-                    ]
+                    ],
+                    "flags": {
+                        "prison": {
+                            "schedule": "free",
+                            "guards": 50,
+                            "inmates": 50,
+                            "active": true,
+                            "teeth": 5,
+                            "kylar": 0,
+                            "wren": 0
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Prison Beach Wren",
                 "sourceFile": "overworld-town/loc-prison/beach.twee",
                 "legacyEventIds": [
@@ -60169,7 +63254,7 @@
                     "tattooed_inmate",
                     "persistent-npc"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -60183,9 +63268,20 @@
                         "methodical_guard",
                         "scarred_inmate",
                         "tattooed_inmate"
-                    ]
+                    ],
+                    "flags": {
+                        "prison": {
+                            "schedule": "free",
+                            "guards": 50,
+                            "inmates": 50,
+                            "active": true,
+                            "teeth": 5,
+                            "kylar": 0,
+                            "wren": 0
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Prison Canteen",
                 "sourceFile": "overworld-town/loc-prison/canteen.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -60203,7 +63299,7 @@
                 "tags": [
                     "prison"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -60213,9 +63309,20 @@
                     "entryPassage": "Prison Beach Escape 2"
                 },
                 "setup": {
-                    "location": "prison"
+                    "location": "prison",
+                    "flags": {
+                        "prison": {
+                            "schedule": "free",
+                            "guards": 50,
+                            "inmates": 50,
+                            "active": true,
+                            "teeth": 5,
+                            "kylar": 0,
+                            "wren": 0
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Prison Beach Escape 2",
                 "storyStart": "Prison Escape",
                 "sourceFile": "overworld-town/loc-prison/beach.twee",
@@ -60241,7 +63348,7 @@
                     "veteran_guard",
                     "persistent-npc"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -60255,9 +63362,20 @@
                         "anxious_guard",
                         "relaxed_guard",
                         "veteran_guard"
-                    ]
+                    ],
+                    "flags": {
+                        "prison": {
+                            "schedule": "free",
+                            "guards": 50,
+                            "inmates": 50,
+                            "active": true,
+                            "teeth": 5,
+                            "kylar": 0,
+                            "wren": 0
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Prison Intro",
                 "sourceFile": "overworld-town/loc-prison/intro.twee",
                 "legacyEventIds": [
@@ -60279,7 +63397,7 @@
                     "prison",
                     "npc-crossover"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -60290,9 +63408,22 @@
                 },
                 "setup": {
                     "location": "prison",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "prison": {
+                            "schedule": "free",
+                            "guards": 50,
+                            "inmates": 50,
+                            "active": true,
+                            "teeth": 5,
+                            "kylar": 0,
+                            "wren": 0
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Prison Block",
@@ -60316,7 +63447,7 @@
                 "tags": [
                     "prison"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -60325,9 +63456,20 @@
                     "passage": "Prison Pimp Start"
                 },
                 "setup": {
-                    "location": "prison"
+                    "location": "prison",
+                    "flags": {
+                        "prison": {
+                            "schedule": "free",
+                            "guards": 50,
+                            "inmates": 50,
+                            "active": true,
+                            "teeth": 5,
+                            "kylar": 0,
+                            "wren": 0
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Prison Pimp Start",
                 "sourceFile": "overworld-town/loc-prison/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -60345,7 +63487,7 @@
                 "tags": [
                     "prison"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -60354,9 +63496,20 @@
                     "passage": "Prison Revolt"
                 },
                 "setup": {
-                    "location": "prison"
+                    "location": "prison",
+                    "flags": {
+                        "prison": {
+                            "schedule": "free",
+                            "guards": 50,
+                            "inmates": 50,
+                            "active": true,
+                            "teeth": 5,
+                            "kylar": 0,
+                            "wren": 0
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Prison Revolt",
                 "sourceFile": "overworld-town/loc-prison/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -60375,7 +63528,7 @@
                     "prison",
                     "npc-crossover"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -60385,7 +63538,18 @@
                     "entryPassage": "Prison Yard"
                 },
                 "setup": {
-                    "location": "prison"
+                    "location": "prison",
+                    "flags": {
+                        "prison": {
+                            "schedule": "free",
+                            "guards": 50,
+                            "inmates": 50,
+                            "active": true,
+                            "teeth": 5,
+                            "kylar": 0,
+                            "wren": 0
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Prison Yard",
@@ -60742,7 +63906,7 @@
                     "underground",
                     "npc-crossover"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -60753,10 +63917,19 @@
                 },
                 "setup": {
                     "location": "underground",
-                    "npcs": [
-                        "Avery",
-                        "Whitney"
-                    ]
+                    "npcs": {
+                        "Avery": {
+                            "init": 1
+                        },
+                        "Whitney": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "undergroundbrothel": {
+                            "active": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Underground Cell",
@@ -60780,7 +63953,7 @@
                 "tags": [
                     "underground"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -60790,9 +63963,14 @@
                     "entryPassage": "Underground Cell Dig"
                 },
                 "setup": {
-                    "location": "underground"
+                    "location": "underground",
+                    "flags": {
+                        "undergroundbrothel": {
+                            "active": true
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Underground Cell Dig",
                 "storyStart": "Underground Cell",
                 "sourceFile": "overworld-underground/loc-underground/main.twee",
@@ -60815,7 +63993,7 @@
                     "underground",
                     "npc-crossover"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -60826,9 +64004,16 @@
                 },
                 "setup": {
                     "location": "underground",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "undergroundbrothel": {
+                            "active": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Widgets Underground",
@@ -60852,7 +64037,7 @@
                 "tags": [
                     "underground"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -60863,11 +64048,18 @@
                 },
                 "setup": {
                     "location": "underground",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "undergroundbrothel": {
+                            "active": true
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Underground Cell Dig",
                 "storyStart": "Underground Escape",
                 "sourceFile": "overworld-underground/loc-underground/main.twee",
@@ -60889,7 +64081,7 @@
                 "tags": [
                     "underground"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -60898,9 +64090,14 @@
                     "passage": "Underground Film Intro"
                 },
                 "setup": {
-                    "location": "underground"
+                    "location": "underground",
+                    "flags": {
+                        "undergroundbrothel": {
+                            "active": true
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Underground Film Intro",
                 "sourceFile": "overworld-underground/loc-underground/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -60919,7 +64116,7 @@
                     "underground",
                     "captivity"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -60929,11 +64126,18 @@
                 },
                 "setup": {
                     "location": "underground",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "undergroundbrothel": {
+                            "active": true
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Underground Intro",
                 "sourceFile": "overworld-underground/loc-underground/main.twee",
                 "legacyEventIds": [
@@ -60954,7 +64158,7 @@
                 "tags": [
                     "underground"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -60964,9 +64168,14 @@
                     "entryPassage": "Underground Cell"
                 },
                 "setup": {
-                    "location": "underground"
+                    "location": "underground",
+                    "flags": {
+                        "undergroundbrothel": {
+                            "active": true
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Underground Cell",
                 "storyStart": "Underground Robin Dice Intro",
                 "sourceFile": "overworld-underground/loc-underground/robin.twee",
@@ -60989,7 +64198,7 @@
                     "underground",
                     "npc-crossover"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -61000,9 +64209,16 @@
                 },
                 "setup": {
                     "location": "home",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "undergroundbrothel": {
+                            "active": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Underground Cell Sneak",
@@ -61026,7 +64242,7 @@
                 "tags": [
                     "underground"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -61036,11 +64252,18 @@
                 },
                 "setup": {
                     "location": "beach",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "undergroundbrothel": {
+                            "active": true
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Underground Robin Escape Shore",
                 "sourceFile": "overworld-underground/loc-underground/robin.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -61058,7 +64281,7 @@
                 "tags": [
                     "underground"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -61068,9 +64291,14 @@
                     "entryPassage": "Widgets Underground Robin"
                 },
                 "setup": {
-                    "location": "forest"
+                    "location": "forest",
+                    "flags": {
+                        "undergroundbrothel": {
+                            "active": true
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Underground Robin",
                 "storyStart": "Underground Robin Escape Stalk",
                 "sourceFile": "overworld-underground/loc-underground/robin.twee",
@@ -61092,7 +64320,7 @@
                 "tags": [
                     "underground"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -61102,11 +64330,18 @@
                 },
                 "setup": {
                     "location": "beach",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "undergroundbrothel": {
+                            "active": true
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Underground Robin Escape Stay",
                 "sourceFile": "overworld-underground/loc-underground/robin.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -61125,7 +64360,7 @@
                     "underground",
                     "npc-crossover"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -61135,7 +64370,12 @@
                     "entryPassage": "Underground Lake"
                 },
                 "setup": {
-                    "location": "sea"
+                    "location": "sea",
+                    "flags": {
+                        "undergroundbrothel": {
+                            "active": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Underground Lake",
@@ -61159,7 +64399,7 @@
                 "tags": [
                     "underground"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -61169,9 +64409,14 @@
                     "entryPassage": "Underground Cell"
                 },
                 "setup": {
-                    "location": "forest"
+                    "location": "forest",
+                    "flags": {
+                        "undergroundbrothel": {
+                            "active": true
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Underground Cell",
                 "storyStart": "Underground Robin Hunt Intro",
                 "sourceFile": "overworld-underground/loc-underground/robin.twee",
@@ -61193,7 +64438,7 @@
                 "tags": [
                     "underground"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -61204,11 +64449,18 @@
                 },
                 "setup": {
                     "location": "underground",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "undergroundbrothel": {
+                            "active": true
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Underground Cell",
                 "storyStart": "Underground Robin Kiss Intro",
                 "sourceFile": "overworld-underground/loc-underground/robin.twee",
@@ -61230,7 +64482,7 @@
                 "tags": [
                     "underground"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -61241,11 +64493,18 @@
                 },
                 "setup": {
                     "location": "underground",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "undergroundbrothel": {
+                            "active": true
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Underground Cell",
                 "storyStart": "Underground Robin Machine Intro",
                 "sourceFile": "overworld-underground/loc-underground/robin.twee",
@@ -61267,7 +64526,7 @@
                 "tags": [
                     "underground"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -61277,9 +64536,14 @@
                     "entryPassage": "Underground Cell"
                 },
                 "setup": {
-                    "location": "underground"
+                    "location": "underground",
+                    "flags": {
+                        "undergroundbrothel": {
+                            "active": true
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Underground Cell",
                 "storyStart": "Underground Robin Stage Intro",
                 "sourceFile": "overworld-underground/loc-underground/robin.twee",
@@ -61302,7 +64566,7 @@
                     "underground",
                     "tentacle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -61313,11 +64577,18 @@
                 },
                 "setup": {
                     "location": "underground",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "undergroundbrothel": {
+                            "active": true
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Underground Cell",
                 "storyStart": "Underground Robin Tentacles Intro",
                 "sourceFile": "overworld-underground/loc-underground/robin.twee",
@@ -61339,7 +64610,7 @@
                 "tags": [
                     "underground"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -61348,9 +64619,14 @@
                     "passage": "Underground Stage Intro"
                 },
                 "setup": {
-                    "location": "underground"
+                    "location": "underground",
+                    "flags": {
+                        "undergroundbrothel": {
+                            "active": true
+                        }
+                    }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Underground Stage Intro",
                 "sourceFile": "overworld-underground/loc-underground/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -61360,7 +64636,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-a",
                 "title": "Hopeless Cycle Ending A",
-                "titleZhCN": "绝望循环结局：A",
+                "titleZhCN": "无尽轮回结局 A（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -61369,7 +64645,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -61378,7 +64654,52 @@
                     "passage": "Hopeless Cycle Ending A"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 80,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "A",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending A",
@@ -61393,7 +64714,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-a-2",
                 "title": "Hopeless Cycle Ending A 2",
-                "titleZhCN": "绝望循环结局：A 2",
+                "titleZhCN": "无尽轮回结局 A 2（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -61402,7 +64723,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -61411,7 +64732,52 @@
                     "passage": "Hopeless Cycle Ending A 2"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 80,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "A",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending A 2",
@@ -61423,7 +64789,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-a-3",
                 "title": "Hopeless Cycle Ending A 3",
-                "titleZhCN": "绝望循环结局：A 3",
+                "titleZhCN": "无尽轮回结局 A 3（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -61432,7 +64798,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -61441,7 +64807,52 @@
                     "passage": "Hopeless Cycle Ending A 3"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 80,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "A",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending A 3",
@@ -61453,7 +64864,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-a-4",
                 "title": "Hopeless Cycle Ending A 4",
-                "titleZhCN": "绝望循环结局：A 4",
+                "titleZhCN": "无尽轮回结局 A 4（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -61462,7 +64873,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -61471,7 +64882,52 @@
                     "passage": "Hopeless Cycle Ending A 4"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 80,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "A",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending A 4",
@@ -61483,7 +64939,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-a-5",
                 "title": "Hopeless Cycle Ending A 5",
-                "titleZhCN": "绝望循环结局：A 5",
+                "titleZhCN": "无尽轮回结局 A 5（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -61492,7 +64948,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -61501,7 +64957,52 @@
                     "passage": "Hopeless Cycle Ending A 5"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 80,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "A",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending A 5",
@@ -61513,7 +65014,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-a-6",
                 "title": "Hopeless Cycle Ending A 6",
-                "titleZhCN": "绝望循环结局：A 6",
+                "titleZhCN": "无尽轮回结局 A 6（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -61522,7 +65023,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -61531,7 +65032,52 @@
                     "passage": "Hopeless Cycle Ending A 6"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 80,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "A",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending A 6",
@@ -61543,7 +65089,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-b",
                 "title": "Hopeless Cycle Ending B",
-                "titleZhCN": "绝望循环结局：B",
+                "titleZhCN": "无尽轮回结局 B（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -61552,7 +65098,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -61561,7 +65107,52 @@
                     "passage": "Hopeless Cycle Ending B"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 20,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "B",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending B",
@@ -61576,7 +65167,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-b-2",
                 "title": "Hopeless Cycle Ending B 2",
-                "titleZhCN": "绝望循环结局：B 2",
+                "titleZhCN": "无尽轮回结局 B 2（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -61585,7 +65176,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -61594,7 +65185,52 @@
                     "passage": "Hopeless Cycle Ending B 2"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 20,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "B",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending B 2",
@@ -61606,7 +65242,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-b-3",
                 "title": "Hopeless Cycle Ending B 3",
-                "titleZhCN": "绝望循环结局：B 3",
+                "titleZhCN": "无尽轮回结局 B 3（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -61615,7 +65251,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -61624,7 +65260,52 @@
                     "passage": "Hopeless Cycle Ending B 3"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 20,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "B",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending B 3",
@@ -61636,7 +65317,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-b-4",
                 "title": "Hopeless Cycle Ending B 4",
-                "titleZhCN": "绝望循环结局：B 4",
+                "titleZhCN": "无尽轮回结局 B 4（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -61645,7 +65326,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -61654,7 +65335,52 @@
                     "passage": "Hopeless Cycle Ending B 4"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 20,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "B",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending B 4",
@@ -61666,7 +65392,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-b-5",
                 "title": "Hopeless Cycle Ending B 5",
-                "titleZhCN": "绝望循环结局：B 5",
+                "titleZhCN": "无尽轮回结局 B 5（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -61675,7 +65401,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -61684,7 +65410,52 @@
                     "passage": "Hopeless Cycle Ending B 5"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 20,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "B",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending B 5",
@@ -61696,7 +65467,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-b-forest",
                 "title": "Hopeless Cycle Ending B Forest",
-                "titleZhCN": "绝望循环结局：B Forest",
+                "titleZhCN": "无尽轮回结局 B Forest（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -61705,7 +65476,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -61714,7 +65485,52 @@
                     "passage": "Hopeless Cycle Ending B Forest"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 20,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "B",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending B Forest",
@@ -61726,7 +65542,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-c",
                 "title": "Hopeless Cycle Ending C",
-                "titleZhCN": "绝望循环结局：C",
+                "titleZhCN": "无尽轮回结局 C（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -61735,7 +65551,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -61744,7 +65560,52 @@
                     "passage": "Hopeless Cycle Ending C"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 20,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "C",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending C",
@@ -61759,7 +65620,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-c-2",
                 "title": "Hopeless Cycle Ending C 2",
-                "titleZhCN": "绝望循环结局：C 2",
+                "titleZhCN": "无尽轮回结局 C 2（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -61768,7 +65629,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -61777,7 +65638,52 @@
                     "passage": "Hopeless Cycle Ending C 2"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 20,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "C",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending C 2",
@@ -61789,7 +65695,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-c-3",
                 "title": "Hopeless Cycle Ending C 3",
-                "titleZhCN": "绝望循环结局：C 3",
+                "titleZhCN": "无尽轮回结局 C 3（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -61798,7 +65704,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -61807,7 +65713,52 @@
                     "passage": "Hopeless Cycle Ending C 3"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 20,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "C",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending C 3",
@@ -61819,7 +65770,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-d",
                 "title": "Hopeless Cycle Ending D",
-                "titleZhCN": "绝望循环结局：D",
+                "titleZhCN": "无尽轮回结局 D（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -61828,7 +65779,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -61837,7 +65788,52 @@
                     "passage": "Hopeless Cycle Ending D"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 20,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "D",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending D",
@@ -61852,7 +65848,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-d-2",
                 "title": "Hopeless Cycle Ending D 2",
-                "titleZhCN": "绝望循环结局：D 2",
+                "titleZhCN": "无尽轮回结局 D 2（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -61861,7 +65857,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -61870,7 +65866,52 @@
                     "passage": "Hopeless Cycle Ending D 2"
                 },
                 "setup": {
-                    "location": "lake"
+                    "location": "lake",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 20,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "D",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending D 2",
@@ -61882,7 +65923,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-e",
                 "title": "Hopeless Cycle Ending E",
-                "titleZhCN": "绝望循环结局：E",
+                "titleZhCN": "无尽轮回结局 E（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -61892,7 +65933,7 @@
                     "hopeless-cycle",
                     "贞操带"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -61904,6 +65945,51 @@
                     "location": "old_temple",
                     "chastity": {
                         "required": false
+                    },
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 20,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "E",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
                     }
                 },
                 "allowCommit": false,
@@ -61919,7 +66005,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-e-2",
                 "title": "Hopeless Cycle Ending E 2",
-                "titleZhCN": "绝望循环结局：E 2",
+                "titleZhCN": "无尽轮回结局 E 2（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -61928,7 +66014,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -61937,7 +66023,52 @@
                     "passage": "Hopeless Cycle Ending E 2"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 20,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "E",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending E 2",
@@ -61949,7 +66080,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-f",
                 "title": "Hopeless Cycle Ending F",
-                "titleZhCN": "绝望循环结局：F",
+                "titleZhCN": "无尽轮回结局 F（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -61958,7 +66089,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -61967,7 +66098,52 @@
                     "passage": "Hopeless Cycle Ending F"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 20,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "F",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending F",
@@ -61982,7 +66158,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-s",
                 "title": "Hopeless Cycle Ending S",
-                "titleZhCN": "绝望循环结局：S",
+                "titleZhCN": "无尽轮回结局 S（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -61991,7 +66167,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -62000,7 +66176,52 @@
                     "passage": "Hopeless Cycle Ending S"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 80,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "S",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending S",
@@ -62015,7 +66236,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-s-2",
                 "title": "Hopeless Cycle Ending S 2",
-                "titleZhCN": "绝望循环结局：S 2",
+                "titleZhCN": "无尽轮回结局 S 2（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -62024,7 +66245,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -62033,7 +66254,52 @@
                     "passage": "Hopeless Cycle Ending S 2"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 80,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "S",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending S 2",
@@ -62045,7 +66311,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-s-3",
                 "title": "Hopeless Cycle Ending S 3",
-                "titleZhCN": "绝望循环结局：S 3",
+                "titleZhCN": "无尽轮回结局 S 3（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -62054,7 +66320,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -62063,7 +66329,52 @@
                     "passage": "Hopeless Cycle Ending S 3"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 80,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "S",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending S 3",
@@ -62075,7 +66386,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-s-4",
                 "title": "Hopeless Cycle Ending S 4",
-                "titleZhCN": "绝望循环结局：S 4",
+                "titleZhCN": "无尽轮回结局 S 4（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -62084,7 +66395,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -62093,7 +66404,52 @@
                     "passage": "Hopeless Cycle Ending S 4"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 80,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "S",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending S 4",
@@ -62105,7 +66461,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-s-5",
                 "title": "Hopeless Cycle Ending S 5",
-                "titleZhCN": "绝望循环结局：S 5",
+                "titleZhCN": "无尽轮回结局 S 5（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -62114,7 +66470,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -62123,7 +66479,52 @@
                     "passage": "Hopeless Cycle Ending S 5"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 80,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "S",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending S 5",
@@ -62135,7 +66536,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-s-6",
                 "title": "Hopeless Cycle Ending S 6",
-                "titleZhCN": "绝望循环结局：S 6",
+                "titleZhCN": "无尽轮回结局 S 6（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -62144,7 +66545,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -62153,7 +66554,52 @@
                     "passage": "Hopeless Cycle Ending S 6"
                 },
                 "setup": {
-                    "location": "museum"
+                    "location": "museum",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 80,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "S",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending S 6",
@@ -62165,7 +66611,7 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:ending:hopeless-cycle-ending-s-7",
                 "title": "Hopeless Cycle Ending S 7",
-                "titleZhCN": "绝望循环结局：S 7",
+                "titleZhCN": "无尽轮回结局 S 7（L2）",
                 "interactionForm": "captivity-ending",
                 "groupId": "ending:hopeless-cycle",
                 "groupTitle": "Hopeless Cycle Endings",
@@ -62174,7 +66620,7 @@
                     "ending",
                     "hopeless-cycle"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -62183,7 +66629,52 @@
                     "passage": "Hopeless Cycle Ending S 7"
                 },
                 "setup": {
-                    "location": "lake"
+                    "location": "lake",
+                    "flags": {
+                        "prisoner": {
+                            "name": "Fayne",
+                            "love": 80,
+                            "health": 8,
+                            "cleanBody": 2,
+                            "cleanBandages": 1,
+                            "bandagesOn": true,
+                            "state": "lucid"
+                        },
+                        "prisonerEvents": [
+                            "talkHairBlooms"
+                        ],
+                        "hc": {
+                            "intro": false,
+                            "hour": 10,
+                            "day": 10,
+                            "daysPassed": 7,
+                            "daily": {},
+                            "suspicion": 0,
+                            "ending": "S",
+                            "trueEndAvailable": true
+                        },
+                        "hcEndings": [
+                            "F",
+                            "E",
+                            "D",
+                            "C",
+                            "B",
+                            "A"
+                        ],
+                        "hcChallenge": {
+                            "prisonerClean": false,
+                            "faithBanish": false,
+                            "faithBurden": false,
+                            "waterEarly": false
+                        },
+                        "hcChallengesCompleted": {},
+                        "museumAntiques": {
+                            "antiques": {}
+                        },
+                        "frozenValues": {
+                            "hcSandbox": true
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "storyStart": "Hopeless Cycle Ending S 7",
