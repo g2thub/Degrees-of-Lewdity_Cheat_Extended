@@ -723,11 +723,26 @@ test('Slice 5: delegates v2 recipes to CEStoryRecipeRunner with per-entry mode t
 
   // Legacy specialized & direct-entry fallback when CEStoryRecipeRunner is absent
   let legacyB1Calls = 0;
+  const b1Def = tab.EVENT_DEFINITIONS.find(e => e.eventId === 'dol-0.5.10.12:dance-studio:dancing-lesson');
+  const directV1 = {
+    eventId: 'dol-0.5.10.12:test:legacy-direct-entry',
+    title: 'Legacy Direct Entry',
+    titleZhCN: '旧版直达入口',
+    gameVersion: '0.5.10.12',
+    entryPassage: 'Dance Studio',
+    storyStart: 'Legacy Direct Start',
+    riskLevel: 'R0',
+    adaptationStatus: 'verified',
+    adapterKey: 'CEStoryDirectEntry',
+    directEntry: true,
+    requirements: [],
+  };
   const legacyRoot = {
     StartConfig: { version: '0.5.10.12' },
     Story: { has: title => passages.has(title) },
     Engine: { play: title => { played.push(title); return true; } },
     setup: {
+      CEStoryCatalog: { EVENTS: [b1Def, directV1] },
       CEStoryDirectEntry: directEntry,
       CEStoryB1DancingLesson: {
         inspect: () => ({ ok: true, diagnostics: [], writes: [] }),
@@ -742,7 +757,6 @@ test('Slice 5: delegates v2 recipes to CEStoryRecipeRunner with per-entry mode t
   assert.equal(b1Res.source, 'legacy-b1');
   assert.equal(legacyB1Calls, 1);
 
-  const directV1 = tab.EVENT_DEFINITIONS.find(e => e.directEntry && e.adapterKey === 'CEStoryDirectEntry' && e.riskLevel === 'R0');
   passages.add(directV1.storyStart);
   const directRes = legacyFacade.launch(directV1.eventId);
   assert.equal(directRes.ok, true);

@@ -20,13 +20,14 @@ class ReleaseRegressionTest(unittest.TestCase):
             ["reproducible", "clean-install", "upgrade", "uninstall", "packaged-contract-regression"],
         )
         packaged = report["checks"][-1]
-        self.assertEqual(packaged["enabledEventIds"], release_regression.EXPECTED_MVP_EVENT_IDS)
-        self.assertEqual(set(packaged["verifiedEventIds"]), set(release_regression.EXPECTED_MVP_EVENT_IDS))
-        self.assertFalse(packaged["bulkContractsEnabled"])
+        self.assertGreaterEqual(packaged["catalogEvents"], 1000)
+        self.assertLessEqual(packaged["catalogEvents"], 2000)
+        self.assertTrue(set(packaged["requiredLegacyIds"]) <= set(packaged["legacyL2EventIds"]))
         self.assertTrue(packaged["runtimeCatalogMatches"])
         self.assertEqual(packaged["missingFiles"], [])
+        self.assertEqual(packaged["schemaErrors"], [])
 
-    def test_packaged_contract_rejects_missing_or_expanded_mvp_profile(self):
+    def test_packaged_contract_rejects_missing_or_corrupted_release_profile(self):
         with tempfile.TemporaryDirectory() as directory:
             temp = Path(directory)
             artifact = release_regression.build_release(ROOT, temp / "artifact")
@@ -34,25 +35,24 @@ class ReleaseRegressionTest(unittest.TestCase):
 
             missing_profile = temp / "missing-profile.zip"
             without_profile = dict(files)
-            del without_profile[release_regression.MVP_PROFILE_PATH]
+            del without_profile[release_regression.RELEASE_PROFILE_PATH]
             with zipfile.ZipFile(missing_profile, "w") as package:
                 for name, payload in without_profile.items():
                     package.writestr(name, payload)
             missing = release_regression.check_packaged_contract(missing_profile, temp)
             self.assertFalse(missing["passed"])
-            self.assertEqual(missing["missingFiles"], [release_regression.MVP_PROFILE_PATH])
+            self.assertEqual(missing["missingFiles"], [release_regression.RELEASE_PROFILE_PATH])
 
-            expanded_profile = temp / "expanded-profile.zip"
-            profile = json.loads(files[release_regression.MVP_PROFILE_PATH])
-            profile["enabledEventIds"].append("dol-0.5.10.12:test:bulk-row")
-            profile["enabledNodeCount"] += 1
-            altered = {**files, release_regression.MVP_PROFILE_PATH: json.dumps(profile).encode("utf-8")}
-            with zipfile.ZipFile(expanded_profile, "w") as package:
+            corrupted_profile = temp / "corrupted-profile.zip"
+            profile = json.loads(files[release_regression.RELEASE_PROFILE_PATH])
+            profile["legacyL2EventIds"].append("dol-0.5.13.8:missing:fake-l2-adapter")
+            altered = {**files, release_regression.RELEASE_PROFILE_PATH: json.dumps(profile).encode("utf-8")}
+            with zipfile.ZipFile(corrupted_profile, "w") as package:
                 for name, payload in altered.items():
                     package.writestr(name, payload)
-            expanded = release_regression.check_packaged_contract(expanded_profile, temp)
-            self.assertFalse(expanded["passed"])
-            self.assertNotEqual(expanded["enabledEventIds"], release_regression.EXPECTED_MVP_EVENT_IDS)
+            corrupted = release_regression.check_packaged_contract(corrupted_profile, temp)
+            self.assertFalse(corrupted["passed"])
+            self.assertNotEqual(corrupted["requiredLegacyIds"], corrupted["legacyL2EventIds"])
 
     def test_uninstall_keeps_user_file(self):
         with tempfile.TemporaryDirectory() as directory:

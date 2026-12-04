@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "profileId": "story-launcher-0.5.13.8-v2",
+  "profileVersion": "2.0.0",
+  "gameVersion": "0.5.13.8",
+  "ceVersion": "1.22.6",
+  "releaseTarget": "cheat-extended-story-launcher-0.5.13.8",
+  "verificationProfile": "schema-v2-catalog-contract",
+  "legacyL2EventIds": [
+    "dol-0.5.10.12:soup-kitchen:maths-help",
+    "dol-0.5.10.12:school-project:maths",
+    "dol-0.5.10.12:dance-studio:dancing-lesson",
+    "dol-0.5.10.12:dance-studio:heel-lesson",
+    "dol-0.5.10.12:dance-studio:yoga-class",
+    "dol-0.5.10.12:market:stall-rent",
+    "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines",
+    "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines-escape",
+    "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines-intro"
+  ],
+  "mvpFiveEventIds": [
+    "dol-0.5.10.12:dance-studio:dancing-lesson",
+    "dol-0.5.10.12:dance-studio:heel-lesson",
+    "dol-0.5.10.12:dance-studio:yoga-class",
+    "dol-0.5.10.12:soup-kitchen:maths-help",
+    "dol-0.5.10.12:market:stall-rent"
+  ],
+  "requiredInteractionForms": [
+    "named-npc",
+    "random-encounter",
+    "storyline",
+    "occupation-activity",
+    "physiology-supernatural",
+    "time-weather-festival",
+    "captivity-ending"
+  ],
+  "chastityOverride": {
+    "standaloneEvents": 70,
+    "minimumTaggedEvents": 150
+  },
+  "scope": {
+    "minCuratedEvents": 1000,
+    "maxCuratedEvents": 2000,
+    "legacyL2Count": 9,
+    "expectedCatalogEvents": 1946
+  },
+  "recoveryPolicy": "sandbox-default-for-high-risk",
+  "e2ePolicy": "cancelled-by-product-decision"
+}

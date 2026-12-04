@@ -170,9 +170,11 @@ test('validateRecipe and validateCatalog enforce Schema v2 fields, all 4 trigger
   assert.ok(dupResult.errors.some(err => err.includes(passageRecipe.eventId)));
 });
 
-test('normalizeRecipe lifts all 453 v1 story-events.json entries into valid Schema v2 while preserving explicit v2 fields and the 9 legacy L2 adapters', () => {
+test('normalizeRecipe lifts v1 fixtures into Schema v2 and shipped story-events.json preserves valid Schema v2 + 9 legacy L2 adapters', () => {
   const schema = require('../scripts/CE_StoryRecipeSchema.js');
   const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'story-events.json'), 'utf8'));
+  assert.equal(registry.schemaVersion, 2);
+  assert.equal(registry.gameVersion, '0.5.13.8');
 
   const expectedLegacyL2 = new Map([
     ['dol-0.5.10.12:dance-studio:dancing-lesson', 'CEStoryB1DancingLesson'],
@@ -186,22 +188,62 @@ test('normalizeRecipe lifts all 453 v1 story-events.json entries into valid Sche
     ['dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines-escape', 'CEStoryMineAdapter'],
   ]);
 
-  const lifted = registry.events.map(entry => schema.normalizeRecipe(entry));
-  assert.equal(lifted.length, 453);
-  const validation = schema.validateCatalog(lifted);
+  const liftedV1 = [
+    {
+      eventId: 'dol-0.5.10.12:dance-studio:dancing-lesson',
+      seriesId: 'dol-0.5.10.12:dance-studio-courses',
+      seriesTitle: 'Dance Studio courses',
+      seriesTitleZhCN: '舞蹈工作室课程',
+      seriesCategory: 'School, Work and Community Series',
+      title: 'Dancing Lesson',
+      titleZhCN: '舞蹈课',
+      gameVersion: '0.5.10.12',
+      entryPassage: 'Dance Studio',
+      storyStart: 'Dancing Lesson',
+      riskLevel: 'R1',
+      adaptationStatus: 'verified',
+      adapterKey: 'CEStoryB1DancingLesson',
+      directEntry: false,
+      requirements: [],
+    },
+    {
+      eventId: 'dol-0.5.10.12:street:direct-sample',
+      seriesId: 'dol-0.5.10.12:street-series',
+      seriesTitle: 'Street Events',
+      seriesTitleZhCN: '街道事件',
+      seriesCategory: 'Location and Street Series',
+      title: 'Street Direct Sample',
+      titleZhCN: '街头示例',
+      gameVersion: '0.5.10.12',
+      entryPassage: 'Domus Street',
+      storyStart: 'Domus Street Event',
+      riskLevel: 'R0',
+      adaptationStatus: 'candidate',
+      adapterKey: 'CEStoryDirectEntry',
+      directEntry: true,
+      requirements: [],
+    },
+  ].map(entry => schema.normalizeRecipe(entry));
+
+  assert.equal(schema.validateCatalog(liftedV1).valid, true);
+  assert.equal(liftedV1[0].playabilityTier, 'L2');
+  assert.equal(liftedV1[0].trigger.kind, 'chain');
+  assert.equal(liftedV1[0].trigger.adapterKey, 'CEStoryB1DancingLesson');
+  assert.equal(liftedV1[1].playabilityTier, 'L1');
+  assert.equal(liftedV1[1].trigger.kind, 'passage');
+
+  const normalizedShipped = registry.events.map(entry => schema.normalizeRecipe(entry));
+  const validation = schema.validateCatalog(normalizedShipped);
   assert.equal(validation.valid, true, JSON.stringify(validation.errors.slice(0, 10)));
 
-  const l2Items = lifted.filter(item => item.playabilityTier === 'L2');
+  const l2Items = normalizedShipped.filter(item => item.playabilityTier === 'L2');
   assert.equal(l2Items.length, 9);
   for (const item of l2Items) {
     assert.equal(item.adapterKey, expectedLegacyL2.get(item.eventId));
     assert.equal(item.trigger.kind, 'chain');
     assert.equal(item.trigger.adapterKey, item.adapterKey);
   }
-
-  const l1Items = lifted.filter(item => item.playabilityTier === 'L1');
-  assert.equal(l1Items.length, 444);
-  assert.equal(l1Items.every(item => item.trigger.kind === 'passage'), true);
+  assert.equal(normalizedShipped.every(item => item.schemaVersion === 2), true);
 
   // Explicit v2 fields must be preserved cleanly without mutating the input.
   const explicit = {

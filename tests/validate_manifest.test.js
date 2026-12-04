@@ -59,11 +59,15 @@ function tweePassageNames(file) {
 }
 
 function validateStoryRegistry(registry) {
-  // JSON registry contract: { events: [{ eventId, title, gameVersion,
-  // entryPassage, requirements: [], riskLevel }] }. trigger is implemented in
-  // the adapter module and is therefore intentionally not serialized here.
   const events = Array.isArray(registry) ? registry : registry && registry.events;
   assert.ok(Array.isArray(events), 'story registry must be an array or {events: []}');
+  if (!Array.isArray(registry) && registry && registry.schemaVersion === 2) {
+    const recipeSchema = require('../scripts/CE_StoryRecipeSchema.js');
+    const result = recipeSchema.validateCatalog(events);
+    assert.equal(result.valid, true, `schema v2 validation failed: ${result.errors.slice(0, 5).join('; ')}`);
+    assert.equal(typeof registry.gameVersion, 'string', 'schema v2 registry requires gameVersion');
+    return;
+  }
   const ids = new Set();
   for (const event of events) {
     assert.ok(event && typeof event === 'object' && !Array.isArray(event),

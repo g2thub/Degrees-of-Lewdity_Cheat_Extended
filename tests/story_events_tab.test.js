@@ -67,12 +67,21 @@ test('story registry is valid release data declared by the manifest', () => {
   assert.equal(boot.scriptFileList.includes('scripts/CE_StoryEventsTab.js'), true);
   assert.equal(boot.scriptFileList.includes('scripts/CE_StoryCatalog.js'), true);
   assert.equal(boot.additionFile.includes('story-events.json'), true);
-  assert.equal(registry.schemaVersion, 1);
+  assert.equal(registry.schemaVersion, 2);
+  assert.equal(registry.gameVersion, '0.5.13.8');
   assert.equal(catalog.SCHEMA_VERSION, registry.schemaVersion);
   assert.deepEqual(registry.events, tab.EVENT_DEFINITIONS);
   assert.deepEqual(registry.events, catalog.EVENTS);
+  const schema = require('../scripts/CE_StoryRecipeSchema.js');
+  const validated = schema.validateCatalog(registry.events);
+  assert.equal(validated.valid, true, JSON.stringify(validated.errors.slice(0, 5)));
   const expectedCounts = {
     total: registry.events.length,
+    L1: registry.events.filter(e => e.playabilityTier === 'L1').length,
+    L2: registry.events.filter(e => e.playabilityTier === 'L2').length,
+    sandbox: registry.events.filter(e => e.defaultMode === 'sandbox').length,
+    live: registry.events.filter(e => e.defaultMode === 'live').length,
+    chastity: registry.events.filter(e => Array.isArray(e.tags) && (e.tags.includes('chastity') || e.tags.includes('贞操带'))).length,
     candidate: 0,
     cataloged: 0,
     'condition-planned': 0,
@@ -80,8 +89,13 @@ test('story registry is valid release data declared by the manifest', () => {
     'source-adapted': 0,
     verified: 0,
   };
-  for (const event of registry.events) expectedCounts[event.adaptationStatus] += 1;
+  for (const event of registry.events) {
+    if (Object.prototype.hasOwnProperty.call(expectedCounts, event.adaptationStatus)) {
+      expectedCounts[event.adaptationStatus] += 1;
+    }
+  }
   assert.deepEqual(catalog.counts(), expectedCounts);
+  assert.equal(catalog.tierCounts().L2, 9);
   assert.equal(new Set(registry.events.map(event => event.eventId)).size, registry.events.length);
   assert.equal(registry.events.some(event => event.eventId === d1.EVENT_ID
     && event.adapterKey === 'CEStoryD1HeelLesson'), true);
@@ -90,20 +104,20 @@ test('story registry is valid release data declared by the manifest', () => {
   assert.equal(registry.events.some(event => event.eventId === c1.EVENT_ID
     && event.adapterKey === 'CEStoryC1SoupKitchenMaths'), true);
   for (const event of registry.events) {
-    for (const field of ['eventId', 'seriesId', 'seriesTitle', 'title', 'gameVersion', 'entryPassage', 'storyStart',
-      'riskLevel', 'adaptationStatus', 'adapterKey']) {
+    for (const field of ['eventId', 'title', 'gameVersion', 'riskLevel', 'interactionForm', 'groupId', 'playabilityTier', 'defaultMode']) {
       assert.equal(typeof event[field], 'string', `${event.eventId} requires ${field}`);
       assert.notEqual(event[field].trim(), '', `${event.eventId} has empty ${field}`);
     }
-    assert.equal(Array.isArray(event.requirements), true);
+    assert.equal(event.schemaVersion, 2, `${event.eventId} requires schemaVersion=2`);
+    assert.equal(typeof event.trigger?.kind, 'string', `${event.eventId} requires trigger.kind`);
   }
 });
 
 const DANCE_GROUP_STATE = {
   interactionForm: 'occupation-activity',
-  expandedGroups: ['dol-0.5.10.12:dance-studio-courses'],
+  expandedGroups: ['occupation:dance-studio'],
 };
-const DANCE_GROUP_COUNT = tab.EVENT_DEFINITIONS.filter(event => event.seriesId === 'dol-0.5.10.12:dance-studio-courses').length;
+const DANCE_GROUP_COUNT = tab.EVENT_DEFINITIONS.filter(event => event.groupId === 'occupation:dance-studio').length;
 
 test('render keeps an unmet event visible and shows its blocking diagnostic', () => {
   const target = new FakeElement('main');
@@ -123,7 +137,7 @@ test('render keeps an unmet event visible and shows its blocking diagnostic', ()
   assert.equal(buttons.length, DANCE_GROUP_COUNT);
   assert.equal(buttons.every(button => button.disabled), true);
   assert.match(visibleText, /Dancing Lesson/);
-  assert.match(visibleText, /分组：Dance Studio courses/);
+  assert.match(visibleText, /分组：舞蹈工作室/);
   assert.match(visibleText, /exposure: 当前衣着不满足入口要求，需要可回滚的原生衣柜调整/);
   assert.match(visibleText, /无直接写入（需先解决上述条件）/);
 });
@@ -181,14 +195,27 @@ test('blocked launch leaves state and navigation untouched', () => {
   assert.equal(probes.navigations, 0);
 });
 
+const LEGACY_SOURCE_ADAPTED_V1 = {
+  eventId: 'dol-0.5.10.12:robin:hug-cuddle',
+  seriesId: 'dol-0.5.10.12:robin',
+  seriesTitle: 'Robin',
+  title: 'Robin Hug Cuddle',
+  gameVersion: b1.GAME_VERSION,
+  entryPassage: 'Robin Room',
+  storyStart: 'Robin Hug Cuddle',
+  riskLevel: 'R1',
+  adaptationStatus: 'source-adapted',
+  adapterKey: 'CEStoryC2RobinHugCuddle',
+  requirements: [],
+};
+
 test('source-adapted event remains blocked even when its conditions are satisfied', () => {
   const probes = { navigations: 0 };
   const value = dependencies({ ok: true, diagnostics: [], writes: [] }, probes);
+  value.events = [LEGACY_SOURCE_ADAPTED_V1];
   value.navigate = () => { probes.navigations += 1; };
-  const definition = tab.EVENT_DEFINITIONS.find(event => event.adaptationStatus === 'source-adapted');
-  assert.ok(definition);
 
-  const result = tab.launchEvent(definition.eventId, value);
+  const result = tab.launchEvent(LEGACY_SOURCE_ADAPTED_V1.eventId, value);
   assert.equal(result.ok, false);
   assert.equal(result.reason, 'conditions-unresolved');
   assert.equal(result.inspected.canLaunch, false);
@@ -201,18 +228,17 @@ test('source-adapted event remains blocked even when its conditions are satisfie
 test('opt-in testing launches a source-adapted event and reports event-in-testing', () => {
   const probes = { navigations: 0 };
   const value = dependencies({ ok: true, diagnostics: [], writes: [] }, probes);
+  value.events = [LEGACY_SOURCE_ADAPTED_V1];
   value.allowUnverifiedForTesting = true;
   value.confirmRisk = () => true;
   value.navigate = () => { probes.navigations += 1; };
-  const definition = tab.EVENT_DEFINITIONS.find(event => event.adaptationStatus === 'source-adapted');
-  assert.ok(definition);
 
-  const inspected = tab.inspectEvent(definition, value);
-  assert.equal(definition.adaptationStatus, 'source-adapted');
+  const inspected = tab.inspectEvent(LEGACY_SOURCE_ADAPTED_V1, value);
+  assert.equal(LEGACY_SOURCE_ADAPTED_V1.adaptationStatus, 'source-adapted');
   assert.equal(inspected.canLaunch, true);
   assert.equal(inspected.diagnostics.at(-1).code, 'event-in-testing');
 
-  const result = tab.launchEvent(definition.eventId, value);
+  const result = tab.launchEvent(LEGACY_SOURCE_ADAPTED_V1.eventId, value);
   assert.equal(result.ok, true);
   assert.equal(probes.inspections, 2);
   assert.equal(probes.launches, 1);
@@ -228,7 +254,7 @@ test('forward-compatible host revision keeps the verified Story button enabled',
   assert.equal(tab.render(document, target, value, DANCE_GROUP_STATE), true);
   const card = descendants(target).find(node => node.className.split(/\s+/).includes('CE-story-event')
     && descendants(node).some(child => child.className.split(/\s+/).includes('CE-story-entry-title')
-      && child.textContent === 'Dancing Lesson'));
+      && child.textContent.includes('Dancing Lesson')));
   assert.ok(card);
   const button = descendants(card).find(node => node.className.split(/\s+/).includes('CE-story-launch'));
   assert.equal(button.disabled, false);
@@ -255,7 +281,7 @@ test('unrecognized host versions do not disable the UI', () => {
   assert.equal(tab.render(document, target, value, DANCE_GROUP_STATE), true);
   const card = descendants(target).find(node => node.className.split(/\s+/).includes('CE-story-event')
     && descendants(node).some(child => child.className.split(/\s+/).includes('CE-story-entry-title')
-      && child.textContent === 'Dancing Lesson'));
+      && child.textContent.includes('Dancing Lesson')));
   const button = descendants(card).find(node => node.className.split(/\s+/).includes('CE-story-launch'));
   assert.equal(button.disabled, false);
   assert.match(descendants(target).map(node => node.textContent).join('\n'),

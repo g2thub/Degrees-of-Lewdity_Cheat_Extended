@@ -11,6 +11,7 @@ import build_story_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 MVP_PROFILE_PATH = "data/story/0.5.10.12/mvp-release-profile.json"
+RELEASE_PROFILE_PATH = "data/story/0.5.13.8/release-profile.json"
 EXPECTED_MVP_EVENT_IDS = [
     "dol-0.5.10.12:dance-studio:dancing-lesson",
     "dol-0.5.10.12:dance-studio:heel-lesson",
@@ -43,44 +44,43 @@ class BuildReleaseTest(unittest.TestCase):
                 self.assertEqual(archive.namelist(), sorted(archive.namelist()))
                 self.assertIn("boot.json", archive.namelist())
                 self.assertIn("CHANGELOG.md", archive.namelist())
+                self.assertIn(RELEASE_PROFILE_PATH, archive.namelist())
                 self.assertIn(MVP_PROFILE_PATH, archive.namelist())
                 self.assertNotIn("tools/build_release.py", archive.namelist())
 
-    def test_archive_freezes_the_five_node_mvp_without_bulk_ui_promotion(self) -> None:
+    def test_archive_ships_schema_v2_catalog_and_release_profiles(self) -> None:
         with tempfile.TemporaryDirectory() as output_dir:
             report = build_release.build_release(ROOT, Path(output_dir))
             with zipfile.ZipFile(report["archive"]) as archive:
-                profile = json.loads(archive.read(MVP_PROFILE_PATH))
+                profile = json.loads(archive.read(RELEASE_PROFILE_PATH))
+                mvp_profile = json.loads(archive.read(MVP_PROFILE_PATH))
                 catalog_payload = archive.read("story-events.json")
                 catalog = json.loads(catalog_payload)
                 events = catalog["events"]
-                verified_ids = [
+                l2_ids = {
                     event["eventId"]
                     for event in events
-                    if event["adaptationStatus"] == "verified"
-                ]
+                    if event.get("playabilityTier") == "L2"
+                }
 
-                self.assertEqual(profile["enabledEventIds"], EXPECTED_MVP_EVENT_IDS)
-                self.assertEqual(profile["enabledNodeCount"], len(EXPECTED_MVP_EVENT_IDS))
-                self.assertEqual(set(verified_ids), set(EXPECTED_MVP_EVENT_IDS))
-                self.assertEqual(len(events), 453)
-                self.assertEqual(sum(event["directEntry"] is True for event in events), 448)
-                self.assertFalse(profile["scope"]["bulkContractsEnabled"])
+                self.assertEqual(catalog["schemaVersion"], 2)
+                self.assertEqual(catalog["gameVersion"], "0.5.13.8")
+                self.assertEqual(profile["schemaVersion"], 2)
+                self.assertEqual(profile["gameVersion"], "0.5.13.8")
+                self.assertEqual(mvp_profile["enabledEventIds"], EXPECTED_MVP_EVENT_IDS)
+                self.assertTrue(set(profile["legacyL2EventIds"]) <= l2_ids)
+                self.assertTrue(set(EXPECTED_MVP_EVENT_IDS) <= l2_ids)
+                self.assertGreaterEqual(len(events), profile["scope"]["minCuratedEvents"])
+                self.assertLessEqual(len(events), profile["scope"]["maxCuratedEvents"])
+                self.assertEqual(build_story_catalog.validate_v2_events(events), [])
+                self.assertEqual(
+                    {event["interactionForm"] for event in events},
+                    set(profile["requiredInteractionForms"]),
+                )
                 self.assertEqual(
                     archive.read("scripts/CE_StoryCatalog.js"),
                     build_story_catalog.render(catalog, catalog_payload).encode("utf-8"),
                 )
-
-                formal_ids = {event["eventId"] for event in events}
-                bulk_ids = set()
-                story_data = ROOT / "data/story/0.5.10.12"
-                contract_ledgers = [story_data / "wave3a-contracts.json"]
-                contract_ledgers.extend(story_data.glob("*bulk-contracts.json"))
-                for ledger_path in contract_ledgers:
-                    ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
-                    bulk_ids.update(contract["eventId"] for contract in ledger.get("contracts", []))
-                self.assertTrue(bulk_ids, "expected at least one bulk contract fixture")
-                self.assertTrue(bulk_ids <= formal_ids)
 
     def test_verifier_rejects_tampered_archive(self) -> None:
         with tempfile.TemporaryDirectory() as output_dir:

@@ -272,6 +272,141 @@ process.stdout.write(JSON.stringify({{
             with self.assertRaises(ValueError):
                 build_story_catalog.compose_catalog(v1_base, tmp / "does-not-exist")
 
+    def test_l2_overrides_map_deep_merges_setup_rejects_ambient_fillers_and_exposes_tier_counts(self):
+        base = {
+            "schemaVersion": 2,
+            "gameVersion": "0.5.13.8",
+            "events": [
+                {
+                    "eventId": "dol-0.5.13.8:fishing:pier-wait",
+                    "title": "Fishing Pier Wait",
+                    "titleZhCN": "码头垂钓",
+                    "interactionForm": "occupation-activity",
+                    "groupId": "occupation:fishing",
+                    "groupTitle": "Fishing",
+                    "groupTitleZhCN": "钓鱼",
+                    "tags": ["fishing", "贞操带"],
+                    "playabilityTier": "L1",
+                    "defaultMode": "live",
+                    "riskLevel": "R0",
+                    "gameVersion": "0.5.13.8",
+                    "trigger": {"kind": "passage", "passage": "Fishing Pier Wait"},
+                    "setup": {"location": "pier", "chastity": {"required": False}},
+                    "allowCommit": True,
+                }
+            ],
+        }
+        l2_overlay = {
+            "overrides": {
+                "dol-0.5.13.8:fishing:pier-wait": {
+                    "playabilityTier": "L2",
+                    "setup": {"items": {"fishingRod": True}},
+                }
+            },
+            "events": [
+                {
+                    "eventId": "dol-0.5.13.8:fishing:bait-shop",
+                    "title": "Bait Shop",
+                    "titleZhCN": "渔具店",
+                    "interactionForm": "occupation-activity",
+                    "groupId": "occupation:fishing",
+                    "groupTitle": "Fishing",
+                    "groupTitleZhCN": "钓鱼",
+                    "tags": ["fishing"],
+                    "playabilityTier": "L2",
+                    "defaultMode": "live",
+                    "riskLevel": "R0",
+                    "gameVersion": "0.5.13.8",
+                    "trigger": {"kind": "passage", "passage": "Bait Shop"},
+                    "setup": {"location": "baitshop"},
+                    "allowCommit": True,
+                }
+            ],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            tmp = Path(directory)
+            base_path = tmp / "base.json"
+            recipes_dir = tmp / "recipes"
+            recipes_dir.mkdir()
+            reg_out = tmp / "story-events.json"
+            js_out = tmp / "CE_StoryCatalog.js"
+            base_path.write_text(json.dumps(base, ensure_ascii=False, indent=2), encoding="utf-8")
+            (recipes_dir / "l2-fishing.json").write_text(json.dumps(l2_overlay, ensure_ascii=False, indent=2), encoding="utf-8")
+
+            self.assertEqual(
+                build_story_catalog.main([
+                    "--registry", str(base_path),
+                    "--recipes-dir", str(recipes_dir),
+                    "--registry-out", str(reg_out),
+                    "--output", str(js_out),
+                ]),
+                0,
+            )
+            self.assertEqual(
+                build_story_catalog.main([
+                    "--registry", str(base_path),
+                    "--recipes-dir", str(recipes_dir),
+                    "--registry-out", str(reg_out),
+                    "--output", str(js_out),
+                    "--check",
+                ]),
+                0,
+            )
+
+            composed = json.loads(reg_out.read_text(encoding="utf-8"))
+            self.assertEqual(composed["schemaVersion"], 2)
+            self.assertEqual(composed["gameVersion"], "0.5.13.8")
+            pier = next(e for e in composed["events"] if e["eventId"] == "dol-0.5.13.8:fishing:pier-wait")
+            self.assertEqual(pier["playabilityTier"], "L2")
+            self.assertEqual(pier["setup"], {"location": "pier", "chastity": {"required": False}, "items": {"fishingRod": True}})
+
+            probe = f"""
+const cat = require({json.dumps(str(js_out))});
+process.stdout.write(JSON.stringify({{
+  tierCounts: cat.tierCounts(),
+  counts: cat.counts(),
+  valid: cat.validate()
+}}));
+"""
+            node_res = json.loads(subprocess.check_output(["node", "-e", probe], text=True))
+            self.assertEqual(node_res["tierCounts"], {"L1": 0, "L2": 2, "total": 2})
+            self.assertEqual(node_res["counts"]["L2"], 2)
+            self.assertTrue(node_res["valid"]["valid"])
+
+            # Reject non-chastity eventAmbient fillers
+            (recipes_dir / "bad-ambient.json").write_text(json.dumps([{
+                "eventId": "dol-0.5.13.8:bad:ambient-filler",
+                "title": "Rain Anywhere",
+                "titleZhCN": "雨天闲逛",
+                "interactionForm": "time-weather-festival",
+                "groupId": "weather:ambient",
+                "tags": ["ambient"],
+                "playabilityTier": "L1",
+                "defaultMode": "live",
+                "riskLevel": "R0",
+                "gameVersion": "0.5.13.8",
+                "trigger": {"kind": "pool-pin", "pool": "eventAmbient", "poolEventId": "rain_anywhere_1"},
+                "setup": {},
+                "allowCommit": True,
+            }], ensure_ascii=False), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "eventAmbient"):
+                build_story_catalog.compose_catalog(base, recipes_dir)
+
+    def test_legacy_l2_recipe_file_preserves_all_nine_mature_adapters(self):
+        legacy_path = ROOT / "data/story/0.5.13.8/recipes/legacy-l2.json"
+        self.assertTrue(legacy_path.is_file(), f"missing {legacy_path}")
+        payload = json.loads(legacy_path.read_text(encoding="utf-8"))
+        events = payload.get("events", [])
+        self.assertEqual(len(events), 9)
+        by_id = {event["eventId"]: event for event in events}
+        self.assertEqual(set(by_id), set(build_story_catalog.LEGACY_L2_ADAPTERS))
+        for event_id, expected in build_story_catalog.LEGACY_L2_ADAPTERS.items():
+            row = by_id[event_id]
+            self.assertEqual(row["playabilityTier"], "L2")
+            self.assertEqual(row["adapterKey"], expected["adapterKey"])
+            self.assertEqual(row["trigger"]["kind"], "chain")
+            self.assertEqual(row["trigger"]["adapterKey"], expected["adapterKey"])
+
 
 
 

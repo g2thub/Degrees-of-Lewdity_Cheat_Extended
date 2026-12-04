@@ -7,9 +7,9 @@ const ROOT = path.resolve(__dirname, '..');
 const load = file => JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
 
 const registry = load('story-events.json');
-const worklist = load('data/story-node-worklist-0.5.10.12.json');
-const series = load('data/story-series-catalog-0.5.10.12.json');
+const schema = require('../scripts/CE_StoryRecipeSchema.js');
 const adapter = require('../scripts/CE_StoryDirectEntryAdapter.js');
+const tab = require('../scripts/CE_StoryEventsTab.js');
 
 function link(target) {
   return {
@@ -36,19 +36,22 @@ function rootFor(event, options = {}) {
   };
 }
 
-test('formal story catalog contains every major and minor worklist node', () => {
-  assert.equal(registry.events.length, 453);
-  assert.equal(new Set(registry.events.map(event => event.eventId)).size, 453);
-  assert.deepEqual(new Set(registry.events.map(event => event.eventId)), new Set(worklist.nodes.map(node => node.eventId)));
-  assert.deepEqual(new Set(registry.events.map(event => event.seriesId)), new Set(series.series.map(item => item.seriesKey)));
-  assert.equal(registry.events.every(event => ['major', 'minor'].includes(event.importance)), true);
-  assert.equal(registry.events.every(event => ['CEStoryDirectEntry', 'CEStoryMineAdapter', 'CEStoryW2MathsProject', 'CEStoryB1DancingLesson', 'CEStoryD1HeelLesson', 'CEStoryB2YogaClass', 'CEStoryC1SoupKitchenMaths', 'CEStoryD2StallRent', 'CEStoryC2RobinHugCuddle'].includes(event.adapterKey)), true);
-  assert.equal(registry.events.every(event => ['candidate', 'source-adapted', 'verified'].includes(event.adaptationStatus)), true);
-  assert.equal(registry.events.filter(event => event.directEntry).length, 448);
+test('formal story catalog contains Schema v2 0.5.13.8 curated events, 7 forms, and 9 legacy L2 adapters', () => {
+  assert.equal(registry.schemaVersion, 2);
+  assert.equal(registry.gameVersion, '0.5.13.8');
+  assert.ok(registry.events.length >= 1000 && registry.events.length <= 2000);
+  assert.equal(new Set(registry.events.map(event => event.eventId)).size, registry.events.length);
+  const validated = schema.validateCatalog(registry.events);
+  assert.equal(validated.valid, true, JSON.stringify(validated.errors.slice(0, 5)));
+  assert.equal(new Set(registry.events.map(event => event.interactionForm)).size, 7);
+  assert.equal(registry.events.filter(event => event.playabilityTier === 'L2').length, 9);
+  assert.equal(registry.events.filter(event => event.playabilityTier === 'L1').length, registry.events.length - 9);
 });
 
-test('direct-entry adapter enters storyStart for every catalog event', () => {
-  for (const event of registry.events) {
+test('direct-entry adapter enters passage trigger storyStart for passage catalog events', () => {
+  const passageEvents = registry.events.filter(event => event.trigger?.kind === 'passage' && event.storyStart);
+  assert.ok(passageEvents.length > 500);
+  for (const event of passageEvents) {
     const { root, played } = rootFor(event);
     const eventAdapter = adapter.createEventAdapter(root, event);
     const inspected = eventAdapter.inspect();
@@ -90,7 +93,8 @@ test('direct-entry rejects catalog provenance outside the audited baseline', () 
 });
 
 test('direct-entry resolves Story and Engine from the SugarCube namespace', () => {
-  const event = registry.events.find(item => item.directEntry);
+  const event = registry.events.find(item => item.trigger?.kind === 'passage' && item.storyStart);
+  assert.ok(event);
   const played = [];
   const root = {
     StartConfig: { version: event.gameVersion },
@@ -106,11 +110,38 @@ test('direct-entry resolves Story and Engine from the SugarCube namespace', () =
   assert.deepEqual(played, [event.storyStart]);
 });
 
-test('R2 and R3 still require explicit confirmation in the Story tab', () => {
-  const risky = registry.events.filter(event => ['R2', 'R3'].includes(event.riskLevel));
-  assert.ok(risky.length > 0);
-  for (const event of risky) assert.equal(event.requiresConfirmation, true, event.eventId);
-  for (const event of registry.events.filter(event => ['R0', 'R1'].includes(event.riskLevel))) {
-    assert.equal(event.requiresConfirmation, false, event.eventId);
+test('R2 and R3 require explicit confirmation in live mode in the Story tab', () => {
+  const versionPolicy = require('../scripts/CE_StoryVersionPolicy.js');
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+  const r2Event = registry.events.find(event => event.riskLevel === 'R2' && event.trigger?.kind === 'passage');
+  const r3Event = registry.events.find(event => event.riskLevel === 'R3' && event.trigger?.kind === 'passage');
+  assert.ok(r2Event && r3Event);
+
+  for (const event of [r2Event, r3Event]) {
+    const { root, played } = rootFor(event);
+    root.State = { variables: { location: 'town', timeStamp: 36000 }, temporary: {} };
+    root.V = root.State.variables;
+    root.T = root.State.temporary;
+    root.setup = {
+      CEStoryVersionPolicy: versionPolicy,
+      CEStoryRecipeSchema: schema,
+      CEStoryDirectEntry: adapter,
+    };
+    const sandbox = sandboxMod.createSandbox(root);
+    root.setup.CEStorySandbox = sandbox;
+    root.setup.CEStoryRecipeRunner = runnerMod.createRunner(root, { sandbox });
+
+    root.confirm = () => false;
+    const facade = tab.createBrowserFacade(root);
+    const declined = facade.launch(event.eventId, { mode: 'live' });
+    assert.equal(declined.ok, false, event.eventId);
+    assert.equal(declined.reason, 'confirmation-required', event.eventId);
+    assert.deepEqual(played, [], event.eventId);
+
+    root.confirm = () => true;
+    const accepted = facade.launch(event.eventId, { mode: 'live' });
+    assert.equal(accepted.ok, true, event.eventId);
+    assert.deepEqual(played, [event.storyStart], event.eventId);
   }
 });

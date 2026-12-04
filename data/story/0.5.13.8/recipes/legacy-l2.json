@@ -1,0 +1,560 @@
+{
+  "schemaVersion": 2,
+  "gameVersion": "0.5.13.8",
+  "description": "Preserved legacy 9 L2 mature chain entries with exact eventId and adapterKey invariants.",
+  "events": [
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.10.12:dance-studio:dancing-lesson",
+      "seriesId": "dol-0.5.10.12:dance-studio-courses",
+      "seriesTitle": "Dance Studio courses",
+      "seriesTitleZhCN": "舞蹈工作室课程",
+      "seriesCategory": "School, Work and Community Series",
+      "title": "Dancing Lesson",
+      "titleZhCN": "舞蹈课",
+      "interactionForm": "occupation-activity",
+      "groupId": "occupation:dance-studio",
+      "groupTitle": "Dance Studio",
+      "groupTitleZhCN": "舞蹈工作室",
+      "tags": [
+        "dance-studio",
+        "legacy-l2"
+      ],
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "riskLevel": "R1",
+      "importance": "minor",
+      "gameVersion": "0.5.10.12",
+      "entryPassage": "Dance Studio",
+      "storyStart": "Dancing Lesson",
+      "adaptationStatus": "verified",
+      "adapterKey": "CEStoryB1DancingLesson",
+      "requiresConfirmation": false,
+      "directEntry": false,
+      "trigger": {
+        "kind": "chain",
+        "adapterKey": "CEStoryB1DancingLesson",
+        "entryPassage": "Dance Studio",
+        "storyStart": "Dancing Lesson",
+        "target": "Dancing Lesson"
+      },
+      "setup": {
+        "location": "dance_studio",
+        "npcs": [
+          "Charlie"
+        ]
+      },
+      "allowCommit": true,
+      "requirements": [
+        {
+          "id": "stress",
+          "action": "set-below"
+        },
+        {
+          "id": "arousal-guard",
+          "action": "set-below"
+        },
+        {
+          "id": "money",
+          "action": "set-boundary"
+        },
+        {
+          "id": "exposure",
+          "action": "native-clothing-transaction"
+        },
+        {
+          "id": "opening-hours",
+          "action": "native-time-transaction"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.10.12:dance-studio:heel-lesson",
+      "seriesId": "dol-0.5.10.12:dance-studio-courses",
+      "seriesTitle": "Dance Studio courses",
+      "seriesTitleZhCN": "舞蹈工作室课程",
+      "seriesCategory": "School, Work and Community Series",
+      "title": "Heel Lesson",
+      "titleZhCN": "高跟鞋舞蹈课",
+      "interactionForm": "occupation-activity",
+      "groupId": "occupation:dance-studio",
+      "groupTitle": "Dance Studio",
+      "groupTitleZhCN": "舞蹈工作室",
+      "tags": [
+        "dance-studio",
+        "legacy-l2"
+      ],
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "riskLevel": "R1",
+      "importance": "minor",
+      "gameVersion": "0.5.10.12",
+      "entryPassage": "Dance Studio",
+      "storyStart": "Heel Lesson",
+      "adaptationStatus": "verified",
+      "adapterKey": "CEStoryD1HeelLesson",
+      "requiresConfirmation": false,
+      "directEntry": false,
+      "trigger": {
+        "kind": "chain",
+        "adapterKey": "CEStoryD1HeelLesson",
+        "entryPassage": "Dance Studio",
+        "storyStart": "Heel Lesson",
+        "target": "Heel Lesson"
+      },
+      "setup": {
+        "location": "dance_studio",
+        "npcs": [
+          "Charlie"
+        ]
+      },
+      "allowCommit": true,
+      "requirements": [
+        {
+          "id": "weekday",
+          "action": "native-weekday-transaction"
+        },
+        {
+          "id": "footwear",
+          "action": "native-clothing-transaction"
+        },
+        {
+          "id": "money",
+          "action": "set-boundary"
+        },
+        {
+          "id": "exposure",
+          "action": "native-clothing-transaction"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.10.12:dance-studio:yoga-class",
+      "seriesId": "dol-0.5.10.12:dance-studio-courses",
+      "seriesTitle": "Dance Studio courses",
+      "seriesTitleZhCN": "舞蹈工作室课程",
+      "seriesCategory": "School, Work and Community Series",
+      "title": "Yoga Classes Change Room",
+      "titleZhCN": "瑜伽课程",
+      "interactionForm": "occupation-activity",
+      "groupId": "occupation:dance-studio",
+      "groupTitle": "Dance Studio",
+      "groupTitleZhCN": "舞蹈工作室",
+      "tags": [
+        "dance-studio",
+        "legacy-l2"
+      ],
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "riskLevel": "R1",
+      "importance": "minor",
+      "gameVersion": "0.5.10.12",
+      "entryPassage": "Dance Studio",
+      "storyStart": "Yoga Classes Change Room",
+      "adaptationStatus": "verified",
+      "adapterKey": "CEStoryB2YogaClass",
+      "requiresConfirmation": false,
+      "directEntry": false,
+      "trigger": {
+        "kind": "chain",
+        "adapterKey": "CEStoryB2YogaClass",
+        "entryPassage": "Dance Studio",
+        "storyStart": "Yoga Classes Change Room",
+        "target": "Yoga Classes Change Room"
+      },
+      "setup": {
+        "location": "dance_studio",
+        "npcs": [
+          "Charlie"
+        ]
+      },
+      "allowCommit": true,
+      "requirements": [
+        {
+          "id": "weekday",
+          "action": "native-weekday-transaction"
+        },
+        {
+          "id": "money",
+          "action": "set-boundary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.10.12:soup-kitchen:maths-help",
+      "seriesId": "dol-0.5.10.12:river-soup-kitchen-and-maths-project",
+      "seriesTitle": "River soup-kitchen and maths project",
+      "seriesTitleZhCN": "River 圣殿汤厨房",
+      "seriesCategory": "Character and Relationship Series",
+      "title": "Soup Kitchen Maths",
+      "titleZhCN": "汤厨房数学辅导",
+      "interactionForm": "named-npc",
+      "groupId": "npc:river",
+      "groupTitle": "River",
+      "groupTitleZhCN": "River",
+      "tags": [
+        "river",
+        "temple",
+        "legacy-l2"
+      ],
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "riskLevel": "R1",
+      "importance": "major",
+      "gameVersion": "0.5.10.12",
+      "entryPassage": "Soup Kitchen",
+      "storyStart": "Soup Kitchen Maths",
+      "adaptationStatus": "verified",
+      "adapterKey": "CEStoryC1SoupKitchenMaths",
+      "requiresConfirmation": false,
+      "directEntry": false,
+      "trigger": {
+        "kind": "chain",
+        "adapterKey": "CEStoryC1SoupKitchenMaths",
+        "entryPassage": "Soup Kitchen",
+        "storyStart": "Soup Kitchen Maths",
+        "target": "Soup Kitchen Maths"
+      },
+      "setup": {
+        "location": "temple",
+        "npcs": [
+          "River"
+        ]
+      },
+      "allowCommit": true,
+      "requirements": [
+        {
+          "id": "maths-project-active",
+          "action": "typed-condition"
+        },
+        {
+          "id": "maths-project-days-initialized",
+          "action": "typed-condition"
+        },
+        {
+          "id": "maths-chance-initialized",
+          "action": "typed-condition"
+        },
+        {
+          "id": "not-already-helped",
+          "action": "typed-condition"
+        },
+        {
+          "id": "river-exists",
+          "action": "typed-condition"
+        },
+        {
+          "id": "river-love",
+          "action": "typed-condition"
+        },
+        {
+          "id": "source-initialized",
+          "action": "typed-condition"
+        },
+        {
+          "id": "source-open",
+          "action": "typed-condition"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.10.12:market:stall-rent",
+      "seriesId": "dol-0.5.10.12:market-stall-work-and-rent",
+      "seriesTitle": "Market stall work and rent",
+      "seriesTitleZhCN": "康努达图斯市场摆摊",
+      "seriesCategory": "School, Work and Community Series",
+      "title": "Stall Rent",
+      "titleZhCN": "市场租摊摆摊",
+      "interactionForm": "occupation-activity",
+      "groupId": "occupation:market",
+      "groupTitle": "Market Stall",
+      "groupTitleZhCN": "市场摆摊",
+      "tags": [
+        "market",
+        "legacy-l2"
+      ],
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "riskLevel": "R1",
+      "importance": "minor",
+      "gameVersion": "0.5.10.12",
+      "entryPassage": "Connudatus Street",
+      "storyStart": "Stall Rent",
+      "adaptationStatus": "verified",
+      "adapterKey": "CEStoryD2StallRent",
+      "requiresConfirmation": false,
+      "directEntry": false,
+      "trigger": {
+        "kind": "chain",
+        "adapterKey": "CEStoryD2StallRent",
+        "entryPassage": "Connudatus Street",
+        "storyStart": "Stall Rent",
+        "target": "Stall Rent"
+      },
+      "setup": {
+        "location": "connudatus_street"
+      },
+      "allowCommit": true,
+      "requirements": [
+        {
+          "id": "dawn",
+          "action": "native-time-transaction"
+        },
+        {
+          "id": "not-already-rented",
+          "action": "preserve-task-stage"
+        },
+        {
+          "id": "exposure",
+          "action": "native-clothing-transaction"
+        },
+        {
+          "id": "not-gagged",
+          "action": "preserve-restraint-state"
+        },
+        {
+          "id": "arms-not-both-bound",
+          "action": "preserve-restraint-state"
+        },
+        {
+          "id": "money",
+          "action": "set-boundary"
+        },
+        {
+          "id": "sale-sample",
+          "action": "preserve-inventory"
+        },
+        {
+          "id": "source-priority-clear",
+          "action": "preserve-priority-branch"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.10.12:school-project:maths",
+      "seriesId": "dol-0.5.10.12:school-science-and-maths-projects",
+      "seriesTitle": "School science and maths projects",
+      "seriesTitleZhCN": "校园数学与科学课题",
+      "seriesCategory": "School, Work and Community Series",
+      "title": "Maths project work",
+      "titleZhCN": "数学竞赛课题研究",
+      "interactionForm": "storyline",
+      "groupId": "story:school",
+      "groupTitle": "School",
+      "groupTitleZhCN": "学校",
+      "tags": [
+        "school",
+        "legacy-l2"
+      ],
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "riskLevel": "R1",
+      "importance": "minor",
+      "gameVersion": "0.5.10.12",
+      "entryPassage": "School Library",
+      "storyStart": "Maths Project",
+      "adaptationStatus": "source-adapted",
+      "adapterKey": "CEStoryW2MathsProject",
+      "requiresConfirmation": false,
+      "directEntry": true,
+      "trigger": {
+        "kind": "chain",
+        "adapterKey": "CEStoryW2MathsProject",
+        "entryPassage": "School Library",
+        "storyStart": "Maths Project",
+        "target": "Maths Project"
+      },
+      "setup": {
+        "location": "school"
+      },
+      "allowCommit": true,
+      "requirements": [
+        {
+          "id": "maths-project-active",
+          "action": "source-condition"
+        },
+        {
+          "id": "maths-chance-initialized",
+          "action": "source-condition"
+        },
+        {
+          "id": "maths-stim-initialized",
+          "action": "source-condition"
+        },
+        {
+          "id": "maths-info-initialized",
+          "action": "source-condition"
+        },
+        {
+          "id": "library-not-known",
+          "action": "source-condition"
+        },
+        {
+          "id": "library-student-not-active",
+          "action": "source-condition"
+        },
+        {
+          "id": "school-day",
+          "action": "source-condition"
+        },
+        {
+          "id": "school-state",
+          "action": "source-condition"
+        },
+        {
+          "id": "not-exposed",
+          "action": "source-condition"
+        },
+        {
+          "id": "school-location",
+          "action": "source-condition"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines-intro",
+      "seriesId": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers",
+      "seriesTitle": "Underground entry, caves, mines and sewers",
+      "seriesTitleZhCN": "地下矿井",
+      "seriesCategory": "Underground, Transformation and Meta Series",
+      "title": "Mines Intro",
+      "titleZhCN": "矿井囚禁开端",
+      "interactionForm": "captivity-ending",
+      "groupId": "captivity:mines",
+      "groupTitle": "Mines",
+      "groupTitleZhCN": "地下矿井",
+      "tags": [
+        "mines",
+        "captivity",
+        "legacy-l2"
+      ],
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "importance": "minor",
+      "gameVersion": "0.5.10.12",
+      "entryPassage": "Mine Intro",
+      "storyStart": "Mine Intro",
+      "adaptationStatus": "source-adapted",
+      "adapterKey": "CEStoryMineAdapter",
+      "requiresConfirmation": false,
+      "directEntry": true,
+      "trigger": {
+        "kind": "chain",
+        "adapterKey": "CEStoryMineAdapter",
+        "entryPassage": "Mine Intro",
+        "storyStart": "Mine Intro",
+        "target": "Mine Intro"
+      },
+      "setup": {
+        "location": "mines"
+      },
+      "allowCommit": true,
+      "requirements": [
+        {
+          "id": "req-runtime-context",
+          "action": "runtime-context"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines",
+      "seriesId": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers",
+      "seriesTitle": "Underground entry, caves, mines and sewers",
+      "seriesTitleZhCN": "地下矿井",
+      "seriesCategory": "Underground, Transformation and Meta Series",
+      "title": "Mines",
+      "titleZhCN": "矿井日常返回",
+      "interactionForm": "captivity-ending",
+      "groupId": "captivity:mines",
+      "groupTitle": "Mines",
+      "groupTitleZhCN": "地下矿井",
+      "tags": [
+        "mines",
+        "captivity",
+        "legacy-l2"
+      ],
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "importance": "minor",
+      "gameVersion": "0.5.10.12",
+      "entryPassage": "Mine",
+      "storyStart": "Mine",
+      "adaptationStatus": "candidate",
+      "adapterKey": "CEStoryMineAdapter",
+      "requiresConfirmation": true,
+      "directEntry": true,
+      "trigger": {
+        "kind": "chain",
+        "adapterKey": "CEStoryMineAdapter",
+        "entryPassage": "Mine",
+        "storyStart": "Mine",
+        "target": "Mine"
+      },
+      "setup": {
+        "location": "mines"
+      },
+      "allowCommit": true,
+      "requirements": []
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines-escape",
+      "seriesId": "dol-0.5.10.12:underground-entry-caves-mines-and-sewers",
+      "seriesTitle": "Underground entry, caves, mines and sewers",
+      "seriesTitleZhCN": "地下矿井",
+      "seriesCategory": "Underground, Transformation and Meta Series",
+      "title": "Mines Escape",
+      "titleZhCN": "矿井迷宫逃脱",
+      "interactionForm": "captivity-ending",
+      "groupId": "captivity:mines",
+      "groupTitle": "Mines",
+      "groupTitleZhCN": "地下矿井",
+      "tags": [
+        "mines",
+        "captivity",
+        "legacy-l2"
+      ],
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "importance": "minor",
+      "gameVersion": "0.5.10.12",
+      "entryPassage": "Mine Escape",
+      "storyStart": "Mine Escape",
+      "adaptationStatus": "source-adapted",
+      "adapterKey": "CEStoryMineAdapter",
+      "requiresConfirmation": true,
+      "directEntry": true,
+      "trigger": {
+        "kind": "chain",
+        "adapterKey": "CEStoryMineAdapter",
+        "entryPassage": "Mine Escape",
+        "storyStart": "Mine Escape",
+        "target": "Mine Escape"
+      },
+      "setup": {
+        "location": "mines"
+      },
+      "allowCommit": true,
+      "requirements": [
+        {
+          "id": "req-001",
+          "action": "source-predicate"
+        },
+        {
+          "id": "req-002",
+          "action": "source-predicate"
+        }
+      ]
+    }
+  ]
+}

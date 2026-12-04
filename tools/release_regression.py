@@ -17,11 +17,12 @@ from pathlib import Path
 from typing import Any, Callable
 
 from build_release import build_release
-from build_story_catalog import render as render_story_catalog
+from build_story_catalog import render as render_story_catalog, validate_v2_events
 
 
 ROOT = Path(__file__).resolve().parents[1]
 MVP_PROFILE_PATH = "data/story/0.5.10.12/mvp-release-profile.json"
+RELEASE_PROFILE_PATH = "data/story/0.5.13.8/release-profile.json"
 RUNTIME_CATALOG_PATH = "scripts/CE_StoryCatalog.js"
 EXPECTED_MVP_EVENT_IDS = [
     "dol-0.5.10.12:dance-studio:dancing-lesson",
@@ -30,13 +31,15 @@ EXPECTED_MVP_EVENT_IDS = [
     "dol-0.5.10.12:soup-kitchen:maths-help",
     "dol-0.5.10.12:market:stall-rent",
 ]
-REQUIRED_MVP_PACKAGE_FILES = {
+REQUIRED_PACKAGE_FILES = {
     "boot.json",
     "CHANGELOG.md",
     "story-events.json",
+    RELEASE_PROFILE_PATH,
     MVP_PROFILE_PATH,
     RUNTIME_CATALOG_PATH,
 }
+REQUIRED_MVP_PACKAGE_FILES = REQUIRED_PACKAGE_FILES
 
 
 def _sha256(path: Path) -> str:
@@ -113,60 +116,85 @@ def check_uninstall(archive: Path, temp: Path) -> dict[str, Any]:
 def check_packaged_contract(archive: Path, temp: Path) -> dict[str, Any]:
     del temp
     catalog: dict[str, Any] = {}
-    enabled_ids: list[str] = []
-    verified_ids: list[str] = []
+    legacy_l2_ids: list[str] = []
+    required_legacy_ids: list[str] = []
     missing_files: list[str] = []
+    schema_errors: list[str] = []
     runtime_catalog_matches = False
-    bulk_contracts_enabled: bool | None = None
     try:
         files = _archive_files(archive)
-        missing_files = sorted(REQUIRED_MVP_PACKAGE_FILES - files.keys())
+        missing_files = sorted(REQUIRED_PACKAGE_FILES - files.keys())
         boot = json.loads(files["boot.json"])
         catalog_payload = files["story-events.json"]
         catalog = json.loads(catalog_payload)
-        profile = json.loads(files[MVP_PROFILE_PATH])
+        profile = json.loads(files[RELEASE_PROFILE_PATH])
+        mvp_profile = json.loads(files[MVP_PROFILE_PATH])
         events = catalog.get("events") if isinstance(catalog, dict) else None
-        enabled_ids = profile.get("enabledEventIds") if isinstance(profile, dict) else None
-        verified_ids = (
-            [event.get("eventId") for event in events if event.get("adaptationStatus") == "verified"]
+        required_legacy_ids = profile.get("legacyL2EventIds") if isinstance(profile, dict) else None
+        mvp_five_ids = profile.get("mvpFiveEventIds") if isinstance(profile, dict) else None
+        required_forms = profile.get("requiredInteractionForms") if isinstance(profile, dict) else None
+        scope = profile.get("scope") if isinstance(profile, dict) else None
+        chastity_policy = profile.get("chastityOverride") if isinstance(profile, dict) else None
+        legacy_l2_ids = (
+            [event.get("eventId") for event in events if event.get("playabilityTier") == "L2"]
             if isinstance(events, list) and all(isinstance(event, dict) for event in events)
-            else None
+            else []
         )
-        event_by_id = (
-            {event.get("eventId"): event for event in events if isinstance(event, dict)}
+        form_set = (
+            {event.get("interactionForm") for event in events if isinstance(event, dict)}
             if isinstance(events, list)
-            else {}
+            else set()
         )
+        standalone_chastity = (
+            sum(
+                1
+                for event in events
+                if isinstance(event, dict) and str(event.get("eventId") or "").startswith("dol-0.5.13.8:chastity:")
+            )
+            if isinstance(events, list)
+            else 0
+        )
+        schema_errors = validate_v2_events(events) if isinstance(events, list) else ["events is not a list"]
         addition_files = boot.get("additionFile") if isinstance(boot, dict) else None
         script_files = boot.get("scriptFileList") if isinstance(boot, dict) else None
         runtime_catalog_matches = files[RUNTIME_CATALOG_PATH] == render_story_catalog(
             catalog, catalog_payload
         ).encode("utf-8")
-        bulk_contracts_enabled = profile.get("scope", {}).get("bulkContractsEnabled")
+        min_events = scope.get("minCuratedEvents") if isinstance(scope, dict) else None
+        max_events = scope.get("maxCuratedEvents") if isinstance(scope, dict) else None
         valid = (
             not missing_files
+            and not schema_errors
             and isinstance(boot, dict)
+            and isinstance(catalog, dict)
+            and catalog.get("schemaVersion") == 2
+            and catalog.get("gameVersion") == "0.5.13.8"
             and isinstance(events, list)
-            and isinstance(enabled_ids, list)
-            and len(enabled_ids) == len(set(enabled_ids))
-            and set(enabled_ids) == set(EXPECTED_MVP_EVENT_IDS)
-            and set(verified_ids) == set(EXPECTED_MVP_EVENT_IDS)
-            and len(events) == 453
-            and sum(event.get("directEntry") is True for event in events) == 448
-            and profile.get("profileId") == "story-launcher-mvp-5"
-            and profile.get("enabledNodeCount") == len(EXPECTED_MVP_EVENT_IDS)
-            and profile.get("scope", {}).get("releaseEnabledNodes") == len(EXPECTED_MVP_EVENT_IDS)
-            and bulk_contracts_enabled is False
+            and isinstance(min_events, int)
+            and isinstance(max_events, int)
+            and min_events <= len(events) <= max_events
+            and isinstance(profile, dict)
+            and profile.get("schemaVersion") == 2
+            and profile.get("profileId") == "story-launcher-0.5.13.8-v2"
+            and profile.get("gameVersion") == "0.5.13.8"
             and profile.get("ceVersion") == boot.get("version")
-            and all(
-                event_by_id.get(event_id, {}).get("gameVersion") == profile.get("gameVersion")
-                and event_by_id.get(event_id, {}).get("riskLevel") == "R1"
-                for event_id in EXPECTED_MVP_EVENT_IDS
-            )
+            and isinstance(required_legacy_ids, list)
+            and len(required_legacy_ids) == len(set(required_legacy_ids))
+            and set(required_legacy_ids) <= set(legacy_l2_ids)
+            and isinstance(mvp_five_ids, list)
+            and set(mvp_five_ids) == set(EXPECTED_MVP_EVENT_IDS)
+            and set(mvp_five_ids) <= set(legacy_l2_ids)
+            and isinstance(required_forms, list)
+            and set(required_forms) == form_set
+            and isinstance(chastity_policy, dict)
+            and standalone_chastity == chastity_policy.get("standaloneEvents")
+            and isinstance(mvp_profile, dict)
+            and mvp_profile.get("enabledEventIds") == EXPECTED_MVP_EVENT_IDS
             and isinstance(addition_files, list)
-            and all(item in addition_files for item in ["CHANGELOG.md", "story-events.json", MVP_PROFILE_PATH])
+            and all(item in addition_files for item in ["CHANGELOG.md", "story-events.json", RELEASE_PROFILE_PATH, MVP_PROFILE_PATH])
             and isinstance(script_files, list)
             and RUNTIME_CATALOG_PATH in script_files
+            and "scripts/CE_StoryRecipeRunner.js" in script_files
             and "scripts/CE_StoryDirectEntryAdapter.js" in script_files
             and runtime_catalog_matches
         )
@@ -179,11 +207,11 @@ def check_packaged_contract(archive: Path, temp: Path) -> dict[str, Any]:
         "id": "packaged-contract-regression",
         "passed": valid and no_browser_gate,
         "catalogEvents": len(catalog_events) if isinstance(catalog_events, list) else 0,
-        "enabledEventIds": enabled_ids or [],
-        "verifiedEventIds": verified_ids or [],
-        "bulkContractsEnabled": bulk_contracts_enabled,
+        "legacyL2EventIds": legacy_l2_ids,
+        "requiredLegacyIds": required_legacy_ids or [],
         "runtimeCatalogMatches": runtime_catalog_matches,
         "missingFiles": missing_files,
+        "schemaErrors": schema_errors[:5],
         "e2ePolicy": "cancelled",
     }
 
