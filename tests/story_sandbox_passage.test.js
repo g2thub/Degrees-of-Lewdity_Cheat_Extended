@@ -907,8 +907,9 @@ test('Slice 5: live launch enforces R2/R3 confirmation, rolls back setup on fail
   const extSandbox = sandboxMod.createSandbox(extHost);
   const extRunner = runnerMod.createRunner(extHost, { sandbox: extSandbox });
 
-  // Unregistered pool-pin fails inspect cleanly before T3 registers it
-  const unregPool = extRunner.inspect({
+  // Runner with builtin triggers disabled fails inspect cleanly when pool-pin is unregistered
+  const bareRunner = runnerMod.createRunner(extHost, { sandbox: extSandbox, registerBuiltinTriggers: false });
+  const unregPool = bareRunner.inspect({
     schemaVersion: 2,
     eventId: 'dol-0.5.13.8:street:pool-sample',
     title: 'Pool Sample',

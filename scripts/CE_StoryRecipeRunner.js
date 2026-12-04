@@ -33,6 +33,8 @@
     const nodeSchema = typeof require === "function" ? require("./CE_StoryRecipeSchema.js") : null;
     const nodePolicy = typeof require === "function" ? require("./CE_StoryVersionPolicy.js") : null;
     const nodeSandbox = typeof require === "function" ? require("./CE_StorySandbox.js") : null;
+    const nodePoolPin = typeof require === "function" ? require("./CE_StoryPoolPin.js") : null;
+    const nodeWidgetTrigger = typeof require === "function" ? require("./CE_StoryWidgetTrigger.js") : null;
 
     function isPlainObject(value) {
         return Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -47,7 +49,9 @@
         const policy = options.versionPolicy || host?.setup?.CEStoryVersionPolicy || nodePolicy;
         const sandbox = options.sandbox || host?.setup?.CEStorySandbox || (nodeSandbox ? nodeSandbox.createSandbox(host) : null);
         const helpers = sandbox?.helpers || host?.setup?.CEStorySandbox?.helpers || nodeSandbox;
-        return { schema, policy, sandbox, helpers };
+        const poolPin = options.poolPin || host?.setup?.CEStoryPoolPin || nodePoolPin;
+        const widgetTrigger = options.widgetTrigger || host?.setup?.CEStoryWidgetTrigger || nodeWidgetTrigger;
+        return { schema, policy, sandbox, helpers, poolPin, widgetTrigger };
     }
 
     function setByDotPath(rootObj, rawPath, value, cloneFn) {
@@ -100,18 +104,28 @@
         }
     }
 
-    function applyBaseSetupFields(host, setup, vars, temps, helpers) {
+    function applyBaseSetupFields(host, setup, vars, temps, helpers, options = {}) {
         const appliedWrites = [];
         const tempWrites = [];
         const cloneFn = helpers.cloneValue;
 
-        for (const field of ["location", "bus", "weather"]) {
-            if (isNonEmptyString(setup[field]) && vars) {
-                vars[field] = setup[field];
-                appliedWrites.push({ path: `V.${field}`, value: setup[field] });
-            }
+        if (!options.hasLocationApplier && isNonEmptyString(setup.location) && vars) {
+            vars.location = setup.location;
+            appliedWrites.push({ path: "V.location", value: setup.location });
         }
-        if (setup.time !== undefined) {
+        if (isNonEmptyString(setup.bus) && vars) {
+            vars.bus = setup.bus;
+            appliedWrites.push({ path: "V.bus", value: setup.bus });
+        }
+        if (isNonEmptyString(setup.weather) && vars) {
+            if (typeof options.applyWeather === "function") {
+                options.applyWeather(host, vars, setup.weather);
+            } else {
+                vars.weather = setup.weather;
+            }
+            appliedWrites.push({ path: "V.weather", value: setup.weather });
+        }
+        if (!options.hasTimeApplier && setup.time !== undefined) {
             applyTimeSetup(host, vars, setup.time, helpers.assignWritableProperty);
             appliedWrites.push({ path: "V.timeStamp", value: setup.time });
         }
@@ -276,8 +290,21 @@
             };
         }
 
-        registerTrigger("passage", passageHandler());
-        registerTrigger("chain", chainHandler());
+        if (options.registerBuiltinTriggers !== false) {
+            registerTrigger("passage", passageHandler());
+            registerTrigger("chain", chainHandler());
+            if (deps.poolPin && typeof deps.poolPin.createHandler === "function") {
+                registerTrigger("pool-pin", deps.poolPin.createHandler(host));
+            }
+            if (deps.widgetTrigger && typeof deps.widgetTrigger.createHandler === "function") {
+                registerTrigger("widget", deps.widgetTrigger.createHandler(host));
+            }
+        }
+        if (options.registerBuiltinPresets !== false
+            && deps.widgetTrigger
+            && typeof deps.widgetTrigger.registerDefaultSetupAppliers === "function") {
+            deps.widgetTrigger.registerDefaultSetupAppliers({ registerSetupApplier });
+        }
 
         function resolveRecipeAndMode(rawRecipe, callOptions = {}) {
             const schema = deps.schema;
@@ -384,14 +411,30 @@
         function applySetup(recipe, launchOptions) {
             const setup = recipe.setup || {};
             const { variables, temporary } = hostApis();
-            const result = applyBaseSetupFields(host, setup, variables, temporary, deps.helpers);
+            const appliedWrites = [];
+            const tempWrites = [];
 
             for (const [key, applier] of setupAppliers.entries()) {
                 if (setup[key] !== undefined) {
-                    applier(setup[key], { host, recipe, vars: variables, temps: temporary, launchOptions });
+                    const out = applier(setup[key], { host, recipe, vars: variables, temps: temporary, launchOptions });
+                    if (Array.isArray(out)) {
+                        appliedWrites.push(...out);
+                    } else if (out && typeof out === "object") {
+                        if (Array.isArray(out.writes)) appliedWrites.push(...out.writes);
+                        if (Array.isArray(out.tempWrites)) tempWrites.push(...out.tempWrites);
+                    }
                 }
             }
-            return result;
+
+            const baseResult = applyBaseSetupFields(host, setup, variables, temporary, deps.helpers, {
+                hasLocationApplier: setupAppliers.has("location"),
+                hasTimeApplier: setupAppliers.has("time"),
+                applyWeather: deps.widgetTrigger?.applyWeather,
+            });
+            appliedWrites.push(...baseResult.appliedWrites);
+            tempWrites.push(...baseResult.tempWrites);
+
+            return { appliedWrites, tempWrites };
         }
 
         function launch(rawRecipe, launchOptions = {}) {
@@ -473,14 +516,17 @@
 
                 if (!execResult || execResult.ok !== true) {
                     rollback();
-                    return Object.freeze({
+                    const failure = {
                         ok: false,
                         reason: "launch-failed",
                         detailReason: execResult?.reason || "trigger-rejected",
                         mode,
                         eventId: recipe.eventId,
                         rolledBack: true,
-                    });
+                    };
+                    if (execResult?.diagnostic) failure.diagnostic = execResult.diagnostic;
+                    if (Array.isArray(execResult?.diagnostics)) failure.diagnostics = Object.freeze([...execResult.diagnostics]);
+                    return Object.freeze(failure);
                 }
 
                 if (typeof launchOptions.verify === "function") {

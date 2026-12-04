@@ -1,0 +1,904 @@
+/** Widget container trigger primitive and reusable declarative setup preset appliers. */
+(function (root, factory) {
+    "use strict";
+    const api = factory();
+    api.register = target => register(target, api);
+    if (typeof module === "object" && module.exports) module.exports = api;
+    if (typeof window !== "undefined") api.register(root);
+
+    function register(target, pluginApi) {
+        let installed = false;
+        const mount = () => {
+            if (installed) return true;
+            const setup = target.setup;
+            if (!setup || (typeof setup !== "object" && typeof setup !== "function")) return false;
+            if (!Object.isExtensible(setup)) return false;
+            setup.CEStoryWidgetTrigger = pluginApi;
+            installed = true;
+            return true;
+        };
+        if (mount() || !target.document || typeof target.jQuery !== "function") return installed;
+        const namespace = ".CEStoryWidgetTriggerRegister";
+        const retry = () => {
+            if (!mount()) return;
+            target.jQuery(target.document).off(":storyready" + namespace, retry);
+        };
+        target.jQuery(target.document).off(":storyready" + namespace).on(":storyready" + namespace, retry);
+        return false;
+    }
+})(typeof window !== "undefined" ? window : globalThis, function () {
+    "use strict";
+
+    const nodePoolPin = typeof require === "function" ? require("./CE_StoryPoolPin.js") : null;
+
+    const DAYSTATE_DEFAULT_HOURS = Object.freeze({
+        dawn: 7,
+        day: 12,
+        dusk: 19,
+        night: 22,
+    });
+
+    const CLOTHING_PRESETS = Object.freeze({
+        naked: Object.freeze({
+            over_upper: { name: "naked", type: ["naked"], integrity: 0, exposed: 2 },
+            over_lower: { name: "naked", type: ["naked"], integrity: 0, exposed: 2 },
+            upper: { name: "naked", type: ["naked"], integrity: 0, exposed: 2 },
+            lower: { name: "naked", type: ["naked"], integrity: 0, exposed: 2 },
+            under_upper: { name: "naked", type: ["naked"], integrity: 0, exposed: 1 },
+            under_lower: { name: "naked", type: ["naked"], integrity: 0, exposed: 1 },
+        }),
+        school: Object.freeze({
+            upper: { name: "school shirt", variable: "schoolshirt", type: ["school", "normal"], integrity: 200, exposed: 0 },
+            lower: { name: "school shorts", variable: "schoolshorts", type: ["school", "normal"], integrity: 200, exposed: 0 },
+            under_lower: { name: "plain panties", variable: "plainpanties", type: ["normal"], integrity: 100, exposed: 0 },
+        }),
+        uniform: Object.freeze({
+            upper: { name: "school shirt", variable: "schoolshirt", type: ["school", "normal"], integrity: 200, exposed: 0 },
+            lower: { name: "school shorts", variable: "schoolshorts", type: ["school", "normal"], integrity: 200, exposed: 0 },
+            under_lower: { name: "plain panties", variable: "plainpanties", type: ["normal"], integrity: 100, exposed: 0 },
+        }),
+        swim: Object.freeze({
+            upper: { name: "naked", type: ["naked"], integrity: 0, exposed: 1 },
+            lower: { name: "naked", type: ["naked"], integrity: 0, exposed: 1 },
+            under_upper: { name: "swimsuit top", variable: "swimsuittop", type: ["swim"], integrity: 150, exposed: 0 },
+            under_lower: { name: "swimsuit bottom", variable: "swimsuitbottom", type: ["swim"], integrity: 150, exposed: 0 },
+        }),
+        sleep: Object.freeze({
+            upper: { name: "pyjama shirt", variable: "pyjamashirt", type: ["sleep", "normal"], integrity: 150, exposed: 0 },
+            lower: { name: "pyjama bottoms", variable: "pyjamabottoms", type: ["sleep", "normal"], integrity: 150, exposed: 0 },
+        }),
+        towel: Object.freeze({
+            upper: { name: "towel top", variable: "toweltop", type: ["towel"], integrity: 100, exposed: 1 },
+            lower: { name: "towel skirt", variable: "towelskirt", type: ["towel"], integrity: 100, exposed: 1 },
+        }),
+        casual: Object.freeze({
+            upper: { name: "t-shirt", variable: "tshirt", type: ["normal"], integrity: 150, exposed: 0 },
+            lower: { name: "jeans", variable: "jeans", type: ["normal"], integrity: 150, exposed: 0 },
+            under_lower: { name: "plain panties", variable: "plainpanties", type: ["normal"], integrity: 100, exposed: 0 },
+        }),
+    });
+
+    const TRANSFORMATION_RULES = Object.freeze({
+        angel: { varName: "angel", group: "angel", flag: "specialTransform", levels: [[4, ["halo"]], [6, ["wings"]]] },
+        fallenangel: { varName: "fallenangel", group: "fallenAngel", flag: "specialTransform", levels: [[2, ["halo", "wings"]]] },
+        demon: { varName: "demon", group: "demon", flag: "specialTransform", levels: [[2, ["horns"]], [4, ["tail"]], [6, ["wings"]]] },
+        wolf: { varName: "wolfgirl", group: "wolf", flag: "physicalTransform", traitThreshold: 2, levels: [[4, ["ears", "pubes", "pits"]], [6, ["tail"]]] },
+        wolfgirl: { varName: "wolfgirl", group: "wolf", flag: "physicalTransform", traitThreshold: 2, levels: [[4, ["ears", "pubes", "pits"]], [6, ["tail"]]] },
+        cat: { varName: "cat", group: "cat", flag: "physicalTransform", traitThreshold: 2, levels: [[4, ["ears"]], [6, ["tail"]], [7, ["heterochromia"]]] },
+        cow: { varName: "cow", group: "cow", flag: "physicalTransform", levels: [[2, ["horns"]], [4, ["ears"]], [6, ["tail"]]] },
+        fox: { varName: "fox", group: "fox", flag: "physicalTransform", levels: [[2, ["ears", "cheeks"]], [6, ["tail"]]] },
+        bird: { varName: "harpy", group: "bird", flag: "physicalTransform", levels: [[2, ["eyes", "malar"]], [4, ["plumage", "wings"]], [6, ["tail"]]] },
+        harpy: { varName: "harpy", group: "bird", flag: "physicalTransform", levels: [[2, ["eyes", "malar"]], [4, ["plumage", "wings"]], [6, ["tail"]]] },
+    });
+
+    const DEFAULT_MINE_STATE = Object.freeze({
+        hope: 0,
+        bomb: { parts: 0, progress: 0 },
+        job: { list: [], mining: { shackle: 8 }, cleaning: {} },
+        favor: { job: {} },
+        distraction: {},
+        setup: {},
+        tunnel: {},
+        gemPool: [],
+    });
+
+    const DEFAULT_FISHING_STATE = Object.freeze({
+        currentBait: undefined,
+        autoRebait: false,
+        baitShopRequestsCompleted: 0,
+        locationsFound: [],
+    });
+
+    function getShared(host) {
+        return host?.setup?.CEStoryPoolPin?.helpers || nodePoolPin?.helpers;
+    }
+
+    function isPlainObject(value) {
+        return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+    }
+
+    function mergePlainObjects(target, source, cloneFn) {
+        for (const [key, value] of Object.entries(source)) {
+            if (isPlainObject(value) && isPlainObject(target[key])) {
+                mergePlainObjects(target[key], value, cloneFn);
+            } else {
+                target[key] = cloneFn(value);
+            }
+        }
+    }
+
+    function pushUnique(array, value, cloneFn) {
+        if (!array.includes(value)) array.push(cloneFn(value));
+    }
+
+    function deriveDayState(hour) {
+        if (hour < 6) return "night";
+        if (hour < 9) return "dawn";
+        if (hour < 18) return "day";
+        if (hour < 21) return "dusk";
+        return "night";
+    }
+
+    function applyWeather(host, vars, weatherName) {
+        if (!vars || typeof weatherName !== "string" || !weatherName.trim()) return;
+        vars.weather = weatherName;
+        if (typeof host?.setWeather === "function") {
+            try { host.setWeather(weatherName, true); } catch (_) {}
+        } else if (typeof host?.Weather?.WeatherGeneration?.setWeather === "function") {
+            try { host.Weather.WeatherGeneration.setWeather(weatherName, true); } catch (_) {}
+        }
+    }
+
+    function applyTimePreset(timeSpec, ctx) {
+        if (timeSpec == null) return [];
+        const { host, vars } = ctx;
+        const shared = getShared(host);
+        const helpers = shared.resolveHelpers(host);
+        const timeApi = host?.Time || null;
+        const writes = [];
+
+        if (typeof timeSpec === "number" && Number.isFinite(timeSpec)) {
+            if (vars) vars.timeStamp = timeSpec;
+            if (typeof timeApi?.set === "function") timeApi.set(timeSpec);
+            writes.push({ path: "V.timeStamp", value: timeSpec });
+            return writes;
+        }
+        if (!isPlainObject(timeSpec)) return writes;
+
+        if (timeSpec.timeStamp != null) {
+            if (vars) vars.timeStamp = timeSpec.timeStamp;
+            if (typeof timeApi?.set === "function") timeApi.set(timeSpec.timeStamp);
+            writes.push({ path: "V.timeStamp", value: timeSpec.timeStamp });
+        }
+
+        const requestedDayState = timeSpec.daystate ?? timeSpec.dayState;
+        const dayStateKey = typeof requestedDayState === "string" ? requestedDayState.toLowerCase() : null;
+        const hasDateFields = timeSpec.year != null || timeSpec.month != null
+            || timeSpec.monthDay != null || timeSpec.day != null;
+        const resolvedHour = Number.isFinite(timeSpec.hour)
+            ? timeSpec.hour
+            : (dayStateKey && Object.prototype.hasOwnProperty.call(DAYSTATE_DEFAULT_HOURS, dayStateKey)
+                ? DAYSTATE_DEFAULT_HOURS[dayStateKey]
+                : (Number.isFinite(timeApi?.hour) ? timeApi.hour : 0));
+        const resolvedMinute = Number.isFinite(timeSpec.minute)
+            ? timeSpec.minute
+            : (Number.isFinite(timeApi?.minute) ? timeApi.minute : 0);
+        const resolvedSecond = Number.isFinite(timeSpec.second) ? timeSpec.second : 0;
+
+        if (hasDateFields) {
+            const baseDate = timeApi?.date || {};
+            const year = Number.isFinite(timeSpec.year) ? timeSpec.year : (Number.isFinite(baseDate.year) ? baseDate.year : 2022);
+            const month = Number.isFinite(timeSpec.month) ? timeSpec.month : (Number.isFinite(baseDate.month) ? baseDate.month : 9);
+            const monthDay = Number.isFinite(timeSpec.monthDay)
+                ? timeSpec.monthDay
+                : (Number.isFinite(timeSpec.day) ? timeSpec.day : (Number.isFinite(baseDate.day) ? baseDate.day : 4));
+
+            if (typeof host?.DateTime === "function" && typeof timeApi?.setDate === "function") {
+                const dt = new host.DateTime(year, month, monthDay, resolvedHour, resolvedMinute, resolvedSecond);
+                timeApi.setDate(dt);
+            } else {
+                const baseStart = Date.UTC(2022, 8, 4, 7, 0, 0);
+                const targetTs = Math.floor((Date.UTC(year, month - 1, monthDay, resolvedHour, resolvedMinute, resolvedSecond) - baseStart) / 1000);
+                if (vars) vars.timeStamp = targetTs;
+                if (typeof timeApi?.set === "function") timeApi.set(targetTs);
+            }
+            writes.push({ path: "V.timeStamp", value: vars?.timeStamp });
+        } else {
+            if (Number.isFinite(timeSpec.weekDay)) {
+                const currentWeekDay = Number.isFinite(timeApi?.weekDay) ? timeApi.weekDay : 1;
+                const deltaDays = (timeSpec.weekDay - currentWeekDay + 7) % 7;
+                if (deltaDays > 0) {
+                    const currentTs = Number.isFinite(vars?.timeStamp) ? vars.timeStamp : 0;
+                    const shifted = currentTs + (deltaDays * 86400);
+                    if (vars) vars.timeStamp = shifted;
+                    if (typeof timeApi?.set === "function") timeApi.set(shifted);
+                }
+            }
+            if (timeSpec.hour != null || timeSpec.minute != null || dayStateKey != null) {
+                if (typeof timeApi?.setTime === "function") {
+                    timeApi.setTime(resolvedHour, resolvedMinute);
+                } else if (typeof timeApi?.set === "function" && Number.isFinite(vars?.timeStamp)) {
+                    const baseDay = Math.floor(vars.timeStamp / 86400) * 86400;
+                    const nextTs = baseDay + (resolvedHour * 3600) + (resolvedMinute * 60);
+                    vars.timeStamp = nextTs;
+                    timeApi.set(nextTs);
+                } else if (vars && typeof helpers.assignWritableProperty === "function") {
+                    helpers.assignWritableProperty(vars, "hour", resolvedHour);
+                    helpers.assignWritableProperty(vars, "minute", resolvedMinute);
+                }
+                writes.push({ path: "V.timeStamp", value: vars?.timeStamp });
+            }
+        }
+
+        if (vars && (requestedDayState !== undefined || Object.prototype.hasOwnProperty.call(vars, "daystate"))) {
+            const finalDayState = requestedDayState ?? timeApi?.dayState ?? deriveDayState(resolvedHour);
+            vars.daystate = finalDayState;
+            writes.push({ path: "V.daystate", value: finalDayState });
+        }
+
+        return writes;
+    }
+
+    function applyLocationPreset(locationSpec, ctx) {
+        const { host, vars } = ctx;
+        const writes = [];
+        if (!vars || locationSpec == null) return writes;
+        if (typeof locationSpec === "string" && locationSpec.trim()) {
+            vars.location = locationSpec;
+            writes.push({ path: "V.location", value: locationSpec });
+            return writes;
+        }
+        if (!isPlainObject(locationSpec)) return writes;
+
+        for (const field of ["location", "bus"]) {
+            if (typeof locationSpec[field] === "string" && locationSpec[field].trim()) {
+                vars[field] = locationSpec[field];
+                writes.push({ path: `V.${field}`, value: locationSpec[field] });
+            }
+        }
+        for (const flagField of ["outside", "inwater"]) {
+            if (locationSpec[flagField] !== undefined) {
+                const value = typeof locationSpec[flagField] === "boolean"
+                    ? (locationSpec[flagField] ? 1 : 0)
+                    : locationSpec[flagField];
+                vars[flagField] = value;
+                writes.push({ path: `V.${flagField}`, value });
+            }
+        }
+        if (typeof locationSpec.weather === "string" && locationSpec.weather.trim()) {
+            applyWeather(host, vars, locationSpec.weather);
+            writes.push({ path: "V.weather", value: locationSpec.weather });
+        }
+        return writes;
+    }
+
+    function patchNamedNpc(host, vars, npcName, rawPatch, cloneFn) {
+        const patch = isPlainObject(rawPatch) ? rawPatch : {};
+        const nameList = host?.setup?.NPCNameList || vars?.NPCNameList || null;
+        let npcNameEntry = null;
+
+        if (Array.isArray(vars?.NPCName)) {
+            let idx = Array.isArray(nameList) ? nameList.indexOf(npcName) : -1;
+            if (idx < 0) {
+                idx = vars.NPCName.findIndex(item => item && (item.nam === npcName || item.description === npcName));
+            }
+            if (idx >= 0) {
+                if (!isPlainObject(vars.NPCName[idx])) {
+                    const base = isPlainObject(host?.setup?.baseNNPC) ? cloneFn(host.setup.baseNNPC) : {};
+                    vars.NPCName[idx] = { ...base, nam: npcName, description: npcName };
+                }
+                npcNameEntry = vars.NPCName[idx];
+            } else {
+                const base = isPlainObject(host?.setup?.baseNNPC) ? cloneFn(host.setup.baseNNPC) : {};
+                npcNameEntry = { ...base, nam: npcName, description: npcName };
+                vars.NPCName.push(npcNameEntry);
+            }
+        }
+
+        const cNpcHost = host?.C?.npc?.[npcName];
+        const cNpcVars = vars?.C?.npc?.[npcName];
+
+        if (!npcNameEntry && !isPlainObject(cNpcHost) && !isPlainObject(cNpcVars)) {
+            if (vars) {
+                if (!Array.isArray(vars.NPCName)) vars.NPCName = [];
+                npcNameEntry = { nam: npcName, description: npcName };
+                vars.NPCName.push(npcNameEntry);
+            }
+        }
+
+        const targets = [];
+        if (npcNameEntry) targets.push(npcNameEntry);
+        if (isPlainObject(cNpcVars) && !targets.includes(cNpcVars)) targets.push(cNpcVars);
+        if (isPlainObject(cNpcHost) && !targets.includes(cNpcHost)) targets.push(cNpcHost);
+
+        for (const target of targets) {
+            mergePlainObjects(target, patch, cloneFn);
+            if (patch.init === undefined && target.init === undefined) {
+                target.init = 1;
+            }
+        }
+    }
+
+    function applyNpcListEntries(vars, listSpec, cloneFn) {
+        if (!vars) return;
+        if (!Array.isArray(vars.NPCList)) vars.NPCList = [];
+        const entries = Array.isArray(listSpec)
+            ? listSpec.map((item, index) => [index, item])
+            : Object.entries(listSpec);
+        for (const [rawIdx, patch] of entries) {
+            const idx = Number(rawIdx);
+            if (!Number.isInteger(idx) || idx < 0 || !isPlainObject(patch)) continue;
+            if (!isPlainObject(vars.NPCList[idx])) vars.NPCList[idx] = {};
+            mergePlainObjects(vars.NPCList[idx], patch, cloneFn);
+        }
+    }
+
+    function applyNpcsPreset(npcsSpec, ctx) {
+        const { host, vars } = ctx;
+        const helpers = getShared(host).resolveHelpers(host);
+        const cloneFn = helpers.cloneValue;
+        const writes = [];
+        if (!vars || npcsSpec == null) return writes;
+
+        if (Array.isArray(npcsSpec)) {
+            for (const entry of npcsSpec) {
+                if (typeof entry === "string" && entry.trim()) {
+                    patchNamedNpc(host, vars, entry.trim(), { init: 1 }, cloneFn);
+                    writes.push({ path: `V.NPCName[${entry.trim()}]`, value: { init: 1 } });
+                } else if (isPlainObject(entry)) {
+                    if (entry.slot != null || entry.npcListIndex != null) {
+                        const slot = Number(entry.slot ?? entry.npcListIndex);
+                        const rest = { ...entry };
+                        delete rest.slot;
+                        delete rest.npcListIndex;
+                        applyNpcListEntries(vars, { [slot]: rest }, cloneFn);
+                        writes.push({ path: `V.NPCList.${slot}`, value: rest });
+                    } else {
+                        const npcName = entry.name || entry.id || entry.nam;
+                        if (typeof npcName === "string" && npcName.trim()) {
+                            const patch = { ...entry };
+                            delete patch.name;
+                            delete patch.id;
+                            delete patch.nam;
+                            patchNamedNpc(host, vars, npcName.trim(), patch, cloneFn);
+                            writes.push({ path: `V.NPCName[${npcName.trim()}]`, value: patch });
+                        }
+                    }
+                }
+            }
+            return writes;
+        }
+
+        if (!isPlainObject(npcsSpec)) return writes;
+        for (const [key, patch] of Object.entries(npcsSpec)) {
+            if (key === "NPCList" && (Array.isArray(patch) || isPlainObject(patch))) {
+                applyNpcListEntries(vars, patch, cloneFn);
+                writes.push({ path: "V.NPCList", value: patch });
+            } else if (/^\d+$/.test(key) && isPlainObject(patch)) {
+                applyNpcListEntries(vars, { [key]: patch }, cloneFn);
+                writes.push({ path: `V.NPCList.${key}`, value: patch });
+            } else {
+                patchNamedNpc(host, vars, key, patch, cloneFn);
+                writes.push({ path: `V.NPCName[${key}]`, value: patch });
+            }
+        }
+        return writes;
+    }
+
+    function lookupClothingItem(host, slot, spec, fallbackFactory, cloneFn) {
+        const list = host?.setup?.clothes?.[slot];
+        if (typeof spec === "string") {
+            const found = Array.isArray(list)
+                ? list.find(item => item && (item.name === spec || item.variable === spec))
+                : null;
+            if (found) return cloneFn(found);
+            return fallbackFactory ? fallbackFactory(spec) : { name: spec, variable: spec.replace(/\s+/g, ""), type: ["normal"], integrity: 150, exposed: 0 };
+        }
+        if (isPlainObject(spec)) {
+            const found = spec.name && Array.isArray(list)
+                ? list.find(item => item && (item.name === spec.name || item.variable === spec.name))
+                : null;
+            return found ? { ...cloneFn(found), ...cloneFn(spec) } : cloneFn(spec);
+        }
+        return null;
+    }
+
+    function applyItemsPreset(itemsSpec, ctx) {
+        const { host, vars } = ctx;
+        const shared = getShared(host);
+        const helpers = shared.resolveHelpers(host);
+        const cloneFn = helpers.cloneValue;
+        const writes = [];
+        if (!vars || itemsSpec == null) return writes;
+
+        if (Array.isArray(itemsSpec)) {
+            for (const item of itemsSpec) {
+                if (item === "fishingRod" || item === "fishing rod" || item === "fishing_rod") {
+                    applyItemsPreset({ fishingRod: true }, ctx);
+                }
+            }
+            return writes;
+        }
+        if (!isPlainObject(itemsSpec)) return writes;
+
+        if (itemsSpec.fishingRod) {
+            const rodName = typeof itemsSpec.fishingRod === "string" ? itemsSpec.fishingRod : "fishing rod";
+            const rod = lookupClothingItem(
+                host,
+                "handheld",
+                isPlainObject(itemsSpec.fishingRod) ? itemsSpec.fishingRod : rodName,
+                () => ({ name: "fishing rod", variable: "fishingrod", type: ["fishing_rod"], integrity: 100, integrity_max: 100 }),
+                cloneFn
+            );
+            if (!isPlainObject(vars.worn)) vars.worn = {};
+            vars.worn.handheld = rod;
+            writes.push({ path: "V.worn.handheld", value: rod });
+        }
+
+        if (itemsSpec.handheld !== undefined) {
+            const handheld = lookupClothingItem(host, "handheld", itemsSpec.handheld, null, cloneFn);
+            if (handheld) {
+                if (!isPlainObject(vars.worn)) vars.worn = {};
+                vars.worn.handheld = handheld;
+                writes.push({ path: "V.worn.handheld", value: handheld });
+            }
+        }
+
+        if (itemsSpec.bait !== undefined) {
+            if (!isPlainObject(vars.fishing)) vars.fishing = cloneFn(DEFAULT_FISHING_STATE);
+            if (!isPlainObject(vars.foodstuff)) vars.foodstuff = {};
+            const baitSpec = typeof itemsSpec.bait === "string" ? { type: itemsSpec.bait } : itemsSpec.bait;
+            if (isPlainObject(baitSpec)) {
+                const baitName = baitSpec.type || baitSpec.name || baitSpec.current;
+                if (baitName) {
+                    vars.fishing.currentBait = baitName;
+                    const existingAmount = Number(vars.foodstuff[baitName]?.amount || 0);
+                    const amount = baitSpec.amount != null ? baitSpec.amount : Math.max(1, existingAmount);
+                    const template = isPlainObject(host?.setup?.foodstuff?.[baitName]) ? cloneFn(host.setup.foodstuff[baitName]) : { name: baitName };
+                    vars.foodstuff[baitName] = { ...template, ...(vars.foodstuff[baitName] || {}), amount };
+                    writes.push({ path: "V.fishing.currentBait", value: baitName });
+                }
+                if (typeof baitSpec.autoRebait === "boolean") {
+                    vars.fishing.autoRebait = baitSpec.autoRebait;
+                }
+            }
+        }
+
+        if (itemsSpec.keys !== undefined) {
+            if (Array.isArray(itemsSpec.keys)) {
+                for (const keyPath of itemsSpec.keys) {
+                    if (typeof keyPath === "string" && keyPath.trim()) {
+                        shared.setByDotPath(vars, keyPath.trim(), 1, cloneFn);
+                        writes.push({ path: `V.${keyPath.trim().replace(/^V\./, "")}`, value: 1 });
+                    }
+                }
+            } else if (isPlainObject(itemsSpec.keys)) {
+                for (const [keyPath, value] of Object.entries(itemsSpec.keys)) {
+                    shared.setByDotPath(vars, keyPath, value, cloneFn);
+                    writes.push({ path: `V.${keyPath.replace(/^V\./, "")}`, value });
+                }
+            }
+        }
+
+        if (isPlainObject(itemsSpec.foodstuff)) {
+            if (!isPlainObject(vars.foodstuff)) vars.foodstuff = {};
+            for (const [foodKey, spec] of Object.entries(itemsSpec.foodstuff)) {
+                const template = isPlainObject(host?.setup?.foodstuff?.[foodKey]) ? cloneFn(host.setup.foodstuff[foodKey]) : { name: foodKey };
+                const current = isPlainObject(vars.foodstuff[foodKey]) ? vars.foodstuff[foodKey] : {};
+                if (typeof spec === "number") {
+                    vars.foodstuff[foodKey] = { ...template, ...current, amount: spec };
+                } else if (isPlainObject(spec)) {
+                    vars.foodstuff[foodKey] = { ...template, ...current, ...cloneFn(spec) };
+                }
+                writes.push({ path: `V.foodstuff.${foodKey}`, value: vars.foodstuff[foodKey] });
+            }
+        }
+
+        const plants = itemsSpec.plants_known ?? itemsSpec.plantsKnown;
+        if (Array.isArray(plants)) {
+            if (!Array.isArray(vars.plants_known)) vars.plants_known = [];
+            for (const plant of plants) pushUnique(vars.plants_known, plant, cloneFn);
+            writes.push({ path: "V.plants_known", value: vars.plants_known });
+        }
+
+        const unlocked = itemsSpec.unlockedClothes ?? itemsSpec.specialClothes;
+        if (Array.isArray(unlocked)) {
+            if (!Array.isArray(vars.unlockedClothes)) vars.unlockedClothes = [];
+            for (const entry of unlocked) {
+                const name = typeof entry === "string" ? entry : entry?.name;
+                if (!name) continue;
+                pushUnique(vars.unlockedClothes, name, cloneFn);
+                if (Array.isArray(vars.specialClothes)) {
+                    const existing = vars.specialClothes.find(item => item && item.name === name);
+                    if (existing) existing.unlocked = 1;
+                    else vars.specialClothes.push({ name, unlocked: 1 });
+                }
+            }
+            writes.push({ path: "V.unlockedClothes", value: vars.unlockedClothes });
+        }
+
+        return writes;
+    }
+
+    function applyOutfitPresetByName(host, vars, presetName, cloneFn, writes) {
+        const presetSlots = CLOTHING_PRESETS[String(presetName).toLowerCase()];
+        if (!presetSlots) return;
+        if (!isPlainObject(vars.worn)) vars.worn = {};
+        for (const [slot, fallbackItem] of Object.entries(presetSlots)) {
+            if (slot === "genitals") continue;
+            if (vars.worn[slot]?.cursed === 1) continue;
+            const resolved = lookupClothingItem(host, slot, fallbackItem.name, () => cloneFn(fallbackItem), cloneFn);
+            vars.worn[slot] = resolved;
+            writes.push({ path: `V.worn.${slot}`, value: resolved });
+        }
+    }
+
+    function applyClothingPreset(clothingSpec, ctx) {
+        const { host, vars } = ctx;
+        const helpers = getShared(host).resolveHelpers(host);
+        const cloneFn = helpers.cloneValue;
+        const writes = [];
+        if (!vars || clothingSpec == null) return writes;
+
+        if (typeof clothingSpec === "string" && clothingSpec.trim()) {
+            applyOutfitPresetByName(host, vars, clothingSpec.trim(), cloneFn, writes);
+            return writes;
+        }
+        if (!isPlainObject(clothingSpec)) return writes;
+
+        const presetName = clothingSpec.preset || clothingSpec.outfit;
+        if (typeof presetName === "string" && presetName.trim()) {
+            applyOutfitPresetByName(host, vars, presetName.trim(), cloneFn, writes);
+        }
+
+        if (isPlainObject(clothingSpec.worn)) {
+            if (!isPlainObject(vars.worn)) vars.worn = {};
+            for (const [slot, itemSpec] of Object.entries(clothingSpec.worn)) {
+                const resolved = lookupClothingItem(host, slot, itemSpec, null, cloneFn);
+                if (resolved) {
+                    vars.worn[slot] = resolved;
+                    writes.push({ path: `V.worn.${slot}`, value: resolved });
+                }
+            }
+        }
+
+        if (isPlainObject(clothingSpec.wardrobe)) {
+            if (!isPlainObject(vars.wardrobe)) vars.wardrobe = {};
+            for (const [slot, items] of Object.entries(clothingSpec.wardrobe)) {
+                if (!Array.isArray(items)) continue;
+                if (!Array.isArray(vars.wardrobe[slot])) vars.wardrobe[slot] = [];
+                for (const itemSpec of items) {
+                    const resolved = lookupClothingItem(host, slot, itemSpec, null, cloneFn);
+                    if (resolved) vars.wardrobe[slot].push(resolved);
+                }
+                writes.push({ path: `V.wardrobe.${slot}`, value: vars.wardrobe[slot] });
+            }
+        }
+
+        if (Array.isArray(clothingSpec.outfits)) {
+            if (!Array.isArray(vars.outfit)) vars.outfit = [];
+            for (const entry of clothingSpec.outfits) {
+                vars.outfit.push(cloneFn(entry));
+            }
+            writes.push({ path: "V.outfit", value: vars.outfit });
+        }
+
+        return writes;
+    }
+
+    function applyTransformations(vars, tfSpec, cloneFn) {
+        if (!isPlainObject(tfSpec)) return;
+        if (!isPlainObject(vars.transformationParts)) {
+            vars.transformationParts = {
+                traits: { fangs: "disabled", sharpEyes: "disabled", mateForLife: "disabled", chase: "disabled", flaunting: "disabled" },
+                angel: { halo: "disabled", wings: "disabled" },
+                fallenAngel: { halo: "disabled", wings: "disabled" },
+                demon: { horns: "disabled", wings: "disabled", tail: "disabled" },
+                cat: { ears: "disabled", tail: "disabled", heterochromia: "disabled" },
+                cow: { horns: "disabled", ears: "disabled", tail: "disabled" },
+                wolf: { ears: "disabled", tail: "disabled", pubes: "disabled", pits: "disabled" },
+                bird: { tail: "disabled", wings: "disabled", eyes: "disabled", malar: "disabled", plumage: "disabled", pubes: "disabled" },
+                fox: { ears: "disabled", tail: "disabled", cheeks: "disabled" },
+            };
+        }
+        for (const [rawKey, rawVal] of Object.entries(tfSpec)) {
+            const rule = TRANSFORMATION_RULES[rawKey.toLowerCase()];
+            if (!rule) {
+                vars[rawKey] = cloneFn(rawVal);
+                continue;
+            }
+            const level = typeof rawVal === "number" ? rawVal : Number(rawVal?.level ?? 0);
+            vars[rule.varName] = level;
+            if (level > 0) vars[rule.flag] = 1;
+            if (rule.traitThreshold && level >= rule.traitThreshold) {
+                if (!isPlainObject(vars.transformationParts.traits)) vars.transformationParts.traits = {};
+                vars.transformationParts.traits.fangs = "default";
+            }
+            if (!isPlainObject(vars.transformationParts[rule.group])) vars.transformationParts[rule.group] = {};
+            for (const [threshold, parts] of rule.levels) {
+                if (level >= threshold) {
+                    for (const part of parts) vars.transformationParts[rule.group][part] = "default";
+                }
+            }
+        }
+    }
+
+    function applyFlagsPreset(flagsSpec, ctx) {
+        const { host, vars } = ctx;
+        const shared = getShared(host);
+        const helpers = shared.resolveHelpers(host);
+        const cloneFn = helpers.cloneValue;
+        const writes = [];
+        if (!vars || !isPlainObject(flagsSpec)) return writes;
+
+        for (const [key, value] of Object.entries(flagsSpec)) {
+            if (key === "transformations" && isPlainObject(value)) {
+                applyTransformations(vars, value, cloneFn);
+                writes.push({ path: "V.transformationParts", value: vars.transformationParts });
+            } else if (key.includes(".")) {
+                shared.setByDotPath(vars, key, value, cloneFn);
+                writes.push({ path: key.startsWith("V.") ? key : `V.${key}`, value });
+            } else if (key === "mine" && value === true) {
+                if (!isPlainObject(vars.mine)) vars.mine = cloneFn(DEFAULT_MINE_STATE);
+                writes.push({ path: "V.mine", value: vars.mine });
+            } else if (key === "fishing" && value === true) {
+                if (!isPlainObject(vars.fishing)) vars.fishing = cloneFn(DEFAULT_FISHING_STATE);
+                writes.push({ path: "V.fishing", value: vars.fishing });
+            } else if (isPlainObject(value)) {
+                if (!isPlainObject(vars[key])) {
+                    const defaults = key === "mine"
+                        ? cloneFn(DEFAULT_MINE_STATE)
+                        : (key === "fishing" ? cloneFn(DEFAULT_FISHING_STATE) : {});
+                    vars[key] = defaults;
+                }
+                mergePlainObjects(vars[key], value, cloneFn);
+                writes.push({ path: `V.${key}`, value: vars[key] });
+            } else {
+                vars[key] = cloneFn(value);
+                writes.push({ path: `V.${key}`, value });
+            }
+        }
+        return writes;
+    }
+
+    function resolveWidgetTrigger(recipe, shared) {
+        const trigger = recipe?.trigger || {};
+        const widgetName = shared.firstNonEmptyString([trigger.widgetName, trigger.widget, trigger.target]);
+        const widgetArgs = trigger.widgetArgs !== undefined ? trigger.widgetArgs : trigger.args;
+        const preWidgets = Array.isArray(trigger.preWidgets) ? trigger.preWidgets : [];
+        const containerPassage = shared.firstNonEmptyString([
+            trigger.containerPassage,
+            trigger.entryPassage,
+            trigger.passage,
+        ]);
+        const followPassage = shared.firstNonEmptyString([
+            trigger.followPassage,
+            trigger.nextPassage,
+            trigger.redirectTarget,
+        ]);
+        return {
+            widgetName,
+            widgetArgs,
+            preWidgets,
+            containerPassage,
+            navigateContainer: trigger.navigateContainer === true,
+            followPassage,
+            followOverride: trigger.followOverride === true,
+            linkOverride: isPlainObject(trigger.linkOverride) ? trigger.linkOverride : null,
+            pinId: shared.firstNonEmptyString([trigger.pinId, trigger.poolEventId]),
+        };
+    }
+
+    function formatPreWidgets(preWidgets, shared) {
+        const parts = [];
+        for (const item of preWidgets) {
+            if (typeof item === "string") {
+                parts.push(shared.formatWidgetCall(item.trim(), undefined));
+            } else if (isPlainObject(item)) {
+                const name = shared.firstNonEmptyString([item.widgetName, item.widget, item.name]);
+                const args = item.widgetArgs !== undefined ? item.widgetArgs : item.args;
+                parts.push(shared.formatWidgetCall(name, args));
+            }
+        }
+        return parts;
+    }
+
+    function playWithWidgetTracking(host, apis, targetPassage, widgetName, tempWrites, shared, helpers) {
+        const macroDef = typeof apis.macro?.get === "function" ? apis.macro.get(widgetName) : null;
+        let invokedDuringNav = false;
+        let originalHandler = null;
+        if (macroDef && typeof macroDef.handler === "function") {
+            originalHandler = macroDef.handler;
+            macroDef.handler = function trackedWidgetHandler(...args) {
+                invokedDuringNav = true;
+                return originalHandler.apply(this, args);
+            };
+        }
+        const cleanupHook = shared.installTempHook(host, targetPassage, tempWrites, helpers, "CEStoryWidgetTriggerNav");
+        try {
+            const playRes = apis.engine.play(targetPassage);
+            if (playRes === false || (playRes && typeof playRes === "object" && playRes.ok === false)) {
+                return { ok: false, invokedDuringNav };
+            }
+            return { ok: true, invokedDuringNav };
+        } finally {
+            if (cleanupHook) cleanupHook();
+            if (macroDef && originalHandler) macroDef.handler = originalHandler;
+        }
+    }
+
+    function createHandler(defaultHost = {}) {
+        return {
+            inspect(recipe, context = {}) {
+                const host = context.host || defaultHost;
+                const shared = getShared(host);
+                const helpers = shared.resolveHelpers(host);
+                const { story, engine } = helpers.resolveHostApis(host);
+                const spec = resolveWidgetTrigger(recipe, shared);
+                const diagnostics = [];
+
+                if (!spec.widgetName) {
+                    diagnostics.push({ code: "widget-target-missing" });
+                } else if (shared.UNSAFE_WIDGET_CHARS.test(spec.widgetName)) {
+                    diagnostics.push({ code: "invalid-widget-name", widget: spec.widgetName });
+                } else if (shared.widgetExists(host, spec.widgetName) === false) {
+                    diagnostics.push({ code: "widget-unavailable", widget: spec.widgetName });
+                }
+
+                for (const item of spec.preWidgets) {
+                    const preName = typeof item === "string"
+                        ? item.trim()
+                        : shared.firstNonEmptyString([item?.widgetName, item?.widget, item?.name]);
+                    if (!preName || shared.widgetExists(host, preName) === false) {
+                        diagnostics.push({ code: "widget-unavailable", widget: preName || "<unknown>" });
+                    }
+                }
+
+                if (!shared.hasWikifier(host)) {
+                    diagnostics.push({ code: "wikifier-unavailable" });
+                }
+
+                if (spec.containerPassage) {
+                    if (typeof story?.has !== "function") {
+                        diagnostics.push({ code: "passage-api-unavailable" });
+                    } else if (!story.has(spec.containerPassage)) {
+                        diagnostics.push({ code: "container-passage-unavailable", passage: spec.containerPassage });
+                    }
+                }
+
+                if (spec.navigateContainer && typeof engine?.play !== "function") {
+                    diagnostics.push({ code: "native-navigation-unavailable" });
+                }
+
+                if (spec.followPassage && typeof story?.has === "function" && !story.has(spec.followPassage)) {
+                    diagnostics.push({ code: "follow-passage-unavailable", passage: spec.followPassage });
+                }
+
+                return {
+                    ok: diagnostics.length === 0,
+                    targetPassage: spec.followPassage || spec.containerPassage || spec.widgetName || null,
+                    diagnostics,
+                };
+            },
+
+            execute({ recipe, host: execHost, options = {}, tempWrites = [] }) {
+                const host = execHost || defaultHost;
+                const shared = getShared(host);
+                const helpers = shared.resolveHelpers(host);
+                const apis = helpers.resolveHostApis(host);
+                const spec = resolveWidgetTrigger(recipe, shared);
+
+                if (spec.linkOverride && typeof host?.General?.linkOverride === "function") {
+                    host.General.linkOverride(spec.linkOverride);
+                }
+
+                let skipPrimaryWidget = false;
+                if (spec.containerPassage) {
+                    if (spec.navigateContainer) {
+                        if (typeof apis.engine?.play !== "function") {
+                            return { ok: false, reason: "native-navigation-unavailable" };
+                        }
+                        const nav = playWithWidgetTracking(
+                            host, apis, spec.containerPassage, spec.widgetName, tempWrites, shared, helpers
+                        );
+                        if (!nav.ok) return { ok: false, reason: "navigation-rejected", targetPassage: spec.containerPassage };
+                        skipPrimaryWidget = nav.invokedDuringNav;
+                    } else {
+                        if (apis.variables) apis.variables.passage = spec.containerPassage;
+                        if (typeof helpers.assignWritableProperty === "function") {
+                            helpers.assignWritableProperty(apis.state?.active, "title", spec.containerPassage);
+                            helpers.assignWritableProperty(apis.state, "passage", spec.containerPassage);
+                        }
+                    }
+                }
+
+                const calls = formatPreWidgets(spec.preWidgets, shared);
+                if (!skipPrimaryWidget) {
+                    calls.push(shared.formatWidgetCall(spec.widgetName, spec.widgetArgs));
+                }
+
+                if (spec.pinId && apis.variables) {
+                    apis.variables.eventPoolOverride = spec.pinId;
+                }
+
+                try {
+                    if (calls.length > 0) {
+                        const renderEl = host?.document?.createElement ? host.document.createElement("div") : null;
+                        shared.wikifyText(host, calls.join(""), renderEl);
+                        const mountTarget = options.container || shared.findPassageMountNode(host?.document);
+                        if (mountTarget && renderEl) shared.mountRenderedChildren(mountTarget, renderEl);
+                    }
+
+                    const followTarget = spec.followPassage || (
+                        spec.followOverride
+                            ? shared.firstNonEmptyString([
+                                apis.variables?.nightmareRedirect,
+                                Array.isArray(spec.widgetArgs) ? spec.widgetArgs[0] : "",
+                            ])
+                            : ""
+                    );
+
+                    if (followTarget) {
+                        if (typeof apis.engine?.play !== "function") {
+                            return { ok: false, reason: "native-navigation-unavailable", targetPassage: followTarget };
+                        }
+                        const cleanupFollow = shared.installTempHook(host, followTarget, tempWrites, helpers, "CEStoryWidgetTriggerFollow");
+                        try {
+                            const followRes = apis.engine.play(followTarget);
+                            if (followRes === false || (followRes && typeof followRes === "object" && followRes.ok === false)) {
+                                return { ok: false, reason: "navigation-rejected", targetPassage: followTarget };
+                            }
+                        } finally {
+                            if (cleanupFollow) cleanupFollow();
+                        }
+                    }
+
+                    const finalPassage = apis.state?.active?.title || spec.containerPassage || spec.widgetName;
+                    return {
+                        ok: true,
+                        widgetName: spec.widgetName,
+                        targetPassage: finalPassage,
+                    };
+                } finally {
+                    if (spec.pinId && apis.variables && Object.prototype.hasOwnProperty.call(apis.variables, "eventPoolOverride")) {
+                        delete apis.variables.eventPoolOverride;
+                    }
+                }
+            },
+        };
+    }
+
+    const DEFAULT_SETUP_APPLIERS = Object.freeze({
+        time: applyTimePreset,
+        location: applyLocationPreset,
+        npcs: applyNpcsPreset,
+        items: applyItemsPreset,
+        inventory: applyItemsPreset,
+        clothing: applyClothingPreset,
+        wardrobe: applyClothingPreset,
+        flags: applyFlagsPreset,
+        stage: applyFlagsPreset,
+    });
+
+    function registerDefaultSetupAppliers(runner) {
+        if (!runner || typeof runner.registerSetupApplier !== "function") return;
+        for (const [key, applier] of Object.entries(DEFAULT_SETUP_APPLIERS)) {
+            runner.registerSetupApplier(key, applier);
+        }
+    }
+
+    return {
+        CLOTHING_PRESETS,
+        DEFAULT_SETUP_APPLIERS,
+        applyWeather,
+        applyTimePreset,
+        applyLocationPreset,
+        applyNpcsPreset,
+        applyItemsPreset,
+        applyClothingPreset,
+        applyFlagsPreset,
+        resolveWidgetTrigger,
+        createHandler,
+        registerDefaultSetupAppliers,
+    };
+});
