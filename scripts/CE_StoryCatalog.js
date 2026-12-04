@@ -1,6 +1,6 @@
 /**
  * Generated Schema v2 Launch Recipe catalog by tools/build_story_catalog.py.
- * Source SHA-256: 01e97fd08a806853329b54be34ca976bcd666e08b191e2a87f539d2235427b19
+ * Source SHA-256: 8a04ca2e10975918b6f3891fe95d7787e419d9e9357b9d588cde7c76bc65031f
  * Do not edit event definitions in this file.
  */
 (function (root, factory) {
@@ -3536,7 +3536,7 @@
                     "great-hawk",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -3545,10 +3545,38 @@
                     "passage": "Fishing Moor Hawk Hunt"
                 },
                 "setup": {
-                    "location": "moor",
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
                     "npcs": [
                         "Great Hawk"
-                    ]
+                    ],
+                    "time": {
+                        "hour": 12
+                    },
+                    "items": {
+                        "fishingRod": true
+                    },
+                    "flags": {
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 10
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Fishing Moor Hawk Hunt",
@@ -11081,7 +11109,7 @@
                     "whitney",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -11091,15 +11119,53 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "whitney": {}
+                        }
                     },
-                    "location": "pier",
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
                     "npcs": [
                         "Whitney"
-                    ]
+                    ],
+                    "time": {
+                        "hour": 16
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "phase": "idle",
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        },
+                        "weekly.fishing": {
+                            "whitneyBet": false
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Fishing Whitney Pier Bet",
@@ -44525,7 +44591,7 @@
                     "baitshop",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -44537,11 +44603,162 @@
                     "time": {
                         "hour": 12
                     },
-                    "location": "baitshop"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "baitShop",
+                        "outside": 0
+                    },
+                    "flags": {
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Bait Shop",
                 "sourceFile": "overworld-town/loc-baitshop/main.twee",
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:bait-shop-give-fish",
+                "title": "Bait Shop Give Fish",
+                "titleZhCN": "渔具店交付悬赏鱼获",
+                "interactionForm": "occupation-activity",
+                "groupId": "occupation:fishing",
+                "groupTitle": "Fishing",
+                "groupTitleZhCN": "钓鱼系统",
+                "tags": [
+                    "fishing",
+                    "baitshop",
+                    "0.5.12"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "live",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "entryPassage": "Bait Shop",
+                "storyStart": "Bait Shop Give Fish",
+                "sourceFile": "overworld-town/loc-baitshop/main.twee",
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Bait Shop Give Fish"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 12
+                    },
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "baitShop",
+                        "outside": 0
+                    },
+                    "items": {
+                        "foodstuff": {
+                            "haddock": 1
+                        }
+                    },
+                    "npcs": {
+                        "NPCList": {
+                            "0": {
+                                "name": "Morgan",
+                                "description": "middle-aged fisher",
+                                "fullDescription": "middle-aged fisher",
+                                "pronoun": "m",
+                                "gender": "m",
+                                "adult": 1,
+                                "teen": 0,
+                                "type": "human",
+                                "monster": 0,
+                                "penis": "clothed",
+                                "vagina": 0,
+                                "lefthand": 0,
+                                "righthand": 0,
+                                "mouth": 0,
+                                "location": {
+                                    "head": 0,
+                                    "genitals": 0
+                                },
+                                "bold": 0,
+                                "healthmax": 100,
+                                "health": 100,
+                                "arousalmax": 100,
+                                "arousal": 0,
+                                "trust": 0,
+                                "anger": 0,
+                                "stance": 0,
+                                "index": 0,
+                                "virginity": {},
+                                "pronouns": {
+                                    "he": "he",
+                                    "his": "his",
+                                    "hers": "his",
+                                    "him": "him",
+                                    "himself": "himself",
+                                    "man": "man",
+                                    "boy": "boy",
+                                    "men": "men"
+                                }
+                            }
+                        }
+                    },
+                    "flags": {
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "baitShopRequestsCompleted": 0
+                        }
+                    },
+                    "variables": {
+                        "daily.fishing.baitShopRequest": "ready",
+                        "daily.fishing.baitShopRequestFish": "haddock",
+                        "per_npc.bait_shop_owner": {
+                            "name": "Morgan",
+                            "description": "middle-aged fisher",
+                            "fullDescription": "middle-aged fisher",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        }
+                    }
+                },
+                "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -44559,7 +44776,7 @@
                     "baitshop",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -44572,9 +44789,61 @@
                         "hour": 12
                     },
                     "variables": {
-                        "daily.fishing.baitShopRequest": "willRequest"
+                        "daily.fishing.baitShopRequest": "willRequest",
+                        "per_npc.bait_shop_owner": {
+                            "name": "Morgan",
+                            "description": "middle-aged fisher",
+                            "fullDescription": "middle-aged fisher",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        }
                     },
-                    "location": "baitshop"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "baitShop",
+                        "outside": 0
+                    },
+                    "flags": {
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "baitShopRequestsCompleted": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Bait Shop Request",
@@ -44595,7 +44864,7 @@
                     "fishing",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -44605,16 +44874,104 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bait_worm",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "locationsFound": [
+                                "fishingBeach"
+                            ]
+                        }
                     },
-                    "location": "beach"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach.sessionStartTime": 0,
+                        "daily.fishing.fishingBeach.fisher": {}
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Fishing Beach Wait",
                 "sourceFile": "special-fishing/beach/main.twee",
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:fishing-coast-path-approach-down",
+                "title": "Fishing Coast Path Approach Down",
+                "titleZhCN": "海岸小径垂钓下崖",
+                "interactionForm": "occupation-activity",
+                "groupId": "occupation:fishing",
+                "groupTitle": "Fishing",
+                "groupTitleZhCN": "钓鱼系统",
+                "tags": [
+                    "fishing",
+                    "0.5.12"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "live",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "entryPassage": "Coast Path",
+                "storyStart": "Fishing Coast Path Approach Down",
+                "sourceFile": "special-fishing/coast-path/main.twee",
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Fishing Coast Path Approach Down"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 12
+                    },
+                    "location": {
+                        "location": "coastpath",
+                        "bus": "fishingCoastPathApproach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "items": {
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
+                    },
+                    "flags": {
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "locationsFound": [
+                                "fishingCoastPath"
+                            ]
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0
+                    }
+                },
+                "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -44631,7 +44988,7 @@
                     "fishing",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -44641,16 +44998,37 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
                         "fishing": {
                             "locationsFound": [
                                 "fishingCoastPath"
-                            ]
+                            ],
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
                         }
                     },
-                    "location": "coast_path"
+                    "location": {
+                        "location": "coastpath",
+                        "bus": "fishingCoastPath",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingCoastPath.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Fishing Coast Path Wait",
@@ -44671,7 +45049,7 @@
                     "fishing",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -44681,12 +45059,42 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bait_worm",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "locationsFound": [
+                                "fishingForestLake"
+                            ],
+                            "fishingForestLake": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "lake"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "lake_fishing_ice_broken": 1,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Fishing Forest Lake Wait",
@@ -44707,7 +45115,7 @@
                     "fishing",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -44717,12 +45125,43 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bait_worm",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "locationsFound": [
+                                "fishingMoor"
+                            ],
+                            "fishingMoor": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "moor"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Fishing Moor Wait",
@@ -44743,7 +45182,7 @@
                     "fishing",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -44753,12 +45192,39 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bait_worm",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "locationsFound": [
+                                "fishingPier"
+                            ]
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier.sessionStartTime": 0,
+                        "daily.fishing.fishingPier.whitney": {},
+                        "daily.fishing.fishingPier.fisher": {}
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Fishing Pier Wait",
@@ -44778,7 +45244,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -44791,12 +45257,41 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -44816,9 +45311,9 @@
                     "stray-dog",
                     "creature"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/beach/main.twee",
                 "trigger": {
@@ -44829,12 +45324,42 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -44852,7 +45377,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -44865,12 +45390,41 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -44890,7 +45444,7 @@
                     "tentacle",
                     "creature"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -44903,12 +45457,42 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 22,
+                        "daystate": "night"
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -44926,7 +45510,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -44939,12 +45523,41 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -44962,7 +45575,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -44975,12 +45588,41 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -44998,7 +45640,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -45011,12 +45653,107 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
+                },
+                "allowCommit": true,
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:pool:fishing-beach-wait-loop:bite",
+                "title": "Fishing Beach Wait Loop: Fish Bite",
+                "titleZhCN": "海滩钓鱼：鱼儿上钩",
+                "interactionForm": "occupation-activity",
+                "groupId": "occupation:fishing",
+                "groupTitle": "Fishing",
+                "groupTitleZhCN": "钓鱼系统",
+                "tags": [
+                    "fishing",
+                    "0.5.12"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "live",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "special-fishing/beach/main.twee",
+                "trigger": {
+                    "kind": "pool-pin",
+                    "pool": "Fishing Beach Wait Loop",
+                    "poolEventId": "bite",
+                    "entryPassage": "Fishing Beach Wait"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 12
+                    },
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "items": {
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
+                    },
+                    "flags": {
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45034,7 +45771,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -45047,12 +45784,42 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "clothing": "towel",
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 1,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45070,9 +45837,9 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/beach/main.twee",
                 "trigger": {
@@ -45083,12 +45850,42 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "clothing": "towel",
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 1,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45106,7 +45903,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -45119,12 +45916,41 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45143,7 +45969,7 @@
                     "fishing",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -45156,12 +45982,91 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {
+                                "herring": {
+                                    "numCaught": 50,
+                                    "largest": 45,
+                                    "foundIn": [
+                                        "fishingBeach"
+                                    ]
+                                }
+                            },
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "locationsFound": []
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "phase": "fishing",
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        },
+                        "per_npc.fishing_beach_npc_fisher": {
+                            "name": "Sam",
+                            "description": "fisher",
+                            "fullDescription": "fisher",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45179,9 +46084,9 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/beach/main.twee",
                 "trigger": {
@@ -45192,12 +46097,84 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "clothing": "towel",
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 1,
+                        "daily.fishing.eventArrivalTime": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "phase": "fishing",
+                                "age": 0
+                            },
+                            "fisherOgle": 5
+                        },
+                        "per_npc.fishing_beach_npc_fisher": {
+                            "name": "Sam",
+                            "description": "fisher",
+                            "fullDescription": "fisher",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45215,7 +46192,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -45228,12 +46205,82 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 20
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "phase": "fishing",
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        },
+                        "per_npc.fishing_beach_npc_fisher": {
+                            "name": "Sam",
+                            "description": "fisher",
+                            "fullDescription": "fisher",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45251,7 +46298,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -45264,12 +46311,82 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "storm"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "phase": "fishing",
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        },
+                        "per_npc.fishing_beach_npc_fisher": {
+                            "name": "Sam",
+                            "description": "fisher",
+                            "fullDescription": "fisher",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45289,9 +46406,9 @@
                     "stray-dog",
                     "creature"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/beach/main.twee",
                 "trigger": {
@@ -45302,12 +46419,166 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 22,
+                        "daystate": "night"
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
+                },
+                "allowCommit": true,
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:pool:fishing-coast-path-wait-loop:bite",
+                "title": "Fishing Coast Path Wait Loop: Fish Bite",
+                "titleZhCN": "海岸小径垂钓：鱼儿上钩",
+                "interactionForm": "occupation-activity",
+                "groupId": "occupation:fishing",
+                "groupTitle": "Fishing",
+                "groupTitleZhCN": "钓鱼系统",
+                "tags": [
+                    "fishing",
+                    "0.5.12"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "live",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "special-fishing/coast-path/main.twee",
+                "trigger": {
+                    "kind": "pool-pin",
+                    "pool": "Fishing Coast Path Wait Loop",
+                    "poolEventId": "bite",
+                    "entryPassage": "Fishing Coast Path Wait"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 12
+                    },
+                    "location": {
+                        "location": "coastpath",
+                        "bus": "fishingCoastPath",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "items": {
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
+                    },
+                    "flags": {
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "locationsFound": [
+                                "fishingCoastPath"
+                            ]
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingCoastPath.sessionStartTime": 0
+                    }
+                },
+                "allowCommit": true,
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:pool:fishing-coast-path-wait-loop:clothing",
+                "title": "Fishing Coast Path Wait Loop: Clothing Catch",
+                "titleZhCN": "海岸小径垂钓：钓到衣物",
+                "interactionForm": "occupation-activity",
+                "groupId": "occupation:fishing",
+                "groupTitle": "Fishing",
+                "groupTitleZhCN": "钓鱼系统",
+                "tags": [
+                    "fishing",
+                    "0.5.12"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "live",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "special-fishing/coast-path/main.twee",
+                "trigger": {
+                    "kind": "pool-pin",
+                    "pool": "Fishing Coast Path Wait Loop",
+                    "poolEventId": "clothing",
+                    "entryPassage": "Fishing Coast Path Wait"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 12
+                    },
+                    "location": {
+                        "location": "coastpath",
+                        "bus": "fishingCoastPath",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "items": {
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
+                    },
+                    "flags": {
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "locationsFound": [
+                                "fishingCoastPath"
+                            ]
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingCoastPath.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45325,9 +46596,9 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/forest-lake/main.twee",
                 "trigger": {
@@ -45338,12 +46609,38 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "bear",
+                                "eventDanger": 2
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45361,7 +46658,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -45374,12 +46671,101 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
+                },
+                "allowCommit": true,
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:pool:fishing-forest-lake-wait-loop:bite",
+                "title": "Fishing Forest Lake Wait Loop: Fish Bite",
+                "titleZhCN": "森林湖钓鱼：鱼儿上钩",
+                "interactionForm": "occupation-activity",
+                "groupId": "occupation:fishing",
+                "groupTitle": "Fishing",
+                "groupTitleZhCN": "钓鱼系统",
+                "tags": [
+                    "fishing",
+                    "0.5.12"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "live",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "special-fishing/forest-lake/main.twee",
+                "trigger": {
+                    "kind": "pool-pin",
+                    "pool": "Fishing Forest Lake Wait Loop",
+                    "poolEventId": "bite",
+                    "entryPassage": "Fishing Forest Lake Wait"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 12
+                    },
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "items": {
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
+                    },
+                    "flags": {
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45397,9 +46783,9 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/forest-lake/main.twee",
                 "trigger": {
@@ -45410,12 +46796,38 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "boar",
+                                "eventDanger": 2
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45433,7 +46845,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -45446,12 +46858,38 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45469,9 +46907,9 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/forest-lake/main.twee",
                 "trigger": {
@@ -45482,12 +46920,39 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "weatherObj.ice.lake": 50,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45508,9 +46973,9 @@
                     "slime",
                     "creature"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/forest-lake/main.twee",
                 "trigger": {
@@ -45521,12 +46986,39 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "settings.swarmsEnabled": true,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45545,9 +47037,9 @@
                     "fishing",
                     "plant-person"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/forest-lake/main.twee",
                 "trigger": {
@@ -45558,12 +47050,40 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "plant",
+                                "eventDanger": 2
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "hallucinations": 2,
+                        "settings.tentaclesEnabled": true,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45583,9 +47103,9 @@
                     "plant-person",
                     "creature"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/forest-lake/main.twee",
                 "trigger": {
@@ -45596,12 +47116,40 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "plantPerson",
+                                "eventDanger": 2
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "hallucinations": 2,
+                        "settings.plantsEnabled": true,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45621,9 +47169,9 @@
                     "plant-person",
                     "creature"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/forest-lake/main.twee",
                 "trigger": {
@@ -45634,12 +47182,40 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "hallucinations": 2,
+                        "settings.plantsEnabled": true,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45658,9 +47234,9 @@
                     "fishing",
                     "plant-person"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/forest-lake/main.twee",
                 "trigger": {
@@ -45671,12 +47247,40 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "hallucinations": 2,
+                        "settings.tentaclesEnabled": true,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45694,9 +47298,9 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/forest-lake/main.twee",
                 "trigger": {
@@ -45707,12 +47311,38 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "wolf",
+                                "eventDanger": 2
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45730,7 +47360,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -45743,12 +47373,103 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
+                },
+                "allowCommit": true,
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:pool:fishing-moor-wait-loop:bite",
+                "title": "Fishing Moor Wait Loop: Fish Bite",
+                "titleZhCN": "荒原垂钓：鱼儿上钩",
+                "interactionForm": "occupation-activity",
+                "groupId": "occupation:fishing",
+                "groupTitle": "Fishing",
+                "groupTitleZhCN": "钓鱼系统",
+                "tags": [
+                    "fishing",
+                    "0.5.12"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "live",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "special-fishing/moor/main.twee",
+                "trigger": {
+                    "kind": "pool-pin",
+                    "pool": "Fishing Moor Wait Loop",
+                    "poolEventId": "bite",
+                    "entryPassage": "Fishing Moor Wait"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 12
+                    },
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "items": {
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
+                    },
+                    "flags": {
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45768,9 +47489,9 @@
                     "stray-cat",
                     "creature"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/moor/main.twee",
                 "trigger": {
@@ -45781,12 +47502,40 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "cat",
+                                "eventDanger": 2
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45806,7 +47555,7 @@
                     "stray-cat",
                     "creature"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -45819,12 +47568,40 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45844,7 +47621,7 @@
                     "stray-fox",
                     "creature"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -45857,12 +47634,44 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor": {
+                            "sessionStartTime": 0,
+                            "fox": {},
+                            "hikers": {}
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45882,7 +47691,7 @@
                     "great-hawk",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -45898,9 +47707,35 @@
                         "fishingRod": true
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "npcs": [
+                        "Great Hawk"
+                    ],
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 10,
+                        "daily.fishing.fishingMoor.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45918,7 +47753,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -45931,12 +47766,130 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "blocked",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.eventArrivalTime": 0,
+                        "daily.fishing.fishingMoor": {
+                            "sessionStartTime": 0,
+                            "fox": {},
+                            "hikers": {
+                                "phase": "sit",
+                                "drinkOffered": false,
+                                "drinkCount": 0,
+                                "leaveChance": 0
+                            }
+                        },
+                        "per_npc.moor_hiker_1": {
+                            "name": "Taylor",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        },
+                        "per_npc.moor_hiker_2": {
+                            "name": "Casey",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "f",
+                            "gender": "f",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": 0,
+                            "vagina": "clothed",
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 1,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "she",
+                                "his": "her",
+                                "hers": "hers",
+                                "him": "her",
+                                "himself": "herself",
+                                "man": "woman",
+                                "boy": "girl",
+                                "men": "women"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45954,7 +47907,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -45967,12 +47920,127 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "blocked",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor": {
+                            "sessionStartTime": 0,
+                            "fox": {},
+                            "hikers": {
+                                "phase": "sit",
+                                "leaveChance": 1
+                            }
+                        },
+                        "per_npc.moor_hiker_1": {
+                            "name": "Taylor",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        },
+                        "per_npc.moor_hiker_2": {
+                            "name": "Casey",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "f",
+                            "gender": "f",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": 0,
+                            "vagina": "clothed",
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 1,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "she",
+                                "his": "her",
+                                "hers": "hers",
+                                "him": "her",
+                                "himself": "herself",
+                                "man": "woman",
+                                "boy": "girl",
+                                "men": "women"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -45990,7 +48058,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -46003,12 +48071,128 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "blocked",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 19,
+                        "daystate": "dusk"
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor": {
+                            "sessionStartTime": 0,
+                            "fox": {},
+                            "hikers": {
+                                "phase": "sit",
+                                "leaveChance": 0
+                            }
+                        },
+                        "per_npc.moor_hiker_1": {
+                            "name": "Taylor",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        },
+                        "per_npc.moor_hiker_2": {
+                            "name": "Casey",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "f",
+                            "gender": "f",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": 0,
+                            "vagina": "clothed",
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 1,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "she",
+                                "his": "her",
+                                "hers": "hers",
+                                "him": "her",
+                                "himself": "herself",
+                                "man": "woman",
+                                "boy": "girl",
+                                "men": "women"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46026,7 +48210,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -46039,12 +48223,128 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "blocked",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 21,
+                        "daystate": "night"
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor": {
+                            "sessionStartTime": 0,
+                            "fox": {},
+                            "hikers": {
+                                "phase": "sit",
+                                "leaveChance": 0
+                            }
+                        },
+                        "per_npc.moor_hiker_1": {
+                            "name": "Taylor",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        },
+                        "per_npc.moor_hiker_2": {
+                            "name": "Casey",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "f",
+                            "gender": "f",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": 0,
+                            "vagina": "clothed",
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 1,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "she",
+                                "his": "her",
+                                "hers": "hers",
+                                "him": "her",
+                                "himself": "herself",
+                                "man": "woman",
+                                "boy": "girl",
+                                "men": "women"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46062,7 +48362,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -46075,12 +48375,127 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "blocked",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "storm"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor": {
+                            "sessionStartTime": 0,
+                            "fox": {},
+                            "hikers": {
+                                "phase": "sit",
+                                "leaveChance": 0
+                            }
+                        },
+                        "per_npc.moor_hiker_1": {
+                            "name": "Taylor",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        },
+                        "per_npc.moor_hiker_2": {
+                            "name": "Casey",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "f",
+                            "gender": "f",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": 0,
+                            "vagina": "clothed",
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 1,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "she",
+                                "his": "her",
+                                "hers": "hers",
+                                "him": "her",
+                                "himself": "herself",
+                                "man": "woman",
+                                "boy": "girl",
+                                "men": "women"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46098,9 +48513,9 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/moor/main.twee",
                 "trigger": {
@@ -46111,12 +48526,130 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "blocked",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "clothing": "towel",
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 1,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor": {
+                            "sessionStartTime": 0,
+                            "fox": {},
+                            "hikers": {
+                                "phase": "sit",
+                                "leaveChance": 0
+                            },
+                            "hikersOgle": 5
+                        },
+                        "per_npc.moor_hiker_1": {
+                            "name": "Taylor",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        },
+                        "per_npc.moor_hiker_2": {
+                            "name": "Casey",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "f",
+                            "gender": "f",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": 0,
+                            "vagina": "clothed",
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 1,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "she",
+                                "his": "her",
+                                "hers": "hers",
+                                "him": "her",
+                                "himself": "herself",
+                                "man": "woman",
+                                "boy": "girl",
+                                "men": "women"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46136,9 +48669,9 @@
                     "lurker",
                     "creature"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/moor/main.twee",
                 "trigger": {
@@ -46149,12 +48682,41 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "lurker",
+                                "eventDanger": 2
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "settings.lurkersEnabled": true,
+                        "daily.fishing.fishingMoor.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46174,9 +48736,9 @@
                     "lurker",
                     "creature"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/moor/main.twee",
                 "trigger": {
@@ -46187,12 +48749,41 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "settings.lurkersEnabled": true,
+                        "daily.fishing.fishingMoor.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46210,7 +48801,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -46223,12 +48814,41 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "moorHikers",
+                                "eventDanger": 2
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46246,9 +48866,9 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/moor/main.twee",
                 "trigger": {
@@ -46259,12 +48879,40 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "moorHikers",
+                                "eventDanger": 2
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46282,7 +48930,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -46295,12 +48943,110 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor.sessionStartTime": 0
+                    }
+                },
+                "allowCommit": true,
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:pool:fishing-pier-wait-loop:bite",
+                "title": "Fishing Pier Wait Loop: Fish Bite",
+                "titleZhCN": "码头钓鱼：鱼儿上钩",
+                "interactionForm": "occupation-activity",
+                "groupId": "occupation:fishing",
+                "groupTitle": "Fishing",
+                "groupTitleZhCN": "钓鱼系统",
+                "tags": [
+                    "fishing",
+                    "0.5.12"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "live",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "special-fishing/pier/main.twee",
+                "trigger": {
+                    "kind": "pool-pin",
+                    "pool": "Fishing Pier Wait Loop",
+                    "poolEventId": "bite",
+                    "entryPassage": "Fishing Pier Wait"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 12
+                    },
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "items": {
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
+                    },
+                    "flags": {
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46318,7 +49064,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -46331,12 +49077,45 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46355,7 +49134,7 @@
                     "fishing",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -46368,12 +49147,95 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {
+                                "herring": {
+                                    "numCaught": 50,
+                                    "largest": 45,
+                                    "foundIn": [
+                                        "fishingPier"
+                                    ]
+                                }
+                            },
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "locationsFound": []
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "phase": "fishing",
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        },
+                        "per_npc.fishing_pier_npc_fisher": {
+                            "name": "Alex",
+                            "description": "fisher",
+                            "fullDescription": "fisher",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46391,9 +49253,9 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/pier/main.twee",
                 "trigger": {
@@ -46404,12 +49266,89 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "clothing": "towel",
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 1,
+                        "daily.fishing.eventArrivalTime": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "phase": "fishing",
+                                "age": 0
+                            },
+                            "fisherOgle": 5
+                        },
+                        "per_npc.fishing_pier_npc_fisher": {
+                            "name": "Alex",
+                            "description": "fisher",
+                            "fullDescription": "fisher",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46427,7 +49366,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -46440,12 +49379,86 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 20
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "phase": "fishing",
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        },
+                        "per_npc.fishing_pier_npc_fisher": {
+                            "name": "Alex",
+                            "description": "fisher",
+                            "fullDescription": "fisher",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46465,9 +49478,9 @@
                     "swarm",
                     "creature"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/pier/main.twee",
                 "trigger": {
@@ -46478,12 +49491,46 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "settings.swarmsEnabled": true,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46501,7 +49548,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -46514,12 +49561,45 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46539,7 +49619,7 @@
                     "baitshop",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -46552,12 +49632,88 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "baitShopIntro": "fullIntro",
+                            "baitShopRequestsCompleted": 0
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.baitShopRequest": "willRequest",
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        },
+                        "per_npc.bait_shop_owner": {
+                            "name": "Morgan",
+                            "description": "middle-aged fisher",
+                            "fullDescription": "middle-aged fisher",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46577,7 +49733,7 @@
                     "tentacle",
                     "creature"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -46590,12 +49746,45 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46615,7 +49804,7 @@
                     "whitney",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -46628,12 +49817,52 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "whitney": {}
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 16
+                    },
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46653,7 +49882,7 @@
                     "whitney",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -46666,12 +49895,57 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "whitney": {}
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 16
+                    },
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.eventArrivalTime": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "phase": "idle",
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        },
+                        "weekly.fishing": {
+                            "whitneyBet": false
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46689,7 +49963,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -46702,12 +49976,53 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "whitney": {}
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 20
+                    },
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "phase": "bet",
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46725,7 +50040,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -46738,12 +50053,93 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "whitney": {}
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 16
+                    },
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "phase": "fishing",
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        },
+                        "per_npc.fishing_pier_npc_fisher": {
+                            "name": "Alex",
+                            "description": "fisher",
+                            "fullDescription": "fisher",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46763,9 +50159,9 @@
                     "whitney",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/pier/main.twee",
                 "trigger": {
@@ -46776,12 +50172,55 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "whitney": {}
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 16
+                    },
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "whitneyromance": 1,
+                        "daily.fishing.eventArrivalTime": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "phase": "idle",
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46799,7 +50238,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -46812,12 +50251,53 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "whitney": {}
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 16
+                    },
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "phase": "idle",
+                                "age": 13,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46835,7 +50315,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -46848,12 +50328,53 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "whitney": {}
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 20
+                    },
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "phase": "idle",
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -46871,7 +50392,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -46884,12 +50405,45 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "storm"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
