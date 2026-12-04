@@ -1,6 +1,6 @@
 /**
  * Generated Schema v2 Launch Recipe catalog by tools/build_story_catalog.py.
- * Source SHA-256: 01e97fd08a806853329b54be34ca976bcd666e08b191e2a87f539d2235427b19
+ * Source SHA-256: 64f94090cafe49562580468426207fa62b298ef1221272e03ad406392ff6306d
  * Do not edit event definitions in this file.
  */
 (function (root, factory) {
@@ -24164,9 +24164,9 @@
                 "groupTitle": "Town Street",
                 "groupTitleZhCN": "城镇街道",
                 "tags": [],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-street/widgets.twee",
                 "trigger": {
@@ -24176,7 +24176,17 @@
                     "entryPassage": "Domus Street"
                 },
                 "setup": {
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 15,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "variables": {
+                        "exposed": 0,
+                        "photo_high_caught": 1
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -25107,6 +25117,60 @@
             },
             {
                 "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:bus-seat",
+                "title": "Bus Thugs Interception",
+                "titleZhCN": "公交 Bailey 打手盘查拦截入口",
+                "interactionForm": "random-encounter",
+                "groupId": "encounter:street-thugs",
+                "groupTitle": "Bailey's Thugs",
+                "groupTitleZhCN": "Bailey 打手追捕",
+                "tags": [
+                    "bailey-thugs",
+                    "bailey",
+                    "bus",
+                    "0.5.13"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "overworld-town/loc-bus/main.twee",
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Bus seat"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 22,
+                        "dayState": "night"
+                    },
+                    "location": "bus",
+                    "bus": "high",
+                    "outside": 0,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    },
+                    "variables": {
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "rng": 95,
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "rentThug": {
+                            "anger": 5,
+                            "angerCountdown": 0,
+                            "traps": []
+                        }
+                    }
+                },
+                "allowCommit": true,
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:bus-thug-extreme-2",
                 "title": "Bus Thug Extreme 2",
                 "titleZhCN": "公交 Bailey 打手极端拦截",
@@ -25120,7 +25184,7 @@
                     "bus",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -25132,10 +25196,43 @@
                     "variables": {
                         "rentThug": {
                             "anger": 5,
-                            "traps": []
-                        }
+                            "traps": [],
+                            "angerCountdown": 0
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "phase": 0,
+                        "rng": 95
                     },
-                    "location": "bus"
+                    "location": "bus",
+                    "time": {
+                        "hour": 22,
+                        "dayState": "night"
+                    },
+                    "bus": "domus",
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        },
+                        "0": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "traits": [
+                                "unforgiving"
+                            ]
+                        },
+                        "1": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m"
+                        },
+                        "2": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m"
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Bus Thug Extreme 2",
@@ -25158,8 +25255,8 @@
                     "bus",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -25170,10 +25267,35 @@
                     "variables": {
                         "rentThug": {
                             "anger": 3,
-                            "traps": []
-                        }
+                            "traps": [],
+                            "angerCountdown": 1
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "rng": 80
                     },
-                    "location": "bus"
+                    "location": "bus",
+                    "time": {
+                        "hour": 22,
+                        "dayState": "night"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        },
+                        "0": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m"
+                        },
+                        "1": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m"
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Bus Thug Inspection Leave",
@@ -25196,7 +25318,7 @@
                     "bus",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -25208,14 +25330,114 @@
                     "variables": {
                         "rentThug": {
                             "anger": 4,
-                            "traps": []
-                        }
+                            "traps": [],
+                            "angerCountdown": 0
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "rng": 90
                     },
-                    "location": "bus"
+                    "location": "bus",
+                    "time": {
+                        "hour": 14,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        },
+                        "0": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m"
+                        },
+                        "1": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m"
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Bus Thug Shakedown Leave",
                 "sourceFile": "overworld-town/loc-bus/thug.twee",
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:thug-confrontation-fight-finish",
+                "title": "Thug Confrontation Fight Finish (Thugged It Out)",
+                "titleZhCN": "Bailey 打手满怒围堵羞辱胜利结算",
+                "interactionForm": "random-encounter",
+                "groupId": "encounter:street-thugs",
+                "groupTitle": "Bailey's Thugs",
+                "groupTitleZhCN": "Bailey 打手追捕",
+                "tags": [
+                    "bailey-thugs",
+                    "bailey",
+                    "0.5.13"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "overworld-town/loc-street/events.twee",
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Thug Confrontation Fight Finish"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 14,
+                        "dayState": "day"
+                    },
+                    "location": "town",
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        },
+                        "0": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "traits": [
+                                "unforgiving"
+                            ]
+                        },
+                        "1": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m"
+                        },
+                        "2": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m"
+                        },
+                        "3": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m"
+                        }
+                    },
+                    "variables": {
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "enemyarousal": 100,
+                        "enemyarousalmax": 100,
+                        "enemyhealth": 0,
+                        "rentThug": {
+                            "anger": 5,
+                            "angerCountdown": 0,
+                            "traps": []
+                        }
+                    }
+                },
+                "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -25230,11 +25452,12 @@
                 "groupTitleZhCN": "Bailey 打手追捕",
                 "tags": [
                     "bailey-thugs",
-                    "bailey"
+                    "bailey",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
-                "riskLevel": "R1",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-street/widgets.twee",
                 "trigger": {
@@ -25247,10 +25470,25 @@
                     "variables": {
                         "rentThug": {
                             "anger": 3,
-                            "traps": []
-                        }
+                            "traps": [],
+                            "angerCountdown": 1
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "exposed": 0
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -25267,11 +25505,12 @@
                 "groupTitleZhCN": "Bailey 打手追捕",
                 "tags": [
                     "bailey-thugs",
-                    "bailey"
+                    "bailey",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
-                "riskLevel": "R1",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-street/widgets.twee",
                 "trigger": {
@@ -25283,11 +25522,26 @@
                 "setup": {
                     "variables": {
                         "rentThug": {
-                            "anger": 3,
-                            "traps": []
-                        }
+                            "anger": 5,
+                            "traps": [],
+                            "angerCountdown": 0
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "exposed": 0
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -25304,11 +25558,12 @@
                 "groupTitleZhCN": "Bailey 打手追捕",
                 "tags": [
                     "bailey-thugs",
-                    "bailey"
+                    "bailey",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
-                "riskLevel": "R1",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-street/widgets.twee",
                 "trigger": {
@@ -25320,11 +25575,26 @@
                 "setup": {
                     "variables": {
                         "rentThug": {
-                            "anger": 3,
-                            "traps": []
-                        }
+                            "anger": 2,
+                            "traps": [],
+                            "angerCountdown": 0
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "exposed": 0
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -25342,11 +25612,12 @@
                 "tags": [
                     "bailey-thugs",
                     "bailey",
-                    "stray-dog"
+                    "stray-dog",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
-                "riskLevel": "R1",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-street/widgets.twee",
                 "trigger": {
@@ -25359,10 +25630,25 @@
                     "variables": {
                         "rentThug": {
                             "anger": 3,
-                            "traps": []
-                        }
+                            "traps": [],
+                            "angerCountdown": 1
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "exposed": 0
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -25379,9 +25665,10 @@
                 "groupTitleZhCN": "Bailey 打手追捕",
                 "tags": [
                     "bailey-thugs",
-                    "bailey"
+                    "bailey",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -25396,10 +25683,25 @@
                     "variables": {
                         "rentThug": {
                             "anger": 3,
-                            "traps": []
-                        }
+                            "traps": [],
+                            "angerCountdown": 1
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "exposed": 0
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -25416,11 +25718,12 @@
                 "groupTitleZhCN": "Bailey 打手追捕",
                 "tags": [
                     "bailey-thugs",
-                    "bailey"
+                    "bailey",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
-                "riskLevel": "R1",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-street/widgets.twee",
                 "trigger": {
@@ -25433,10 +25736,30 @@
                     "variables": {
                         "rentThug": {
                             "anger": 3,
-                            "traps": []
-                        }
+                            "traps": [
+                                {
+                                    "location": "domus",
+                                    "endTime": 999999999
+                                }
+                            ],
+                            "angerCountdown": 1
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "exposed": 0
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -25453,9 +25776,10 @@
                 "groupTitleZhCN": "Bailey 打手追捕",
                 "tags": [
                     "bailey-thugs",
-                    "bailey"
+                    "bailey",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -25468,12 +25792,23 @@
                 },
                 "setup": {
                     "variables": {
-                        "rentThug": {
-                            "anger": 3,
-                            "traps": []
-                        }
+                        "rentThug": null,
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "exposed": 0
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -25490,11 +25825,12 @@
                 "groupTitleZhCN": "Bailey 打手追捕",
                 "tags": [
                     "bailey-thugs",
-                    "bailey"
+                    "bailey",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
-                "riskLevel": "R1",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-street/widgets.twee",
                 "trigger": {
@@ -25506,11 +25842,26 @@
                 "setup": {
                     "variables": {
                         "rentThug": {
-                            "anger": 3,
-                            "traps": []
-                        }
+                            "anger": 2,
+                            "traps": [],
+                            "angerCountdown": 1
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "exposed": 0
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -25527,11 +25878,12 @@
                 "groupTitleZhCN": "Bailey 打手追捕",
                 "tags": [
                     "bailey-thugs",
-                    "bailey"
+                    "bailey",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
-                "riskLevel": "R1",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-street/widgets.twee",
                 "trigger": {
@@ -25544,10 +25896,25 @@
                     "variables": {
                         "rentThug": {
                             "anger": 3,
-                            "traps": []
-                        }
+                            "traps": [],
+                            "angerCountdown": 1
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "exposed": 0
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -25564,11 +25931,12 @@
                 "groupTitleZhCN": "Bailey 打手追捕",
                 "tags": [
                     "bailey-thugs",
-                    "bailey"
+                    "bailey",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
-                "riskLevel": "R1",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-street/widgets.twee",
                 "trigger": {
@@ -25580,11 +25948,31 @@
                 "setup": {
                     "variables": {
                         "rentThug": {
-                            "anger": 3,
-                            "traps": []
-                        }
+                            "anger": 2,
+                            "traps": [
+                                {
+                                    "location": "domus",
+                                    "endTime": 999999999
+                                }
+                            ],
+                            "angerCountdown": 0
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "exposed": 0
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -25601,9 +25989,10 @@
                 "groupTitleZhCN": "Bailey 打手追捕",
                 "tags": [
                     "bailey-thugs",
-                    "bailey"
+                    "bailey",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -25617,11 +26006,26 @@
                 "setup": {
                     "variables": {
                         "rentThug": {
-                            "anger": 3,
-                            "traps": []
-                        }
+                            "anger": 1,
+                            "traps": [],
+                            "angerCountdown": 0
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "exposed": 0
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -26195,8 +26599,8 @@
                     "kylar",
                     "manor"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -26204,7 +26608,13 @@
                     "passage": "Manor Forage"
                 },
                 "setup": {
-                    "location": "manor"
+                    "location": "kylarmanor_grounds",
+                    "bus": "kylarmanor",
+                    "outside": 1,
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_parents_trust": 50
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Forage",
@@ -26226,8 +26636,8 @@
                     "manor",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -26236,9 +26646,24 @@
                 },
                 "setup": {
                     "location": "kylarmanor_outside",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "bus": "kylarmanor",
+                    "outside": 1,
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_parents_trust": 40,
+                        "kylar_manor_secret": 3,
+                        "kylar_sleep_abduction": 1,
+                        "kylar_altar_research": [
+                            "library",
+                            "temple"
+                        ]
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Garden",
@@ -26259,8 +26684,8 @@
                     "kylar",
                     "manor"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -26268,7 +26693,19 @@
                     "passage": "Manor Grounds"
                 },
                 "setup": {
-                    "location": "kylarmanor_grounds"
+                    "location": "kylarmanor_grounds",
+                    "bus": "kylarmanor",
+                    "outside": 1,
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_parents_trust": 50
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Grounds",
@@ -26290,8 +26727,8 @@
                     "manor",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -26300,9 +26737,23 @@
                 },
                 "setup": {
                     "location": "kylarmanor",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "bus": "kylarmanor",
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_parents_trust": 60,
+                        "kylar_manor_secret": 3,
+                        "kylar_sleep_abduction": 1,
+                        "kylar_altar_research": [
+                            "library",
+                            "temple"
+                        ]
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Hall",
@@ -26323,8 +26774,8 @@
                     "kylar",
                     "manor"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -26332,7 +26783,12 @@
                     "passage": "Manor Kitchen"
                 },
                 "setup": {
-                    "location": "kylarmanor"
+                    "location": "kylarmanor",
+                    "bus": "kylarmanor",
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_parents_trust": 40
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Kitchen",
@@ -26353,8 +26809,8 @@
                     "kylar",
                     "manor"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -26362,10 +26818,24 @@
                     "passage": "Manor Kylar"
                 },
                 "setup": {
-                    "location": "manor",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "location": "kylarmanor",
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 30,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "hour": 20,
+                        "dayState": "dusk"
+                    },
+                    "bus": "kylarmanor",
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_parents_trust": 100
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Kylar",
@@ -26387,7 +26857,7 @@
                     "manor",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -26397,9 +26867,29 @@
                 },
                 "setup": {
                     "location": "kylarmanor",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 30,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "hour": 20,
+                        "dayState": "dusk"
+                    },
+                    "bus": "kylarmanor",
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_manor_secret": 3,
+                        "kylar_sleep_abduction": 1,
+                        "kylar_altar_research": [
+                            "library",
+                            "temple"
+                        ],
+                        "kylar_parents_trust": 100
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Kylar Room",
@@ -26407,6 +26897,52 @@
                 "legacyEventIds": [
                     "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm:manor-kylar-room"
                 ],
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:manor-kylar-secret",
+                "title": "Manor Kylar Secret (Monstrance Discovery)",
+                "titleZhCN": "Kylar 庄园密室圣体匣发现",
+                "interactionForm": "storyline",
+                "groupId": "story:kylar-manor",
+                "groupTitle": "Kylar Parents Manor",
+                "groupTitleZhCN": "Kylar 父母庄园线",
+                "tags": [
+                    "kylar",
+                    "manor",
+                    "0.5.13"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "overworld-town/special-kylar/manor.twee",
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Manor Kylar Secret"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 20,
+                        "dayState": "dusk"
+                    },
+                    "location": "kylarmanor",
+                    "bus": "kylarmanor",
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_manor_secret": 1,
+                        "kylar_parents_trust": 100
+                    }
+                },
+                "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -26423,8 +26959,8 @@
                     "kylar",
                     "manor"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -26432,7 +26968,12 @@
                     "passage": "Manor Lab"
                 },
                 "setup": {
-                    "location": "kylarmanor"
+                    "location": "kylarmanor",
+                    "bus": "kylarmanor",
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_parents_trust": 40
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Lab",
@@ -26454,8 +26995,8 @@
                     "manor",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -26463,10 +27004,25 @@
                     "passage": "Manor Parents Room"
                 },
                 "setup": {
-                    "location": "manor",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "location": "kylarmanor",
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "bus": "kylarmanor",
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_manor_secret": 3,
+                        "kylar_sleep_abduction": 1,
+                        "kylar_altar_research": [
+                            "library",
+                            "temple",
+                            "tape"
+                        ],
+                        "kylar_parents_trust": 60
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Parents Room",
@@ -26487,7 +27043,7 @@
                     "kylar",
                     "manor"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -26496,10 +27052,25 @@
                     "passage": "Manor Sleep Abduction"
                 },
                 "setup": {
-                    "location": "manor",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "location": "kylarmanor",
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 30,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "hour": 23,
+                        "dayState": "night"
+                    },
+                    "bus": "kylarmanor",
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_manor_secret": 3,
+                        "kylar_sleep_abduction": 1
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Sleep Abduction",
@@ -26521,8 +27092,8 @@
                     "manor",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -26533,13 +27104,29 @@
                     "variables": {
                         "kylar_altar_research": [
                             "library",
-                            "temple"
-                        ]
+                            "temple",
+                            "tape"
+                        ],
+                        "syndromekylar": 1,
+                        "kylar_manor_secret": 3,
+                        "kylar_sleep_abduction": 1,
+                        "kylar_parents_trust": 80,
+                        "speech_attitude": "neutral"
                     },
-                    "location": "manor",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "location": "kylarmanor",
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 30,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "hour": 20,
+                        "dayState": "dusk"
+                    },
+                    "bus": "kylarmanor"
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Tape",
@@ -26561,8 +27148,8 @@
                     "manor",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -26570,14 +27157,92 @@
                     "passage": "Manor Tape Wake"
                 },
                 "setup": {
-                    "location": "manor",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "location": "kylarmanor",
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 30,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "hour": 2,
+                        "dayState": "night"
+                    },
+                    "bus": "kylarmanor",
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_manor_secret": 3,
+                        "kylar_sleep_abduction": 1,
+                        "kylar_altar_research": [
+                            "library",
+                            "temple",
+                            "tape"
+                        ]
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Tape Wake",
                 "sourceFile": "overworld-town/special-kylar/manor.twee",
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:school-library-altar",
+                "title": "School Library: Kylar Altar Research",
+                "titleZhCN": "学校图书馆：Kylar 祭坛线索调查",
+                "interactionForm": "storyline",
+                "groupId": "story:kylar-manor",
+                "groupTitle": "Kylar Parents Manor",
+                "groupTitleZhCN": "Kylar 父母庄园线",
+                "tags": [
+                    "kylar",
+                    "manor",
+                    "school",
+                    "0.5.13"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "overworld-town/loc-school/library.twee",
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "School Library"
+                },
+                "setup": {
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 8,
+                        "dayState": "dawn"
+                    },
+                    "location": "school",
+                    "bus": "schoollibrary",
+                    "outside": 0,
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active"
+                        },
+                        "Sydney": {
+                            "init": 1
+                        }
+                    },
+                    "variables": {
+                        "schoolstate": "early",
+                        "exposed": 0,
+                        "kylar_manor_secret": 3,
+                        "kylar_sleep_abduction": 1,
+                        "kylar_altar_research": [],
+                        "kylar_altar_library": 90,
+                        "sydneySeen": [
+                            "library"
+                        ]
+                    }
+                },
+                "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -26597,8 +27262,8 @@
                     "manor",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -26608,13 +27273,26 @@
                 "setup": {
                     "variables": {
                         "kylar_altar_research": [
-                            "library"
-                        ]
+                            "library",
+                            "temple"
+                        ],
+                        "kylar_manor_secret": 3,
+                        "kylar_sleep_abduction": 1,
+                        "temple_scriptorium_known": 2,
+                        "per_npc": {}
                     },
                     "location": "temple",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active"
+                        },
+                        "0": {
+                            "name": "monk",
+                            "pronoun": "m",
+                            "gender": "m"
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Temple Scriptorium Altar",
@@ -28533,11 +29211,13 @@
                 "groupTitleZhCN": "孤儿院与房租",
                 "tags": [
                     "orphanage",
-                    "bailey"
+                    "bailey",
+                    "bailey-thugs",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
                     "kind": "passage",
@@ -28545,9 +29225,39 @@
                 },
                 "setup": {
                     "location": "home",
-                    "npcs": [
-                        "Bailey"
-                    ]
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        },
+                        "0": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m"
+                        },
+                        "1": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m"
+                        }
+                    },
+                    "bus": "home",
+                    "variables": {
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "rentMoney": 1000,
+                        "phase": "willing",
+                        "event": {
+                            "buffer": [
+                                {},
+                                {}
+                            ]
+                        },
+                        "rentThug": {
+                            "anger": 3,
+                            "angerCountdown": 1,
+                            "traps": []
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Thug Rent",
@@ -47509,8 +48219,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -47519,14 +48229,80 @@
                 },
                 "setup": {
                     "location": "studio",
-                    "npcs": [
-                        "Briar",
-                        "Niki"
-                    ]
+                    "npcs": {
+                        "Briar": {
+                            "init": 1
+                        },
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "studio",
+                    "outside": 0,
+                    "variables": {
+                        "photo": {},
+                        "nikiSeen": [
+                            "studio"
+                        ]
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Photo",
                 "sourceFile": "overworld-town/loc-photography/main.twee",
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:photo-ask",
+                "title": "Photo Ask (High Street Flyers Job)",
+                "titleZhCN": "向 Niki 询问高街传单打工前置",
+                "interactionForm": "occupation-activity",
+                "groupId": "occupation:photography",
+                "groupTitle": "Photography & Flyers",
+                "groupTitleZhCN": "摄影棚与高街传单",
+                "tags": [
+                    "photography",
+                    "niki",
+                    "flyers",
+                    "0.5.13"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "overworld-town/loc-photography/main.twee",
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Photo Ask"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "location": "studio",
+                    "bus": "studio",
+                    "outside": 0,
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "variables": {
+                        "photo": {},
+                        "nikiSeen": [
+                            "studio"
+                        ]
+                    }
+                },
+                "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -47579,8 +48355,8 @@
                     "niki",
                     "0.5.11"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -47588,10 +48364,25 @@
                     "passage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "high",
-                    "npcs": [
-                        "Niki"
-                    ]
+                    "location": "studio",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "studio",
+                    "outside": 0,
+                    "variables": {
+                        "photo": {},
+                        "nikiSeen": [
+                            "studio"
+                        ]
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Photo High Start",
@@ -47650,8 +48441,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -47662,7 +48453,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47681,8 +48547,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -47693,7 +48559,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47712,8 +48653,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -47724,7 +48665,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47743,8 +48759,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -47755,7 +48771,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47774,8 +48865,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -47786,7 +48877,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47805,8 +48971,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -47817,7 +48983,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47836,8 +49077,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -47848,7 +49089,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47867,8 +49183,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -47879,7 +49195,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47898,8 +49289,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -47910,7 +49301,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47929,8 +49395,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -47941,7 +49407,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47960,8 +49501,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -47972,7 +49513,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 5,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 1,
+                            "shop": 0,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47991,8 +49607,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -48003,7 +49619,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 14,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 30,
+                        "photo_timer": 60,
+                        "photo_flyers": 40,
+                        "photo_interest": 8,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 2,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48022,8 +49713,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -48034,7 +49725,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 14,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 35,
+                        "photo_timer": 60,
+                        "photo_flyers": 50,
+                        "photo_interest": 10,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 4,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48053,9 +49819,9 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
                 "trigger": {
@@ -48065,7 +49831,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 14,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 45,
+                        "photo_timer": 60,
+                        "photo_flyers": 70,
+                        "photo_interest": 12,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 6,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48084,9 +49925,9 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
                 "trigger": {
@@ -48096,7 +49937,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 14,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 55,
+                        "photo_timer": 60,
+                        "photo_flyers": 90,
+                        "photo_interest": 15,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 8,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48115,9 +50031,9 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
                 "trigger": {
@@ -48127,7 +50043,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 14,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 65,
+                        "photo_timer": 60,
+                        "photo_flyers": 110,
+                        "photo_interest": 20,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 12,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48146,8 +50137,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -48158,7 +50149,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 1,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 0,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48177,8 +50243,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -48189,7 +50255,85 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        },
+                        "fame": {
+                            "model": 200
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48208,8 +50352,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -48220,7 +50364,85 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        },
+                        "fame": {
+                            "model": 400
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48239,8 +50461,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -48251,7 +50473,85 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        },
+                        "fame": {
+                            "model": 600
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48270,8 +50570,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -48282,7 +50582,85 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        },
+                        "fame": {
+                            "model": 800
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48301,8 +50679,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -48313,7 +50691,85 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        },
+                        "fame": {
+                            "model": 1000
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48332,8 +50788,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -48344,7 +50800,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 2,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 0,
+                            "shopping_centre": 0,
+                            "park": 1,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48363,8 +50894,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -48375,7 +50906,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 7,
+                        "photo_attention": {
+                            "sea": 1,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 0,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48394,8 +51000,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -48406,7 +51012,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48425,8 +51106,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -48437,7 +51118,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 3,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 0,
+                            "shopping_centre": 1,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48456,8 +51212,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -48468,7 +51224,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 6,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 1,
+                            "bus_stop": 0,
+                            "shop": 0,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48487,8 +51318,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -48499,7 +51330,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "rain",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 15,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48518,8 +51424,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -48530,7 +51436,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "snow",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 10,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
