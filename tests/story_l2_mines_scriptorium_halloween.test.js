@@ -1444,10 +1444,11 @@ test('Slice 2: Temple Scriptorium & Calligraphy L2 recipes run search, lockpick,
   const events = loadCatalogEvents();
   const byId = new Map(events.map(e => [e.eventId, e]));
 
-  // Temple Scriptorium Altar remains untouched at L1 for T10
-  const altar = byId.get('dol-0.5.13.8:passage:temple-scriptorium-altar');
-  assert.ok(altar);
-  assert.equal(altar.playabilityTier, 'L1');
+  // Temple Scriptorium Altar is left to T10 (not touched by T9's recipe overlay)
+  const t9Recipe = JSON.parse(fs.readFileSync(RECIPE_PATH, 'utf8'));
+  assert.equal(Object.prototype.hasOwnProperty.call(t9Recipe.overrides || {}, 'dol-0.5.13.8:passage:temple-scriptorium-altar'), false);
+  assert.equal((t9Recipe.events || []).some(e => e.eventId === 'dol-0.5.13.8:passage:temple-scriptorium-altar'), false);
+  assert.ok(byId.get('dol-0.5.13.8:passage:temple-scriptorium-altar'));
 
   const scriptoriumIds = [
     'dol-0.5.13.8:passage:temple-scriptorium',
