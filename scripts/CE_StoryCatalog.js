@@ -1,6 +1,6 @@
 /**
  * Generated Schema v2 Launch Recipe catalog by tools/build_story_catalog.py.
- * Source SHA-256: d08175243da75a497a942df0579be481c1cb3d048323e98851d9ace8cb5ea1db
+ * Source SHA-256: d25cfb73c160f623a2d8e937a995e5adebd03270f7aa5133982475604b182c1e
  * Do not edit event definitions in this file.
  */
 (function (root, factory) {
@@ -69,7 +69,8 @@
                 "storyStart": "Farm Alex Birth",
                 "sourceFile": "overworld-plains/loc-farm/cottage.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -108,7 +109,8 @@
                 "storyStart": "Farm Alex Forgotten Birth",
                 "sourceFile": "overworld-plains/loc-farm/cottage.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -154,7 +156,8 @@
                 "storyStart": "Farm Alex Missed Birth",
                 "sourceFile": "overworld-plains/loc-farm/cottage.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -208,7 +211,8 @@
                 "storyStart": "Farm Horses Wait",
                 "sourceFile": "overworld-plains/loc-farm/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -254,7 +258,8 @@
                 "storyStart": "Farm Intro",
                 "sourceFile": "overworld-plains/loc-farm/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -294,7 +299,8 @@
                 "storyStart": "Farm PC Birth",
                 "sourceFile": "overworld-plains/loc-farm/cottage.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -340,7 +346,8 @@
                 "storyStart": "Farm PC Ultrasound Pics Show",
                 "sourceFile": "overworld-plains/loc-farm/cottage.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -387,7 +394,8 @@
                 "storyStart": "Farm Spank Wait",
                 "sourceFile": "overworld-plains/loc-farm/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -456,7 +464,8 @@
                     "dol-0.5.10.12:farm:woodland-work"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -541,7 +550,8 @@
                     "dol-0.5.10.12:farm:work"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -597,7 +607,8 @@
                 },
                 "allowCommit": true,
                 "requirements": [],
-                "adapterKey": "CEStoryDirectEntry"
+                "adapterKey": "CEStoryDirectEntry",
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -641,7 +652,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -686,7 +698,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -731,7 +744,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -779,7 +793,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -1415,7 +1430,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "Avery 办公室暖场贞操惩罚：补全 endear=20 防止工资/好感 NaN，且 hour=13 支持后续工作选单"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -1472,7 +1488,8 @@
                     "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity:avery-card"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -1557,7 +1574,8 @@
                     "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity:avery-date"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -1611,7 +1629,8 @@
                     "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity:avery-dismissal-bar"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -1656,7 +1675,8 @@
                 "storyStart": "Avery Dismissal Intro",
                 "sourceFile": "overworld-town/special-avery/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -1716,7 +1736,8 @@
                     "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity:avery-helicopter"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -1774,7 +1795,8 @@
                     "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity:avery-office-assistant"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -1835,7 +1857,8 @@
                     "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity:avery-office-meeting"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -1860,7 +1883,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Avery School Pickup Alone Escape",
                 "sourceFile": "overworld-town/special-avery/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -1996,7 +2019,8 @@
                 "storyStart": "Mansion Intro",
                 "sourceFile": "overworld-town/special-avery/mansion intro.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -2054,7 +2078,8 @@
                     "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity:mansion-intro-orphanage-avery"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -2119,7 +2144,8 @@
                 "storyStart": "Mansion Return Bed Work",
                 "sourceFile": "overworld-town/special-avery/mansion return.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -2172,7 +2198,8 @@
                     "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity:skyscraper-foundation-avery"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -2312,7 +2339,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -2396,7 +2424,7 @@
                         "Robin"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Orphanage",
                 "sourceFile": "overworld-town/loc-home/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -2430,7 +2458,7 @@
                         "Robin"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Rent Intro",
                 "sourceFile": "overworld-town/loc-home/rent.twee",
                 "legacyEventIds": [
@@ -2491,7 +2519,8 @@
                 "storyStart": "Wolf Cave",
                 "sourceFile": "overworld-forest/loc-wolfpack/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -2541,7 +2570,8 @@
                 "storyStart": "Wolf Cave Hurt Pup",
                 "sourceFile": "base-system/pregnancy/children-events.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -2590,7 +2620,8 @@
                 "storyStart": "Wolf Patrol Intro",
                 "sourceFile": "overworld-forest/loc-wolfpack/wolf.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -2665,7 +2696,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -2712,7 +2744,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -2797,7 +2830,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -2876,7 +2910,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -2924,7 +2959,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -3000,7 +3036,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -3076,7 +3113,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -3126,7 +3164,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -3613,7 +3652,8 @@
                     "dol-0.5.10.12:eden-cabin-and-gifts:eden-asylum-rescue"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -3679,7 +3719,8 @@
                     "dol-0.5.10.12:eden-cabin-and-gifts:eden-cabin"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -3731,7 +3772,8 @@
                 "storyStart": "Eden Caged",
                 "sourceFile": "overworld-forest/loc-cabin/punishment.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -3784,7 +3826,8 @@
                     "dol-0.5.10.12:eden-cabin-and-gifts:eden-caged-intro"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -3830,7 +3873,8 @@
                 "storyStart": "Eden Christmas Turn",
                 "sourceFile": "overworld-forest/loc-cabin/christmas.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -3885,7 +3929,8 @@
                 },
                 "allowCommit": false,
                 "requirements": [],
-                "adapterKey": "CEStoryDirectEntry"
+                "adapterKey": "CEStoryDirectEntry",
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -3931,7 +3976,8 @@
                 "storyStart": "Eden Nightmare",
                 "sourceFile": "overworld-forest/loc-cabin/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -3980,7 +4026,8 @@
                 },
                 "allowCommit": true,
                 "requirements": [],
-                "adapterKey": "CEStoryDirectEntry"
+                "adapterKey": "CEStoryDirectEntry",
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -4031,7 +4078,8 @@
                     "dol-0.5.10.12:eden-cabin-and-gifts:eden-radio-intro"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -4077,7 +4125,8 @@
                 "storyStart": "Eden Raft Intro",
                 "sourceFile": "overworld-forest/loc-cabin/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -4128,7 +4177,8 @@
                     "dol-0.5.10.12:eden-cabin-and-gifts:eden-recaptured"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -4183,7 +4233,8 @@
                     "dol-0.5.10.12:robin-forest-lake-and-hunting-encounters:eden-robin-caged-caught"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -4235,7 +4286,8 @@
                     "dol-0.5.10.12:eden-cabin-and-gifts:eden-spring-intro"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -4288,7 +4340,8 @@
                     "dol-0.5.10.12:eden-cabin-and-gifts:eden-supplies"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -4339,7 +4392,8 @@
                     "dol-0.5.10.12:bird-tower-and-bird-events:bird-capture"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -4393,7 +4447,8 @@
                 "storyStart": "Bird Hunt Ambush Wait",
                 "sourceFile": "overworld-plains/loc-bird/hunts.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -4445,7 +4500,8 @@
                 "storyStart": "Bird Hunt Estate Steal Intro",
                 "sourceFile": "overworld-plains/loc-bird/hunts.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -4506,7 +4562,8 @@
                     "dol-0.5.10.12:bird-tower-and-bird-events:bird-hunt-intro"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -4558,7 +4615,8 @@
                 "storyStart": "Bird Hunt Silver Escape",
                 "sourceFile": "overworld-plains/loc-bird/hunts.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -4610,7 +4668,8 @@
                 "storyStart": "Bird Hunt Silver Steal Wait",
                 "sourceFile": "overworld-plains/loc-bird/hunts.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -4674,7 +4733,8 @@
                 "storyStart": "Bird Hunt Start",
                 "sourceFile": "overworld-plains/loc-bird/hunts.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -4769,7 +4829,8 @@
                     "dol-0.5.10.12:bird-tower-and-bird-events:bird-tower"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -4840,7 +4901,8 @@
                     "dol-0.5.10.12:bird-tower-and-bird-events:bird-tower-build"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -4903,7 +4965,8 @@
                     "dol-0.5.10.12:bird-tower-and-bird-events:bird-tower-casual-flight"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -4963,7 +5026,8 @@
                     "dol-0.5.10.12:bird-tower-and-bird-events:bird-tower-mating-ritual-start"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -5022,7 +5086,8 @@
                     "dol-0.5.10.12:bird-tower-and-bird-events:bird-tower-night-flight"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -5084,7 +5149,8 @@
                 "storyStart": "Fishing Moor Hawk Hunt",
                 "sourceFile": "special-fishing/moor/hunt.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -5228,7 +5294,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -5342,7 +5409,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -5487,7 +5555,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -5694,7 +5763,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -5884,7 +5954,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -5909,7 +5980,7 @@
                 "setup": {
                     "location": "bird_tower"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -6014,7 +6085,8 @@
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "需启用贞操带优先覆盖（Whitney 来源），且满足 $gwylan.requestDone 与 hold='chastity'",
                     "支持普通、神殿来源、黄金贞操带（王水食谱前置）与寄生虫检查分支"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -6109,7 +6181,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "需启用贞操带优先覆盖（默认神殿来源；支持寄生虫槽位与黄金带分支切换）"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -6227,7 +6300,8 @@
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "需启用贞操带优先覆盖（variant: gold chastity belt, origin: Underwater Temple）",
                     "预设 Gwylan 黄金带拆解委托食材清单，沙盒试玩可安全推进至 Gold 2"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -6325,7 +6399,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "需佩戴 gold chastity belt（Underwater Temple），进入更衣准备病号服/工作靴环节"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -6474,7 +6549,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "需佩戴 gold chastity belt，穿戴病号服与工作靴并寄存原始衣物于 gwylanChastity 槽位"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -6640,7 +6716,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "需佩戴 gold chastity belt 与防护面罩，初始化压力/创伤/闪回状态"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -6805,7 +6882,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "王水溶蚀黄金贞操带收尾段落：自动取回 gwylanChastity 寄存衣物并掉落贞操寄生虫（若装备）"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -6905,7 +6983,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "R2 战斗场景：默认沙盒试玩，预置 sexstart=1 与玩家高潮目标计数"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -7033,7 +7112,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "收尾后通过 gwylanChastity 取回寄存衣物并返回森林商店"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -7153,7 +7233,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "Gwylan 索要回报拒绝分支，默认 willpowerSuccess=1 且 hypnosis_traits.devotion=0 保证沙盒稳定收敛"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -7263,7 +7344,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "已通过其他途径摘除贞操带后回报 Gwylan；会修改 gwylan 委托计数与已见标记，默认沙盒试玩"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -7328,7 +7410,8 @@
                         }
                     }
                 },
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -7414,7 +7497,7 @@
                         }
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Forest Shop Entrance",
                 "storyStart": "Forest Shop",
                 "sourceFile": "overworld-forest/loc-forestshop/shop.twee",
@@ -7422,7 +7505,8 @@
                     "dol-0.5.10.12:forest-shop:visit"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -7470,7 +7554,7 @@
                         "daily.gwylan": {}
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Forest",
                 "storyStart": "Forest Shop Entrance",
                 "sourceFile": "overworld-forest/loc-forestshop/shop-events.twee",
@@ -7478,7 +7562,8 @@
                     "dol-0.5.10.12:forest-shop-and-gwylan-rituals:forest-shop-entrance"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -7535,7 +7620,8 @@
                     "dol-0.5.10.12:forest-shop-and-gwylan-rituals:forest-shop-hunt-intro"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -7601,7 +7687,7 @@
                         }
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Forest Shop Entrance",
                 "storyStart": "Forest Shop Intro",
                 "sourceFile": "overworld-forest/loc-forestshop/shop-events.twee",
@@ -7609,7 +7695,8 @@
                     "dol-0.5.10.12:forest-shop-and-gwylan-rituals:forest-shop-intro"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -7638,7 +7725,7 @@
                         "Gwylan"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Forest Shop Entrance",
                 "storyStart": "Forest Shop Intruder",
                 "sourceFile": "overworld-forest/loc-forestshop/shop-events.twee",
@@ -7712,7 +7799,7 @@
                         "Gwylan"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Forest Shop Entrance",
                 "storyStart": "Forest Shop Thief",
                 "sourceFile": "overworld-forest/loc-forestshop/shop-events.twee",
@@ -7749,7 +7836,7 @@
                         "Gwylan"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Forest Shop Entrance",
                 "storyStart": "Forest Shop Trauma",
                 "sourceFile": "overworld-forest/loc-forestshop/shop-events.twee",
@@ -7810,7 +7897,8 @@
                 "storyStart": "Gwylan Dog Bed Request",
                 "sourceFile": "overworld-forest/loc-forestshop/gwylan-requests.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -7865,7 +7953,8 @@
                     "dol-0.5.10.12:gwylan-forest-shop-and-ritual-route:gwylan-gifts"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -7922,7 +8011,8 @@
                 "storyStart": "Gwylan Hypnosis Start",
                 "sourceFile": "overworld-forest/loc-forestshop/gwylan-hypnosis.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -7984,7 +8074,8 @@
                     "dol-0.5.10.12:gwylan-forest-shop-and-ritual-route:gwylan-ocean-breeze"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -8053,7 +8144,8 @@
                 "storyStart": "Gwylan Request",
                 "sourceFile": "overworld-forest/loc-forestshop/gwylan-requests.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -8081,7 +8173,7 @@
                         "Gwylan"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Gwylan Ritual Abomination",
                 "sourceFile": "overworld-forest/loc-forestshop/gwylan-ritual-sex.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -8214,7 +8306,7 @@
                         "Gwylan"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Gwylan Ritual Forced Wash",
                 "sourceFile": "overworld-forest/loc-forestshop/gwylan-ritual-sex.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -8246,7 +8338,7 @@
                         "Gwylan"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Gwylan Ritual Forgive",
                 "sourceFile": "overworld-forest/loc-forestshop/gwylan-ritual-sex.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -8495,7 +8587,8 @@
                     "dol-0.5.10.12:forest-shop-and-gwylan-rituals:gwylan-ritual-select"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -8579,7 +8672,8 @@
                     "dol-0.5.10.12:forest-shop-and-gwylan-rituals:gwylan-ritual-start"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -8946,7 +9040,8 @@
                     "dol-0.5.10.12:gwylan-forest-shop-and-ritual-route:gwylan-yearning-start"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -9030,7 +9125,7 @@
                         "Gwylan"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -9160,7 +9255,7 @@
                 "setup": {
                     "location": "lake_ruin"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Lake Ruin",
                 "storyStart": "Lake Ruin Prison Intro",
                 "sourceFile": "overworld-forest/loc-lake/ivory/underwater-prison.twee",
@@ -9231,7 +9326,7 @@
                         "Ivory Wraith"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Schism",
                 "sourceFile": "overworld-forest/loc-lake/ivory/schism.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -9357,7 +9452,7 @@
                 "setup": {
                     "location": "lake_ruin"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -9537,7 +9632,7 @@
                 "setup": {
                     "location": "lake_ruin"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -9631,7 +9726,8 @@
                     "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm:kylar-abduction-intro"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -9686,7 +9782,8 @@
                     "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm:kylar-arcade"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -9744,7 +9841,8 @@
                     "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm:kylar-basement"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -9805,7 +9903,8 @@
                     "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm:kylar-courtyard"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -9868,7 +9967,8 @@
                 "storyStart": "Kylar Halloween",
                 "sourceFile": "overworld-town/special-kylar/halloween.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -9978,7 +10078,8 @@
                 "storyStart": "Kylar Intro Intervene",
                 "sourceFile": "overworld-town/special-kylar/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -10041,7 +10142,8 @@
                     "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm:kylar-library"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -10098,7 +10200,8 @@
                     "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm:kylar-park"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -10177,7 +10280,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -10259,7 +10363,7 @@
                 "setup": {
                     "location": "school"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -10539,7 +10643,7 @@
                 "setup": {
                     "location": "school"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -10763,7 +10867,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -10842,7 +10946,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -10972,7 +11077,7 @@
                 "setup": {
                     "location": "school"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Brothel",
                 "storyStart": "Brothel Leighton Sit",
                 "sourceFile": "overworld-town/special-leighton/main.twee",
@@ -11008,7 +11113,7 @@
                         "Leighton"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Leighton Club Blackmail",
                 "sourceFile": "overworld-town/special-leighton/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -11041,7 +11146,7 @@
                         "Leighton"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Dance",
                 "storyStart": "Leighton Private",
                 "sourceFile": "overworld-town/special-leighton/main.twee",
@@ -11165,7 +11270,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "Mason.chastityRemoved 预置为 2，摘除后累计达 3 次可无缝连接 Grab / Escape 分支"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -11248,7 +11354,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "需佩戴 Winter 来源贞操带且 C.npc.Mason.chastityKeyCarried=1（询问后将推进为 2）"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -11332,7 +11439,8 @@
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "需佩戴 Winter 来源贞操带且启用贞操带优先覆盖",
                     "Mason 携带钥匙 C.npc.Mason.chastityKeyCarried >= 1，且具备露出/淫乱度阈值"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -11415,7 +11523,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "需 C.npc.Mason.chastityRemoved >= 3 且保留泳装露出检查变量"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -11498,7 +11607,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "需 C.npc.Mason.chastityRemoved >= 3、arousal/arousalmax 与生殖器特征初始化"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -11582,7 +11692,8 @@
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "需佩戴 Winter 来源贞操带且启用贞操带优先覆盖",
                     "Mason 携带钥匙 C.npc.Mason.chastityKeyCarried >= 1，且具备露出/淫乱度阈值"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -11611,7 +11722,7 @@
                         "Morgan"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Sewers Morgan",
                 "sourceFile": "overworld-underground/loc-sewers/morgan.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -11643,7 +11754,7 @@
                         "Night Monster"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Monster Tower",
                 "sourceFile": "overworld-town/loc-monster-tower/main.twee",
                 "legacyEventIds": [
@@ -11678,7 +11789,7 @@
                         "Night Monster"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Street Monster 2",
                 "sourceFile": "overworld-town/loc-street/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -11826,7 +11937,8 @@
                         "id": "source-open",
                         "action": "typed-condition"
                     }
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -11888,7 +12000,8 @@
                         "robin.timer.hurt": 0
                     }
                 },
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -11954,7 +12067,8 @@
                         "molestationstart": 1
                     }
                 },
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -12020,7 +12134,8 @@
                     "dol-0.5.10.12:bailey-temple-and-school-route:bailey-s-office"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -12046,7 +12161,7 @@
                 "setup": {
                     "location": "orphanage"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Bath",
                 "storyStart": "Bath Robin Join",
                 "sourceFile": "overworld-town/special-robin/main.twee",
@@ -12108,7 +12223,7 @@
                         "robin.timer.hurt": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Sleep",
                 "storyStart": "Bed Robin Sex",
                 "sourceFile": "overworld-town/special-robin/main.twee",
@@ -12116,7 +12231,8 @@
                     "dol-0.5.10.12:robin-bath-bedroom-and-intimacy:bed-robin-sex"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -12168,7 +12284,7 @@
                         "pain": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Canteen",
                 "storyStart": "Canteen Lunch Robin",
                 "sourceFile": "overworld-town/special-robin/main.twee",
@@ -12176,7 +12292,8 @@
                     "dol-0.5.10.12:robin-school-study-and-projects:canteen-lunch-robin"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -12205,7 +12322,7 @@
                         "Robin"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets School",
                 "storyStart": "Robin After Class",
                 "sourceFile": "overworld-town/special-robin/main.twee",
@@ -12269,7 +12386,8 @@
                     "dol-0.5.10.12:robin-amusement-park-and-cinema:robin-amusements"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -12332,7 +12450,7 @@
                         "Robin"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Home",
                 "storyStart": "Robin Bath",
                 "sourceFile": "overworld-town/special-robin/main.twee",
@@ -12366,7 +12484,7 @@
                 "setup": {
                     "location": "orphanage"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Sleep",
                 "storyStart": "Robin Bed Dominant",
                 "sourceFile": "overworld-town/special-robin/main.twee",
@@ -12400,7 +12518,7 @@
                 "setup": {
                     "location": "orphanage"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Garden",
                 "storyStart": "Robin Bird Visit",
                 "sourceFile": "overworld-town/special-robin/main.twee",
@@ -12465,7 +12583,8 @@
                     "dol-0.5.10.12:robin-core-relationship-and-orphanage:robin-cd-socialise"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -12585,14 +12704,15 @@
                         "daily.robin": {}
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Robin Hug Cuddle",
                 "sourceFile": "overworld-town/special-robin/main.twee",
                 "legacyEventIds": [
                     "dol-0.5.10.12:robin:hug-cuddle"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -12636,11 +12756,12 @@
                         "robinromance": 1
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Robin Mist Intro",
                 "sourceFile": "overworld-town/special-robin/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -12668,7 +12789,7 @@
                         "Robin"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Robin Pillory Escape",
                 "sourceFile": "overworld-town/special-robin/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -12762,11 +12883,12 @@
                         }
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Robin Pillory Intro",
                 "sourceFile": "overworld-town/special-robin/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -12970,7 +13092,8 @@
                     "dol-0.5.10.12:robin-walks-lemonade-and-local-outings:robin-s-lemonade"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -13031,7 +13154,8 @@
                     "dol-0.5.10.12:robin-core-relationship-and-orphanage:robin-s-room-entrance"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -13159,7 +13283,8 @@
                     "dol-0.5.10.12:robin-amusement-park-and-cinema:robin-walk-cinema"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -13188,7 +13313,7 @@
                         "Robin"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Oxford Street",
                 "storyStart": "Robin Walk Home",
                 "sourceFile": "overworld-town/special-robin/main.twee",
@@ -13247,7 +13372,7 @@
                         "robin.stayup": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "SV Tutorial",
                 "storyStart": "Robin Walk School",
                 "sourceFile": "overworld-town/special-robin/main.twee",
@@ -13255,7 +13380,8 @@
                     "dol-0.5.10.12:robin-walks-lemonade-and-local-outings:robin-walk-school"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -13681,7 +13807,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "Sydney 摘除贞操带约定会写入纯洁/堕落永久支线旗标，默认沙盒试玩并预置周日神殿时段"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -13766,7 +13893,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: pool-pin, 体验等级 L2)",
                     "周日 13 点（绕开 12 点 sydneySchedule 弥撒覆盖）且 Sydney 需佩戴贞操带且确立 sydneyromance=1"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -13825,7 +13953,8 @@
                         "daily.sydney": {}
                     }
                 },
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -13880,7 +14009,8 @@
                     "dol-0.5.10.12:sydney-library-school-and-leighton-incidents:canteen-lunch-sydney"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -13906,7 +14036,7 @@
                 "setup": {
                     "location": "promenade"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Sydney Walk Beach",
                 "storyStart": "Sydney Beach Start",
                 "sourceFile": "overworld-town/special-sydney/walk.twee",
@@ -13961,7 +14091,7 @@
                         "phase": 1
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Sydney Gifts List",
                 "storyStart": "Sydney Gifts",
                 "sourceFile": "overworld-town/special-sydney/gifts.twee",
@@ -13969,7 +14099,8 @@
                     "dol-0.5.10.12:sydney-gifts-romance-and-sexual-branches:sydney-gifts"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -14033,7 +14164,8 @@
                     "dol-0.5.10.12:leighton-relationship-and-abuse:sydney-leighton-intervene"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -14097,7 +14229,8 @@
                     "dol-0.5.10.12:sydney-library-school-and-leighton-incidents:sydney-library-intro"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -14192,7 +14325,8 @@
                     "dol-0.5.10.12:sydney-gifts-romance-and-sexual-branches:sydney-romance"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -14258,7 +14392,8 @@
                     "dol-0.5.10.12:sydney-temple-corruption-route:sydney-temple-corrupt"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -14366,7 +14501,8 @@
                     "dol-0.5.10.12:sydney-temple-purity-route:sydney-temple-pure"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -14419,7 +14555,7 @@
                         "temple_rank": "initiate"
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Temple",
                 "storyStart": "Sydney Temple Test",
                 "sourceFile": "overworld-town/special-sydney/temple.twee",
@@ -14427,7 +14563,8 @@
                     "dol-0.5.10.12:sydney-temple-purity-route:sydney-temple-test"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -14483,7 +14620,8 @@
                     "dol-0.5.10.12:sydney-walks-shopping-and-beach-dates:sydney-walk"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -14538,7 +14676,8 @@
                     "dol-0.5.10.12:sydney-walks-shopping-and-beach-dates:sydney-walk-beach"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -14633,7 +14772,8 @@
                     "dol-0.5.10.12:sydney-temple-purity-route:temple-sydney"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -14703,7 +14843,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "校内霸凌贞操笼检查：启用 Whitney 来源 chastity cage 与校服前置"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -14785,7 +14926,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "公园日间与 Whitney 触发贞操带恳求/舒缓/更换链路，启用 whitneyromance=1 与高兴奋度前置"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -14868,7 +15010,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "公园日间与 Whitney 触发贞操带恳求/舒缓/更换链路，启用 whitneyromance=1 与高兴奋度前置"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -14952,7 +15095,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "公园日间与 Whitney 触发贞操带恳求/舒缓/更换链路，启用 whitneyromance=1 与高兴奋度前置"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -15038,7 +15182,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "公园日间与 Whitney 触发贞操带恳求/舒缓/更换链路，启用 whitneyromance=1 与高兴奋度前置"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -15120,7 +15265,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "Whitney 替换损坏贞操带，初始化 weekly.whitneyChastityReplace=0 与耐久/尺寸参数"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -15187,7 +15333,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "酒吧约会/霸凌贞操检查，启用 Whitney 来源贞操带与日常便服前置"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -15255,7 +15402,8 @@
                 "requirements": [
                     "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
                     "酒吧约会/霸凌贞操检查，启用 Whitney 来源贞操带与日常便服前置"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -15315,7 +15463,8 @@
                         "phase": 1
                     }
                 },
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -15376,7 +15525,8 @@
                         "speech_attitude": "bratty"
                     }
                 },
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -15454,7 +15604,8 @@
                 "storyStart": "Fishing Whitney Pier Bet",
                 "sourceFile": "special-fishing/pier/whitney.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -15515,7 +15666,8 @@
                     "dol-0.5.10.12:whitney-school-street-and-home-relationship:school-leave-whitney"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -15567,7 +15719,8 @@
                 "storyStart": "Street Bully Orphanage Wait",
                 "sourceFile": "overworld-town/special-whitney/street.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -15622,7 +15775,8 @@
                     "dol-0.5.10.12:whitney-school-street-and-home-relationship:whitney-abduction"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -15669,7 +15823,7 @@
                         "phase": 1
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Whitney Gifts List",
                 "storyStart": "Whitney Gifts",
                 "sourceFile": "overworld-town/special-whitney/gifts.twee",
@@ -15677,7 +15831,8 @@
                     "dol-0.5.10.12:whitney-park-gifts-and-seasonal-scenes:whitney-gifts"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -15977,7 +16132,8 @@
                     "dol-0.5.10.12:whitney-school-street-and-home-relationship:whitney-home-knock"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -16038,7 +16194,8 @@
                 "storyStart": "Whitney Maths Exam",
                 "sourceFile": "overworld-town/special-whitney/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -16100,7 +16257,8 @@
                     "dol-0.5.10.12:whitney-park-gifts-and-seasonal-scenes:whitney-park"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -16241,7 +16399,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -16269,7 +16428,7 @@
                         "Whitney"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -16380,7 +16539,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -16459,7 +16619,7 @@
                 "setup": {
                     "location": "school"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -16682,7 +16842,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -17113,7 +17274,7 @@
                 "setup": {
                     "location": "alley"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Alleyways Rescue Victim",
                 "storyStart": "Alleyways Capture",
                 "sourceFile": "overworld-town/loc-alley/events.twee",
@@ -17238,7 +17399,7 @@
                 "setup": {
                     "location": "alley"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Residential Escape",
                 "sourceFile": "overworld-town/loc-alley/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -17297,7 +17458,7 @@
                 "setup": {
                     "location": "arcade"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Arcade Hang",
                 "storyStart": "Arcade Dance Off",
                 "sourceFile": "overworld-town/loc-arcade/events.twee",
@@ -17757,7 +17918,7 @@
                 "setup": {
                     "location": "beach"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Beach",
                 "storyStart": "Balloon Stand",
                 "sourceFile": "overworld-town/loc-beach/balloon.twee",
@@ -17793,7 +17954,7 @@
                         "Robin"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Beach",
                 "storyStart": "Beach",
                 "sourceFile": "overworld-town/loc-beach/main.twee",
@@ -17827,7 +17988,7 @@
                 "setup": {
                     "location": "beach"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Beach",
                 "storyStart": "Beach Party",
                 "sourceFile": "overworld-town/loc-beach/main.twee",
@@ -17861,7 +18022,7 @@
                 "setup": {
                     "location": "beach"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Beach",
                 "storyStart": "Beach Volleyball",
                 "sourceFile": "overworld-town/loc-beach/main.twee",
@@ -17895,7 +18056,7 @@
                 "setup": {
                     "location": "sea"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Sea",
                 "storyStart": "Sea Boat Call",
                 "sourceFile": "overworld-town/loc-sea/events.twee",
@@ -17929,7 +18090,7 @@
                 "setup": {
                     "location": "beach"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Beach",
                 "storyStart": "Tanning",
                 "sourceFile": "overworld-town/loc-beach/tanning.twee",
@@ -18261,7 +18422,7 @@
                 "setup": {
                     "location": "beach"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -18622,7 +18783,7 @@
                 "setup": {
                     "location": "forest"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Forest Plant Sex",
                 "sourceFile": "overworld-forest/loc-forest/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -18653,7 +18814,7 @@
                 "setup": {
                     "location": "lake"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Lake Swarm",
                 "sourceFile": "overworld-forest/loc-lake/underwater.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -18717,7 +18878,7 @@
                 "setup": {
                     "location": "maze"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Farmland Manors Sneak",
                 "storyStart": "Maze Intro Explain",
                 "sourceFile": "overworld-plains/loc-maze/main.twee",
@@ -18903,7 +19064,7 @@
                 "setup": {
                     "location": "danube"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Passout Danube Street Dog",
                 "sourceFile": "base-system/weather/passout-scenes.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -18990,7 +19151,8 @@
                 "requirements": [
                     "交互形态: random-encounter (事件入口: pool-pin, 池内点播, 体验等级 L2)",
                     "裸奔去上学途径住宅街（bus='domus'），需双性特征与 exhibitionism>=75 触发"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -19021,7 +19183,7 @@
                         "Gwylan"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Asylum Escape",
                 "storyStart": "Forest",
                 "sourceFile": "overworld-forest/loc-forest/main.twee",
@@ -19089,7 +19251,7 @@
                 "setup": {
                     "location": "forest"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Forest",
                 "storyStart": "Forest Box",
                 "sourceFile": "overworld-forest/loc-forest/main.twee",
@@ -19474,7 +19636,7 @@
                 "setup": {
                     "location": "forest"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Forest Pitcher Give In",
                 "storyStart": "Forest Pitcher",
                 "sourceFile": "overworld-forest/loc-forest/events.twee",
@@ -19611,7 +19773,7 @@
                 "setup": {
                     "location": "forest"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Forest Wasps Strip",
                 "storyStart": "Forest Wasps",
                 "sourceFile": "overworld-forest/loc-forest/events.twee",
@@ -20058,7 +20220,7 @@
                 "setup": {
                     "location": "forest"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -20114,7 +20276,7 @@
                 "setup": {
                     "location": "forest"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -20555,7 +20717,7 @@
                 "setup": {
                     "location": "forest"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -20748,7 +20910,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Danube House Knock",
                 "storyStart": "Danube Garden Intro",
                 "sourceFile": "overworld-town/loc-danube-homes/work.twee",
@@ -20811,7 +20973,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Danube House Lock",
                 "storyStart": "Danube House Sneak",
                 "sourceFile": "overworld-town/loc-danube-homes/skulduggery.twee",
@@ -20845,7 +21007,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Danube House Knock",
                 "storyStart": "Danube Party Intro",
                 "sourceFile": "overworld-town/loc-danube-homes/work.twee",
@@ -20879,7 +21041,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Danube House Knock",
                 "storyStart": "Danube Tea Intro",
                 "sourceFile": "overworld-town/loc-danube-homes/work.twee",
@@ -20976,7 +21138,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Domus House Knock",
                 "storyStart": "Domus Loft Intro",
                 "sourceFile": "overworld-town/loc-domus-homes/work.twee",
@@ -21044,7 +21206,7 @@
                 "setup": {
                     "location": "domus"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Domus Street",
                 "storyStart": "Domus Window",
                 "sourceFile": "overworld-town/loc-domus-homes/demon.twee",
@@ -21078,7 +21240,7 @@
                 "setup": {
                     "location": "farmland"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Farmland Dungeon Escape",
                 "sourceFile": "overworld-plains/loc-manors/skulduggery.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -21138,7 +21300,7 @@
                 "setup": {
                     "location": "flats"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Flats Canal Kiss Endure",
                 "storyStart": "Flats Auction",
                 "sourceFile": "overworld-town/loc-flats/auction.twee",
@@ -21172,7 +21334,7 @@
                 "setup": {
                     "location": "canal"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Barb Street",
                 "storyStart": "Flats Canal",
                 "sourceFile": "overworld-town/loc-flats/canal.twee",
@@ -21206,7 +21368,7 @@
                 "setup": {
                     "location": "flats"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Flats",
                 "storyStart": "Flats Events Knees",
                 "sourceFile": "overworld-town/loc-flats/events.twee",
@@ -21243,7 +21405,7 @@
                         "Whitney"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Flats",
                 "storyStart": "Flats Hookah",
                 "sourceFile": "overworld-town/loc-flats/hookah.twee",
@@ -21277,7 +21439,7 @@
                 "setup": {
                     "location": "flats"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Flats",
                 "storyStart": "Flats Knock Intro",
                 "sourceFile": "overworld-town/loc-flats/main.twee",
@@ -21311,7 +21473,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Riding School",
                 "storyStart": "Riding School Register",
                 "sourceFile": "overworld-town/skul-shops/main.twee",
@@ -21346,7 +21508,7 @@
                 "setup": {
                     "location": "danube"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -21373,7 +21535,7 @@
                 "setup": {
                     "location": "danube"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -21402,7 +21564,7 @@
                 "setup": {
                     "location": "danube"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -21429,7 +21591,7 @@
                 "setup": {
                     "location": "danube"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -21458,7 +21620,7 @@
                 "setup": {
                     "location": "danube"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -21757,7 +21919,7 @@
                 "setup": {
                     "location": "danube"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -22619,7 +22781,7 @@
                 "setup": {
                     "location": "farmland"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -22808,7 +22970,7 @@
                 "setup": {
                     "location": "flats"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -23863,7 +24025,8 @@
                 "requirements": [
                     "交互形态: random-encounter (事件入口: passage, 体验等级 L2)",
                     "会强制佩戴金贞操带并解锁 Feat（Underwater Temple 来源），沙盒试玩防止永久锁定实盘"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -23944,7 +24107,8 @@
                 "requirements": [
                     "交互形态: random-encounter (事件入口: pool-pin, 池内点播 lakeRuinBox, 体验等级 L2)",
                     "水下废墟宝箱撬锁判定：需 skulduggery=1000 与氧气/游泳技能前置；无当前贞操佩戴要求"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -24025,7 +24189,8 @@
                 "requirements": [
                     "交互形态: random-encounter (事件入口: pool-pin, 池内点播 lakeRuinBox, 体验等级 L2)",
                     "水下废墟宝箱撬锁判定：需 skulduggery=1000 与氧气/游泳技能前置；无当前贞操佩戴要求"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -24105,7 +24270,8 @@
                 "requirements": [
                     "交互形态: random-encounter (事件入口: pool-pin, 池内点播 lakeRuinBox, 体验等级 L2)",
                     "水下废墟宝箱撬锁判定：需 skulduggery=1000 与氧气/游泳技能前置；无当前贞操佩戴要求"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -24211,7 +24377,7 @@
                 "setup": {
                     "location": "landfill"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -24265,7 +24431,7 @@
                 "setup": {
                     "location": "landfill"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -24435,7 +24601,7 @@
                 "setup": {
                     "location": "bog"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Bog",
                 "storyStart": "Bog Lizard Stand",
                 "sourceFile": "overworld-forest/loc-bog/main.twee",
@@ -24469,7 +24635,7 @@
                 "setup": {
                     "location": "bog"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Bog",
                 "storyStart": "Bog Lost",
                 "sourceFile": "overworld-forest/loc-bog/main.twee",
@@ -24504,7 +24670,7 @@
                 "setup": {
                     "location": "bog"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Bog",
                 "storyStart": "Bog Tentacles",
                 "sourceFile": "overworld-forest/loc-bog/main.twee",
@@ -24538,7 +24704,7 @@
                 "setup": {
                     "location": "moor"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Bird Hunt Tent Steal Alone Rape Finish",
                 "storyStart": "Moor Abduction",
                 "sourceFile": "overworld-plains/loc-moor/abduction.twee",
@@ -24675,7 +24841,7 @@
                 "setup": {
                     "location": "moor"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Scene Viewer Widgets",
                 "storyStart": "Moor Tentacles",
                 "sourceFile": "overworld-plains/loc-moor/events.twee",
@@ -24953,7 +25119,7 @@
                 "setup": {
                     "location": "bog"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -25063,7 +25229,7 @@
                 "setup": {
                     "location": "bog"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -25095,7 +25261,7 @@
                         "Robin"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Robin Chocolate Help",
                 "storyStart": "Hot Chocolate Doren",
                 "sourceFile": "overworld-town/loc-park/robin.twee",
@@ -25387,7 +25553,7 @@
                         "Zephyr"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Beach Cave",
                 "storyStart": "Smuggler Pub",
                 "sourceFile": "overworld-underground/loc-cave/pub.twee",
@@ -25421,7 +25587,7 @@
                 "setup": {
                     "location": "cave"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Beach Cave",
                 "storyStart": "Smuggler Pub Beach Cave Intro",
                 "sourceFile": "overworld-underground/loc-cave/pub.twee",
@@ -25455,7 +25621,7 @@
                 "setup": {
                     "location": "cave"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Cave",
                 "storyStart": "Smuggler Pub Intro",
                 "sourceFile": "overworld-underground/loc-cave/pub.twee",
@@ -25724,7 +25890,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Street Dogs Ejaculation",
                 "storyStart": "Street Dogs",
                 "sourceFile": "overworld-town/loc-street/events.twee",
@@ -25979,7 +26145,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Street Pair Accept",
                 "storyStart": "Street Pair",
                 "sourceFile": "overworld-town/loc-street/events.twee",
@@ -26310,7 +26476,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Thug Exhibition Alley",
                 "sourceFile": "overworld-town/loc-street/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -26339,7 +26505,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Thug Exhibition Chase",
                 "sourceFile": "overworld-town/loc-street/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -26398,7 +26564,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Thug Hound Climb",
                 "sourceFile": "overworld-town/loc-street/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -26428,7 +26594,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Thug Hound Soothe",
                 "sourceFile": "overworld-town/loc-street/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -26574,7 +26740,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Thug Stalk",
                 "sourceFile": "overworld-town/loc-street/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -26777,7 +26943,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Thug Wander Chase",
                 "sourceFile": "overworld-town/loc-street/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -26835,7 +27001,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Thug Wander Walk",
                 "sourceFile": "overworld-town/loc-street/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -28405,7 +28571,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -28930,7 +29096,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -29068,7 +29235,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -29238,7 +29405,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -29461,7 +29628,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -29488,7 +29655,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -29784,7 +29951,8 @@
                 "requirements": [
                     "交互形态: random-encounter (事件入口: passage, 体验等级 L2, R2)",
                     "需佩戴贞操带且处于城镇户外道路（预置 bus='domus' 支持 destinationeventend 正常离场）"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -29862,7 +30030,8 @@
                 "requirements": [
                     "交互形态: random-encounter (事件入口: passage, 体验等级 L2, R1)",
                     "需佩戴贞操带且处于城镇户外道路（预置 bus='domus' 支持 destinationeventend 正常离场）"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -29940,7 +30109,8 @@
                 "requirements": [
                     "交互形态: random-encounter (事件入口: passage, 体验等级 L2, R1)",
                     "需佩戴贞操带且处于城镇户外道路（预置 bus='domus' 支持 destinationeventend 正常离场）"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -29994,6 +30164,7 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
+                "verificationMode": "simulated-host",
                 "requirements": []
             },
             {
@@ -30061,11 +30232,12 @@
                         }
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Bus Thug Extreme 2",
                 "sourceFile": "overworld-town/loc-bus/thug.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -30128,7 +30300,8 @@
                 "storyStart": "Bus Thug Inspection Leave",
                 "sourceFile": "overworld-town/loc-bus/thug.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -30186,11 +30359,12 @@
                         }
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Bus Thug Shakedown Leave",
                 "sourceFile": "overworld-town/loc-bus/thug.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -30266,6 +30440,7 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
+                "verificationMode": "simulated-host",
                 "requirements": []
             },
             {
@@ -30319,7 +30494,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -30372,7 +30548,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -30425,7 +30602,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -30479,7 +30657,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -30532,7 +30711,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -30590,7 +30770,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -30639,7 +30820,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -30692,7 +30874,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -30745,7 +30928,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -30803,7 +30987,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -30856,7 +31041,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -30918,7 +31104,7 @@
                 "setup": {
                     "location": "estate"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Moor",
                 "storyStart": "Estate Approach",
                 "sourceFile": "overworld-plains/loc-estate/main.twee",
@@ -30956,7 +31142,7 @@
                         "Wren"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Estate Cards Enter",
                 "storyStart": "Estate Cards Intro",
                 "sourceFile": "overworld-plains/loc-estate/cards.twee",
@@ -30991,7 +31177,7 @@
                 "setup": {
                     "location": "estate"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Estate Manor",
                 "storyStart": "Estate Manor Approach",
                 "sourceFile": "overworld-plains/loc-estate/manor.twee",
@@ -31026,7 +31212,7 @@
                 "setup": {
                     "location": "estate"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Estate",
                 "storyStart": "Estate Stone Approach",
                 "sourceFile": "overworld-plains/loc-estate/main.twee",
@@ -31176,7 +31362,7 @@
                         "Sydney"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Hospital Bed Examination Sydney",
                 "storyStart": "Hospital Sydney Rescue",
                 "sourceFile": "overworld-town/loc-hospital/main.twee",
@@ -31447,7 +31633,8 @@
                 "storyStart": "Manor Forage",
                 "sourceFile": "overworld-town/special-kylar/manor.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -31496,7 +31683,8 @@
                 "storyStart": "Manor Garden",
                 "sourceFile": "overworld-town/special-kylar/manor.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -31538,7 +31726,8 @@
                 "storyStart": "Manor Grounds",
                 "sourceFile": "overworld-town/special-kylar/manor.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -31586,7 +31775,8 @@
                 "storyStart": "Manor Hall",
                 "sourceFile": "overworld-town/special-kylar/manor.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -31621,7 +31811,8 @@
                 "storyStart": "Manor Kitchen",
                 "sourceFile": "overworld-town/special-kylar/manor.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -31668,7 +31859,8 @@
                 "storyStart": "Manor Kylar",
                 "sourceFile": "overworld-town/special-kylar/manor.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -31718,14 +31910,15 @@
                         "kylar_parents_trust": 100
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Manor Kylar Room",
                 "sourceFile": "overworld-town/special-kylar/manor.twee",
                 "legacyEventIds": [
                     "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm:manor-kylar-room"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -31771,6 +31964,7 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
+                "verificationMode": "simulated-host",
                 "requirements": []
             },
             {
@@ -31806,7 +32000,8 @@
                 "storyStart": "Manor Lab",
                 "sourceFile": "overworld-town/special-kylar/manor.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -31855,7 +32050,8 @@
                 "storyStart": "Manor Parents Room",
                 "sourceFile": "overworld-town/special-kylar/manor.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -31899,11 +32095,12 @@
                         "kylar_sleep_abduction": 1
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Manor Sleep Abduction",
                 "sourceFile": "overworld-town/special-kylar/manor.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -31959,7 +32156,8 @@
                 "storyStart": "Manor Tape",
                 "sourceFile": "overworld-town/special-kylar/manor.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -32013,7 +32211,8 @@
                 "storyStart": "Manor Tape Wake",
                 "sourceFile": "overworld-town/special-kylar/manor.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -32071,6 +32270,7 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
+                "verificationMode": "simulated-host",
                 "requirements": []
             },
             {
@@ -32125,7 +32325,8 @@
                 "storyStart": "Temple Scriptorium Altar",
                 "sourceFile": "overworld-town/loc-temple/library.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -32151,7 +32352,7 @@
                 "setup": {
                     "location": "churchyard"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Forest",
                 "storyStart": "Churchyard",
                 "sourceFile": "overworld-forest/loc-churchyard/main.twee",
@@ -32370,7 +32571,7 @@
                 "setup": {
                     "location": "lake"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Oxford Street",
                 "storyStart": "Lake Journey",
                 "sourceFile": "overworld-forest/loc-lake/events.twee",
@@ -32478,7 +32679,7 @@
                         "Eden"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Lake",
                 "storyStart": "Lake Mermaid",
                 "sourceFile": "overworld-forest/loc-lake/events.twee",
@@ -32512,7 +32713,7 @@
                 "setup": {
                     "location": "forest"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Lake",
                 "storyStart": "Lake Ritual",
                 "sourceFile": "overworld-forest/loc-lake/events.twee",
@@ -32548,7 +32749,7 @@
                         "Ivory Wraith"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Lake Ruin",
                 "sourceFile": "overworld-forest/loc-lake/underwater.twee",
                 "legacyEventIds": [
@@ -32584,7 +32785,7 @@
                         "Ivory Wraith"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Lake Ruin Plinth",
                 "storyStart": "Lake Ruin Ivory",
                 "sourceFile": "overworld-forest/loc-lake/underwater.twee",
@@ -33006,7 +33207,7 @@
                 "setup": {
                     "location": "catacombs"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -33158,7 +33359,8 @@
                 "requirements": [
                     "交互形态: storyline (事件入口: passage, 体验等级 L2)",
                     "需佩戴 gold chastity belt（Underwater Temple 来源），初始化 Winter 与博物馆线索清理数组"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -33185,7 +33387,7 @@
                 "setup": {
                     "location": "museum"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Museum",
                 "storyStart": "Museum Attack",
                 "sourceFile": "overworld-town/loc-museum/main.twee",
@@ -33222,7 +33424,7 @@
                         "Winter"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Museum Bleeding Ward Painting",
                 "sourceFile": "overworld-town/loc-museum/painting-ward.twee",
                 "legacyEventIds": [
@@ -33259,7 +33461,7 @@
                         "Winter"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Museum",
                 "storyStart": "Museum Duck",
                 "sourceFile": "overworld-town/loc-museum/bdsm.twee",
@@ -33297,7 +33499,7 @@
                         "Winter"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Museum",
                 "storyStart": "Museum Famous Horse Agree",
                 "sourceFile": "overworld-town/loc-museum/bdsm.twee",
@@ -33413,7 +33615,7 @@
                         "required": false
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Museum",
                 "storyStart": "Museum Sell",
                 "sourceFile": "overworld-town/loc-museum/main.twee",
@@ -33500,7 +33702,7 @@
                 "setup": {
                     "location": "museum"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -33568,7 +33770,7 @@
                         "Robin"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Orphanage",
                 "storyStart": "Garden",
                 "sourceFile": "overworld-town/loc-home/garden.twee",
@@ -33607,7 +33809,7 @@
                         "Robin"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Garden Flowers",
                 "storyStart": "Garden Robin Help",
                 "sourceFile": "overworld-town/loc-home/garden.twee",
@@ -33927,7 +34129,7 @@
                 "setup": {
                     "location": "orphanage"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Orphanage",
                 "storyStart": "Orphanage Christmas",
                 "sourceFile": "overworld-town/loc-home/main.twee",
@@ -34111,7 +34313,8 @@
                 "storyStart": "Thug Rent",
                 "sourceFile": "overworld-town/loc-home/rent.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -34598,7 +34801,7 @@
                         "Robin"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Hospital Arrest",
                 "sourceFile": "overworld-town/loc-police/arrest.twee",
                 "legacyEventIds": [
@@ -34665,7 +34868,7 @@
                 "setup": {
                     "location": "police_station"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Police Station",
                 "storyStart": "Police Community Start",
                 "sourceFile": "overworld-town/loc-police/community.twee",
@@ -34700,7 +34903,7 @@
                 "setup": {
                     "location": "police_station"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Police Station",
                 "storyStart": "Police Leighton",
                 "sourceFile": "overworld-town/loc-police/main.twee",
@@ -34733,7 +34936,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Police Pillory Start",
                 "sourceFile": "overworld-town/loc-police/pillory.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -34763,7 +34966,7 @@
                 "setup": {
                     "location": "police_station"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Barb Street",
                 "storyStart": "Police Station",
                 "sourceFile": "overworld-town/loc-police/main.twee",
@@ -34802,7 +35005,7 @@
                         "Landry"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Harvest Street",
                 "storyStart": "Pub Intro",
                 "sourceFile": "overworld-town/loc-pub/main.twee",
@@ -34838,7 +35041,7 @@
                 "setup": {
                     "location": "pub"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Pub",
                 "storyStart": "Pub Music",
                 "sourceFile": "overworld-town/loc-pub/main.twee",
@@ -34928,7 +35131,8 @@
                         "id": "school-location",
                         "action": "source-condition"
                     }
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -35001,7 +35205,8 @@
                 "requirements": [
                     "交互形态: storyline (事件入口: pool-pin, 体验等级 L2, R2)",
                     "学校禁闭室惩戒分支（detention=65, delinquency=1000），启用贞操带优先覆盖与校服前置"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -35074,7 +35279,8 @@
                 "requirements": [
                     "交互形态: storyline (事件入口: pool-pin, 体验等级 L2, R2)",
                     "学校禁闭室惩戒分支（detention=75, delinquency=1000），启用贞操带优先覆盖与校服前置"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -35152,7 +35358,8 @@
                 "requirements": [
                     "交互形态: storyline (事件入口: pool-pin, 体验等级 L2, R1)",
                     "学校禁闭室惩戒分支（detention=50, delinquency=1000），启用贞操带优先覆盖与校服前置"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -35225,7 +35432,8 @@
                 "requirements": [
                     "交互形态: storyline (事件入口: pool-pin, 体验等级 L2, R1)",
                     "学校禁闭室惩戒分支（detention=65, delinquency=0），启用贞操带优先覆盖与校服前置"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -35332,7 +35540,8 @@
                 "requirements": [
                     "交互形态: storyline (事件入口: pool-pin, 体验等级 L2)",
                     "英文课胶水恶作剧：下装耐久预置为 20（触发后 -30 降至 0）且下装内衣为 naked 以显露贞操带"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -35483,7 +35692,8 @@
                 "requirements": [
                     "交互形态: storyline (事件入口: pool-pin, 体验等级 L2)",
                     "预设 15 槽位 previousClothes 触发 _justChangedClothes=true，并启用贞操带/笼优先覆盖"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -35634,7 +35844,8 @@
                 "requirements": [
                     "交互形态: storyline (事件入口: pool-pin, 体验等级 L2)",
                     "预设 15 槽位 previousClothes 触发 _justChangedClothes=true，并启用贞操带/笼优先覆盖"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -35800,7 +36011,8 @@
                 "requirements": [
                     "交互形态: storyline (事件入口: pool-pin, 体验等级 L2)",
                     "预设 15 槽位 previousClothes 触发 _justChangedClothes=true，并启用贞操带/笼优先覆盖"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -35951,7 +36163,8 @@
                 "requirements": [
                     "交互形态: storyline (事件入口: pool-pin, 体验等级 L2)",
                     "预设 15 槽位 previousClothes 触发 _justChangedClothes=true，并启用贞操带/笼优先覆盖"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -36104,7 +36317,8 @@
                 "requirements": [
                     "交互形态: storyline (事件入口: pool-pin, 体验等级 L2)",
                     "女更衣室 Whitney 评价：需泳装对比 15 槽位 previousClothes 使 _justChangedClothes=true，且 Whitney 来源贞操带"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -36257,7 +36471,8 @@
                 "requirements": [
                     "交互形态: storyline (事件入口: pool-pin, sourceCommentedOut: true, 体验等级 L2)",
                     "原版 DoL 0.5.13.8 changing-rooms.twee 已注释该池内块，池内点播必须 Fail-Closed 安全中止并回滚"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -36283,7 +36498,7 @@
                 "setup": {
                     "location": "school"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Science Lesson",
                 "storyStart": "Breast Inspection",
                 "sourceFile": "overworld-town/loc-school/inspections.twee",
@@ -36465,7 +36680,7 @@
                         "Robin"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Cliff Street",
                 "storyStart": "English Play Attend",
                 "sourceFile": "overworld-town/loc-school/english-play.twee",
@@ -36533,7 +36748,7 @@
                         "Kylar"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "English Play Intro Kylar",
                 "sourceFile": "overworld-town/loc-school/english-play.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -36668,7 +36883,7 @@
                         "Kylar"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "English Play Intro Accept",
                 "storyStart": "English Play Role Select",
                 "sourceFile": "overworld-town/loc-school/english-play.twee",
@@ -36739,7 +36954,7 @@
                         "Winter"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Hallways",
                 "storyStart": "History Classroom",
                 "sourceFile": "overworld-town/loc-school/classes/history.twee",
@@ -36923,7 +37138,7 @@
                         "River"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Housekeeping Classroom",
                 "storyStart": "Housekeeping Lesson",
                 "sourceFile": "overworld-town/loc-school/classes/housekeeping.twee",
@@ -37018,7 +37233,7 @@
                         "Leighton"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Maths Competition Enter",
                 "storyStart": "Maths Competition Intro",
                 "sourceFile": "overworld-town/loc-school/maths-project.twee",
@@ -37094,7 +37309,7 @@
                         "Whitney"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Maths Classroom",
                 "storyStart": "Maths Lesson",
                 "sourceFile": "overworld-town/loc-school/classes/maths.twee",
@@ -37297,7 +37512,7 @@
                         "Leighton"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Science Lesson",
                 "storyStart": "Penis Inspection",
                 "sourceFile": "overworld-town/loc-school/inspections.twee",
@@ -37332,7 +37547,7 @@
                 "setup": {
                     "location": "pool"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Swimming Lesson",
                 "storyStart": "Pool Leighton Nude Punishment",
                 "sourceFile": "overworld-town/loc-school/classes/swimming.twee",
@@ -37369,7 +37584,7 @@
                         "Leighton"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Science Lesson",
                 "storyStart": "Pussy Inspection",
                 "sourceFile": "overworld-town/loc-school/inspections.twee",
@@ -37437,7 +37652,7 @@
                 "setup": {
                     "location": "school"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "School Changing Room Escape",
                 "sourceFile": "overworld-town/loc-school/changing-rooms-events.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -37508,7 +37723,7 @@
                         "required": false
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Hallways",
                 "storyStart": "School Detention",
                 "sourceFile": "overworld-town/loc-school/detention.twee",
@@ -37546,7 +37761,7 @@
                         "Leighton"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "School Detention Paddle Cream",
                 "storyStart": "School Detention Paddle Cream Leighton",
                 "sourceFile": "overworld-town/loc-school/detention.twee",
@@ -37580,7 +37795,7 @@
                 "setup": {
                     "location": "school"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Hallways",
                 "storyStart": "School Infirmary",
                 "sourceFile": "overworld-town/loc-school/infirmary.twee",
@@ -37789,7 +38004,7 @@
                 "setup": {
                     "location": "school"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Hallways",
                 "storyStart": "School Toilets",
                 "sourceFile": "overworld-town/loc-school/toilets.twee",
@@ -37863,7 +38078,7 @@
                         "Leighton"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Cliff Street",
                 "storyStart": "Science Fair",
                 "sourceFile": "overworld-town/loc-school/science-project.twee",
@@ -37901,7 +38116,7 @@
                         "Sirris"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Science Classroom",
                 "storyStart": "Science Lesson",
                 "sourceFile": "overworld-town/loc-school/classes/science.twee",
@@ -37935,7 +38150,7 @@
                 "setup": {
                     "location": "school"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "School Library",
                 "storyStart": "Science Project",
                 "sourceFile": "overworld-town/loc-school/science-project.twee",
@@ -38099,7 +38314,7 @@
                 "setup": {
                     "location": "school"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Whitney Roof Show Crouch",
                 "sourceFile": "overworld-town/loc-school/roof.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -38487,7 +38702,7 @@
                         "Doren"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -38993,7 +39208,7 @@
                         "Winter"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -39992,7 +40207,7 @@
                         "Whitney"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -40384,7 +40599,7 @@
                         "Whitney"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -40994,7 +41209,7 @@
                 "setup": {
                     "location": "school"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -41478,7 +41693,7 @@
                         "Whitney"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -41959,7 +42174,7 @@
                 "setup": {
                     "location": "school"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -42160,7 +42375,7 @@
                         "Whitney"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -42986,7 +43201,7 @@
                 "setup": {
                     "location": "school"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -43045,7 +43260,7 @@
                         "Mason"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -43264,7 +43479,7 @@
                 "setup": {
                     "location": "school"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -43614,7 +43829,7 @@
                         "required": false
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -44339,7 +44554,7 @@
                 "setup": {
                     "location": "smuggler"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Forest",
                 "storyStart": "Smuggler Forest",
                 "sourceFile": "overworld-underground/special-smuggler/main.twee",
@@ -44373,7 +44588,7 @@
                 "setup": {
                     "location": "smuggler"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Widgets Smuggler",
                 "storyStart": "Smuggler Steal",
                 "sourceFile": "overworld-underground/special-smuggler/main.twee",
@@ -44454,7 +44669,8 @@
                 "requirements": [
                     "交互形态: storyline (事件入口: passage, 体验等级 L2)",
                     "神殿圣洁誓言总控页：预设 temple_rank='initiate'、grace=50、神殿贞操带与 £100 捐赠经费"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -44534,7 +44750,8 @@
                 "requirements": [
                     "交互形态: storyline (事件入口: passage, 体验等级 L2)",
                     "神殿首次穿戴贞操带/贞操笼检查（会装备诅咒神殿带并影响阴茎分支），默认沙盒试玩"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -44607,7 +44824,8 @@
                 "requirements": [
                     "交互形态: storyline (事件入口: passage, 体验等级 L2)",
                     "神殿解除仪式：预设 origin='temple'（含 Gwylan 标记、主教亲信与三部位寄生虫检测分支变量）"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -44677,7 +44895,8 @@
                 "requirements": [
                     "交互形态: storyline (事件入口: passage, 体验等级 L2)",
                     "神殿修复/替换破损贞操带（预置 integrity=1000 与替换费用 money=10000）"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -44744,7 +44963,8 @@
                 "requirements": [
                     "交互形态: storyline (事件入口: passage, 体验等级 L2)",
                     "神殿贞操带加装肛门护盾（analShield=0 -> 1）"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -44810,7 +45030,8 @@
                 "requirements": [
                     "交互形态: storyline (事件入口: passage, 体验等级 L2)",
                     "需启用含 analShield=1 的神殿贞操带，并覆盖肛门寄生虫检测变量"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -44878,7 +45099,8 @@
                 "requirements": [
                     "交互形态: storyline (事件入口: passage, 体验等级 L2)",
                     "神殿赎罪贞操查验：需 origin='temple' 与 £10,000（money=1000000）赎罪金分支前置"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -44944,7 +45166,8 @@
                 "requirements": [
                     "交互形态: storyline (事件入口: passage, 体验等级 L2)",
                     "男性神殿贞操装置选型段落，纠正 location 为 temple 并启用 temple 来源 chastity cage"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -45104,7 +45327,8 @@
                 "storyStart": "Temple Calligraphy",
                 "sourceFile": "overworld-town/loc-temple/library.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -45151,7 +45375,8 @@
                 "storyStart": "Temple Calligraphy Intro",
                 "sourceFile": "overworld-town/loc-temple/library.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -45242,7 +45467,8 @@
                 "storyStart": "Temple Scribe",
                 "sourceFile": "overworld-town/loc-temple/library.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -45291,7 +45517,8 @@
                 "storyStart": "Temple Scriptorium",
                 "sourceFile": "overworld-town/loc-temple/library.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -45341,6 +45568,7 @@
                 "storyStart": "Temple Scriptorium Lock",
                 "sourceFile": "overworld-town/loc-temple/library.twee",
                 "adapterKey": "CEStoryDirectEntry",
+                "verificationMode": "simulated-host",
                 "requirements": []
             },
             {
@@ -45394,7 +45622,8 @@
                 "storyStart": "Temple Scriptorium Search",
                 "sourceFile": "overworld-town/loc-temple/library.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -47647,7 +47876,7 @@
                         "required": false
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -47785,7 +48014,8 @@
                 "requirements": [
                     "交互形态: occupation-activity (事件入口: passage, 体验等级 L2)",
                     "从成人用品背包试戴黄金贞操带会消耗计数并锁带，预置 sextoyInvReturnLink='Adult Shop'"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -47892,7 +48122,7 @@
                         "Sirris"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Adult Shop Store",
                 "storyStart": "Adult Shop Dildo Lesson",
                 "sourceFile": "overworld-town/loc-adultshop/events.twee",
@@ -47928,7 +48158,7 @@
                 "setup": {
                     "location": "adult_shop"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Adult Shop",
                 "storyStart": "Adult Shop Night Guard Found",
                 "sourceFile": "overworld-town/loc-adultshop/shop.twee",
@@ -47968,7 +48198,7 @@
                         "Sydney"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "SV Adult Shop Opening",
                 "storyStart": "Adult Shop Opening",
                 "sourceFile": "overworld-town/loc-adultshop/opening.twee",
@@ -48245,7 +48475,7 @@
                 "setup": {
                     "location": "adult_shop"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -48755,7 +48985,7 @@
                 "setup": {
                     "location": "adult_shop"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -48973,7 +49203,8 @@
                 "requirements": [
                     "交互形态: occupation-activity (事件入口: passage, 体验等级 L2)",
                     "需启用贞操带优先覆盖（notParasite: true），并同步初始化 Briar(0) 与 Harper(1) 检查后续段落"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -49000,7 +49231,7 @@
                 "setup": {
                     "location": "brothel"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Briar's Office",
                 "storyStart": "Brothel Escort Job Intro",
                 "sourceFile": "overworld-town/loc-brothel/main.twee",
@@ -49038,7 +49269,7 @@
                         "Briar"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Harvest Street",
                 "storyStart": "Brothel Intro",
                 "sourceFile": "overworld-town/loc-brothel/main.twee",
@@ -49115,7 +49346,7 @@
                         "required": false
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Brothel Stage",
                 "storyStart": "Brothel Show",
                 "sourceFile": "overworld-town/loc-brothel/shows.twee",
@@ -49218,7 +49449,7 @@
                         "Sam"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Cliff Street",
                 "storyStart": "Chef Opening",
                 "sourceFile": "overworld-town/loc-cafe/chef.twee",
@@ -49350,7 +49581,7 @@
                 "setup": {
                     "location": "cafe"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -49752,7 +49983,7 @@
                 "setup": {
                     "location": "cafe"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -50125,7 +50356,8 @@
                         "id": "opening-hours",
                         "action": "native-time-transaction"
                     }
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -50186,7 +50418,8 @@
                         "id": "exposure",
                         "action": "native-clothing-transaction"
                     }
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -50239,7 +50472,8 @@
                         "id": "money",
                         "action": "set-boundary"
                     }
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -50840,7 +51074,7 @@
                 "setup": {
                     "location": "docks"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -50868,7 +51102,7 @@
                 "setup": {
                     "location": "factory"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Harvest Street",
                 "storyStart": "Farmers Centre",
                 "sourceFile": "overworld-town/loc-farmers-centre/main.twee",
@@ -50902,7 +51136,7 @@
                 "setup": {
                     "location": "pound"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Passout street",
                 "storyStart": "Pound Abduction",
                 "sourceFile": "overworld-town/loc-pound/abduction.twee",
@@ -50936,7 +51170,7 @@
                 "setup": {
                     "location": "pound"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Pound Door Force",
                 "storyStart": "Pound Escape",
                 "sourceFile": "overworld-town/loc-pound/abduction.twee",
@@ -50970,7 +51204,7 @@
                 "setup": {
                     "location": "pound"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Pound Food Def",
                 "storyStart": "Pound Food Event",
                 "sourceFile": "overworld-town/loc-pound/abduction.twee",
@@ -51004,7 +51238,7 @@
                 "setup": {
                     "location": "pound"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Pound Show Crawl",
                 "storyStart": "Pound Show",
                 "sourceFile": "overworld-town/loc-pound/abduction.twee",
@@ -51038,7 +51272,7 @@
                 "setup": {
                     "location": "riding_school"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Riding School",
                 "storyStart": "Riding School Contact",
                 "sourceFile": "overworld-plains/loc-riding/main.twee",
@@ -51290,7 +51524,8 @@
                 "storyStart": "Bait Shop",
                 "sourceFile": "overworld-town/loc-baitshop/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -51430,6 +51665,7 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
+                "verificationMode": "simulated-host",
                 "requirements": []
             },
             {
@@ -51519,7 +51755,8 @@
                 "storyStart": "Bait Shop Request",
                 "sourceFile": "overworld-town/loc-baitshop/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -51582,7 +51819,8 @@
                 "storyStart": "Fishing Beach Wait",
                 "sourceFile": "special-fishing/beach/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -51643,6 +51881,7 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
+                "verificationMode": "simulated-host",
                 "requirements": []
             },
             {
@@ -51704,7 +51943,8 @@
                 "storyStart": "Fishing Coast Path Wait",
                 "sourceFile": "special-fishing/coast-path/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -51770,7 +52010,8 @@
                 "storyStart": "Fishing Forest Lake Wait",
                 "sourceFile": "special-fishing/forest-lake/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -51837,7 +52078,8 @@
                 "storyStart": "Fishing Moor Wait",
                 "sourceFile": "special-fishing/moor/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -51900,7 +52142,8 @@
                 "storyStart": "Fishing Pier Wait",
                 "sourceFile": "special-fishing/pier/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -51965,7 +52208,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -52033,7 +52277,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -52096,9 +52341,10 @@
                         }
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -52164,9 +52410,10 @@
                         }
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -52231,7 +52478,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -52296,7 +52544,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -52361,7 +52610,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -52427,6 +52677,7 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
+                "verificationMode": "simulated-host",
                 "requirements": []
             },
             {
@@ -52491,9 +52742,10 @@
                         }
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -52559,7 +52811,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -52624,7 +52877,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -52740,7 +52994,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -52848,7 +53103,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -52954,7 +53210,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -53060,7 +53317,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -53128,7 +53386,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -53190,6 +53449,7 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
+                "verificationMode": "simulated-host",
                 "requirements": []
             },
             {
@@ -53252,6 +53512,7 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
+                "verificationMode": "simulated-host",
                 "requirements": []
             },
             {
@@ -53314,7 +53575,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -53376,7 +53638,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -53439,6 +53702,7 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
+                "verificationMode": "simulated-host",
                 "requirements": []
             },
             {
@@ -53501,7 +53765,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -53563,7 +53828,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -53626,7 +53892,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -53692,7 +53959,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -53757,7 +54025,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -53823,7 +54092,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -53889,7 +54159,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -53954,7 +54225,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -54016,7 +54288,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -54078,7 +54351,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -54143,6 +54417,7 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
+                "verificationMode": "simulated-host",
                 "requirements": []
             },
             {
@@ -54209,7 +54484,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -54275,7 +54551,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -54345,7 +54622,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -54409,7 +54687,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -54563,7 +54842,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -54714,7 +54994,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -54866,7 +55147,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -55018,7 +55300,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -55169,7 +55452,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -55323,7 +55607,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -55390,7 +55675,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -55457,7 +55743,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -55522,7 +55809,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -55586,7 +55874,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -55650,7 +55939,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -55720,6 +56010,7 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
+                "verificationMode": "simulated-host",
                 "requirements": []
             },
             {
@@ -55789,7 +56080,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -55909,7 +56201,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -56022,7 +56315,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -56132,7 +56426,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -56204,7 +56499,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -56273,7 +56569,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -56387,7 +56684,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -56456,9 +56754,10 @@
                         }
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -56536,7 +56835,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -56619,7 +56919,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -56696,7 +56997,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -56813,7 +57115,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -56894,7 +57197,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -56971,7 +57275,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -57048,7 +57353,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -57117,7 +57423,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -57191,7 +57498,8 @@
                         "id": "source-priority-clear",
                         "action": "preserve-priority-branch"
                     }
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -57279,7 +57587,7 @@
                 "setup": {
                     "location": "avery_skyscraper"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Office Coffee Start",
                 "sourceFile": "overworld-town/loc-office/coffee.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -57424,7 +57732,7 @@
                 "setup": {
                     "location": "office"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Office Filing Drink Work",
                 "sourceFile": "overworld-town/loc-office/filing.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -57598,7 +57906,7 @@
                 "setup": {
                     "location": "avery_skyscraper"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Office Job Start",
                 "sourceFile": "overworld-town/loc-office/jobstart.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -57627,7 +57935,7 @@
                 "setup": {
                     "location": "avery_skyscraper"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Office Meeting Start",
                 "sourceFile": "overworld-town/loc-office/meeting.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -57656,7 +57964,7 @@
                 "setup": {
                     "location": "avery_skyscraper"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Office Secretary Start",
                 "sourceFile": "overworld-town/loc-office/secretary.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -57714,7 +58022,7 @@
                 "setup": {
                     "location": "avery_skyscraper"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Office Shredder Start",
                 "sourceFile": "overworld-town/loc-office/shredder.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -57769,7 +58077,8 @@
                 "storyStart": "Photo",
                 "sourceFile": "overworld-town/loc-photography/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -57818,6 +58127,7 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
+                "verificationMode": "simulated-host",
                 "requirements": []
             },
             {
@@ -57845,7 +58155,7 @@
                 "setup": {
                     "location": "studio"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Doctor Harper's Office",
                 "storyStart": "Photo Examine",
                 "sourceFile": "overworld-town/loc-photography/famequest.twee",
@@ -57902,7 +58212,8 @@
                 "storyStart": "Photo High Start",
                 "sourceFile": "overworld-town/loc-photography/jobs.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -58046,7 +58357,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -58152,7 +58464,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -58258,7 +58571,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -58364,7 +58678,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -58470,7 +58785,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -58576,7 +58892,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -58682,7 +58999,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -58788,7 +59106,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -58894,7 +59213,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -59000,7 +59320,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -59106,7 +59427,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -59212,7 +59534,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -59318,7 +59641,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -59424,7 +59748,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -59530,7 +59855,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -59636,7 +59962,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -59742,7 +60069,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -59851,7 +60179,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -59960,7 +60289,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -60069,7 +60399,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -60178,7 +60509,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -60287,7 +60619,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -60393,7 +60726,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -60499,7 +60833,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -60605,7 +60940,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -60711,7 +61047,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -60817,7 +61154,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -60923,7 +61261,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -61029,7 +61368,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -61371,7 +61711,7 @@
                 "setup": {
                     "location": "strip_club"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Strip Club Dancing",
                 "storyStart": "Strip Club Private Dance",
                 "sourceFile": "overworld-town/loc-strip club/dance.twee",
@@ -61419,7 +61759,8 @@
                 "storyStart": "School Lesson Slime",
                 "sourceFile": "overworld-town/loc-school/classes/earslime-events.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -61460,7 +61801,8 @@
                 "storyStart": "SleepSlimeEventDefy",
                 "sourceFile": "base-system/sleep.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -61499,7 +61841,8 @@
                 "storyStart": "SleepSlimeEventObey",
                 "sourceFile": "base-system/sleep.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -61545,7 +61888,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -61592,7 +61936,8 @@
                 },
                 "allowCommit": true,
                 "requirements": [],
-                "adapterKey": "CEStoryDirectEntry"
+                "adapterKey": "CEStoryDirectEntry",
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -61642,7 +61987,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -61677,7 +62023,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -61713,7 +62060,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -61747,7 +62095,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -61772,7 +62121,7 @@
                 "setup": {
                     "location": "bathroom"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Bath Masturbation",
                 "sourceFile": "special-masturbation/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -61946,7 +62295,7 @@
                 "setup": {
                     "location": "bedroom"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Nude Masturbation",
                 "sourceFile": "special-masturbation/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -62050,7 +62399,8 @@
                     "dol-0.5.10.12:nightmare-and-corruption-scenes:nightmare-alex"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -62093,7 +62443,8 @@
                     "dol-0.5.10.12:nightmare-and-corruption-scenes:nightmare-bird"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -62139,7 +62490,8 @@
                     "dol-0.5.10.12:sydney-temple-corruption-route:nightmare-corrupt-sydney"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -62182,7 +62534,8 @@
                     "dol-0.5.10.12:nightmare-and-corruption-scenes:nightmare-eden"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -62227,7 +62580,8 @@
                     "dol-0.5.10.12:nightmare-and-corruption-scenes:nightmare-gwylan"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -62269,7 +62623,8 @@
                     "dol-0.5.10.12:nightmare-and-corruption-scenes:nightmare-harper"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -62303,7 +62658,8 @@
                 "storyStart": "Nightmare Mine",
                 "sourceFile": "overworld-town/special-nightmares/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -62342,7 +62698,8 @@
                     "dol-0.5.10.12:nightmare-and-corruption-scenes:nightmare-office"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -62381,7 +62738,8 @@
                     "dol-0.5.10.12:nightmare-and-corruption-scenes:nightmare-witch"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -62421,7 +62779,8 @@
                     "dol-0.5.10.12:nightmare-and-corruption-scenes:nightmare-wraith"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -62464,7 +62823,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -62517,7 +62877,8 @@
                 },
                 "allowCommit": true,
                 "requirements": [],
-                "adapterKey": "CEStoryDirectEntry"
+                "adapterKey": "CEStoryDirectEntry",
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -62571,7 +62932,8 @@
                     "dol-0.5.10.12:pregnancy-and-children:children-activity-events"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -62601,7 +62963,8 @@
                 "storyStart": "Childrens Home",
                 "sourceFile": "base-system/pregnancy/children-events.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -62647,7 +63010,8 @@
                 "storyStart": "Farm Cottage Nighttime Nursery",
                 "sourceFile": "base-system/pregnancy/children-events.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -62705,7 +63069,8 @@
                 "storyStart": "GiveBirth",
                 "sourceFile": "base-system/pregnancy/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -62735,7 +63100,7 @@
                     },
                     "location": "mines"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Mine Birth",
                 "sourceFile": "overworld-underground/loc-mines/birth.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -62788,7 +63153,8 @@
                     "dol-0.5.10.12:pregnancy-and-children:pregnancy-birth-forest-shop"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -62838,7 +63204,8 @@
                     "dol-0.5.10.12:pregnancy-and-children:pregnancy-birth-hospital"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -62882,7 +63249,8 @@
                 "storyStart": "Pregnancy Birth Hospital Alex",
                 "sourceFile": "base-system/pregnancy/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -62921,7 +63289,8 @@
                 "storyStart": "Pregnancy Birth Wolf Rescue",
                 "sourceFile": "base-system/pregnancy/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -62965,7 +63334,8 @@
                     "dol-0.5.10.12:pregnancy-and-children:pregnancy-introduction"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -63009,7 +63379,8 @@
                     "dol-0.5.10.12:pregnancy-and-children:pregnancy-ultrasound"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -63055,7 +63426,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -63623,7 +63995,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -63863,7 +64235,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -64117,7 +64489,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -64158,7 +64531,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -64199,7 +64573,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -64240,7 +64615,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -64288,7 +64664,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -64329,7 +64706,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -64370,7 +64748,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -64411,7 +64790,8 @@
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -64579,7 +64959,8 @@
                 "sourceFile": "overworld-town/loc-street/domus.twee",
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": [],
-                "entryPassage": "Domus Street"
+                "entryPassage": "Domus Street",
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -64696,7 +65077,8 @@
                 "sourceFile": "overworld-town/loc-school/library.twee",
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": [],
-                "entryPassage": "School Library"
+                "entryPassage": "School Library",
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -64752,7 +65134,8 @@
                 "sourceFile": "overworld-plains/loc-moor/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": [],
-                "entryPassage": "Moor"
+                "entryPassage": "Moor",
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -64837,7 +65220,8 @@
                 "sourceFile": "overworld-town/loc-alley/park.twee",
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": [],
-                "entryPassage": "Park"
+                "entryPassage": "Park",
+                "verificationMode": "simulated-host"
             },
             {
                 "eventId": "dol-0.5.13.8:passage:park-pumpkin-athletics",
@@ -64897,6 +65281,7 @@
                 },
                 "adapterKey": "CEStoryDirectEntry",
                 "tags": [],
+                "verificationMode": "simulated-host",
                 "trigger": {
                     "kind": "passage",
                     "passage": "Park Pumpkin Athletics",
@@ -64973,7 +65358,8 @@
                 "sourceFile": "overworld-town/loc-alley/park.twee",
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": [],
-                "entryPassage": "Park"
+                "entryPassage": "Park",
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -65060,7 +65446,8 @@
                 "sourceFile": "overworld-town/loc-alley/park.twee",
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": [],
-                "entryPassage": "Park"
+                "entryPassage": "Park",
+                "verificationMode": "simulated-host"
             },
             {
                 "eventId": "dol-0.5.13.8:passage:park-pumpkin-kylar",
@@ -65121,6 +65508,7 @@
                 },
                 "adapterKey": "CEStoryDirectEntry",
                 "tags": [],
+                "verificationMode": "simulated-host",
                 "trigger": {
                     "kind": "passage",
                     "passage": "Park Pumpkin Kylar",
@@ -65188,6 +65576,7 @@
                 },
                 "adapterKey": "CEStoryDirectEntry",
                 "tags": [],
+                "verificationMode": "simulated-host",
                 "trigger": {
                     "kind": "passage",
                     "passage": "Park Pumpkin Oral",
@@ -65264,7 +65653,8 @@
                 "sourceFile": "overworld-town/loc-alley/park.twee",
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": [],
-                "entryPassage": "Park Pumpkin"
+                "entryPassage": "Park Pumpkin",
+                "verificationMode": "simulated-host"
             },
             {
                 "eventId": "dol-0.5.13.8:passage:park-pumpkin-seller",
@@ -65328,6 +65718,7 @@
                 },
                 "adapterKey": "CEStoryDirectEntry",
                 "tags": [],
+                "verificationMode": "simulated-host",
                 "trigger": {
                     "kind": "passage",
                     "passage": "Park Pumpkin Seller",
@@ -65396,6 +65787,7 @@
                 },
                 "adapterKey": "CEStoryDirectEntry",
                 "tags": [],
+                "verificationMode": "simulated-host",
                 "trigger": {
                     "kind": "passage",
                     "passage": "Park Pumpkin Skulduggery",
@@ -65491,7 +65883,8 @@
                 "sourceFile": "overworld-town/loc-temple/library.twee",
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": [],
-                "entryPassage": "Temple Scriptorium"
+                "entryPassage": "Temple Scriptorium",
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -65657,7 +66050,7 @@
                         "Remy"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Skyscraper",
                 "sourceFile": "overworld-town/special-avery/skyscraper.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -65832,7 +66225,8 @@
                     "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
                     "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
                     "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -65897,7 +66291,8 @@
                     "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
                     "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
                     "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -65957,7 +66352,8 @@
                     "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
                     "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
                     "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -66016,7 +66412,8 @@
                     "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
                     "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
                     "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -66076,7 +66473,8 @@
                     "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
                     "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
                     "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -66135,7 +66533,8 @@
                     "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
                     "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
                     "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -66195,7 +66594,8 @@
                     "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
                     "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
                     "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -66255,7 +66655,8 @@
                     "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
                     "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
                     "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -66314,7 +66715,8 @@
                     "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
                     "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
                     "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -66375,7 +66777,8 @@
                     "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
                     "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
                     "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -66435,7 +66838,8 @@
                     "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
                     "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
                     "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -66494,7 +66898,8 @@
                     "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
                     "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
                     "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -66539,7 +66944,8 @@
                     "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-button-press"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -66589,7 +66995,8 @@
                     "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-cell"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -66645,7 +67052,8 @@
                 },
                 "allowCommit": false,
                 "requirements": [],
-                "adapterKey": "CEStoryDirectEntry"
+                "adapterKey": "CEStoryDirectEntry",
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -66690,7 +67098,8 @@
                     "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-escape"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -66739,7 +67148,8 @@
                     "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-fake-treatment"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -66784,7 +67194,8 @@
                     "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-garden"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -66829,7 +67240,8 @@
                     "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-inkblot-answer-honestly"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -66877,7 +67289,8 @@
                     "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-intro"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -66922,7 +67335,8 @@
                     "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-machine"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -66971,7 +67385,8 @@
                     "dol-0.5.10.12:masturbation-and-body-state-scenes:asylum-masturbation"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67016,7 +67431,8 @@
                     "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-pill-sit"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67061,7 +67477,8 @@
                     "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-shower"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67120,7 +67537,8 @@
                     "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-socialise"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67165,7 +67583,8 @@
                     "dol-0.5.10.12:asylum-and-asylum-cell-route:asylum-study"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67214,7 +67633,8 @@
                     "dol-0.5.10.12:pregnancy-and-children:pregnancy-birth-asylum"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67251,7 +67671,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67288,7 +67709,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67325,7 +67747,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67362,7 +67785,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67399,7 +67823,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67436,7 +67861,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67473,7 +67899,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67515,7 +67942,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67557,7 +67985,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67599,7 +68028,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67641,7 +68071,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67683,7 +68114,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67725,7 +68157,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67767,7 +68200,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67808,7 +68242,8 @@
                     "dol-0.5.10.12:island-arrival-exploration-and-return-voyage:island"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67850,7 +68285,8 @@
                     "dol-0.5.10.12:island-animal-plant-and-hunting-encounters:island-beach"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67892,7 +68328,8 @@
                     "dol-0.5.10.12:island-construction-shelter-and-raft:island-build"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67934,7 +68371,8 @@
                     "dol-0.5.10.12:island-construction-shelter-and-raft:island-build-raft"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -67976,7 +68414,8 @@
                     "dol-0.5.10.12:island-construction-shelter-and-raft:island-build-simple-camouflage"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68018,7 +68457,8 @@
                     "dol-0.5.10.12:island-construction-shelter-and-raft:island-build-simple-curtains"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68060,7 +68500,8 @@
                     "dol-0.5.10.12:island-construction-shelter-and-raft:island-build-simple-trap"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68102,7 +68543,8 @@
                     "dol-0.5.10.12:island-arrival-exploration-and-return-voyage:island-castle-approach"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68145,7 +68587,8 @@
                     "dol-0.5.10.12:island-animal-plant-and-hunting-encounters:island-cats-run"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68187,7 +68630,8 @@
                     "dol-0.5.10.12:island-survival-hunger-sleep-and-defeat:island-defeat"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68229,7 +68673,8 @@
                     "dol-0.5.10.12:island-arrival-exploration-and-return-voyage:island-explore"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68271,7 +68716,8 @@
                     "dol-0.5.10.12:island-survival-hunger-sleep-and-defeat:island-hunger"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68313,7 +68759,8 @@
                     "dol-0.5.10.12:island-animal-plant-and-hunting-encounters:island-hunted-confront"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68355,7 +68802,8 @@
                     "dol-0.5.10.12:masturbation-and-body-state-scenes:island-masturbation"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68397,7 +68845,8 @@
                     "dol-0.5.10.12:island-survival-hunger-sleep-and-defeat:island-passout"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68439,7 +68888,8 @@
                     "dol-0.5.10.12:island-resource-gathering-and-crafting-events:island-plumeria"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68481,7 +68931,8 @@
                     "dol-0.5.10.12:island-arrival-exploration-and-return-voyage:island-return-voyage"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68523,7 +68974,8 @@
                     "dol-0.5.10.12:island-resource-gathering-and-crafting-events:island-rope"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68565,7 +69017,8 @@
                     "dol-0.5.10.12:island-rune-submission-and-supernatural-encounters:island-runes-physique"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68607,7 +69060,8 @@
                     "dol-0.5.10.12:island-rune-submission-and-supernatural-encounters:island-runes-submit"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68649,7 +69103,8 @@
                     "dol-0.5.10.12:island-rune-submission-and-supernatural-encounters:island-runes-willpower"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68691,7 +69146,8 @@
                     "dol-0.5.10.12:island-arrival-exploration-and-return-voyage:island-sail"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68733,7 +69189,8 @@
                     "dol-0.5.10.12:island-survival-hunger-sleep-and-defeat:island-sleep"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68775,7 +69232,8 @@
                     "dol-0.5.10.12:island-animal-plant-and-hunting-encounters:island-slugs"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68817,7 +69275,8 @@
                     "dol-0.5.10.12:island-animal-plant-and-hunting-encounters:island-snake-rape"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68859,7 +69318,8 @@
                     "dol-0.5.10.12:island-animal-plant-and-hunting-encounters:island-trap-fight"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68901,7 +69361,8 @@
                     "dol-0.5.10.12:island-animal-plant-and-hunting-encounters:island-treeline"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68943,7 +69404,8 @@
                     "dol-0.5.10.12:island-resource-gathering-and-crafting-events:island-walnut-gather"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -68985,7 +69447,8 @@
                     "dol-0.5.10.12:island-resource-gathering-and-crafting-events:island-walnut-punch"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69027,7 +69490,8 @@
                     "dol-0.5.10.12:island-animal-plant-and-hunting-encounters:island-wood-ask"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69074,7 +69538,8 @@
                     "dol-0.5.10.12:islander-contact-captivity-and-return:islander"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69116,7 +69581,8 @@
                     "dol-0.5.10.12:islander-contact-captivity-and-return:islander-pirate-return"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69158,7 +69624,8 @@
                     "dol-0.5.10.12:islander-contact-captivity-and-return:islander-return-held"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69195,7 +69662,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69232,7 +69700,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69269,7 +69738,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69306,7 +69776,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69343,7 +69814,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69380,7 +69852,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69417,7 +69890,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69454,7 +69928,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69491,7 +69966,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69528,7 +70004,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69565,7 +70042,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69602,7 +70080,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69639,7 +70118,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69676,7 +70156,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69713,7 +70194,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69750,7 +70232,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69787,7 +70270,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69824,7 +70308,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69861,7 +70346,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69898,7 +70384,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69935,7 +70422,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -69970,7 +70458,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70005,7 +70494,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70040,7 +70530,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70075,7 +70566,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70110,7 +70602,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70145,7 +70638,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70180,7 +70674,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70215,7 +70710,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70250,7 +70746,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70295,7 +70792,8 @@
                     "dol-0.5.10.12:livestock:barn"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70332,7 +70830,8 @@
                 "storyStart": "Livestock Dig Escape",
                 "sourceFile": "overworld-plains/loc-livestock/field.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70374,7 +70873,8 @@
                 "storyStart": "Livestock Eden Escape",
                 "sourceFile": "overworld-plains/loc-livestock/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70416,7 +70916,8 @@
                 "storyStart": "Livestock Escape",
                 "sourceFile": "overworld-plains/loc-livestock/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70461,7 +70962,8 @@
                     "dol-0.5.10.12:livestock:field"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70498,7 +71000,8 @@
                 "storyStart": "Livestock Harper Medical Exam",
                 "sourceFile": "overworld-plains/loc-livestock/jobs.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70540,7 +71043,8 @@
                 "storyStart": "Livestock Intro",
                 "sourceFile": "overworld-plains/loc-livestock/intro.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70595,7 +71099,8 @@
                     "dol-0.5.10.12:livestock:job"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70632,7 +71137,8 @@
                 "storyStart": "Livestock Lock Intro",
                 "sourceFile": "overworld-plains/loc-livestock/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70669,7 +71175,8 @@
                 "storyStart": "Livestock Wait",
                 "sourceFile": "overworld-plains/loc-livestock/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70712,7 +71219,8 @@
                 "storyStart": "Pregnancy Birth Livestock",
                 "sourceFile": "overworld-plains/loc-livestock/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70753,8 +71261,9 @@
                 "setup": {
                     "location": "mines"
                 },
-                "allowCommit": true,
-                "requirements": []
+                "allowCommit": false,
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70795,7 +71304,7 @@
                 "setup": {
                     "location": "mines"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "requirements": [
                     {
                         "id": "req-001",
@@ -70805,7 +71314,8 @@
                         "id": "req-002",
                         "action": "source-predicate"
                     }
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70846,13 +71356,14 @@
                 "setup": {
                     "location": "mines"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "requirements": [
                     {
                         "id": "req-runtime-context",
                         "action": "runtime-context"
                     }
-                ]
+                ],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -70914,11 +71425,12 @@
                         "science": 250
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Mine Night",
                 "storyStart": "Mine Bomb Work",
                 "sourceFile": "overworld-underground/loc-mines/night.twee",
                 "adapterKey": "CEStoryDirectEntry",
+                "verificationMode": "simulated-host",
                 "requirements": []
             },
             {
@@ -71060,11 +71572,12 @@
                         ]
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Mine Escape",
                 "storyStart": "Mine Escape Maze",
                 "sourceFile": "overworld-underground/loc-mines/escape.twee",
                 "adapterKey": "CEStoryDirectEntry",
+                "verificationMode": "simulated-host",
                 "requirements": []
             },
             {
@@ -71125,11 +71638,12 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Mine Job Cleaning",
                 "sourceFile": "overworld-underground/loc-mines/cleaning.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -71200,11 +71714,12 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Mine Job Cleaning Intro",
                 "sourceFile": "overworld-underground/loc-mines/cleaning.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -71267,11 +71782,12 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Mine Job Minecarts",
                 "sourceFile": "overworld-underground/loc-mines/minecarts.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -71342,11 +71858,12 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Mine Job Minecarts Intro",
                 "sourceFile": "overworld-underground/loc-mines/minecarts.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -71411,11 +71928,12 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Mine Job Mining",
                 "sourceFile": "overworld-underground/loc-mines/mining.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -71488,11 +72006,12 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Mine Job Mining Intro",
                 "sourceFile": "overworld-underground/loc-mines/mining.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -71555,11 +72074,12 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Mine Night",
                 "sourceFile": "overworld-underground/loc-mines/night.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -71660,11 +72180,12 @@
                         "exposed": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Mine Revolt",
                 "sourceFile": "overworld-underground/loc-mines/revolt.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -71746,11 +72267,12 @@
                         "rentTime": 7
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Mine Revolt Bomb",
                 "sourceFile": "overworld-underground/loc-mines/revolt.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -71811,9 +72333,10 @@
                         "danger": 1
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -71874,9 +72397,10 @@
                         "danger": 1
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -71936,9 +72460,10 @@
                         "danger": 10000
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -72008,9 +72533,10 @@
                         "danger": 1
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -72075,9 +72601,10 @@
                         "danger": 10000
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -72143,9 +72670,10 @@
                         "danger": 10000
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -72213,9 +72741,10 @@
                         "danger": 10000
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -72275,9 +72804,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -72337,9 +72867,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -72400,9 +72931,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -72461,9 +72993,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -72534,9 +73067,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -72601,9 +73135,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -72662,9 +73197,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -72725,9 +73261,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -72786,9 +73323,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -72848,9 +73386,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -72915,9 +73454,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -72978,9 +73518,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -73040,9 +73581,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -73101,9 +73643,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -73162,9 +73705,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -73223,9 +73767,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -73286,9 +73831,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -73349,9 +73895,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -73412,9 +73959,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -73479,9 +74027,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -73554,9 +74103,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -73617,9 +74167,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -73680,9 +74231,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -73738,9 +74290,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -73798,9 +74351,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -73856,9 +74410,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -73914,9 +74469,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -73972,9 +74528,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -74034,9 +74591,10 @@
                         "stress": 0
                     }
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -74074,7 +74632,8 @@
                 "storyStart": "Tentacle Escape",
                 "sourceFile": "overworld-forest/loc-tentacle-world/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -74118,7 +74677,8 @@
                 "storyStart": "Tentacle Wolf Escape",
                 "sourceFile": "overworld-forest/loc-tentacle-world/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -74160,7 +74720,8 @@
                     "dol-0.5.10.12:tentacle-world-and-tentacle-encounters:tentacle-world-intro"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -74188,7 +74749,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74218,7 +74779,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74248,7 +74809,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74278,7 +74839,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74308,7 +74869,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74338,7 +74899,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74368,7 +74929,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74398,7 +74959,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74428,7 +74989,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74458,7 +75019,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74488,7 +75049,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74518,7 +75079,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74548,7 +75109,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74578,7 +75139,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74608,7 +75169,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74638,7 +75199,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74668,7 +75229,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74698,7 +75259,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74728,7 +75289,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74759,7 +75320,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74789,7 +75350,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74819,7 +75380,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74849,7 +75410,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74879,7 +75440,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74909,7 +75470,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74939,7 +75500,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -74970,7 +75531,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -75000,7 +75561,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -75030,7 +75591,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -75060,7 +75621,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -75090,7 +75651,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -75124,7 +75685,7 @@
                         "Whitney"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -75154,7 +75715,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -75184,7 +75745,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -75214,7 +75775,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -75244,7 +75805,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -75274,7 +75835,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -75304,7 +75865,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -75334,7 +75895,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -75364,7 +75925,7 @@
                 "setup": {
                     "location": "town"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -75413,7 +75974,8 @@
                     "dol-0.5.10.12:pirate-attacks-fights-and-captivity:pirate-attack"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -75455,7 +76017,8 @@
                     "dol-0.5.10.12:pirate-daily-activities-and-socialisation:pirate-dawn"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -75502,7 +76065,8 @@
                     "dol-0.5.10.12:pirate-arrival-and-ship-introduction:pirate-deck"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -75544,7 +76108,8 @@
                     "dol-0.5.10.12:pirate-daily-activities-and-socialisation:pirate-dusk"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -75586,7 +76151,8 @@
                     "dol-0.5.10.12:pirate-return-escape-and-ending-routes:pirate-end"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -75631,7 +76197,8 @@
                     "dol-0.5.10.12:pirate-arrival-and-ship-introduction:pirate-intro"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -75673,7 +76240,8 @@
                     "dol-0.5.10.12:pirate-arrival-and-ship-introduction:pirate-passout"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -75715,7 +76283,8 @@
                     "dol-0.5.10.12:pirate-punishments-and-coercive-routes:pirate-punish"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -75762,7 +76331,8 @@
                     "dol-0.5.10.12:pirate-punishments-and-coercive-routes:pirate-punish-figurehead"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -75804,7 +76374,8 @@
                     "dol-0.5.10.12:pirate-return-escape-and-ending-routes:pirate-return"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -75846,7 +76417,8 @@
                     "dol-0.5.10.12:pirate-work-rope-and-deck-encounters:pirate-rope"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -75888,7 +76460,8 @@
                     "dol-0.5.10.12:pirate-attacks-fights-and-captivity:pirate-scum-bilge-endure"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -75925,7 +76498,8 @@
                 "storyStart": "Pirate Scum Cabin Show",
                 "sourceFile": "overworld-town/loc-pirates/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -75967,7 +76541,8 @@
                     "dol-0.5.10.12:pirate-work-rope-and-deck-encounters:pirate-scum-deck-mop-kick"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76009,7 +76584,8 @@
                     "dol-0.5.10.12:pirate-work-rope-and-deck-encounters:pirate-scum-deck-rope"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76051,7 +76627,8 @@
                     "dol-0.5.10.12:pirate-work-rope-and-deck-encounters:pirate-scum-deck-shanty-join"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76093,7 +76670,8 @@
                     "dol-0.5.10.12:pirate-daily-activities-and-socialisation:pirate-search"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76135,7 +76713,8 @@
                     "dol-0.5.10.12:pirate-return-escape-and-ending-routes:pirate-smuggler-entrance"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76177,7 +76756,8 @@
                     "dol-0.5.10.12:pirate-daily-activities-and-socialisation:pirate-socialise"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76219,7 +76799,8 @@
                     "dol-0.5.10.12:pirate-work-rope-and-deck-encounters:pirate-swab"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76261,7 +76842,8 @@
                     "dol-0.5.10.12:pirate-work-rope-and-deck-encounters:pirate-work-refuse"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76295,7 +76877,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76329,7 +76912,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76363,7 +76947,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76397,7 +76982,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76431,7 +77017,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76465,7 +77052,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76499,7 +77087,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76533,7 +77122,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76567,7 +77157,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76601,7 +77192,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76635,7 +77227,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76669,7 +77262,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76703,7 +77297,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76737,7 +77332,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76771,7 +77367,8 @@
                 },
                 "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76816,7 +77413,8 @@
                 "storyStart": "Police Prison Intro",
                 "sourceFile": "overworld-town/loc-prison/intro.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76854,7 +77452,8 @@
                 "storyStart": "Pregnancy Birth Prison",
                 "sourceFile": "overworld-town/loc-prison/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76907,7 +77506,8 @@
                     "dol-0.5.10.12:wren-underground-and-prison-route:prison-beach-wren"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -76956,7 +77556,8 @@
                 "storyStart": "Prison Canteen",
                 "sourceFile": "overworld-town/loc-prison/canteen.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -77001,7 +77602,8 @@
                     "dol-0.5.10.12:prison:escape"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -77053,7 +77655,8 @@
                     "dol-0.5.10.12:prison:intro"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -77104,7 +77707,8 @@
                     "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm:prison-kylar"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -77144,7 +77748,8 @@
                 "storyStart": "Prison Pimp Start",
                 "sourceFile": "overworld-town/loc-prison/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -77184,7 +77789,8 @@
                 "storyStart": "Prison Revolt",
                 "sourceFile": "overworld-town/loc-prison/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -77230,7 +77836,8 @@
                     "dol-0.5.10.12:wren-underground-and-prison-route:prison-wren-intro"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -77256,7 +77863,7 @@
                 "setup": {
                     "location": "sewers"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Drain Lights Work",
                 "sourceFile": "overworld-underground/loc-sewers/main.twee",
                 "adapterKey": "CEStoryDirectEntry",
@@ -77287,7 +77894,7 @@
                 "setup": {
                     "location": "sewers"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "entryPassage": "Drain Ladder",
                 "storyStart": "Sewers Descend",
                 "sourceFile": "overworld-underground/loc-sewers/morgan.twee",
@@ -77362,7 +77969,7 @@
                         "Morgan"
                     ]
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "storyStart": "Sewers Intro",
                 "sourceFile": "overworld-underground/loc-sewers/morgan.twee",
                 "legacyEventIds": [
@@ -77394,7 +78001,7 @@
                 "setup": {
                     "location": "sewers"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -77421,7 +78028,7 @@
                 "setup": {
                     "location": "sewers"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -77448,7 +78055,7 @@
                 "setup": {
                     "location": "sewers"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -77475,7 +78082,7 @@
                 "setup": {
                     "location": "sewers"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -77504,7 +78111,7 @@
                 "setup": {
                     "location": "sewers"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -77531,7 +78138,7 @@
                 "setup": {
                     "location": "sewers"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -77560,7 +78167,7 @@
                 "setup": {
                     "location": "sewers"
                 },
-                "allowCommit": true,
+                "allowCommit": false,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -77610,7 +78217,8 @@
                     "dol-0.5.10.12:avery-mansion-office-party-skyscraper-and-captivity:underground-avery-reunion"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -77649,7 +78257,8 @@
                     "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:underground-cell"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -77694,7 +78303,8 @@
                     "dol-0.5.10.12:robin-trauma-pillory-dungeon-and-rescue:underground-cell-robin-talk"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -77738,7 +78348,8 @@
                     "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:underground-escape"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -77772,7 +78383,8 @@
                 "storyStart": "Underground Film Intro",
                 "sourceFile": "overworld-underground/loc-underground/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -77815,7 +78427,8 @@
                     "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:underground-intro"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -77854,7 +78467,8 @@
                     "dol-0.5.10.12:underground-robin-encounters:underground-robin-dice-intro"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -77899,7 +78513,8 @@
                     "dol-0.5.10.12:robin-trauma-pillory-dungeon-and-rescue:underground-robin-escape-orphanage"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -77938,7 +78553,8 @@
                 "storyStart": "Underground Robin Escape Shore",
                 "sourceFile": "overworld-underground/loc-underground/robin.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -77977,7 +78593,8 @@
                     "dol-0.5.10.12:underground-robin-encounters:underground-robin-escape-stalk"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -78016,7 +78633,8 @@
                 "storyStart": "Underground Robin Escape Stay",
                 "sourceFile": "overworld-underground/loc-underground/robin.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -78056,7 +78674,8 @@
                     "dol-0.5.10.12:robin-trauma-pillory-dungeon-and-rescue:underground-robin-escape-swim"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -78095,7 +78714,8 @@
                     "dol-0.5.10.12:underground-robin-encounters:underground-robin-hunt-intro"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -78139,7 +78759,8 @@
                     "dol-0.5.10.12:underground-robin-encounters:underground-robin-kiss-intro"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -78183,7 +78804,8 @@
                     "dol-0.5.10.12:underground-robin-encounters:underground-robin-machine-intro"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -78222,7 +78844,8 @@
                     "dol-0.5.10.12:underground-robin-encounters:underground-robin-stage-intro"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -78267,7 +78890,8 @@
                     "dol-0.5.10.12:underground-robin-encounters:underground-robin-tentacles-intro"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -78301,7 +78925,8 @@
                 "storyStart": "Underground Stage Intro",
                 "sourceFile": "overworld-underground/loc-underground/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -78379,7 +79004,8 @@
                     "dol-0.5.10.12:hopeless-cycle-and-other-ending-routes:hopeless-cycle-ending-a"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -78454,7 +79080,8 @@
                 "storyStart": "Hopeless Cycle Ending A 2",
                 "sourceFile": "overworld-town/loc-museum/painting-snake.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -78529,7 +79156,8 @@
                 "storyStart": "Hopeless Cycle Ending A 3",
                 "sourceFile": "overworld-town/loc-museum/painting-snake.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -78604,7 +79232,8 @@
                 "storyStart": "Hopeless Cycle Ending A 4",
                 "sourceFile": "overworld-town/loc-museum/painting-snake.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -78679,7 +79308,8 @@
                 "storyStart": "Hopeless Cycle Ending A 5",
                 "sourceFile": "overworld-town/loc-museum/painting-snake.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -78754,7 +79384,8 @@
                 "storyStart": "Hopeless Cycle Ending A 6",
                 "sourceFile": "overworld-town/loc-museum/painting-snake.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -78832,7 +79463,8 @@
                     "dol-0.5.10.12:hopeless-cycle-and-other-ending-routes:hopeless-cycle-ending-b"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -78907,7 +79539,8 @@
                 "storyStart": "Hopeless Cycle Ending B 2",
                 "sourceFile": "overworld-town/loc-museum/painting-snake.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -78982,7 +79615,8 @@
                 "storyStart": "Hopeless Cycle Ending B 3",
                 "sourceFile": "overworld-town/loc-museum/painting-snake.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -79057,7 +79691,8 @@
                 "storyStart": "Hopeless Cycle Ending B 4",
                 "sourceFile": "overworld-town/loc-museum/painting-snake.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -79132,7 +79767,8 @@
                 "storyStart": "Hopeless Cycle Ending B 5",
                 "sourceFile": "overworld-town/loc-museum/painting-snake.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -79207,7 +79843,8 @@
                 "storyStart": "Hopeless Cycle Ending B Forest",
                 "sourceFile": "overworld-town/loc-museum/painting-snake.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -79285,7 +79922,8 @@
                     "dol-0.5.10.12:hopeless-cycle-and-other-ending-routes:hopeless-cycle-ending-c"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -79360,7 +79998,8 @@
                 "storyStart": "Hopeless Cycle Ending C 2",
                 "sourceFile": "overworld-town/loc-museum/painting-snake.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -79435,7 +80074,8 @@
                 "storyStart": "Hopeless Cycle Ending C 3",
                 "sourceFile": "overworld-town/loc-museum/painting-snake.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -79513,7 +80153,8 @@
                     "dol-0.5.10.12:hopeless-cycle-and-other-ending-routes:hopeless-cycle-ending-d"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -79588,7 +80229,8 @@
                 "storyStart": "Hopeless Cycle Ending D 2",
                 "sourceFile": "overworld-town/loc-museum/painting-snake.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -79670,7 +80312,8 @@
                     "dol-0.5.10.12:hopeless-cycle-and-other-ending-routes:hopeless-cycle-ending-e"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -79745,7 +80388,8 @@
                 "storyStart": "Hopeless Cycle Ending E 2",
                 "sourceFile": "overworld-town/loc-museum/painting-snake.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -79823,7 +80467,8 @@
                     "dol-0.5.10.12:hopeless-cycle-and-other-ending-routes:hopeless-cycle-ending-f"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -79901,7 +80546,8 @@
                     "dol-0.5.10.12:hopeless-cycle-and-other-ending-routes:hopeless-cycle-ending-s"
                 ],
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -79976,7 +80622,8 @@
                 "storyStart": "Hopeless Cycle Ending S 2",
                 "sourceFile": "overworld-town/loc-museum/painting-snake.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -80051,7 +80698,8 @@
                 "storyStart": "Hopeless Cycle Ending S 3",
                 "sourceFile": "overworld-town/loc-museum/painting-snake.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -80126,7 +80774,8 @@
                 "storyStart": "Hopeless Cycle Ending S 4",
                 "sourceFile": "overworld-town/loc-museum/painting-snake.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -80201,7 +80850,8 @@
                 "storyStart": "Hopeless Cycle Ending S 5",
                 "sourceFile": "overworld-town/loc-museum/painting-snake.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -80276,7 +80926,8 @@
                 "storyStart": "Hopeless Cycle Ending S 6",
                 "sourceFile": "overworld-town/loc-museum/painting-snake.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             },
             {
                 "schemaVersion": 2,
@@ -80351,7 +81002,8 @@
                 "storyStart": "Hopeless Cycle Ending S 7",
                 "sourceFile": "overworld-town/loc-museum/painting-snake.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "verificationMode": "simulated-host"
             }
         ]
     );
@@ -80521,6 +81173,7 @@
         const ids = new Set();
         const forms = new Set(Object.keys(INTERACTION_FORM_TITLES));
         const tiers = new Set(["L1", "L2"]);
+        const verificationModes = new Set(["simulated-host", "browser-smoke"]);
         const modes = new Set(["sandbox", "live"]);
         const triggerKinds = new Set(["passage", "pool-pin", "widget", "chain"]);
         for (const event of events) {
@@ -80535,6 +81188,9 @@
             if (typeof event.groupId !== "string" || !event.groupId.trim()) errors.push(`${id || "<unknown>"} requires groupId`);
             if (!Array.isArray(event.tags)) errors.push(`${id || "<unknown>"} requires tags[]`);
             if (!tiers.has(event.playabilityTier)) errors.push(`${id || "<unknown>"} has invalid playabilityTier`);
+            if (event.verificationMode !== undefined && !verificationModes.has(event.verificationMode)) {
+                errors.push(`${id || "<unknown>"} has invalid verificationMode`);
+            }
             if (!modes.has(event.defaultMode)) errors.push(`${id || "<unknown>"} has invalid defaultMode`);
             if (!["R0", "R1", "R2", "R3"].includes(event.riskLevel)) errors.push(`${id || "<unknown>"} has invalid riskLevel`);
             if (!event.trigger || typeof event.trigger !== "object" || !triggerKinds.has(event.trigger.kind)) {
@@ -80544,6 +81200,9 @@
                 errors.push(`${id || "<unknown>"} requires setup object`);
             }
             if (typeof event.allowCommit !== "boolean") errors.push(`${id || "<unknown>"} requires boolean allowCommit`);
+            else if ((event.riskLevel === "R3" || event.interactionForm === "captivity-ending") && event.allowCommit === true) {
+                errors.push(`${id || "<unknown>"} forbids allowCommit=true`);
+            }
         }
         return Object.freeze({ valid: errors.length === 0, errors: Object.freeze(errors) });
     }

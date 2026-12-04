@@ -46,12 +46,14 @@
     );
 
     const PLAYABILITY_TIERS = Object.freeze(["L1", "L2"]);
+    const VERIFICATION_MODES = Object.freeze(["simulated-host", "browser-smoke"]);
     const LAUNCH_MODES = Object.freeze(["sandbox", "live"]);
     const TRIGGER_TYPES = Object.freeze(["passage", "pool-pin", "widget", "chain"]);
     const RISK_LEVELS = Object.freeze(["R0", "R1", "R2", "R3"]);
 
     const INTERACTION_FORM_SET = new Set(INTERACTION_FORM_IDS);
     const PLAYABILITY_TIER_SET = new Set(PLAYABILITY_TIERS);
+    const VERIFICATION_MODE_SET = new Set(VERIFICATION_MODES);
     const LAUNCH_MODE_SET = new Set(LAUNCH_MODES);
     const TRIGGER_TYPE_SET = new Set(TRIGGER_TYPES);
     const RISK_LEVEL_SET = new Set(RISK_LEVELS);
@@ -205,9 +207,10 @@
         const defaultMode = entry.defaultMode !== undefined
             ? entry.defaultMode
             : ((["R2", "R3"].includes(entry.riskLevel) || interactionForm === "captivity-ending") ? "sandbox" : "live");
-        const allowCommit = entry.allowCommit !== undefined
-            ? entry.allowCommit
-            : entry.riskLevel !== "R3";
+        const isCommitForbidden = entry.riskLevel === "R3" || interactionForm === "captivity-ending";
+        const allowCommit = isCommitForbidden
+            ? false
+            : (entry.allowCommit !== undefined ? entry.allowCommit : false);
         const setup = entry.setup !== undefined
             ? (isPlainObject(entry.setup) ? cloneJsonValue(entry.setup) : entry.setup)
             : {};
@@ -221,12 +224,129 @@
         if (groupTitleZhCN) normalized.groupTitleZhCN = groupTitleZhCN;
         normalized.tags = normalizeTags(entry.tags);
         normalized.playabilityTier = playabilityTier;
+        if (entry.verificationMode !== undefined) {
+            normalized.verificationMode = entry.verificationMode;
+        } else if (playabilityTier === "L2") {
+            normalized.verificationMode = "simulated-host";
+        }
         normalized.defaultMode = defaultMode;
         normalized.trigger = normalizeTrigger(entry, legacy, resolvedAdapterKey);
         normalized.setup = setup;
         normalized.allowCommit = allowCommit;
         if (!Array.isArray(normalized.requirements)) normalized.requirements = [];
         return normalized;
+    }
+
+    function resolveTriggerTarget(entry) {
+        const trigger = isPlainObject(entry?.trigger) ? entry.trigger : {};
+        const kind = firstNonEmptyString([trigger.kind, trigger.type]);
+        if (kind === "pool-pin") {
+            const poolPassage = firstNonEmptyString([trigger.poolPassage]);
+            const poolWidget = firstNonEmptyString([trigger.poolWidget]);
+            const pool = firstNonEmptyString([
+                trigger.pool,
+                trigger.poolName,
+                poolPassage,
+                poolWidget,
+                trigger.entryPassage,
+                entry?.entryPassage,
+            ]);
+            const entryPassage = firstNonEmptyString([trigger.entryPassage, entry?.entryPassage, poolPassage]);
+            const pinId = firstNonEmptyString([
+                trigger.pinId,
+                trigger.poolEventId,
+                trigger.event,
+                trigger.target,
+                trigger.eventId,
+            ]);
+            return {
+                kind: "pool-pin",
+                pool,
+                pinId,
+                poolPassage,
+                poolWidget,
+                entryPassage,
+                target: pinId,
+            };
+        }
+        if (kind === "widget") {
+            const widget = firstNonEmptyString([trigger.widgetName, trigger.widget, trigger.target]);
+            const containerPassage = firstNonEmptyString([
+                trigger.containerPassage,
+                trigger.entryPassage,
+                trigger.passage,
+            ]);
+            const followPassage = firstNonEmptyString([
+                trigger.followPassage,
+                trigger.nextPassage,
+                trigger.redirectTarget,
+            ]);
+            return {
+                kind: "widget",
+                widget,
+                containerPassage,
+                followPassage,
+                target: followPassage || containerPassage || widget,
+            };
+        }
+        if (kind === "chain") {
+            const adapterKey = firstNonEmptyString([trigger.adapterKey, entry?.adapterKey]);
+            const entryPassage = firstNonEmptyString([
+                trigger.entryPassage,
+                entry?.entryPassage,
+                trigger.storyStart,
+                entry?.storyStart,
+                trigger.target,
+            ]);
+            const storyStart = firstNonEmptyString([
+                trigger.storyStart,
+                entry?.storyStart,
+                trigger.passage,
+                trigger.target,
+                entryPassage,
+            ]);
+            return {
+                kind: "chain",
+                adapterKey,
+                entryPassage,
+                storyStart,
+                target: storyStart || entryPassage || adapterKey,
+            };
+        }
+        const passage = firstNonEmptyString([
+            trigger.passage,
+            trigger.target,
+            trigger.storyStart,
+            entry?.storyStart,
+            trigger.entryPassage,
+            entry?.entryPassage,
+        ]);
+        const entryPassage = firstNonEmptyString([trigger.entryPassage, entry?.entryPassage, passage]);
+        const storyStart = firstNonEmptyString([trigger.storyStart, entry?.storyStart, passage]);
+        return {
+            kind: kind || "passage",
+            passage,
+            entryPassage,
+            storyStart,
+            target: passage,
+        };
+    }
+
+    function formatWriteEntry(write) {
+        if (!write || typeof write.path !== "string") return "";
+        let value;
+        try { value = JSON.stringify(write.value); } catch { value = String(write.value); }
+        return `${write.path} -> ${value}`;
+    }
+
+    function formatWriteSummary(writes, limit = 8) {
+        if (!Array.isArray(writes) || writes.length === 0) return "";
+        const lines = writes.slice(0, limit).map(write => `- ${formatWriteEntry(write)}`).filter(Boolean);
+        if (writes.length > limit) {
+            const extraPaths = writes.slice(limit).map(w => w?.path).filter(Boolean).join(", ");
+            lines.push(`- ...其余 ${writes.length - limit} 项：${extraPaths}`);
+        }
+        return lines.join("\n");
     }
 
     function isPlainObject(value) {
@@ -239,7 +359,7 @@
 
     function firstNonEmptyString(candidates) {
         for (const value of candidates) {
-            if (isNonEmptyString(value)) return value;
+            if (isNonEmptyString(value)) return value.trim();
         }
         return "";
     }
@@ -253,23 +373,24 @@
             errors.push(`${label} has invalid trigger.kind: ${trigger.kind}`);
             return;
         }
+        const resolved = resolveTriggerTarget({ ...entry, trigger });
         if (trigger.kind === "passage") {
-            if (!firstNonEmptyString([trigger.passage, trigger.target, trigger.storyStart, trigger.entryPassage])) {
+            if (!resolved.passage) {
                 errors.push(`${label} passage trigger requires passage or target`);
             }
             return;
         }
         if (trigger.kind === "pool-pin") {
-            if (!firstNonEmptyString([trigger.pool, trigger.poolName, trigger.poolPassage, trigger.poolWidget, trigger.entryPassage])) {
+            if (!resolved.pool) {
                 errors.push(`${label} pool-pin trigger requires pool`);
             }
-            if (!firstNonEmptyString([trigger.pinId, trigger.poolEventId, trigger.event, trigger.target, trigger.eventId])) {
+            if (!resolved.pinId) {
                 errors.push(`${label} pool-pin trigger requires poolEventId or event`);
             }
             return;
         }
         if (trigger.kind === "widget") {
-            if (!firstNonEmptyString([trigger.widget, trigger.target, trigger.widgetName])) {
+            if (!resolved.widget) {
                 errors.push(`${label} widget trigger requires widget`);
             }
             return;
@@ -328,6 +449,9 @@
         if (!PLAYABILITY_TIER_SET.has(entry.playabilityTier)) {
             errors.push(`${label} has invalid playabilityTier: ${entry.playabilityTier}`);
         }
+        if (entry.verificationMode !== undefined && !VERIFICATION_MODE_SET.has(entry.verificationMode)) {
+            errors.push(`${label} has invalid verificationMode: ${entry.verificationMode}`);
+        }
         if (!LAUNCH_MODE_SET.has(entry.defaultMode)) {
             errors.push(`${label} has invalid defaultMode: ${entry.defaultMode}`);
         }
@@ -339,6 +463,8 @@
         }
         if (typeof entry.allowCommit !== "boolean") {
             errors.push(`${label} requires boolean allowCommit`);
+        } else if ((entry.riskLevel === "R3" || entry.interactionForm === "captivity-ending") && entry.allowCommit === true) {
+            errors.push(`${label} forbids allowCommit=true for ${entry.riskLevel}/${entry.interactionForm}`);
         }
         validateTrigger(entry.trigger, entry, label, errors);
         validateSetup(entry.setup, label, errors);
@@ -373,10 +499,14 @@
         INTERACTION_FORM_IDS,
         INTERACTION_FORM_MAP,
         PLAYABILITY_TIERS,
+        VERIFICATION_MODES,
         LAUNCH_MODES,
         TRIGGER_TYPES,
         RISK_LEVELS,
         LEGACY_L2_ADAPTERS,
+        resolveTriggerTarget,
+        formatWriteEntry,
+        formatWriteSummary,
         normalizeRecipe,
         validateRecipe,
         validateCatalog,

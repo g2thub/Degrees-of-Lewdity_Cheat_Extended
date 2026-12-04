@@ -30,7 +30,6 @@
     "use strict";
 
     const nodeSandbox = typeof require === "function" ? require("./CE_StorySandbox.js") : null;
-    const FORBIDDEN_SEGMENTS = new Set(["__proto__", "prototype", "constructor"]);
 
     function freezeDeep(value) {
         if (!value || typeof value !== "object" || Object.isFrozen(value)) return value;
@@ -318,22 +317,10 @@
         };
     }
 
-    function setByDotPath(rootObj, rawPath, value, host) {
+    function writeByDotPath(rootObj, rawPath, value, host) {
         if (!rootObj || typeof rootObj !== "object" || !isNonEmptyString(rawPath)) return;
-        const cleanPath = rawPath.replace(/^(V|T)\./, "");
-        const segments = cleanPath.split(".");
-        if (!segments.length || segments.some(seg => !seg || FORBIDDEN_SEGMENTS.has(seg))) {
-            throw new Error(`unsafe variable path: ${rawPath}`);
-        }
-        let cursor = rootObj;
-        for (let i = 0; i < segments.length - 1; i += 1) {
-            const seg = segments[i];
-            if (!Object.prototype.hasOwnProperty.call(cursor, seg) || cursor[seg] == null || typeof cursor[seg] !== "object") {
-                cursor[seg] = /^\d+$/.test(segments[i + 1]) ? [] : {};
-            }
-            cursor = cursor[seg];
-        }
-        cursor[segments[segments.length - 1]] = cloneValue(value, host);
+        const setter = host?.setup?.CEStorySandbox?.helpers?.setByDotPath || nodeSandbox?.setByDotPath;
+        setter(rootObj, rawPath, value, val => cloneValue(val, host));
     }
 
     function isChastityEntry(entry) {
@@ -603,9 +590,9 @@
         if (isPlainObject(requirement.keys)) {
             for (const [keyPath, value] of Object.entries(requirement.keys)) {
                 if (keyPath.startsWith("C.npc.") && host?.C?.npc) {
-                    setByDotPath(host, keyPath, value, host);
+                    writeByDotPath(host, keyPath, value, host);
                 }
-                setByDotPath(vars, keyPath, value, host);
+                writeByDotPath(vars, keyPath, value, host);
                 writes.push({ path: `V.${keyPath.replace(/^V\./, "")}`, value });
             }
         }
