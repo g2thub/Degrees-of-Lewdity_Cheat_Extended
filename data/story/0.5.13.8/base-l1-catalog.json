@@ -33,7 +33,7 @@
       "setup": {
         "location": "asylum"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Asylum Button Refuse",
       "storyStart": "Asylum Button Press",
       "sourceFile": "overworld-forest/loc-asylum/events.twee",
@@ -69,7 +69,7 @@
           "Eden"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Asylum",
       "storyStart": "Asylum Cell",
       "sourceFile": "overworld-forest/loc-asylum/main.twee",
@@ -102,7 +102,7 @@
       "setup": {
         "location": "asylum"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Asylum Cameras",
       "storyStart": "Asylum Escape",
       "sourceFile": "overworld-forest/loc-asylum/main.twee",
@@ -139,7 +139,7 @@
           "required": false
         }
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Asylum Fake Treatment Accept",
       "storyStart": "Asylum Fake Treatment",
       "sourceFile": "overworld-forest/loc-asylum/main.twee",
@@ -172,7 +172,7 @@
       "setup": {
         "location": "asylum"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Asylum",
       "storyStart": "Asylum Garden",
       "sourceFile": "overworld-forest/loc-asylum/main.twee",
@@ -205,7 +205,7 @@
       "setup": {
         "location": "asylum"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Asylum Widgets",
       "storyStart": "Asylum Inkblot Answer Honestly",
       "sourceFile": "overworld-forest/loc-asylum/events.twee",
@@ -240,7 +240,7 @@
           "Harper"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Asylum Intro",
       "sourceFile": "overworld-forest/loc-asylum/main.twee",
       "legacyEventIds": [
@@ -272,7 +272,7 @@
       "setup": {
         "location": "asylum"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Asylum Machine Refuse",
       "storyStart": "Asylum Machine",
       "sourceFile": "overworld-forest/loc-asylum/events.twee",
@@ -309,7 +309,7 @@
           "required": false
         }
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Asylum Widgets",
       "storyStart": "Asylum Masturbation",
       "sourceFile": "overworld-forest/loc-asylum/events.twee",
@@ -342,7 +342,7 @@
       "setup": {
         "location": "asylum"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Asylum Pill Refuse",
       "storyStart": "Asylum Pill Sit",
       "sourceFile": "overworld-forest/loc-asylum/events.twee",
@@ -375,7 +375,7 @@
       "setup": {
         "location": "asylum"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Asylum",
       "storyStart": "Asylum Shower",
       "sourceFile": "overworld-forest/loc-asylum/main.twee",
@@ -414,7 +414,7 @@
           "Winter"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Asylum",
       "storyStart": "Asylum Socialise",
       "sourceFile": "overworld-forest/loc-asylum/main.twee",
@@ -447,7 +447,7 @@
       "setup": {
         "location": "asylum"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Asylum",
       "storyStart": "Asylum Study",
       "sourceFile": "overworld-forest/loc-asylum/main.twee",
@@ -518,7 +518,7 @@
       "setup": {
         "location": "asylum"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -543,7 +543,7 @@
       "setup": {
         "location": "asylum"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -568,7 +568,7 @@
       "setup": {
         "location": "asylum"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -593,7 +593,7 @@
       "setup": {
         "location": "asylum"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -618,7 +618,7 @@
       "setup": {
         "location": "asylum"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -643,7 +643,7 @@
       "setup": {
         "location": "asylum"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -668,7 +668,7 @@
       "setup": {
         "location": "asylum"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -696,7 +696,7 @@
           "Harper"
         ]
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -724,7 +724,7 @@
           "Harper"
         ]
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -752,7 +752,7 @@
           "Harper"
         ]
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -780,7 +780,7 @@
           "Harper"
         ]
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -808,7 +808,7 @@
           "Harper"
         ]
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -836,7 +836,7 @@
           "Harper"
         ]
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -864,7 +864,7 @@
           "Harper"
         ]
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -890,7 +890,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Island",
       "sourceFile": "overworld-town/loc-island/main.twee",
       "legacyEventIds": [
@@ -921,7 +921,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Pirate Passout Wake",
       "storyStart": "Island Beach",
       "sourceFile": "overworld-town/loc-island/main.twee",
@@ -953,7 +953,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Island",
       "storyStart": "Island Build",
       "sourceFile": "overworld-town/loc-island/build.twee",
@@ -985,7 +985,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Island",
       "storyStart": "Island Build Raft",
       "sourceFile": "overworld-town/loc-island/build.twee",
@@ -1017,7 +1017,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Island",
       "storyStart": "Island Build Simple Camouflage",
       "sourceFile": "overworld-town/loc-island/build.twee",
@@ -1049,7 +1049,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Island",
       "storyStart": "Island Build Simple Curtains",
       "sourceFile": "overworld-town/loc-island/build.twee",
@@ -1081,7 +1081,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Island",
       "storyStart": "Island Build Simple Trap",
       "sourceFile": "overworld-town/loc-island/build.twee",
@@ -1113,7 +1113,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Island Castle",
       "storyStart": "Island Castle Approach",
       "sourceFile": "overworld-town/loc-island/main.twee",
@@ -1146,7 +1146,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Island",
       "storyStart": "Island Cats Run",
       "sourceFile": "overworld-town/loc-island/events.twee",
@@ -1178,7 +1178,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Island Passout",
       "storyStart": "Island Defeat",
       "sourceFile": "overworld-town/loc-island/main.twee",
@@ -1210,7 +1210,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Island",
       "storyStart": "Island Explore",
       "sourceFile": "overworld-town/loc-island/main.twee",
@@ -1242,7 +1242,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Island",
       "storyStart": "Island Hunger",
       "sourceFile": "overworld-town/loc-island/main.twee",
@@ -1274,7 +1274,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Island",
       "storyStart": "Island Hunted Confront",
       "sourceFile": "overworld-town/loc-island/events.twee",
@@ -1306,7 +1306,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Island",
       "storyStart": "Island Masturbation",
       "sourceFile": "overworld-town/loc-island/main.twee",
@@ -1338,7 +1338,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Island",
       "storyStart": "Island Passout",
       "sourceFile": "overworld-town/loc-island/main.twee",
@@ -1370,7 +1370,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Island",
       "storyStart": "Island Plumeria",
       "sourceFile": "overworld-town/loc-island/events.twee",
@@ -1402,7 +1402,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Islander Return Held",
       "storyStart": "Island Return Voyage",
       "sourceFile": "overworld-town/loc-island/main.twee",
@@ -1434,7 +1434,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Island",
       "storyStart": "Island Rope",
       "sourceFile": "overworld-town/loc-island/events.twee",
@@ -1466,7 +1466,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Island",
       "storyStart": "Island Runes Physique",
       "sourceFile": "overworld-town/loc-island/events.twee",
@@ -1498,7 +1498,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Island Runes Physique",
       "storyStart": "Island Runes Submit",
       "sourceFile": "overworld-town/loc-island/events.twee",
@@ -1530,7 +1530,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Island",
       "storyStart": "Island Runes Willpower",
       "sourceFile": "overworld-town/loc-island/events.twee",
@@ -1562,7 +1562,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Island Build Raft",
       "storyStart": "Island Sail",
       "sourceFile": "overworld-town/loc-island/main.twee",
@@ -1594,7 +1594,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Island Bed",
       "storyStart": "Island Sleep",
       "sourceFile": "overworld-town/loc-island/main.twee",
@@ -1626,7 +1626,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Island",
       "storyStart": "Island Slugs",
       "sourceFile": "overworld-town/loc-island/events.twee",
@@ -1658,7 +1658,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Island",
       "storyStart": "Island Snake Rape",
       "sourceFile": "overworld-town/loc-island/events.twee",
@@ -1690,7 +1690,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Island Trap Struggle",
       "storyStart": "Island Trap Fight",
       "sourceFile": "overworld-town/loc-island/events.twee",
@@ -1722,7 +1722,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Island Beach Walk",
       "storyStart": "Island Treeline",
       "sourceFile": "overworld-town/loc-island/main.twee",
@@ -1754,7 +1754,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Island",
       "storyStart": "Island Walnut Gather",
       "sourceFile": "overworld-town/loc-island/events.twee",
@@ -1786,7 +1786,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Island",
       "storyStart": "Island Walnut Punch",
       "sourceFile": "overworld-town/loc-island/events.twee",
@@ -1818,7 +1818,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Island",
       "storyStart": "Island Wood Ask",
       "sourceFile": "overworld-town/loc-island/events.twee",
@@ -1853,7 +1853,7 @@
           "Zephyr"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Island",
       "storyStart": "Islander",
       "sourceFile": "overworld-town/loc-island/main.twee",
@@ -1885,7 +1885,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Islander End Hand",
       "storyStart": "Islander Pirate Return",
       "sourceFile": "overworld-town/loc-island/main.twee",
@@ -1917,7 +1917,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Islander",
       "storyStart": "Islander Return Held",
       "sourceFile": "overworld-town/loc-island/main.twee",
@@ -1950,7 +1950,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -1977,7 +1977,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2004,7 +2004,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2031,7 +2031,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2058,7 +2058,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2085,7 +2085,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2112,7 +2112,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2139,7 +2139,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2166,7 +2166,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2193,7 +2193,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2220,7 +2220,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2247,7 +2247,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2274,7 +2274,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2301,7 +2301,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2328,7 +2328,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2355,7 +2355,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2382,7 +2382,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2409,7 +2409,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2436,7 +2436,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2463,7 +2463,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2490,7 +2490,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2515,7 +2515,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2540,7 +2540,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2565,7 +2565,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2590,7 +2590,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2615,7 +2615,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2640,7 +2640,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2665,7 +2665,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2690,7 +2690,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2715,7 +2715,7 @@
       "setup": {
         "location": "island"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -2744,7 +2744,7 @@
           "Remy"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Livestock Barn",
       "sourceFile": "overworld-plains/loc-livestock/barn.twee",
       "legacyEventIds": [
@@ -2775,7 +2775,7 @@
       "setup": {
         "location": "livestock"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Livestock Dig Escape",
       "sourceFile": "overworld-plains/loc-livestock/field.twee"
     },
@@ -2806,7 +2806,7 @@
           "Remy"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Livestock Eden Escape",
       "sourceFile": "overworld-plains/loc-livestock/main.twee"
     },
@@ -2837,7 +2837,7 @@
           "Remy"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Livestock Escape",
       "sourceFile": "overworld-plains/loc-livestock/main.twee"
     },
@@ -2868,7 +2868,7 @@
           "Remy"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Livestock Field",
       "sourceFile": "overworld-plains/loc-livestock/field.twee",
       "legacyEventIds": [
@@ -2899,7 +2899,7 @@
       "setup": {
         "location": "livestock"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Livestock Harper Medical Exam",
       "sourceFile": "overworld-plains/loc-livestock/jobs.twee"
     },
@@ -2930,7 +2930,7 @@
           "Remy"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Livestock Intro",
       "sourceFile": "overworld-plains/loc-livestock/intro.twee"
     },
@@ -2967,7 +2967,7 @@
           "required": false
         }
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Livestock Job",
       "sourceFile": "overworld-plains/loc-livestock/jobs.twee",
       "legacyEventIds": [
@@ -2998,7 +2998,7 @@
       "setup": {
         "location": "livestock"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Livestock Lock Intro",
       "sourceFile": "overworld-plains/loc-livestock/main.twee"
     },
@@ -3026,7 +3026,7 @@
       "setup": {
         "location": "livestock"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Livestock Wait",
       "sourceFile": "overworld-plains/loc-livestock/main.twee"
     },
@@ -3057,7 +3057,7 @@
           "Remy"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Pregnancy Birth Livestock",
       "sourceFile": "overworld-plains/loc-livestock/main.twee"
     },
@@ -3088,7 +3088,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Mine Job Cleaning",
       "sourceFile": "overworld-underground/loc-mines/cleaning.twee"
     },
@@ -3119,7 +3119,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Mine Job Cleaning Intro",
       "sourceFile": "overworld-underground/loc-mines/cleaning.twee"
     },
@@ -3150,7 +3150,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Mine Job Minecarts",
       "sourceFile": "overworld-underground/loc-mines/minecarts.twee"
     },
@@ -3181,7 +3181,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Mine Job Minecarts Intro",
       "sourceFile": "overworld-underground/loc-mines/minecarts.twee"
     },
@@ -3212,7 +3212,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Mine Job Mining",
       "sourceFile": "overworld-underground/loc-mines/mining.twee"
     },
@@ -3243,7 +3243,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Mine Job Mining Intro",
       "sourceFile": "overworld-underground/loc-mines/mining.twee"
     },
@@ -3274,7 +3274,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Mine Night",
       "sourceFile": "overworld-underground/loc-mines/night.twee"
     },
@@ -3319,7 +3319,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Mine Revolt",
       "sourceFile": "overworld-underground/loc-mines/revolt.twee"
     },
@@ -3358,7 +3358,7 @@
         },
         "location": "town"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Mine Revolt Bomb",
       "sourceFile": "overworld-underground/loc-mines/revolt.twee"
     },
@@ -3389,7 +3389,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -3418,7 +3418,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -3447,7 +3447,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -3476,7 +3476,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -3507,7 +3507,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -3538,7 +3538,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -3571,7 +3571,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -3600,7 +3600,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -3629,7 +3629,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -3658,7 +3658,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -3687,7 +3687,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -3716,7 +3716,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -3745,7 +3745,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -3774,7 +3774,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -3803,7 +3803,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -3832,7 +3832,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -3861,7 +3861,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -3890,7 +3890,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -3919,7 +3919,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -3948,7 +3948,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -3977,7 +3977,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4006,7 +4006,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4035,7 +4035,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4064,7 +4064,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4093,7 +4093,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4122,7 +4122,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4151,7 +4151,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4180,7 +4180,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4209,7 +4209,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4238,7 +4238,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4267,7 +4267,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4296,7 +4296,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4325,7 +4325,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4354,7 +4354,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4383,7 +4383,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4412,7 +4412,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4437,7 +4437,7 @@
       "setup": {
         "location": "tentworld"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Tentacle Escape",
       "sourceFile": "overworld-forest/loc-tentacle-world/main.twee"
     },
@@ -4467,7 +4467,7 @@
           "Black Wolf"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Tentacle Wolf Escape",
       "sourceFile": "overworld-forest/loc-tentacle-world/main.twee"
     },
@@ -4495,7 +4495,7 @@
       "setup": {
         "location": "tentworld"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Tentacle World Intro",
       "sourceFile": "overworld-forest/loc-tentacle-world/main.twee",
       "legacyEventIds": [
@@ -4528,7 +4528,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4556,7 +4556,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4584,7 +4584,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4612,7 +4612,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4640,7 +4640,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4668,7 +4668,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4696,7 +4696,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4724,7 +4724,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4752,7 +4752,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4780,7 +4780,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4808,7 +4808,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4836,7 +4836,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4864,7 +4864,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4892,7 +4892,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4920,7 +4920,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4948,7 +4948,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -4976,7 +4976,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5004,7 +5004,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5032,7 +5032,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5061,7 +5061,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5089,7 +5089,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5117,7 +5117,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5145,7 +5145,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5173,7 +5173,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5201,7 +5201,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5229,7 +5229,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5258,7 +5258,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5286,7 +5286,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5314,7 +5314,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5342,7 +5342,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5370,7 +5370,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5402,7 +5402,7 @@
           "Whitney"
         ]
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5430,7 +5430,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5458,7 +5458,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5486,7 +5486,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5514,7 +5514,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5542,7 +5542,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5570,7 +5570,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5598,7 +5598,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5626,7 +5626,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -5656,7 +5656,7 @@
           "Zephyr"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Pirate Deck",
       "storyStart": "Pirate Attack",
       "sourceFile": "overworld-town/loc-pirates/attack.twee",
@@ -5689,7 +5689,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Pirate Deck",
       "storyStart": "Pirate Dawn",
       "sourceFile": "overworld-town/loc-pirates/activities.twee",
@@ -5725,7 +5725,7 @@
           "Zephyr"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Pirate Intro",
       "storyStart": "Pirate Deck",
       "sourceFile": "overworld-town/loc-pirates/main.twee",
@@ -5758,7 +5758,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Pirate Deck",
       "storyStart": "Pirate Dusk",
       "sourceFile": "overworld-town/loc-pirates/activities.twee",
@@ -5791,7 +5791,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Pirate Deck",
       "storyStart": "Pirate End",
       "sourceFile": "overworld-town/loc-pirates/main.twee",
@@ -5826,7 +5826,7 @@
           "Zephyr"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Pirate Intro",
       "sourceFile": "overworld-town/loc-pirates/main.twee",
       "legacyEventIds": [
@@ -5858,7 +5858,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Pirates",
       "storyStart": "Pirate Passout",
       "sourceFile": "overworld-town/loc-pirates/main.twee",
@@ -5891,7 +5891,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Pirate Work Fight Finish",
       "storyStart": "Pirate Punish",
       "sourceFile": "overworld-town/loc-pirates/punish.twee",
@@ -5927,7 +5927,7 @@
           "Zephyr"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Pirate Punish 2",
       "storyStart": "Pirate Punish Figurehead",
       "sourceFile": "overworld-town/loc-pirates/punish.twee",
@@ -5960,7 +5960,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Pirate Zephyr Return Ask",
       "storyStart": "Pirate Return",
       "sourceFile": "overworld-town/loc-pirates/main.twee",
@@ -5993,7 +5993,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Pirate Rope Focus",
       "storyStart": "Pirate Rope",
       "sourceFile": "overworld-town/loc-pirates/rope.twee",
@@ -6026,7 +6026,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Pirates",
       "storyStart": "Pirate Scum Bilge Endure",
       "sourceFile": "overworld-town/loc-pirates/events.twee",
@@ -6058,7 +6058,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Pirate Scum Cabin Show",
       "sourceFile": "overworld-town/loc-pirates/events.twee"
     },
@@ -6087,7 +6087,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Pirates",
       "storyStart": "Pirate Scum Deck Mop Kick",
       "sourceFile": "overworld-town/loc-pirates/events.twee",
@@ -6120,7 +6120,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Pirates",
       "storyStart": "Pirate Scum Deck Rope",
       "sourceFile": "overworld-town/loc-pirates/events.twee",
@@ -6153,7 +6153,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Pirates",
       "storyStart": "Pirate Scum Deck Shanty Join",
       "sourceFile": "overworld-town/loc-pirates/events.twee",
@@ -6186,7 +6186,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Pirate Bilge",
       "storyStart": "Pirate Search",
       "sourceFile": "overworld-town/loc-pirates/activities.twee",
@@ -6219,7 +6219,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Smuggler Pub Zephyr",
       "storyStart": "Pirate Smuggler Entrance",
       "sourceFile": "overworld-town/loc-pirates/main.twee",
@@ -6252,7 +6252,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Pirate Cabin",
       "storyStart": "Pirate Socialise",
       "sourceFile": "overworld-town/loc-pirates/activities.twee",
@@ -6285,7 +6285,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Pirates",
       "storyStart": "Pirate Swab",
       "sourceFile": "overworld-town/loc-pirates/main.twee",
@@ -6318,7 +6318,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Pirates",
       "storyStart": "Pirate Work Refuse",
       "sourceFile": "overworld-town/loc-pirates/events.twee",
@@ -6349,7 +6349,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -6374,7 +6374,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -6399,7 +6399,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -6424,7 +6424,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -6449,7 +6449,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -6474,7 +6474,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -6499,7 +6499,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -6524,7 +6524,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -6549,7 +6549,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -6574,7 +6574,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -6599,7 +6599,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -6624,7 +6624,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -6649,7 +6649,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -6674,7 +6674,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -6699,7 +6699,7 @@
       "setup": {
         "location": "pirate_ship"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -6727,7 +6727,7 @@
           "Bailey"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Police Prison Intro",
       "sourceFile": "overworld-town/loc-prison/intro.twee"
     },
@@ -6758,7 +6758,7 @@
           "required": false
         }
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Pregnancy Birth Prison",
       "sourceFile": "overworld-town/loc-prison/main.twee"
     },
@@ -6795,7 +6795,7 @@
           "veteran_guard"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Prison Beach Wren",
       "sourceFile": "overworld-town/loc-prison/beach.twee",
       "legacyEventIds": [
@@ -6834,7 +6834,7 @@
           "tattooed_inmate"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Prison Canteen",
       "sourceFile": "overworld-town/loc-prison/canteen.twee"
     },
@@ -6862,7 +6862,7 @@
       "setup": {
         "location": "prison"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Prison Beach Escape 2",
       "storyStart": "Prison Escape",
       "sourceFile": "overworld-town/loc-prison/beach.twee",
@@ -6902,7 +6902,7 @@
           "veteran_guard"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Prison Intro",
       "sourceFile": "overworld-town/loc-prison/intro.twee",
       "legacyEventIds": [
@@ -6968,7 +6968,7 @@
       "setup": {
         "location": "prison"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Prison Pimp Start",
       "sourceFile": "overworld-town/loc-prison/events.twee"
     },
@@ -6995,7 +6995,7 @@
       "setup": {
         "location": "prison"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Prison Revolt",
       "sourceFile": "overworld-town/loc-prison/main.twee"
     },
@@ -7056,7 +7056,7 @@
       "setup": {
         "location": "sewers"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Drain Lights Work",
       "sourceFile": "overworld-underground/loc-sewers/main.twee"
     },
@@ -7085,7 +7085,7 @@
       "setup": {
         "location": "sewers"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Drain Ladder",
       "storyStart": "Sewers Descend",
       "sourceFile": "overworld-underground/loc-sewers/morgan.twee",
@@ -7156,7 +7156,7 @@
           "Morgan"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Sewers Intro",
       "sourceFile": "overworld-underground/loc-sewers/morgan.twee",
       "legacyEventIds": [
@@ -7186,7 +7186,7 @@
       "setup": {
         "location": "sewers"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -7211,7 +7211,7 @@
       "setup": {
         "location": "sewers"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -7236,7 +7236,7 @@
       "setup": {
         "location": "sewers"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -7261,7 +7261,7 @@
       "setup": {
         "location": "sewers"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -7288,7 +7288,7 @@
       "setup": {
         "location": "sewers"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -7313,7 +7313,7 @@
       "setup": {
         "location": "sewers"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -7340,7 +7340,7 @@
       "setup": {
         "location": "sewers"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -7403,7 +7403,7 @@
       "setup": {
         "location": "underground"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Underground Cell Dig",
       "storyStart": "Underground Cell",
       "sourceFile": "overworld-underground/loc-underground/main.twee",
@@ -7474,7 +7474,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Underground Cell Dig",
       "storyStart": "Underground Escape",
       "sourceFile": "overworld-underground/loc-underground/main.twee",
@@ -7505,7 +7505,7 @@
       "setup": {
         "location": "underground"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Underground Film Intro",
       "sourceFile": "overworld-underground/loc-underground/events.twee"
     },
@@ -7536,7 +7536,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Underground Intro",
       "sourceFile": "overworld-underground/loc-underground/main.twee",
       "legacyEventIds": [
@@ -7567,7 +7567,7 @@
       "setup": {
         "location": "underground"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Underground Cell",
       "storyStart": "Underground Robin Dice Intro",
       "sourceFile": "overworld-underground/loc-underground/robin.twee",
@@ -7637,7 +7637,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Underground Robin Escape Shore",
       "sourceFile": "overworld-underground/loc-underground/robin.twee"
     },
@@ -7665,7 +7665,7 @@
       "setup": {
         "location": "forest"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Underground Robin",
       "storyStart": "Underground Robin Escape Stalk",
       "sourceFile": "overworld-underground/loc-underground/robin.twee",
@@ -7699,7 +7699,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Underground Robin Escape Stay",
       "sourceFile": "overworld-underground/loc-underground/robin.twee"
     },
@@ -7760,7 +7760,7 @@
       "setup": {
         "location": "forest"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Underground Cell",
       "storyStart": "Underground Robin Hunt Intro",
       "sourceFile": "overworld-underground/loc-underground/robin.twee",
@@ -7795,7 +7795,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Underground Cell",
       "storyStart": "Underground Robin Kiss Intro",
       "sourceFile": "overworld-underground/loc-underground/robin.twee",
@@ -7830,7 +7830,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Underground Cell",
       "storyStart": "Underground Robin Machine Intro",
       "sourceFile": "overworld-underground/loc-underground/robin.twee",
@@ -7862,7 +7862,7 @@
       "setup": {
         "location": "underground"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Underground Cell",
       "storyStart": "Underground Robin Stage Intro",
       "sourceFile": "overworld-underground/loc-underground/robin.twee",
@@ -7898,7 +7898,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Underground Cell",
       "storyStart": "Underground Robin Tentacles Intro",
       "sourceFile": "overworld-underground/loc-underground/robin.twee",
@@ -7929,7 +7929,7 @@
       "setup": {
         "location": "underground"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Underground Stage Intro",
       "sourceFile": "overworld-underground/loc-underground/events.twee"
     },
@@ -9915,7 +9915,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Avery School Pickup Alone Escape",
       "sourceFile": "overworld-town/special-avery/main.twee"
     },
@@ -10289,7 +10289,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Orphanage",
       "sourceFile": "overworld-town/loc-home/main.twee"
     },
@@ -10321,7 +10321,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Rent Intro",
       "sourceFile": "overworld-town/loc-home/rent.twee",
       "legacyEventIds": [
@@ -10385,7 +10385,7 @@
           "Black Wolf"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Wolf Cave Hurt Pup",
       "sourceFile": "base-system/pregnancy/children-events.twee"
     },
@@ -10610,7 +10610,7 @@
       "setup": {
         "location": "wolf_cave"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -11267,7 +11267,7 @@
           "Eden"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Eden Caged",
       "sourceFile": "overworld-forest/loc-cabin/punishment.twee"
     },
@@ -11583,7 +11583,7 @@
           "Great Hawk"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Moor Bird Emerge",
       "storyStart": "Bird Capture",
       "sourceFile": "overworld-plains/loc-bird/main.twee",
@@ -11706,7 +11706,7 @@
       "setup": {
         "location": "bird_tower"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Bird Hunt Silver Escape",
       "sourceFile": "overworld-plains/loc-bird/hunts.twee"
     },
@@ -12607,7 +12607,7 @@
       "setup": {
         "location": "bird_tower"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -12665,7 +12665,7 @@
       "setup": {
         "location": "forest_shop"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Forest Shop Entrance",
       "storyStart": "Forest Shop",
       "sourceFile": "overworld-forest/loc-forestshop/shop.twee",
@@ -12701,7 +12701,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Forest",
       "storyStart": "Forest Shop Entrance",
       "sourceFile": "overworld-forest/loc-forestshop/shop-events.twee",
@@ -12772,7 +12772,7 @@
           "Gwylan"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Forest Shop Entrance",
       "storyStart": "Forest Shop Intro",
       "sourceFile": "overworld-forest/loc-forestshop/shop-events.twee",
@@ -12807,7 +12807,7 @@
           "Gwylan"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Forest Shop Entrance",
       "storyStart": "Forest Shop Intruder",
       "sourceFile": "overworld-forest/loc-forestshop/shop-events.twee",
@@ -12877,7 +12877,7 @@
           "Gwylan"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Forest Shop Entrance",
       "storyStart": "Forest Shop Thief",
       "sourceFile": "overworld-forest/loc-forestshop/shop-events.twee",
@@ -12912,7 +12912,7 @@
           "Gwylan"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Forest Shop Entrance",
       "storyStart": "Forest Shop Trauma",
       "sourceFile": "overworld-forest/loc-forestshop/shop-events.twee",
@@ -13108,7 +13108,7 @@
           "Gwylan"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Gwylan Ritual Abomination",
       "sourceFile": "overworld-forest/loc-forestshop/gwylan-ritual-sex.twee"
     },
@@ -13233,7 +13233,7 @@
           "Gwylan"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Gwylan Ritual Forced Wash",
       "sourceFile": "overworld-forest/loc-forestshop/gwylan-ritual-sex.twee"
     },
@@ -13263,7 +13263,7 @@
           "Gwylan"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Gwylan Ritual Forgive",
       "sourceFile": "overworld-forest/loc-forestshop/gwylan-ritual-sex.twee"
     },
@@ -13894,7 +13894,7 @@
           "Gwylan"
         ]
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -14016,7 +14016,7 @@
       "setup": {
         "location": "lake_ruin"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Lake Ruin",
       "storyStart": "Lake Ruin Prison Intro",
       "sourceFile": "overworld-forest/loc-lake/ivory/underwater-prison.twee",
@@ -14083,7 +14083,7 @@
           "Ivory Wraith"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Schism",
       "sourceFile": "overworld-forest/loc-lake/ivory/schism.twee"
     },
@@ -14201,7 +14201,7 @@
       "setup": {
         "location": "lake_ruin"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -14369,7 +14369,7 @@
       "setup": {
         "location": "lake_ruin"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -14849,7 +14849,7 @@
       "setup": {
         "location": "school"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -15109,7 +15109,7 @@
       "setup": {
         "location": "school"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -15317,7 +15317,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -15493,7 +15493,7 @@
       "setup": {
         "location": "school"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Brothel",
       "storyStart": "Brothel Leighton Sit",
       "sourceFile": "overworld-town/special-leighton/main.twee",
@@ -15527,7 +15527,7 @@
           "Leighton"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Leighton Club Blackmail",
       "sourceFile": "overworld-town/special-leighton/main.twee"
     },
@@ -15558,7 +15558,7 @@
           "Leighton"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Dance",
       "storyStart": "Leighton Private",
       "sourceFile": "overworld-town/special-leighton/main.twee",
@@ -15624,7 +15624,7 @@
           "Morgan"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Sewers Morgan",
       "sourceFile": "overworld-underground/loc-sewers/morgan.twee"
     },
@@ -15654,7 +15654,7 @@
           "Night Monster"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Monster Tower",
       "sourceFile": "overworld-town/loc-monster-tower/main.twee",
       "legacyEventIds": [
@@ -15687,7 +15687,7 @@
           "Night Monster"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Street Monster 2",
       "sourceFile": "overworld-town/loc-street/events.twee"
     },
@@ -15813,7 +15813,7 @@
       "setup": {
         "location": "orphanage"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Bath",
       "storyStart": "Bath Robin Join",
       "sourceFile": "overworld-town/special-robin/main.twee",
@@ -15845,7 +15845,7 @@
       "setup": {
         "location": "orphanage"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Sleep",
       "storyStart": "Bed Robin Sex",
       "sourceFile": "overworld-town/special-robin/main.twee",
@@ -15882,7 +15882,7 @@
           "Sydney"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Canteen",
       "storyStart": "Canteen Lunch Robin",
       "sourceFile": "overworld-town/special-robin/main.twee",
@@ -15917,7 +15917,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets School",
       "storyStart": "Robin After Class",
       "sourceFile": "overworld-town/special-robin/main.twee",
@@ -16019,7 +16019,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Home",
       "storyStart": "Robin Bath",
       "sourceFile": "overworld-town/special-robin/main.twee",
@@ -16051,7 +16051,7 @@
       "setup": {
         "location": "orphanage"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Sleep",
       "storyStart": "Robin Bed Dominant",
       "sourceFile": "overworld-town/special-robin/main.twee",
@@ -16083,7 +16083,7 @@
       "setup": {
         "location": "orphanage"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Garden",
       "storyStart": "Robin Bird Visit",
       "sourceFile": "overworld-town/special-robin/main.twee",
@@ -16219,7 +16219,7 @@
       "setup": {
         "location": "home"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Robin Hug Cuddle",
       "sourceFile": "overworld-town/special-robin/main.twee",
       "legacyEventIds": [
@@ -16252,7 +16252,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Robin Mist Intro",
       "sourceFile": "overworld-town/special-robin/main.twee"
     },
@@ -16282,7 +16282,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Robin Pillory Escape",
       "sourceFile": "overworld-town/special-robin/main.twee"
     },
@@ -16347,7 +16347,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Robin Pillory Intro",
       "sourceFile": "overworld-town/special-robin/main.twee"
     },
@@ -16679,7 +16679,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Oxford Street",
       "storyStart": "Robin Walk Home",
       "sourceFile": "overworld-town/special-robin/main.twee",
@@ -16715,7 +16715,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "SV Tutorial",
       "storyStart": "Robin Walk School",
       "sourceFile": "overworld-town/special-robin/main.twee",
@@ -17107,7 +17107,7 @@
       "setup": {
         "location": "promenade"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Sydney Walk Beach",
       "storyStart": "Sydney Beach Start",
       "sourceFile": "overworld-town/special-sydney/walk.twee",
@@ -17143,7 +17143,7 @@
           "Sydney"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Sydney Gifts List",
       "storyStart": "Sydney Gifts",
       "sourceFile": "overworld-town/special-sydney/gifts.twee",
@@ -17436,7 +17436,7 @@
           "required": false
         }
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Temple",
       "storyStart": "Sydney Temple Test",
       "sourceFile": "overworld-town/special-sydney/temple.twee",
@@ -17759,7 +17759,7 @@
           "Whitney"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Whitney Gifts List",
       "storyStart": "Whitney Gifts",
       "sourceFile": "overworld-town/special-whitney/gifts.twee",
@@ -18228,7 +18228,7 @@
           "Whitney"
         ]
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -18378,7 +18378,7 @@
       "setup": {
         "location": "school"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -19012,7 +19012,7 @@
           "Sirris"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Adult Shop Store",
       "storyStart": "Adult Shop Dildo Lesson",
       "sourceFile": "overworld-town/loc-adultshop/events.twee",
@@ -19046,7 +19046,7 @@
       "setup": {
         "location": "adult_shop"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Adult Shop",
       "storyStart": "Adult Shop Night Guard Found",
       "sourceFile": "overworld-town/loc-adultshop/shop.twee",
@@ -19084,7 +19084,7 @@
           "Sydney"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "SV Adult Shop Opening",
       "storyStart": "Adult Shop Opening",
       "sourceFile": "overworld-town/loc-adultshop/opening.twee",
@@ -19345,7 +19345,7 @@
       "setup": {
         "location": "adult_shop"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -19821,7 +19821,7 @@
       "setup": {
         "location": "adult_shop"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -19973,7 +19973,7 @@
       "setup": {
         "location": "brothel"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Briar's Office",
       "storyStart": "Brothel Escort Job Intro",
       "sourceFile": "overworld-town/loc-brothel/main.twee",
@@ -20009,7 +20009,7 @@
           "Briar"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Harvest Street",
       "storyStart": "Brothel Intro",
       "sourceFile": "overworld-town/loc-brothel/main.twee",
@@ -20082,7 +20082,7 @@
           "required": false
         }
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Brothel Stage",
       "storyStart": "Brothel Show",
       "sourceFile": "overworld-town/loc-brothel/shows.twee",
@@ -20179,7 +20179,7 @@
           "Sam"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Cliff Street",
       "storyStart": "Chef Opening",
       "sourceFile": "overworld-town/loc-cafe/chef.twee",
@@ -20303,7 +20303,7 @@
       "setup": {
         "location": "cafe"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -20677,7 +20677,7 @@
       "setup": {
         "location": "cafe"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -21522,7 +21522,7 @@
       "setup": {
         "location": "docks"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -21548,7 +21548,7 @@
       "setup": {
         "location": "factory"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Harvest Street",
       "storyStart": "Farmers Centre",
       "sourceFile": "overworld-town/loc-farmers-centre/main.twee",
@@ -21580,7 +21580,7 @@
       "setup": {
         "location": "pound"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Passout street",
       "storyStart": "Pound Abduction",
       "sourceFile": "overworld-town/loc-pound/abduction.twee",
@@ -21612,7 +21612,7 @@
       "setup": {
         "location": "pound"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Pound Door Force",
       "storyStart": "Pound Escape",
       "sourceFile": "overworld-town/loc-pound/abduction.twee",
@@ -21644,7 +21644,7 @@
       "setup": {
         "location": "pound"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Pound Food Def",
       "storyStart": "Pound Food Event",
       "sourceFile": "overworld-town/loc-pound/abduction.twee",
@@ -21676,7 +21676,7 @@
       "setup": {
         "location": "pound"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Pound Show Crawl",
       "storyStart": "Pound Show",
       "sourceFile": "overworld-town/loc-pound/abduction.twee",
@@ -21708,7 +21708,7 @@
       "setup": {
         "location": "riding_school"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Riding School",
       "storyStart": "Riding School Contact",
       "sourceFile": "overworld-plains/loc-riding/main.twee",
@@ -22244,7 +22244,7 @@
         },
         "location": "pier"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -22280,7 +22280,7 @@
         },
         "location": "pier"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -22416,7 +22416,7 @@
         },
         "location": "pier"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -23875,7 +23875,7 @@
         },
         "location": "pier"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -24237,7 +24237,7 @@
       "setup": {
         "location": "avery_skyscraper"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Office Coffee Start",
       "sourceFile": "overworld-town/loc-office/coffee.twee"
     },
@@ -24372,7 +24372,7 @@
       "setup": {
         "location": "office"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Office Filing Drink Work",
       "sourceFile": "overworld-town/loc-office/filing.twee"
     },
@@ -24534,7 +24534,7 @@
       "setup": {
         "location": "avery_skyscraper"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Office Job Start",
       "sourceFile": "overworld-town/loc-office/jobstart.twee"
     },
@@ -24561,7 +24561,7 @@
       "setup": {
         "location": "avery_skyscraper"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Office Meeting Start",
       "sourceFile": "overworld-town/loc-office/meeting.twee"
     },
@@ -24588,7 +24588,7 @@
       "setup": {
         "location": "avery_skyscraper"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Office Secretary Start",
       "sourceFile": "overworld-town/loc-office/secretary.twee"
     },
@@ -24642,7 +24642,7 @@
       "setup": {
         "location": "avery_skyscraper"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Office Shredder Start",
       "sourceFile": "overworld-town/loc-office/shredder.twee"
     },
@@ -24703,7 +24703,7 @@
       "setup": {
         "location": "studio"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Doctor Harper's Office",
       "storyStart": "Photo Examine",
       "sourceFile": "overworld-town/loc-photography/famequest.twee",
@@ -25940,7 +25940,7 @@
       "setup": {
         "location": "strip_club"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Strip Club Dancing",
       "storyStart": "Strip Club Private Dance",
       "sourceFile": "overworld-town/loc-strip club/dance.twee",
@@ -26187,7 +26187,7 @@
       "setup": {
         "location": "bathroom"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Bath Masturbation",
       "sourceFile": "special-masturbation/main.twee"
     },
@@ -26349,7 +26349,7 @@
       "setup": {
         "location": "bedroom"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Nude Masturbation",
       "sourceFile": "special-masturbation/main.twee"
     },
@@ -26433,7 +26433,7 @@
           "Alex"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Nightmare Alex",
       "sourceFile": "overworld-town/special-nightmares/main.twee",
       "legacyEventIds": [
@@ -26466,7 +26466,7 @@
           "Great Hawk"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Nightmare Bird",
       "sourceFile": "overworld-town/special-nightmares/main.twee",
       "legacyEventIds": [
@@ -26499,7 +26499,7 @@
           "Sydney"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Nightmare Corrupt Sydney",
       "sourceFile": "overworld-town/special-nightmares/main.twee",
       "legacyEventIds": [
@@ -26533,7 +26533,7 @@
           "Eden"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Nightmare Eden",
       "sourceFile": "overworld-town/special-nightmares/main.twee",
       "legacyEventIds": [
@@ -26566,7 +26566,7 @@
           "Gwylan"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Nightmare Gwylan",
       "sourceFile": "overworld-town/special-nightmares/main.twee",
       "legacyEventIds": [
@@ -26599,7 +26599,7 @@
           "Harper"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Nightmare Harper",
       "sourceFile": "overworld-town/special-nightmares/main.twee",
       "legacyEventIds": [
@@ -26629,7 +26629,7 @@
       "setup": {
         "location": "mines"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Nightmare Mine",
       "sourceFile": "overworld-town/special-nightmares/main.twee"
     },
@@ -26656,7 +26656,7 @@
       "setup": {
         "location": "office"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Nightmare Office",
       "sourceFile": "overworld-town/special-nightmares/main.twee",
       "legacyEventIds": [
@@ -26686,7 +26686,7 @@
       "setup": {
         "location": "old_temple"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Nightmare Witch",
       "sourceFile": "overworld-town/special-nightmares/main.twee",
       "legacyEventIds": [
@@ -26717,7 +26717,7 @@
       "setup": {
         "location": "temple"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Nightmare Wraith",
       "sourceFile": "overworld-town/special-nightmares/main.twee",
       "legacyEventIds": [
@@ -26871,7 +26871,7 @@
       "setup": {
         "location": "hospital"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "GiveBirth",
       "sourceFile": "base-system/pregnancy/events.twee"
     },
@@ -26903,7 +26903,7 @@
         },
         "location": "mines"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Mine Birth",
       "sourceFile": "overworld-underground/loc-mines/birth.twee"
     },
@@ -26972,7 +26972,7 @@
           "required": false
         }
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Pregnancy Birth Hospital",
       "sourceFile": "base-system/pregnancy/events.twee",
       "legacyEventIds": [
@@ -27006,7 +27006,7 @@
           "Alex"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Pregnancy Birth Hospital Alex",
       "sourceFile": "base-system/pregnancy/events.twee"
     },
@@ -27037,7 +27037,7 @@
           "Black Wolf"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Pregnancy Birth Wolf Rescue",
       "sourceFile": "base-system/pregnancy/events.twee"
     },
@@ -27663,7 +27663,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -27887,7 +27887,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -28377,7 +28377,7 @@
       "setup": {
         "location": "alley"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Alleyways Rescue Victim",
       "storyStart": "Alleyways Capture",
       "sourceFile": "overworld-town/loc-alley/events.twee",
@@ -28494,7 +28494,7 @@
       "setup": {
         "location": "alley"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Residential Escape",
       "sourceFile": "overworld-town/loc-alley/events.twee"
     },
@@ -28549,7 +28549,7 @@
       "setup": {
         "location": "arcade"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Arcade Hang",
       "storyStart": "Arcade Dance Off",
       "sourceFile": "overworld-town/loc-arcade/events.twee",
@@ -28977,7 +28977,7 @@
       "setup": {
         "location": "beach"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Beach",
       "storyStart": "Balloon Stand",
       "sourceFile": "overworld-town/loc-beach/balloon.twee",
@@ -29011,7 +29011,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Beach",
       "storyStart": "Beach",
       "sourceFile": "overworld-town/loc-beach/main.twee",
@@ -29043,7 +29043,7 @@
       "setup": {
         "location": "beach"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Beach",
       "storyStart": "Beach Party",
       "sourceFile": "overworld-town/loc-beach/main.twee",
@@ -29075,7 +29075,7 @@
       "setup": {
         "location": "beach"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Beach",
       "storyStart": "Beach Volleyball",
       "sourceFile": "overworld-town/loc-beach/main.twee",
@@ -29107,7 +29107,7 @@
       "setup": {
         "location": "sea"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Sea",
       "storyStart": "Sea Boat Call",
       "sourceFile": "overworld-town/loc-sea/events.twee",
@@ -29139,7 +29139,7 @@
       "setup": {
         "location": "beach"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Beach",
       "storyStart": "Tanning",
       "sourceFile": "overworld-town/loc-beach/tanning.twee",
@@ -29447,7 +29447,7 @@
       "setup": {
         "location": "beach"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -29782,7 +29782,7 @@
       "setup": {
         "location": "forest"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Forest Plant Sex",
       "sourceFile": "overworld-forest/loc-forest/events.twee"
     },
@@ -29811,7 +29811,7 @@
       "setup": {
         "location": "lake"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Lake Swarm",
       "sourceFile": "overworld-forest/loc-lake/underwater.twee"
     },
@@ -29871,7 +29871,7 @@
       "setup": {
         "location": "maze"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Farmland Manors Sneak",
       "storyStart": "Maze Intro Explain",
       "sourceFile": "overworld-plains/loc-maze/main.twee",
@@ -30045,7 +30045,7 @@
       "setup": {
         "location": "danube"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Passout Danube Street Dog",
       "sourceFile": "base-system/weather/passout-scenes.twee"
     },
@@ -30103,7 +30103,7 @@
           "Gwylan"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Asylum Escape",
       "storyStart": "Forest",
       "sourceFile": "overworld-forest/loc-forest/main.twee",
@@ -30167,7 +30167,7 @@
       "setup": {
         "location": "forest"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Forest",
       "storyStart": "Forest Box",
       "sourceFile": "overworld-forest/loc-forest/main.twee",
@@ -30530,7 +30530,7 @@
       "setup": {
         "location": "forest"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Forest Pitcher Give In",
       "storyStart": "Forest Pitcher",
       "sourceFile": "overworld-forest/loc-forest/events.twee",
@@ -30659,7 +30659,7 @@
       "setup": {
         "location": "forest"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Forest Wasps Strip",
       "storyStart": "Forest Wasps",
       "sourceFile": "overworld-forest/loc-forest/events.twee",
@@ -31074,7 +31074,7 @@
       "setup": {
         "location": "forest"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -31126,7 +31126,7 @@
       "setup": {
         "location": "forest"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -31535,7 +31535,7 @@
       "setup": {
         "location": "forest"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -31714,7 +31714,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Danube House Knock",
       "storyStart": "Danube Garden Intro",
       "sourceFile": "overworld-town/loc-danube-homes/work.twee",
@@ -31773,7 +31773,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Danube House Lock",
       "storyStart": "Danube House Sneak",
       "sourceFile": "overworld-town/loc-danube-homes/skulduggery.twee",
@@ -31805,7 +31805,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Danube House Knock",
       "storyStart": "Danube Party Intro",
       "sourceFile": "overworld-town/loc-danube-homes/work.twee",
@@ -31837,7 +31837,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Danube House Knock",
       "storyStart": "Danube Tea Intro",
       "sourceFile": "overworld-town/loc-danube-homes/work.twee",
@@ -31928,7 +31928,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Domus House Knock",
       "storyStart": "Domus Loft Intro",
       "sourceFile": "overworld-town/loc-domus-homes/work.twee",
@@ -31992,7 +31992,7 @@
       "setup": {
         "location": "domus"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Domus Street",
       "storyStart": "Domus Window",
       "sourceFile": "overworld-town/loc-domus-homes/demon.twee",
@@ -32024,7 +32024,7 @@
       "setup": {
         "location": "farmland"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Farmland Dungeon Escape",
       "sourceFile": "overworld-plains/loc-manors/skulduggery.twee"
     },
@@ -32080,7 +32080,7 @@
       "setup": {
         "location": "flats"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Flats Canal Kiss Endure",
       "storyStart": "Flats Auction",
       "sourceFile": "overworld-town/loc-flats/auction.twee",
@@ -32112,7 +32112,7 @@
       "setup": {
         "location": "canal"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Barb Street",
       "storyStart": "Flats Canal",
       "sourceFile": "overworld-town/loc-flats/canal.twee",
@@ -32144,7 +32144,7 @@
       "setup": {
         "location": "flats"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Flats",
       "storyStart": "Flats Events Knees",
       "sourceFile": "overworld-town/loc-flats/events.twee",
@@ -32179,7 +32179,7 @@
           "Whitney"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Flats",
       "storyStart": "Flats Hookah",
       "sourceFile": "overworld-town/loc-flats/hookah.twee",
@@ -32211,7 +32211,7 @@
       "setup": {
         "location": "flats"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Flats",
       "storyStart": "Flats Knock Intro",
       "sourceFile": "overworld-town/loc-flats/main.twee",
@@ -32243,7 +32243,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Riding School",
       "storyStart": "Riding School Register",
       "sourceFile": "overworld-town/skul-shops/main.twee",
@@ -32276,7 +32276,7 @@
       "setup": {
         "location": "danube"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -32301,7 +32301,7 @@
       "setup": {
         "location": "danube"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -32328,7 +32328,7 @@
       "setup": {
         "location": "danube"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -32353,7 +32353,7 @@
       "setup": {
         "location": "danube"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -32380,7 +32380,7 @@
       "setup": {
         "location": "danube"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -32657,7 +32657,7 @@
       "setup": {
         "location": "danube"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -33457,7 +33457,7 @@
       "setup": {
         "location": "farmland"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -33632,7 +33632,7 @@
       "setup": {
         "location": "flats"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -34637,7 +34637,7 @@
       "setup": {
         "location": "landfill"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -34687,7 +34687,7 @@
       "setup": {
         "location": "landfill"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -34845,7 +34845,7 @@
       "setup": {
         "location": "bog"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Bog",
       "storyStart": "Bog Lizard Stand",
       "sourceFile": "overworld-forest/loc-bog/main.twee",
@@ -34877,7 +34877,7 @@
       "setup": {
         "location": "bog"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Bog",
       "storyStart": "Bog Lost",
       "sourceFile": "overworld-forest/loc-bog/main.twee",
@@ -34910,7 +34910,7 @@
       "setup": {
         "location": "bog"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Bog",
       "storyStart": "Bog Tentacles",
       "sourceFile": "overworld-forest/loc-bog/main.twee",
@@ -34942,7 +34942,7 @@
       "setup": {
         "location": "moor"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Bird Hunt Tent Steal Alone Rape Finish",
       "storyStart": "Moor Abduction",
       "sourceFile": "overworld-plains/loc-moor/abduction.twee",
@@ -35071,7 +35071,7 @@
       "setup": {
         "location": "moor"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Scene Viewer Widgets",
       "storyStart": "Moor Tentacles",
       "sourceFile": "overworld-plains/loc-moor/events.twee",
@@ -35331,7 +35331,7 @@
       "setup": {
         "location": "bog"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -35433,7 +35433,7 @@
       "setup": {
         "location": "bog"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -35463,7 +35463,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Robin Chocolate Help",
       "storyStart": "Hot Chocolate Doren",
       "sourceFile": "overworld-town/loc-park/robin.twee",
@@ -35735,7 +35735,7 @@
           "Zephyr"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Beach Cave",
       "storyStart": "Smuggler Pub",
       "sourceFile": "overworld-underground/loc-cave/pub.twee",
@@ -35767,7 +35767,7 @@
       "setup": {
         "location": "cave"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Beach Cave",
       "storyStart": "Smuggler Pub Beach Cave Intro",
       "sourceFile": "overworld-underground/loc-cave/pub.twee",
@@ -35799,7 +35799,7 @@
       "setup": {
         "location": "cave"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Cave",
       "storyStart": "Smuggler Pub Intro",
       "sourceFile": "overworld-underground/loc-cave/pub.twee",
@@ -36052,7 +36052,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Street Dogs Ejaculation",
       "storyStart": "Street Dogs",
       "sourceFile": "overworld-town/loc-street/events.twee",
@@ -36291,7 +36291,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Street Pair Accept",
       "storyStart": "Street Pair",
       "sourceFile": "overworld-town/loc-street/events.twee",
@@ -36602,7 +36602,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Thug Exhibition Alley",
       "sourceFile": "overworld-town/loc-street/events.twee"
     },
@@ -36629,7 +36629,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Thug Exhibition Chase",
       "sourceFile": "overworld-town/loc-street/events.twee"
     },
@@ -36684,7 +36684,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Thug Hound Climb",
       "sourceFile": "overworld-town/loc-street/events.twee"
     },
@@ -36712,7 +36712,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Thug Hound Soothe",
       "sourceFile": "overworld-town/loc-street/events.twee"
     },
@@ -36848,7 +36848,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Thug Stalk",
       "sourceFile": "overworld-town/loc-street/events.twee"
     },
@@ -37037,7 +37037,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Thug Wander Chase",
       "sourceFile": "overworld-town/loc-street/events.twee"
     },
@@ -37091,7 +37091,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Thug Wander Walk",
       "sourceFile": "overworld-town/loc-street/events.twee"
     },
@@ -38551,7 +38551,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -39158,7 +39158,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -39316,7 +39316,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -39523,7 +39523,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -39548,7 +39548,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -39782,7 +39782,7 @@
         },
         "location": "bus"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Bus Thug Extreme 2",
       "sourceFile": "overworld-town/loc-bus/thug.twee"
     },
@@ -39854,7 +39854,7 @@
         },
         "location": "bus"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Bus Thug Shakedown Leave",
       "sourceFile": "overworld-town/loc-bus/thug.twee"
     },
@@ -40302,7 +40302,7 @@
       "setup": {
         "location": "estate"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Moor",
       "storyStart": "Estate Approach",
       "sourceFile": "overworld-plains/loc-estate/main.twee",
@@ -40338,7 +40338,7 @@
           "Wren"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Estate Cards Enter",
       "storyStart": "Estate Cards Intro",
       "sourceFile": "overworld-plains/loc-estate/cards.twee",
@@ -40371,7 +40371,7 @@
       "setup": {
         "location": "estate"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Estate Manor",
       "storyStart": "Estate Manor Approach",
       "sourceFile": "overworld-plains/loc-estate/manor.twee",
@@ -40404,7 +40404,7 @@
       "setup": {
         "location": "estate"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Estate",
       "storyStart": "Estate Stone Approach",
       "sourceFile": "overworld-plains/loc-estate/main.twee",
@@ -40546,7 +40546,7 @@
           "Sydney"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Hospital Bed Examination Sydney",
       "storyStart": "Hospital Sydney Rescue",
       "sourceFile": "overworld-town/loc-hospital/main.twee",
@@ -40972,7 +40972,7 @@
           "Kylar"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Manor Kylar Room",
       "sourceFile": "overworld-town/special-kylar/manor.twee",
       "legacyEventIds": [
@@ -41066,7 +41066,7 @@
           "Kylar"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Manor Sleep Abduction",
       "sourceFile": "overworld-town/special-kylar/manor.twee"
     },
@@ -41203,7 +41203,7 @@
       "setup": {
         "location": "churchyard"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Forest",
       "storyStart": "Churchyard",
       "sourceFile": "overworld-forest/loc-churchyard/main.twee",
@@ -41408,7 +41408,7 @@
       "setup": {
         "location": "lake"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Oxford Street",
       "storyStart": "Lake Journey",
       "sourceFile": "overworld-forest/loc-lake/events.twee",
@@ -41510,7 +41510,7 @@
           "Eden"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Lake",
       "storyStart": "Lake Mermaid",
       "sourceFile": "overworld-forest/loc-lake/events.twee",
@@ -41542,7 +41542,7 @@
       "setup": {
         "location": "forest"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Lake",
       "storyStart": "Lake Ritual",
       "sourceFile": "overworld-forest/loc-lake/events.twee",
@@ -41576,7 +41576,7 @@
           "Ivory Wraith"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Lake Ruin",
       "sourceFile": "overworld-forest/loc-lake/underwater.twee",
       "legacyEventIds": [
@@ -41610,7 +41610,7 @@
           "Ivory Wraith"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Lake Ruin Plinth",
       "storyStart": "Lake Ruin Ivory",
       "sourceFile": "overworld-forest/loc-lake/underwater.twee",
@@ -42004,7 +42004,7 @@
       "setup": {
         "location": "catacombs"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -42110,7 +42110,7 @@
       "setup": {
         "location": "museum"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Museum",
       "storyStart": "Museum Attack",
       "sourceFile": "overworld-town/loc-museum/main.twee",
@@ -42145,7 +42145,7 @@
           "Winter"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Museum Bleeding Ward Painting",
       "sourceFile": "overworld-town/loc-museum/painting-ward.twee",
       "legacyEventIds": [
@@ -42180,7 +42180,7 @@
           "Winter"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Museum",
       "storyStart": "Museum Duck",
       "sourceFile": "overworld-town/loc-museum/bdsm.twee",
@@ -42216,7 +42216,7 @@
           "Winter"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Museum",
       "storyStart": "Museum Famous Horse Agree",
       "sourceFile": "overworld-town/loc-museum/bdsm.twee",
@@ -42326,7 +42326,7 @@
           "required": false
         }
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Museum",
       "storyStart": "Museum Sell",
       "sourceFile": "overworld-town/loc-museum/main.twee",
@@ -42407,7 +42407,7 @@
       "setup": {
         "location": "museum"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -42471,7 +42471,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Orphanage",
       "storyStart": "Garden",
       "sourceFile": "overworld-town/loc-home/garden.twee",
@@ -42508,7 +42508,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Garden Flowers",
       "storyStart": "Garden Robin Help",
       "sourceFile": "overworld-town/loc-home/garden.twee",
@@ -42808,7 +42808,7 @@
       "setup": {
         "location": "orphanage"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Orphanage",
       "storyStart": "Orphanage Christmas",
       "sourceFile": "overworld-town/loc-home/main.twee",
@@ -43403,7 +43403,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Hospital Arrest",
       "sourceFile": "overworld-town/loc-police/arrest.twee",
       "legacyEventIds": [
@@ -43466,7 +43466,7 @@
       "setup": {
         "location": "police_station"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Police Station",
       "storyStart": "Police Community Start",
       "sourceFile": "overworld-town/loc-police/community.twee",
@@ -43499,7 +43499,7 @@
       "setup": {
         "location": "police_station"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Police Station",
       "storyStart": "Police Leighton",
       "sourceFile": "overworld-town/loc-police/main.twee",
@@ -43530,7 +43530,7 @@
       "setup": {
         "location": "town"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Police Pillory Start",
       "sourceFile": "overworld-town/loc-police/pillory.twee"
     },
@@ -43558,7 +43558,7 @@
       "setup": {
         "location": "police_station"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Barb Street",
       "storyStart": "Police Station",
       "sourceFile": "overworld-town/loc-police/main.twee",
@@ -43595,7 +43595,7 @@
           "Landry"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Harvest Street",
       "storyStart": "Pub Intro",
       "sourceFile": "overworld-town/loc-pub/main.twee",
@@ -43629,7 +43629,7 @@
       "setup": {
         "location": "pub"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Pub",
       "storyStart": "Pub Music",
       "sourceFile": "overworld-town/loc-pub/main.twee",
@@ -43661,7 +43661,7 @@
       "setup": {
         "location": "school"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Science Lesson",
       "storyStart": "Breast Inspection",
       "sourceFile": "overworld-town/loc-school/inspections.twee",
@@ -43833,7 +43833,7 @@
           "Robin"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Cliff Street",
       "storyStart": "English Play Attend",
       "sourceFile": "overworld-town/loc-school/english-play.twee",
@@ -43897,7 +43897,7 @@
           "Kylar"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "English Play Intro Kylar",
       "sourceFile": "overworld-town/loc-school/english-play.twee"
     },
@@ -44024,7 +44024,7 @@
           "Kylar"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "English Play Intro Accept",
       "storyStart": "English Play Role Select",
       "sourceFile": "overworld-town/loc-school/english-play.twee",
@@ -44091,7 +44091,7 @@
           "Winter"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Hallways",
       "storyStart": "History Classroom",
       "sourceFile": "overworld-town/loc-school/classes/history.twee",
@@ -44265,7 +44265,7 @@
           "River"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Housekeeping Classroom",
       "storyStart": "Housekeeping Lesson",
       "sourceFile": "overworld-town/loc-school/classes/housekeeping.twee",
@@ -44354,7 +44354,7 @@
           "Leighton"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Maths Competition Enter",
       "storyStart": "Maths Competition Intro",
       "sourceFile": "overworld-town/loc-school/maths-project.twee",
@@ -44426,7 +44426,7 @@
           "Whitney"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Maths Classroom",
       "storyStart": "Maths Lesson",
       "sourceFile": "overworld-town/loc-school/classes/maths.twee",
@@ -44617,7 +44617,7 @@
           "Leighton"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Science Lesson",
       "storyStart": "Penis Inspection",
       "sourceFile": "overworld-town/loc-school/inspections.twee",
@@ -44650,7 +44650,7 @@
       "setup": {
         "location": "pool"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Swimming Lesson",
       "storyStart": "Pool Leighton Nude Punishment",
       "sourceFile": "overworld-town/loc-school/classes/swimming.twee",
@@ -44685,7 +44685,7 @@
           "Leighton"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Science Lesson",
       "storyStart": "Pussy Inspection",
       "sourceFile": "overworld-town/loc-school/inspections.twee",
@@ -44749,7 +44749,7 @@
       "setup": {
         "location": "school"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "School Changing Room Escape",
       "sourceFile": "overworld-town/loc-school/changing-rooms-events.twee"
     },
@@ -44816,7 +44816,7 @@
           "required": false
         }
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Hallways",
       "storyStart": "School Detention",
       "sourceFile": "overworld-town/loc-school/detention.twee",
@@ -44852,7 +44852,7 @@
           "Leighton"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "School Detention Paddle Cream",
       "storyStart": "School Detention Paddle Cream Leighton",
       "sourceFile": "overworld-town/loc-school/detention.twee",
@@ -44884,7 +44884,7 @@
       "setup": {
         "location": "school"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Hallways",
       "storyStart": "School Infirmary",
       "sourceFile": "overworld-town/loc-school/infirmary.twee",
@@ -45081,7 +45081,7 @@
       "setup": {
         "location": "school"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Hallways",
       "storyStart": "School Toilets",
       "sourceFile": "overworld-town/loc-school/toilets.twee",
@@ -45151,7 +45151,7 @@
           "Leighton"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Cliff Street",
       "storyStart": "Science Fair",
       "sourceFile": "overworld-town/loc-school/science-project.twee",
@@ -45187,7 +45187,7 @@
           "Sirris"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Science Classroom",
       "storyStart": "Science Lesson",
       "sourceFile": "overworld-town/loc-school/classes/science.twee",
@@ -45219,7 +45219,7 @@
       "setup": {
         "location": "school"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "School Library",
       "storyStart": "Science Project",
       "sourceFile": "overworld-town/loc-school/science-project.twee",
@@ -45373,7 +45373,7 @@
       "setup": {
         "location": "school"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Whitney Roof Show Crouch",
       "sourceFile": "overworld-town/loc-school/roof.twee"
     },
@@ -45735,7 +45735,7 @@
           "Doren"
         ]
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -46207,7 +46207,7 @@
           "Winter"
         ]
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -47140,7 +47140,7 @@
           "Whitney"
         ]
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -47506,7 +47506,7 @@
           "Whitney"
         ]
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -48074,7 +48074,7 @@
       "setup": {
         "location": "school"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -48524,7 +48524,7 @@
           "Whitney"
         ]
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -48971,7 +48971,7 @@
       "setup": {
         "location": "school"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -49158,7 +49158,7 @@
           "Whitney"
         ]
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -49926,7 +49926,7 @@
       "setup": {
         "location": "school"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -49981,7 +49981,7 @@
           "Mason"
         ]
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -50184,7 +50184,7 @@
       "setup": {
         "location": "school"
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -50512,7 +50512,7 @@
           "required": false
         }
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -51185,7 +51185,7 @@
       "setup": {
         "location": "smuggler"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Forest",
       "storyStart": "Smuggler Forest",
       "sourceFile": "overworld-underground/special-smuggler/main.twee",
@@ -51217,7 +51217,7 @@
       "setup": {
         "location": "smuggler"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Widgets Smuggler",
       "storyStart": "Smuggler Steal",
       "sourceFile": "overworld-underground/special-smuggler/main.twee",
@@ -53636,7 +53636,7 @@
           "required": false
         }
       },
-      "allowCommit": true
+      "allowCommit": false
     },
     {
       "schemaVersion": 2,
@@ -54330,7 +54330,7 @@
           "Remy"
         ]
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "storyStart": "Skyscraper",
       "sourceFile": "overworld-town/special-avery/skyscraper.twee"
     },

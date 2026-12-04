@@ -407,7 +407,41 @@ process.stdout.write(JSON.stringify({{
             self.assertEqual(row["trigger"]["kind"], "chain")
             self.assertEqual(row["trigger"]["adapterKey"], expected["adapterKey"])
 
+    def test_allow_commit_and_verification_mode_normalization_invariants(self):
+        omitted = build_story_catalog.normalize_v2_recipe({
+            "eventId": "dol-0.5.13.8:test:omitted",
+            "title": "Omitted",
+            "interactionForm": "storyline",
+            "groupId": "story:test",
+            "tags": [],
+            "playabilityTier": "L1",
+            "defaultMode": "live",
+            "riskLevel": "R0",
+            "trigger": {"kind": "passage", "passage": "School Courtyard"},
+            "setup": {},
+        })
+        self.assertIs(omitted["allowCommit"], False)
+        self.assertNotIn("verificationMode", omitted)
 
+        captivity_forced = build_story_catalog.normalize_v2_recipe({
+            "eventId": "dol-0.5.13.8:test:cap-l2",
+            "title": "Captivity L2",
+            "interactionForm": "captivity-ending",
+            "groupId": "captivity:mines",
+            "tags": ["mines"],
+            "playabilityTier": "L2",
+            "defaultMode": "sandbox",
+            "riskLevel": "R0",
+            "trigger": {"kind": "passage", "passage": "Mine Intro"},
+            "setup": {},
+            "allowCommit": True,
+        })
+        self.assertIs(captivity_forced["allowCommit"], False)
+        self.assertEqual(captivity_forced["verificationMode"], "simulated-host")
+
+        bad_errors = build_story_catalog.validate_v2_events([{**captivity_forced, "allowCommit": True, "verificationMode": "bad"}])
+        self.assertTrue(any("allowCommit" in err for err in bad_errors))
+        self.assertTrue(any("verificationMode" in err for err in bad_errors))
 
 
 if __name__ == "__main__":

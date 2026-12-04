@@ -455,7 +455,7 @@
       "setup": {
         "location": "mines"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "requirements": [
         {
           "id": "req-runtime-context",
@@ -502,7 +502,7 @@
       "setup": {
         "location": "mines"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "requirements": []
     },
     {
@@ -544,7 +544,7 @@
       "setup": {
         "location": "mines"
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "requirements": [
         {
           "id": "req-001",

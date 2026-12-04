@@ -299,6 +299,7 @@ SUFFIX_V2 = '''
         const ids = new Set();
         const forms = new Set(Object.keys(INTERACTION_FORM_TITLES));
         const tiers = new Set(["L1", "L2"]);
+        const verificationModes = new Set(["simulated-host", "browser-smoke"]);
         const modes = new Set(["sandbox", "live"]);
         const triggerKinds = new Set(["passage", "pool-pin", "widget", "chain"]);
         for (const event of events) {
@@ -313,6 +314,9 @@ SUFFIX_V2 = '''
             if (typeof event.groupId !== "string" || !event.groupId.trim()) errors.push(`${id || "<unknown>"} requires groupId`);
             if (!Array.isArray(event.tags)) errors.push(`${id || "<unknown>"} requires tags[]`);
             if (!tiers.has(event.playabilityTier)) errors.push(`${id || "<unknown>"} has invalid playabilityTier`);
+            if (event.verificationMode !== undefined && !verificationModes.has(event.verificationMode)) {
+                errors.push(`${id || "<unknown>"} has invalid verificationMode`);
+            }
             if (!modes.has(event.defaultMode)) errors.push(`${id || "<unknown>"} has invalid defaultMode`);
             if (!["R0", "R1", "R2", "R3"].includes(event.riskLevel)) errors.push(`${id || "<unknown>"} has invalid riskLevel`);
             if (!event.trigger || typeof event.trigger !== "object" || !triggerKinds.has(event.trigger.kind)) {
@@ -322,6 +326,9 @@ SUFFIX_V2 = '''
                 errors.push(`${id || "<unknown>"} requires setup object`);
             }
             if (typeof event.allowCommit !== "boolean") errors.push(`${id || "<unknown>"} requires boolean allowCommit`);
+            else if ((event.riskLevel === "R3" || event.interactionForm === "captivity-ending") && event.allowCommit === true) {
+                errors.push(`${id || "<unknown>"} forbids allowCommit=true`);
+            }
         }
         return Object.freeze({ valid: errors.length === 0, errors: Object.freeze(errors) });
     }
@@ -354,6 +361,7 @@ INTERACTION_FORM_ORDER = {
 }
 INTERACTION_FORMS = set(INTERACTION_FORM_ORDER)
 PLAYABILITY_TIERS = {"L1", "L2"}
+VERIFICATION_MODES = {"simulated-host", "browser-smoke"}
 LAUNCH_MODES = {"sandbox", "live"}
 TRIGGER_TYPES = {"passage", "pool-pin", "widget", "chain"}
 RISK_LEVELS = {"R0", "R1", "R2", "R3"}
@@ -480,12 +488,16 @@ def validate_v2_events(events: list[dict]) -> list[str]:
             errors.append(f"{label} requires tags[] of non-empty strings")
         if event.get("playabilityTier") not in PLAYABILITY_TIERS:
             errors.append(f"{label} has invalid playabilityTier: {event.get('playabilityTier')!r}")
+        if event.get("verificationMode") is not None and event.get("verificationMode") not in VERIFICATION_MODES:
+            errors.append(f"{label} has invalid verificationMode: {event.get('verificationMode')!r}")
         if event.get("defaultMode") not in LAUNCH_MODES:
             errors.append(f"{label} has invalid defaultMode: {event.get('defaultMode')!r}")
         if event.get("riskLevel") not in RISK_LEVELS:
             errors.append(f"{label} has invalid riskLevel: {event.get('riskLevel')!r}")
         if not isinstance(event.get("allowCommit"), bool):
             errors.append(f"{label} requires boolean allowCommit")
+        elif (event.get("riskLevel") == "R3" or event.get("interactionForm") == "captivity-ending") and event.get("allowCommit") is True:
+            errors.append(f"{label} forbids allowCommit=true for {event.get('riskLevel')}/{event.get('interactionForm')}")
         trigger = event.get("trigger")
         if not isinstance(trigger, dict) or trigger.get("kind") not in TRIGGER_TYPES:
             errors.append(f"{label} has invalid trigger")
@@ -594,7 +606,8 @@ def normalize_v2_recipe(entry: dict) -> dict:
     default_mode = entry["defaultMode"] if "defaultMode" in entry else (
         "sandbox" if entry.get("riskLevel") in ("R2", "R3") or interaction_form == "captivity-ending" else "live"
     )
-    allow_commit = entry["allowCommit"] if "allowCommit" in entry else (entry.get("riskLevel") != "R3")
+    is_commit_forbidden = entry.get("riskLevel") == "R3" or interaction_form == "captivity-ending"
+    allow_commit = False if is_commit_forbidden else (entry["allowCommit"] if "allowCommit" in entry else False)
 
     if "trigger" in entry:
         trigger = dict(entry["trigger"]) if isinstance(entry["trigger"], dict) else entry["trigger"]
@@ -632,6 +645,10 @@ def normalize_v2_recipe(entry: dict) -> dict:
         normalized["groupTitleZhCN"] = group_title_zh
     normalized["tags"] = _normalize_tags(entry.get("tags"))
     normalized["playabilityTier"] = tier
+    if "verificationMode" in entry and entry["verificationMode"] is not None:
+        normalized["verificationMode"] = entry["verificationMode"]
+    elif tier == "L2":
+        normalized["verificationMode"] = "simulated-host"
     normalized["defaultMode"] = default_mode
     normalized["trigger"] = trigger
     normalized["setup"] = json.loads(json.dumps(entry.get("setup", {}), ensure_ascii=False)) if isinstance(entry.get("setup", {}), dict) else entry.get("setup")

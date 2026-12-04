@@ -411,6 +411,8 @@ function createMockDoLHost(options = {}) {
       play(name) {
         playedPassages.push(name);
         V.passage = name;
+        for (const key of Object.keys(T)) delete T[key];
+        host.$(host.document).trigger(':passageinit', { passage: { title: name } });
         const p = passages.get(name);
         if (p && typeof p.render === 'function') p.render(host);
         if (options.passageBehaviors && typeof options.passageBehaviors[name] === 'function') {
@@ -449,12 +451,17 @@ function createMockDoLHost(options = {}) {
             return this;
           },
           off(ev) {
-            listeners.delete(ev);
+            for (const key of [...listeners.keys()]) {
+              if (key === ev || key.startsWith(ev + '.')) listeners.delete(key);
+            }
             return this;
           },
           trigger(ev, ...args) {
-            const cb = listeners.get(ev);
-            if (cb) cb(...args);
+            for (const [key, cb] of [...listeners.entries()]) {
+              if ((key === ev || key.startsWith(ev + '.')) && typeof cb === 'function') {
+                cb(...args);
+              }
+            }
             return this;
           },
         };

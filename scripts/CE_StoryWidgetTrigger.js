@@ -30,13 +30,8 @@
     "use strict";
 
     const nodePoolPin = typeof require === "function" ? require("./CE_StoryPoolPin.js") : null;
-
-    const DAYSTATE_DEFAULT_HOURS = Object.freeze({
-        dawn: 7,
-        day: 12,
-        dusk: 19,
-        night: 22,
-    });
+    const nodeSandbox = typeof require === "function" ? require("./CE_StorySandbox.js") : null;
+    const nodeSchema = typeof require === "function" ? require("./CE_StoryRecipeSchema.js") : null;
 
     const CLOTHING_PRESETS = Object.freeze({
         naked: Object.freeze({
@@ -131,14 +126,6 @@
         if (!array.includes(value)) array.push(cloneFn(value));
     }
 
-    function deriveDayState(hour) {
-        if (hour < 6) return "night";
-        if (hour < 9) return "dawn";
-        if (hour < 18) return "day";
-        if (hour < 21) return "dusk";
-        return "night";
-    }
-
     function applyWeather(host, vars, weatherName) {
         if (!vars || typeof weatherName !== "string" || !weatherName.trim()) return;
         vars.weather = weatherName;
@@ -150,93 +137,14 @@
     }
 
     function applyTimePreset(timeSpec, ctx) {
-        if (timeSpec == null) return [];
-        const { host, vars } = ctx;
+        const host = ctx?.host;
         const shared = getShared(host);
-        const helpers = shared.resolveHelpers(host);
-        const timeApi = host?.Time || null;
-        const writes = [];
-
-        if (typeof timeSpec === "number" && Number.isFinite(timeSpec)) {
-            if (vars) vars.timeStamp = timeSpec;
-            if (typeof timeApi?.set === "function") timeApi.set(timeSpec);
-            writes.push({ path: "V.timeStamp", value: timeSpec });
-            return writes;
+        const helpers = shared?.resolveHelpers?.(host);
+        const resolver = helpers?.resolveTimeSpec || nodeSandbox?.resolveTimeSpec;
+        if (typeof resolver === "function") {
+            return resolver(timeSpec, ctx);
         }
-        if (!isPlainObject(timeSpec)) return writes;
-
-        if (timeSpec.timeStamp != null) {
-            if (vars) vars.timeStamp = timeSpec.timeStamp;
-            if (typeof timeApi?.set === "function") timeApi.set(timeSpec.timeStamp);
-            writes.push({ path: "V.timeStamp", value: timeSpec.timeStamp });
-        }
-
-        const requestedDayState = timeSpec.daystate ?? timeSpec.dayState;
-        const dayStateKey = typeof requestedDayState === "string" ? requestedDayState.toLowerCase() : null;
-        const hasDateFields = timeSpec.year != null || timeSpec.month != null
-            || timeSpec.monthDay != null || timeSpec.day != null;
-        const resolvedHour = Number.isFinite(timeSpec.hour)
-            ? timeSpec.hour
-            : (dayStateKey && Object.prototype.hasOwnProperty.call(DAYSTATE_DEFAULT_HOURS, dayStateKey)
-                ? DAYSTATE_DEFAULT_HOURS[dayStateKey]
-                : (Number.isFinite(timeApi?.hour) ? timeApi.hour : 0));
-        const resolvedMinute = Number.isFinite(timeSpec.minute)
-            ? timeSpec.minute
-            : (Number.isFinite(timeApi?.minute) ? timeApi.minute : 0);
-        const resolvedSecond = Number.isFinite(timeSpec.second) ? timeSpec.second : 0;
-
-        if (hasDateFields) {
-            const baseDate = timeApi?.date || {};
-            const year = Number.isFinite(timeSpec.year) ? timeSpec.year : (Number.isFinite(baseDate.year) ? baseDate.year : 2022);
-            const month = Number.isFinite(timeSpec.month) ? timeSpec.month : (Number.isFinite(baseDate.month) ? baseDate.month : 9);
-            const monthDay = Number.isFinite(timeSpec.monthDay)
-                ? timeSpec.monthDay
-                : (Number.isFinite(timeSpec.day) ? timeSpec.day : (Number.isFinite(baseDate.day) ? baseDate.day : 4));
-
-            if (typeof host?.DateTime === "function" && typeof timeApi?.setDate === "function") {
-                const dt = new host.DateTime(year, month, monthDay, resolvedHour, resolvedMinute, resolvedSecond);
-                timeApi.setDate(dt);
-            } else {
-                const baseStart = Date.UTC(2022, 8, 4, 7, 0, 0);
-                const targetTs = Math.floor((Date.UTC(year, month - 1, monthDay, resolvedHour, resolvedMinute, resolvedSecond) - baseStart) / 1000);
-                if (vars) vars.timeStamp = targetTs;
-                if (typeof timeApi?.set === "function") timeApi.set(targetTs);
-            }
-            writes.push({ path: "V.timeStamp", value: vars?.timeStamp });
-        } else {
-            if (Number.isFinite(timeSpec.weekDay)) {
-                const currentWeekDay = Number.isFinite(timeApi?.weekDay) ? timeApi.weekDay : 1;
-                const deltaDays = (timeSpec.weekDay - currentWeekDay + 7) % 7;
-                if (deltaDays > 0) {
-                    const currentTs = Number.isFinite(vars?.timeStamp) ? vars.timeStamp : 0;
-                    const shifted = currentTs + (deltaDays * 86400);
-                    if (vars) vars.timeStamp = shifted;
-                    if (typeof timeApi?.set === "function") timeApi.set(shifted);
-                }
-            }
-            if (timeSpec.hour != null || timeSpec.minute != null || dayStateKey != null) {
-                if (typeof timeApi?.setTime === "function") {
-                    timeApi.setTime(resolvedHour, resolvedMinute);
-                } else if (typeof timeApi?.set === "function" && Number.isFinite(vars?.timeStamp)) {
-                    const baseDay = Math.floor(vars.timeStamp / 86400) * 86400;
-                    const nextTs = baseDay + (resolvedHour * 3600) + (resolvedMinute * 60);
-                    vars.timeStamp = nextTs;
-                    timeApi.set(nextTs);
-                } else if (vars && typeof helpers.assignWritableProperty === "function") {
-                    helpers.assignWritableProperty(vars, "hour", resolvedHour);
-                    helpers.assignWritableProperty(vars, "minute", resolvedMinute);
-                }
-                writes.push({ path: "V.timeStamp", value: vars?.timeStamp });
-            }
-        }
-
-        if (vars && (requestedDayState !== undefined || Object.prototype.hasOwnProperty.call(vars, "daystate"))) {
-            const finalDayState = requestedDayState ?? timeApi?.dayState ?? deriveDayState(resolvedHour);
-            vars.daystate = finalDayState;
-            writes.push({ path: "V.daystate", value: finalDayState });
-        }
-
-        return writes;
+        return [];
     }
 
     function applyLocationPreset(locationSpec, ctx) {
@@ -465,16 +373,17 @@
         }
 
         if (itemsSpec.keys !== undefined) {
+            const setter = helpers.setByDotPath || shared.setByDotPath;
             if (Array.isArray(itemsSpec.keys)) {
                 for (const keyPath of itemsSpec.keys) {
                     if (typeof keyPath === "string" && keyPath.trim()) {
-                        shared.setByDotPath(vars, keyPath.trim(), 1, cloneFn);
+                        setter(vars, keyPath.trim(), 1, cloneFn);
                         writes.push({ path: `V.${keyPath.trim().replace(/^V\./, "")}`, value: 1 });
                     }
                 }
             } else if (isPlainObject(itemsSpec.keys)) {
                 for (const [keyPath, value] of Object.entries(itemsSpec.keys)) {
-                    shared.setByDotPath(vars, keyPath, value, cloneFn);
+                    setter(vars, keyPath, value, cloneFn);
                     writes.push({ path: `V.${keyPath.replace(/^V\./, "")}`, value });
                 }
             }
@@ -636,7 +545,8 @@
                 applyTransformations(vars, value, cloneFn);
                 writes.push({ path: "V.transformationParts", value: vars.transformationParts });
             } else if (key.includes(".")) {
-                shared.setByDotPath(vars, key, value, cloneFn);
+                const setter = helpers.setByDotPath || shared.setByDotPath;
+                setter(vars, key, value, cloneFn);
                 writes.push({ path: key.startsWith("V.") ? key : `V.${key}`, value });
             } else if (key === "mine" && value === true) {
                 if (!isPlainObject(vars.mine)) vars.mine = cloneFn(DEFAULT_MINE_STATE);
@@ -661,17 +571,21 @@
         return writes;
     }
 
-    function resolveWidgetTrigger(recipe, shared) {
+    function resolveWidgetTrigger(recipe, shared, host) {
         const trigger = recipe?.trigger || {};
-        const widgetName = shared.firstNonEmptyString([trigger.widgetName, trigger.widget, trigger.target]);
+        const schema = host?.setup?.CEStoryRecipeSchema || nodeSchema;
+        const resolved = typeof schema?.resolveTriggerTarget === "function"
+            ? schema.resolveTriggerTarget(recipe)
+            : null;
+        const widgetName = resolved?.widget || shared.firstNonEmptyString([trigger.widgetName, trigger.widget, trigger.target]);
         const widgetArgs = trigger.widgetArgs !== undefined ? trigger.widgetArgs : trigger.args;
         const preWidgets = Array.isArray(trigger.preWidgets) ? trigger.preWidgets : [];
-        const containerPassage = shared.firstNonEmptyString([
+        const containerPassage = resolved?.containerPassage || shared.firstNonEmptyString([
             trigger.containerPassage,
             trigger.entryPassage,
             trigger.passage,
         ]);
-        const followPassage = shared.firstNonEmptyString([
+        const followPassage = resolved?.followPassage || shared.firstNonEmptyString([
             trigger.followPassage,
             trigger.nextPassage,
             trigger.redirectTarget,
@@ -734,7 +648,7 @@
                 const shared = getShared(host);
                 const helpers = shared.resolveHelpers(host);
                 const { story, engine } = helpers.resolveHostApis(host);
-                const spec = resolveWidgetTrigger(recipe, shared);
+                const spec = resolveWidgetTrigger(recipe, shared, host);
                 const diagnostics = [];
 
                 if (!spec.widgetName) {
@@ -786,7 +700,7 @@
                 const shared = getShared(host);
                 const helpers = shared.resolveHelpers(host);
                 const apis = helpers.resolveHostApis(host);
-                const spec = resolveWidgetTrigger(recipe, shared);
+                const spec = resolveWidgetTrigger(recipe, shared, host);
 
                 if (spec.linkOverride && typeof host?.General?.linkOverride === "function") {
                     host.General.linkOverride(spec.linkOverride);

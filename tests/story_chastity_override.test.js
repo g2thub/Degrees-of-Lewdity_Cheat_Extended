@@ -182,6 +182,13 @@ function createChastityMockHost(overrides = {}) {
     }),
     getElementById: () => null,
   };
+  const emit = (evt, payload) => {
+    for (const [key, list] of [...listeners.entries()]) {
+      if (key === evt || key.startsWith(evt + '.')) {
+        for (const fn of [...list]) fn(payload);
+      }
+    }
+  };
   const jQuery = () => ({
     on(evt, fn) {
       if (!listeners.has(evt)) listeners.set(evt, []);
@@ -189,8 +196,13 @@ function createChastityMockHost(overrides = {}) {
       return this;
     },
     off(evt, fn) {
-      if (!fn) listeners.delete(evt);
-      else if (listeners.has(evt)) listeners.set(evt, listeners.get(evt).filter(f => f !== fn));
+      if (!fn) {
+        for (const key of [...listeners.keys()]) {
+          if (key === evt || key.startsWith(evt + '.')) listeners.delete(key);
+        }
+      } else if (listeners.has(evt)) {
+        listeners.set(evt, listeners.get(evt).filter(f => f !== fn));
+      }
       return this;
     },
     wiki(text) {
@@ -242,6 +254,8 @@ function createChastityMockHost(overrides = {}) {
         played.push(title);
         state.active.title = title;
         variables.passage = title;
+        for (const key of Object.keys(temporary)) delete temporary[key];
+        emit(':passageinit', { passage: { title } });
         return true;
       },
     },

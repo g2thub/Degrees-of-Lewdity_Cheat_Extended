@@ -7,7 +7,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -40,7 +40,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -71,7 +71,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -102,7 +102,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -131,7 +131,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -162,7 +162,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -190,7 +190,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 22, "daystate": "night" },
         "location": "mines",
@@ -219,7 +219,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 12, "daystate": "day" },
         "location": "mines",
@@ -257,7 +257,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 14, "daystate": "day" },
         "location": "town",
@@ -288,7 +288,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 12, "daystate": "day" },
         "location": "mines",
@@ -312,7 +312,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 12, "daystate": "day" },
         "location": "mines",
@@ -336,7 +336,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 12, "daystate": "day" },
         "location": "mines",
@@ -360,7 +360,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 12, "daystate": "day" },
         "location": "mines",
@@ -384,7 +384,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 12, "daystate": "day" },
         "location": "mines",
@@ -409,7 +409,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 12, "daystate": "day" },
         "location": "mines",
@@ -434,7 +434,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 12, "daystate": "day" },
         "location": "mines",
@@ -459,7 +459,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -483,7 +483,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -507,7 +507,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -531,7 +531,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -555,7 +555,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -584,7 +584,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -613,7 +613,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -637,7 +637,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -661,7 +661,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -685,7 +685,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -709,7 +709,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -740,7 +740,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -764,7 +764,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -788,7 +788,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -812,7 +812,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -836,7 +836,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -860,7 +860,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -884,7 +884,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -908,7 +908,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -932,7 +932,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -963,7 +963,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -994,7 +994,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -1018,7 +1018,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 10, "daystate": "day" },
         "location": "mines",
@@ -1042,7 +1042,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 22, "daystate": "night" },
         "location": "mines",
@@ -1065,7 +1065,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 22, "daystate": "night" },
         "location": "mines",
@@ -1089,7 +1089,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 22, "daystate": "night" },
         "location": "mines",
@@ -1112,7 +1112,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 22, "daystate": "night" },
         "location": "mines",
@@ -1135,7 +1135,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 22, "daystate": "night" },
         "location": "mines",
@@ -1158,7 +1158,7 @@
       "playabilityTier": "L2",
       "defaultMode": "sandbox",
       "riskLevel": "R2",
-      "allowCommit": true,
+      "allowCommit": false,
       "setup": {
         "time": { "hour": 22, "daystate": "night" },
         "location": "mines",
@@ -1682,7 +1682,7 @@
           "science": 250
         }
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Mine Night",
       "storyStart": "Mine Bomb Work",
       "sourceFile": "overworld-underground/loc-mines/night.twee"
@@ -1741,7 +1741,7 @@
           ]
         }
       },
-      "allowCommit": true,
+      "allowCommit": false,
       "entryPassage": "Mine Escape",
       "storyStart": "Mine Escape Maze",
       "sourceFile": "overworld-underground/loc-mines/escape.twee"

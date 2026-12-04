@@ -42,6 +42,11 @@
         live: "就地触发",
     });
 
+    const VERIFICATION_MODE_LABELS = Object.freeze({
+        "simulated-host": "模拟宿主多步测试",
+        "browser-smoke": "实机浏览器冒烟",
+    });
+
     const DEFAULT_INTERACTION_FORMS = Object.freeze([
         Object.freeze({ id: "named-npc", titleZhCN: "具名 NPC", title: "Named NPC", order: 1 }),
         Object.freeze({ id: "random-encounter", titleZhCN: "随机与异种遭遇", title: "Random Encounter", order: 2 }),
@@ -118,7 +123,7 @@
         "native-time-compensation-unavailable": "游戏未提供完整恢复日期与时间的接口。",
         "invalid-host-time": "无法读取游戏当前日期与时间。",
         "invalid-host-weekday": "无法读取游戏当前星期。",
-        "invalid-target-weekdays": "事件配置的目标星期无效。",
+        "invalid-target-weekdays": "启动配方的目标星期无效。",
         "native-clothing-adapter-unavailable": "原生衣着适配器尚未加载。",
         "native-clothing-api-unavailable": "游戏未提供所需的原生衣柜接口。",
         "invalid-clothing-state": "无法读取当前穿着状态。",
@@ -142,7 +147,25 @@
         "native-navigation-unavailable": "游戏原生剧情导航接口不可用。",
         "sandbox-unavailable": "沙盒试玩管理器尚未加载。",
         "sandbox-already-active": "当前已处于沙盒试玩中，请先退出并还原原档后再启动新事件。",
+        "sandbox-begin-failed": "沙盒试玩初始化失败。",
         "pool-pin-miss": "池内点播未命中目标事件，已中止并输出缺失前置条件诊断。",
+        "pool-pin-target-absent": "池内点播未命中目标事件，已中止并输出缺失前置条件诊断。",
+        "pool-pin-target-missing": "池内点播缺少目标事件标识（pinId / poolEventId）。",
+        "pool-container-missing": "池内点播缺少所属随机事件池容器名称。",
+        "pool-container-unavailable": "当前游戏版本中找不到该池内点播容器。",
+        "pool-pin-busy": "当前已有进行中的池内点播会话，请稍后重试。",
+        "wikifier-unavailable": "游戏原生 Wikifier 渲染接口不可用。",
+        "widget-target-missing": "组件触发缺少目标 Widget 名称。",
+        "invalid-widget-name": "组件触发包含不安全的 Widget 名称。",
+        "widget-unavailable": "当前游戏版本中找不到目标 Widget。",
+        "container-passage-unavailable": "找不到组件触发所需的容器页面。",
+        "follow-passage-unavailable": "找不到组件触发后的目标续页。",
+        "navigation-rejected": "游戏原生剧情导航被拒绝，已自动回滚。",
+        "confirmation-required": "高风险就地触发未获确认，已取消执行。",
+        "pre-launch-rejected": "前置守卫拒绝执行该启动配方，已回滚。",
+        "post-launch-verify-failed": "进入剧情后的状态校验未通过，已回滚。",
+        "passage-init-setup-failed": "进入剧情时准备状态失败，已回滚原档。",
+        "launch-failed": "进入剧情失败，已恢复触发前状态。",
         "chastity-confirmation-required": "就地触发需要临时佩戴贞操带，已取消以免改动当前存档装备。",
     });
 
@@ -151,14 +174,80 @@
         if (code === "inspect-failed" && diagnostic?.message) {
             return `${DIAGNOSTIC_LABELS[code]} ${diagnostic.message}`;
         }
+        if (code === "pool-pin-target-absent") {
+            const base = DIAGNOSTIC_LABELS[code];
+            if (diagnostic?.pinId || Array.isArray(diagnostic?.availablePoolIds)) {
+                const available = Array.isArray(diagnostic.availablePoolIds) && diagnostic.availablePoolIds.length
+                    ? diagnostic.availablePoolIds.join(", ")
+                    : "空";
+                return `${base}（目标：${diagnostic.pinId || "未知"}；当前候选池：${available}）`;
+            }
+            return base;
+        }
         return DIAGNOSTIC_LABELS[code] || diagnostic?.message || code;
     }
 
     function writeText(write) {
+        const schema = resolveRecipeSchema();
+        if (typeof schema?.formatWriteEntry === "function") return schema.formatWriteEntry(write);
         if (!write || typeof write.path !== "string") return "";
         let value;
         try { value = JSON.stringify(write.value); } catch { value = String(write.value); }
         return `${write.path} -> ${value}`;
+    }
+
+    function summarizeWritesForConfirm(writes, dependencies, limit = 8) {
+        const schema = resolveRecipeSchema(dependencies);
+        if (typeof schema?.formatWriteSummary === "function") return schema.formatWriteSummary(writes, limit);
+        if (!Array.isArray(writes) || writes.length === 0) return "";
+        return writes.slice(0, limit).map(write => `- ${writeText(write)}`).filter(Boolean).join("\n");
+    }
+
+    function resolveTrigger(def, recipe, dependencies) {
+        const schema = resolveRecipeSchema(dependencies);
+        if (schema && typeof schema.resolveTriggerTarget === "function") {
+            return schema.resolveTriggerTarget({ ...def, ...recipe, trigger: recipe?.trigger || def?.trigger });
+        }
+        const trigger = recipe?.trigger || {};
+        const kind = trigger.kind || "passage";
+        if (kind === "pool-pin") {
+            return {
+                kind,
+                pool: trigger.pool || trigger.poolName || trigger.poolPassage || trigger.poolWidget || trigger.entryPassage || def?.entryPassage || "",
+                pinId: trigger.pinId || trigger.poolEventId || trigger.event || trigger.target || trigger.eventId || "",
+            };
+        }
+        if (kind === "widget") {
+            return {
+                kind,
+                widget: trigger.widgetName || trigger.widget || trigger.target || "",
+            };
+        }
+        const entryPassage = trigger.entryPassage || def?.entryPassage || trigger.passage || trigger.target || "";
+        const storyStart = trigger.storyStart || def?.storyStart || trigger.passage || trigger.target || "";
+        return { kind, entryPassage, storyStart };
+    }
+
+    function buildLaunchFailureNotice(def, recipe, result) {
+        const title = def?.titleZhCN || def?.title || def?.eventId || "当前事件入口";
+        const rawDiagnostics = [];
+        if (Array.isArray(result?.diagnostics) && result.diagnostics.length) {
+            rawDiagnostics.push(...result.diagnostics);
+        } else if (result?.diagnostic) {
+            rawDiagnostics.push(result.diagnostic);
+        } else if (Array.isArray(result?.inspected?.diagnostics) && result.inspected.diagnostics.length) {
+            rawDiagnostics.push(...result.inspected.diagnostics);
+        } else {
+            const fallbackCode = result?.detailReason || result?.reason || "launch-failed";
+            rawDiagnostics.push({ code: fallbackCode, message: result?.error });
+        }
+        const messages = rawDiagnostics.map(diagnosticText).filter(Boolean);
+        return {
+            eventId: def?.eventId || recipe?.eventId || null,
+            title,
+            messages: messages.length ? messages : ["进入剧情失败。"],
+            rolledBack: result?.rolledBack === true,
+        };
     }
 
     function interactionFormsList(dependencies) {
@@ -455,7 +544,8 @@
         }
 
         if (["R2", "R3"].includes(definition.riskLevel)
-            && (typeof dependencies.confirmRisk !== "function" || dependencies.confirmRisk(definition) !== true)) {
+            && (typeof dependencies.confirmRisk !== "function"
+                || dependencies.confirmRisk(definition, { writes: inspected.plan?.writes || [], mode }) !== true)) {
             return { ok: false, reason: "confirmation-required", inspected };
         }
         return adapterFor(definition, dependencies).launch();
@@ -590,6 +680,7 @@
 
     function entrySearchHaystack(def, recipe, dependencies) {
         const formInfo = interactionFormMap(dependencies).get(recipe.interactionForm);
+        const resolved = resolveTrigger(def, recipe, dependencies);
         const npcs = [
             ...(Array.isArray(recipe.setup?.npcs) ? recipe.setup.npcs : []),
             ...(Array.isArray(def.npcs) ? def.npcs : []),
@@ -612,10 +703,19 @@
             def.titleZhCN,
             def.entryPassage,
             def.storyStart,
+            resolved.pool,
+            resolved.pinId,
+            resolved.widget,
+            resolved.entryPassage,
+            resolved.storyStart,
             recipe.trigger?.passage,
             recipe.trigger?.pool,
+            recipe.trigger?.poolPassage,
+            recipe.trigger?.poolWidget,
+            recipe.trigger?.pinId,
             recipe.trigger?.poolEventId,
             recipe.trigger?.widget,
+            recipe.trigger?.widgetName,
             recipe.trigger?.entryPassage,
             recipe.trigger?.storyStart,
             recipe.setup?.location,
@@ -789,20 +889,18 @@
         }
     }
 
-    function triggerSummaryText(def, recipe) {
-        const trigger = recipe?.trigger || {};
-        if (trigger.kind === "pool-pin") {
-            return `池内点播：${trigger.pool} -> ${trigger.poolEventId || trigger.event || trigger.target || ""}`;
+    function triggerSummaryText(def, recipe, dependencies) {
+        const resolved = resolveTrigger(def, recipe, dependencies);
+        if (resolved.kind === "pool-pin") {
+            return `池内点播：${resolved.pool} -> ${resolved.pinId}`;
         }
-        if (trigger.kind === "widget") {
-            return `组件触发：${trigger.widget || trigger.target || ""}`;
+        if (resolved.kind === "widget") {
+            return `组件触发：${resolved.widget}`;
         }
-        const entry = trigger.entryPassage || def.entryPassage || trigger.passage || trigger.target || "";
-        const start = trigger.storyStart || def.storyStart || trigger.passage || trigger.target || "";
-        return `入口：${entry} · 剧情开头：${start}`;
+        return `入口：${resolved.entryPassage} · 剧情开头：${resolved.storyStart}`;
     }
 
-    function renderEvent(document, item, state, onLaunch, onFavorite, onToggleMode, dependencies = {}) {
+    function renderEvent(document, item, state, onLaunch, onFavorite, onToggleMode, dependencies = {}, launchFailure = null) {
         const def = item.definition;
         const recipe = item.recipe || normalizeEntry(def, dependencies);
         const effectiveMode = item.mode || state.entryModes?.[def.eventId] || recipe.defaultMode || "live";
@@ -832,6 +930,16 @@
             `CE-story-badge CE-story-tier-badge CE-story-tier-${recipe.playabilityTier}`,
             `体验等级 ${recipe.playabilityTier}`
         ));
+        if (recipe.playabilityTier === "L2") {
+            const verificationMode = recipe.verificationMode || "simulated-host";
+            const verificationLabel = VERIFICATION_MODE_LABELS[verificationMode] || VERIFICATION_MODE_LABELS["simulated-host"];
+            badges.appendChild(element(
+                document,
+                "span",
+                `CE-story-badge CE-story-verification-badge CE-story-verification-${verificationMode}`,
+                verificationLabel
+            ));
+        }
         badges.appendChild(element(
             document,
             "span",
@@ -863,7 +971,7 @@
             document,
             "div",
             "dol-desc CE-story-trigger-info",
-            triggerSummaryText(def, recipe)
+            triggerSummaryText(def, recipe, dependencies)
         ));
 
         card.appendChild(element(
@@ -930,7 +1038,31 @@
         actions.appendChild(button);
 
         card.appendChild(actions);
+
+        if (launchFailure && launchFailure.eventId === def.eventId) {
+            const suffix = launchFailure.rolledBack ? "（状态已自动回滚）" : "";
+            card.appendChild(element(
+                document,
+                "div",
+                "dol-red CE-story-launch-error",
+                `启动失败：${launchFailure.messages.join("；")}${suffix}`
+            ));
+        }
+
         return card;
+    }
+
+    function renderLaunchFailureBanner(document, body, launchFailure) {
+        if (!launchFailure || !Array.isArray(launchFailure.messages) || !launchFailure.messages.length) return;
+        const suffix = launchFailure.rolledBack ? "（已自动回滚状态）" : "";
+        const banner = element(document, "div", "dol-section dol-red CE-story-launch-status");
+        banner.appendChild(element(
+            document,
+            "div",
+            "CE-story-launch-status-title",
+            `「${launchFailure.title}」启动失败：${launchFailure.messages.join("；")}${suffix}`
+        ));
+        body.appendChild(banner);
     }
 
     function renderSandboxBanner(document, body, dependencies, rerender) {
@@ -1111,18 +1243,18 @@
         body.appendChild(nav);
     }
 
-    function render(document, target, dependencies = {}, suppliedState) {
+    function render(document, target, dependencies = {}, suppliedState, transientFailure = null) {
         if (!document || !target) return false;
         const definitions = rawDefinitions(dependencies);
         let state = suppliedState !== undefined
             ? normalizeUiState(suppliedState)
             : migrateUiState(dependencies.uiState, definitions);
 
-        const rerender = () => render(document, target, dependencies, state);
+        const rerender = (nextFailure = null) => render(document, target, dependencies, state, nextFailure);
         const update = next => {
             state = normalizeUiState(next);
             if (typeof dependencies.saveUiState === "function") dependencies.saveUiState(state);
-            render(document, target, dependencies, state);
+            render(document, target, dependencies, state, null);
         };
 
         target.innerHTML = "";
@@ -1150,6 +1282,7 @@
         ));
 
         renderSandboxBanner(document, body, dependencies, rerender);
+        renderLaunchFailureBanner(document, body, transientFailure);
         renderControls(document, body, state, update);
         renderFormNavigation(document, body, allFormBuckets, state, update);
 
@@ -1245,13 +1378,14 @@
                                     if (result?.ok === true) {
                                         update(recordRecent(state, eventId));
                                     } else {
-                                        rerender();
+                                        rerender(buildLaunchFailureNotice(entry.definition, entry.recipe, result));
                                     }
                                     return result;
                                 },
                                 eventId => update(toggleFavorite(state, eventId)),
                                 (eventId, defaultMode) => update(toggleEntryMode(state, eventId, defaultMode)),
-                                dependencies
+                                dependencies,
+                                transientFailure
                             ));
                         }
                         remainingBudget -= visibleCount;
@@ -1322,8 +1456,15 @@
                     || root.setup?.CEStoryNativeLinkRegistry?.adapterFor?.(definition.eventId)
                     || null;
             },
-            confirmRisk: definition => typeof root.confirm === "function" && root.confirm(
-                `${definition.titleZhCN || definition.title} 为 ${definition.riskLevel} 剧情。确认使用当前存档就地触发？`),
+            confirmRisk: (definition, context = {}) => {
+                if (typeof root.confirm !== "function") return false;
+                const writes = Array.isArray(context?.writes) ? context.writes : [];
+                const summary = summarizeWritesForConfirm(writes, dependencies);
+                const writesBlock = summary ? `\n\n准备修改：\n${summary}` : "";
+                return root.confirm(
+                    `${definition.titleZhCN || definition.title} 为 ${definition.riskLevel} 剧情。确认使用当前存档就地触发？${writesBlock}`
+                );
+            },
             confirmChastityEquip: info => {
                 if (typeof root.confirmChastityEquip === "function") return root.confirmChastityEquip(info) === true;
                 if (typeof root.confirm === "function") {
@@ -1370,6 +1511,7 @@
         EVENT_DEFINITIONS,
         DIAGNOSTIC_LABELS,
         MODE_LABELS,
+        VERIFICATION_MODE_LABELS,
         diagnosticText,
         writeText,
         testingModeEnabled,

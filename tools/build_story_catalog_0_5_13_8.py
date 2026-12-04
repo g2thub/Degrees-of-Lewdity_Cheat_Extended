@@ -592,6 +592,10 @@ def _attach_tags_and_chastity(
     entry["tags"] = list(dict.fromkeys(tags))
 
 
+def _allows_commit(risk: str, form: str) -> bool:
+    return risk in ("R0", "R1") and form != "captivity-ending"
+
+
 def _make_passage_entry(
     *,
     event_id: str,
@@ -696,7 +700,7 @@ def _extract_legacy_worklist_entries(
             group_zh=group_zh,
             risk=risk,
             default_mode=default_mode,
-            allow_commit=risk != "R3",
+            allow_commit=_allows_commit(risk, form),
             passage_title=story_start,
             entry_passage=node.get("naturalSource") if node.get("naturalSource") in by_title and node.get("naturalSource") not in owned_passages else None,
             setup=setup,
@@ -756,7 +760,7 @@ def _extract_endings_and_nightmares(
                     group_zh="主题噩梦",
                     risk="R2",
                     default_mode="sandbox",
-                    allow_commit=True,
+                    allow_commit=False,
                     passage_title=title,
                     setup=setup,
                     tags=["nightmare"],
@@ -795,7 +799,7 @@ def _extract_curated_entries(
             group_zh=group_zh,
             risk=risk,
             default_mode=default_mode,
-            allow_commit=risk != "R3",
+            allow_commit=_allows_commit(risk, form),
             passage_title=title,
             setup=setup,
             tags=list(spec.get("tags") or []),
@@ -863,7 +867,7 @@ def _extract_discovered_roots(
             group_zh=group_zh,
             risk=risk,
             default_mode=default_mode,
-            allow_commit=risk != "R3",
+            allow_commit=_allows_commit(risk, form),
             passage_title=title,
             setup=setup,
             tags=dir_tags,
@@ -982,7 +986,7 @@ def _build_pool_pin_entry(
         "sourceFile": file_path,
         "trigger": trigger,
         "setup": setup,
-        "allowCommit": risk != "R3",
+        "allowCommit": _allows_commit(risk, form),
     }
     _attach_tags_and_chastity(entry, entry_passage or pool_name, content, chastity_passages, f"{pool_name} {pool_event_id} {file_path}")
     return entry

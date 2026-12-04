@@ -32,6 +32,13 @@
     const BAR_ID = "CE-story-sandbox-bar";
     const BAR_STYLE_ID = "CE-story-sandbox-style";
     const DOL_FEATS_KEY = "dolFeats";
+    const FORBIDDEN_SEGMENTS = new Set(["__proto__", "prototype", "constructor"]);
+    const DAYSTATE_DEFAULT_HOURS = Object.freeze({
+        dawn: 7,
+        day: 12,
+        dusk: 19,
+        night: 22,
+    });
     const SAVE_WARNING_TEXT = "沙盒试玩中：当前处于隔离试玩状态，请勿直接覆盖正常存档；如需保留状态请先执行「解除沙盒并保留当前状态」，否则请点击「退出并还原原档」。";
     const BAR_CSS_TEXT = [
         ".CE-story-sandbox-bar { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 10050; min-width: 320px; max-width: min(92vw, 720px); padding: 8px 12px; border: 2px solid #d8b04a; border-radius: 8px; box-sizing: border-box; }",
@@ -88,6 +95,123 @@
         target[key] = value;
     }
 
+    function setByDotPath(rootObj, rawPath, value, cloneFn = cloneValue) {
+        if (!rootObj || typeof rootObj !== "object") throw new Error("state root is unavailable");
+        if (typeof rawPath !== "string" || !rawPath.trim()) throw new Error("variable path must be a non-empty string");
+        const cleanPath = rawPath.trim().replace(/^(V|T)\./, "");
+        const segments = cleanPath.split(".");
+        if (!segments.length || segments.some(seg => !seg || FORBIDDEN_SEGMENTS.has(seg))) {
+            throw new Error(`unsafe variable path: ${rawPath}`);
+        }
+        let cursor = rootObj;
+        for (let i = 0; i < segments.length - 1; i += 1) {
+            const segment = segments[i];
+            const nextSegment = segments[i + 1];
+            if (!Object.prototype.hasOwnProperty.call(cursor, segment) || cursor[segment] == null || typeof cursor[segment] !== "object") {
+                cursor[segment] = /^\d+$/.test(nextSegment) ? [] : {};
+            }
+            cursor = cursor[segment];
+        }
+        const clone = typeof cloneFn === "function" ? cloneFn : cloneValue;
+        cursor[segments[segments.length - 1]] = clone(value);
+    }
+
+    function deriveDayState(hour) {
+        if (hour < 6) return "night";
+        if (hour < 9) return "dawn";
+        if (hour < 18) return "day";
+        if (hour < 21) return "dusk";
+        return "night";
+    }
+
+    function resolveTimeSpec(timeSpec, ctx = {}) {
+        if (timeSpec == null) return [];
+        const { host, vars } = ctx;
+        const timeApi = host?.Time || null;
+        const writes = [];
+
+        if (typeof timeSpec === "number" && Number.isFinite(timeSpec)) {
+            if (vars) vars.timeStamp = timeSpec;
+            if (typeof timeApi?.set === "function") timeApi.set(timeSpec);
+            writes.push({ path: "V.timeStamp", value: timeSpec });
+            return writes;
+        }
+        if (!timeSpec || typeof timeSpec !== "object" || Array.isArray(timeSpec)) return writes;
+
+        if (timeSpec.timeStamp != null) {
+            if (vars) vars.timeStamp = timeSpec.timeStamp;
+            if (typeof timeApi?.set === "function") timeApi.set(timeSpec.timeStamp);
+            writes.push({ path: "V.timeStamp", value: timeSpec.timeStamp });
+        }
+
+        const requestedDayState = timeSpec.daystate ?? timeSpec.dayState;
+        const dayStateKey = typeof requestedDayState === "string" ? requestedDayState.toLowerCase() : null;
+        const hasDateFields = timeSpec.year != null || timeSpec.month != null
+            || timeSpec.monthDay != null || timeSpec.day != null;
+        const resolvedHour = Number.isFinite(timeSpec.hour)
+            ? timeSpec.hour
+            : (dayStateKey && Object.prototype.hasOwnProperty.call(DAYSTATE_DEFAULT_HOURS, dayStateKey)
+                ? DAYSTATE_DEFAULT_HOURS[dayStateKey]
+                : (Number.isFinite(timeApi?.hour) ? timeApi.hour : 0));
+        const resolvedMinute = Number.isFinite(timeSpec.minute)
+            ? timeSpec.minute
+            : (Number.isFinite(timeApi?.minute) ? timeApi.minute : 0);
+        const resolvedSecond = Number.isFinite(timeSpec.second) ? timeSpec.second : 0;
+
+        if (hasDateFields) {
+            const baseDate = timeApi?.date || {};
+            const year = Number.isFinite(timeSpec.year) ? timeSpec.year : (Number.isFinite(baseDate.year) ? baseDate.year : 2022);
+            const month = Number.isFinite(timeSpec.month) ? timeSpec.month : (Number.isFinite(baseDate.month) ? baseDate.month : 9);
+            const monthDay = Number.isFinite(timeSpec.monthDay)
+                ? timeSpec.monthDay
+                : (Number.isFinite(timeSpec.day) ? timeSpec.day : (Number.isFinite(baseDate.day) ? baseDate.day : 4));
+
+            if (typeof host?.DateTime === "function" && typeof timeApi?.setDate === "function") {
+                const dt = new host.DateTime(year, month, monthDay, resolvedHour, resolvedMinute, resolvedSecond);
+                timeApi.setDate(dt);
+            } else {
+                const baseStart = Date.UTC(2022, 8, 4, 7, 0, 0);
+                const targetTs = Math.floor((Date.UTC(year, month - 1, monthDay, resolvedHour, resolvedMinute, resolvedSecond) - baseStart) / 1000);
+                if (vars) vars.timeStamp = targetTs;
+                if (typeof timeApi?.set === "function") timeApi.set(targetTs);
+            }
+            writes.push({ path: "V.timeStamp", value: vars?.timeStamp });
+        } else {
+            if (Number.isFinite(timeSpec.weekDay)) {
+                const currentWeekDay = Number.isFinite(timeApi?.weekDay) ? timeApi.weekDay : 1;
+                const deltaDays = (timeSpec.weekDay - currentWeekDay + 7) % 7;
+                if (deltaDays > 0) {
+                    const currentTs = Number.isFinite(vars?.timeStamp) ? vars.timeStamp : 0;
+                    const shifted = currentTs + (deltaDays * 86400);
+                    if (vars) vars.timeStamp = shifted;
+                    if (typeof timeApi?.set === "function") timeApi.set(shifted);
+                }
+            }
+            if (timeSpec.hour != null || timeSpec.minute != null || dayStateKey != null) {
+                if (typeof timeApi?.setTime === "function") {
+                    timeApi.setTime(resolvedHour, resolvedMinute);
+                } else if (typeof timeApi?.set === "function" && Number.isFinite(vars?.timeStamp)) {
+                    const baseDay = Math.floor(vars.timeStamp / 86400) * 86400;
+                    const nextTs = baseDay + (resolvedHour * 3600) + (resolvedMinute * 60);
+                    vars.timeStamp = nextTs;
+                    timeApi.set(nextTs);
+                } else if (vars) {
+                    assignWritableProperty(vars, "hour", resolvedHour);
+                    assignWritableProperty(vars, "minute", resolvedMinute);
+                }
+                writes.push({ path: "V.timeStamp", value: vars?.timeStamp });
+            }
+        }
+
+        if (vars && (requestedDayState !== undefined || Object.prototype.hasOwnProperty.call(vars, "daystate"))) {
+            const finalDayState = requestedDayState ?? timeApi?.dayState ?? deriveDayState(resolvedHour);
+            vars.daystate = finalDayState;
+            writes.push({ path: "V.daystate", value: finalDayState });
+        }
+
+        return writes;
+    }
+
     function resolveHostApis(host) {
         const story = host?.SugarCube?.Story || host?.Story || null;
         const engine = host?.SugarCube?.Engine || host?.Engine || null;
@@ -128,24 +252,38 @@
         };
     }
 
-    function scheduleTempRestoreOnPassageInit(host, targetPassage, temporarySnapshot, namespace) {
-        if (!temporarySnapshot || !targetPassage || !host?.document || typeof host?.jQuery !== "function") {
+    function installOneShotPassageInitHook(host, targetPassage, callback, namespace = "CEStoryPassageInit") {
+        if (!targetPassage || typeof callback !== "function" || !host?.document || typeof host?.jQuery !== "function") {
             return null;
         }
         const jq = host.jQuery(host.document);
         const eventName = `:passageinit.${namespace}`;
+        let active = true;
         const onInit = payload => {
+            if (!active) return;
             const apis = resolveHostApis(host);
             const title = payload?.passage?.title || payload?.passage?.name || payload?.title || apis.state?.passage;
             if (title !== targetPassage) return;
+            active = false;
+            jq.off(eventName, onInit);
+            callback(apis, payload);
+        };
+        jq.off(eventName).on(eventName, onInit);
+        return () => {
+            if (!active) return;
+            active = false;
+            jq.off(eventName, onInit);
+        };
+    }
+
+    function scheduleTempRestoreOnPassageInit(host, targetPassage, temporarySnapshot, namespace) {
+        if (!temporarySnapshot) return null;
+        return installOneShotPassageInitHook(host, targetPassage, apis => {
             if (apis.temporary) restoreObjectInPlace(apis.temporary, temporarySnapshot);
             if (host?.T && typeof host.T === "object" && host.T !== apis.temporary) {
                 restoreObjectInPlace(host.T, temporarySnapshot);
             }
-            jq.off(eventName, onInit);
-        };
-        jq.off(eventName).on(eventName, onInit);
-        return () => jq.off(eventName, onInit);
+        }, namespace);
     }
 
     function restoreStateSnapshot(host, snap, options = {}) {
@@ -576,6 +714,9 @@
                 cloneValue,
                 restoreObjectInPlace,
                 assignWritableProperty,
+                setByDotPath,
+                installOneShotPassageInitHook,
+                resolveTimeSpec,
                 resolveHostApis,
                 captureStateSnapshot,
                 restoreStateSnapshot,
@@ -597,6 +738,9 @@
         cloneValue,
         restoreObjectInPlace,
         assignWritableProperty,
+        setByDotPath,
+        installOneShotPassageInitHook,
+        resolveTimeSpec,
         resolveHostApis,
         captureStateSnapshot,
         restoreStateSnapshot,

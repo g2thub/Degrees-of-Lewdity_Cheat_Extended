@@ -30,8 +30,12 @@
     "use strict";
 
     const nodeSandbox = typeof require === "function" ? require("./CE_StorySandbox.js") : null;
+    const nodeSchema = typeof require === "function" ? require("./CE_StoryRecipeSchema.js") : null;
     const UNSAFE_WIDGET_CHARS = /[<>\r\n]/;
-    const FORBIDDEN_SEGMENTS = new Set(["__proto__", "prototype", "constructor"]);
+    const canonicalSetByDotPath = (
+        nodeSandbox?.setByDotPath
+        || (typeof window !== "undefined" ? window.setup?.CEStorySandbox?.helpers?.setByDotPath : null)
+    );
 
     function isNonEmptyString(value) {
         return typeof value === "string" && value.trim().length > 0;
@@ -44,11 +48,16 @@
         return "";
     }
 
+    function resolveSchema(host) {
+        return host?.setup?.CEStoryRecipeSchema || nodeSchema;
+    }
+
     function resolveHelpers(host) {
         if (host?.setup?.CEStorySandbox?.helpers) return host.setup.CEStorySandbox.helpers;
         if (nodeSandbox) return nodeSandbox;
         return {
             cloneValue: value => (value && typeof value === "object" ? JSON.parse(JSON.stringify(value)) : value),
+            setByDotPath: canonicalSetByDotPath,
             resolveHostApis: target => {
                 const story = target?.SugarCube?.Story || target?.Story || null;
                 const engine = target?.SugarCube?.Engine || target?.Engine || null;
@@ -87,7 +96,11 @@
 
     function resolvePoolTrigger(recipe, host) {
         const trigger = recipe?.trigger || {};
-        const pinId = firstNonEmptyString([
+        const schema = resolveSchema(host);
+        const resolved = typeof schema?.resolveTriggerTarget === "function"
+            ? schema.resolveTriggerTarget(recipe)
+            : null;
+        const pinId = resolved?.pinId || firstNonEmptyString([
             trigger.pinId,
             trigger.poolEventId,
             trigger.event,
@@ -95,10 +108,10 @@
             trigger.eventId,
         ]);
         const { story } = resolveHelpers(host).resolveHostApis(host);
-        const explicitPassage = firstNonEmptyString([trigger.poolPassage]);
-        const explicitWidget = firstNonEmptyString([trigger.poolWidget]);
+        const explicitPassage = resolved?.poolPassage || firstNonEmptyString([trigger.poolPassage]);
+        const explicitWidget = resolved?.poolWidget || firstNonEmptyString([trigger.poolWidget]);
         const genericPool = firstNonEmptyString([trigger.pool, trigger.poolName]);
-        const entryPassage = firstNonEmptyString([trigger.entryPassage, explicitPassage]);
+        const entryPassage = resolved?.entryPassage || firstNonEmptyString([trigger.entryPassage, explicitPassage]);
 
         let poolPassage = explicitPassage;
         let poolWidget = explicitWidget;
@@ -202,42 +215,21 @@
         }
     }
 
-    function setByDotPath(rootObj, rawPath, value, cloneFn) {
-        if (!rootObj || typeof rootObj !== "object") throw new Error("state root is unavailable");
-        if (!isNonEmptyString(rawPath)) throw new Error("variable path must be a non-empty string");
-        const cleanPath = rawPath.replace(/^(V|T)\./, "");
-        const segments = cleanPath.split(".");
-        if (!segments.length || segments.some(seg => !seg || FORBIDDEN_SEGMENTS.has(seg))) {
-            throw new Error(`unsafe variable path: ${rawPath}`);
-        }
-        let cursor = rootObj;
-        for (let i = 0; i < segments.length - 1; i += 1) {
-            const seg = segments[i];
-            if (!Object.prototype.hasOwnProperty.call(cursor, seg) || !cursor[seg] || typeof cursor[seg] !== "object") {
-                cursor[seg] = /^\d+$/.test(segments[i + 1]) ? [] : {};
-            }
-            cursor = cursor[seg];
-        }
-        cursor[segments[segments.length - 1]] = cloneFn(value);
+    function setByDotPathValue(host, rootObj, rawPath, value, cloneFn) {
+        const setter = resolveHelpers(host)?.setByDotPath || canonicalSetByDotPath;
+        return setter(rootObj, rawPath, value, cloneFn);
     }
 
     function installTempHook(host, targetPassage, tempWrites, helpers, namespace) {
-        if (!tempWrites.length || !host?.document || typeof host?.jQuery !== "function") return null;
-        const jq = host.jQuery(host.document);
-        const eventName = `:passageinit.${namespace}`;
-        const onInit = payload => {
-            const currentApis = helpers.resolveHostApis(host);
-            const title = payload?.passage?.title || payload?.passage?.name || payload?.title || currentApis.state?.passage;
-            if (title !== targetPassage) return;
-            if (currentApis.temporary) {
-                for (const [tempPath, val] of tempWrites) {
-                    setByDotPath(currentApis.temporary, tempPath, val, helpers.cloneValue);
-                }
+        if (!tempWrites.length) return null;
+        const hookInstaller = helpers?.installOneShotPassageInitHook || nodeSandbox?.installOneShotPassageInitHook;
+        if (typeof hookInstaller !== "function") return null;
+        return hookInstaller(host, targetPassage, currentApis => {
+            if (!currentApis.temporary) return;
+            for (const [tempPath, val] of tempWrites) {
+                setByDotPathValue(host, currentApis.temporary, tempPath, val, helpers.cloneValue);
             }
-            jq.off(eventName, onInit);
-        };
-        jq.off(eventName).on(eventName, onInit);
-        return () => jq.off(eventName, onInit);
+        }, namespace);
     }
 
     function installFailClosedGuards(host) {
@@ -388,7 +380,7 @@
                                 if (apis.variables) apis.variables.eventPoolOverride = spec.pinId;
                                 if (apis.temporary) {
                                     for (const [tempPath, val] of tempWrites) {
-                                        setByDotPath(apis.temporary, tempPath, val, helpers.cloneValue);
+                                        setByDotPathValue(host, apis.temporary, tempPath, val, helpers.cloneValue);
                                     }
                                 }
                                 const probeEl = host?.document?.createElement ? host.document.createElement("div") : null;
@@ -516,7 +508,7 @@
             wikifyText,
             findPassageMountNode,
             mountRenderedChildren,
-            setByDotPath,
+            setByDotPath: canonicalSetByDotPath || ((rootObj, rawPath, value, cloneFn) => setByDotPathValue(null, rootObj, rawPath, value, cloneFn)),
             installTempHook,
             UNSAFE_WIDGET_CHARS,
         }),
