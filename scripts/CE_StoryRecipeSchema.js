@@ -260,10 +260,10 @@
             return;
         }
         if (trigger.kind === "pool-pin") {
-            if (!firstNonEmptyString([trigger.pool, trigger.poolName, trigger.poolPassage])) {
+            if (!firstNonEmptyString([trigger.pool, trigger.poolName, trigger.poolPassage, trigger.poolWidget, trigger.entryPassage])) {
                 errors.push(`${label} pool-pin trigger requires pool`);
             }
-            if (!firstNonEmptyString([trigger.poolEventId, trigger.event, trigger.target, trigger.eventId])) {
+            if (!firstNonEmptyString([trigger.pinId, trigger.poolEventId, trigger.event, trigger.target, trigger.eventId])) {
                 errors.push(`${label} pool-pin trigger requires poolEventId or event`);
             }
             return;
@@ -290,8 +290,8 @@
             errors.push(`${label} requires setup object`);
             return;
         }
-        if (setup.npcs !== undefined && !Array.isArray(setup.npcs)) {
-            errors.push(`${label} setup.npcs must be an array`);
+        if (setup.npcs !== undefined && !Array.isArray(setup.npcs) && !isPlainObject(setup.npcs)) {
+            errors.push(`${label} setup.npcs must be an array or object`);
         }
         if (setup.variables !== undefined && !isPlainObject(setup.variables)) {
             errors.push(`${label} setup.variables must be an object`);

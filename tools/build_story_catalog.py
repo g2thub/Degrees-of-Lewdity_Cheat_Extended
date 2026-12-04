@@ -480,9 +480,9 @@ def validate_v2_events(events: list[dict]) -> list[str]:
             if kind == "passage" and not any(_non_empty_str(trigger.get(k)) for k in ("passage", "target", "storyStart", "entryPassage")):
                 errors.append(f"{label} passage trigger requires passage or target")
             elif kind == "pool-pin":
-                if not any(_non_empty_str(trigger.get(k)) for k in ("pool", "poolName", "poolPassage")):
+                if not any(_non_empty_str(trigger.get(k)) for k in ("pool", "poolName", "poolPassage", "poolWidget", "entryPassage")):
                     errors.append(f"{label} pool-pin trigger requires pool")
-                if not any(_non_empty_str(trigger.get(k)) for k in ("poolEventId", "event", "target", "eventId")):
+                if not any(_non_empty_str(trigger.get(k)) for k in ("pinId", "poolEventId", "event", "target", "eventId")):
                     errors.append(f"{label} pool-pin trigger requires poolEventId or event")
             elif kind == "widget" and not any(_non_empty_str(trigger.get(k)) for k in ("widget", "target", "widgetName")):
                 errors.append(f"{label} widget trigger requires widget")
@@ -495,8 +495,8 @@ def validate_v2_events(events: list[dict]) -> list[str]:
         if not isinstance(setup, dict):
             errors.append(f"{label} requires setup object")
         else:
-            if "npcs" in setup and not isinstance(setup["npcs"], list):
-                errors.append(f"{label} setup.npcs must be an array")
+            if "npcs" in setup and not isinstance(setup["npcs"], (list, dict)):
+                errors.append(f"{label} setup.npcs must be an array or object")
             if "variables" in setup and not isinstance(setup["variables"], dict):
                 errors.append(f"{label} setup.variables must be an object")
             if "chastity" in setup and not isinstance(setup["chastity"], (bool, dict)):
