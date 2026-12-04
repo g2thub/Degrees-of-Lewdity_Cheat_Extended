@@ -1,6 +1,6 @@
 /**
  * Generated Schema v2 Launch Recipe catalog by tools/build_story_catalog.py.
- * Source SHA-256: f9ecdd2c79475b4df899f2ceaf8034c130a5a41ee0db130d16249885374de5f0
+ * Source SHA-256: 7bde633b9e3769ce2c297aa733e7fd3313a2c9f2ea4a3644e1c0428c64ded8c7
  * Do not edit event definitions in this file.
  */
 (function (root, factory) {
@@ -43756,8 +43756,8 @@
                     "calligraphy",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -43766,9 +43766,24 @@
                 },
                 "setup": {
                     "variables": {
-                        "temple_calligraphy": 1
+                        "temple_calligraphy": 1,
+                        "temple_rank": "monk",
+                        "grace": 50,
+                        "temple_scriptorium_known": 2,
+                        "handskill": 800,
+                        "oralskill": 600,
+                        "willpower": 700,
+                        "exposed": 0
                     },
-                    "location": "temple"
+                    "location": "temple",
+                    "time": {
+                        "hour": 12,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "daily": {}
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Temple Calligraphy",
@@ -43790,8 +43805,8 @@
                     "calligraphy",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -43799,7 +43814,23 @@
                     "passage": "Temple Calligraphy Intro"
                 },
                 "setup": {
-                    "location": "temple"
+                    "location": "temple",
+                    "time": {
+                        "hour": 12,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "daily": {}
+                    },
+                    "variables": {
+                        "temple_rank": "monk",
+                        "grace": 50,
+                        "temple_scriptorium_known": 2,
+                        "temple_calligraphy": 1,
+                        "handskill": 400,
+                        "exposed": 0
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Temple Calligraphy Intro",
@@ -43864,8 +43895,8 @@
                     "calligraphy",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -43874,9 +43905,23 @@
                 },
                 "setup": {
                     "variables": {
-                        "temple_calligraphy": 11
+                        "temple_calligraphy": 11,
+                        "temple_rank": "monk",
+                        "grace": 50,
+                        "temple_scriptorium_known": 2,
+                        "handskill": 1000,
+                        "oralskill": 600,
+                        "exposed": 0
                     },
-                    "location": "temple"
+                    "location": "temple",
+                    "time": {
+                        "hour": 12,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "daily": {}
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Temple Scribe",
@@ -43898,8 +43943,8 @@
                     "scriptorium",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -43908,12 +43953,77 @@
                 },
                 "setup": {
                     "variables": {
-                        "temple_scriptorium_known": 2
+                        "temple_scriptorium_known": 2,
+                        "temple_rank": "monk",
+                        "grace": 50,
+                        "temple_calligraphy": 1,
+                        "handskill": 800,
+                        "oralskill": 600,
+                        "willpower": 700,
+                        "exposed": 0
                     },
-                    "location": "temple"
+                    "location": "temple",
+                    "time": {
+                        "hour": 12,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "daily": {}
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Temple Scriptorium",
+                "sourceFile": "overworld-town/loc-temple/library.twee",
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:temple-scriptorium-lock",
+                "title": "Temple Scriptorium Lock",
+                "titleZhCN": "潜入抄经室后门撬锁",
+                "interactionForm": "storyline",
+                "groupId": "story:temple",
+                "groupTitle": "Temple & Scriptorium",
+                "groupTitleZhCN": "神殿与抄经室",
+                "tags": [
+                    "temple",
+                    "scriptorium",
+                    "0.5.13"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Temple Scriptorium Lock",
+                    "entryPassage": "Temple"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 12,
+                        "daystate": "day"
+                    },
+                    "location": "temple",
+                    "clothing": "casual",
+                    "flags": {
+                        "daily": {}
+                    },
+                    "variables": {
+                        "temple_rank": "initiate",
+                        "grace": 30,
+                        "temple_scriptorium_known": 2,
+                        "skulduggery": 700,
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0
+                    }
+                },
+                "allowCommit": true,
+                "entryPassage": "Temple",
+                "storyStart": "Temple Scriptorium Lock",
                 "sourceFile": "overworld-town/loc-temple/library.twee",
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
@@ -43932,8 +44042,8 @@
                     "scriptorium",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -43941,7 +44051,29 @@
                     "passage": "Temple Scriptorium Search"
                 },
                 "setup": {
-                    "location": "temple"
+                    "location": "temple",
+                    "time": {
+                        "hour": 12,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "npcs": {
+                        "0": {
+                            "pronouns": {
+                                "he": "he",
+                                "him": "him",
+                                "his": "his"
+                            },
+                            "description": "monk",
+                            "type": "human"
+                        }
+                    },
+                    "variables": {
+                        "temple_rank": "initiate",
+                        "grace": 30,
+                        "temple_scriptorium_known": 1,
+                        "exposed": 0
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Temple Scriptorium Search",
@@ -62595,8 +62727,8 @@
                     "pumpkin",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -62605,18 +62737,44 @@
                 },
                 "setup": {
                     "variables": {
-                        "halloween": 1
+                        "halloween": 1,
+                        "halloween_pumpkin": 1,
+                        "pumpkin_carving": 10,
+                        "pumpkin_carving_knowledge": [
+                            "library"
+                        ],
+                        "exposed": 0
                     },
-                    "location": "domus",
-                    "npcs": [
-                        "Bailey"
-                    ]
+                    "location": {
+                        "location": "domus",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    },
+                    "time": {
+                        "month": 10,
+                        "monthDay": 29,
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "items": {
+                        "foodstuff": {
+                            "pumpkin": 7
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Domus Pumpkins",
                 "sourceFile": "overworld-town/loc-street/domus.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "entryPassage": "Domus Street"
             },
             {
                 "schemaVersion": 2,
@@ -62702,8 +62860,8 @@
                     "pumpkin",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -62712,15 +62870,28 @@
                 },
                 "setup": {
                     "variables": {
-                        "halloween": 1
+                        "halloween": 1,
+                        "halloween_pumpkin": 1,
+                        "pumpkin_carving": 5,
+                        "pumpkin_carving_knowledge": [],
+                        "exposed": 0
                     },
-                    "location": "school"
+                    "location": "school",
+                    "time": {
+                        "month": 10,
+                        "monthDay": 28,
+                        "hour": 12,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "school"
                 },
                 "allowCommit": true,
                 "storyStart": "Library Pumpkin",
                 "sourceFile": "overworld-town/loc-school/library.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "entryPassage": "School Library"
             },
             {
                 "schemaVersion": 2,
@@ -62736,8 +62907,8 @@
                     "pumpkin",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -62745,13 +62916,38 @@
                     "passage": "Moor Pumpkin"
                 },
                 "setup": {
-                    "location": "moor"
+                    "location": {
+                        "location": "moor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "month": 10,
+                        "monthDay": 25,
+                        "hour": 12,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "items": {
+                        "foodstuff": {
+                            "pumpkin": 0
+                        },
+                        "plants_known": []
+                    },
+                    "variables": {
+                        "halloween": 1,
+                        "tending": 700,
+                        "tendingSuccess": 1,
+                        "exposed": 0
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Moor Pumpkin",
                 "sourceFile": "overworld-plains/loc-moor/events.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "entryPassage": "Moor"
             },
             {
                 "schemaVersion": 2,
@@ -62767,8 +62963,8 @@
                     "pumpkin",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -62777,14 +62973,132 @@
                 },
                 "setup": {
                     "variables": {
-                        "halloween": 1
+                        "halloween": 1,
+                        "halloween_pumpkin": 0,
+                        "halloween_pumpkins_bought": 0,
+                        "pumpkin_carving": 0,
+                        "pumpkin_carving_knowledge": [],
+                        "halloween_pumpkin_kylar": null,
+                        "money": 20000,
+                        "promiscuity": 60,
+                        "athletics": 700,
+                        "athleticsSuccess": 1,
+                        "skulduggery": 700,
+                        "exposed": 0
                     },
-                    "location": "park"
+                    "location": {
+                        "location": "park",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "month": 10,
+                        "monthDay": 28,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "items": {
+                        "foodstuff": {
+                            "pumpkin": 3
+                        }
+                    },
+                    "flags": {
+                        "kylar": {
+                            "fountain": 0
+                        }
+                    },
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 65,
+                            "rage": 0
+                        },
+                        "0": {
+                            "pronouns": {
+                                "he": "he",
+                                "him": "him",
+                                "his": "his"
+                            },
+                            "description": "pumpkin seller",
+                            "type": "human"
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Park Pumpkin",
                 "sourceFile": "overworld-town/loc-alley/park.twee",
                 "adapterKey": "CEStoryDirectEntry",
+                "requirements": [],
+                "entryPassage": "Park"
+            },
+            {
+                "eventId": "dol-0.5.13.8:passage:park-pumpkin-athletics",
+                "schemaVersion": 2,
+                "gameVersion": "0.5.13.8",
+                "title": "Park Pumpkin Athletics",
+                "titleZhCN": "抢走南瓜狂奔",
+                "location": "overworld-town/loc-alley/park.twee",
+                "interactionForm": "time-weather-festival",
+                "groupId": "festival:halloween",
+                "groupTitle": "Halloween",
+                "groupTitleZhCN": "万圣节与南瓜大赛",
+                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "allowCommit": true,
+                "entryPassage": "Park Pumpkin Seller",
+                "storyStart": "Park Pumpkin Athletics",
+                "sourceFile": "overworld-town/loc-alley/park.twee",
+                "setup": {
+                    "location": {
+                        "location": "park",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "month": 10,
+                        "monthDay": 28,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "items": {
+                        "foodstuff": {
+                            "pumpkin": 1
+                        }
+                    },
+                    "npcs": {
+                        "0": {
+                            "pronouns": {
+                                "he": "he",
+                                "him": "him",
+                                "his": "his"
+                            },
+                            "description": "pumpkin seller",
+                            "type": "human"
+                        }
+                    },
+                    "variables": {
+                        "halloween": 1,
+                        "halloween_pumpkin": 1,
+                        "athletics": 700,
+                        "athleticsSuccess": 1,
+                        "exposed": 0
+                    }
+                },
+                "adapterKey": "CEStoryDirectEntry",
+                "tags": [],
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Park Pumpkin Athletics",
+                    "entryPassage": "Park Pumpkin Seller",
+                    "storyStart": "Park Pumpkin Athletics",
+                    "target": "Park Pumpkin Athletics"
+                },
                 "requirements": []
             },
             {
@@ -62801,8 +63115,8 @@
                     "pumpkin",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -62813,21 +63127,48 @@
                     "time": {
                         "month": 10,
                         "monthDay": 30,
-                        "hour": 10
+                        "hour": 10,
+                        "minute": 0,
+                        "daystate": "day"
                     },
                     "variables": {
-                        "halloween": 1
+                        "halloween": 1,
+                        "halloween_pumpkin": 1,
+                        "halloween_pumpkin_competition": 0,
+                        "halloween_pumpkin_kylar": "win",
+                        "pumpkin_carving": 10,
+                        "pumpkin_carving_knowledge": [
+                            "library",
+                            "scriptorium"
+                        ],
+                        "exposed": 0
                     },
-                    "location": "park",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "location": {
+                        "location": "park",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 65,
+                            "rage": 0
+                        }
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "kylar": {
+                            "fountain": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Park Pumpkin Competition",
                 "sourceFile": "overworld-town/loc-alley/park.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "entryPassage": "Park"
             },
             {
                 "schemaVersion": 2,
@@ -62844,8 +63185,8 @@
                     "kylar",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -62856,20 +63197,199 @@
                     "time": {
                         "month": 10,
                         "monthDay": 30,
-                        "hour": 10
+                        "hour": 10,
+                        "minute": 0,
+                        "daystate": "day"
                     },
                     "variables": {
-                        "halloween": 1
+                        "halloween": 1,
+                        "halloween_pumpkin": 1,
+                        "halloween_pumpkin_kylar": "kylar",
+                        "pumpkin_carving": 10,
+                        "pumpkin_carving_knowledge": [
+                            "library"
+                        ],
+                        "exposed": 0
                     },
-                    "location": "park",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "location": {
+                        "location": "park",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 65,
+                            "rage": 0
+                        },
+                        "0": {
+                            "pronouns": {
+                                "he": "he",
+                                "him": "him",
+                                "his": "his"
+                            },
+                            "description": "judge",
+                            "type": "human"
+                        },
+                        "2": {
+                            "nam": "Kylar",
+                            "pronouns": {
+                                "he": "he",
+                                "him": "him",
+                                "his": "his"
+                            },
+                            "description": "Kylar",
+                            "type": "human"
+                        }
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "kylar": {
+                            "fountain": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Park Pumpkin Competition Kylar",
                 "sourceFile": "overworld-town/loc-alley/park.twee",
                 "adapterKey": "CEStoryDirectEntry",
+                "requirements": [],
+                "entryPassage": "Park"
+            },
+            {
+                "eventId": "dol-0.5.13.8:passage:park-pumpkin-kylar",
+                "schemaVersion": 2,
+                "gameVersion": "0.5.13.8",
+                "title": "Park Pumpkin Kylar",
+                "titleZhCN": "向凯拉尔求助南瓜",
+                "location": "overworld-town/loc-alley/park.twee",
+                "interactionForm": "time-weather-festival",
+                "groupId": "festival:halloween",
+                "groupTitle": "Halloween",
+                "groupTitleZhCN": "万圣节与南瓜大赛",
+                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "allowCommit": true,
+                "entryPassage": "Park Pumpkin",
+                "storyStart": "Park Pumpkin Kylar",
+                "sourceFile": "overworld-town/loc-alley/park.twee",
+                "setup": {
+                    "location": {
+                        "location": "park",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "month": 10,
+                        "monthDay": 28,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "items": {
+                        "foodstuff": {
+                            "pumpkin": 1
+                        }
+                    },
+                    "flags": {
+                        "kylar": {
+                            "fountain": 0
+                        }
+                    },
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 65,
+                            "rage": 0
+                        }
+                    },
+                    "variables": {
+                        "halloween": 1,
+                        "halloween_pumpkin": 1,
+                        "halloween_pumpkin_kylar": null,
+                        "exposed": 0
+                    }
+                },
+                "adapterKey": "CEStoryDirectEntry",
+                "tags": [],
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Park Pumpkin Kylar",
+                    "entryPassage": "Park Pumpkin",
+                    "storyStart": "Park Pumpkin Kylar",
+                    "target": "Park Pumpkin Kylar"
+                },
+                "requirements": []
+            },
+            {
+                "eventId": "dol-0.5.13.8:passage:park-pumpkin-oral",
+                "schemaVersion": 2,
+                "gameVersion": "0.5.13.8",
+                "title": "Park Pumpkin Oral",
+                "titleZhCN": "用口交换南瓜",
+                "location": "overworld-town/loc-alley/park.twee",
+                "interactionForm": "time-weather-festival",
+                "groupId": "festival:halloween",
+                "groupTitle": "Halloween",
+                "groupTitleZhCN": "万圣节与南瓜大赛",
+                "riskLevel": "R2",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "allowCommit": true,
+                "entryPassage": "Park Pumpkin Seller",
+                "storyStart": "Park Pumpkin Oral",
+                "sourceFile": "overworld-town/loc-alley/park.twee",
+                "setup": {
+                    "location": {
+                        "location": "park",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "month": 10,
+                        "monthDay": 28,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "items": {
+                        "foodstuff": {
+                            "pumpkin": 1
+                        }
+                    },
+                    "npcs": {
+                        "0": {
+                            "pronouns": {
+                                "he": "he",
+                                "him": "him",
+                                "his": "his"
+                            },
+                            "description": "pumpkin seller",
+                            "type": "human"
+                        }
+                    },
+                    "variables": {
+                        "halloween": 1,
+                        "halloween_pumpkin": 1,
+                        "promiscuity": 60,
+                        "sexstart": 1,
+                        "exposed": 0
+                    }
+                },
+                "adapterKey": "CEStoryDirectEntry",
+                "tags": [],
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Park Pumpkin Oral",
+                    "entryPassage": "Park Pumpkin Seller",
+                    "storyStart": "Park Pumpkin Oral",
+                    "target": "Park Pumpkin Oral"
+                },
                 "requirements": []
             },
             {
@@ -62886,8 +63406,8 @@
                     "pumpkin",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -62897,14 +63417,187 @@
                 "setup": {
                     "variables": {
                         "halloween": 1,
-                        "halloween_pumpkin": 1
+                        "halloween_pumpkin": 1,
+                        "pumpkin_carving": 5,
+                        "pumpkin_carving_knowledge": [],
+                        "exposed": 0
                     },
-                    "location": "park"
+                    "location": {
+                        "location": "park",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "month": 10,
+                        "monthDay": 29,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "items": {
+                        "foodstuff": {
+                            "pumpkin": 5
+                        }
+                    },
+                    "flags": {
+                        "kylar": {
+                            "fountain": 0
+                        }
+                    },
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 65,
+                            "rage": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Park Pumpkin Practise",
                 "sourceFile": "overworld-town/loc-alley/park.twee",
                 "adapterKey": "CEStoryDirectEntry",
+                "requirements": [],
+                "entryPassage": "Park Pumpkin"
+            },
+            {
+                "eventId": "dol-0.5.13.8:passage:park-pumpkin-seller",
+                "schemaVersion": 2,
+                "gameVersion": "0.5.13.8",
+                "title": "Park Pumpkin Seller",
+                "titleZhCN": "公园南瓜摊贩",
+                "location": "overworld-town/loc-alley/park.twee",
+                "interactionForm": "time-weather-festival",
+                "groupId": "festival:halloween",
+                "groupTitle": "Halloween",
+                "groupTitleZhCN": "万圣节与南瓜大赛",
+                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "allowCommit": true,
+                "entryPassage": "Park Pumpkin",
+                "storyStart": "Park Pumpkin Seller",
+                "sourceFile": "overworld-town/loc-alley/park.twee",
+                "setup": {
+                    "location": {
+                        "location": "park",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "month": 10,
+                        "monthDay": 28,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "items": {
+                        "foodstuff": {
+                            "pumpkin": 1
+                        }
+                    },
+                    "npcs": {
+                        "0": {
+                            "pronouns": {
+                                "he": "he",
+                                "him": "him",
+                                "his": "his"
+                            },
+                            "description": "pumpkin seller",
+                            "type": "human"
+                        }
+                    },
+                    "variables": {
+                        "halloween": 1,
+                        "halloween_pumpkin": 1,
+                        "halloween_pumpkins_bought": 0,
+                        "money": 20000,
+                        "promiscuity": 60,
+                        "athletics": 700,
+                        "athleticsSuccess": 1,
+                        "skulduggery": 700,
+                        "exposed": 0
+                    }
+                },
+                "adapterKey": "CEStoryDirectEntry",
+                "tags": [],
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Park Pumpkin Seller",
+                    "entryPassage": "Park Pumpkin",
+                    "storyStart": "Park Pumpkin Seller",
+                    "target": "Park Pumpkin Seller"
+                },
+                "requirements": []
+            },
+            {
+                "eventId": "dol-0.5.13.8:passage:park-pumpkin-skulduggery",
+                "schemaVersion": 2,
+                "gameVersion": "0.5.13.8",
+                "title": "Park Pumpkin Skulduggery",
+                "titleZhCN": "趁乱窃取南瓜",
+                "location": "overworld-town/loc-alley/park.twee",
+                "interactionForm": "time-weather-festival",
+                "groupId": "festival:halloween",
+                "groupTitle": "Halloween",
+                "groupTitleZhCN": "万圣节与南瓜大赛",
+                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "allowCommit": true,
+                "entryPassage": "Park Pumpkin Seller",
+                "storyStart": "Park Pumpkin Skulduggery",
+                "sourceFile": "overworld-town/loc-alley/park.twee",
+                "setup": {
+                    "location": {
+                        "location": "park",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "month": 10,
+                        "monthDay": 28,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "items": {
+                        "foodstuff": {
+                            "pumpkin": 1
+                        }
+                    },
+                    "npcs": {
+                        "0": {
+                            "pronouns": {
+                                "he": "he",
+                                "him": "him",
+                                "his": "his"
+                            },
+                            "description": "pumpkin seller",
+                            "type": "human"
+                        }
+                    },
+                    "variables": {
+                        "halloween": 1,
+                        "halloween_pumpkin": 1,
+                        "skulduggery": 700,
+                        "skulduggerydifficulty": 600,
+                        "skulduggerysuccess": 1,
+                        "exposed": 0
+                    }
+                },
+                "adapterKey": "CEStoryDirectEntry",
+                "tags": [],
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Park Pumpkin Skulduggery",
+                    "entryPassage": "Park Pumpkin Seller",
+                    "storyStart": "Park Pumpkin Skulduggery",
+                    "target": "Park Pumpkin Skulduggery"
+                },
                 "requirements": []
             },
             {
@@ -62954,8 +63647,8 @@
                     "pumpkin",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -62964,15 +63657,36 @@
                 },
                 "setup": {
                     "variables": {
-                        "halloween": 1
+                        "halloween": 1,
+                        "halloween_pumpkin": 1,
+                        "pumpkin_carving": 10,
+                        "pumpkin_carving_knowledge": [
+                            "scriptorium"
+                        ],
+                        "temple_rank": "monk",
+                        "grace": 50,
+                        "temple_scriptorium_known": 2,
+                        "exposed": 0
                     },
-                    "location": "temple"
+                    "location": "temple",
+                    "time": {
+                        "month": 10,
+                        "monthDay": 28,
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "daily": {}
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Temple Scriptorium Pumpkin",
                 "sourceFile": "overworld-town/loc-temple/library.twee",
                 "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
+                "requirements": [],
+                "entryPassage": "Temple Scriptorium"
             },
             {
                 "schemaVersion": 2,
@@ -67376,6 +68090,219 @@
             },
             {
                 "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:mine-bomb-work",
+                "title": "Mine Bomb Work",
+                "titleZhCN": "矿井夜间：组装炸药",
+                "interactionForm": "captivity-ending",
+                "groupId": "captivity:mines",
+                "groupTitle": "Reworked Mines",
+                "groupTitleZhCN": "重构矿井",
+                "tags": [
+                    "mines",
+                    "0.5.13"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
+                "gameVersion": "0.5.13.8",
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Mine Bomb Work",
+                    "entryPassage": "Mine Night"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 22,
+                        "daystate": "night"
+                    },
+                    "location": "mines",
+                    "clothing": "casual",
+                    "flags": {
+                        "mine": {
+                            "hope": 10,
+                            "bomb": {
+                                "parts": 3,
+                                "progress": 5
+                            },
+                            "job": {
+                                "list": [],
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
+                    },
+                    "variables": {
+                        "mine.bomb": {
+                            "parts": 3,
+                            "progress": 5
+                        },
+                        "science": 250
+                    }
+                },
+                "allowCommit": true,
+                "entryPassage": "Mine Night",
+                "storyStart": "Mine Bomb Work",
+                "sourceFile": "overworld-underground/loc-mines/night.twee",
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:mine-escape-maze",
+                "title": "Mine Escape Maze",
+                "titleZhCN": "矿洞迷宫逃脱（巡逻与辅助道具）",
+                "interactionForm": "captivity-ending",
+                "groupId": "captivity:mines",
+                "groupTitle": "Reworked Mines",
+                "groupTitleZhCN": "重构矿井",
+                "tags": [
+                    "mines",
+                    "0.5.13"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
+                "gameVersion": "0.5.13.8",
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Mine Escape Maze",
+                    "entryPassage": "Mine Escape"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 12,
+                        "daystate": "day"
+                    },
+                    "location": "mines",
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "feet": {
+                                "name": "naked",
+                                "variable": "naked",
+                                "type": [
+                                    "naked"
+                                ],
+                                "integrity": 0
+                            }
+                        }
+                    },
+                    "flags": {
+                        "mine": {
+                            "hope": 10,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {
+                                "dust": 5,
+                                "lantern": 1,
+                                "food": 5
+                            },
+                            "tunnel": {},
+                            "gemPool": []
+                        }
+                    },
+                    "variables": {
+                        "mine.setup": {
+                            "dust": 5,
+                            "lantern": 1,
+                            "food": 5
+                        },
+                        "mine.maze": null,
+                        "badEndStats": [
+                            {
+                                "source": "Mines",
+                                "trackedStart": 36000
+                            }
+                        ],
+                        "NPCList": [
+                            {
+                                "pronouns": {
+                                    "he": "he",
+                                    "him": "him",
+                                    "his": "his"
+                                },
+                                "description": "guard 1",
+                                "type": "human"
+                            },
+                            {
+                                "pronouns": {
+                                    "he": "he",
+                                    "him": "him",
+                                    "his": "his"
+                                },
+                                "description": "guard 2",
+                                "type": "human"
+                            },
+                            {
+                                "pronouns": {
+                                    "he": "he",
+                                    "him": "him",
+                                    "his": "his"
+                                },
+                                "description": "guard 3",
+                                "type": "human"
+                            },
+                            {
+                                "pronouns": {
+                                    "he": "he",
+                                    "him": "him",
+                                    "his": "his"
+                                },
+                                "description": "guard 4",
+                                "type": "human"
+                            },
+                            {
+                                "pronouns": {
+                                    "he": "he",
+                                    "him": "him",
+                                    "his": "his"
+                                },
+                                "description": "guard 5",
+                                "type": "human"
+                            },
+                            {
+                                "pronouns": {
+                                    "he": "he",
+                                    "him": "him",
+                                    "his": "his"
+                                },
+                                "description": "guard 6",
+                                "type": "human"
+                            }
+                        ]
+                    }
+                },
+                "allowCommit": true,
+                "entryPassage": "Mine Escape",
+                "storyStart": "Mine Escape Maze",
+                "sourceFile": "overworld-underground/loc-mines/escape.twee",
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:mine-job-cleaning",
                 "title": "Mine Job Cleaning",
                 "titleZhCN": "矿井劳役：清理矿区",
@@ -67387,7 +68314,7 @@
                     "mines",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -67397,9 +68324,40 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "cleaning",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "mine.job.current": "cleaning",
+                        "exposed": 0,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Mine Job Cleaning",
@@ -67420,7 +68378,7 @@
                     "mines",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -67430,9 +68388,51 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "cleaning",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "npcs": {
+                        "0": {
+                            "pronouns": {
+                                "he": "he",
+                                "him": "him",
+                                "his": "his"
+                            },
+                            "description": "guard",
+                            "type": "human"
+                        }
+                    },
+                    "variables": {
+                        "mine.job.current": "cleaning",
+                        "exposed": 0,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Mine Job Cleaning Intro",
@@ -67453,7 +68453,7 @@
                     "mines",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -67463,9 +68463,43 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "minecarts",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "mine.job.current": "minecarts",
+                        "mine.favor": {
+                            "job": {}
+                        },
+                        "exposed": 0,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Mine Job Minecarts",
@@ -67486,7 +68520,7 @@
                     "mines",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -67496,9 +68530,51 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "minecarts",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "npcs": {
+                        "0": {
+                            "pronouns": {
+                                "he": "he",
+                                "him": "him",
+                                "his": "his"
+                            },
+                            "description": "guard",
+                            "type": "human"
+                        }
+                    },
+                    "variables": {
+                        "mine.job.current": "minecarts",
+                        "exposed": 0,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Mine Job Minecarts Intro",
@@ -67519,7 +68595,7 @@
                     "mines",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -67529,9 +68605,45 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "mining",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "mine.job.current": "mining",
+                        "mine.job.mining.shackle": 8,
+                        "mine.favor": {
+                            "job": {}
+                        },
+                        "prof.pickaxe": 100,
+                        "exposed": 0,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Mine Job Mining",
@@ -67552,7 +68664,7 @@
                     "mines",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -67562,9 +68674,53 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "mining",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "npcs": {
+                        "0": {
+                            "pronouns": {
+                                "he": "he",
+                                "him": "him",
+                                "his": "his"
+                            },
+                            "description": "guard",
+                            "type": "human"
+                        }
+                    },
+                    "variables": {
+                        "mine.job.current": "mining",
+                        "mine.job.mining.shackle": 8,
+                        "prof.pickaxe": 100,
+                        "exposed": 0,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Mine Job Mining Intro",
@@ -67585,7 +68741,7 @@
                     "mines",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -67595,9 +68751,43 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 10,
+                            "bomb": {
+                                "parts": 3,
+                                "progress": 5
+                            },
+                            "job": {
+                                "list": [],
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 22,
+                        "daystate": "night"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "mine.bomb": {
+                            "parts": 3,
+                            "progress": 5
+                        },
+                        "science": 250,
+                        "exposed": 0,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Mine Night",
@@ -67618,7 +68808,7 @@
                     "mines",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -67641,10 +68831,68 @@
                                 "mining": 0,
                                 "minecarts": 0,
                                 "night": 0
-                            }
+                            },
+                            "hope": 25,
+                            "song": 1,
+                            "job": {
+                                "list": [],
+                                "mining": {
+                                    "shackle": 0
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "tunnel": {},
+                            "gemPool": []
+                        },
+                        "fame": {
+                            "good": 0
                         }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 12,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "npcs": {
+                        "0": {
+                            "pronouns": {
+                                "he": "he",
+                                "him": "him",
+                                "his": "his"
+                            },
+                            "description": "guard",
+                            "type": "human"
+                        }
+                    },
+                    "variables": {
+                        "mine.hope": 25,
+                        "mine.song": 1,
+                        "mine.bomb": {
+                            "parts": 0,
+                            "progress": 10
+                        },
+                        "mine.distraction": {
+                            "mining": 0,
+                            "minecarts": 0,
+                            "night": 0
+                        },
+                        "mine.setup": {
+                            "weapons": 1,
+                            "map": 1
+                        },
+                        "badEndStats": [
+                            {
+                                "source": "Mines",
+                                "trackedStart": 36000
+                            }
+                        ],
+                        "rentTime": 7,
+                        "exposed": 0
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Mine Revolt",
@@ -67665,7 +68913,7 @@
                     "mines",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -67677,15 +68925,60 @@
                     "flags": {
                         "mine": {
                             "bomb": {
-                                "progress": 10
+                                "progress": 10,
+                                "parts": 0
                             },
                             "setup": {
                                 "weapons": 1,
                                 "map": 1
-                            }
+                            },
+                            "hope": 25,
+                            "song": 1,
+                            "job": {
+                                "list": [],
+                                "mining": {
+                                    "shackle": 0
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {
+                                "mining": 0,
+                                "minecarts": 0,
+                                "night": 0
+                            },
+                            "tunnel": {},
+                            "gemPool": []
+                        },
+                        "fame": {
+                            "good": 0
                         }
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 14,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "mine.bomb": {
+                            "parts": 0,
+                            "progress": 10
+                        },
+                        "mine.setup": {
+                            "weapons": 1,
+                            "map": 1
+                        },
+                        "badEndStats": [
+                            {
+                                "source": "Mines",
+                                "trackedStart": 36000
+                            }
+                        ],
+                        "rentTime": 7
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Mine Revolt Bomb",
@@ -67703,7 +68996,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -67716,9 +69009,41 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 10,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 12,
+                        "daystate": "day"
+                    },
+                    "variables": {
+                        "allure": 0,
+                        "antiquemoney": 0,
+                        "stress": 0
+                    },
+                    "temporary": {
+                        "danger": 1
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -67734,7 +69059,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -67747,9 +69072,41 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 10,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 12,
+                        "daystate": "day"
+                    },
+                    "variables": {
+                        "allure": 0,
+                        "mine.tunnel": {},
+                        "stress": 0
+                    },
+                    "temporary": {
+                        "danger": 1
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -67765,7 +69122,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -67778,9 +69135,40 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 10,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 12,
+                        "daystate": "day"
+                    },
+                    "variables": {
+                        "allure": 10000,
+                        "stress": 0
+                    },
+                    "temporary": {
+                        "danger": 10000
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -67796,7 +69184,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -67809,9 +69197,50 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 10,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": [
+                                1,
+                                2,
+                                3
+                            ]
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 12,
+                        "daystate": "day"
+                    },
+                    "variables": {
+                        "allure": 0,
+                        "prof.pickaxe": 300,
+                        "mine.gemPool": [
+                            1,
+                            2,
+                            3
+                        ],
+                        "stress": 0
+                    },
+                    "temporary": {
+                        "danger": 1
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -67829,7 +69258,7 @@
                 "tags": [
                     "lurker"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -67842,9 +69271,43 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 10,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        },
+                        "settings": {
+                            "lurkersEnabled": true
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 12,
+                        "daystate": "day"
+                    },
+                    "variables": {
+                        "allure": 10000,
+                        "stress": 0
+                    },
+                    "temporary": {
+                        "danger": 10000
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -67862,7 +69325,7 @@
                 "tags": [
                     "slime"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -67875,9 +69338,44 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 10,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        },
+                        "settings": {
+                            "slimesEnabled": true
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 12,
+                        "daystate": "day"
+                    },
+                    "variables": {
+                        "allure": 10000,
+                        "hallucinations": 2,
+                        "stress": 0
+                    },
+                    "temporary": {
+                        "danger": 10000
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -67897,7 +69395,7 @@
                     "tentacle",
                     "creature"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -67910,9 +69408,44 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 10,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        },
+                        "settings": {
+                            "tentaclesEnabled": true
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 12,
+                        "daystate": "day"
+                    },
+                    "variables": {
+                        "allure": 10000,
+                        "hallucinations": 2,
+                        "stress": 0
+                    },
+                    "temporary": {
+                        "danger": 10000
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -67928,7 +69461,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -67941,9 +69474,40 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "cleaning",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "skulduggery": 350,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -67959,7 +69523,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -67972,9 +69536,40 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "cleaning",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "physique": 15000,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -67990,7 +69585,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68003,9 +69598,41 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "cleaning",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "mine.job.cleaning": {},
+                        "skulduggery": 500,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68021,7 +69648,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68034,9 +69661,39 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "cleaning",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68052,7 +69709,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68065,9 +69722,51 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "cleaning",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {
+                                    "night": "firework"
+                                }
+                            },
+                            "distraction": {
+                                "night": "inprogress"
+                            },
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "mine.favor": {
+                            "job": {
+                                "night": "firework"
+                            }
+                        },
+                        "mine.distraction": {
+                            "night": "inprogress"
+                        },
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68083,7 +69782,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68096,9 +69795,45 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "cleaning",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {
+                                    "chemical": 1
+                                }
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "mine.setup": {},
+                        "mine.job.cleaning": {
+                            "chemical": 1
+                        },
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68114,7 +69849,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68127,9 +69862,39 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "cleaning",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68145,7 +69910,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68158,9 +69923,41 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "cleaning",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "mine.setup": {},
+                        "history": 350,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68176,7 +69973,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68189,9 +69986,39 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "cleaning",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68207,7 +70034,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68220,9 +70047,40 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "minecarts",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "science": 150,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68238,7 +70096,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68251,9 +70109,45 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "minecarts",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "mine.favor": {
+                            "job": {}
+                        },
+                        "mine.distraction": {},
+                        "exposed": 0,
+                        "exhibitionism": 45,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68269,7 +70163,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68282,9 +70176,41 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "minecarts",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "athletics": 50,
+                        "physique": 15000,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68300,7 +70226,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68313,9 +70239,40 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "minecarts",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "rng": 80,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68331,7 +70288,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68344,9 +70301,39 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "minecarts",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68362,7 +70349,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68375,9 +70362,39 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "minecarts",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68393,7 +70410,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68406,9 +70423,39 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "minecarts",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68424,7 +70471,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68437,9 +70484,41 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "minecarts",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "mine.setup": {},
+                        "skulduggery": 200,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68455,7 +70534,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68468,9 +70547,41 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "mining",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "mine.job.mining.shackle": 8,
+                        "prof.pickaxe": 100,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68486,7 +70597,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68499,9 +70610,41 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "mining",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "mine.job.mining.shackle": 8,
+                        "prof.pickaxe": 100,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68517,7 +70660,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68530,9 +70673,45 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "mining",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "mine.job.mining.shackle": 8,
+                        "mine.favor": {
+                            "job": {}
+                        },
+                        "mine.distraction": {},
+                        "prof.pickaxe": 100,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68548,7 +70727,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68561,9 +70740,53 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "mining",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {
+                                    "night": "gem"
+                                }
+                            },
+                            "distraction": {
+                                "night": "inprogress"
+                            },
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "mine.job.mining.shackle": 8,
+                        "mine.favor": {
+                            "job": {
+                                "night": "gem"
+                            }
+                        },
+                        "mine.distraction": {
+                            "night": "inprogress"
+                        },
+                        "prof.pickaxe": 100,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68579,7 +70802,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68592,9 +70815,41 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "mining",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "mine.job.mining.shackle": 8,
+                        "prof.pickaxe": 100,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68610,7 +70865,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68623,9 +70878,41 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 0,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "current": "mining",
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "phase": 0,
+                        "mine.job.mining.shackle": 8,
+                        "prof.pickaxe": 100,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68641,7 +70928,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68654,9 +70941,36 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 5,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 22,
+                        "daystate": "night"
+                    },
+                    "variables": {
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68672,7 +70986,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68685,9 +70999,38 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 5,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        },
+                        "weekly": {}
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 22,
+                        "daystate": "night"
+                    },
+                    "variables": {
+                        "weekly.mine_eavesdrop": false,
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68703,7 +71046,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68716,9 +71059,36 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 5,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 22,
+                        "daystate": "night"
+                    },
+                    "variables": {
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68734,7 +71104,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68747,9 +71117,36 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 5,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 22,
+                        "daystate": "night"
+                    },
+                    "variables": {
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68765,7 +71162,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68778,9 +71175,36 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 5,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 22,
+                        "daystate": "night"
+                    },
+                    "variables": {
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -68796,7 +71220,7 @@
                 "groupTitle": "Reworked Mines",
                 "groupTitleZhCN": "重构矿井",
                 "tags": [],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -68809,9 +71233,40 @@
                 },
                 "setup": {
                     "flags": {
-                        "mine": true
+                        "mine": {
+                            "hope": 5,
+                            "bomb": {
+                                "parts": 0,
+                                "progress": 0
+                            },
+                            "job": {
+                                "list": [],
+                                "mining": {
+                                    "shackle": 8
+                                },
+                                "cleaning": {}
+                            },
+                            "favor": {
+                                "job": {}
+                            },
+                            "distraction": {},
+                            "setup": {},
+                            "tunnel": {},
+                            "gemPool": []
+                        }
                     },
-                    "location": "mines"
+                    "location": "mines",
+                    "time": {
+                        "hour": 22,
+                        "daystate": "night"
+                    },
+                    "variables": {
+                        "mine.favor": {
+                            "job": {}
+                        },
+                        "mine.distraction": {},
+                        "stress": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
