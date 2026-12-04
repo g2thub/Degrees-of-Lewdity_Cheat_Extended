@@ -1280,4 +1280,3 @@ test('Slice 3 (Runtime & Sandbox): Sydney Pure/Corrupt Temple, Avery Mansion/Off
     assert.ok(stepLog.includes('Gwylan Ritual Start'));
     assert.ok(stepLog.includes('Forest Wraith Gwylan 2'));
 });
-
