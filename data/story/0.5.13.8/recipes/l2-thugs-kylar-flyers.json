@@ -1,0 +1,1744 @@
+{
+  "schemaVersion": 2,
+  "gameVersion": "0.5.13.8",
+  "description": "Phase 2 L2 Launch Recipes for Bailey Thugs (Town of Thugs), Kylar Parents Manor investigation chain, and Niki High-Street Flyers job.",
+  "overrides": {
+    "dol-0.5.13.8:pool:eventsstreet:thugrentintro": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "addTags": ["0.5.13"],
+      "setup": {
+        "time": { "hour": 12, "dayState": "day" },
+        "location": "town",
+        "bus": "domus",
+        "outside": 1,
+        "npcs": { "Bailey": { "init": 1 } },
+        "variables": {
+          "rentTime": -2,
+          "baileyRefusedToPay": 1,
+          "exposed": 0,
+          "rentThug": null
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:eventsstreet:thugtrapcar": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "addTags": ["0.5.13"],
+      "setup": {
+        "time": { "hour": 12, "dayState": "day" },
+        "location": "town",
+        "bus": "domus",
+        "outside": 1,
+        "npcs": { "Bailey": { "init": 1 } },
+        "variables": {
+          "rentTime": -2,
+          "baileyRefusedToPay": 1,
+          "exposed": 0,
+          "rentThug": {
+            "anger": 2,
+            "angerCountdown": 0,
+            "traps": [{ "location": "domus", "endTime": 999999999 }]
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:eventsstreet:thugpersistent": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "addTags": ["0.5.13"],
+      "setup": {
+        "time": { "hour": 12, "dayState": "day" },
+        "location": "town",
+        "bus": "domus",
+        "outside": 1,
+        "npcs": { "Bailey": { "init": 1 } },
+        "variables": {
+          "rentTime": -2,
+          "baileyRefusedToPay": 1,
+          "exposed": 0,
+          "rentThug": {
+            "anger": 3,
+            "angerCountdown": 1,
+            "traps": [{ "location": "domus", "endTime": 999999999 }]
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:eventsstreet:thugwander": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "addTags": ["0.5.13"],
+      "setup": {
+        "time": { "hour": 12, "dayState": "day" },
+        "location": "town",
+        "bus": "domus",
+        "outside": 1,
+        "npcs": { "Bailey": { "init": 1 } },
+        "variables": {
+          "rentTime": -2,
+          "baileyRefusedToPay": 1,
+          "exposed": 0,
+          "rentThug": {
+            "anger": 1,
+            "angerCountdown": 0,
+            "traps": []
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:eventsstreet:thugstalk": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "addTags": ["0.5.13"],
+      "setup": {
+        "time": { "hour": 12, "dayState": "day" },
+        "location": "town",
+        "bus": "domus",
+        "outside": 1,
+        "npcs": { "Bailey": { "init": 1 } },
+        "variables": {
+          "rentTime": -2,
+          "baileyRefusedToPay": 1,
+          "exposed": 0,
+          "rentThug": {
+            "anger": 2,
+            "angerCountdown": 1,
+            "traps": []
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:eventsstreet:thugpatrol": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "addTags": ["0.5.13"],
+      "setup": {
+        "time": { "hour": 12, "dayState": "day" },
+        "location": "town",
+        "bus": "domus",
+        "outside": 1,
+        "npcs": { "Bailey": { "init": 1 } },
+        "variables": {
+          "rentTime": -2,
+          "baileyRefusedToPay": 1,
+          "exposed": 0,
+          "rentThug": {
+            "anger": 3,
+            "angerCountdown": 1,
+            "traps": []
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:eventsstreet:thughound": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "addTags": ["0.5.13"],
+      "setup": {
+        "time": { "hour": 12, "dayState": "day" },
+        "location": "town",
+        "bus": "domus",
+        "outside": 1,
+        "npcs": { "Bailey": { "init": 1 } },
+        "variables": {
+          "rentTime": -2,
+          "baileyRefusedToPay": 1,
+          "exposed": 0,
+          "rentThug": {
+            "anger": 3,
+            "angerCountdown": 1,
+            "traps": []
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:eventsstreet:thugstalkduo": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "addTags": ["0.5.13"],
+      "setup": {
+        "time": { "hour": 12, "dayState": "day" },
+        "location": "town",
+        "bus": "domus",
+        "outside": 1,
+        "npcs": { "Bailey": { "init": 1 } },
+        "variables": {
+          "rentTime": -2,
+          "baileyRefusedToPay": 1,
+          "exposed": 0,
+          "rentThug": {
+            "anger": 3,
+            "angerCountdown": 1,
+            "traps": []
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:eventsstreet:thugconfront": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "addTags": ["0.5.13"],
+      "setup": {
+        "time": { "hour": 12, "dayState": "day" },
+        "location": "town",
+        "bus": "domus",
+        "outside": 1,
+        "npcs": { "Bailey": { "init": 1 } },
+        "variables": {
+          "rentTime": -2,
+          "baileyRefusedToPay": 1,
+          "exposed": 0,
+          "rentThug": {
+            "anger": 5,
+            "angerCountdown": 0,
+            "traps": []
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:eventsstreet:thugexhibition": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "addTags": ["0.5.13"],
+      "setup": {
+        "time": { "hour": 12, "dayState": "day" },
+        "location": "town",
+        "bus": "domus",
+        "outside": 1,
+        "npcs": { "Bailey": { "init": 1 } },
+        "variables": {
+          "rentTime": -2,
+          "baileyRefusedToPay": 1,
+          "exposed": 0,
+          "rentThug": {
+            "anger": 2,
+            "angerCountdown": 0,
+            "traps": []
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:eventsstreet:thugambush": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "addTags": ["0.5.13"],
+      "setup": {
+        "time": { "hour": 12, "dayState": "day" },
+        "location": "town",
+        "bus": "domus",
+        "outside": 1,
+        "npcs": { "Bailey": { "init": 1 } },
+        "variables": {
+          "rentTime": -2,
+          "baileyRefusedToPay": 1,
+          "exposed": 0,
+          "rentThug": {
+            "anger": 3,
+            "angerCountdown": 1,
+            "traps": []
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:bus-thug-inspection-leave": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 22, "dayState": "night" },
+        "location": "bus",
+        "bus": "domus",
+        "outside": 1,
+        "npcs": {
+          "Bailey": { "init": 1 },
+          "0": { "name": "thug", "pronoun": "m", "gender": "m" },
+          "1": { "name": "thug", "pronoun": "m", "gender": "m" }
+        },
+        "variables": {
+          "rentTime": -2,
+          "baileyRefusedToPay": 1,
+          "rng": 80,
+          "rentThug": {
+            "anger": 3,
+            "angerCountdown": 1,
+            "traps": []
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:bus-thug-shakedown-leave": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "setup": {
+        "time": { "hour": 14, "dayState": "day" },
+        "location": "bus",
+        "bus": "domus",
+        "npcs": {
+          "Bailey": { "init": 1 },
+          "0": { "name": "thug", "pronoun": "m", "gender": "m" },
+          "1": { "name": "thug", "pronoun": "m", "gender": "m" }
+        },
+        "variables": {
+          "rentTime": -2,
+          "baileyRefusedToPay": 1,
+          "rng": 90,
+          "rentThug": {
+            "anger": 4,
+            "angerCountdown": 0,
+            "traps": []
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:bus-thug-extreme-2": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "setup": {
+        "time": { "hour": 22, "dayState": "night" },
+        "location": "bus",
+        "bus": "domus",
+        "npcs": {
+          "Bailey": { "init": 1 },
+          "0": { "name": "thug", "pronoun": "m", "gender": "m", "traits": ["unforgiving"] },
+          "1": { "name": "thug", "pronoun": "m", "gender": "m" },
+          "2": { "name": "thug", "pronoun": "m", "gender": "m" }
+        },
+        "variables": {
+          "rentTime": -2,
+          "baileyRefusedToPay": 1,
+          "phase": 0,
+          "rng": 95,
+          "rentThug": {
+            "anger": 5,
+            "angerCountdown": 0,
+            "traps": []
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:thug-rent": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "addTags": ["bailey-thugs", "0.5.13"],
+      "setup": {
+        "location": "home",
+        "bus": "home",
+        "npcs": {
+          "Bailey": { "init": 1 },
+          "0": { "name": "thug", "pronoun": "m", "gender": "m" },
+          "1": { "name": "thug", "pronoun": "m", "gender": "m" }
+        },
+        "variables": {
+          "rentTime": -2,
+          "baileyRefusedToPay": 1,
+          "rentMoney": 1000,
+          "phase": "willing",
+          "event": { "buffer": [{}, {}] },
+          "rentThug": {
+            "anger": 3,
+            "angerCountdown": 1,
+            "traps": []
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:temple-scriptorium-altar": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "location": "temple",
+        "npcs": {
+          "Kylar": { "init": 1, "state": "active" },
+          "0": { "name": "monk", "pronoun": "m", "gender": "m" }
+        },
+        "variables": {
+          "kylar_manor_secret": 3,
+          "kylar_sleep_abduction": 1,
+          "kylar_altar_research": ["library", "temple"],
+          "temple_scriptorium_known": 2,
+          "per_npc": {}
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:manor-garden": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "location": "kylarmanor_outside",
+        "bus": "kylarmanor",
+        "outside": 1,
+        "npcs": { "Kylar": { "init": 1, "state": "active" } },
+        "variables": {
+          "syndromekylar": 1,
+          "kylar_parents_trust": 40,
+          "kylar_manor_secret": 3,
+          "kylar_sleep_abduction": 1,
+          "kylar_altar_research": ["library", "temple"]
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:manor-hall": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "location": "kylarmanor",
+        "bus": "kylarmanor",
+        "npcs": { "Kylar": { "init": 1, "state": "active" } },
+        "variables": {
+          "syndromekylar": 1,
+          "kylar_parents_trust": 60,
+          "kylar_manor_secret": 3,
+          "kylar_sleep_abduction": 1,
+          "kylar_altar_research": ["library", "temple"]
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:manor-grounds": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "location": "kylarmanor_grounds",
+        "bus": "kylarmanor",
+        "outside": 1,
+        "npcs": { "Kylar": { "init": 1, "state": "active" } },
+        "variables": {
+          "syndromekylar": 1,
+          "kylar_parents_trust": 50
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:manor-forage": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "location": "kylarmanor_grounds",
+        "bus": "kylarmanor",
+        "outside": 1,
+        "variables": {
+          "syndromekylar": 1,
+          "kylar_parents_trust": 50
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:manor-kitchen": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "location": "kylarmanor",
+        "bus": "kylarmanor",
+        "variables": {
+          "syndromekylar": 1,
+          "kylar_parents_trust": 40
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:manor-lab": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "location": "kylarmanor",
+        "bus": "kylarmanor",
+        "variables": {
+          "syndromekylar": 1,
+          "kylar_parents_trust": 40
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:manor-parents-room": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "location": "kylarmanor",
+        "bus": "kylarmanor",
+        "npcs": { "Kylar": { "init": 1, "state": "active" } },
+        "variables": {
+          "syndromekylar": 1,
+          "kylar_manor_secret": 3,
+          "kylar_sleep_abduction": 1,
+          "kylar_altar_research": ["library", "temple", "tape"],
+          "kylar_parents_trust": 60
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:manor-kylar-room": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "setup": {
+        "time": { "hour": 20, "dayState": "dusk" },
+        "location": "kylarmanor",
+        "bus": "kylarmanor",
+        "npcs": { "Kylar": { "init": 1, "state": "active", "love": 30, "rage": 0 } },
+        "variables": {
+          "syndromekylar": 1,
+          "kylar_manor_secret": 3,
+          "kylar_sleep_abduction": 1,
+          "kylar_altar_research": ["library", "temple"],
+          "kylar_parents_trust": 100
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:manor-kylar": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 20, "dayState": "dusk" },
+        "location": "kylarmanor",
+        "bus": "kylarmanor",
+        "npcs": { "Kylar": { "init": 1, "state": "active", "love": 30, "rage": 0 } },
+        "variables": {
+          "syndromekylar": 1,
+          "kylar_parents_trust": 100
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:manor-sleep-abduction": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "setup": {
+        "time": { "hour": 23, "dayState": "night" },
+        "location": "kylarmanor",
+        "bus": "kylarmanor",
+        "npcs": { "Kylar": { "init": 1, "state": "active", "love": 30, "rage": 0 } },
+        "variables": {
+          "syndromekylar": 1,
+          "kylar_manor_secret": 3,
+          "kylar_sleep_abduction": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:manor-tape-wake": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 2, "dayState": "night" },
+        "location": "kylarmanor",
+        "bus": "kylarmanor",
+        "npcs": { "Kylar": { "init": 1, "state": "active", "love": 30, "rage": 0 } },
+        "variables": {
+          "syndromekylar": 1,
+          "kylar_manor_secret": 3,
+          "kylar_sleep_abduction": 1,
+          "kylar_altar_research": ["library", "temple", "tape"]
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:manor-tape": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 20, "dayState": "dusk" },
+        "location": "kylarmanor",
+        "bus": "kylarmanor",
+        "npcs": { "Kylar": { "init": 1, "state": "active", "love": 30, "rage": 0 } },
+        "variables": {
+          "syndromekylar": 1,
+          "kylar_manor_secret": 3,
+          "kylar_sleep_abduction": 1,
+          "kylar_altar_research": ["library", "temple", "tape"],
+          "kylar_parents_trust": 80,
+          "speech_attitude": "neutral"
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:photo": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 12, "dayState": "day" },
+        "location": "studio",
+        "bus": "studio",
+        "outside": 0,
+        "npcs": { "Briar": { "init": 1 }, "Niki": { "init": 1, "state": "active" } },
+        "variables": {
+          "photo": {},
+          "nikiSeen": ["studio"]
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:photo-high-start": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 12, "dayState": "day" },
+        "location": "studio",
+        "bus": "studio",
+        "outside": 0,
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "variables": {
+          "photo": {},
+          "nikiSeen": ["studio"]
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:eventsstreet:streetphotohighcaught": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "setup": {
+        "time": { "hour": 15, "dayState": "day" },
+        "location": "town",
+        "bus": "domus",
+        "outside": 1,
+        "variables": {
+          "exposed": 0,
+          "photo_high_caught": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-1": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 20,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 1, "shopping_centre": 0, "park": 0, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-2": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 20,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 1, "shopping_centre": 0, "park": 0, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-3": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 20,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 1, "shopping_centre": 0, "park": 0, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-4": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 20,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 1, "shopping_centre": 0, "park": 0, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-5": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 20,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 1, "shopping_centre": 0, "park": 0, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-6": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 20,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 1, "shopping_centre": 0, "park": 0, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-7": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 20,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 1, "shopping_centre": 0, "park": 0, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-8": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 20,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 1, "shopping_centre": 0, "park": 0, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-9": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 20,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 1, "shopping_centre": 0, "park": 0, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-10": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 20,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 1, "shopping_centre": 0, "park": 0, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-rain-1": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "rain",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 15,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 1, "shopping_centre": 0, "park": 0, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-snow-2": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "snow",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 10,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 1, "shopping_centre": 0, "park": 0, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-danger-1": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 14, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 30,
+          "photo_timer": 60,
+          "photo_flyers": 40,
+          "photo_interest": 8,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 2, "shopping_centre": 0, "park": 0, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-danger-2": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 14, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 35,
+          "photo_timer": 60,
+          "photo_flyers": 50,
+          "photo_interest": 10,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 4, "shopping_centre": 0, "park": 0, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-danger-3": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "setup": {
+        "time": { "hour": 14, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 45,
+          "photo_timer": 60,
+          "photo_flyers": 70,
+          "photo_interest": 12,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 6, "shopping_centre": 0, "park": 0, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-danger-4": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "setup": {
+        "time": { "hour": 14, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 55,
+          "photo_timer": 60,
+          "photo_flyers": 90,
+          "photo_interest": 15,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 8, "shopping_centre": 0, "park": 0, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-danger-5": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "setup": {
+        "time": { "hour": 14, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 65,
+          "photo_timer": 60,
+          "photo_flyers": 110,
+          "photo_interest": 20,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 12, "shopping_centre": 0, "park": 0, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-forest": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 20,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 1,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 0, "shopping_centre": 0, "park": 0, "forest": 1 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-park": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 20,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 2,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 0, "shopping_centre": 0, "park": 1, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-shopping-centre": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 20,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 3,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 0, "shopping_centre": 1, "park": 0, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-shop": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 20,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 1, "shopping_centre": 0, "park": 0, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-bus-stop": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 20,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 5,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 1, "shop": 0, "shopping_centre": 0, "park": 0, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-statue": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 20,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 6,
+          "photo_attention": { "sea": 0, "statue": 1, "bus_stop": 0, "shop": 0, "shopping_centre": 0, "park": 0, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-sea": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 20,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 7,
+          "photo_attention": { "sea": 1, "statue": 0, "bus_stop": 0, "shop": 0, "shopping_centre": 0, "park": 0, "forest": 0 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-model-1": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 20,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 1, "shopping_centre": 0, "park": 0, "forest": 0 },
+          "fame": { "model": 200 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-model-2": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 20,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 1, "shopping_centre": 0, "park": 0, "forest": 0 },
+          "fame": { "model": 400 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-model-3": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 20,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 1, "shopping_centre": 0, "park": 0, "forest": 0 },
+          "fame": { "model": 600 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-model-4": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 20,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 1, "shopping_centre": 0, "park": 0, "forest": 0 },
+          "fame": { "model": 800 }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:photo-high-events:photo-high-model-5": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "setup": {
+        "time": { "hour": 13, "dayState": "day" },
+        "location": "town",
+        "bus": "high",
+        "outside": 1,
+        "weather": "clear",
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "over_upper": { "name": "kaiju costume", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_lower": { "name": "kaiju bottoms", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 },
+            "over_head": { "name": "kaiju hood", "variable": "kaiju", "set": "kaiju", "type": ["costume", "rainproof"], "integrity": 500, "integrity_max": 500, "exposed": 0 }
+          }
+        },
+        "variables": {
+          "stress": 0,
+          "stressmax": 10000,
+          "photo": { "job": "kaiju" },
+          "photo_heat": 20,
+          "photo_timer": 60,
+          "photo_flyers": 20,
+          "photo_interest": 5,
+          "photo_location": 4,
+          "photo_attention": { "sea": 0, "statue": 0, "bus_stop": 0, "shop": 1, "shopping_centre": 0, "park": 0, "forest": 0 },
+          "fame": { "model": 1000 }
+        }
+      }
+    }
+  },
+  "events": [
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:passage:bus-seat",
+      "title": "Bus Thugs Interception",
+      "titleZhCN": "公交 Bailey 打手盘查拦截入口",
+      "interactionForm": "random-encounter",
+      "groupId": "encounter:street-thugs",
+      "groupTitle": "Bailey's Thugs",
+      "groupTitleZhCN": "Bailey 打手追捕",
+      "tags": ["bailey-thugs", "bailey", "bus", "0.5.13"],
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "gameVersion": "0.5.13.8",
+      "sourceFile": "overworld-town/loc-bus/main.twee",
+      "trigger": {
+        "kind": "passage",
+        "passage": "Bus seat"
+      },
+      "setup": {
+        "time": { "hour": 22, "dayState": "night" },
+        "location": "bus",
+        "bus": "high",
+        "outside": 0,
+        "npcs": { "Bailey": { "init": 1 } },
+        "variables": {
+          "rentTime": -2,
+          "baileyRefusedToPay": 1,
+          "rng": 95,
+          "stress": 0,
+          "stressmax": 10000,
+          "rentThug": {
+            "anger": 5,
+            "angerCountdown": 0,
+            "traps": []
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:passage:thug-confrontation-fight-finish",
+      "title": "Thug Confrontation Fight Finish (Thugged It Out)",
+      "titleZhCN": "Bailey 打手满怒围堵羞辱胜利结算",
+      "interactionForm": "random-encounter",
+      "groupId": "encounter:street-thugs",
+      "groupTitle": "Bailey's Thugs",
+      "groupTitleZhCN": "Bailey 打手追捕",
+      "tags": ["bailey-thugs", "bailey", "0.5.13"],
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "gameVersion": "0.5.13.8",
+      "sourceFile": "overworld-town/loc-street/events.twee",
+      "trigger": {
+        "kind": "passage",
+        "passage": "Thug Confrontation Fight Finish"
+      },
+      "setup": {
+        "time": { "hour": 14, "dayState": "day" },
+        "location": "town",
+        "bus": "domus",
+        "outside": 1,
+        "npcs": {
+          "Bailey": { "init": 1 },
+          "0": { "name": "thug", "pronoun": "m", "gender": "m", "traits": ["unforgiving"] },
+          "1": { "name": "thug", "pronoun": "m", "gender": "m" },
+          "2": { "name": "thug", "pronoun": "m", "gender": "m" },
+          "3": { "name": "thug", "pronoun": "m", "gender": "m" }
+        },
+        "variables": {
+          "rentTime": -2,
+          "baileyRefusedToPay": 1,
+          "enemyarousal": 100,
+          "enemyarousalmax": 100,
+          "enemyhealth": 0,
+          "rentThug": {
+            "anger": 5,
+            "angerCountdown": 0,
+            "traps": []
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:passage:school-library-altar",
+      "title": "School Library: Kylar Altar Research",
+      "titleZhCN": "学校图书馆：Kylar 祭坛线索调查",
+      "interactionForm": "storyline",
+      "groupId": "story:kylar-manor",
+      "groupTitle": "Kylar Parents Manor",
+      "groupTitleZhCN": "Kylar 父母庄园线",
+      "tags": ["kylar", "manor", "school", "0.5.13"],
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "sourceFile": "overworld-town/loc-school/library.twee",
+      "trigger": {
+        "kind": "passage",
+        "passage": "School Library"
+      },
+      "setup": {
+        "time": { "weekDay": 2, "hour": 8, "dayState": "dawn" },
+        "location": "school",
+        "bus": "schoollibrary",
+        "outside": 0,
+        "npcs": {
+          "Kylar": { "init": 1, "state": "active" },
+          "Sydney": { "init": 1 }
+        },
+        "variables": {
+          "schoolstate": "early",
+          "exposed": 0,
+          "kylar_manor_secret": 3,
+          "kylar_sleep_abduction": 1,
+          "kylar_altar_research": [],
+          "kylar_altar_library": 90,
+          "sydneySeen": ["library"]
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:passage:manor-kylar-secret",
+      "title": "Manor Kylar Secret (Monstrance Discovery)",
+      "titleZhCN": "Kylar 庄园密室圣体匣发现",
+      "interactionForm": "storyline",
+      "groupId": "story:kylar-manor",
+      "groupTitle": "Kylar Parents Manor",
+      "groupTitleZhCN": "Kylar 父母庄园线",
+      "tags": ["kylar", "manor", "0.5.13"],
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "sourceFile": "overworld-town/special-kylar/manor.twee",
+      "trigger": {
+        "kind": "passage",
+        "passage": "Manor Kylar Secret"
+      },
+      "setup": {
+        "time": { "hour": 20, "dayState": "dusk" },
+        "location": "kylarmanor",
+        "bus": "kylarmanor",
+        "npcs": { "Kylar": { "init": 1, "state": "active" } },
+        "variables": {
+          "syndromekylar": 1,
+          "kylar_manor_secret": 1,
+          "kylar_parents_trust": 100
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:passage:photo-ask",
+      "title": "Photo Ask (High Street Flyers Job)",
+      "titleZhCN": "向 Niki 询问高街传单打工前置",
+      "interactionForm": "occupation-activity",
+      "groupId": "occupation:photography",
+      "groupTitle": "Photography & Flyers",
+      "groupTitleZhCN": "摄影棚与高街传单",
+      "tags": ["photography", "niki", "flyers", "0.5.13"],
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "sourceFile": "overworld-town/loc-photography/main.twee",
+      "trigger": {
+        "kind": "passage",
+        "passage": "Photo Ask"
+      },
+      "setup": {
+        "time": { "hour": 12, "dayState": "day" },
+        "location": "studio",
+        "bus": "studio",
+        "outside": 0,
+        "npcs": { "Niki": { "init": 1, "state": "active" } },
+        "variables": {
+          "photo": {},
+          "nikiSeen": ["studio"]
+        }
+      },
+      "allowCommit": true
+    }
+  ]
+}
