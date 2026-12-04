@@ -39,6 +39,7 @@
     "scripts/CE_locationLabelsZhCN.js",
     "scripts/CE_fullMapTeleport.js",
     "scripts/CE_StoryVersionPolicy.js",
+    "scripts/CE_StoryRecipeSchema.js",
     "scripts/CE_StoryCatalog.js",
     "scripts/CE_StoryTimeAdapter.js",
     "scripts/CE_StoryClothingAdapter.js",
