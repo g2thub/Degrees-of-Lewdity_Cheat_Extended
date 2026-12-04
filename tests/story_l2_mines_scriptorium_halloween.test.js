@@ -1754,6 +1754,3 @@ test('Slice 4: All Mine sub-pools, Park Pumpkin Kylar, fail-closed guards, and c
   assert.equal(noPassageHost.host.State.passage, 'Bedroom');
   assert.deepEqual(noPassageHost.host.V, baseNoPassage);
 });
-
-
-
