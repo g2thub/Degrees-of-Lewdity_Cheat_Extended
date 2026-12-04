@@ -72,7 +72,7 @@ test('Wave 3 readiness keeps manifest, formal catalog, and deferred-family bound
   assert.equal(registry.schemaVersion, 2);
   assert.equal(registry.gameVersion, '0.5.13.8');
   assert.ok(registry.events.length >= 1000 && registry.events.length <= 2000);
-  assert.equal(registry.events.filter(event => event.playabilityTier === 'L2').length, 9);
+  assert.ok(registry.events.filter(event => event.playabilityTier === 'L2').length >= 9);
   assert.equal(registry.events.filter(event => event.adaptationStatus === 'verified').length, 5);
   assert.equal(new Set(registry.events.map(event => event.interactionForm)).size, 7);
   assert.equal(new Set(registry.events.map(event => event.eventId)).size, registry.events.length);

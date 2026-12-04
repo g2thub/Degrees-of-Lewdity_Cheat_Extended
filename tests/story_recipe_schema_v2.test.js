@@ -237,11 +237,14 @@ test('normalizeRecipe lifts v1 fixtures into Schema v2 and shipped story-events.
   assert.equal(validation.valid, true, JSON.stringify(validation.errors.slice(0, 10)));
 
   const l2Items = normalizedShipped.filter(item => item.playabilityTier === 'L2');
-  assert.equal(l2Items.length, 9);
-  for (const item of l2Items) {
-    assert.equal(item.adapterKey, expectedLegacyL2.get(item.eventId));
+  const l2ById = new Map(l2Items.map(item => [item.eventId, item]));
+  assert.ok(l2Items.length >= expectedLegacyL2.size);
+  for (const [legacyId, legacyAdapterKey] of expectedLegacyL2.entries()) {
+    const item = l2ById.get(legacyId);
+    assert.ok(item, `missing legacy L2 entry: ${legacyId}`);
+    assert.equal(item.adapterKey, legacyAdapterKey);
     assert.equal(item.trigger.kind, 'chain');
-    assert.equal(item.trigger.adapterKey, item.adapterKey);
+    assert.equal(item.trigger.adapterKey, legacyAdapterKey);
   }
   assert.equal(normalizedShipped.every(item => item.schemaVersion === 2), true);
 

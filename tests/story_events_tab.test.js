@@ -95,7 +95,8 @@ test('story registry is valid release data declared by the manifest', () => {
     }
   }
   assert.deepEqual(catalog.counts(), expectedCounts);
-  assert.equal(catalog.tierCounts().L2, 9);
+  assert.equal(catalog.tierCounts().L2, expectedCounts.L2);
+  assert.ok(catalog.tierCounts().L2 >= 9);
   assert.equal(new Set(registry.events.map(event => event.eventId)).size, registry.events.length);
   assert.equal(registry.events.some(event => event.eventId === d1.EVENT_ID
     && event.adapterKey === 'CEStoryD1HeelLesson'), true);

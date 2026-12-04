@@ -105,7 +105,7 @@ function browser() {
       },
     }),
   };
-  for (const event of tab.EVENT_DEFINITIONS.filter(item => item.playabilityTier === 'L2' && item.adapterKey !== 'CEStoryMineAdapter')) {
+  for (const event of tab.EVENT_DEFINITIONS.filter(item => item.playabilityTier === 'L2' && item.trigger?.kind === 'chain' && item.adapterKey && item.adapterKey !== 'CEStoryMineAdapter' && item.adapterKey !== 'CEStoryDirectEntry')) {
     root.setup[event.adapterKey] = {
       inspect: () => ({ ok: true, diagnostics: [], writes: [] }),
       launch: () => {
