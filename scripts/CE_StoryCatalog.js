@@ -1,6 +1,6 @@
 /**
  * Generated Schema v2 Launch Recipe catalog by tools/build_story_catalog.py.
- * Source SHA-256: 46667c1354f6492a1d3ff8d0fd06df80ebebd921bed56592513473e97bb98c6f
+ * Source SHA-256: f9ecdd2c79475b4df899f2ceaf8034c130a5a41ee0db130d16249885374de5f0
  * Do not edit event definitions in this file.
  */
 (function (root, factory) {
@@ -1115,15 +1115,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:avery-card",
                 "title": "Avery Card",
-                "titleZhCN": "Avery Card",
+                "titleZhCN": "艾弗里 × 兰德里：典藏卡牌递交挽回",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
                 "tags": [
-                    "avery"
+                    "avery",
+                    "l2-town-li",
+                    "crossover",
+                    "pub"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -1134,9 +1137,26 @@
                 },
                 "setup": {
                     "location": "town",
-                    "npcs": [
-                        "Avery"
-                    ]
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "dismissed",
+                            "love": 15,
+                            "rage": 40
+                        },
+                        "Landry": {
+                            "init": 1
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 19,
+                        "minute": 0,
+                        "daystate": "dusk"
+                    },
+                    "flags": {
+                        "avery_card_gift": 1
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Domus Street",
@@ -1152,15 +1172,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:avery-date",
                 "title": "Avery Date",
-                "titleZhCN": "Avery Date",
+                "titleZhCN": "艾弗里：上流晚宴约会出发",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
                 "tags": [
-                    "avery"
+                    "avery",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -1171,9 +1193,55 @@
                 },
                 "setup": {
                     "location": "town",
-                    "npcs": [
-                        "Avery"
-                    ]
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 40,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 20,
+                        "minute": 0,
+                        "daystate": "dusk"
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "upper": {
+                                "name": "tuxedo jacket",
+                                "variable": "tuxedojacket",
+                                "type": [
+                                    "formal",
+                                    "normal"
+                                ],
+                                "integrity": 200,
+                                "exposed": 0
+                            },
+                            "lower": {
+                                "name": "tuxedo trousers",
+                                "variable": "tuxedotrousers",
+                                "type": [
+                                    "formal",
+                                    "normal"
+                                ],
+                                "integrity": 200,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "flags": {
+                        "averydate": 1,
+                        "dateCount": {
+                            "Total": 1,
+                            "Avery": 1
+                        },
+                        "averySeen": [
+                            "meetStreet"
+                        ]
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Domus Street",
@@ -1189,15 +1257,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:avery-dismissal-bar",
                 "title": "Avery Dismissal Bar",
-                "titleZhCN": "Avery Dismissal Bar",
+                "titleZhCN": "艾弗里 × 兰德里：酒馆吧台冷战对峙",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
                 "tags": [
-                    "avery"
+                    "avery",
+                    "l2-town-li",
+                    "crossover",
+                    "pub"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -1207,7 +1278,24 @@
                     "entryPassage": "Pub"
                 },
                 "setup": {
-                    "location": "town"
+                    "location": "pub",
+                    "time": {
+                        "weekDay": 6,
+                        "hour": 21,
+                        "minute": 0,
+                        "daystate": "night"
+                    },
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "dismissed",
+                            "love": 10,
+                            "rage": 60
+                        },
+                        "Landry": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Pub",
@@ -1223,15 +1311,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:avery-dismissal-intro",
                 "title": "Avery Dismissal Intro",
-                "titleZhCN": "Avery Dismissal Intro",
+                "titleZhCN": "艾弗里：决裂退场与酒馆冲突开端",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
                 "tags": [
-                    "avery"
+                    "avery",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -1240,7 +1330,21 @@
                     "passage": "Avery Dismissal Intro"
                 },
                 "setup": {
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 20,
+                        "minute": 0,
+                        "daystate": "dusk"
+                    },
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "dismissed",
+                            "love": 10,
+                            "rage": 70
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Avery Dismissal Intro",
@@ -1252,15 +1356,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:avery-helicopter",
                 "title": "Avery Helicopter",
-                "titleZhCN": "Avery Helicopter",
+                "titleZhCN": "艾弗里：私人直升机兜风护送",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
                 "tags": [
-                    "avery"
+                    "avery",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -1271,9 +1377,30 @@
                 },
                 "setup": {
                     "location": "town",
-                    "npcs": [
-                        "Avery"
-                    ]
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 80,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "weekDay": 3,
+                        "hour": 15,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "averySeen": [
+                            "meetStreet",
+                            "office"
+                        ],
+                        "avery_fate": "ascended",
+                        "avery_helicopter": {
+                            "destination": "office"
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Oxford Street",
@@ -1289,15 +1416,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:avery-office-assistant",
                 "title": "Avery Office Assistant",
-                "titleZhCN": "Avery Office Assistant",
+                "titleZhCN": "艾弗里：高街写字楼助理接洽",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
                 "tags": [
-                    "avery"
+                    "avery",
+                    "l2-town-li",
+                    "office"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -1307,10 +1436,29 @@
                     "entryPassage": "Office Agency"
                 },
                 "setup": {
-                    "location": "town",
-                    "npcs": [
-                        "Avery"
-                    ]
+                    "location": "office",
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 50,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 10,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "averySeen": [
+                            "meetStreet",
+                            "office"
+                        ],
+                        "daily.averyOfficeBan": 0
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Office Agency",
@@ -1326,15 +1474,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:avery-office-meeting",
                 "title": "Avery Office Meeting",
-                "titleZhCN": "Avery Office Meeting",
+                "titleZhCN": "艾弗里：顶楼办公室御夫石密钥面谈",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
                 "tags": [
-                    "avery"
+                    "avery",
+                    "l2-town-li",
+                    "office",
+                    "artefact"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -1344,10 +1495,31 @@
                     "entryPassage": "Office Agency Manager"
                 },
                 "setup": {
-                    "location": "town",
-                    "npcs": [
-                        "Avery"
-                    ]
+                    "location": "office",
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 55,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 10,
+                        "minute": 30,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "averySeen": [
+                            "meetStreet",
+                            "office",
+                            "officeAssistant"
+                        ],
+                        "phase": 1,
+                        "auriga_artefact": "Avery"
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Office Agency Manager",
@@ -1458,15 +1630,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:mansion-intro",
                 "title": "Mansion Intro",
-                "titleZhCN": "Mansion Intro",
+                "titleZhCN": "艾弗里：迁入多瑙河街庄园宅邸",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
                 "tags": [
-                    "avery"
+                    "avery",
+                    "l2-town-li",
+                    "mansion"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -1476,9 +1650,41 @@
                 },
                 "setup": {
                     "location": "avery_mansion",
-                    "npcs": [
-                        "Avery"
-                    ]
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 70,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 18,
+                        "minute": 0,
+                        "daystate": "dusk"
+                    },
+                    "flags": {
+                        "avery_mansion": {
+                            "rage": {
+                                "assess": 0,
+                                "work": false,
+                                "dinner_done": false
+                            },
+                            "days_absent": 0,
+                            "schedule": "work",
+                            "study_secret": 1,
+                            "vault_known": 1,
+                            "chase": {
+                                "active": false
+                            },
+                            "fox": {
+                                "known": true,
+                                "progress": 0
+                            },
+                            "guest": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Mansion Intro",
@@ -1490,15 +1696,19 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:mansion-intro-orphanage-avery",
                 "title": "Mansion Intro Orphanage Avery",
-                "titleZhCN": "Mansion Intro Orphanage Avery",
+                "titleZhCN": "艾弗里 × 贝利：孤儿院代偿赎身搬入庄园",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
                 "tags": [
-                    "avery"
+                    "avery",
+                    "l2-town-li",
+                    "crossover",
+                    "mansion",
+                    "bailey"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -1508,7 +1718,27 @@
                     "entryPassage": "Mansion Intro Orphanage 3"
                 },
                 "setup": {
-                    "location": "town"
+                    "location": "home",
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 75,
+                            "rage": 0
+                        },
+                        "Bailey": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "rentmoney": 5000
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Mansion Intro Orphanage 3",
@@ -1524,15 +1754,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:mansion-return-bed-work",
                 "title": "Mansion Return Bed Work",
-                "titleZhCN": "Mansion Return Bed Work",
+                "titleZhCN": "艾弗里：庄园家务考评与同宿归返",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
                 "tags": [
-                    "avery"
+                    "avery",
+                    "l2-town-li",
+                    "mansion"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -1541,7 +1773,41 @@
                     "passage": "Mansion Return Bed Work"
                 },
                 "setup": {
-                    "location": "town"
+                    "location": "avery_mansion",
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 19,
+                        "minute": 0,
+                        "daystate": "dusk"
+                    },
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 75,
+                            "rage": 0
+                        }
+                    },
+                    "flags": {
+                        "avery_mansion": {
+                            "rage": {
+                                "assess": 0,
+                                "work": false,
+                                "dinner_done": false
+                            },
+                            "days_absent": 0,
+                            "schedule": "work",
+                            "study_secret": 1,
+                            "vault_known": 1,
+                            "chase": {
+                                "active": false
+                            },
+                            "fox": {
+                                "known": true,
+                                "progress": 0
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Mansion Return Bed Work",
@@ -1553,15 +1819,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:skyscraper-foundation-avery",
                 "title": "Skyscraper Foundation Avery",
-                "titleZhCN": "Skyscraper Foundation Avery",
+                "titleZhCN": "艾弗里：摩天大楼地基核心决战",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
                 "tags": [
-                    "avery"
+                    "avery",
+                    "l2-town-li",
+                    "artefact"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -1571,7 +1839,24 @@
                     "entryPassage": "Skyscraper Foundation Yes"
                 },
                 "setup": {
-                    "location": "town"
+                    "location": "office",
+                    "time": {
+                        "weekDay": 3,
+                        "hour": 15,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 80,
+                            "rage": 0
+                        }
+                    },
+                    "flags": {
+                        "auriga_artefact": "Avery"
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Skyscraper Foundation Yes",
@@ -1674,13 +1959,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:avery-office-work:avery-office-lunch-break",
                 "title": "Avery Office Work: Avery Office Lunch Break",
-                "titleZhCN": "Avery：Avery Office Lunch Break",
+                "titleZhCN": "艾弗里：办公室午间跑腿（池内点播）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
-                "tags": [],
-                "playabilityTier": "L1",
+                "tags": [
+                    "l2-town-li",
+                    "office",
+                    "pool-pin"
+                ],
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -1691,10 +1980,29 @@
                     "poolEventId": "avery_office_lunch_break"
                 },
                 "setup": {
-                    "location": "town",
-                    "npcs": [
-                        "Avery"
-                    ]
+                    "location": "office",
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 55,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 12,
+                        "minute": 30,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "daily.averyOfficeLunch": false,
+                        "weekly.averyAssistant": {
+                            "work": 0,
+                            "approval": 0
+                        },
+                        "endear": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -3554,7 +3862,7 @@
                     "great-hawk",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -3563,10 +3871,38 @@
                     "passage": "Fishing Moor Hawk Hunt"
                 },
                 "setup": {
-                    "location": "moor",
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
                     "npcs": [
                         "Great Hawk"
-                    ]
+                    ],
+                    "time": {
+                        "hour": 12
+                    },
+                    "items": {
+                        "fishingRod": true
+                    },
+                    "flags": {
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 10
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Fishing Moor Hawk Hunt",
@@ -5616,6 +5952,71 @@
             },
             {
                 "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:crossover:gwylan-forest-wraith-rescue",
+                "title": "Forest Wraith Gwylan",
+                "titleZhCN": "格温兰 × 苍白怨灵：森林受附身危机营救联动",
+                "interactionForm": "named-npc",
+                "groupId": "npc:gwylan",
+                "groupTitle": "Gwylan",
+                "groupTitleZhCN": "Gwylan",
+                "tags": [
+                    "gwylan",
+                    "ivory-wraith",
+                    "forest",
+                    "crossover",
+                    "rescue",
+                    "l2-town-li"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R3",
+                "gameVersion": "0.5.13.8",
+                "entryPassage": "Forest",
+                "storyStart": "Forest Wraith Gwylan",
+                "adapterKey": "CEStoryDirectEntry",
+                "allowCommit": false,
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Forest Wraith Gwylan",
+                    "entryPassage": "Forest"
+                },
+                "setup": {
+                    "location": "forest",
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 21,
+                        "minute": 0,
+                        "daystate": "night"
+                    },
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 65,
+                            "dom": 50
+                        },
+                        "Ivory Wraith": {
+                            "init": 1
+                        }
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "gwylanSeen": [
+                            "met",
+                            "romance"
+                        ],
+                        "gwylan": {
+                            "timer": {
+                                "bloodVisit": 1
+                            }
+                        }
+                    }
+                },
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:forest-christmas-robin",
                 "title": "Forest Christmas Robin",
                 "titleZhCN": "Forest Christmas Robin",
@@ -5652,15 +6053,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:forest-shop",
                 "title": "Forest Shop",
-                "titleZhCN": "Forest Shop",
+                "titleZhCN": "格温兰：森林杂货铺柜台选购",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
-                    "gwylan"
+                    "gwylan",
+                    "l2-town-li",
+                    "forest"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -5670,7 +6073,31 @@
                     "entryPassage": "Forest Shop Entrance"
                 },
                 "setup": {
-                    "location": "forest_shop"
+                    "location": "forest_shop",
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 12,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 50,
+                            "dom": 40
+                        }
+                    },
+                    "flags": {
+                        "forest_shop_intro": 1,
+                        "gwylanSeen": [
+                            "met"
+                        ],
+                        "tryOn": {
+                            "autoReset": true
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Forest Shop Entrance",
@@ -5686,15 +6113,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:forest-shop-entrance",
                 "title": "Forest Shop Entrance",
-                "titleZhCN": "Forest Shop Entrance",
+                "titleZhCN": "格温兰：森林杂货铺入口剧情分派",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
-                    "gwylan"
+                    "gwylan",
+                    "l2-town-li",
+                    "forest"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -5705,10 +6134,26 @@
                 },
                 "setup": {
                     "location": "forest_shop",
-                    "npcs": [
-                        "Gwylan",
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 55
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 12,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "forest_shop_intro": 1,
+                        "enteringForestShop": 1,
+                        "robin_in_forest_shop": 0,
+                        "daily.gwylan": {}
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Forest",
@@ -5724,15 +6169,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:forest-shop-hunt-intro",
                 "title": "Forest Shop Hunt Intro",
-                "titleZhCN": "Forest Shop Hunt Intro",
+                "titleZhCN": "格温兰 × 伊甸：森林店铺人偶寻钥试炼",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
-                    "gwylan"
+                    "gwylan",
+                    "l2-town-li",
+                    "crossover",
+                    "forest"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -5743,10 +6191,26 @@
                 },
                 "setup": {
                     "location": "forest_shop",
-                    "npcs": [
-                        "Eden",
-                        "Gwylan"
-                    ]
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 55
+                        },
+                        "Eden": {
+                            "init": 1
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 12,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "phase": "garden"
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Forest Gwylan Eden Shop",
@@ -5762,15 +6226,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:forest-shop-intro",
                 "title": "Forest Shop Intro",
-                "titleZhCN": "Forest Shop Intro",
+                "titleZhCN": "格温兰：森林杂货铺初遇入店",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
-                    "gwylan"
+                    "gwylan",
+                    "l2-town-li",
+                    "forest"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -5781,9 +6247,44 @@
                 },
                 "setup": {
                     "location": "forest_shop",
-                    "npcs": [
-                        "Gwylan"
-                    ]
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 25,
+                            "dom": 30
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 12,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "gwylan": {
+                            "progress": 1,
+                            "stage": 1,
+                            "sea": 0,
+                            "wary": 0,
+                            "robin": 0,
+                            "purged": 0,
+                            "timer": {
+                                "lastSeen": 36000
+                            },
+                            "request": {},
+                            "requestLast": {},
+                            "requestCount": 0,
+                            "requestDone": false
+                        },
+                        "gwylanSeen": [
+                            "met"
+                        ],
+                        "daily.gwylan": {
+                            "firstMet": true
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Forest Shop Entrance",
@@ -5947,16 +6448,19 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:gwylan-dog-bed-request",
                 "title": "Gwylan Dog Bed Request",
-                "titleZhCN": "Gwylan Dog Bed Request",
+                "titleZhCN": "格温兰：森林店铺专属宠物软床留宿",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
                     "gwylan",
-                    "stray-dog"
+                    "stray-dog",
+                    "l2-town-li",
+                    "romance",
+                    "forest"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -5966,9 +6470,26 @@
                 },
                 "setup": {
                     "location": "forest_shop",
-                    "npcs": [
-                        "Gwylan"
-                    ]
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 70,
+                            "dom": 55
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 21,
+                        "minute": 0,
+                        "daystate": "night"
+                    },
+                    "flags": {
+                        "gwylanSeen": [
+                            "met"
+                        ]
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Gwylan Dog Bed Request",
@@ -5980,15 +6501,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:gwylan-gifts",
                 "title": "Gwylan Gifts",
-                "titleZhCN": "Gwylan Gifts",
+                "titleZhCN": "格温兰：赠送梅子布丁美食礼物",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
-                    "gwylan"
+                    "gwylan",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -5999,9 +6522,25 @@
                 },
                 "setup": {
                     "location": "forest_shop",
-                    "npcs": [
-                        "Gwylan"
-                    ]
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 60,
+                            "dom": 45
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 13,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "gift": "plum_pudding",
+                        "phase": 1
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Gwylan Gifts List",
@@ -6017,15 +6556,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:gwylan-hypnosis-start",
                 "title": "Gwylan Hypnosis Start",
-                "titleZhCN": "Gwylan Hypnosis Start",
+                "titleZhCN": "格温兰：森林安神与催眠辅导",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
-                    "gwylan"
+                    "gwylan",
+                    "l2-town-li",
+                    "forest"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -6035,9 +6576,32 @@
                 },
                 "setup": {
                     "location": "forest_shop",
-                    "npcs": [
-                        "Gwylan"
-                    ]
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 70,
+                            "dom": 60
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "gwylanSeen": [
+                            "met",
+                            "hypnosis"
+                        ],
+                        "gwylan": {
+                            "requestLast": {}
+                        },
+                        "settings.hypnosisEnabled": true,
+                        "phase": "peace"
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Gwylan Hypnosis Start",
@@ -6049,15 +6613,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:gwylan-ocean-breeze",
                 "title": "Gwylan Ocean Breeze",
-                "titleZhCN": "Gwylan Ocean Breeze",
+                "titleZhCN": "格温兰 × 罗宾：海风咖啡厅阳台聚餐联动",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
-                    "gwylan"
+                    "gwylan",
+                    "l2-town-li",
+                    "crossover",
+                    "cafe"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -6067,11 +6634,32 @@
                     "entryPassage": "Ocean Breeze"
                 },
                 "setup": {
-                    "location": "forest_shop",
-                    "npcs": [
-                        "Gwylan",
-                        "Robin"
-                    ]
+                    "location": "cafe",
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 65,
+                            "dom": 45
+                        },
+                        "Robin": {
+                            "init": 1,
+                            "love": 65
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 13,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "phase": 2,
+                        "gwylanSeen": [
+                            "met"
+                        ]
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Ocean Breeze",
@@ -6087,15 +6675,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:gwylan-request",
                 "title": "Gwylan Request",
-                "titleZhCN": "Gwylan Request",
+                "titleZhCN": "格温兰：杂货铺日常跑腿委托",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
-                    "gwylan"
+                    "gwylan",
+                    "l2-town-li",
+                    "forest"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -6105,9 +6695,44 @@
                 },
                 "setup": {
                     "location": "forest_shop",
-                    "npcs": [
-                        "Gwylan"
-                    ]
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 55,
+                            "dom": 45
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 13,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "forest_shop_intro": 1,
+                        "gwylan": {
+                            "progress": 1,
+                            "stage": 1,
+                            "sea": 0,
+                            "wary": 0,
+                            "robin": 0,
+                            "purged": 0,
+                            "timer": {
+                                "lastSeen": 36000
+                            },
+                            "request": {},
+                            "requestLast": {},
+                            "requestCount": 0,
+                            "requestDone": false
+                        },
+                        "gwylanSeen": [
+                            "met",
+                            "request_intro"
+                        ],
+                        "daily.gwylan": {}
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Gwylan Request",
@@ -6476,15 +7101,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:gwylan-ritual-select",
                 "title": "Gwylan Ritual Select",
-                "titleZhCN": "Gwylan Ritual Select",
+                "titleZhCN": "格温兰：森林净化仪式路线抉择",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
-                    "gwylan"
+                    "gwylan",
+                    "l2-town-li",
+                    "ritual",
+                    "forest"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -6495,9 +7123,54 @@
                 },
                 "setup": {
                     "location": "forest_shop",
-                    "npcs": [
-                        "Gwylan"
-                    ]
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 70,
+                            "dom": 60,
+                            "lust": 40
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 12,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "gwylan": {
+                            "progress": 2,
+                            "stage": 2,
+                            "sea": 0,
+                            "wary": 0,
+                            "robin": 0,
+                            "purged": 0,
+                            "hunting": 2,
+                            "ritualNext": "sex",
+                            "timer": {
+                                "lastSeen": 36000
+                            },
+                            "request": {},
+                            "requestLast": {},
+                            "requestCount": 0,
+                            "requestDone": false
+                        },
+                        "gwylanSeen": [
+                            "met",
+                            "ritual_beast",
+                            "ritual_sex",
+                            "yearning"
+                        ],
+                        "dateCount": {
+                            "GwylanBeast": 2,
+                            "GwylanSex": 2
+                        },
+                        "settings.tentaclesEnabled": true,
+                        "settings.hypnosisEnabled": true,
+                        "daily.gwylan": {}
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Gwylan Widgets",
@@ -6513,16 +7186,19 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:gwylan-ritual-start",
                 "title": "Gwylan Ritual Start",
-                "titleZhCN": "Gwylan Ritual Start",
+                "titleZhCN": "格温兰：充当森林容器深层净化仪式",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
                     "gwylan",
-                    "贞操带"
+                    "贞操带",
+                    "l2-town-li",
+                    "ritual",
+                    "forest"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -6533,11 +7209,51 @@
                 },
                 "setup": {
                     "location": "forest_shop",
-                    "npcs": [
-                        "Gwylan"
-                    ],
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 75,
+                            "dom": 65,
+                            "lust": 45
+                        }
+                    },
                     "chastity": {
                         "required": false
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 12,
+                        "minute": 30,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "gwylan": {
+                            "progress": 2,
+                            "stage": 2,
+                            "hunting": 2,
+                            "ritualNext": "sex",
+                            "timer": {
+                                "lastSeen": 36000
+                            },
+                            "request": {},
+                            "requestLast": {},
+                            "requestCount": 0,
+                            "requestDone": false
+                        },
+                        "gwylanSeen": [
+                            "met",
+                            "ritual_beast",
+                            "ritual_sex",
+                            "yearning"
+                        ],
+                        "dateCount": {
+                            "GwylanBeast": 2,
+                            "GwylanSex": 2
+                        },
+                        "settings.tentaclesEnabled": true,
+                        "settings.hypnosisEnabled": true
                     }
                 },
                 "allowCommit": false,
@@ -6862,15 +7578,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:gwylan-yearning-start",
                 "title": "Gwylan Yearning Start",
-                "titleZhCN": "Gwylan Yearning Start",
+                "titleZhCN": "格温兰：满溢渴望夜店暗门迷雾",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
-                    "gwylan"
+                    "gwylan",
+                    "l2-town-li",
+                    "romance",
+                    "forest"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -6881,9 +7600,28 @@
                 },
                 "setup": {
                     "location": "forest_shop",
-                    "npcs": [
-                        "Gwylan"
-                    ]
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 75,
+                            "lust": 55,
+                            "dom": 60
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 21,
+                        "minute": 0,
+                        "daystate": "night"
+                    },
+                    "flags": {
+                        "gwylanSeen": [
+                            "met",
+                            "yearning"
+                        ]
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Forest Shop Locked",
@@ -7523,15 +8261,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:kylar-abduction-intro",
                 "title": "Kylar Abduction Intro",
-                "titleZhCN": "Kylar Abduction Intro",
+                "titleZhCN": "凯拉尔：极高妒意掳回绑椅监禁开端",
                 "interactionForm": "named-npc",
                 "groupId": "npc:kylar",
                 "groupTitle": "Kylar",
                 "groupTitleZhCN": "Kylar",
                 "tags": [
-                    "kylar"
+                    "kylar",
+                    "l2-town-li",
+                    "jealousy",
+                    "captivity"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -7542,9 +8283,30 @@
                 },
                 "setup": {
                     "location": "kylarmanor",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 85,
+                            "rage": 85,
+                            "dom": 60
+                        }
+                    },
+                    "time": {
+                        "weekDay": 6,
+                        "hour": 22,
+                        "minute": 0,
+                        "daystate": "night"
+                    },
+                    "flags": {
+                        "kylar_state": "active",
+                        "kylar_manor_secret": 1,
+                        "kylarSeen": [
+                            "basement"
+                        ],
+                        "leftarm": "bound",
+                        "rightarm": "bound"
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Widgets Street",
@@ -7560,15 +8322,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:kylar-arcade",
                 "title": "Kylar Arcade",
-                "titleZhCN": "Kylar Arcade",
+                "titleZhCN": "凯拉尔：电玩城破纪录陪伴",
                 "interactionForm": "named-npc",
                 "groupId": "npc:kylar",
                 "groupTitle": "Kylar",
                 "groupTitleZhCN": "Kylar",
                 "tags": [
-                    "kylar"
+                    "kylar",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -7579,9 +8343,25 @@
                 },
                 "setup": {
                     "location": "arcade",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 70,
+                            "rage": 20
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "kylar_state": "active",
+                        "daily.kylar": {}
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Arcade",
@@ -7597,15 +8377,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:kylar-basement",
                 "title": "Kylar Basement",
-                "titleZhCN": "Kylar Basement",
+                "titleZhCN": "凯拉尔：学校地下室嫉妒监禁对峙",
                 "interactionForm": "named-npc",
                 "groupId": "npc:kylar",
                 "groupTitle": "Kylar",
                 "groupTitleZhCN": "Kylar",
                 "tags": [
-                    "kylar"
+                    "kylar",
+                    "l2-town-li",
+                    "jealousy",
+                    "captivity"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -7616,9 +8399,27 @@
                 },
                 "setup": {
                     "location": "school",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 75,
+                            "rage": 85,
+                            "dom": 40
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "kylar_state": "active",
+                        "kylarSeen": [],
+                        "leftarm": "bound",
+                        "rightarm": "bound"
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "School Passout",
@@ -7634,15 +8435,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:kylar-courtyard",
                 "title": "Kylar Courtyard",
-                "titleZhCN": "Kylar Courtyard",
+                "titleZhCN": "凯拉尔：校园后院树桩午休会面",
                 "interactionForm": "named-npc",
                 "groupId": "npc:kylar",
                 "groupTitle": "Kylar",
                 "groupTitleZhCN": "Kylar",
                 "tags": [
-                    "kylar"
+                    "kylar",
+                    "l2-town-li",
+                    "romance",
+                    "school"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -7653,9 +8457,30 @@
                 },
                 "setup": {
                     "location": "school",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 65,
+                            "rage": 20,
+                            "lust": 25
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 12,
+                        "minute": 15,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "kylar_state": "active",
+                        "schoolstate": "lunch",
+                        "kylar_camera": 0,
+                        "daily.kylar": {}
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "School Rear Courtyard",
@@ -7671,15 +8496,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:kylar-halloween",
                 "title": "Kylar Halloween",
-                "titleZhCN": "Kylar Halloween",
+                "titleZhCN": "凯拉尔 × 惠特尼：万圣节庄园逃脱联动",
                 "interactionForm": "named-npc",
                 "groupId": "npc:kylar",
                 "groupTitle": "Kylar",
                 "groupTitleZhCN": "Kylar",
                 "tags": [
-                    "kylar"
+                    "kylar",
+                    "l2-town-li",
+                    "crossover",
+                    "halloween"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -7688,7 +8516,38 @@
                     "passage": "Kylar Halloween"
                 },
                 "setup": {
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "year": 2022,
+                        "month": 10,
+                        "monthDay": 31,
+                        "hour": 20,
+                        "minute": 0,
+                        "daystate": "dusk"
+                    },
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 75,
+                            "rage": 30
+                        },
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "dom": 20
+                        }
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "kylar_state": "active",
+                        "halloween": 1,
+                        "whitneySeen": [],
+                        "dateCount": {
+                            "Total": 1,
+                            "Kylar": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Kylar Halloween",
@@ -7758,15 +8617,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:kylar-intro-intervene",
                 "title": "Kylar Intro Intervene",
-                "titleZhCN": "Kylar Intro Intervene",
+                "titleZhCN": "凯拉尔：校园走廊出手相助初遇",
                 "interactionForm": "named-npc",
                 "groupId": "npc:kylar",
                 "groupTitle": "Kylar",
                 "groupTitleZhCN": "Kylar",
                 "tags": [
-                    "kylar"
+                    "kylar",
+                    "l2-town-li",
+                    "school"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -7776,9 +8637,27 @@
                 },
                 "setup": {
                     "location": "school",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 10,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 8,
+                        "minute": 30,
+                        "daystate": "dawn"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "kylar_state": "active",
+                        "bodysize": 1
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Kylar Intro Intervene",
@@ -7790,15 +8669,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:kylar-library",
                 "title": "Kylar Library",
-                "titleZhCN": "Kylar Library",
+                "titleZhCN": "凯拉尔：校园图书馆课桌画册互动",
                 "interactionForm": "named-npc",
                 "groupId": "npc:kylar",
                 "groupTitle": "Kylar",
                 "groupTitleZhCN": "Kylar",
                 "tags": [
-                    "kylar"
+                    "kylar",
+                    "l2-town-li",
+                    "romance",
+                    "school"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -7808,10 +8690,33 @@
                     "entryPassage": "Library Widgets"
                 },
                 "setup": {
-                    "location": "school",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "location": {
+                        "location": "school",
+                        "bus": "schoollibrary"
+                    },
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 65,
+                            "rage": 45
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 12,
+                        "minute": 20,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "kylar_state": "active",
+                        "schoolstate": "lunch",
+                        "kylar_camera": 0,
+                        "daily.kylar": {}
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Library Widgets",
@@ -7827,15 +8732,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:kylar-park",
                 "title": "Kylar Park",
-                "titleZhCN": "Kylar Park",
+                "titleZhCN": "凯拉尔：公园喷泉旁速写互动",
                 "interactionForm": "named-npc",
                 "groupId": "npc:kylar",
                 "groupTitle": "Kylar",
                 "groupTitleZhCN": "Kylar",
                 "tags": [
-                    "kylar"
+                    "kylar",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -7846,9 +8753,27 @@
                 },
                 "setup": {
                     "location": "park",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 70,
+                            "rage": 20
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "kylar_state": "active",
+                        "kylar.fountain": 1,
+                        "kylar_camera": 0,
+                        "daily.kylar": {}
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Park",
@@ -7892,13 +8817,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:kylar-tease:kylarflirtcheek",
                 "title": "Kylar Tease: Kylar Flirt Cheek",
-                "titleZhCN": "Kylar：Kylar Flirt Cheek",
+                "titleZhCN": "凯拉尔：轻抚脸颊调情（池内点播）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:kylar",
                 "groupTitle": "Kylar",
                 "groupTitleZhCN": "Kylar",
-                "tags": [],
-                "playabilityTier": "L1",
+                "tags": [
+                    "l2-town-li",
+                    "romance",
+                    "pool-pin"
+                ],
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -7910,7 +8839,26 @@
                     "entryPassage": "School Courtyard"
                 },
                 "setup": {
-                    "location": "school"
+                    "location": "school",
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 12,
+                        "minute": 15,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 65,
+                            "rage": 10,
+                            "lust": 25
+                        }
+                    },
+                    "flags": {
+                        "kylar_state": "active",
+                        "kylar_action": "tease"
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -8536,13 +9484,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:kylarwatched:kylarwatchstaring",
                 "title": "kylarwatched: Kylar Watch Staring",
-                "titleZhCN": "Kylar：Kylar Watch Staring",
+                "titleZhCN": "凯拉尔：街头暗中凝视（池内点播）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:kylar",
                 "groupTitle": "Kylar",
                 "groupTitleZhCN": "Kylar",
-                "tags": [],
-                "playabilityTier": "L1",
+                "tags": [
+                    "l2-town-li",
+                    "jealousy",
+                    "pool-pin"
+                ],
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -8554,7 +9506,24 @@
                     "entryPassage": "Domus Street"
                 },
                 "setup": {
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "weekDay": 3,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 50,
+                            "rage": 40
+                        }
+                    },
+                    "flags": {
+                        "kylar_state": "active"
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -9546,17 +10515,148 @@
             },
             {
                 "schemaVersion": 2,
-                "eventId": "dol-0.5.13.8:passage:bailey-s-office",
-                "title": "Bailey's Office",
-                "titleZhCN": "Bailey's Office",
+                "eventId": "dol-0.5.13.8:crossover:canteen-robin-whitney",
+                "title": "Canteen Robin Whitney",
+                "titleZhCN": "罗宾 × 惠特尼：食堂霸凌挑衅联动",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "whitney",
+                    "school",
+                    "crossover",
+                    "l2-town-li"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
+                "gameVersion": "0.5.13.8",
+                "entryPassage": "Canteen",
+                "storyStart": "Canteen Robin Whitney",
+                "adapterKey": "CEStoryDirectEntry",
+                "allowCommit": true,
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Canteen Robin Whitney",
+                    "entryPassage": "Canteen"
+                },
+                "setup": {
+                    "location": "school",
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 12,
+                        "minute": 30,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 70,
+                            "trauma": 10
+                        },
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "dom": 15,
+                            "love": 10
+                        }
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "robinromance": 1,
+                        "robinmissing": 0,
+                        "schoolstate": "lunch",
+                        "robin.timer.hurt": 0
+                    }
+                },
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:crossover:robin-bailey-underground-escape",
+                "title": "Underground Escape: Forest Robin",
+                "titleZhCN": "罗宾 × 贝利：地下场所携带罗宾逃入森林",
+                "interactionForm": "named-npc",
+                "groupId": "npc:robin",
+                "groupTitle": "Robin",
+                "groupTitleZhCN": "Robin",
+                "tags": [
+                    "robin",
+                    "bailey",
+                    "underground",
+                    "crossover",
+                    "l2-town-li"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R3",
+                "gameVersion": "0.5.13.8",
+                "entryPassage": "Underground Robin Escape Stalk",
+                "storyStart": "Underground Robin Escape Stalk",
+                "adapterKey": "CEStoryDirectEntry",
+                "allowCommit": false,
+                "trigger": {
+                    "kind": "widget",
+                    "widget": "undergroundEscapeForestRobin",
+                    "args": [],
+                    "followPassage": "Underground Robin Escape Stalk"
+                },
+                "setup": {
+                    "location": "forest",
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 15,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 70,
+                            "trauma": 30,
+                            "trust": 50
+                        },
+                        "Bailey": {
+                            "init": 1
+                        }
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "robinromance": 1,
+                        "robinmissing": "docks",
+                        "robindebtevent": 1,
+                        "undergroundbrothel": {
+                            "robin": true,
+                            "robinTalk": 1
+                        },
+                        "robinSeen": [
+                            "ubDouble"
+                        ],
+                        "molestationstart": 1
+                    }
+                },
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:bailey-s-office",
+                "title": "Bailey's Office",
+                "titleZhCN": "罗宾 × 贝利 × 艾利克斯：孤儿院债务对峙",
+                "interactionForm": "named-npc",
+                "groupId": "npc:robin",
+                "groupTitle": "Robin",
+                "groupTitleZhCN": "Robin",
+                "tags": [
+                    "robin",
+                    "l2-town-li",
+                    "crossover",
+                    "bailey"
+                ],
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -9567,10 +10667,35 @@
                 },
                 "setup": {
                     "location": "home",
-                    "npcs": [
-                        "Alex",
-                        "Bailey"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 70,
+                            "trauma": 15
+                        },
+                        "Bailey": {
+                            "init": 1
+                        },
+                        "Alex": {
+                            "init": 1
+                        }
+                    },
+                    "time": {
+                        "weekDay": 1,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "robindebt": 5,
+                        "robindebtlimit": 5,
+                        "robindebtevent": 1,
+                        "robinpaid": 0,
+                        "robinmissing": 0,
+                        "money": 20000,
+                        "daily.robin": {}
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Orphanage",
@@ -9620,15 +10745,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:bed-robin-sex",
                 "title": "Bed Robin Sex",
-                "titleZhCN": "Bed Robin Sex",
+                "titleZhCN": "罗宾：卧室亲密依恋",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -9638,7 +10765,33 @@
                     "entryPassage": "Sleep"
                 },
                 "setup": {
-                    "location": "orphanage"
+                    "location": "home",
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 22,
+                        "minute": 0,
+                        "daystate": "night"
+                    },
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 90,
+                            "lust": 60,
+                            "trauma": 5
+                        },
+                        "Kylar": {
+                            "init": 1,
+                            "state": "inactive"
+                        }
+                    },
+                    "clothing": "sleep",
+                    "flags": {
+                        "sexstart": 1,
+                        "robinromance": 1,
+                        "robinmissing": 0,
+                        "kylar_camera": 0,
+                        "robin.timer.hurt": 0
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Sleep",
@@ -9654,15 +10807,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:canteen-lunch-robin",
                 "title": "Canteen Lunch Robin",
-                "titleZhCN": "Canteen Lunch Robin",
+                "titleZhCN": "罗宾：学校食堂午餐共坐",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "l2-town-li",
+                    "school"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -9673,11 +10828,30 @@
                 },
                 "setup": {
                     "location": "school",
-                    "npcs": [
-                        "Kylar",
-                        "Robin",
-                        "Sydney"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 70,
+                            "trauma": 10
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 12,
+                        "minute": 15,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "robinromance": 1,
+                        "robinmissing": 0,
+                        "schoolstate": "lunch",
+                        "robin.stayup": 0,
+                        "cool": 60,
+                        "pain": 0
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Canteen",
@@ -9730,15 +10904,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:robin-amusements",
                 "title": "Robin Amusements",
-                "titleZhCN": "Robin Amusements",
+                "titleZhCN": "罗宾：海星街游乐厅约会",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -9748,10 +10924,27 @@
                     "entryPassage": "Robin Walk"
                 },
                 "setup": {
-                    "location": "town",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "location": "home",
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 75,
+                            "trauma": 5
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "robinromance": 1,
+                        "robinmissing": 0,
+                        "money": 1500,
+                        "daily.robin": {}
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Robin Walk",
@@ -9906,15 +11099,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:robin-cd-socialise",
                 "title": "Robin CD Socialise",
-                "titleZhCN": "Robin CD Socialise",
+                "titleZhCN": "罗宾：女装日常与守护回应",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "l2-town-li",
+                    "crossdress"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -9925,9 +11120,27 @@
                 },
                 "setup": {
                     "location": "home",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 75,
+                            "trauma": 10,
+                            "crossdress": 5,
+                            "cdquest": 2,
+                            "dom": 40
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "robinromance": 1,
+                        "robinmissing": 0,
+                        "daily.robin": {}
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Orphanage",
@@ -10017,15 +11230,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:robin-hug-cuddle",
                 "title": "Robin Hug Cuddle",
-                "titleZhCN": "Robin Hug Cuddle",
+                "titleZhCN": "罗宾：房间依偎拥抱",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -10034,7 +11249,26 @@
                     "passage": "Robin Hug Cuddle"
                 },
                 "setup": {
-                    "location": "home"
+                    "location": "home",
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 16,
+                        "minute": 30,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 80,
+                            "trauma": 5,
+                            "dom": 30
+                        }
+                    },
+                    "flags": {
+                        "robinromance": 1,
+                        "robinmissing": 0,
+                        "daily.robin": {}
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Robin Hug Cuddle",
@@ -10049,15 +11283,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:robin-mist-intro",
                 "title": "Robin Mist Intro",
-                "titleZhCN": "Robin Mist Intro",
+                "titleZhCN": "罗宾：垃圾场迷雾营救",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "l2-town-li",
+                    "rescue"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -10067,9 +11303,23 @@
                 },
                 "setup": {
                     "location": "landfill",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 80,
+                            "trauma": 40
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "robinmissing": "landfill",
+                        "robinromance": 1
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Robin Mist Intro",
@@ -10150,15 +11400,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:robin-pillory-intro",
                 "title": "Robin Pillory Intro",
-                "titleZhCN": "Robin Pillory Intro",
+                "titleZhCN": "罗宾：欠款被带走与枷台追查",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "l2-town-li",
+                    "rescue",
+                    "crossover"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -10168,9 +11421,31 @@
                 },
                 "setup": {
                     "location": "home",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 75,
+                            "trauma": 45
+                        },
+                        "Bailey": {
+                            "init": 1
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 12,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "robinmissing": "pillory",
+                        "robindebtevent": 1,
+                        "robinPillory": {
+                            "active": true,
+                            "known": 0,
+                            "danger": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Robin Pillory Intro",
@@ -10321,15 +11596,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:robin-s-lemonade",
                 "title": "Robin's Lemonade",
-                "titleZhCN": "Robin's Lemonade",
+                "titleZhCN": "罗宾：海滩柠檬水摊位",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -10340,9 +11617,35 @@
                 },
                 "setup": {
                     "location": "beach",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 65,
+                            "trauma": 5
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "month": 7,
+                        "monthDay": 12,
+                        "hour": 13,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "robinromance": 1,
+                        "robinlemonadeintro": 1,
+                        "robinpaid": 1,
+                        "robinmissing": 0,
+                        "money": 500,
+                        "robin.stayup": 0,
+                        "robin.timer.hurt": 0,
+                        "robin.timer.customer": 0,
+                        "balloonStand.robin.status": "helped",
+                        "balloonStand.robin.talked": true,
+                        "daily.robin": {}
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Beach",
@@ -10358,15 +11661,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:robin-s-room-entrance",
                 "title": "Robin's Room Entrance",
-                "titleZhCN": "Robin's Room Entrance",
+                "titleZhCN": "罗宾：敲门进入房间",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -10377,9 +11682,31 @@
                 },
                 "setup": {
                     "location": "home",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 60,
+                            "trauma": 5,
+                            "dom": 30
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "robinromance": 1,
+                        "robinmissing": 0,
+                        "robindebt": 0,
+                        "robindebtlimit": 5,
+                        "robin.stayup": 0,
+                        "robin.timer.hurt": 0,
+                        "robin.timer.customer": 0,
+                        "daily.robin": {}
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Start2",
@@ -10464,15 +11791,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:robin-walk-cinema",
                 "title": "Robin Walk Cinema",
-                "titleZhCN": "Robin Walk Cinema",
+                "titleZhCN": "罗宾：电影院约会",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -10482,10 +11811,30 @@
                     "entryPassage": "Robin Walk"
                 },
                 "setup": {
-                    "location": "town",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "location": "home",
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 70,
+                            "trauma": 5
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 18,
+                        "minute": 0,
+                        "daystate": "dusk"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "robinromance": 1,
+                        "robinmissing": 0,
+                        "money": 3000,
+                        "balloonStand.robin.status": "helped",
+                        "balloonStand.robin.knows": false,
+                        "robin.timer.hurt": 0,
+                        "daily.robin": {}
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Robin Walk",
@@ -10538,15 +11887,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:robin-walk-school",
                 "title": "Robin Walk School",
-                "titleZhCN": "Robin Walk School",
+                "titleZhCN": "罗宾：清晨牵手同行上学",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "l2-town-li",
+                    "romance",
+                    "school"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -10557,10 +11909,28 @@
                 },
                 "setup": {
                     "location": "town",
-                    "npcs": [
-                        "Avery",
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 70,
+                            "trauma": 10
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 8,
+                        "minute": 15,
+                        "daystate": "dawn"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "tutorial": 1,
+                        "robinromance": 1,
+                        "robinmissing": 0,
+                        "robin.stayup": 0
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "SV Tutorial",
@@ -11085,17 +12455,78 @@
             },
             {
                 "schemaVersion": 2,
-                "eventId": "dol-0.5.13.8:passage:canteen-lunch-sydney",
-                "title": "Canteen Lunch Sydney",
-                "titleZhCN": "Canteen Lunch Sydney",
+                "eventId": "dol-0.5.13.8:crossover:sydney-adultshop-backroom",
+                "title": "Sydney Backroom Invitation Enter",
+                "titleZhCN": "悉尼 × 西里斯：成人用品店后仓独处邀约",
                 "interactionForm": "named-npc",
                 "groupId": "npc:sydney",
                 "groupTitle": "Sydney",
                 "groupTitleZhCN": "Sydney",
                 "tags": [
-                    "sydney"
+                    "sydney",
+                    "sirris",
+                    "adult-shop",
+                    "crossover",
+                    "l2-town-li"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
+                "gameVersion": "0.5.13.8",
+                "entryPassage": "Adult Shop",
+                "storyStart": "Sydney Backroom Invitation Enter",
+                "adapterKey": "CEStoryDirectEntry",
+                "allowCommit": true,
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Sydney Backroom Invitation Enter",
+                    "entryPassage": "Adult Shop"
+                },
+                "setup": {
+                    "location": "adult_shop",
+                    "time": {
+                        "weekDay": 6,
+                        "hour": 17,
+                        "minute": 30,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 70,
+                            "lust": 35,
+                            "purity": 45,
+                            "corruption": 45
+                        },
+                        "Sirris": {
+                            "init": 1
+                        }
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "adultshopunlocked": 1,
+                        "adultshopstate": "sydney",
+                        "sydneyromance": 1,
+                        "daily.sydney": {}
+                    }
+                },
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:canteen-lunch-sydney",
+                "title": "Canteen Lunch Sydney",
+                "titleZhCN": "悉尼：校园食堂共进午餐",
+                "interactionForm": "named-npc",
+                "groupId": "npc:sydney",
+                "groupTitle": "Sydney",
+                "groupTitleZhCN": "Sydney",
+                "tags": [
+                    "sydney",
+                    "l2-town-li",
+                    "school"
+                ],
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -11106,11 +12537,25 @@
                 },
                 "setup": {
                     "location": "school",
-                    "npcs": [
-                        "Kylar",
-                        "Sirris",
-                        "Sydney"
-                    ]
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 60,
+                            "purity": 85,
+                            "corruption": 5
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 12,
+                        "minute": 25,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "phase2": 1,
+                        "daily.sydney": {}
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Canteen",
@@ -11160,15 +12605,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:sydney-gifts",
                 "title": "Sydney Gifts",
-                "titleZhCN": "Sydney Gifts",
+                "titleZhCN": "悉尼：赠送苹果酥美食礼物",
                 "interactionForm": "named-npc",
                 "groupId": "npc:sydney",
                 "groupTitle": "Sydney",
                 "groupTitleZhCN": "Sydney",
                 "tags": [
-                    "sydney"
+                    "sydney",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -11178,11 +12625,26 @@
                     "entryPassage": "Sydney Gifts List"
                 },
                 "setup": {
-                    "location": "temple",
-                    "npcs": [
-                        "Kylar",
-                        "Sydney"
-                    ]
+                    "location": "school",
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 60,
+                            "purity": 85,
+                            "corruption": 5
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 12,
+                        "minute": 20,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "sydneyromance": 1,
+                        "gift": "apple_crumble",
+                        "phase": 1
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Sydney Gifts List",
@@ -11198,15 +12660,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:sydney-leighton-intervene",
                 "title": "Sydney Leighton Intervene",
-                "titleZhCN": "Sydney Leighton Intervene",
+                "titleZhCN": "悉尼 × 礼顿 × 西里斯：图书馆失窃对峙",
                 "interactionForm": "named-npc",
                 "groupId": "npc:sydney",
                 "groupTitle": "Sydney",
                 "groupTitleZhCN": "Sydney",
                 "tags": [
-                    "sydney"
+                    "sydney",
+                    "l2-town-li",
+                    "crossover",
+                    "school"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -11216,11 +12681,34 @@
                     "entryPassage": "School Library"
                 },
                 "setup": {
-                    "location": "temple",
-                    "npcs": [
-                        "Sirris",
-                        "Sydney"
-                    ]
+                    "location": {
+                        "location": "school",
+                        "bus": "schoollibrary"
+                    },
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 65,
+                            "purity": 80,
+                            "corruption": 10
+                        },
+                        "Leighton": {
+                            "init": 1
+                        },
+                        "Sirris": {
+                            "init": 1
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "sydneyLeightonPlayerGuilty": 0
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "School Library",
@@ -11236,15 +12724,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:sydney-library-intro",
                 "title": "Sydney Library Intro",
-                "titleZhCN": "Sydney Library Intro",
+                "titleZhCN": "悉尼：学校图书馆初遇借书柜台",
                 "interactionForm": "named-npc",
                 "groupId": "npc:sydney",
                 "groupTitle": "Sydney",
                 "groupTitleZhCN": "Sydney",
                 "tags": [
-                    "sydney"
+                    "sydney",
+                    "l2-town-li",
+                    "school"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -11254,11 +12744,35 @@
                     "entryPassage": "School Library"
                 },
                 "setup": {
-                    "location": "school",
-                    "npcs": [
-                        "Leighton",
-                        "Sydney"
-                    ]
+                    "location": {
+                        "location": "school",
+                        "bus": "schoollibrary"
+                    },
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 20,
+                            "purity": 90,
+                            "corruption": 0
+                        },
+                        "Leighton": {
+                            "init": 1
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 8,
+                        "minute": 30,
+                        "daystate": "dawn"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "sydneySeen": [],
+                        "temple_rank": "initiate",
+                        "daily.sydney": {}
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "School Library",
@@ -11308,15 +12822,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:sydney-romance",
                 "title": "Sydney Romance",
-                "titleZhCN": "Sydney Romance",
+                "titleZhCN": "悉尼：纯洁与堕落分歧告白触发",
                 "interactionForm": "named-npc",
                 "groupId": "npc:sydney",
                 "groupTitle": "Sydney",
                 "groupTitleZhCN": "Sydney",
                 "tags": [
-                    "sydney"
+                    "sydney",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -11326,10 +12842,32 @@
                     "entryPassage": "Widgets Sydney"
                 },
                 "setup": {
-                    "location": "temple",
-                    "npcs": [
-                        "Sydney"
-                    ]
+                    "location": "school",
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 100,
+                            "lust": 20,
+                            "purity": 90,
+                            "corruption": 0
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 12,
+                        "minute": 30,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "sydneySeen": [
+                            "mass",
+                            "library"
+                        ],
+                        "sydneyromance": 0
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Widgets Sydney",
@@ -11345,16 +12883,19 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:sydney-temple-corrupt",
                 "title": "Sydney Temple Corrupt",
-                "titleZhCN": "Sydney Temple Corrupt",
+                "titleZhCN": "悉尼：神殿堕落路线夜潜破誓",
                 "interactionForm": "named-npc",
                 "groupId": "npc:sydney",
                 "groupTitle": "Sydney",
                 "groupTitleZhCN": "Sydney",
                 "tags": [
                     "sydney",
-                    "贞操带"
+                    "贞操带",
+                    "l2-town-li",
+                    "romance",
+                    "temple"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -11365,12 +12906,33 @@
                 },
                 "setup": {
                     "location": "temple",
-                    "npcs": [
-                        "Jordan",
-                        "Sydney"
-                    ],
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 100,
+                            "lust": 60,
+                            "purity": 10,
+                            "corruption": 90
+                        }
+                    },
                     "chastity": {
                         "required": false
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 21,
+                        "minute": 30,
+                        "daystate": "night"
+                    },
+                    "flags": {
+                        "sydneyromance": 1,
+                        "temple_rank": "initiate",
+                        "sydneyChastityRemoveCorrupt": 1,
+                        "sydneySeen": [
+                            "mass",
+                            "library",
+                            "initiate"
+                        ]
                     }
                 },
                 "allowCommit": false,
@@ -11424,16 +12986,19 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:sydney-temple-pure",
                 "title": "Sydney Temple Pure",
-                "titleZhCN": "Sydney Temple Pure",
+                "titleZhCN": "悉尼：神殿纯洁路线订婚与守誓评估",
                 "interactionForm": "named-npc",
                 "groupId": "npc:sydney",
                 "groupTitle": "Sydney",
                 "groupTitleZhCN": "Sydney",
                 "tags": [
                     "sydney",
-                    "贞操带"
+                    "贞操带",
+                    "l2-town-li",
+                    "romance",
+                    "temple"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -11444,12 +13009,38 @@
                 },
                 "setup": {
                     "location": "temple",
-                    "npcs": [
-                        "Jordan",
-                        "Sydney"
-                    ],
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 120,
+                            "purity": 100,
+                            "corruption": 0
+                        },
+                        "Jordan": {
+                            "init": 1
+                        }
+                    },
                     "chastity": {
                         "required": false
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 12,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "sydneyromance": 1,
+                        "temple_rank": "initiate",
+                        "grace": 100,
+                        "sydneyFirstSeen": "mass",
+                        "sydneySeen": [
+                            "mass",
+                            "library",
+                            "initiate",
+                            "parent"
+                        ]
                     }
                 },
                 "allowCommit": true,
@@ -11466,16 +13057,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:sydney-temple-test",
                 "title": "Sydney Temple Test",
-                "titleZhCN": "Sydney Temple Test",
+                "titleZhCN": "悉尼：神殿联合纯洁度检查",
                 "interactionForm": "named-npc",
                 "groupId": "npc:sydney",
                 "groupTitle": "Sydney",
                 "groupTitleZhCN": "Sydney",
                 "tags": [
                     "sydney",
-                    "贞操带"
+                    "贞操带",
+                    "l2-town-li",
+                    "temple"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -11486,11 +13079,29 @@
                 },
                 "setup": {
                     "location": "temple",
-                    "npcs": [
-                        "Sydney"
-                    ],
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 90,
+                            "purity": 85,
+                            "corruption": 5
+                        },
+                        "Jordan": {
+                            "init": 1
+                        }
+                    },
                     "chastity": {
                         "required": false
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 12,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "sydneyromance": 1,
+                        "temple_rank": "initiate"
                     }
                 },
                 "allowCommit": true,
@@ -11507,15 +13118,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:sydney-walk",
                 "title": "Sydney Walk",
-                "titleZhCN": "Sydney Walk",
+                "titleZhCN": "悉尼：放学结伴散步（修配眼镜）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:sydney",
                 "groupTitle": "Sydney",
                 "groupTitleZhCN": "Sydney",
                 "tags": [
-                    "sydney"
+                    "sydney",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -11525,12 +13138,27 @@
                     "entryPassage": "Widgets Sydney"
                 },
                 "setup": {
-                    "location": "town",
-                    "npcs": [
-                        "Leighton",
-                        "Sirris",
-                        "Sydney"
-                    ]
+                    "location": "school",
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 70,
+                            "purity": 85,
+                            "corruption": 5
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 15,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "sydneyromance": 1,
+                        "sydney.glasses": "broken",
+                        "schoolstate": "afternoon"
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Widgets Sydney",
@@ -11546,15 +13174,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:sydney-walk-beach",
                 "title": "Sydney Walk Beach",
-                "titleZhCN": "Sydney Walk Beach",
+                "titleZhCN": "悉尼：午后海滩散步约会",
                 "interactionForm": "named-npc",
                 "groupId": "npc:sydney",
                 "groupTitle": "Sydney",
                 "groupTitleZhCN": "Sydney",
                 "tags": [
-                    "sydney"
+                    "sydney",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -11564,12 +13194,26 @@
                     "entryPassage": "Sydney Walk"
                 },
                 "setup": {
-                    "location": "town",
-                    "npcs": [
-                        "Jordan",
-                        "Sirris",
-                        "Sydney"
-                    ]
+                    "location": "school",
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 75,
+                            "purity": 85,
+                            "corruption": 5
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 15,
+                        "minute": 30,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "sydneyromance": 1,
+                        "schoolstate": "afternoon"
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Sydney Walk",
@@ -11623,16 +13267,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:temple-sydney",
                 "title": "Temple Sydney",
-                "titleZhCN": "Temple Sydney",
+                "titleZhCN": "悉尼：神殿日常共处祷告",
                 "interactionForm": "named-npc",
                 "groupId": "npc:sydney",
                 "groupTitle": "Sydney",
                 "groupTitleZhCN": "Sydney",
                 "tags": [
                     "sydney",
-                    "贞操带"
+                    "贞操带",
+                    "l2-town-li",
+                    "temple"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -11643,12 +13289,25 @@
                 },
                 "setup": {
                     "location": "temple",
-                    "npcs": [
-                        "Jordan",
-                        "Sydney"
-                    ],
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 80,
+                            "purity": 85,
+                            "corruption": 5
+                        }
+                    },
                     "chastity": {
                         "required": false
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "sydneyromance": 1
                     }
                 },
                 "allowCommit": true,
@@ -12285,6 +13944,127 @@
             },
             {
                 "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:crossover:alex-whitney-cafe",
+                "title": "Street Alex Cafe",
+                "titleZhCN": "艾利克斯 × 惠特尼：商业街咖啡馆偶遇联动",
+                "interactionForm": "named-npc",
+                "groupId": "npc:whitney",
+                "groupTitle": "Whitney",
+                "groupTitleZhCN": "Whitney",
+                "tags": [
+                    "alex",
+                    "whitney",
+                    "cafe",
+                    "crossover",
+                    "l2-town-li"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
+                "gameVersion": "0.5.13.8",
+                "entryPassage": "Barb Street",
+                "storyStart": "Street Alex Cafe",
+                "adapterKey": "CEStoryDirectEntry",
+                "allowCommit": true,
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Street Alex Cafe",
+                    "entryPassage": "Barb Street"
+                },
+                "setup": {
+                    "location": "town",
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Alex": {
+                            "init": 1,
+                            "love": 40,
+                            "dom": 30
+                        },
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 25,
+                            "dom": 15
+                        }
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "farm_stage": 7,
+                        "whitneySeen": [],
+                        "whitneyromance": 1,
+                        "phase": 1
+                    }
+                },
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:crossover:whitney-sydney-dildo-thief",
+                "title": "Whitney Dildo Thief",
+                "titleZhCN": "惠特尼 × 悉尼：成人用品店偷窃追逐联动",
+                "interactionForm": "named-npc",
+                "groupId": "npc:whitney",
+                "groupTitle": "Whitney",
+                "groupTitleZhCN": "Whitney",
+                "tags": [
+                    "whitney",
+                    "sydney",
+                    "adult-shop",
+                    "crossover",
+                    "l2-town-li"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
+                "gameVersion": "0.5.13.8",
+                "entryPassage": "Adult Shop",
+                "storyStart": "Whitney Dildo Thief",
+                "adapterKey": "CEStoryDirectEntry",
+                "allowCommit": true,
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Whitney Dildo Thief",
+                    "entryPassage": "Adult Shop"
+                },
+                "setup": {
+                    "location": "adult_shop",
+                    "time": {
+                        "weekDay": 6,
+                        "hour": 17,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 15,
+                            "dom": 12
+                        },
+                        "Sydney": {
+                            "init": 1,
+                            "love": 30,
+                            "corruption": 25,
+                            "purity": 75
+                        }
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "adultshopunlocked": 1,
+                        "adultshophelped": 0,
+                        "adultshopstate": "sydney",
+                        "speech_attitude": "bratty"
+                    }
+                },
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:fishing-whitney-pier-bet",
                 "title": "Fishing Whitney Pier Bet",
                 "titleZhCN": "Whitney 码头钓鱼打赌",
@@ -12297,7 +14077,7 @@
                     "whitney",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -12307,15 +14087,53 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "whitney": {}
+                        }
                     },
-                    "location": "pier",
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
                     "npcs": [
                         "Whitney"
-                    ]
+                    ],
+                    "time": {
+                        "hour": 16
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "phase": "idle",
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        },
+                        "weekly.fishing": {
+                            "whitneyBet": false
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Fishing Whitney Pier Bet",
@@ -12327,15 +14145,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:school-leave-whitney",
                 "title": "School Leave Whitney",
-                "titleZhCN": "School Leave Whitney",
+                "titleZhCN": "惠特尼：放学后校门拦截与发落",
                 "interactionForm": "named-npc",
                 "groupId": "npc:whitney",
                 "groupTitle": "Whitney",
                 "groupTitleZhCN": "Whitney",
                 "tags": [
-                    "whitney"
+                    "whitney",
+                    "l2-town-li",
+                    "school",
+                    "bully"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -12346,9 +14167,30 @@
                 },
                 "setup": {
                     "location": "school",
-                    "npcs": [
-                        "Whitney"
-                    ]
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 25,
+                            "lust": 20,
+                            "dom": 15
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 15,
+                        "minute": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "halloween": 0,
+                        "bullytimer": 100,
+                        "whitneyromance": 1,
+                        "daily.whitney": {}
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "School Front Courtyard",
@@ -12364,15 +14206,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:street-bully-orphanage-wait",
                 "title": "Street Bully Orphanage Wait",
-                "titleZhCN": "Street Bully Orphanage Wait",
+                "titleZhCN": "惠特尼 × 贝利：孤儿院门外等待与交易联动",
                 "interactionForm": "named-npc",
                 "groupId": "npc:whitney",
                 "groupTitle": "Whitney",
                 "groupTitleZhCN": "Whitney",
                 "tags": [
-                    "whitney"
+                    "whitney",
+                    "l2-town-li",
+                    "crossover",
+                    "bailey"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -12381,10 +14226,27 @@
                     "passage": "Street Bully Orphanage Wait"
                 },
                 "setup": {
-                    "location": "school",
-                    "npcs": [
-                        "Whitney"
-                    ]
+                    "location": "home",
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 25,
+                            "dom": 20
+                        },
+                        "Bailey": {
+                            "init": 1
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "whitney_bailey_met": 1
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Street Bully Orphanage Wait",
@@ -12396,15 +14258,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:whitney-abduction",
                 "title": "Whitney Abduction",
-                "titleZhCN": "Whitney Abduction",
+                "titleZhCN": "惠特尼：街头绑架交易与地牢危机",
                 "interactionForm": "named-npc",
                 "groupId": "npc:whitney",
                 "groupTitle": "Whitney",
                 "groupTitleZhCN": "Whitney",
                 "tags": [
-                    "whitney"
+                    "whitney",
+                    "l2-town-li",
+                    "captivity"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -12415,9 +14279,25 @@
                 },
                 "setup": {
                     "location": "town",
-                    "npcs": [
-                        "Whitney"
-                    ]
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 5,
+                            "rage": 60,
+                            "dom": 30
+                        }
+                    },
+                    "time": {
+                        "weekDay": 3,
+                        "hour": 18,
+                        "minute": 0,
+                        "daystate": "dusk"
+                    },
+                    "flags": {
+                        "leftarm": "bound",
+                        "rightarm": "bound"
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Passout street",
@@ -12433,15 +14313,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:whitney-gifts",
                 "title": "Whitney Gifts",
-                "titleZhCN": "Whitney Gifts",
+                "titleZhCN": "惠特尼：赠送手作美食礼物",
                 "interactionForm": "named-npc",
                 "groupId": "npc:whitney",
                 "groupTitle": "Whitney",
                 "groupTitleZhCN": "Whitney",
                 "tags": [
-                    "whitney"
+                    "whitney",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -12451,10 +14333,26 @@
                     "entryPassage": "Whitney Gifts List"
                 },
                 "setup": {
-                    "location": "school",
-                    "npcs": [
-                        "Whitney"
-                    ]
+                    "location": "park",
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 30,
+                            "dom": 15
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "whitneyromance": 1,
+                        "gift": "pizza",
+                        "phase": 1
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Whitney Gifts List",
@@ -12708,15 +14606,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:whitney-home-knock",
                 "title": "Whitney Home Knock",
-                "titleZhCN": "Whitney Home Knock",
+                "titleZhCN": "惠特尼：周末造访公寓敲门",
                 "interactionForm": "named-npc",
                 "groupId": "npc:whitney",
                 "groupTitle": "Whitney",
                 "groupTitleZhCN": "Whitney",
                 "tags": [
-                    "whitney"
+                    "whitney",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -12726,10 +14626,33 @@
                     "entryPassage": "Barb Street"
                 },
                 "setup": {
-                    "location": "flats",
-                    "npcs": [
-                        "Whitney"
-                    ]
+                    "location": {
+                        "location": "flats",
+                        "weather": "clear"
+                    },
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 35,
+                            "lust": 25,
+                            "dom": 15
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "month": 9,
+                        "monthDay": 17,
+                        "hour": 12,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "whitneyromance": 1,
+                        "whitney_home_stage": 1,
+                        "daily.whitney": {}
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Barb Street",
@@ -12745,16 +14668,19 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:whitney-maths-exam",
                 "title": "Whitney Maths Exam",
-                "titleZhCN": "Whitney Maths Exam",
+                "titleZhCN": "惠特尼 × 里弗：数学考试课桌下骚扰联动",
                 "interactionForm": "named-npc",
                 "groupId": "npc:whitney",
                 "groupTitle": "Whitney",
                 "groupTitleZhCN": "Whitney",
                 "tags": [
                     "whitney",
-                    "贞操带"
+                    "贞操带",
+                    "l2-town-li",
+                    "crossover",
+                    "school"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -12764,12 +14690,33 @@
                 },
                 "setup": {
                     "location": "school",
-                    "npcs": [
-                        "River",
-                        "Whitney"
-                    ],
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 20,
+                            "lust": 30,
+                            "dom": 15
+                        },
+                        "River": {
+                            "init": 1
+                        }
+                    },
                     "chastity": {
                         "required": false
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 11,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "physiqueSuccess": 1,
+                        "exam_chance": 50
                     }
                 },
                 "allowCommit": true,
@@ -12782,15 +14729,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:whitney-park",
                 "title": "Whitney Park",
-                "titleZhCN": "Whitney Park",
+                "titleZhCN": "惠特尼：公园伞下告白与抽烟试探",
                 "interactionForm": "named-npc",
                 "groupId": "npc:whitney",
                 "groupTitle": "Whitney",
                 "groupTitleZhCN": "Whitney",
                 "tags": [
-                    "whitney"
+                    "whitney",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -12800,10 +14749,33 @@
                     "entryPassage": "Park"
                 },
                 "setup": {
-                    "location": "park",
-                    "npcs": [
-                        "Whitney"
-                    ]
+                    "location": {
+                        "location": "park",
+                        "weather": "clear"
+                    },
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 25,
+                            "lust": 30,
+                            "dom": 15
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "month": 9,
+                        "monthDay": 17,
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "whitneyromance": 1,
+                        "whitney_home_timer": 21,
+                        "daily.whitney": {}
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Park",
@@ -12905,13 +14877,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:school-leave-whitney:whitney-gate-kiss",
                 "title": "School Leave Whitney: Whitney Gate Kiss",
-                "titleZhCN": "Whitney：Whitney Gate Kiss",
+                "titleZhCN": "惠特尼：校门墙角强吻（池内点播）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:whitney",
                 "groupTitle": "Whitney",
                 "groupTitleZhCN": "Whitney",
-                "tags": [],
-                "playabilityTier": "L1",
+                "tags": [
+                    "l2-town-li",
+                    "romance",
+                    "pool-pin"
+                ],
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -12923,9 +14899,30 @@
                 },
                 "setup": {
                     "location": "school",
-                    "npcs": [
-                        "Whitney"
-                    ]
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 25,
+                            "lust": 25,
+                            "dom": 15
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 15,
+                        "minute": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "halloween": 0,
+                        "bullytimer": 100,
+                        "whitneyromance": 1,
+                        "daily.whitney": {}
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -13019,13 +15016,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:school-leave-whitney:whitney-gate-shopping-romance",
                 "title": "School Leave Whitney: Whitney Gate Shopping Romance",
-                "titleZhCN": "Whitney：Whitney Gate Shopping Romance",
+                "titleZhCN": "惠特尼：恋人逛街拖行（池内点播）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:whitney",
                 "groupTitle": "Whitney",
                 "groupTitleZhCN": "Whitney",
-                "tags": [],
-                "playabilityTier": "L1",
+                "tags": [
+                    "l2-town-li",
+                    "romance",
+                    "pool-pin"
+                ],
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -13036,7 +15037,31 @@
                     "poolEventId": "whitney_gate_shopping_romance"
                 },
                 "setup": {
-                    "location": "school"
+                    "location": "school",
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 15,
+                        "minute": 10,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 30,
+                            "lust": 25,
+                            "dom": 20
+                        }
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "halloween": 0,
+                        "bullytimer": 100,
+                        "whitneyromance": 1,
+                        "daily.whitney": {}
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -13292,13 +15317,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:whitney-home-events:whitney-flat-search",
                 "title": "whitney_home_events: Whitney Flat Search",
-                "titleZhCN": "Whitney：Whitney Flat Search",
+                "titleZhCN": "惠特尼：翻找房间秘密玩偶（池内点播）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:whitney",
                 "groupTitle": "Whitney",
                 "groupTitleZhCN": "Whitney",
-                "tags": [],
-                "playabilityTier": "L1",
+                "tags": [
+                    "l2-town-li",
+                    "romance",
+                    "pool-pin"
+                ],
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -13309,10 +15338,32 @@
                     "poolEventId": "whitney_flat_search"
                 },
                 "setup": {
-                    "location": "school",
-                    "npcs": [
-                        "Whitney"
-                    ]
+                    "location": "flats",
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 35,
+                            "lust": 25,
+                            "dom": 15
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "month": 9,
+                        "monthDay": 17,
+                        "hour": 13,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "whitneyromance": 1,
+                        "whitney_home_stage": 1,
+                        "loft_whitney": 6,
+                        "whitney_toys_search": [],
+                        "daily.whitney": {}
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -25538,9 +27589,9 @@
                 "groupTitle": "Town Street",
                 "groupTitleZhCN": "城镇街道",
                 "tags": [],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-street/widgets.twee",
                 "trigger": {
@@ -25550,7 +27601,17 @@
                     "entryPassage": "Domus Street"
                 },
                 "setup": {
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 15,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "variables": {
+                        "exposed": 0,
+                        "photo_high_caught": 1
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -26568,6 +28629,60 @@
             },
             {
                 "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:bus-seat",
+                "title": "Bus Thugs Interception",
+                "titleZhCN": "公交 Bailey 打手盘查拦截入口",
+                "interactionForm": "random-encounter",
+                "groupId": "encounter:street-thugs",
+                "groupTitle": "Bailey's Thugs",
+                "groupTitleZhCN": "Bailey 打手追捕",
+                "tags": [
+                    "bailey-thugs",
+                    "bailey",
+                    "bus",
+                    "0.5.13"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "overworld-town/loc-bus/main.twee",
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Bus seat"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 22,
+                        "dayState": "night"
+                    },
+                    "location": "bus",
+                    "bus": "high",
+                    "outside": 0,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    },
+                    "variables": {
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "rng": 95,
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "rentThug": {
+                            "anger": 5,
+                            "angerCountdown": 0,
+                            "traps": []
+                        }
+                    }
+                },
+                "allowCommit": true,
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:bus-thug-extreme-2",
                 "title": "Bus Thug Extreme 2",
                 "titleZhCN": "公交 Bailey 打手极端拦截",
@@ -26581,7 +28696,7 @@
                     "bus",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -26593,10 +28708,43 @@
                     "variables": {
                         "rentThug": {
                             "anger": 5,
-                            "traps": []
-                        }
+                            "traps": [],
+                            "angerCountdown": 0
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "phase": 0,
+                        "rng": 95
                     },
-                    "location": "bus"
+                    "location": "bus",
+                    "time": {
+                        "hour": 22,
+                        "dayState": "night"
+                    },
+                    "bus": "domus",
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        },
+                        "0": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "traits": [
+                                "unforgiving"
+                            ]
+                        },
+                        "1": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m"
+                        },
+                        "2": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m"
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Bus Thug Extreme 2",
@@ -26619,8 +28767,8 @@
                     "bus",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -26631,10 +28779,35 @@
                     "variables": {
                         "rentThug": {
                             "anger": 3,
-                            "traps": []
-                        }
+                            "traps": [],
+                            "angerCountdown": 1
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "rng": 80
                     },
-                    "location": "bus"
+                    "location": "bus",
+                    "time": {
+                        "hour": 22,
+                        "dayState": "night"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        },
+                        "0": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m"
+                        },
+                        "1": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m"
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Bus Thug Inspection Leave",
@@ -26657,7 +28830,7 @@
                     "bus",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -26669,14 +28842,114 @@
                     "variables": {
                         "rentThug": {
                             "anger": 4,
-                            "traps": []
-                        }
+                            "traps": [],
+                            "angerCountdown": 0
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "rng": 90
                     },
-                    "location": "bus"
+                    "location": "bus",
+                    "time": {
+                        "hour": 14,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        },
+                        "0": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m"
+                        },
+                        "1": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m"
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Bus Thug Shakedown Leave",
                 "sourceFile": "overworld-town/loc-bus/thug.twee",
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:thug-confrontation-fight-finish",
+                "title": "Thug Confrontation Fight Finish (Thugged It Out)",
+                "titleZhCN": "Bailey 打手满怒围堵羞辱胜利结算",
+                "interactionForm": "random-encounter",
+                "groupId": "encounter:street-thugs",
+                "groupTitle": "Bailey's Thugs",
+                "groupTitleZhCN": "Bailey 打手追捕",
+                "tags": [
+                    "bailey-thugs",
+                    "bailey",
+                    "0.5.13"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "overworld-town/loc-street/events.twee",
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Thug Confrontation Fight Finish"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 14,
+                        "dayState": "day"
+                    },
+                    "location": "town",
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        },
+                        "0": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "traits": [
+                                "unforgiving"
+                            ]
+                        },
+                        "1": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m"
+                        },
+                        "2": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m"
+                        },
+                        "3": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m"
+                        }
+                    },
+                    "variables": {
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "enemyarousal": 100,
+                        "enemyarousalmax": 100,
+                        "enemyhealth": 0,
+                        "rentThug": {
+                            "anger": 5,
+                            "angerCountdown": 0,
+                            "traps": []
+                        }
+                    }
+                },
+                "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -26691,11 +28964,12 @@
                 "groupTitleZhCN": "Bailey 打手追捕",
                 "tags": [
                     "bailey-thugs",
-                    "bailey"
+                    "bailey",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
-                "riskLevel": "R1",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-street/widgets.twee",
                 "trigger": {
@@ -26708,10 +28982,25 @@
                     "variables": {
                         "rentThug": {
                             "anger": 3,
-                            "traps": []
-                        }
+                            "traps": [],
+                            "angerCountdown": 1
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "exposed": 0
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -26728,11 +29017,12 @@
                 "groupTitleZhCN": "Bailey 打手追捕",
                 "tags": [
                     "bailey-thugs",
-                    "bailey"
+                    "bailey",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
-                "riskLevel": "R1",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-street/widgets.twee",
                 "trigger": {
@@ -26744,11 +29034,26 @@
                 "setup": {
                     "variables": {
                         "rentThug": {
-                            "anger": 3,
-                            "traps": []
-                        }
+                            "anger": 5,
+                            "traps": [],
+                            "angerCountdown": 0
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "exposed": 0
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -26765,11 +29070,12 @@
                 "groupTitleZhCN": "Bailey 打手追捕",
                 "tags": [
                     "bailey-thugs",
-                    "bailey"
+                    "bailey",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
-                "riskLevel": "R1",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-street/widgets.twee",
                 "trigger": {
@@ -26781,11 +29087,26 @@
                 "setup": {
                     "variables": {
                         "rentThug": {
-                            "anger": 3,
-                            "traps": []
-                        }
+                            "anger": 2,
+                            "traps": [],
+                            "angerCountdown": 0
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "exposed": 0
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -26803,11 +29124,12 @@
                 "tags": [
                     "bailey-thugs",
                     "bailey",
-                    "stray-dog"
+                    "stray-dog",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
-                "riskLevel": "R1",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-street/widgets.twee",
                 "trigger": {
@@ -26820,10 +29142,25 @@
                     "variables": {
                         "rentThug": {
                             "anger": 3,
-                            "traps": []
-                        }
+                            "traps": [],
+                            "angerCountdown": 1
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "exposed": 0
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -26840,9 +29177,10 @@
                 "groupTitleZhCN": "Bailey 打手追捕",
                 "tags": [
                     "bailey-thugs",
-                    "bailey"
+                    "bailey",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -26857,10 +29195,25 @@
                     "variables": {
                         "rentThug": {
                             "anger": 3,
-                            "traps": []
-                        }
+                            "traps": [],
+                            "angerCountdown": 1
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "exposed": 0
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -26877,11 +29230,12 @@
                 "groupTitleZhCN": "Bailey 打手追捕",
                 "tags": [
                     "bailey-thugs",
-                    "bailey"
+                    "bailey",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
-                "riskLevel": "R1",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-street/widgets.twee",
                 "trigger": {
@@ -26894,10 +29248,30 @@
                     "variables": {
                         "rentThug": {
                             "anger": 3,
-                            "traps": []
-                        }
+                            "traps": [
+                                {
+                                    "location": "domus",
+                                    "endTime": 999999999
+                                }
+                            ],
+                            "angerCountdown": 1
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "exposed": 0
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -26914,9 +29288,10 @@
                 "groupTitleZhCN": "Bailey 打手追捕",
                 "tags": [
                     "bailey-thugs",
-                    "bailey"
+                    "bailey",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -26929,12 +29304,23 @@
                 },
                 "setup": {
                     "variables": {
-                        "rentThug": {
-                            "anger": 3,
-                            "traps": []
-                        }
+                        "rentThug": null,
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "exposed": 0
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -26951,11 +29337,12 @@
                 "groupTitleZhCN": "Bailey 打手追捕",
                 "tags": [
                     "bailey-thugs",
-                    "bailey"
+                    "bailey",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
-                "riskLevel": "R1",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-street/widgets.twee",
                 "trigger": {
@@ -26967,11 +29354,26 @@
                 "setup": {
                     "variables": {
                         "rentThug": {
-                            "anger": 3,
-                            "traps": []
-                        }
+                            "anger": 2,
+                            "traps": [],
+                            "angerCountdown": 1
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "exposed": 0
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -26988,11 +29390,12 @@
                 "groupTitleZhCN": "Bailey 打手追捕",
                 "tags": [
                     "bailey-thugs",
-                    "bailey"
+                    "bailey",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
-                "riskLevel": "R1",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-street/widgets.twee",
                 "trigger": {
@@ -27005,10 +29408,25 @@
                     "variables": {
                         "rentThug": {
                             "anger": 3,
-                            "traps": []
-                        }
+                            "traps": [],
+                            "angerCountdown": 1
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "exposed": 0
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -27025,11 +29443,12 @@
                 "groupTitleZhCN": "Bailey 打手追捕",
                 "tags": [
                     "bailey-thugs",
-                    "bailey"
+                    "bailey",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
-                "riskLevel": "R1",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-street/widgets.twee",
                 "trigger": {
@@ -27041,11 +29460,31 @@
                 "setup": {
                     "variables": {
                         "rentThug": {
-                            "anger": 3,
-                            "traps": []
-                        }
+                            "anger": 2,
+                            "traps": [
+                                {
+                                    "location": "domus",
+                                    "endTime": 999999999
+                                }
+                            ],
+                            "angerCountdown": 0
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "exposed": 0
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -27062,9 +29501,10 @@
                 "groupTitleZhCN": "Bailey 打手追捕",
                 "tags": [
                     "bailey-thugs",
-                    "bailey"
+                    "bailey",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -27078,11 +29518,26 @@
                 "setup": {
                     "variables": {
                         "rentThug": {
-                            "anger": 3,
-                            "traps": []
-                        }
+                            "anger": 1,
+                            "traps": [],
+                            "angerCountdown": 0
+                        },
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "exposed": 0
                     },
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "domus",
+                    "outside": 1,
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -27656,8 +30111,8 @@
                     "kylar",
                     "manor"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -27665,7 +30120,13 @@
                     "passage": "Manor Forage"
                 },
                 "setup": {
-                    "location": "manor"
+                    "location": "kylarmanor_grounds",
+                    "bus": "kylarmanor",
+                    "outside": 1,
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_parents_trust": 50
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Forage",
@@ -27687,8 +30148,8 @@
                     "manor",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -27697,9 +30158,24 @@
                 },
                 "setup": {
                     "location": "kylarmanor_outside",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "bus": "kylarmanor",
+                    "outside": 1,
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_parents_trust": 40,
+                        "kylar_manor_secret": 3,
+                        "kylar_sleep_abduction": 1,
+                        "kylar_altar_research": [
+                            "library",
+                            "temple"
+                        ]
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Garden",
@@ -27720,8 +30196,8 @@
                     "kylar",
                     "manor"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -27729,7 +30205,19 @@
                     "passage": "Manor Grounds"
                 },
                 "setup": {
-                    "location": "kylarmanor_grounds"
+                    "location": "kylarmanor_grounds",
+                    "bus": "kylarmanor",
+                    "outside": 1,
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_parents_trust": 50
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Grounds",
@@ -27751,8 +30239,8 @@
                     "manor",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -27761,9 +30249,23 @@
                 },
                 "setup": {
                     "location": "kylarmanor",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "bus": "kylarmanor",
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_parents_trust": 60,
+                        "kylar_manor_secret": 3,
+                        "kylar_sleep_abduction": 1,
+                        "kylar_altar_research": [
+                            "library",
+                            "temple"
+                        ]
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Hall",
@@ -27784,8 +30286,8 @@
                     "kylar",
                     "manor"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -27793,7 +30295,12 @@
                     "passage": "Manor Kitchen"
                 },
                 "setup": {
-                    "location": "kylarmanor"
+                    "location": "kylarmanor",
+                    "bus": "kylarmanor",
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_parents_trust": 40
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Kitchen",
@@ -27814,8 +30321,8 @@
                     "kylar",
                     "manor"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -27823,10 +30330,24 @@
                     "passage": "Manor Kylar"
                 },
                 "setup": {
-                    "location": "manor",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "location": "kylarmanor",
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 30,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "hour": 20,
+                        "dayState": "dusk"
+                    },
+                    "bus": "kylarmanor",
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_parents_trust": 100
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Kylar",
@@ -27848,7 +30369,7 @@
                     "manor",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -27858,9 +30379,29 @@
                 },
                 "setup": {
                     "location": "kylarmanor",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 30,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "hour": 20,
+                        "dayState": "dusk"
+                    },
+                    "bus": "kylarmanor",
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_manor_secret": 3,
+                        "kylar_sleep_abduction": 1,
+                        "kylar_altar_research": [
+                            "library",
+                            "temple"
+                        ],
+                        "kylar_parents_trust": 100
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Kylar Room",
@@ -27868,6 +30409,52 @@
                 "legacyEventIds": [
                     "dol-0.5.10.12:kylar-stalking-abduction-manor-and-stockholm:manor-kylar-room"
                 ],
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:manor-kylar-secret",
+                "title": "Manor Kylar Secret (Monstrance Discovery)",
+                "titleZhCN": "Kylar 庄园密室圣体匣发现",
+                "interactionForm": "storyline",
+                "groupId": "story:kylar-manor",
+                "groupTitle": "Kylar Parents Manor",
+                "groupTitleZhCN": "Kylar 父母庄园线",
+                "tags": [
+                    "kylar",
+                    "manor",
+                    "0.5.13"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "overworld-town/special-kylar/manor.twee",
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Manor Kylar Secret"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 20,
+                        "dayState": "dusk"
+                    },
+                    "location": "kylarmanor",
+                    "bus": "kylarmanor",
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_manor_secret": 1,
+                        "kylar_parents_trust": 100
+                    }
+                },
+                "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -27884,8 +30471,8 @@
                     "kylar",
                     "manor"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -27893,7 +30480,12 @@
                     "passage": "Manor Lab"
                 },
                 "setup": {
-                    "location": "kylarmanor"
+                    "location": "kylarmanor",
+                    "bus": "kylarmanor",
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_parents_trust": 40
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Lab",
@@ -27915,8 +30507,8 @@
                     "manor",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -27924,10 +30516,25 @@
                     "passage": "Manor Parents Room"
                 },
                 "setup": {
-                    "location": "manor",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "location": "kylarmanor",
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "bus": "kylarmanor",
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_manor_secret": 3,
+                        "kylar_sleep_abduction": 1,
+                        "kylar_altar_research": [
+                            "library",
+                            "temple",
+                            "tape"
+                        ],
+                        "kylar_parents_trust": 60
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Parents Room",
@@ -27948,7 +30555,7 @@
                     "kylar",
                     "manor"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -27957,10 +30564,25 @@
                     "passage": "Manor Sleep Abduction"
                 },
                 "setup": {
-                    "location": "manor",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "location": "kylarmanor",
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 30,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "hour": 23,
+                        "dayState": "night"
+                    },
+                    "bus": "kylarmanor",
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_manor_secret": 3,
+                        "kylar_sleep_abduction": 1
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Sleep Abduction",
@@ -27982,8 +30604,8 @@
                     "manor",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -27994,13 +30616,29 @@
                     "variables": {
                         "kylar_altar_research": [
                             "library",
-                            "temple"
-                        ]
+                            "temple",
+                            "tape"
+                        ],
+                        "syndromekylar": 1,
+                        "kylar_manor_secret": 3,
+                        "kylar_sleep_abduction": 1,
+                        "kylar_parents_trust": 80,
+                        "speech_attitude": "neutral"
                     },
-                    "location": "manor",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "location": "kylarmanor",
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 30,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "hour": 20,
+                        "dayState": "dusk"
+                    },
+                    "bus": "kylarmanor"
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Tape",
@@ -28022,8 +30660,8 @@
                     "manor",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -28031,14 +30669,92 @@
                     "passage": "Manor Tape Wake"
                 },
                 "setup": {
-                    "location": "manor",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "location": "kylarmanor",
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 30,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "hour": 2,
+                        "dayState": "night"
+                    },
+                    "bus": "kylarmanor",
+                    "variables": {
+                        "syndromekylar": 1,
+                        "kylar_manor_secret": 3,
+                        "kylar_sleep_abduction": 1,
+                        "kylar_altar_research": [
+                            "library",
+                            "temple",
+                            "tape"
+                        ]
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Manor Tape Wake",
                 "sourceFile": "overworld-town/special-kylar/manor.twee",
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:school-library-altar",
+                "title": "School Library: Kylar Altar Research",
+                "titleZhCN": "学校图书馆：Kylar 祭坛线索调查",
+                "interactionForm": "storyline",
+                "groupId": "story:kylar-manor",
+                "groupTitle": "Kylar Parents Manor",
+                "groupTitleZhCN": "Kylar 父母庄园线",
+                "tags": [
+                    "kylar",
+                    "manor",
+                    "school",
+                    "0.5.13"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "overworld-town/loc-school/library.twee",
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "School Library"
+                },
+                "setup": {
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 8,
+                        "dayState": "dawn"
+                    },
+                    "location": "school",
+                    "bus": "schoollibrary",
+                    "outside": 0,
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active"
+                        },
+                        "Sydney": {
+                            "init": 1
+                        }
+                    },
+                    "variables": {
+                        "schoolstate": "early",
+                        "exposed": 0,
+                        "kylar_manor_secret": 3,
+                        "kylar_sleep_abduction": 1,
+                        "kylar_altar_research": [],
+                        "kylar_altar_library": 90,
+                        "sydneySeen": [
+                            "library"
+                        ]
+                    }
+                },
+                "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -28058,8 +30774,8 @@
                     "manor",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -28069,13 +30785,26 @@
                 "setup": {
                     "variables": {
                         "kylar_altar_research": [
-                            "library"
-                        ]
+                            "library",
+                            "temple"
+                        ],
+                        "kylar_manor_secret": 3,
+                        "kylar_sleep_abduction": 1,
+                        "temple_scriptorium_known": 2,
+                        "per_npc": {}
                     },
                     "location": "temple",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active"
+                        },
+                        "0": {
+                            "name": "monk",
+                            "pronoun": "m",
+                            "gender": "m"
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Temple Scriptorium Altar",
@@ -30015,11 +32744,13 @@
                 "groupTitleZhCN": "孤儿院与房租",
                 "tags": [
                     "orphanage",
-                    "bailey"
+                    "bailey",
+                    "bailey-thugs",
+                    "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
                     "kind": "passage",
@@ -30027,9 +32758,39 @@
                 },
                 "setup": {
                     "location": "home",
-                    "npcs": [
-                        "Bailey"
-                    ]
+                    "npcs": {
+                        "Bailey": {
+                            "init": 1
+                        },
+                        "0": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m"
+                        },
+                        "1": {
+                            "name": "thug",
+                            "pronoun": "m",
+                            "gender": "m"
+                        }
+                    },
+                    "bus": "home",
+                    "variables": {
+                        "rentTime": -2,
+                        "baileyRefusedToPay": 1,
+                        "rentMoney": 1000,
+                        "phase": "willing",
+                        "event": {
+                            "buffer": [
+                                {},
+                                {}
+                            ]
+                        },
+                        "rentThug": {
+                            "anger": 3,
+                            "angerCountdown": 1,
+                            "traps": []
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Thug Rent",
@@ -47053,7 +49814,7 @@
                     "baitshop",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -47065,11 +49826,162 @@
                     "time": {
                         "hour": 12
                     },
-                    "location": "baitshop"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "baitShop",
+                        "outside": 0
+                    },
+                    "flags": {
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Bait Shop",
                 "sourceFile": "overworld-town/loc-baitshop/main.twee",
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:bait-shop-give-fish",
+                "title": "Bait Shop Give Fish",
+                "titleZhCN": "渔具店交付悬赏鱼获",
+                "interactionForm": "occupation-activity",
+                "groupId": "occupation:fishing",
+                "groupTitle": "Fishing",
+                "groupTitleZhCN": "钓鱼系统",
+                "tags": [
+                    "fishing",
+                    "baitshop",
+                    "0.5.12"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "live",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "entryPassage": "Bait Shop",
+                "storyStart": "Bait Shop Give Fish",
+                "sourceFile": "overworld-town/loc-baitshop/main.twee",
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Bait Shop Give Fish"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 12
+                    },
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "baitShop",
+                        "outside": 0
+                    },
+                    "items": {
+                        "foodstuff": {
+                            "haddock": 1
+                        }
+                    },
+                    "npcs": {
+                        "NPCList": {
+                            "0": {
+                                "name": "Morgan",
+                                "description": "middle-aged fisher",
+                                "fullDescription": "middle-aged fisher",
+                                "pronoun": "m",
+                                "gender": "m",
+                                "adult": 1,
+                                "teen": 0,
+                                "type": "human",
+                                "monster": 0,
+                                "penis": "clothed",
+                                "vagina": 0,
+                                "lefthand": 0,
+                                "righthand": 0,
+                                "mouth": 0,
+                                "location": {
+                                    "head": 0,
+                                    "genitals": 0
+                                },
+                                "bold": 0,
+                                "healthmax": 100,
+                                "health": 100,
+                                "arousalmax": 100,
+                                "arousal": 0,
+                                "trust": 0,
+                                "anger": 0,
+                                "stance": 0,
+                                "index": 0,
+                                "virginity": {},
+                                "pronouns": {
+                                    "he": "he",
+                                    "his": "his",
+                                    "hers": "his",
+                                    "him": "him",
+                                    "himself": "himself",
+                                    "man": "man",
+                                    "boy": "boy",
+                                    "men": "men"
+                                }
+                            }
+                        }
+                    },
+                    "flags": {
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "baitShopRequestsCompleted": 0
+                        }
+                    },
+                    "variables": {
+                        "daily.fishing.baitShopRequest": "ready",
+                        "daily.fishing.baitShopRequestFish": "haddock",
+                        "per_npc.bait_shop_owner": {
+                            "name": "Morgan",
+                            "description": "middle-aged fisher",
+                            "fullDescription": "middle-aged fisher",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        }
+                    }
+                },
+                "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -47087,7 +49999,7 @@
                     "baitshop",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -47100,9 +50012,61 @@
                         "hour": 12
                     },
                     "variables": {
-                        "daily.fishing.baitShopRequest": "willRequest"
+                        "daily.fishing.baitShopRequest": "willRequest",
+                        "per_npc.bait_shop_owner": {
+                            "name": "Morgan",
+                            "description": "middle-aged fisher",
+                            "fullDescription": "middle-aged fisher",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        }
                     },
-                    "location": "baitshop"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "baitShop",
+                        "outside": 0
+                    },
+                    "flags": {
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "baitShopRequestsCompleted": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Bait Shop Request",
@@ -47123,7 +50087,7 @@
                     "fishing",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -47133,16 +50097,104 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bait_worm",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "locationsFound": [
+                                "fishingBeach"
+                            ]
+                        }
                     },
-                    "location": "beach"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach.sessionStartTime": 0,
+                        "daily.fishing.fishingBeach.fisher": {}
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Fishing Beach Wait",
                 "sourceFile": "special-fishing/beach/main.twee",
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:fishing-coast-path-approach-down",
+                "title": "Fishing Coast Path Approach Down",
+                "titleZhCN": "海岸小径垂钓下崖",
+                "interactionForm": "occupation-activity",
+                "groupId": "occupation:fishing",
+                "groupTitle": "Fishing",
+                "groupTitleZhCN": "钓鱼系统",
+                "tags": [
+                    "fishing",
+                    "0.5.12"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "live",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "entryPassage": "Coast Path",
+                "storyStart": "Fishing Coast Path Approach Down",
+                "sourceFile": "special-fishing/coast-path/main.twee",
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Fishing Coast Path Approach Down"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 12
+                    },
+                    "location": {
+                        "location": "coastpath",
+                        "bus": "fishingCoastPathApproach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "items": {
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
+                    },
+                    "flags": {
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "locationsFound": [
+                                "fishingCoastPath"
+                            ]
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0
+                    }
+                },
+                "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -47159,7 +50211,7 @@
                     "fishing",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -47169,16 +50221,37 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
                         "fishing": {
                             "locationsFound": [
                                 "fishingCoastPath"
-                            ]
+                            ],
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
                         }
                     },
-                    "location": "coast_path"
+                    "location": {
+                        "location": "coastpath",
+                        "bus": "fishingCoastPath",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingCoastPath.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Fishing Coast Path Wait",
@@ -47199,7 +50272,7 @@
                     "fishing",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -47209,12 +50282,42 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bait_worm",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "locationsFound": [
+                                "fishingForestLake"
+                            ],
+                            "fishingForestLake": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "lake"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "lake_fishing_ice_broken": 1,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Fishing Forest Lake Wait",
@@ -47235,7 +50338,7 @@
                     "fishing",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -47245,12 +50348,43 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bait_worm",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "locationsFound": [
+                                "fishingMoor"
+                            ],
+                            "fishingMoor": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "moor"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Fishing Moor Wait",
@@ -47271,7 +50405,7 @@
                     "fishing",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -47281,12 +50415,39 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bait_worm",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "locationsFound": [
+                                "fishingPier"
+                            ]
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier.sessionStartTime": 0,
+                        "daily.fishing.fishingPier.whitney": {},
+                        "daily.fishing.fishingPier.fisher": {}
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Fishing Pier Wait",
@@ -47306,7 +50467,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -47319,12 +50480,41 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47344,9 +50534,9 @@
                     "stray-dog",
                     "creature"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/beach/main.twee",
                 "trigger": {
@@ -47357,12 +50547,42 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "clothing": "casual",
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47380,7 +50600,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -47393,12 +50613,41 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47418,7 +50667,7 @@
                     "tentacle",
                     "creature"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -47431,12 +50680,42 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 22,
+                        "daystate": "night"
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47454,7 +50733,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -47467,12 +50746,41 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47490,7 +50798,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -47503,12 +50811,41 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47526,7 +50863,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -47539,12 +50876,107 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
+                },
+                "allowCommit": true,
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:pool:fishing-beach-wait-loop:bite",
+                "title": "Fishing Beach Wait Loop: Fish Bite",
+                "titleZhCN": "海滩钓鱼：鱼儿上钩",
+                "interactionForm": "occupation-activity",
+                "groupId": "occupation:fishing",
+                "groupTitle": "Fishing",
+                "groupTitleZhCN": "钓鱼系统",
+                "tags": [
+                    "fishing",
+                    "0.5.12"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "live",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "special-fishing/beach/main.twee",
+                "trigger": {
+                    "kind": "pool-pin",
+                    "pool": "Fishing Beach Wait Loop",
+                    "poolEventId": "bite",
+                    "entryPassage": "Fishing Beach Wait"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 12
+                    },
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "items": {
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
+                    },
+                    "flags": {
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47562,7 +50994,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -47575,12 +51007,42 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "clothing": "towel",
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 1,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47598,9 +51060,9 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/beach/main.twee",
                 "trigger": {
@@ -47611,12 +51073,42 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "clothing": "towel",
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 1,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47634,7 +51126,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -47647,12 +51139,41 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47671,7 +51192,7 @@
                     "fishing",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -47684,12 +51205,91 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {
+                                "herring": {
+                                    "numCaught": 50,
+                                    "largest": 45,
+                                    "foundIn": [
+                                        "fishingBeach"
+                                    ]
+                                }
+                            },
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "locationsFound": []
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "phase": "fishing",
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        },
+                        "per_npc.fishing_beach_npc_fisher": {
+                            "name": "Sam",
+                            "description": "fisher",
+                            "fullDescription": "fisher",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47707,9 +51307,9 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/beach/main.twee",
                 "trigger": {
@@ -47720,12 +51320,84 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "clothing": "towel",
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 1,
+                        "daily.fishing.eventArrivalTime": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "phase": "fishing",
+                                "age": 0
+                            },
+                            "fisherOgle": 5
+                        },
+                        "per_npc.fishing_beach_npc_fisher": {
+                            "name": "Sam",
+                            "description": "fisher",
+                            "fullDescription": "fisher",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47743,7 +51415,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -47756,12 +51428,82 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 20
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "phase": "fishing",
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        },
+                        "per_npc.fishing_beach_npc_fisher": {
+                            "name": "Sam",
+                            "description": "fisher",
+                            "fullDescription": "fisher",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47779,7 +51521,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -47792,12 +51534,82 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "storm"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "phase": "fishing",
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        },
+                        "per_npc.fishing_beach_npc_fisher": {
+                            "name": "Sam",
+                            "description": "fisher",
+                            "fullDescription": "fisher",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47817,9 +51629,9 @@
                     "stray-dog",
                     "creature"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/beach/main.twee",
                 "trigger": {
@@ -47830,12 +51642,166 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "beach",
+                        "bus": "fishingBeach",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 22,
+                        "daystate": "night"
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "daily.fishing.fishingBeach": {
+                            "sessionStartTime": 0,
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
+                },
+                "allowCommit": true,
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:pool:fishing-coast-path-wait-loop:bite",
+                "title": "Fishing Coast Path Wait Loop: Fish Bite",
+                "titleZhCN": "海岸小径垂钓：鱼儿上钩",
+                "interactionForm": "occupation-activity",
+                "groupId": "occupation:fishing",
+                "groupTitle": "Fishing",
+                "groupTitleZhCN": "钓鱼系统",
+                "tags": [
+                    "fishing",
+                    "0.5.12"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "live",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "special-fishing/coast-path/main.twee",
+                "trigger": {
+                    "kind": "pool-pin",
+                    "pool": "Fishing Coast Path Wait Loop",
+                    "poolEventId": "bite",
+                    "entryPassage": "Fishing Coast Path Wait"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 12
+                    },
+                    "location": {
+                        "location": "coastpath",
+                        "bus": "fishingCoastPath",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "items": {
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
+                    },
+                    "flags": {
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "locationsFound": [
+                                "fishingCoastPath"
+                            ]
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingCoastPath.sessionStartTime": 0
+                    }
+                },
+                "allowCommit": true,
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:pool:fishing-coast-path-wait-loop:clothing",
+                "title": "Fishing Coast Path Wait Loop: Clothing Catch",
+                "titleZhCN": "海岸小径垂钓：钓到衣物",
+                "interactionForm": "occupation-activity",
+                "groupId": "occupation:fishing",
+                "groupTitle": "Fishing",
+                "groupTitleZhCN": "钓鱼系统",
+                "tags": [
+                    "fishing",
+                    "0.5.12"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "live",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "special-fishing/coast-path/main.twee",
+                "trigger": {
+                    "kind": "pool-pin",
+                    "pool": "Fishing Coast Path Wait Loop",
+                    "poolEventId": "clothing",
+                    "entryPassage": "Fishing Coast Path Wait"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 12
+                    },
+                    "location": {
+                        "location": "coastpath",
+                        "bus": "fishingCoastPath",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "items": {
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
+                    },
+                    "flags": {
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "locationsFound": [
+                                "fishingCoastPath"
+                            ]
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingCoastPath.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47853,9 +51819,9 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/forest-lake/main.twee",
                 "trigger": {
@@ -47866,12 +51832,38 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "bear",
+                                "eventDanger": 2
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47889,7 +51881,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -47902,12 +51894,101 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
+                },
+                "allowCommit": true,
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:pool:fishing-forest-lake-wait-loop:bite",
+                "title": "Fishing Forest Lake Wait Loop: Fish Bite",
+                "titleZhCN": "森林湖钓鱼：鱼儿上钩",
+                "interactionForm": "occupation-activity",
+                "groupId": "occupation:fishing",
+                "groupTitle": "Fishing",
+                "groupTitleZhCN": "钓鱼系统",
+                "tags": [
+                    "fishing",
+                    "0.5.12"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "live",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "special-fishing/forest-lake/main.twee",
+                "trigger": {
+                    "kind": "pool-pin",
+                    "pool": "Fishing Forest Lake Wait Loop",
+                    "poolEventId": "bite",
+                    "entryPassage": "Fishing Forest Lake Wait"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 12
+                    },
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "items": {
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
+                    },
+                    "flags": {
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47925,9 +52006,9 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/forest-lake/main.twee",
                 "trigger": {
@@ -47938,12 +52019,38 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "boar",
+                                "eventDanger": 2
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47961,7 +52068,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -47974,12 +52081,38 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -47997,9 +52130,9 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/forest-lake/main.twee",
                 "trigger": {
@@ -48010,12 +52143,39 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "weatherObj.ice.lake": 50,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48036,9 +52196,9 @@
                     "slime",
                     "creature"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/forest-lake/main.twee",
                 "trigger": {
@@ -48049,12 +52209,39 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "settings.swarmsEnabled": true,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48073,9 +52260,9 @@
                     "fishing",
                     "plant-person"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/forest-lake/main.twee",
                 "trigger": {
@@ -48086,12 +52273,40 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "plant",
+                                "eventDanger": 2
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "hallucinations": 2,
+                        "settings.tentaclesEnabled": true,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48111,9 +52326,9 @@
                     "plant-person",
                     "creature"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/forest-lake/main.twee",
                 "trigger": {
@@ -48124,12 +52339,40 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "plantPerson",
+                                "eventDanger": 2
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "hallucinations": 2,
+                        "settings.plantsEnabled": true,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48149,9 +52392,9 @@
                     "plant-person",
                     "creature"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/forest-lake/main.twee",
                 "trigger": {
@@ -48162,12 +52405,40 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "hallucinations": 2,
+                        "settings.plantsEnabled": true,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48186,9 +52457,9 @@
                     "fishing",
                     "plant-person"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/forest-lake/main.twee",
                 "trigger": {
@@ -48199,12 +52470,40 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "hallucinations": 2,
+                        "settings.tentaclesEnabled": true,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48222,9 +52521,9 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/forest-lake/main.twee",
                 "trigger": {
@@ -48235,12 +52534,38 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "wolf",
+                                "eventDanger": 2
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48258,7 +52583,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -48271,12 +52596,103 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingForestLake": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "lake",
+                        "bus": "fishingForestLake",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingForestLake.sessionStartTime": 0
+                    }
+                },
+                "allowCommit": true,
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:pool:fishing-moor-wait-loop:bite",
+                "title": "Fishing Moor Wait Loop: Fish Bite",
+                "titleZhCN": "荒原垂钓：鱼儿上钩",
+                "interactionForm": "occupation-activity",
+                "groupId": "occupation:fishing",
+                "groupTitle": "Fishing",
+                "groupTitleZhCN": "钓鱼系统",
+                "tags": [
+                    "fishing",
+                    "0.5.12"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "live",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "special-fishing/moor/main.twee",
+                "trigger": {
+                    "kind": "pool-pin",
+                    "pool": "Fishing Moor Wait Loop",
+                    "poolEventId": "bite",
+                    "entryPassage": "Fishing Moor Wait"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 12
+                    },
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "items": {
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
+                    },
+                    "flags": {
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48296,9 +52712,9 @@
                     "stray-cat",
                     "creature"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/moor/main.twee",
                 "trigger": {
@@ -48309,12 +52725,40 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "cat",
+                                "eventDanger": 2
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48334,7 +52778,7 @@
                     "stray-cat",
                     "creature"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -48347,12 +52791,40 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48372,7 +52844,7 @@
                     "stray-fox",
                     "creature"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -48385,12 +52857,44 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor": {
+                            "sessionStartTime": 0,
+                            "fox": {},
+                            "hikers": {}
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48410,7 +52914,7 @@
                     "great-hawk",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -48426,9 +52930,35 @@
                         "fishingRod": true
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "npcs": [
+                        "Great Hawk"
+                    ],
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 10,
+                        "daily.fishing.fishingMoor.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48446,7 +52976,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -48459,12 +52989,130 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "blocked",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.eventArrivalTime": 0,
+                        "daily.fishing.fishingMoor": {
+                            "sessionStartTime": 0,
+                            "fox": {},
+                            "hikers": {
+                                "phase": "sit",
+                                "drinkOffered": false,
+                                "drinkCount": 0,
+                                "leaveChance": 0
+                            }
+                        },
+                        "per_npc.moor_hiker_1": {
+                            "name": "Taylor",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        },
+                        "per_npc.moor_hiker_2": {
+                            "name": "Casey",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "f",
+                            "gender": "f",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": 0,
+                            "vagina": "clothed",
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 1,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "she",
+                                "his": "her",
+                                "hers": "hers",
+                                "him": "her",
+                                "himself": "herself",
+                                "man": "woman",
+                                "boy": "girl",
+                                "men": "women"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48482,7 +53130,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -48495,12 +53143,127 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "blocked",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor": {
+                            "sessionStartTime": 0,
+                            "fox": {},
+                            "hikers": {
+                                "phase": "sit",
+                                "leaveChance": 1
+                            }
+                        },
+                        "per_npc.moor_hiker_1": {
+                            "name": "Taylor",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        },
+                        "per_npc.moor_hiker_2": {
+                            "name": "Casey",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "f",
+                            "gender": "f",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": 0,
+                            "vagina": "clothed",
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 1,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "she",
+                                "his": "her",
+                                "hers": "hers",
+                                "him": "her",
+                                "himself": "herself",
+                                "man": "woman",
+                                "boy": "girl",
+                                "men": "women"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48518,7 +53281,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -48531,12 +53294,128 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "blocked",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 19,
+                        "daystate": "dusk"
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor": {
+                            "sessionStartTime": 0,
+                            "fox": {},
+                            "hikers": {
+                                "phase": "sit",
+                                "leaveChance": 0
+                            }
+                        },
+                        "per_npc.moor_hiker_1": {
+                            "name": "Taylor",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        },
+                        "per_npc.moor_hiker_2": {
+                            "name": "Casey",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "f",
+                            "gender": "f",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": 0,
+                            "vagina": "clothed",
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 1,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "she",
+                                "his": "her",
+                                "hers": "hers",
+                                "him": "her",
+                                "himself": "herself",
+                                "man": "woman",
+                                "boy": "girl",
+                                "men": "women"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48554,7 +53433,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -48567,12 +53446,128 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "blocked",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 21,
+                        "daystate": "night"
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor": {
+                            "sessionStartTime": 0,
+                            "fox": {},
+                            "hikers": {
+                                "phase": "sit",
+                                "leaveChance": 0
+                            }
+                        },
+                        "per_npc.moor_hiker_1": {
+                            "name": "Taylor",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        },
+                        "per_npc.moor_hiker_2": {
+                            "name": "Casey",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "f",
+                            "gender": "f",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": 0,
+                            "vagina": "clothed",
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 1,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "she",
+                                "his": "her",
+                                "hers": "hers",
+                                "him": "her",
+                                "himself": "herself",
+                                "man": "woman",
+                                "boy": "girl",
+                                "men": "women"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48590,7 +53585,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -48603,12 +53598,127 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "blocked",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "storm"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor": {
+                            "sessionStartTime": 0,
+                            "fox": {},
+                            "hikers": {
+                                "phase": "sit",
+                                "leaveChance": 0
+                            }
+                        },
+                        "per_npc.moor_hiker_1": {
+                            "name": "Taylor",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        },
+                        "per_npc.moor_hiker_2": {
+                            "name": "Casey",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "f",
+                            "gender": "f",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": 0,
+                            "vagina": "clothed",
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 1,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "she",
+                                "his": "her",
+                                "hers": "hers",
+                                "him": "her",
+                                "himself": "herself",
+                                "man": "woman",
+                                "boy": "girl",
+                                "men": "women"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48626,9 +53736,9 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/moor/main.twee",
                 "trigger": {
@@ -48639,12 +53749,130 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "blocked",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "clothing": "towel",
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 1,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor": {
+                            "sessionStartTime": 0,
+                            "fox": {},
+                            "hikers": {
+                                "phase": "sit",
+                                "leaveChance": 0
+                            },
+                            "hikersOgle": 5
+                        },
+                        "per_npc.moor_hiker_1": {
+                            "name": "Taylor",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        },
+                        "per_npc.moor_hiker_2": {
+                            "name": "Casey",
+                            "description": "hiker",
+                            "fullDescription": "hiker",
+                            "pronoun": "f",
+                            "gender": "f",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": 0,
+                            "vagina": "clothed",
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 1,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "she",
+                                "his": "her",
+                                "hers": "hers",
+                                "him": "her",
+                                "himself": "herself",
+                                "man": "woman",
+                                "boy": "girl",
+                                "men": "women"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48664,9 +53892,9 @@
                     "lurker",
                     "creature"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/moor/main.twee",
                 "trigger": {
@@ -48677,12 +53905,41 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "lurker",
+                                "eventDanger": 2
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "settings.lurkersEnabled": true,
+                        "daily.fishing.fishingMoor.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48702,9 +53959,9 @@
                     "lurker",
                     "creature"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/moor/main.twee",
                 "trigger": {
@@ -48715,12 +53972,41 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "settings.lurkersEnabled": true,
+                        "daily.fishing.fishingMoor.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48738,7 +54024,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -48751,12 +54037,41 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "moorHikers",
+                                "eventDanger": 2
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48774,9 +54089,9 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/moor/main.twee",
                 "trigger": {
@@ -48787,12 +54102,40 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "moorHikers",
+                                "eventDanger": 2
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor.sessionStartTime": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48810,7 +54153,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -48823,12 +54166,110 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "fishingMoor": {
+                                "event": "none",
+                                "eventDanger": 0
+                            }
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "moor",
+                        "bus": "fishingMoor",
+                        "outside": 1,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "moor": 55,
+                        "moor_hunt": 0,
+                        "daily.fishing.fishingMoor.sessionStartTime": 0
+                    }
+                },
+                "allowCommit": true,
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:pool:fishing-pier-wait-loop:bite",
+                "title": "Fishing Pier Wait Loop: Fish Bite",
+                "titleZhCN": "码头钓鱼：鱼儿上钩",
+                "interactionForm": "occupation-activity",
+                "groupId": "occupation:fishing",
+                "groupTitle": "Fishing",
+                "groupTitleZhCN": "钓鱼系统",
+                "tags": [
+                    "fishing",
+                    "0.5.12"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "live",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "special-fishing/pier/main.twee",
+                "trigger": {
+                    "kind": "pool-pin",
+                    "pool": "Fishing Pier Wait Loop",
+                    "poolEventId": "bite",
+                    "entryPassage": "Fishing Pier Wait"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 12
+                    },
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "items": {
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
+                    },
+                    "flags": {
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48846,7 +54287,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -48859,12 +54300,45 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48883,7 +54357,7 @@
                     "fishing",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -48896,12 +54370,95 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {
+                                "herring": {
+                                    "numCaught": 50,
+                                    "largest": 45,
+                                    "foundIn": [
+                                        "fishingPier"
+                                    ]
+                                }
+                            },
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "locationsFound": []
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "phase": "fishing",
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        },
+                        "per_npc.fishing_pier_npc_fisher": {
+                            "name": "Alex",
+                            "description": "fisher",
+                            "fullDescription": "fisher",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48919,9 +54476,9 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/pier/main.twee",
                 "trigger": {
@@ -48932,12 +54489,89 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "clothing": "towel",
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "exposed": 1,
+                        "daily.fishing.eventArrivalTime": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "phase": "fishing",
+                                "age": 0
+                            },
+                            "fisherOgle": 5
+                        },
+                        "per_npc.fishing_pier_npc_fisher": {
+                            "name": "Alex",
+                            "description": "fisher",
+                            "fullDescription": "fisher",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48955,7 +54589,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -48968,12 +54602,86 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 20
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "phase": "fishing",
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        },
+                        "per_npc.fishing_pier_npc_fisher": {
+                            "name": "Alex",
+                            "description": "fisher",
+                            "fullDescription": "fisher",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -48993,9 +54701,9 @@
                     "swarm",
                     "creature"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/pier/main.twee",
                 "trigger": {
@@ -49006,12 +54714,46 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "settings.swarmsEnabled": true,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -49029,7 +54771,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -49042,12 +54784,45 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -49067,7 +54842,7 @@
                     "baitshop",
                     "0.5.12"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -49080,12 +54855,88 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "baitShopIntro": "fullIntro",
+                            "baitShopRequestsCompleted": 0
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.baitShopRequest": "willRequest",
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        },
+                        "per_npc.bait_shop_owner": {
+                            "name": "Morgan",
+                            "description": "middle-aged fisher",
+                            "fullDescription": "middle-aged fisher",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -49105,7 +54956,7 @@
                     "tentacle",
                     "creature"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -49118,12 +54969,45 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -49143,7 +55027,7 @@
                     "whitney",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -49156,12 +55040,52 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "whitney": {}
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 16
+                    },
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -49181,7 +55105,7 @@
                     "whitney",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -49194,12 +55118,57 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "whitney": {}
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 16
+                    },
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.eventArrivalTime": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "phase": "idle",
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        },
+                        "weekly.fishing": {
+                            "whitneyBet": false
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -49217,7 +55186,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -49230,12 +55199,53 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "whitney": {}
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 20
+                    },
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "phase": "bet",
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -49253,7 +55263,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -49266,12 +55276,93 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "whitney": {}
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 16
+                    },
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "phase": "fishing",
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        },
+                        "per_npc.fishing_pier_npc_fisher": {
+                            "name": "Alex",
+                            "description": "fisher",
+                            "fullDescription": "fisher",
+                            "pronoun": "m",
+                            "gender": "m",
+                            "adult": 1,
+                            "teen": 0,
+                            "type": "human",
+                            "monster": 0,
+                            "penis": "clothed",
+                            "vagina": 0,
+                            "lefthand": 0,
+                            "righthand": 0,
+                            "mouth": 0,
+                            "location": {
+                                "head": 0,
+                                "genitals": 0
+                            },
+                            "bold": 0,
+                            "healthmax": 100,
+                            "health": 100,
+                            "arousalmax": 100,
+                            "arousal": 0,
+                            "trust": 0,
+                            "anger": 0,
+                            "stance": 0,
+                            "index": 0,
+                            "virginity": {},
+                            "pronouns": {
+                                "he": "he",
+                                "his": "his",
+                                "hers": "his",
+                                "him": "him",
+                                "himself": "himself",
+                                "man": "man",
+                                "boy": "boy",
+                                "men": "men"
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -49291,9 +55382,9 @@
                     "whitney",
                     "0.5.13"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "special-fishing/pier/main.twee",
                 "trigger": {
@@ -49304,12 +55395,55 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "whitney": {}
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 16
+                    },
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "whitneyromance": 1,
+                        "daily.fishing.eventArrivalTime": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "phase": "idle",
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -49327,7 +55461,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -49340,12 +55474,53 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "whitney": {}
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 16
+                    },
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "phase": "idle",
+                                "age": 13,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -49363,7 +55538,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -49376,12 +55551,53 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true,
+                            "whitney": {}
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "clear"
+                    },
+                    "time": {
+                        "hour": 20
+                    },
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "phase": "idle",
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -49399,7 +55615,7 @@
                 "tags": [
                     "fishing"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -49412,12 +55628,45 @@
                 },
                 "setup": {
                     "items": {
-                        "fishingRod": true
+                        "fishingRod": true,
+                        "bait": {
+                            "type": "bread",
+                            "amount": 5,
+                            "autoRebait": true
+                        }
                     },
                     "flags": {
-                        "fishing": true
+                        "fishing": {
+                            "record": {},
+                            "waitsSinceLastCatch": 0,
+                            "autoRebait": true
+                        }
                     },
-                    "location": "pier"
+                    "location": {
+                        "location": "mer_pier",
+                        "bus": "fishingPier",
+                        "outside": 0,
+                        "weather": "storm"
+                    },
+                    "time": {
+                        "hour": 12
+                    },
+                    "variables": {
+                        "leftarm": 0,
+                        "rightarm": 0,
+                        "daily.fishing.fishingPier": {
+                            "sessionStartTime": 0,
+                            "whitney": {
+                                "age": 0,
+                                "pcCider": 0,
+                                "pcCiderTotal": 0
+                            },
+                            "fisher": {
+                                "age": 0
+                            },
+                            "fisherOgle": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50037,8 +56286,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -50047,14 +56296,80 @@
                 },
                 "setup": {
                     "location": "studio",
-                    "npcs": [
-                        "Briar",
-                        "Niki"
-                    ]
+                    "npcs": {
+                        "Briar": {
+                            "init": 1
+                        },
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "studio",
+                    "outside": 0,
+                    "variables": {
+                        "photo": {},
+                        "nikiSeen": [
+                            "studio"
+                        ]
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Photo",
                 "sourceFile": "overworld-town/loc-photography/main.twee",
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:photo-ask",
+                "title": "Photo Ask (High Street Flyers Job)",
+                "titleZhCN": "向 Niki 询问高街传单打工前置",
+                "interactionForm": "occupation-activity",
+                "groupId": "occupation:photography",
+                "groupTitle": "Photography & Flyers",
+                "groupTitleZhCN": "摄影棚与高街传单",
+                "tags": [
+                    "photography",
+                    "niki",
+                    "flyers",
+                    "0.5.13"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "sourceFile": "overworld-town/loc-photography/main.twee",
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Photo Ask"
+                },
+                "setup": {
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "location": "studio",
+                    "bus": "studio",
+                    "outside": 0,
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "variables": {
+                        "photo": {},
+                        "nikiSeen": [
+                            "studio"
+                        ]
+                    }
+                },
+                "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },
@@ -50107,8 +56422,8 @@
                     "niki",
                     "0.5.11"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "trigger": {
@@ -50116,10 +56431,25 @@
                     "passage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "high",
-                    "npcs": [
-                        "Niki"
-                    ]
+                    "location": "studio",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "time": {
+                        "hour": 12,
+                        "dayState": "day"
+                    },
+                    "bus": "studio",
+                    "outside": 0,
+                    "variables": {
+                        "photo": {},
+                        "nikiSeen": [
+                            "studio"
+                        ]
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Photo High Start",
@@ -50178,8 +56508,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50190,7 +56520,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50209,8 +56614,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50221,7 +56626,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50240,8 +56720,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50252,7 +56732,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50271,8 +56826,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50283,7 +56838,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50302,8 +56932,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50314,7 +56944,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50333,8 +57038,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50345,7 +57050,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50364,8 +57144,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50376,7 +57156,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50395,8 +57250,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50407,7 +57262,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50426,8 +57356,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50438,7 +57368,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50457,8 +57462,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50469,7 +57474,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50488,8 +57568,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50500,7 +57580,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 5,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 1,
+                            "shop": 0,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50519,8 +57674,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50531,7 +57686,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 14,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 30,
+                        "photo_timer": 60,
+                        "photo_flyers": 40,
+                        "photo_interest": 8,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 2,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50550,8 +57780,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50562,7 +57792,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 14,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 35,
+                        "photo_timer": 60,
+                        "photo_flyers": 50,
+                        "photo_interest": 10,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 4,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50581,9 +57886,9 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
                 "trigger": {
@@ -50593,7 +57898,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 14,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 45,
+                        "photo_timer": 60,
+                        "photo_flyers": 70,
+                        "photo_interest": 12,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 6,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50612,9 +57992,9 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
                 "trigger": {
@@ -50624,7 +58004,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 14,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 55,
+                        "photo_timer": 60,
+                        "photo_flyers": 90,
+                        "photo_interest": 15,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 8,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50643,9 +58098,9 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
                 "trigger": {
@@ -50655,7 +58110,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 14,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 65,
+                        "photo_timer": 60,
+                        "photo_flyers": 110,
+                        "photo_interest": 20,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 12,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50674,8 +58204,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50686,7 +58216,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 1,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 0,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50705,8 +58310,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50717,7 +58322,85 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        },
+                        "fame": {
+                            "model": 200
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50736,8 +58419,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50748,7 +58431,85 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        },
+                        "fame": {
+                            "model": 400
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50767,8 +58528,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50779,7 +58540,85 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        },
+                        "fame": {
+                            "model": 600
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50798,8 +58637,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50810,7 +58649,85 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        },
+                        "fame": {
+                            "model": 800
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50829,8 +58746,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50841,7 +58758,85 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        },
+                        "fame": {
+                            "model": 1000
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50860,8 +58855,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50872,7 +58867,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 2,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 0,
+                            "shopping_centre": 0,
+                            "park": 1,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50891,8 +58961,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50903,7 +58973,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 7,
+                        "photo_attention": {
+                            "sea": 1,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 0,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50922,8 +59067,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50934,7 +59079,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50953,8 +59173,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50965,7 +59185,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 3,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 0,
+                            "shopping_centre": 1,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -50984,8 +59279,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -50996,7 +59291,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "clear",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 20,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 6,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 1,
+                            "bus_stop": 0,
+                            "shop": 0,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -51015,8 +59385,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -51027,7 +59397,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "rain",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 15,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -51046,8 +59491,8 @@
                     "photography",
                     "niki"
                 ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
                 "sourceFile": "overworld-town/loc-photography/widgets.twee",
@@ -51058,7 +59503,82 @@
                     "entryPassage": "Photo High Start"
                 },
                 "setup": {
-                    "location": "studio"
+                    "location": "town",
+                    "time": {
+                        "hour": 13,
+                        "dayState": "day"
+                    },
+                    "bus": "high",
+                    "outside": 1,
+                    "weather": "snow",
+                    "npcs": {
+                        "Niki": {
+                            "init": 1,
+                            "state": "active"
+                        }
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "over_upper": {
+                                "name": "kaiju costume",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_lower": {
+                                "name": "kaiju bottoms",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            },
+                            "over_head": {
+                                "name": "kaiju hood",
+                                "variable": "kaiju",
+                                "set": "kaiju",
+                                "type": [
+                                    "costume",
+                                    "rainproof"
+                                ],
+                                "integrity": 500,
+                                "integrity_max": 500,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "variables": {
+                        "stress": 0,
+                        "stressmax": 10000,
+                        "photo": {
+                            "job": "kaiju"
+                        },
+                        "photo_heat": 10,
+                        "photo_timer": 60,
+                        "photo_flyers": 20,
+                        "photo_interest": 5,
+                        "photo_location": 4,
+                        "photo_attention": {
+                            "sea": 0,
+                            "statue": 0,
+                            "bus_stop": 0,
+                            "shop": 1,
+                            "shopping_centre": 0,
+                            "park": 0,
+                            "forest": 0
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
