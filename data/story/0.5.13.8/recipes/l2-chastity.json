@@ -1,0 +1,4592 @@
+{
+  "schemaVersion": 2,
+  "gameVersion": "0.5.13.8",
+  "description": "Ticket T7 (#32): Promote all 70 standalone chastity recipes (42 passage + 12 seasonal + 16 inline pool) to playabilityTier L2 with deep DoL 0.5.13.8 prerequisites.",
+  "overrides": {
+    "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "需启用贞操带优先覆盖（Whitney 来源），且满足 $gwylan.requestDone 与 hold='chastity'",
+        "支持普通、神殿来源、黄金贞操带（王水食谱前置）与寄生虫检查分支"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": "forest_shop",
+        "clothing": "casual",
+        "npcs": {
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Gwylan": {
+            "init": 1,
+            "love": 5,
+            "dom": 10,
+            "lust": 10
+          }
+        },
+        "chastity": {
+          "required": true,
+          "origin": "Whitney"
+        },
+        "variables": {
+          "gwylanTalked": [],
+          "gwylanSeen": [
+            "request_tutorial"
+          ],
+          "gwylanJordanChastity": 0,
+          "hypnosis_traits.devotion": 0,
+          "badEndStats": [],
+          "daily.gwylan.request": false,
+          "parasite.penis.name": 0,
+          "parasite.clit.name": 0,
+          "penilechastityparasite": 0,
+          "vaginalchastityparasite": 0,
+          "analchastityparasite": 0,
+          "speech_attitude": "neutral",
+          "gwylan": {
+            "progress": 0,
+            "stage": 0,
+            "sea": 0,
+            "wary": 0,
+            "robin": 0,
+            "purged": 0,
+            "punishment": 0,
+            "ritualMissed": false,
+            "timer": {},
+            "request": {
+              "event": null,
+              "items": [],
+              "command": false,
+              "hold": "chastity"
+            },
+            "requestCount": 1,
+            "requestDone": true,
+            "requestLast": {}
+          },
+          "phase": 0,
+          "worn.neck": {
+            "name": "naked",
+            "type": [
+              "naked"
+            ],
+            "cursed": 0
+          },
+          "uncomfortable.underwear": true
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal-2": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "需启用贞操带优先覆盖（默认神殿来源；支持寄生虫槽位与黄金带分支切换）"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": "forest_shop",
+        "clothing": "casual",
+        "npcs": {
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Gwylan": {
+            "init": 1,
+            "love": 5,
+            "dom": 10,
+            "lust": 10
+          }
+        },
+        "chastity": {
+          "required": true,
+          "origin": "temple"
+        },
+        "variables": {
+          "gwylanTalked": [],
+          "gwylanSeen": [
+            "request_tutorial"
+          ],
+          "gwylanJordanChastity": 0,
+          "hypnosis_traits.devotion": 0,
+          "badEndStats": [],
+          "daily.gwylan.request": false,
+          "parasite.penis.name": 0,
+          "parasite.clit.name": 0,
+          "penilechastityparasite": 0,
+          "vaginalchastityparasite": 0,
+          "analchastityparasite": 0,
+          "speech_attitude": "neutral",
+          "gwylan": {
+            "progress": 0,
+            "stage": 0,
+            "sea": 0,
+            "wary": 0,
+            "robin": 0,
+            "purged": 0,
+            "punishment": 0,
+            "ritualMissed": false,
+            "timer": {},
+            "request": {
+              "event": null,
+              "items": [],
+              "command": false
+            },
+            "requestCount": 1,
+            "requestDone": true,
+            "requestLast": {
+              "hold": "chastity"
+            }
+          },
+          "phase": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal-gold": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "需启用贞操带优先覆盖（variant: gold chastity belt, origin: Underwater Temple）",
+        "预设 Gwylan 黄金带拆解委托食材清单，沙盒试玩可安全推进至 Gold 2"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": {
+          "location": "forest_shop_garden",
+          "outside": 0
+        },
+        "clothing": "casual",
+        "npcs": {
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Gwylan": {
+            "init": 1,
+            "love": 5,
+            "dom": 10,
+            "lust": 10
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "gold chastity belt",
+          "origin": "Underwater Temple"
+        },
+        "variables": {
+          "gwylanTalked": [],
+          "gwylanSeen": [
+            "request_tutorial",
+            "chastity_gold"
+          ],
+          "gwylanJordanChastity": 0,
+          "hypnosis_traits.devotion": 0,
+          "badEndStats": [],
+          "daily.gwylan.request": false,
+          "parasite.penis.name": 0,
+          "parasite.clit.name": 0,
+          "penilechastityparasite": 0,
+          "vaginalchastityparasite": 0,
+          "analchastityparasite": 0,
+          "speech_attitude": "neutral",
+          "gwylan": {
+            "progress": 0,
+            "stage": 0,
+            "sea": 0,
+            "wary": 0,
+            "robin": 0,
+            "purged": 0,
+            "punishment": 0,
+            "ritualMissed": false,
+            "timer": {},
+            "request": {
+              "event": "chastity",
+              "items": [
+                {
+                  "name": "salt",
+                  "amount": 500,
+                  "owned": 500
+                },
+                {
+                  "name": "sugar",
+                  "amount": 250,
+                  "owned": 250
+                }
+              ],
+              "command": false
+            },
+            "requestCount": 1,
+            "requestDone": true,
+            "requestLast": {}
+          },
+          "phase": 0,
+          "worn.neck": {
+            "name": "naked",
+            "type": [
+              "naked"
+            ],
+            "cursed": 0
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal-gold-2": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "需佩戴 gold chastity belt（Underwater Temple），进入更衣准备病号服/工作靴环节"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": "forest_shop",
+        "clothing": "casual",
+        "npcs": {
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Gwylan": {
+            "init": 1,
+            "love": 5,
+            "dom": 10,
+            "lust": 10
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "gold chastity belt",
+          "origin": "Underwater Temple"
+        },
+        "variables": {
+          "gwylanTalked": [],
+          "gwylanSeen": [
+            "request_tutorial",
+            "chastity_gold"
+          ],
+          "gwylanJordanChastity": 0,
+          "hypnosis_traits.devotion": 0,
+          "badEndStats": [],
+          "daily.gwylan.request": false,
+          "parasite.penis.name": 0,
+          "parasite.clit.name": 0,
+          "penilechastityparasite": 0,
+          "vaginalchastityparasite": 0,
+          "analchastityparasite": 0,
+          "speech_attitude": "neutral",
+          "gwylan": {
+            "progress": 0,
+            "stage": 0,
+            "sea": 0,
+            "wary": 0,
+            "robin": 0,
+            "purged": 0,
+            "punishment": 0,
+            "ritualMissed": false,
+            "timer": {},
+            "request": {
+              "event": "chastity",
+              "items": [],
+              "command": false
+            },
+            "requestCount": 1,
+            "requestDone": true,
+            "requestLast": {}
+          },
+          "phase": 0,
+          "store.upper": [],
+          "store.lower": []
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal-gold-3": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "需佩戴 gold chastity belt，穿戴病号服与工作靴并寄存原始衣物于 gwylanChastity 槽位"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": "forest_shop",
+        "clothing": {
+          "preset": "naked",
+          "worn": {
+            "upper": {
+              "name": "patient gown",
+              "variable": "patientgown",
+              "type": [
+                "normal"
+              ],
+              "integrity": 200,
+              "integrity_max": 200,
+              "exposed": 0
+            },
+            "feet": {
+              "name": "work boots",
+              "variable": "workboots",
+              "type": [
+                "normal",
+                "rugged"
+              ],
+              "integrity": 200,
+              "integrity_max": 200,
+              "colour": "black",
+              "exposed": 0
+            }
+          }
+        },
+        "npcs": {
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Gwylan": {
+            "init": 1,
+            "love": 5,
+            "dom": 10,
+            "lust": 10
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "gold chastity belt",
+          "origin": "Underwater Temple"
+        },
+        "variables": {
+          "gwylanTalked": [],
+          "gwylanSeen": [
+            "request_tutorial",
+            "chastity_gold"
+          ],
+          "gwylanJordanChastity": 0,
+          "hypnosis_traits.devotion": 0,
+          "badEndStats": [],
+          "daily.gwylan.request": false,
+          "parasite.penis.name": 0,
+          "parasite.clit.name": 0,
+          "penilechastityparasite": 0,
+          "vaginalchastityparasite": 0,
+          "analchastityparasite": 0,
+          "speech_attitude": "neutral",
+          "gwylan": {
+            "progress": 0,
+            "stage": 0,
+            "sea": 0,
+            "wary": 0,
+            "robin": 0,
+            "purged": 0,
+            "punishment": 0,
+            "ritualMissed": false,
+            "timer": {},
+            "request": {
+              "event": "chastity",
+              "items": [],
+              "command": false
+            },
+            "requestCount": 1,
+            "requestDone": true,
+            "requestLast": {}
+          },
+          "phase": 0,
+          "sciencetrait": 3,
+          "store.upper": [
+            {
+              "name": "t-shirt",
+              "variable": "tshirt",
+              "type": [
+                "normal"
+              ],
+              "integrity": 200,
+              "integrity_max": 200,
+              "exposed": 0,
+              "location": "gwylanChastity"
+            }
+          ],
+          "store.lower": [
+            {
+              "name": "shorts",
+              "variable": "shorts",
+              "type": [
+                "normal"
+              ],
+              "integrity": 200,
+              "integrity_max": 200,
+              "exposed": 0,
+              "location": "gwylanChastity"
+            }
+          ]
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal-gold-4": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "需佩戴 gold chastity belt 与防护面罩，初始化压力/创伤/闪回状态"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": "forest_shop",
+        "clothing": {
+          "preset": "naked",
+          "worn": {
+            "upper": {
+              "name": "patient gown",
+              "variable": "patientgown",
+              "type": [
+                "normal"
+              ],
+              "integrity": 200,
+              "integrity_max": 200,
+              "exposed": 0
+            },
+            "feet": {
+              "name": "work boots",
+              "variable": "workboots",
+              "type": [
+                "normal",
+                "rugged"
+              ],
+              "integrity": 200,
+              "integrity_max": 200,
+              "colour": "black",
+              "exposed": 0
+            },
+            "face": {
+              "name": "surgical mask",
+              "variable": "surgicalmask",
+              "type": [
+                "mask"
+              ],
+              "integrity": 200,
+              "integrity_max": 200,
+              "colour": "blue",
+              "exposed": 0
+            }
+          }
+        },
+        "npcs": {
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Gwylan": {
+            "init": 1,
+            "love": 5,
+            "dom": 10,
+            "lust": 10
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "gold chastity belt",
+          "origin": "Underwater Temple"
+        },
+        "variables": {
+          "gwylanTalked": [],
+          "gwylanSeen": [
+            "request_tutorial",
+            "chastity_gold"
+          ],
+          "gwylanJordanChastity": 0,
+          "hypnosis_traits.devotion": 0,
+          "badEndStats": [],
+          "daily.gwylan.request": false,
+          "parasite.penis.name": 0,
+          "parasite.clit.name": 0,
+          "penilechastityparasite": 0,
+          "vaginalchastityparasite": 0,
+          "analchastityparasite": 0,
+          "speech_attitude": "neutral",
+          "gwylan": {
+            "progress": 0,
+            "stage": 0,
+            "sea": 0,
+            "wary": 0,
+            "robin": 0,
+            "purged": 0,
+            "punishment": 0,
+            "ritualMissed": false,
+            "timer": {},
+            "request": {
+              "event": "chastity",
+              "items": [],
+              "command": false
+            },
+            "requestCount": 1,
+            "requestDone": true,
+            "requestLast": {}
+          },
+          "phase": 0,
+          "phase2": 0,
+          "stress": 0,
+          "stressmax": 10000,
+          "trauma": 0,
+          "traumamax": 5000,
+          "controlled": 0,
+          "flashbackschoolready": 0,
+          "store.upper": [
+            {
+              "name": "t-shirt",
+              "variable": "tshirt",
+              "type": [
+                "normal"
+              ],
+              "integrity": 200,
+              "integrity_max": 200,
+              "exposed": 0,
+              "location": "gwylanChastity"
+            }
+          ],
+          "store.lower": [
+            {
+              "name": "shorts",
+              "variable": "shorts",
+              "type": [
+                "normal"
+              ],
+              "integrity": 200,
+              "integrity_max": 200,
+              "exposed": 0,
+              "location": "gwylanChastity"
+            }
+          ]
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal-gold-5": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "王水溶蚀黄金贞操带收尾段落：自动取回 gwylanChastity 寄存衣物并掉落贞操寄生虫（若装备）"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": "forest_shop",
+        "clothing": {
+          "preset": "naked",
+          "worn": {
+            "upper": {
+              "name": "patient gown",
+              "variable": "patientgown",
+              "type": [
+                "normal"
+              ],
+              "integrity": 200,
+              "integrity_max": 200,
+              "exposed": 0
+            },
+            "feet": {
+              "name": "work boots",
+              "variable": "workboots",
+              "type": [
+                "normal",
+                "rugged"
+              ],
+              "integrity": 200,
+              "integrity_max": 200,
+              "colour": "black",
+              "exposed": 0
+            },
+            "face": {
+              "name": "surgical mask",
+              "variable": "surgicalmask",
+              "type": [
+                "mask"
+              ],
+              "integrity": 200,
+              "integrity_max": 200,
+              "colour": "blue",
+              "exposed": 0
+            }
+          }
+        },
+        "npcs": {
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Gwylan": {
+            "init": 1,
+            "love": 5,
+            "dom": 10,
+            "lust": 10
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "gold chastity belt",
+          "origin": "Underwater Temple"
+        },
+        "variables": {
+          "gwylanTalked": [],
+          "gwylanSeen": [
+            "request_tutorial",
+            "chastity_gold"
+          ],
+          "gwylanJordanChastity": 0,
+          "hypnosis_traits.devotion": 0,
+          "badEndStats": [],
+          "daily.gwylan.request": false,
+          "parasite.penis.name": 0,
+          "parasite.clit.name": 0,
+          "penilechastityparasite": 0,
+          "vaginalchastityparasite": 0,
+          "analchastityparasite": 0,
+          "speech_attitude": "neutral",
+          "gwylan": {
+            "progress": 0,
+            "stage": 0,
+            "sea": 0,
+            "wary": 0,
+            "robin": 0,
+            "purged": 0,
+            "punishment": 0,
+            "ritualMissed": false,
+            "timer": {},
+            "request": {
+              "event": "chastity",
+              "items": [],
+              "command": true
+            },
+            "requestCount": 1,
+            "requestDone": true,
+            "requestLast": {
+              "event": "chastity",
+              "hold": "chastity"
+            }
+          },
+          "phase": 0,
+          "phase2": 0,
+          "hallucinations": 0,
+          "daily.gwylan.jasper": false,
+          "store.upper": [
+            {
+              "name": "t-shirt",
+              "variable": "tshirt",
+              "type": [
+                "normal"
+              ],
+              "integrity": 200,
+              "integrity_max": 200,
+              "exposed": 0,
+              "location": "gwylanChastity"
+            }
+          ],
+          "store.lower": [
+            {
+              "name": "shorts",
+              "variable": "shorts",
+              "type": [
+                "normal"
+              ],
+              "integrity": 200,
+              "integrity_max": 200,
+              "exposed": 0,
+              "location": "gwylanChastity"
+            }
+          ]
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:gwylan-chastity-removed": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "已通过其他途径摘除贞操带后回报 Gwylan；会修改 gwylan 委托计数与已见标记，默认沙盒试玩"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": "forest_shop",
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "genitals": "naked"
+          }
+        },
+        "npcs": {
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Gwylan": {
+            "init": 1,
+            "love": 5,
+            "dom": 10,
+            "lust": 10
+          }
+        },
+        "chastity": {
+          "required": false
+        },
+        "variables": {
+          "gwylanTalked": [],
+          "gwylanSeen": [
+            "request_tutorial"
+          ],
+          "gwylanJordanChastity": 0,
+          "hypnosis_traits.devotion": 0,
+          "badEndStats": [],
+          "daily.gwylan.request": false,
+          "parasite.penis.name": 0,
+          "parasite.clit.name": 0,
+          "penilechastityparasite": 0,
+          "vaginalchastityparasite": 0,
+          "analchastityparasite": 0,
+          "speech_attitude": "neutral",
+          "gwylan": {
+            "progress": 0,
+            "stage": 0,
+            "sea": 0,
+            "wary": 0,
+            "robin": 0,
+            "purged": 0,
+            "punishment": 0,
+            "ritualMissed": false,
+            "timer": {},
+            "request": {
+              "event": "chastity",
+              "items": [],
+              "command": true
+            },
+            "requestCount": 1,
+            "requestDone": true,
+            "requestLast": {
+              "event": "chastity",
+              "hold": "chastity"
+            }
+          },
+          "phase": 0,
+          "worn.genitals": {
+            "name": "naked",
+            "variable": "naked",
+            "type": [
+              "naked"
+            ],
+            "integrity": 0,
+            "integrity_max": 0,
+            "cursed": 0,
+            "origin": 0
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal-sex-refuse": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "Gwylan 索要回报拒绝分支，默认 willpowerSuccess=1 且 hypnosis_traits.devotion=0 保证沙盒稳定收敛"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": "forest_shop",
+        "clothing": "naked",
+        "npcs": {
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Gwylan": {
+            "init": 1,
+            "love": 5,
+            "dom": 10,
+            "lust": 10
+          }
+        },
+        "chastity": {
+          "required": false
+        },
+        "variables": {
+          "gwylanTalked": [],
+          "gwylanSeen": [
+            "request_tutorial"
+          ],
+          "gwylanJordanChastity": 0,
+          "hypnosis_traits.devotion": 0,
+          "badEndStats": [],
+          "daily.gwylan.request": false,
+          "parasite.penis.name": 0,
+          "parasite.clit.name": 0,
+          "penilechastityparasite": 0,
+          "vaginalchastityparasite": 0,
+          "analchastityparasite": 0,
+          "speech_attitude": "neutral",
+          "gwylan": {
+            "progress": 0,
+            "stage": 0,
+            "sea": 0,
+            "wary": 0,
+            "robin": 0,
+            "purged": 0,
+            "punishment": 0,
+            "ritualMissed": false,
+            "timer": {},
+            "request": {
+              "event": null,
+              "items": [],
+              "command": false
+            },
+            "requestCount": 1,
+            "requestDone": true,
+            "requestLast": {}
+          },
+          "phase": 0,
+          "willpowerSuccess": 1,
+          "trance": 0,
+          "molestationstart": 0,
+          "store.upper": [
+            {
+              "name": "t-shirt",
+              "variable": "tshirt",
+              "type": [
+                "normal"
+              ],
+              "integrity": 200,
+              "integrity_max": 200,
+              "exposed": 0,
+              "location": "gwylanChastity"
+            }
+          ],
+          "store.lower": [
+            {
+              "name": "shorts",
+              "variable": "shorts",
+              "type": [
+                "normal"
+              ],
+              "integrity": 200,
+              "integrity_max": 200,
+              "exposed": 0,
+              "location": "gwylanChastity"
+            }
+          ]
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal-sex": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "R2 战斗场景：默认沙盒试玩，预置 sexstart=1 与玩家高潮目标计数"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": "forest_shop",
+        "clothing": "naked",
+        "npcs": {
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m",
+            "penissize": 2
+          },
+          "Gwylan": {
+            "init": 1,
+            "love": 5,
+            "dom": 10,
+            "lust": 10
+          }
+        },
+        "chastity": {
+          "required": false
+        },
+        "variables": {
+          "gwylanTalked": [],
+          "gwylanSeen": [
+            "request_tutorial"
+          ],
+          "gwylanJordanChastity": 0,
+          "hypnosis_traits.devotion": 0,
+          "badEndStats": [],
+          "daily.gwylan.request": false,
+          "parasite.penis.name": 0,
+          "parasite.clit.name": 0,
+          "penilechastityparasite": 0,
+          "vaginalchastityparasite": 0,
+          "analchastityparasite": 0,
+          "speech_attitude": "neutral",
+          "gwylan": {
+            "progress": 0,
+            "stage": 0,
+            "sea": 0,
+            "wary": 0,
+            "robin": 0,
+            "purged": 0,
+            "punishment": 0,
+            "ritualMissed": false,
+            "timer": {},
+            "request": {
+              "event": null,
+              "items": [],
+              "command": false
+            },
+            "requestCount": 1,
+            "requestDone": true,
+            "requestLast": {}
+          },
+          "phase": 0,
+          "sexstart": 1,
+          "consensual": 1,
+          "molestationstart": 0,
+          "combat_player_orgasm_target": 1,
+          "orgasmcurrent": 0,
+          "enemytrust": 50,
+          "timer": 10,
+          "trance": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal-sex-finish": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "收尾后通过 gwylanChastity 取回寄存衣物并返回森林商店"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": "forest_shop",
+        "clothing": "naked",
+        "npcs": {
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m",
+            "penissize": 2,
+            "penis": "none",
+            "vaginal": "none"
+          },
+          "Gwylan": {
+            "init": 1,
+            "love": 5,
+            "dom": 10,
+            "lust": 10
+          }
+        },
+        "chastity": {
+          "required": false
+        },
+        "variables": {
+          "gwylanTalked": [],
+          "gwylanSeen": [
+            "request_tutorial"
+          ],
+          "gwylanJordanChastity": 0,
+          "hypnosis_traits.devotion": 0,
+          "badEndStats": [],
+          "daily.gwylan.request": false,
+          "parasite.penis.name": 0,
+          "parasite.clit.name": 0,
+          "penilechastityparasite": 0,
+          "vaginalchastityparasite": 0,
+          "analchastityparasite": 0,
+          "speech_attitude": "neutral",
+          "gwylan": {
+            "progress": 0,
+            "stage": 0,
+            "sea": 0,
+            "wary": 0,
+            "robin": 0,
+            "purged": 0,
+            "punishment": 0,
+            "ritualMissed": false,
+            "timer": {},
+            "request": {
+              "event": null,
+              "items": [],
+              "command": false
+            },
+            "requestCount": 1,
+            "requestDone": true,
+            "requestLast": {}
+          },
+          "combat_player_orgasm_target": 1,
+          "orgasmcurrent": 1,
+          "consensual": 1,
+          "enemyarousal": 500,
+          "enemyarousalmax": 500,
+          "enemyhealth": 200,
+          "penisfucked": 0,
+          "vaginafucked": 0,
+          "hallucinations": 0,
+          "store.upper": [
+            {
+              "name": "t-shirt",
+              "variable": "tshirt",
+              "type": [
+                "normal"
+              ],
+              "integrity": 200,
+              "integrity_max": 200,
+              "exposed": 0,
+              "location": "gwylanChastity"
+            }
+          ],
+          "store.lower": [
+            {
+              "name": "shorts",
+              "variable": "shorts",
+              "type": [
+                "normal"
+              ],
+              "integrity": 200,
+              "integrity_max": 200,
+              "exposed": 0,
+              "location": "gwylanChastity"
+            }
+          ]
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:mason-chastity-prompt": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "需佩戴 Winter 来源贞操带且启用贞操带优先覆盖",
+        "Mason 携带钥匙 C.npc.Mason.chastityKeyCarried >= 1，且具备露出/淫乱度阈值"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12,
+          "daystate": "day"
+        },
+        "location": "lake",
+        "clothing": "swim",
+        "npcs": {
+          "0": {
+            "name": "Mason",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Mason": {
+            "init": 1,
+            "chastityKeyCarried": 1,
+            "chastityRemoved": 0,
+            "chastityRemovalDeclined": 0,
+            "love": 25,
+            "lust": 25
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "Winter",
+          "keys": {
+            "C.npc.Mason.chastityKeyCarried": 1
+          }
+        },
+        "variables": {
+          "exhibitionism": 80,
+          "promiscuity": 40,
+          "arousal": 2000,
+          "arousalmax": 10000,
+          "femaleclimax": 0,
+          "player.penisExist": true,
+          "player.vaginaExist": true,
+          "daily.masonChastityRemovalDeclined": 0,
+          "weekly.masonChastityRemovalDeclined": 0,
+          "lowerwetstage": 0,
+          "overlowerwetstage": 0,
+          "underlowerwetstage": 0,
+          "worn.lower.vagina_exposed": 1,
+          "worn.over_lower.vagina_exposed": 1,
+          "worn.under_lower.vagina_exposed": 1,
+          "earSlime.defyCooldown": 0,
+          "speech_attitude": "neutral"
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:mason-chastity-decline": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "需佩戴 Winter 来源贞操带且启用贞操带优先覆盖",
+        "Mason 携带钥匙 C.npc.Mason.chastityKeyCarried >= 1，且具备露出/淫乱度阈值"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12,
+          "daystate": "day"
+        },
+        "location": "lake",
+        "clothing": "swim",
+        "npcs": {
+          "0": {
+            "name": "Mason",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Mason": {
+            "init": 1,
+            "chastityKeyCarried": 1,
+            "chastityRemoved": 0,
+            "chastityRemovalDeclined": 0,
+            "love": 25,
+            "lust": 25
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "Winter",
+          "keys": {
+            "C.npc.Mason.chastityKeyCarried": 1
+          }
+        },
+        "variables": {
+          "exhibitionism": 80,
+          "promiscuity": 40,
+          "arousal": 2000,
+          "arousalmax": 10000,
+          "femaleclimax": 0,
+          "player.penisExist": true,
+          "player.vaginaExist": true,
+          "daily.masonChastityRemovalDeclined": 0,
+          "weekly.masonChastityRemovalDeclined": 0,
+          "lowerwetstage": 0,
+          "overlowerwetstage": 0,
+          "underlowerwetstage": 0,
+          "worn.lower.vagina_exposed": 1,
+          "worn.over_lower.vagina_exposed": 1,
+          "worn.under_lower.vagina_exposed": 1,
+          "earSlime.defyCooldown": 0,
+          "speech_attitude": "neutral"
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:mason-chastity-ask": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "需佩戴 Winter 来源贞操带且 C.npc.Mason.chastityKeyCarried=1（询问后将推进为 2）"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12,
+          "daystate": "day"
+        },
+        "location": "lake",
+        "clothing": "swim",
+        "npcs": {
+          "0": {
+            "name": "Mason",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Mason": {
+            "init": 1,
+            "chastityKeyCarried": 1,
+            "chastityRemoved": 0,
+            "chastityRemovalDeclined": 0,
+            "love": 25,
+            "lust": 25
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "Winter",
+          "keys": {
+            "C.npc.Mason.chastityKeyCarried": 1
+          }
+        },
+        "variables": {
+          "exhibitionism": 80,
+          "promiscuity": 40,
+          "arousal": 2000,
+          "arousalmax": 10000,
+          "femaleclimax": 0,
+          "player.penisExist": true,
+          "player.vaginaExist": true,
+          "daily.masonChastityRemovalDeclined": 0,
+          "weekly.masonChastityRemovalDeclined": 0,
+          "lowerwetstage": 0,
+          "overlowerwetstage": 0,
+          "underlowerwetstage": 0,
+          "worn.lower.vagina_exposed": 1,
+          "worn.over_lower.vagina_exposed": 1,
+          "worn.under_lower.vagina_exposed": 1,
+          "earSlime.defyCooldown": 0,
+          "speech_attitude": "neutral"
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:mason-chastity-accept": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "Mason.chastityRemoved 预置为 2，摘除后累计达 3 次可无缝连接 Grab / Escape 分支"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12,
+          "daystate": "day"
+        },
+        "location": "lake",
+        "clothing": "swim",
+        "npcs": {
+          "0": {
+            "name": "Mason",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Mason": {
+            "init": 1,
+            "chastityKeyCarried": 2,
+            "chastityRemoved": 2,
+            "chastityRemovalDeclined": 0,
+            "love": 25,
+            "lust": 25
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "Winter",
+          "keys": {
+            "C.npc.Mason.chastityKeyCarried": 2
+          }
+        },
+        "variables": {
+          "exhibitionism": 80,
+          "promiscuity": 40,
+          "arousal": 2000,
+          "arousalmax": 10000,
+          "femaleclimax": 0,
+          "player.penisExist": true,
+          "player.vaginaExist": true,
+          "daily.masonChastityRemovalDeclined": 0,
+          "weekly.masonChastityRemovalDeclined": 0,
+          "lowerwetstage": 0,
+          "overlowerwetstage": 0,
+          "underlowerwetstage": 0,
+          "worn.lower.vagina_exposed": 1,
+          "worn.over_lower.vagina_exposed": 1,
+          "worn.under_lower.vagina_exposed": 1,
+          "earSlime.defyCooldown": 0,
+          "speech_attitude": "neutral"
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:mason-chastity-escape": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "需 C.npc.Mason.chastityRemoved >= 3 且保留泳装露出检查变量"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12,
+          "daystate": "day"
+        },
+        "location": "lake",
+        "clothing": "swim",
+        "npcs": {
+          "0": {
+            "name": "Mason",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Mason": {
+            "init": 1,
+            "chastityKeyCarried": 2,
+            "chastityRemoved": 3,
+            "chastityRemovalDeclined": 0,
+            "love": 25,
+            "lust": 25
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "Winter",
+          "keys": {
+            "C.npc.Mason.chastityKeyCarried": 2
+          }
+        },
+        "variables": {
+          "exhibitionism": 80,
+          "promiscuity": 40,
+          "arousal": 2000,
+          "arousalmax": 10000,
+          "femaleclimax": 0,
+          "player.penisExist": true,
+          "player.vaginaExist": true,
+          "daily.masonChastityRemovalDeclined": 0,
+          "weekly.masonChastityRemovalDeclined": 0,
+          "lowerwetstage": 0,
+          "overlowerwetstage": 0,
+          "underlowerwetstage": 0,
+          "worn.lower.vagina_exposed": 1,
+          "worn.over_lower.vagina_exposed": 1,
+          "worn.under_lower.vagina_exposed": 1,
+          "earSlime.defyCooldown": 0,
+          "speech_attitude": "neutral"
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:mason-chastity-grab": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "需 C.npc.Mason.chastityRemoved >= 3、arousal/arousalmax 与生殖器特征初始化"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12,
+          "daystate": "day"
+        },
+        "location": "lake",
+        "clothing": "swim",
+        "npcs": {
+          "0": {
+            "name": "Mason",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Mason": {
+            "init": 1,
+            "chastityKeyCarried": 2,
+            "chastityRemoved": 3,
+            "chastityRemovalDeclined": 0,
+            "love": 25,
+            "lust": 25
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "Winter",
+          "keys": {
+            "C.npc.Mason.chastityKeyCarried": 2
+          }
+        },
+        "variables": {
+          "exhibitionism": 80,
+          "promiscuity": 40,
+          "arousal": 2000,
+          "arousalmax": 10000,
+          "femaleclimax": 0,
+          "player.penisExist": true,
+          "player.vaginaExist": true,
+          "daily.masonChastityRemovalDeclined": 0,
+          "weekly.masonChastityRemovalDeclined": 0,
+          "lowerwetstage": 0,
+          "overlowerwetstage": 0,
+          "underlowerwetstage": 0,
+          "worn.lower.vagina_exposed": 1,
+          "worn.over_lower.vagina_exposed": 1,
+          "worn.under_lower.vagina_exposed": 1,
+          "earSlime.defyCooldown": 0,
+          "speech_attitude": "neutral"
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:lake-gold-chastity-belt": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: random-encounter (事件入口: passage, 体验等级 L2)",
+        "会强制佩戴金贞操带并解锁 Feat（Underwater Temple 来源），沙盒试玩防止永久锁定实盘"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": {
+          "location": "lake_ruin",
+          "inwater": 1,
+          "outside": 0
+        },
+        "clothing": {
+          "preset": "swim",
+          "worn": {
+            "genitals": "naked"
+          }
+        },
+        "chastity": {
+          "required": false
+        },
+        "variables": {
+          "gold_chastity_count": 1,
+          "antiquemoney": 2000,
+          "oxygen": 1000,
+          "oxygenmax": 1000,
+          "swimmingskill": 500,
+          "underwater": 1,
+          "underwatercheck": 1,
+          "nooxygen": 0,
+          "underwaterintro": 1,
+          "lake_ice_broken": 0,
+          "tiredness": 0,
+          "worn.genitals": {
+            "name": "naked",
+            "variable": "naked",
+            "type": [
+              "naked"
+            ],
+            "integrity": 0,
+            "integrity_max": 0,
+            "cursed": 0,
+            "origin": 0
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:sextoys-inventory-gold-chastity-belt": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: occupation-activity (事件入口: passage, 体验等级 L2)",
+        "从成人用品背包试戴黄金贞操带会消耗计数并锁带，预置 sextoyInvReturnLink='Adult Shop'"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": {
+          "location": "adult_shop",
+          "outside": 0
+        },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "genitals": "naked"
+          }
+        },
+        "chastity": {
+          "required": false
+        },
+        "variables": {
+          "gold_chastity_count": 1,
+          "antiquemoney": 2000,
+          "sextoyInvReturnLink": "Adult Shop",
+          "worn.genitals": {
+            "name": "naked",
+            "variable": "naked",
+            "type": [
+              "naked"
+            ],
+            "integrity": 0,
+            "integrity_max": 0,
+            "cursed": 0,
+            "origin": 0
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:brothel-show-virginity-chastity": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: occupation-activity (事件入口: passage, 体验等级 L2)",
+        "需启用贞操带优先覆盖（notParasite: true），并同步初始化 Briar(0) 与 Harper(1) 检查后续段落"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 21
+        },
+        "location": {
+          "location": "brothel",
+          "outside": 0
+        },
+        "clothing": "casual",
+        "npcs": {
+          "0": {
+            "name": "Briar",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "1": {
+            "name": "Harper",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Briar": {
+            "init": 1
+          },
+          "Harper": {
+            "init": 1
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "temple",
+          "integrity": 1000,
+          "notParasite": true
+        },
+        "variables": {
+          "phase": 0,
+          "player.penisExist": true,
+          "player.virginity.penile": true,
+          "player.virginity.vaginal": true,
+          "parasite.penis.name": 0,
+          "harperSeen": [
+            "hospital"
+          ],
+          "brothelshowdata.missed": false,
+          "earSlime.defyCooldown": 0,
+          "arousal": 0,
+          "arousalmax": 10000
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:museum-golden-chastity-belt": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: storyline (事件入口: passage, 体验等级 L2)",
+        "需佩戴 gold chastity belt（Underwater Temple 来源），初始化 Winter 与博物馆线索清理数组"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": {
+          "location": "museum",
+          "outside": 0
+        },
+        "clothing": "casual",
+        "npcs": {
+          "0": {
+            "name": "Winter",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Winter": {
+            "init": 1
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "gold chastity belt",
+          "origin": "Underwater Temple",
+          "integrity": 1000
+        },
+        "variables": {
+          "gold_chastity_held": false,
+          "winterHint": "notGiven",
+          "museumAntiqueJournalHints": []
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:street-police-mid-chastity": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: random-encounter (事件入口: passage, 体验等级 L2, R1)",
+        "需佩戴贞操带且处于城镇户外道路（预置 bus='domus' 支持 destinationeventend 正常离场）"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 14
+        },
+        "location": {
+          "location": "town",
+          "bus": "domus",
+          "outside": 1
+        },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "handheld": "naked"
+          }
+        },
+        "npcs": {
+          "0": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "1": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "2": {
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "integrity": 1000
+        },
+        "variables": {
+          "leftarm": 0,
+          "rightarm": 0,
+          "arousal": 0,
+          "arousalmax": 10000,
+          "settings.nudeGenderPerception": 1,
+          "player.gender_appearance": "f",
+          "player.sex": "f",
+          "player.penisExist": false
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:street-police-full-chastity": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: random-encounter (事件入口: passage, 体验等级 L2, R1)",
+        "需佩戴贞操带且处于城镇户外道路（预置 bus='domus' 支持 destinationeventend 正常离场）"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 14
+        },
+        "location": {
+          "location": "town",
+          "bus": "domus",
+          "outside": 1
+        },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "handheld": "naked"
+          }
+        },
+        "npcs": {
+          "0": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "1": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "2": {
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "integrity": 1000
+        },
+        "variables": {
+          "leftarm": 0,
+          "rightarm": 0,
+          "arousal": 0,
+          "arousalmax": 10000,
+          "settings.nudeGenderPerception": 1,
+          "player.gender_appearance": "f",
+          "player.sex": "f",
+          "player.penisExist": false
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:street-police-extreme-chastity": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: random-encounter (事件入口: passage, 体验等级 L2, R2)",
+        "需佩戴贞操带且处于城镇户外道路（预置 bus='domus' 支持 destinationeventend 正常离场）"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 14
+        },
+        "location": {
+          "location": "town",
+          "bus": "domus",
+          "outside": 1
+        },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "handheld": "naked"
+          }
+        },
+        "npcs": {
+          "0": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "1": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "2": {
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "integrity": 200
+        },
+        "variables": {
+          "leftarm": 0,
+          "rightarm": 0,
+          "arousal": 0,
+          "arousalmax": 10000,
+          "settings.nudeGenderPerception": 1,
+          "player.gender_appearance": "f",
+          "player.sex": "f",
+          "player.penisExist": false
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:temple-chastity": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: storyline (事件入口: passage, 体验等级 L2)",
+        "神殿圣洁誓言总控页：预设 temple_rank='initiate'、grace=50、神殿贞操带与 £100 捐赠经费"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": {
+          "location": "temple",
+          "outside": 0
+        },
+        "clothing": "casual",
+        "npcs": {
+          "0": {
+            "name": "Jordan",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Jordan": {
+            "init": 1,
+            "love": 10
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "temple",
+          "analShield": 0,
+          "integrity": 1000
+        },
+        "variables": {
+          "money": 10000,
+          "temple_rank": "initiate",
+          "grace": 50,
+          "templePromised": "",
+          "temple_chastity_timer": 30,
+          "templetest": 0,
+          "phase": 0,
+          "player.penisExist": false,
+          "player.virginity.penile": true,
+          "player.virginity.vaginal": true
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:temple-male-chastity-fitting": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: storyline (事件入口: passage, 体验等级 L2)",
+        "男性神殿贞操装置选型段落，纠正 location 为 temple 并启用 temple 来源 chastity cage"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": {
+          "location": "temple",
+          "outside": 0
+        },
+        "clothing": "casual",
+        "npcs": {
+          "0": {
+            "name": "Jordan",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Jordan": {
+            "init": 1,
+            "love": 10
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity cage",
+          "origin": "temple"
+        },
+        "variables": {
+          "player.penisExist": true,
+          "temple_rank": "initiate",
+          "grace": 50,
+          "templePromised": "",
+          "temple_chastity_timer": 30
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:temple-chastity-fitting": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: storyline (事件入口: passage, 体验等级 L2)",
+        "神殿首次穿戴贞操带/贞操笼检查（会装备诅咒神殿带并影响阴茎分支），默认沙盒试玩"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": {
+          "location": "temple",
+          "outside": 0
+        },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "genitals": "naked"
+          }
+        },
+        "npcs": {
+          "0": {
+            "name": "Jordan",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Jordan": {
+            "init": 1,
+            "love": 10
+          }
+        },
+        "chastity": {
+          "required": false
+        },
+        "variables": {
+          "worn.genitals": {
+            "name": "naked",
+            "variable": "naked",
+            "type": [
+              "naked"
+            ],
+            "integrity": 0,
+            "integrity_max": 0,
+            "cursed": 0,
+            "origin": 0
+          },
+          "player.penisExist": true,
+          "player.sex": "m",
+          "temple_rank": "initiate",
+          "grace": 50,
+          "templePromised": "",
+          "temple_chastity_timer": 30
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:temple-chastity-shield": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: storyline (事件入口: passage, 体验等级 L2)",
+        "神殿贞操带加装肛门护盾（analShield=0 -> 1）"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": {
+          "location": "temple",
+          "outside": 0
+        },
+        "clothing": "casual",
+        "npcs": {
+          "0": {
+            "name": "Jordan",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Jordan": {
+            "init": 1,
+            "love": 10
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "temple",
+          "analShield": 0,
+          "integrity": 1000
+        },
+        "variables": {
+          "money": 10000,
+          "temple_rank": "initiate",
+          "grace": 50,
+          "analchastityparasite": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:temple-chastity-shield-removal": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: storyline (事件入口: passage, 体验等级 L2)",
+        "需启用含 analShield=1 的神殿贞操带，并覆盖肛门寄生虫检测变量"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": {
+          "location": "temple",
+          "outside": 0
+        },
+        "clothing": "casual",
+        "npcs": {
+          "0": {
+            "name": "Jordan",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Jordan": {
+            "init": 1,
+            "love": 10
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "temple",
+          "analShield": 1,
+          "integrity": 1000
+        },
+        "variables": {
+          "temple_rank": "initiate",
+          "grace": 50,
+          "analchastityparasite": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:temple-chastity-removal": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: storyline (事件入口: passage, 体验等级 L2)",
+        "神殿解除仪式：预设 origin='temple'（含 Gwylan 标记、主教亲信与三部位寄生虫检测分支变量）"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": {
+          "location": "temple",
+          "outside": 0
+        },
+        "clothing": "casual",
+        "npcs": {
+          "0": {
+            "name": "Jordan",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Jordan": {
+            "init": 1,
+            "love": 10
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "temple",
+          "integrity": 1000
+        },
+        "variables": {
+          "temple_rank": "initiate",
+          "grace": 50,
+          "temple_chastity_timer": 0,
+          "templePromised": "",
+          "gwylanSeen": [],
+          "gwylanJordanChastity": 0,
+          "temple_confessor_intro": 0,
+          "per_npc": {},
+          "penilechastityparasite": 0,
+          "vaginalchastityparasite": 0,
+          "analchastityparasite": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:temple-chastity-replace": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: storyline (事件入口: passage, 体验等级 L2)",
+        "神殿修复/替换破损贞操带（预置 integrity=1000 与替换费用 money=10000）"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": {
+          "location": "temple",
+          "outside": 0
+        },
+        "clothing": "casual",
+        "npcs": {
+          "0": {
+            "name": "Jordan",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Jordan": {
+            "init": 1,
+            "love": 10
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "temple",
+          "analShield": 0,
+          "integrity": 1000
+        },
+        "variables": {
+          "money": 10000,
+          "temple_rank": "initiate",
+          "grace": 50,
+          "temple_chastity_timer": 30,
+          "penilechastityparasite": 0,
+          "vaginalchastityparasite": 0,
+          "analchastityparasite": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:temple-forgiveness-chastity-check": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: storyline (事件入口: passage, 体验等级 L2)",
+        "神殿赎罪贞操查验：需 origin='temple' 与 £10,000（money=1000000）赎罪金分支前置"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": {
+          "location": "temple",
+          "outside": 0
+        },
+        "clothing": "casual",
+        "npcs": {
+          "0": {
+            "name": "Jordan",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Jordan": {
+            "init": 1,
+            "love": 10
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "temple",
+          "integrity": 1000
+        },
+        "variables": {
+          "money": 1000000,
+          "forgiveintro": 1,
+          "temple_rank": "initiate",
+          "grace": -10,
+          "templePromised": "",
+          "temple_chastity_timer": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:avery-office-warming-chastity": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "Avery 办公室暖场贞操惩罚：补全 endear=20 防止工资/好感 NaN，且 hour=13 支持后续工作选单"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 13
+        },
+        "location": {
+          "location": "office",
+          "outside": 0
+        },
+        "clothing": "casual",
+        "npcs": {
+          "0": {
+            "name": "Avery",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Avery": {
+            "init": 1,
+            "rage": 25,
+            "love": 30
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "Whitney"
+        },
+        "variables": {
+          "averyragerevealed": 1,
+          "averyWarming": {
+            "work": "paper"
+          },
+          "endear": 20,
+          "daily.avery": {},
+          "loveInterest.primary": "Avery",
+          "loveInterest.secondary": "None"
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:sydney-chastity-remove-intro": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "Sydney 摘除贞操带约定会写入纯洁/堕落永久支线旗标，默认沙盒试玩并预置周日神殿时段"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 1,
+          "hour": 13
+        },
+        "location": {
+          "location": "temple",
+          "outside": 0
+        },
+        "clothing": "casual",
+        "npcs": {
+          "0": {
+            "name": "Sydney",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Sydney": {
+            "init": 1,
+            "purity": 60,
+            "corruption": 0,
+            "love": 50,
+            "lust": 10,
+            "chastity": {
+              "penis": "chastity belt",
+              "vagina": "chastity belt",
+              "anus": "anal shield"
+            }
+          }
+        },
+        "chastity": {
+          "required": false
+        },
+        "variables": {
+          "temple_rank": "initiate",
+          "templePromised": "",
+          "sydney.rank": "initiate",
+          "sydney.glasses": "glasses",
+          "sydney.hair": "ponytail",
+          "sydney.sexTotal": 0,
+          "sydneySeen": [
+            "temple",
+            "initiate"
+          ],
+          "daily.sydney": {},
+          "daily.massAttended": 1,
+          "sydneyChastityRemoveCorrupt": false,
+          "sydneyChastityRemovePure": false,
+          "speech_attitude": "neutral"
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:bully-chastity": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "校内霸凌贞操笼检查：启用 Whitney 来源 chastity cage 与校服前置"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": {
+          "location": "school",
+          "outside": 0
+        },
+        "clothing": "school",
+        "npcs": {
+          "0": {
+            "name": "Whitney",
+            "pronoun": "m",
+            "gender": "m",
+            "penissize": 2,
+            "penis": "none",
+            "vaginal": "none"
+          },
+          "Whitney": {
+            "init": 1,
+            "love": 30,
+            "lust": 40,
+            "dom": 20
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity cage",
+          "origin": "Whitney"
+        },
+        "variables": {
+          "phase": 0,
+          "eventskip": 0,
+          "player.penisExist": true,
+          "settings.pregnancySpeechEnabled": true,
+          "daily.whitney": {}
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:whitney-pub-chastity": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "酒吧约会/霸凌贞操检查，启用 Whitney 来源贞操带与日常便服前置"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 5,
+          "hour": 20
+        },
+        "location": {
+          "location": "pub",
+          "outside": 0
+        },
+        "clothing": "casual",
+        "npcs": {
+          "0": {
+            "name": "Whitney",
+            "pronoun": "m",
+            "gender": "m",
+            "penissize": 2,
+            "penis": "none",
+            "vaginal": "none"
+          },
+          "Whitney": {
+            "init": 1,
+            "love": 30,
+            "lust": 40,
+            "dom": 20
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "Whitney"
+        },
+        "variables": {
+          "daily.whitney": {}
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:whitney-pub-chastity-2": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "酒吧约会/霸凌贞操检查，启用 Whitney 来源贞操带与日常便服前置"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 5,
+          "hour": 20
+        },
+        "location": {
+          "location": "pub",
+          "outside": 0
+        },
+        "clothing": "casual",
+        "npcs": {
+          "0": {
+            "name": "Whitney",
+            "pronoun": "m",
+            "gender": "m",
+            "penissize": 2,
+            "penis": "none",
+            "vaginal": "none"
+          },
+          "Whitney": {
+            "init": 1,
+            "love": 30,
+            "lust": 40,
+            "dom": 20
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "Whitney"
+        },
+        "variables": {
+          "daily.whitney": {},
+          "speech_attitude": "neutral"
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:whitney-chastity-beg": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "公园日间与 Whitney 触发贞操带恳求/舒缓/更换链路，启用 whitneyromance=1 与高兴奋度前置"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 1,
+          "hour": 12,
+          "daystate": "day"
+        },
+        "location": {
+          "location": "park",
+          "outside": 1
+        },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "handheld": "naked"
+          }
+        },
+        "npcs": {
+          "0": {
+            "name": "Whitney",
+            "pronoun": "m",
+            "gender": "m",
+            "penissize": 2,
+            "penis": "none",
+            "vaginal": "none"
+          },
+          "Whitney": {
+            "init": 1,
+            "love": 30,
+            "lust": 40,
+            "dom": 20
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "Whitney",
+          "integrity": 1000
+        },
+        "variables": {
+          "whitneyromance": 1,
+          "whitney_home_timer": 0,
+          "arousal": 6000,
+          "arousalmax": 10000,
+          "player.penissize": 2,
+          "daily.whitney": {},
+          "weekly.whitneyChastityRelief": 0,
+          "weekly.whitneyChastityReplace": 0,
+          "phase": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:whitney-chastity-beg-2": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "公园日间与 Whitney 触发贞操带恳求/舒缓/更换链路，启用 whitneyromance=1 与高兴奋度前置"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 1,
+          "hour": 12,
+          "daystate": "day"
+        },
+        "location": {
+          "location": "park",
+          "outside": 1
+        },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "handheld": "naked"
+          }
+        },
+        "npcs": {
+          "0": {
+            "name": "Whitney",
+            "pronoun": "m",
+            "gender": "m",
+            "penissize": 2,
+            "penis": "none",
+            "vaginal": "none"
+          },
+          "Whitney": {
+            "init": 1,
+            "love": 30,
+            "lust": 40,
+            "dom": 20
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "Whitney",
+          "integrity": 1000
+        },
+        "variables": {
+          "whitneyromance": 1,
+          "whitney_home_timer": 0,
+          "arousal": 6000,
+          "arousalmax": 10000,
+          "player.penissize": 2,
+          "daily.whitney": {},
+          "weekly.whitneyChastityRelief": 0,
+          "weekly.whitneyChastityReplace": 0,
+          "phase": 1,
+          "sexstart": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:whitney-chastity-beg-relief": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "公园日间与 Whitney 触发贞操带恳求/舒缓/更换链路，启用 whitneyromance=1 与高兴奋度前置"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 1,
+          "hour": 12,
+          "daystate": "day"
+        },
+        "location": {
+          "location": "park",
+          "outside": 1
+        },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "handheld": "naked"
+          }
+        },
+        "npcs": {
+          "0": {
+            "name": "Whitney",
+            "pronoun": "m",
+            "gender": "m",
+            "penissize": 2,
+            "penis": "none",
+            "vaginal": "none"
+          },
+          "Whitney": {
+            "init": 1,
+            "love": 30,
+            "lust": 40,
+            "dom": 20
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "Whitney",
+          "integrity": 1000
+        },
+        "variables": {
+          "whitneyromance": 1,
+          "whitney_home_timer": 0,
+          "arousal": 6000,
+          "arousalmax": 10000,
+          "player.penissize": 2,
+          "daily.whitney": {},
+          "weekly.whitneyChastityRelief": 0,
+          "weekly.whitneyChastityReplace": 0,
+          "phase": 0,
+          "sexstart": 1,
+          "consensual": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:whitney-chastity-beg-relief-finish": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "公园日间与 Whitney 触发贞操带恳求/舒缓/更换链路，启用 whitneyromance=1 与高兴奋度前置"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 1,
+          "hour": 12,
+          "daystate": "day"
+        },
+        "location": {
+          "location": "park",
+          "outside": 1
+        },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "handheld": "naked"
+          }
+        },
+        "npcs": {
+          "0": {
+            "name": "Whitney",
+            "pronoun": "m",
+            "gender": "m",
+            "penissize": 2,
+            "penis": "none",
+            "vaginal": "none"
+          },
+          "Whitney": {
+            "init": 1,
+            "love": 30,
+            "lust": 40,
+            "dom": 20
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "Whitney",
+          "integrity": 1000
+        },
+        "variables": {
+          "whitneyromance": 1,
+          "whitney_home_timer": 0,
+          "arousal": 6000,
+          "arousalmax": 10000,
+          "player.penissize": 2,
+          "daily.whitney": {},
+          "weekly.whitneyChastityRelief": 0,
+          "weekly.whitneyChastityReplace": 0,
+          "phase": 0,
+          "enemyarousal": 500,
+          "enemyarousalmax": 500,
+          "orgasmcurrent": 1,
+          "consensual": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:passage:whitney-chastity-replace": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: passage, 体验等级 L2)",
+        "Whitney 替换损坏贞操带，初始化 weekly.whitneyChastityReplace=0 与耐久/尺寸参数"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 1,
+          "hour": 12,
+          "daystate": "day"
+        },
+        "location": {
+          "location": "park",
+          "outside": 1
+        },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "handheld": "naked"
+          }
+        },
+        "npcs": {
+          "0": {
+            "name": "Whitney",
+            "pronoun": "m",
+            "gender": "m",
+            "penissize": 2,
+            "penis": "none",
+            "vaginal": "none"
+          },
+          "Whitney": {
+            "init": 1,
+            "love": 30,
+            "lust": 40,
+            "dom": 20
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "Whitney",
+          "integrity": 1000
+        },
+        "variables": {
+          "whitneyromance": 1,
+          "whitney_home_timer": 0,
+          "arousal": 6000,
+          "arousalmax": 10000,
+          "player.penissize": 2,
+          "daily.whitney": {},
+          "weekly.whitneyChastityRelief": 0,
+          "weekly.whitneyChastityReplace": 0,
+          "phase": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:seasonal:winter-anywhere-2": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
+        "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
+        "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
+      ],
+      "setup": {
+        "time": {
+          "month": 1,
+          "hour": 12
+        },
+        "location": {
+          "location": "town",
+          "outside": 1,
+          "weather": "lightPrecipitation"
+        },
+        "clothing": "casual",
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt"
+        },
+        "variables": {
+          "weatherObj.snow": 50,
+          "arousal": 0,
+          "arousalmax": 10000,
+          "stress": 0,
+          "stressmax": 10000,
+          "pain": 0,
+          "exposed": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:seasonal:winter-anystreet-1": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
+        "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
+        "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
+      ],
+      "setup": {
+        "time": {
+          "month": 1,
+          "hour": 12
+        },
+        "location": {
+          "location": "town",
+          "outside": 1,
+          "weather": "lightPrecipitation"
+        },
+        "clothing": "casual",
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "upperChastity": true
+        },
+        "variables": {
+          "weatherObj.snow": 50,
+          "arousal": 0,
+          "arousalmax": 10000,
+          "stress": 0,
+          "stressmax": 10000,
+          "pain": 0,
+          "exposed": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:seasonal:snow-anyalley-3": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
+        "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
+        "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
+      ],
+      "setup": {
+        "time": {
+          "month": 1,
+          "hour": 12
+        },
+        "location": {
+          "location": "alley",
+          "outside": 1,
+          "weather": "lightPrecipitation"
+        },
+        "clothing": "casual",
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "upperChastity": true
+        },
+        "variables": {
+          "weatherObj.snow": 50,
+          "arousal": 0,
+          "arousalmax": 10000,
+          "stress": 0,
+          "stressmax": 10000,
+          "pain": 0,
+          "exposed": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:seasonal:snow-park-1": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
+        "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
+        "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
+      ],
+      "setup": {
+        "time": {
+          "month": 1,
+          "hour": 12
+        },
+        "location": {
+          "location": "park",
+          "outside": 1,
+          "weather": "lightPrecipitation"
+        },
+        "clothing": "casual",
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt"
+        },
+        "variables": {
+          "weatherObj.snow": 50,
+          "arousal": 0,
+          "arousalmax": 10000,
+          "stress": 0,
+          "stressmax": 10000,
+          "pain": 0,
+          "exposed": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:seasonal:snow-bog-3": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
+        "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
+        "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
+      ],
+      "setup": {
+        "time": {
+          "month": 1,
+          "hour": 12
+        },
+        "location": {
+          "location": "bog",
+          "outside": 1,
+          "weather": "lightPrecipitation"
+        },
+        "clothing": "casual",
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt"
+        },
+        "variables": {
+          "weatherObj.snow": 50,
+          "arousal": 0,
+          "arousalmax": 10000,
+          "stress": 0,
+          "stressmax": 10000,
+          "pain": 0,
+          "exposed": 0,
+          "bogwater": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:seasonal:rain-anystreet-1": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
+        "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
+        "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
+      ],
+      "setup": {
+        "time": {
+          "month": 7,
+          "hour": 12
+        },
+        "location": {
+          "location": "town",
+          "outside": 1,
+          "weather": "lightPrecipitation"
+        },
+        "clothing": "casual",
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "upperChastity": true
+        },
+        "variables": {
+          "weatherObj.snow": 0,
+          "arousal": 0,
+          "arousalmax": 10000,
+          "stress": 0,
+          "stressmax": 10000,
+          "pain": 0,
+          "exposed": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:seasonal:rain-anystreet-2": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
+        "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
+        "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
+      ],
+      "setup": {
+        "time": {
+          "month": 7,
+          "hour": 12
+        },
+        "location": {
+          "location": "town",
+          "outside": 1,
+          "weather": "lightPrecipitation"
+        },
+        "clothing": "casual",
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt"
+        },
+        "variables": {
+          "weatherObj.snow": 0,
+          "arousal": 0,
+          "arousalmax": 10000,
+          "stress": 0,
+          "stressmax": 10000,
+          "pain": 0,
+          "exposed": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:seasonal:rain-anyalley-2": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
+        "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
+        "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
+      ],
+      "setup": {
+        "time": {
+          "month": 7,
+          "hour": 12
+        },
+        "location": {
+          "location": "alley",
+          "outside": 1,
+          "weather": "lightPrecipitation"
+        },
+        "clothing": {
+          "preset": "casual",
+          "worn": {
+            "handheld": "naked"
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "upperChastity": true
+        },
+        "variables": {
+          "weatherObj.snow": 0,
+          "arousal": 0,
+          "arousalmax": 10000,
+          "stress": 0,
+          "stressmax": 10000,
+          "pain": 0,
+          "exposed": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:seasonal:rain-park-3": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
+        "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
+        "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
+      ],
+      "setup": {
+        "time": {
+          "month": 7,
+          "hour": 12
+        },
+        "location": {
+          "location": "park",
+          "outside": 1,
+          "weather": "lightPrecipitation"
+        },
+        "clothing": "casual",
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt"
+        },
+        "variables": {
+          "weatherObj.snow": 0,
+          "arousal": 0,
+          "arousalmax": 10000,
+          "stress": 0,
+          "stressmax": 10000,
+          "pain": 0,
+          "exposed": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:seasonal:rain-bog-4": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
+        "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
+        "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
+      ],
+      "setup": {
+        "time": {
+          "month": 7,
+          "hour": 12
+        },
+        "location": {
+          "location": "bog",
+          "outside": 1,
+          "weather": "lightPrecipitation"
+        },
+        "clothing": "casual",
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt"
+        },
+        "variables": {
+          "weatherObj.snow": 0,
+          "arousal": 0,
+          "arousalmax": 10000,
+          "stress": 0,
+          "stressmax": 10000,
+          "pain": 0,
+          "exposed": 0,
+          "bogwater": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:seasonal:autumn-anywhere-3": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
+        "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
+        "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
+      ],
+      "setup": {
+        "time": {
+          "month": 10,
+          "hour": 12
+        },
+        "location": {
+          "location": "town",
+          "outside": 1,
+          "weather": "clear"
+        },
+        "clothing": "casual",
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt"
+        },
+        "variables": {
+          "weatherObj.snow": 0,
+          "arousal": 0,
+          "arousalmax": 10000,
+          "stress": 0,
+          "stressmax": 10000,
+          "pain": 0,
+          "exposed": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:seasonal:summer-residentialstreet-1": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: time-weather-festival (事件入口: pool-pin, 池内点播 eventAmbient, 体验等级 L2)",
+        "启用贞操带优先覆盖；常规便服确保上半身内衣无贞操遮挡以免干扰天气氛围判断",
+        "Fail-Closed 池内点播仅匹配单一季节氛围分支并由沙盒在退出时完整还原状态"
+      ],
+      "setup": {
+        "time": {
+          "month": 7,
+          "hour": 12
+        },
+        "location": {
+          "location": "town",
+          "bus": "domus",
+          "outside": 1,
+          "weather": "clear"
+        },
+        "clothing": "casual",
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "upperChastity": true
+        },
+        "variables": {
+          "weatherObj.snow": 0,
+          "arousal": 0,
+          "arousalmax": 10000,
+          "stress": 0,
+          "stressmax": 10000,
+          "pain": 0,
+          "exposed": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:pool:lake-ruin-silver-ring": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: random-encounter (事件入口: pool-pin, 池内点播 lakeRuinBox, 体验等级 L2)",
+        "水下废墟宝箱撬锁判定：需 skulduggery=1000 与氧气/游泳技能前置；无当前贞操佩戴要求"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": {
+          "location": "lake_ruin",
+          "inwater": 1,
+          "outside": 0
+        },
+        "clothing": {
+          "preset": "swim",
+          "worn": {
+            "genitals": "naked"
+          }
+        },
+        "chastity": {
+          "required": false
+        },
+        "variables": {
+          "skulduggery": 1000,
+          "skulduggerysuccess": 1,
+          "oxygen": 1000,
+          "oxygenmax": 1000,
+          "swimmingskill": 500,
+          "underwater": 1,
+          "underwatercheck": 1,
+          "nooxygen": 0,
+          "lakeRuin": {
+            "goldChastityAttempts": 0
+          },
+          "antiquemoney": 0,
+          "museumAntiques.antiques.antiquegoldchastitybelt": "notFound",
+          "museumAntiques.antiques.antiquesilverring": "notFound",
+          "museumAntiques.antiques.antiquegoldnecklace": "notFound",
+          "worn.genitals": {
+            "name": "naked",
+            "variable": "naked",
+            "type": [
+              "naked"
+            ],
+            "integrity": 0,
+            "integrity_max": 0,
+            "cursed": 0,
+            "origin": 0
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:pool:lake-ruin-gold-necklace": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: random-encounter (事件入口: pool-pin, 池内点播 lakeRuinBox, 体验等级 L2)",
+        "水下废墟宝箱撬锁判定：需 skulduggery=1000 与氧气/游泳技能前置；无当前贞操佩戴要求"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": {
+          "location": "lake_ruin",
+          "inwater": 1,
+          "outside": 0
+        },
+        "clothing": {
+          "preset": "swim",
+          "worn": {
+            "genitals": "naked"
+          }
+        },
+        "chastity": {
+          "required": false
+        },
+        "variables": {
+          "skulduggery": 1000,
+          "skulduggerysuccess": 1,
+          "oxygen": 1000,
+          "oxygenmax": 1000,
+          "swimmingskill": 500,
+          "underwater": 1,
+          "underwatercheck": 1,
+          "nooxygen": 0,
+          "lakeRuin": {
+            "goldChastityAttempts": 0
+          },
+          "antiquemoney": 0,
+          "museumAntiques.antiques.antiquegoldchastitybelt": "notFound",
+          "museumAntiques.antiques.antiquesilverring": "notFound",
+          "museumAntiques.antiques.antiquegoldnecklace": "notFound",
+          "worn.genitals": {
+            "name": "naked",
+            "variable": "naked",
+            "type": [
+              "naked"
+            ],
+            "integrity": 0,
+            "integrity_max": 0,
+            "cursed": 0,
+            "origin": 0
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:pool:lake-ruin-gold-chastity-belt": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: random-encounter (事件入口: pool-pin, 池内点播 lakeRuinBox, 体验等级 L2)",
+        "水下废墟宝箱撬锁判定：需 skulduggery=1000 与氧气/游泳技能前置；无当前贞操佩戴要求"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "location": {
+          "location": "lake_ruin",
+          "inwater": 1,
+          "outside": 0
+        },
+        "clothing": {
+          "preset": "swim",
+          "worn": {
+            "genitals": "naked"
+          }
+        },
+        "chastity": {
+          "required": false
+        },
+        "variables": {
+          "skulduggery": 1000,
+          "skulduggerysuccess": 1,
+          "oxygen": 1000,
+          "oxygenmax": 1000,
+          "swimmingskill": 500,
+          "underwater": 1,
+          "underwatercheck": 1,
+          "nooxygen": 0,
+          "lakeRuin": {
+            "goldChastityAttempts": 0
+          },
+          "antiquemoney": 0,
+          "museumAntiques.antiques.antiquegoldchastitybelt": "notFound",
+          "museumAntiques.antiques.antiquesilverring": "notFound",
+          "museumAntiques.antiques.antiquegoldnecklace": "notFound",
+          "worn.genitals": {
+            "name": "naked",
+            "variable": "naked",
+            "type": [
+              "naked"
+            ],
+            "integrity": 0,
+            "integrity_max": 0,
+            "cursed": 0,
+            "origin": 0
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:pool:domus-nude-school": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: random-encounter (事件入口: pool-pin, 池内点播, 体验等级 L2)",
+        "裸奔去上学途径住宅街（bus='domus'），需双性特征与 exhibitionism>=75 触发"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 1,
+          "hour": 12
+        },
+        "location": {
+          "location": "town",
+          "bus": "domus",
+          "outside": 1
+        },
+        "clothing": "naked",
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt"
+        },
+        "variables": {
+          "player.penisExist": true,
+          "player.vaginaExist": true,
+          "schoolrep.crossdress": 2,
+          "exhibitionism": 80,
+          "leftarm": 0,
+          "rightarm": 0,
+          "exposed": 2
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:pool:school-changing-boys-towel": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: storyline (事件入口: pool-pin, 体验等级 L2)",
+        "预设 15 槽位 previousClothes 触发 _justChangedClothes=true，并启用贞操带/笼优先覆盖"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 14,
+          "minute": 3
+        },
+        "location": {
+          "location": "pool",
+          "outside": 0
+        },
+        "clothing": {
+          "preset": "towel",
+          "worn": {
+            "under_lower": "naked"
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity cage"
+        },
+        "temporary": {
+          "genderChance": 100
+        },
+        "variables": {
+          "poolroomstate": "own",
+          "changingroomstate": "own",
+          "player.penisExist": true,
+          "player.penissize": 2,
+          "player.gender_appearance": "m",
+          "player.sex": "m",
+          "parasite.penis.name": 0,
+          "arousal": 0,
+          "arousalmax": 10000,
+          "fame.pregnancy": 0,
+          "backgroundTraits": [],
+          "schoolrep.crossdress": 0,
+          "schoolrep.herm": 0,
+          "daily.school.changingRoomBoyEvent": 0,
+          "daily.school.changingRoomGirlEvent": 0,
+          "daily.school.changingRoomGirlComment": 0,
+          "daily.whitney": {},
+          "earSlime.forcedCommando": 0,
+          "exhibitionism": 0,
+          "previousClothes": {
+            "over_upper": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "over_lower": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "upper": {
+              "name": "school shirt",
+              "colour": "white",
+              "accessory_colour": ""
+            },
+            "lower": {
+              "name": "school shorts",
+              "colour": "black",
+              "accessory_colour": ""
+            },
+            "under_upper": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "under_lower": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "over_head": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "head": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "face": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "neck": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "hands": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "handheld": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "legs": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "feet": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "genitals": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            }
+          },
+          "worn.under_lower": {
+            "name": "naked",
+            "variable": "naked",
+            "type": [
+              "naked"
+            ],
+            "integrity": 0,
+            "integrity_max": 0,
+            "exposed": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:pool:school-changing-boys-naked": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: storyline (事件入口: pool-pin, 体验等级 L2)",
+        "预设 15 槽位 previousClothes 触发 _justChangedClothes=true，并启用贞操带/笼优先覆盖"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 14,
+          "minute": 3
+        },
+        "location": {
+          "location": "pool",
+          "outside": 0
+        },
+        "clothing": "naked",
+        "chastity": {
+          "required": true,
+          "variant": "chastity cage"
+        },
+        "temporary": {
+          "genderChance": 100
+        },
+        "variables": {
+          "poolroomstate": "own",
+          "changingroomstate": "own",
+          "player.penisExist": true,
+          "player.penissize": 2,
+          "player.gender_appearance": "m",
+          "player.sex": "m",
+          "parasite.penis.name": 0,
+          "arousal": 0,
+          "arousalmax": 10000,
+          "fame.pregnancy": 0,
+          "backgroundTraits": [],
+          "schoolrep.crossdress": 0,
+          "schoolrep.herm": 0,
+          "daily.school.changingRoomBoyEvent": 0,
+          "daily.school.changingRoomGirlEvent": 0,
+          "daily.school.changingRoomGirlComment": 0,
+          "daily.whitney": {},
+          "earSlime.forcedCommando": 0,
+          "exhibitionism": 0,
+          "previousClothes": {
+            "over_upper": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "over_lower": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "upper": {
+              "name": "school shirt",
+              "colour": "white",
+              "accessory_colour": ""
+            },
+            "lower": {
+              "name": "school shorts",
+              "colour": "black",
+              "accessory_colour": ""
+            },
+            "under_upper": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "under_lower": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "over_head": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "head": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "face": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "neck": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "hands": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "handheld": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "legs": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "feet": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "genitals": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:pool:school-changing-boys-bump": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: storyline (事件入口: pool-pin, 体验等级 L2)",
+        "预设 15 槽位 previousClothes 触发 _justChangedClothes=true，并启用贞操带/笼优先覆盖"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 14,
+          "minute": 3
+        },
+        "location": {
+          "location": "pool",
+          "outside": 0
+        },
+        "clothing": "school",
+        "chastity": {
+          "required": true,
+          "variant": "chastity cage"
+        },
+        "temporary": {
+          "genderChance": 100
+        },
+        "variables": {
+          "poolroomstate": "other",
+          "changingroomstate": "own",
+          "player.penisExist": true,
+          "player.penissize": 2,
+          "player.gender_appearance": "m",
+          "player.sex": "m",
+          "parasite.penis.name": 0,
+          "arousal": 0,
+          "arousalmax": 10000,
+          "fame.pregnancy": 0,
+          "backgroundTraits": [],
+          "schoolrep.crossdress": 0,
+          "schoolrep.herm": 0,
+          "daily.school.changingRoomBoyEvent": 0,
+          "daily.school.changingRoomGirlEvent": 0,
+          "daily.school.changingRoomGirlComment": 0,
+          "daily.whitney": {},
+          "earSlime.forcedCommando": 0,
+          "exhibitionism": 0,
+          "previousClothes": {
+            "over_upper": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "over_lower": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "upper": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "lower": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "under_upper": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "under_lower": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "over_head": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "head": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "face": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "neck": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "hands": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "handheld": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "legs": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "feet": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "genitals": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:pool:school-changing-girls-bump": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: storyline (事件入口: pool-pin, 体验等级 L2)",
+        "预设 15 槽位 previousClothes 触发 _justChangedClothes=true，并启用贞操带/笼优先覆盖"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 14,
+          "minute": 3
+        },
+        "location": {
+          "location": "pool",
+          "outside": 0
+        },
+        "clothing": "school",
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt"
+        },
+        "temporary": {
+          "genderChance": 100
+        },
+        "variables": {
+          "poolroomstate": "own",
+          "changingroomstate": "own",
+          "player.penisExist": true,
+          "player.penissize": 4,
+          "player.gender_appearance": "f",
+          "player.sex": "f",
+          "parasite.penis.name": 0,
+          "arousal": 0,
+          "arousalmax": 10000,
+          "fame.pregnancy": 0,
+          "backgroundTraits": [],
+          "schoolrep.crossdress": 0,
+          "schoolrep.herm": 0,
+          "daily.school.changingRoomBoyEvent": 0,
+          "daily.school.changingRoomGirlEvent": 0,
+          "daily.school.changingRoomGirlComment": 0,
+          "daily.whitney": {},
+          "earSlime.forcedCommando": 0,
+          "exhibitionism": 0,
+          "previousClothes": {
+            "over_upper": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "over_lower": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "upper": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "lower": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "under_upper": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "under_lower": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "over_head": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "head": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "face": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "neck": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "hands": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "handheld": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "legs": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "feet": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "genitals": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            }
+          },
+          "settings.maleVictimChance": 50
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:pool:school-changing-girls-whitney-comment": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: storyline (事件入口: pool-pin, 体验等级 L2)",
+        "女更衣室 Whitney 评价：需泳装对比 15 槽位 previousClothes 使 _justChangedClothes=true，且 Whitney 来源贞操带"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 14,
+          "minute": 3
+        },
+        "location": {
+          "location": "pool",
+          "outside": 0
+        },
+        "clothing": "swim",
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "Whitney"
+        },
+        "temporary": {
+          "genderChance": 100
+        },
+        "variables": {
+          "poolroomstate": "own",
+          "changingroomstate": "girls",
+          "player.penisExist": true,
+          "player.penissize": 1,
+          "player.gender_appearance": "f",
+          "player.sex": "m",
+          "parasite.penis.name": 0,
+          "arousal": 0,
+          "arousalmax": 10000,
+          "fame.pregnancy": 0,
+          "backgroundTraits": [],
+          "schoolrep.crossdress": 3,
+          "schoolrep.herm": 0,
+          "daily.school.changingRoomBoyEvent": 0,
+          "daily.school.changingRoomGirlEvent": 0,
+          "daily.school.changingRoomGirlComment": 0,
+          "daily.whitney": {},
+          "earSlime.forcedCommando": 0,
+          "exhibitionism": 0,
+          "previousClothes": {
+            "over_upper": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "over_lower": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "upper": {
+              "name": "school shirt",
+              "colour": "white",
+              "accessory_colour": ""
+            },
+            "lower": {
+              "name": "school shorts",
+              "colour": "black",
+              "accessory_colour": ""
+            },
+            "under_upper": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "under_lower": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "over_head": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "head": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "face": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "neck": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "hands": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "handheld": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "legs": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "feet": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "genitals": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            }
+          },
+          "settings.forcedCrossdressingEnabled": true,
+          "whitneyCrossdressSwimwear": 1,
+          "settings.maleVictimChance": 50
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:pool:school-pool-entrance-whitney": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": false,
+      "requirements": [
+        "交互形态: storyline (事件入口: pool-pin, sourceCommentedOut: true, 体验等级 L2)",
+        "原版 DoL 0.5.13.8 changing-rooms.twee 已注释该池内块，池内点播必须 Fail-Closed 安全中止并回滚"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 14,
+          "minute": 3
+        },
+        "location": {
+          "location": "pool",
+          "outside": 0
+        },
+        "clothing": "swim",
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "Whitney"
+        },
+        "temporary": {
+          "genderChance": 100
+        },
+        "variables": {
+          "poolroomstate": "own",
+          "changingroomstate": "own",
+          "player.penisExist": true,
+          "player.penissize": 1,
+          "player.gender_appearance": "m",
+          "player.sex": "m",
+          "parasite.penis.name": 0,
+          "arousal": 0,
+          "arousalmax": 10000,
+          "fame.pregnancy": 0,
+          "backgroundTraits": [],
+          "schoolrep.crossdress": 0,
+          "schoolrep.herm": 0,
+          "daily.school.changingRoomBoyEvent": 0,
+          "daily.school.changingRoomGirlEvent": 0,
+          "daily.school.changingRoomGirlComment": 0,
+          "daily.whitney": {},
+          "earSlime.forcedCommando": 0,
+          "exhibitionism": 0,
+          "previousClothes": {
+            "over_upper": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "over_lower": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "upper": {
+              "name": "school shirt",
+              "colour": "white",
+              "accessory_colour": ""
+            },
+            "lower": {
+              "name": "school shorts",
+              "colour": "black",
+              "accessory_colour": ""
+            },
+            "under_upper": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "under_lower": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "over_head": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "head": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "face": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "neck": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "hands": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "handheld": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "legs": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "feet": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            },
+            "genitals": {
+              "name": "naked",
+              "colour": "",
+              "accessory_colour": ""
+            }
+          },
+          "settings.forcedCrossdressingEnabled": true,
+          "whitneyCrossdressSwimwear": 1
+        }
+      },
+      "sourceCommentedOut": true
+    },
+    "dol-0.5.13.8:chastity:pool:detention-paddle-receive": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: storyline (事件入口: pool-pin, 体验等级 L2, R1)",
+        "学校禁闭室惩戒分支（detention=50, delinquency=1000），启用贞操带优先覆盖与校服前置"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 15
+        },
+        "location": {
+          "location": "school",
+          "outside": 0
+        },
+        "clothing": {
+          "preset": "school",
+          "worn": {
+            "under_lower": "naked"
+          }
+        },
+        "npcs": {
+          "0": {
+            "name": "Leighton",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Leighton": {
+            "init": 1,
+            "love": 0,
+            "dom": 30
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt"
+        },
+        "variables": {
+          "detention": 50,
+          "delinquency": 1000,
+          "genderknown": [],
+          "schoolrep.crossdress": 0,
+          "schoolrep.herm": 0,
+          "per_npc": {},
+          "leftarm": 0,
+          "rightarm": 0,
+          "feetuse": 0,
+          "daily.school": {},
+          "arousal": 0,
+          "arousalmax": 10000
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:pool:detention-paddle-audience": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: storyline (事件入口: pool-pin, 体验等级 L2, R2)",
+        "学校禁闭室惩戒分支（detention=65, delinquency=1000），启用贞操带优先覆盖与校服前置"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 15
+        },
+        "location": {
+          "location": "school",
+          "outside": 0
+        },
+        "clothing": "school",
+        "npcs": {
+          "0": {
+            "name": "Leighton",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Leighton": {
+            "init": 1,
+            "love": 0,
+            "dom": 30
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt"
+        },
+        "variables": {
+          "detention": 65,
+          "delinquency": 1000,
+          "genderknown": [],
+          "schoolrep.crossdress": 0,
+          "schoolrep.herm": 0,
+          "per_npc": {},
+          "leftarm": 0,
+          "rightarm": 0,
+          "feetuse": 0,
+          "daily.school": {},
+          "arousal": 0,
+          "arousalmax": 10000
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:pool:detention-spank-naked": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: storyline (事件入口: pool-pin, 体验等级 L2, R1)",
+        "学校禁闭室惩戒分支（detention=65, delinquency=0），启用贞操带优先覆盖与校服前置"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 15
+        },
+        "location": {
+          "location": "school",
+          "outside": 0
+        },
+        "clothing": "school",
+        "npcs": {
+          "0": {
+            "name": "Leighton",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Leighton": {
+            "init": 1,
+            "love": 0,
+            "dom": 30
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt"
+        },
+        "variables": {
+          "detention": 65,
+          "delinquency": 0,
+          "genderknown": [],
+          "schoolrep.crossdress": 0,
+          "schoolrep.herm": 0,
+          "per_npc": {},
+          "leftarm": 0,
+          "rightarm": 0,
+          "feetuse": 0,
+          "daily.school": {},
+          "arousal": 0,
+          "arousalmax": 10000
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:pool:detention-paddle-large-audience": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: storyline (事件入口: pool-pin, 体验等级 L2, R2)",
+        "学校禁闭室惩戒分支（detention=75, delinquency=1000），启用贞操带优先覆盖与校服前置"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 15
+        },
+        "location": {
+          "location": "school",
+          "outside": 0
+        },
+        "clothing": "school",
+        "npcs": {
+          "0": {
+            "name": "Leighton",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Leighton": {
+            "init": 1,
+            "love": 0,
+            "dom": 30
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt"
+        },
+        "variables": {
+          "detention": 75,
+          "delinquency": 1000,
+          "genderknown": [],
+          "schoolrep.crossdress": 0,
+          "schoolrep.herm": 0,
+          "per_npc": {},
+          "leftarm": 0,
+          "rightarm": 0,
+          "feetuse": 0,
+          "daily.school": {},
+          "arousal": 0,
+          "arousalmax": 10000
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:pool:english-glue": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: storyline (事件入口: pool-pin, 体验等级 L2)",
+        "英文课胶水恶作剧：下装耐久预置为 20（触发后 -30 降至 0）且下装内衣为 naked 以显露贞操带"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 2,
+          "hour": 13
+        },
+        "location": {
+          "location": "school",
+          "outside": 0
+        },
+        "clothing": {
+          "preset": "school",
+          "worn": {
+            "lower": {
+              "name": "school shorts",
+              "variable": "schoolshorts",
+              "type": [
+                "school",
+                "normal"
+              ],
+              "integrity": 20,
+              "integrity_max": 200,
+              "exposed": 0
+            },
+            "under_lower": "naked"
+          }
+        },
+        "npcs": {
+          "0": {
+            "name": "Doren",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Doren": {
+            "init": 1
+          },
+          "Kylar": {
+            "init": 1
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt"
+        },
+        "variables": {
+          "halloween": 0,
+          "cool": 20,
+          "kylarenglishstate": "active",
+          "genderknown": [],
+          "schoolrep.crossdress": 0,
+          "schoolrep.herm": 0,
+          "settings.nudeGenderPerception": 1,
+          "worn.lower": {
+            "name": "school shorts",
+            "variable": "schoolshorts",
+            "type": [
+              "school",
+              "normal"
+            ],
+            "integrity": 20,
+            "integrity_max": 200,
+            "exposed": 0
+          },
+          "worn.under_lower": {
+            "name": "naked",
+            "variable": "naked",
+            "type": [
+              "naked"
+            ],
+            "integrity": 0,
+            "integrity_max": 0,
+            "exposed": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:chastity:pool:confession-sydney-romance": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "allowCommit": true,
+      "requirements": [
+        "交互形态: named-npc (事件入口: pool-pin, 体验等级 L2)",
+        "周日 13 点（绕开 12 点 sydneySchedule 弥撒覆盖）且 Sydney 需佩戴贞操带且确立 sydneyromance=1"
+      ],
+      "setup": {
+        "time": {
+          "weekDay": 1,
+          "hour": 13
+        },
+        "location": {
+          "location": "temple",
+          "outside": 0
+        },
+        "clothing": "casual",
+        "npcs": {
+          "0": {
+            "name": "Sydney",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Sydney": {
+            "init": 1,
+            "purity": 60,
+            "corruption": 0,
+            "love": 50,
+            "lust": 20,
+            "chastity": {
+              "penis": "chastity belt",
+              "vagina": "chastity belt",
+              "anus": ""
+            }
+          }
+        },
+        "chastity": {
+          "required": false
+        },
+        "variables": {
+          "temple_rank": "monk",
+          "templePromised": "",
+          "sydney_templeWork": "pray",
+          "confessionsTaken": 5,
+          "sydneyromance": 1,
+          "sydney.rank": "initiate",
+          "sydney.glasses": "glasses",
+          "sydney.hair": "ponytail",
+          "sydney.sexTotal": 1,
+          "sydneySeen": [
+            "temple",
+            "initiate",
+            "confessionRevealed"
+          ],
+          "daily.massAttended": 1,
+          "daily.sydneyConfession": false,
+          "daily.sydney.punish": 0,
+          "daily.sydney.sex": 0
+        }
+      }
+    }
+  }
+}
