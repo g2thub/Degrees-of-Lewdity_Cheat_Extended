@@ -75,6 +75,7 @@
     "scripts/CE_StorySandbox.js",
     "scripts/CE_StoryPoolPin.js",
     "scripts/CE_StoryWidgetTrigger.js",
+    "scripts/CE_StoryChastityOverride.js",
     "scripts/CE_StoryRecipeRunner.js",
     "scripts/CE_StoryEventsTab.js"
   ],

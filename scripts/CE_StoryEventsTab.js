@@ -58,6 +58,9 @@
     const nodeRecipeSchema = typeof require === "function"
         ? require("./CE_StoryRecipeSchema.js")
         : null;
+    const nodeChastityOverride = typeof require === "function"
+        ? require("./CE_StoryChastityOverride.js")
+        : null;
 
     const normalizedCache = new WeakMap();
 
@@ -203,7 +206,20 @@
         return EVENT_DEFINITIONS;
     }
 
-    function isChastityEntry(entry) {
+    function resolveChastityOverride(dependencies) {
+        const supplied = typeof dependencies?.chastityOverride === "function"
+            ? dependencies.chastityOverride()
+            : dependencies?.chastityOverride;
+        return supplied
+            || (typeof window !== "undefined" ? window.setup?.CEStoryChastityOverride : null)
+            || nodeChastityOverride;
+    }
+
+    function isChastityEntry(entry, dependencies) {
+        const helper = resolveChastityOverride(dependencies);
+        if (helper && typeof helper.isChastityEntry === "function") {
+            return helper.isChastityEntry(entry);
+        }
         if (!entry || typeof entry !== "object") return false;
         const tags = Array.isArray(entry.tags) ? entry.tags : [];
         if (tags.some(tag => {
@@ -433,6 +449,7 @@
             return runner.launch(recipe, {
                 mode,
                 confirmRisk: dependencies.confirmRisk,
+                confirmChastityEquip: options.confirmChastityEquip ?? dependencies.confirmChastityEquip,
                 verify: options.verify,
             });
         }
@@ -629,10 +646,10 @@
             if (state.status !== "all" && def.adaptationStatus !== state.status) return false;
             if (state.risk !== "all" && def.riskLevel !== state.risk) return false;
             if (state.importance !== "all" && def.importance !== state.importance) return false;
-            if (state.chastityOnly && !isChastityEntry(recipe)) return false;
+            if (state.chastityOnly && !isChastityEntry(recipe, dependencies)) return false;
             if (state.tag !== "all") {
                 if (state.tag === "贞操带" || state.tag.toLocaleLowerCase() === "chastity") {
-                    if (!isChastityEntry(recipe)) return false;
+                    if (!isChastityEntry(recipe, dependencies)) return false;
                 } else if (!(Array.isArray(recipe.tags) && recipe.tags.includes(state.tag))) {
                     return false;
                 }
@@ -1123,7 +1140,7 @@
         const allFormBuckets = groupByInteractionForm(allItems, dependencies);
         const totalL2 = allFormBuckets.reduce((sum, row) => sum + row.l2Count, 0);
         const totalL1 = allFormBuckets.reduce((sum, row) => sum + row.l1Count, 0);
-        const totalChastity = allItems.filter(item => isChastityEntry(item.recipe)).length;
+        const totalChastity = allItems.filter(item => isChastityEntry(item.recipe, dependencies)).length;
 
         body.appendChild(element(
             document,
@@ -1286,6 +1303,7 @@
             gameVersion: () => root.StartConfig?.version || null,
             versionPolicy: () => root.setup?.CEStoryVersionPolicy || null,
             recipeSchema: () => root.setup?.CEStoryRecipeSchema || null,
+            chastityOverride: () => root.setup?.CEStoryChastityOverride || null,
             recipeRunner: () => root.setup?.CEStoryRecipeRunner || null,
             sandbox: () => root.setup?.CEStorySandbox || root.setup?.CEStoryRecipeRunner?.getSandbox?.() || null,
             adapterFor: definition => {
@@ -1306,6 +1324,14 @@
             },
             confirmRisk: definition => typeof root.confirm === "function" && root.confirm(
                 `${definition.titleZhCN || definition.title} 为 ${definition.riskLevel} 剧情。确认使用当前存档就地触发？`),
+            confirmChastityEquip: info => {
+                if (typeof root.confirmChastityEquip === "function") return root.confirmChastityEquip(info) === true;
+                if (typeof root.confirm === "function") {
+                    const label = info?.title || info?.eventId || "当前事件入口";
+                    return root.confirm(`「${label}」在就地触发前需要临时佩戴贞操装备（${info?.itemName || "贞操带"}）。确认修改当前装备？`) === true;
+                }
+                return false;
+            },
             get uiState() { return loadUiState(); },
             saveUiState,
             allowDirectEntry: true,

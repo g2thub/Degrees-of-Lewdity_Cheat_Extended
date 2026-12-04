@@ -35,6 +35,7 @@
     const nodeSandbox = typeof require === "function" ? require("./CE_StorySandbox.js") : null;
     const nodePoolPin = typeof require === "function" ? require("./CE_StoryPoolPin.js") : null;
     const nodeWidgetTrigger = typeof require === "function" ? require("./CE_StoryWidgetTrigger.js") : null;
+    const nodeChastityOverride = typeof require === "function" ? require("./CE_StoryChastityOverride.js") : null;
 
     function isPlainObject(value) {
         return Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -51,7 +52,8 @@
         const helpers = sandbox?.helpers || host?.setup?.CEStorySandbox?.helpers || nodeSandbox;
         const poolPin = options.poolPin || host?.setup?.CEStoryPoolPin || nodePoolPin;
         const widgetTrigger = options.widgetTrigger || host?.setup?.CEStoryWidgetTrigger || nodeWidgetTrigger;
-        return { schema, policy, sandbox, helpers, poolPin, widgetTrigger };
+        const chastityOverride = options.chastityOverride || host?.setup?.CEStoryChastityOverride || nodeChastityOverride;
+        return { schema, policy, sandbox, helpers, poolPin, widgetTrigger, chastityOverride };
     }
 
     function setByDotPath(rootObj, rawPath, value, cloneFn) {
@@ -305,6 +307,11 @@
             && typeof deps.widgetTrigger.registerDefaultSetupAppliers === "function") {
             deps.widgetTrigger.registerDefaultSetupAppliers({ registerSetupApplier });
         }
+        if (options.registerBuiltinChastity !== false
+            && deps.chastityOverride
+            && typeof deps.chastityOverride.installOnRunner === "function") {
+            deps.chastityOverride.installOnRunner({ registerPreLaunchHook, registerSetupApplier }, { host, runnerOptions: options });
+        }
 
         function resolveRecipeAndMode(rawRecipe, callOptions = {}) {
             const schema = deps.schema;
@@ -408,21 +415,27 @@
             return false;
         }
 
+        function collectApplierWrites(applier, value, ctx, appliedWrites, tempWrites) {
+            const out = applier(value, ctx);
+            if (Array.isArray(out)) {
+                appliedWrites.push(...out);
+            } else if (out && typeof out === "object") {
+                if (Array.isArray(out.writes)) appliedWrites.push(...out.writes);
+                if (Array.isArray(out.tempWrites)) tempWrites.push(...out.tempWrites);
+            }
+        }
+
         function applySetup(recipe, launchOptions) {
             const setup = recipe.setup || {};
             const { variables, temporary } = hostApis();
             const appliedWrites = [];
             const tempWrites = [];
+            const ctx = { host, recipe, vars: variables, temps: temporary, launchOptions };
 
             for (const [key, applier] of setupAppliers.entries()) {
+                if (key === "chastity") continue;
                 if (setup[key] !== undefined) {
-                    const out = applier(setup[key], { host, recipe, vars: variables, temps: temporary, launchOptions });
-                    if (Array.isArray(out)) {
-                        appliedWrites.push(...out);
-                    } else if (out && typeof out === "object") {
-                        if (Array.isArray(out.writes)) appliedWrites.push(...out.writes);
-                        if (Array.isArray(out.tempWrites)) tempWrites.push(...out.tempWrites);
-                    }
+                    collectApplierWrites(applier, setup[key], ctx, appliedWrites, tempWrites);
                 }
             }
 
@@ -433,6 +446,16 @@
             });
             appliedWrites.push(...baseResult.appliedWrites);
             tempWrites.push(...baseResult.tempWrites);
+
+            const chastityApplier = setupAppliers.get("chastity");
+            if (typeof chastityApplier === "function") {
+                const chastitySpec = setup.chastity !== undefined
+                    ? setup.chastity
+                    : deps.chastityOverride?.detectRequiredChastity?.(recipe);
+                if (chastitySpec !== undefined && chastitySpec !== null) {
+                    collectApplierWrites(chastityApplier, chastitySpec, ctx, appliedWrites, tempWrites);
+                }
+            }
 
             return { appliedWrites, tempWrites };
         }
