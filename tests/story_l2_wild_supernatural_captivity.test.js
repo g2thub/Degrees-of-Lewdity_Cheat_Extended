@@ -383,11 +383,19 @@ function advancePassage(host, nextPassage) {
 
 test('Slice 1: Group 1 (4 Wilderness/Farm Love Interests: Eden, Alex, Black Wolf, Great Hawk) upgrades core entries to L2, preserves T8/T9 boundaries, runs multi-step hub/escape flows, and restores sandbox cleanly', () => {
   assert.equal(fs.existsSync(RECIPE_FILE_PATH), true, 'l2-wild-supernatural-captivity.json must exist');
+  const overlay = JSON.parse(fs.readFileSync(RECIPE_FILE_PATH, 'utf8'));
+  const t12Ids = new Set([
+    ...Object.keys(overlay.overrides || {}),
+    ...(overlay.events || []).map(ev => ev.eventId),
+  ]);
   const { byId } = loadCatalogMap();
 
-  // Boundary guard: Fishing Moor Hawk Hunt belongs to T8 and Mine Birth belongs to T9
-  assert.equal(byId.get('dol-0.5.13.8:passage:fishing-moor-hawk-hunt')?.playabilityTier, 'L1');
-  assert.equal(byId.get('dol-0.5.13.8:passage:mine-birth')?.playabilityTier, 'L1');
+  // Boundary guard: T12 recipe must never touch T8 fishing, T9 mines/mine-birth, or T7 chastity IDs
+  assert.equal(t12Ids.has('dol-0.5.13.8:passage:fishing-moor-hawk-hunt'), false);
+  assert.equal(t12Ids.has('dol-0.5.13.8:passage:mine-birth'), false);
+  for (const id of t12Ids) {
+    assert.equal(id.includes(':chastity:') || id.includes('fishing') || id.includes(':mines'), false, `unexpected boundary overlap in T12: ${id}`);
+  }
 
   const expectedL2Ids = [
     'dol-0.5.13.8:passage:eden-cabin',
@@ -583,8 +591,9 @@ test('Slice 2: Group 2 (Transformations, Pregnancy/Birth & Harpy Eggs, Nightmare
     assert.equal(byId.get(id)?.playabilityTier, 'L2', `${id} must be L2`);
   }
 
-  // Enforce T9 boundary: mine-birth stays untouched at L1
-  assert.equal(byId.get('dol-0.5.13.8:passage:mine-birth')?.playabilityTier, 'L1');
+  // Enforce T9 boundary: T12 recipe must not override mine-birth
+  const overlay = JSON.parse(fs.readFileSync(RECIPE_FILE_PATH, 'utf8'));
+  assert.equal(Object.prototype.hasOwnProperty.call(overlay.overrides || {}, 'dol-0.5.13.8:passage:mine-birth'), false);
 
   // Nightmares + captivity births must strictly lock into sandbox without live commit
   for (const id of [
