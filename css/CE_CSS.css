@@ -360,3 +360,149 @@ select, input[type="text"], textarea {
     background: var(--850, #fff);
     border-top: 1px solid var(--150, #ccc);
 }
+
+/* Story Events 3-level interaction-form navigation UI */
+.CE-story-sandbox-status {
+    border: 1px solid #d8b04a;
+    background: rgba(216, 176, 74, 0.08);
+    margin-bottom: 10px;
+}
+
+.CE-story-sandbox-status-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.CE-story-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.CE-story-search {
+    flex: 1 1 200px;
+    min-width: 160px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: #e6eef8;
+}
+
+.CE-story-controls select {
+    min-width: 110px;
+}
+
+.CE-story-controls button.active,
+.CE-story-form-tab.active {
+    border-color: #d8b04a;
+    color: #ffd75a;
+    background: rgba(216, 176, 74, 0.16);
+}
+
+.CE-story-form-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.CE-story-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.CE-story-form,
+.CE-story-group {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    padding: 6px 10px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.CE-story-group {
+    margin: 6px 0 6px 10px;
+    background: rgba(0, 0, 0, 0.18);
+}
+
+.CE-story-form-summary,
+.CE-story-group-summary {
+    cursor: pointer;
+    margin-bottom: 0;
+    padding: 4px 0;
+}
+
+.CE-story-event {
+    margin-top: 8px;
+}
+
+.CE-story-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 4px 0 8px;
+}
+
+.CE-story-badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 0.78em;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: #dfe9f8;
+}
+
+.CE-story-tier-L2 {
+    border-color: rgba(112, 208, 112, 0.55);
+    color: #8ee08e;
+}
+
+.CE-story-tier-L1 {
+    border-color: rgba(117, 189, 240, 0.5);
+    color: #8ccbf5;
+}
+
+.CE-story-mode-sandbox {
+    border-color: rgba(216, 176, 74, 0.55);
+    color: #ffd75a;
+}
+
+.CE-story-mode-live {
+    border-color: rgba(160, 180, 200, 0.4);
+    color: #cfd7e2;
+}
+
+.CE-story-tag-chastity {
+    border-color: rgba(255, 130, 190, 0.6);
+    color: #ff9ed2;
+}
+
+.CE-story-event-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.CE-story-load-more {
+    align-self: flex-start;
+    margin-top: 6px;
+}
+
+@media (max-width: 640px) {
+    .CE-story-group {
+        margin-left: 4px;
+    }
+
+    .CE-story-controls select,
+    .CE-story-search {
+        flex: 1 1 100%;
+    }
+}
