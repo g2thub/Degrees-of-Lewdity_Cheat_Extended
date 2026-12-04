@@ -1,0 +1,7223 @@
+{
+  "schemaVersion": 2,
+  "gameVersion": "0.5.13.8",
+  "description": "T12 Phase 2 L2 recipes for 4 wilderness/farm love interests, physiology/supernatural systems, major captivity loops, and Hopeless Cycle endings.",
+  "overrides": {
+    "dol-0.5.13.8:passage:eden-cabin": {
+      "titleZhCN": "Eden 小屋日常（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "time": {
+          "hour": 14,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "cabin",
+        "bus": "edencabin",
+        "outside": 0,
+        "clothing": "casual",
+        "npcs": {
+          "Eden": {
+            "init": 1,
+            "love": 120,
+            "dom": 80,
+            "lust": 40,
+            "trust": 80
+          }
+        },
+        "flags": {
+          "syndromeeden": 1,
+          "edenfreedom": 0,
+          "edenCagedEscape": false,
+          "edencoat": 2,
+          "edencoatjacket": 1,
+          "edenscarf": 1,
+          "edenpillow": 2,
+          "edencushions": 2,
+          "edenloveseat": 9,
+          "edenshrooms": 0,
+          "edengarden": 0,
+          "edenspring": 0,
+          "wardrobes.edensCabin.unlocked": true
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:eden-asylum-rescue": {
+      "titleZhCN": "Eden 精神病院破窗营救（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "time": {
+          "hour": 22,
+          "minute": 0,
+          "daystate": "night"
+        },
+        "location": "asylum",
+        "outside": 0,
+        "npcs": {
+          "Eden": {
+            "init": 1,
+            "love": 135,
+            "dom": 85,
+            "trust": 85
+          },
+          "Harper": {
+            "init": 1
+          }
+        },
+        "flags": {
+          "syndromeeden": 1,
+          "eden_asylum_window": 1,
+          "asylumintro": 1,
+          "asylumstatus": 20,
+          "suspicion": 30
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:eden-caged": {
+      "titleZhCN": "Eden 关笼惩罚（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "time": {
+          "hour": 14,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "cabin",
+        "bus": "edencabin",
+        "outside": 0,
+        "npcs": {
+          "Eden": {
+            "init": 1,
+            "love": 90,
+            "dom": 95,
+            "trust": 40,
+            "rage": 30
+          }
+        },
+        "flags": {
+          "syndromeeden": 1,
+          "edenCaged": {
+            "escape": 0,
+            "days": 0
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:eden-caged-intro": {
+      "titleZhCN": "Eden 关笼开场（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "time": {
+          "hour": 2,
+          "minute": 0,
+          "daystate": "night"
+        },
+        "location": "cabin",
+        "bus": "edencabin",
+        "outside": 0,
+        "npcs": {
+          "Eden": {
+            "init": 1,
+            "love": 90,
+            "dom": 95,
+            "rage": 40
+          }
+        },
+        "flags": {
+          "syndromeeden": 1,
+          "edenCagedEscape": true
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:eden-supplies": {
+      "titleZhCN": "Eden 采购物资（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 13,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "cabin",
+        "outside": 0,
+        "clothing": "casual",
+        "npcs": {
+          "Eden": {
+            "init": 1,
+            "love": 120,
+            "dom": 75,
+            "trust": 80
+          }
+        },
+        "flags": {
+          "syndromeeden": 1,
+          "eden_plot_intro": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:eden-radio-intro": {
+      "titleZhCN": "Eden 收音机剧情（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 18,
+          "minute": 0,
+          "daystate": "dusk"
+        },
+        "location": "cabin",
+        "outside": 0,
+        "npcs": {
+          "Eden": {
+            "init": 1,
+            "love": 125,
+            "dom": 75,
+            "trust": 85
+          }
+        },
+        "flags": {
+          "syndromeeden": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:eden-raft-intro": {
+      "titleZhCN": "Eden 湖畔木筏（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 14,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "lake",
+        "outside": 1,
+        "npcs": {
+          "Eden": {
+            "init": 1,
+            "love": 130,
+            "dom": 75,
+            "trust": 85
+          }
+        },
+        "flags": {
+          "syndromeeden": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:eden-spring-intro": {
+      "titleZhCN": "Eden 温泉修建（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 15,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "cabin",
+        "outside": 0,
+        "npcs": {
+          "Eden": {
+            "init": 1,
+            "love": 120,
+            "dom": 75,
+            "trust": 80
+          }
+        },
+        "flags": {
+          "syndromeeden": 1,
+          "edenspring": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:eden-recaptured": {
+      "titleZhCN": "Eden 寻回带回小屋（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "time": {
+          "hour": 20,
+          "minute": 0,
+          "daystate": "dusk"
+        },
+        "location": "cabin",
+        "outside": 0,
+        "npcs": {
+          "Eden": {
+            "init": 1,
+            "love": 90,
+            "dom": 90,
+            "rage": 30
+          }
+        },
+        "flags": {
+          "syndromeeden": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:eden-christmas-turn": {
+      "titleZhCN": "Eden 圣诞夜对峙（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "month": 12,
+          "monthDay": 25,
+          "hour": 20,
+          "daystate": "dusk"
+        },
+        "location": "cabin",
+        "outside": 0,
+        "npcs": {
+          "Eden": {
+            "init": 1,
+            "love": 130,
+            "dom": 75
+          }
+        },
+        "flags": {
+          "syndromeeden": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:eden-nightmare": {
+      "titleZhCN": "Eden 梦魇安慰（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 2,
+          "minute": 0,
+          "daystate": "night"
+        },
+        "location": "cabin",
+        "outside": 0,
+        "npcs": {
+          "Eden": {
+            "init": 1,
+            "love": 145,
+            "dom": 75,
+            "trust": 90
+          }
+        },
+        "flags": {
+          "syndromeeden": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:eden-robin-caged-caught": {
+      "titleZhCN": "Eden 与 Robin 森林被抓（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "time": {
+          "hour": 16,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "cabin",
+        "outside": 0,
+        "npcs": {
+          "Eden": {
+            "init": 1,
+            "love": 100,
+            "dom": 90
+          },
+          "Robin": {
+            "init": 1,
+            "love": 80,
+            "dom": 40
+          }
+        },
+        "flags": {
+          "syndromeeden": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:farm-intro": {
+      "titleZhCN": "Alex 农庄初访（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 11,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "alex_cottage",
+        "bus": "farm",
+        "outside": 1,
+        "clothing": "casual",
+        "npcs": {
+          "Alex": {
+            "init": 1,
+            "love": 10,
+            "dom": 20,
+            "lust": 5
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:farm-work": {
+      "titleZhCN": "Alex 农庄经营与防卫（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "time": {
+          "hour": 10,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "alex_farm",
+        "bus": "farm",
+        "outside": 1,
+        "clothing": "casual",
+        "npcs": {
+          "Alex": {
+            "init": 1,
+            "love": 65,
+            "dom": 35,
+            "lust": 25
+          }
+        },
+        "flags": {
+          "farm_stage": 7,
+          "farm_attack_timer": 2,
+          "farm_attacked": 0,
+          "alex_countdown": 0,
+          "alex_bed": "none",
+          "farm": {
+            "wage": 15,
+            "clearing": 0,
+            "build": 0,
+            "build_timer": 0,
+            "wall": 2,
+            "aggro": 5,
+            "beasts": {
+              "pigs": 2,
+              "horses": 2,
+              "cattle": 4,
+              "dogs": 2
+            },
+            "milking": {
+              "caught": false,
+              "alexNightEvent": false,
+              "catchChance": 0,
+              "dayMilking": false
+            },
+            "build_finished": []
+          },
+          "farm_work": {
+            "horses_out": 1,
+            "chickens_fed": 1,
+            "cattle_out": 1,
+            "cattle_milked": 6,
+            "alex": "tending",
+            "tending": 0
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:farm-woodland": {
+      "titleZhCN": "Alex 农庄林地（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "time": {
+          "hour": 12,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "alex_farm",
+        "bus": "farm_woodland",
+        "outside": 1,
+        "npcs": {
+          "Alex": {
+            "init": 1,
+            "love": 70,
+            "dom": 35
+          }
+        },
+        "flags": {
+          "farm_stage": 9,
+          "farm": {
+            "woodland": 1,
+            "clearing": 0,
+            "beasts": {
+              "pigs": 2,
+              "horses": 2,
+              "cattle": 4,
+              "dogs": 2
+            },
+            "build_finished": [
+              "woodland 1"
+            ]
+          },
+          "farm_work": {
+            "alex": "tending",
+            "tending": 0
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:farm-horses-wait": {
+      "titleZhCN": "Alex 农庄马厩守候（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 14,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "alex_farm",
+        "outside": 1,
+        "npcs": {
+          "Alex": {
+            "init": 1,
+            "love": 50,
+            "dom": 30
+          }
+        },
+        "flags": {
+          "farm_stage": 7,
+          "farm": {
+            "beasts": {
+              "horses": 3
+            }
+          },
+          "farm_work": {
+            "horses_out": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:farm-spank-wait": {
+      "titleZhCN": "Alex 农庄惩罚等待（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 16,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "alex_farm",
+        "outside": 0,
+        "npcs": {
+          "Alex": {
+            "init": 1,
+            "love": 50,
+            "dom": 40,
+            "rage": 10
+          }
+        },
+        "flags": {
+          "farm_stage": 7
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:farm-pc-ultrasound-pics-show": {
+      "titleZhCN": "向 Alex 展示 B 超照片（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 18,
+          "minute": 0,
+          "daystate": "dusk"
+        },
+        "location": "alex_cottage",
+        "outside": 0,
+        "npcs": {
+          "Alex": {
+            "init": 1,
+            "love": 75,
+            "dom": 35
+          }
+        },
+        "flags": {
+          "farm_stage": 7
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:farm-tending-alex-events:farm-tending-alex-general-1": {
+      "titleZhCN": "Alex 农田受惊事件（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 11,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "alex_farm",
+        "bus": "farm",
+        "outside": 1,
+        "npcs": {
+          "Alex": {
+            "init": 1,
+            "love": 50,
+            "dom": 30
+          }
+        },
+        "flags": {
+          "farm_stage": 7
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:farm-tending-alex-events:farm-tending-alex-general-2": {
+      "titleZhCN": "Alex 农田偷瞄调情（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 11,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "alex_farm",
+        "bus": "farm",
+        "outside": 1,
+        "npcs": {
+          "Alex": {
+            "init": 1,
+            "love": 50,
+            "dom": 30,
+            "lust": 15
+          }
+        },
+        "flags": {
+          "farm_stage": 7
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:farm-tending-alex-events:farm-tending-alex-general-4": {
+      "titleZhCN": "Alex 农艺指导（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 11,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "alex_farm",
+        "bus": "farm",
+        "outside": 1,
+        "npcs": {
+          "Alex": {
+            "init": 1,
+            "love": 50,
+            "dom": 30
+          }
+        },
+        "flags": {
+          "farm_stage": 7,
+          "tending": 400
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:farm-tending-alex-events:farm-tending-alex-summer-1": {
+      "titleZhCN": "Alex 盛夏农田纳凉（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "month": 7,
+          "monthDay": 15,
+          "hour": 14,
+          "daystate": "day"
+        },
+        "location": "alex_farm",
+        "bus": "farm",
+        "weather": "clear",
+        "outside": 1,
+        "npcs": {
+          "Alex": {
+            "init": 1,
+            "love": 60,
+            "dom": 30,
+            "lust": 20
+          }
+        },
+        "flags": {
+          "farm_stage": 7,
+          "promiscuity": 25
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:wolf-cave": {
+      "titleZhCN": "狼洞日常与领地（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 13,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "wolf_cave",
+        "bus": "wolfcave",
+        "outside": 0,
+        "npcs": {
+          "Black Wolf": {
+            "init": 1,
+            "love": 50,
+            "dom": 40,
+            "lust": 20
+          }
+        },
+        "flags": {
+          "syndromewolves": 1,
+          "wolfpackleader": 1,
+          "wolfpacktrust": 25,
+          "wolfpackfear": 5,
+          "wolfpackharmony": 15,
+          "wolfpackferocity": 5,
+          "wolfstate": "cave",
+          "wolfevent": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:wolf-patrol-intro": {
+      "titleZhCN": "狼群巡逻触发（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 15,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "forest",
+        "outside": 1,
+        "npcs": {
+          "Black Wolf": {
+            "init": 1,
+            "love": 40,
+            "dom": 40
+          }
+        },
+        "flags": {
+          "syndromewolves": 1,
+          "wolfpackleader": 1,
+          "wolfpacktrust": 25,
+          "wolfpackfear": 5,
+          "wolfpatrolsent": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:wolf-cave-hurt-pup": {
+      "titleZhCN": "受伤幼狼照料（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 14,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "wolf_cave",
+        "bus": "wolfcave",
+        "outside": 0,
+        "npcs": {
+          "Black Wolf": {
+            "init": 1,
+            "love": 55,
+            "dom": 35
+          }
+        },
+        "flags": {
+          "syndromewolves": 1,
+          "wolfpacktrust": 30,
+          "wolfpackfear": 5,
+          "knowsAboutDen": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:wolfcaveevent:wolf-cave-black-kiss": {
+      "titleZhCN": "黑狼舔吻亲昵（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 14,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "wolf_cave",
+        "bus": "wolfcave",
+        "outside": 0,
+        "npcs": {
+          "Black Wolf": {
+            "init": 1,
+            "love": 60,
+            "dom": 40,
+            "lust": 25
+          }
+        },
+        "flags": {
+          "syndromewolves": 1,
+          "wolfpackleader": 1,
+          "wolfpackharmony": 22,
+          "wolfpackferocity": 5,
+          "wolfpacktrust": 30,
+          "wolfpackfear": 0,
+          "wolfstate": "cave"
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:wolfcaveevent:wolf-cave-fight": {
+      "titleZhCN": "狼洞嬉斗（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 14,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "wolf_cave",
+        "bus": "wolfcave",
+        "outside": 0,
+        "npcs": {
+          "Black Wolf": {
+            "init": 1,
+            "love": 40,
+            "dom": 40
+          }
+        },
+        "flags": {
+          "syndromewolves": 1,
+          "wolfpackharmony": 12,
+          "wolfpackferocity": 14,
+          "wolfstate": "cave"
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:wolfcaveevent:wolf-cave-howl-chorus": {
+      "titleZhCN": "狼群齐声嚎叫（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 14,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "wolf_cave",
+        "bus": "wolfcave",
+        "outside": 0,
+        "npcs": {
+          "Black Wolf": {
+            "init": 1,
+            "love": 50,
+            "dom": 40
+          }
+        },
+        "flags": {
+          "syndromewolves": 1,
+          "wolfpackharmony": 16,
+          "wolfpackferocity": 8,
+          "wolfstate": "cave"
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:wolfcaveevent:wolf-cave-play-fight": {
+      "titleZhCN": "狼洞群狼嬉戏（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 14,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "wolf_cave",
+        "bus": "wolfcave",
+        "outside": 0,
+        "npcs": {
+          "Black Wolf": {
+            "init": 1,
+            "love": 50,
+            "dom": 40
+          }
+        },
+        "flags": {
+          "syndromewolves": 1,
+          "wolfpackharmony": 20,
+          "wolfpackferocity": 12,
+          "wolfstate": "cave"
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:wolfcaveevent:wolve-mating-rank": {
+      "titleZhCN": "狼群阶层求偶（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 14,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "wolf_cave",
+        "bus": "wolfcave",
+        "outside": 0,
+        "npcs": {
+          "Black Wolf": {
+            "init": 1,
+            "love": 40,
+            "dom": 40
+          }
+        },
+        "flags": {
+          "syndromewolves": 1,
+          "wolfpackleader": 1,
+          "wolfpackharmony": 14,
+          "wolfpackferocity": 10,
+          "wolfstate": "cave",
+          "deviancy": 25
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:wolfcaveevent:blackwolfpresentspregnancytoplayer": {
+      "titleZhCN": "黑狼展示孕肚（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 14,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "wolf_cave",
+        "bus": "wolfcave",
+        "outside": 0,
+        "npcs": {
+          "Black Wolf": {
+            "init": 1,
+            "love": 60,
+            "dom": 40
+          }
+        },
+        "flags": {
+          "syndromewolves": 1,
+          "wolfpackharmony": 16,
+          "wolfstate": "cave"
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:wolfcaveevent:cavehumanpregnancydiscovered": {
+      "titleZhCN": "狼群察觉玩家怀孕（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 14,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "wolf_cave",
+        "bus": "wolfcave",
+        "outside": 0,
+        "npcs": {
+          "Black Wolf": {
+            "init": 1,
+            "love": 55,
+            "dom": 40
+          }
+        },
+        "flags": {
+          "syndromewolves": 1,
+          "wolfpackharmony": 16,
+          "wolfstate": "cave"
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:wolfcaveevent:wolfwetnurse": {
+      "titleZhCN": "狼洞哺乳幼崽（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 14,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "wolf_cave",
+        "bus": "wolfcave",
+        "outside": 0,
+        "npcs": {
+          "Black Wolf": {
+            "init": 1,
+            "love": 55,
+            "dom": 40
+          }
+        },
+        "flags": {
+          "syndromewolves": 1,
+          "wolfpackharmony": 16,
+          "wolfstate": "cave",
+          "lactating": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:bird-capture": {
+      "titleZhCN": "巨鹰掳往高塔（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 13,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "tower",
+        "outside": 0,
+        "npcs": {
+          "Great Hawk": {
+            "init": 1,
+            "love": 15,
+            "dom": 35
+          }
+        },
+        "flags": {
+          "moor_hunt": 10,
+          "birdescaped": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:bird-tower": {
+      "titleZhCN": "巨鹰高塔巢穴日常（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 13,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "tower",
+        "outside": 0,
+        "npcs": {
+          "Great Hawk": {
+            "init": 1,
+            "love": 60,
+            "dom": 40
+          }
+        },
+        "flags": {
+          "syndromebird": 1,
+          "birdFly": 1,
+          "transformations": {
+            "harpy": 6
+          },
+          "birdbuild": 35,
+          "bird": {
+            "state": "home",
+            "activity": "sing",
+            "timer": 20,
+            "lock": 0,
+            "rope": 0,
+            "clean": 0,
+            "syndrome": 15,
+            "injured": 0,
+            "hunts": {
+              "unlocked": true,
+              "lurkers": true,
+              "materials": true,
+              "valuables": true,
+              "estate": true
+            },
+            "materials": {
+              "wood": 2,
+              "fabric": 1,
+              "sticks": 4,
+              "leaves": 4,
+              "junk": 0,
+              "lurkers": 1,
+              "leather": 1,
+              "feathers": 4,
+              "valuables": {}
+            },
+            "upgrades": {
+              "mirror": 1,
+              "tools": 1,
+              "tarp": 1,
+              "telescope": 1,
+              "shelter": 2,
+              "nest": 2,
+              "firepit": 1,
+              "pot": 1,
+              "rack": 1,
+              "snare": 1,
+              "decor": 2,
+              "wardrobe": 1
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:bird-tower-build": {
+      "titleZhCN": "高塔筑巢与升级（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "time": {
+          "hour": 14,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "tower",
+        "outside": 0,
+        "npcs": {
+          "Great Hawk": {
+            "init": 1,
+            "love": 55,
+            "dom": 35
+          }
+        },
+        "flags": {
+          "syndromebird": 1,
+          "bird": {
+            "state": "home",
+            "hunts": {
+              "unlocked": true,
+              "materials": true
+            },
+            "materials": {
+              "wood": 3,
+              "fabric": 2,
+              "sticks": 6,
+              "leaves": 6,
+              "lurkers": 1,
+              "leather": 2,
+              "feathers": 4,
+              "valuables": {}
+            },
+            "upgrades": {
+              "decor": 2,
+              "tools": 1
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:bird-tower-casual-flight": {
+      "titleZhCN": "与巨鹰双飞巡游（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "time": {
+          "hour": 15,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "tower",
+        "outside": 1,
+        "npcs": {
+          "Great Hawk": {
+            "init": 1,
+            "love": 65,
+            "dom": 35
+          }
+        },
+        "flags": {
+          "syndromebird": 1,
+          "birdFly": 1,
+          "transformations": {
+            "harpy": 6
+          },
+          "birdbuild": 35,
+          "dateCount": {
+            "Total": 0,
+            "GreatHawkCasual": 2
+          },
+          "bird": {
+            "state": "home",
+            "activity": "rest"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:bird-tower-night-flight": {
+      "titleZhCN": "与巨鹰夜空翱翔（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "time": {
+          "hour": 22,
+          "minute": 0,
+          "daystate": "night"
+        },
+        "location": "tower",
+        "outside": 1,
+        "npcs": {
+          "Great Hawk": {
+            "init": 1,
+            "love": 70,
+            "dom": 35
+          }
+        },
+        "flags": {
+          "syndromebird": 1,
+          "birdFly": 1,
+          "transformations": {
+            "harpy": 6
+          },
+          "birdbuild": 35,
+          "bird": {
+            "state": "home",
+            "activity": "rest"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:bird-tower-mating-ritual-start": {
+      "titleZhCN": "巨鹰求偶仪式（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 16,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "tower",
+        "outside": 0,
+        "npcs": {
+          "Great Hawk": {
+            "init": 1,
+            "love": 80,
+            "dom": 40,
+            "lust": 30
+          }
+        },
+        "flags": {
+          "syndromebird": 1,
+          "birdFly": 1,
+          "dateCount": {
+            "Total": 3,
+            "GreatHawkCasual": 4
+          },
+          "bird": {
+            "state": "home",
+            "ritual": 0
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:bird-hunt-intro": {
+      "titleZhCN": "巨鹰狩猎教学（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 11,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "moor",
+        "outside": 1,
+        "npcs": {
+          "Great Hawk": {
+            "init": 1,
+            "love": 55,
+            "dom": 35
+          }
+        },
+        "flags": {
+          "syndromebird": 1,
+          "birdFly": 1,
+          "transformations": {
+            "harpy": 6
+          },
+          "birdbuild": 35,
+          "bird": {
+            "state": "home",
+            "hunts": {
+              "unlocked": false
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:bird-hunt-start": {
+      "titleZhCN": "巨鹰共同狩猎起飞（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 11,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "moor",
+        "outside": 1,
+        "npcs": {
+          "Great Hawk": {
+            "init": 1,
+            "love": 60,
+            "dom": 35
+          }
+        },
+        "flags": {
+          "syndromebird": 1,
+          "birdFly": 1,
+          "transformations": {
+            "harpy": 6
+          },
+          "birdbuild": 35,
+          "bird": {
+            "state": "home",
+            "hunts": {
+              "unlocked": true,
+              "lurkers": true,
+              "materials": true,
+              "valuables": true,
+              "estate": true,
+              "duo": true,
+              "weight": 0,
+              "distanceNorth": 0,
+              "distanceEast": 0
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:bird-hunt-ambush-wait": {
+      "titleZhCN": "高空伏击等待（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 12,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "moor",
+        "outside": 1,
+        "npcs": {
+          "Great Hawk": {
+            "init": 1,
+            "love": 60
+          }
+        },
+        "flags": {
+          "syndromebird": 1,
+          "birdFly": 1,
+          "bird": {
+            "state": "hunting",
+            "hunts": {
+              "unlocked": true,
+              "duo": true,
+              "distanceNorth": 2,
+              "distanceEast": 1
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:bird-hunt-silver-steal-wait": {
+      "titleZhCN": "庄园偷取银器潜伏（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 13,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "moor",
+        "outside": 1,
+        "npcs": {
+          "Great Hawk": {
+            "init": 1,
+            "love": 60
+          }
+        },
+        "flags": {
+          "syndromebird": 1,
+          "birdFly": 1,
+          "bird": {
+            "hunts": {
+              "unlocked": true,
+              "estate": true,
+              "duo": true
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:bird-hunt-silver-escape": {
+      "titleZhCN": "携带银器逃脱（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 13,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "moor",
+        "outside": 1,
+        "npcs": {
+          "Great Hawk": {
+            "init": 1,
+            "love": 60
+          }
+        },
+        "flags": {
+          "syndromebird": 1,
+          "birdFly": 1,
+          "bird": {
+            "hunts": {
+              "unlocked": true,
+              "estate": true,
+              "duo": true
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:bird-hunt-estate-steal-intro": {
+      "titleZhCN": "荒原庄园掠夺开场（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 13,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "moor",
+        "outside": 1,
+        "npcs": {
+          "Great Hawk": {
+            "init": 1,
+            "love": 60
+          }
+        },
+        "flags": {
+          "syndromebird": 1,
+          "birdFly": 1,
+          "bird": {
+            "hunts": {
+              "unlocked": true,
+              "estate": true,
+              "duo": true
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:bird-hunt-event:bird-hunt-animals-1": {
+      "titleZhCN": "空中狩猎发现野兽（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 13,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "moor",
+        "outside": 1,
+        "npcs": {
+          "Great Hawk": {
+            "init": 1,
+            "love": 60
+          }
+        },
+        "flags": {
+          "syndromebird": 1,
+          "birdFly": 1,
+          "bird": {
+            "hunts": {
+              "unlocked": true,
+              "duo": true,
+              "goal": "lurkers",
+              "direction": "north",
+              "distanceNorth": 2,
+              "distanceEast": 1,
+              "weight": 0,
+              "loot": {
+                "lurkers": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:bird-hunt-event:bird-hunt-lurkers-1": {
+      "titleZhCN": "空中狩猎发现潜伏者（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 13,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "moor",
+        "outside": 1,
+        "npcs": {
+          "Great Hawk": {
+            "init": 1,
+            "love": 60
+          }
+        },
+        "flags": {
+          "syndromebird": 1,
+          "birdFly": 1,
+          "bird": {
+            "hunts": {
+              "unlocked": true,
+              "lurkers": true,
+              "duo": true,
+              "goal": "lurkers",
+              "direction": "north",
+              "distanceNorth": 2,
+              "distanceEast": 1,
+              "weight": 0,
+              "loot": {
+                "lurkers": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:bird-hunt-event:bird-hunt-shiny": {
+      "titleZhCN": "空中狩猎发现闪亮物件（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 13,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "moor",
+        "outside": 1,
+        "npcs": {
+          "Great Hawk": {
+            "init": 1,
+            "love": 60
+          }
+        },
+        "flags": {
+          "syndromebird": 1,
+          "birdFly": 1,
+          "bird": {
+            "hunts": {
+              "unlocked": true,
+              "valuables": true,
+              "duo": true,
+              "goal": "valuables",
+              "direction": "east",
+              "distanceNorth": 1,
+              "distanceEast": 2,
+              "weight": 0,
+              "loot": {
+                "lurkers": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:bird-hunt-event:bird-hunt-camp": {
+      "titleZhCN": "空中狩猎发现荒原营地（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 13,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "moor",
+        "outside": 1,
+        "npcs": {
+          "Great Hawk": {
+            "init": 1,
+            "love": 60
+          }
+        },
+        "flags": {
+          "syndromebird": 1,
+          "birdFly": 1,
+          "bird": {
+            "hunts": {
+              "unlocked": true,
+              "duo": true,
+              "goal": "materials",
+              "direction": "west",
+              "distanceNorth": 1,
+              "distanceEast": -2,
+              "weight": 0,
+              "loot": {
+                "lurkers": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:bird-tower-telescope-moor:telescope-people-lewd": {
+      "titleZhCN": "高塔望远镜窥见荒原（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 14,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "tower",
+        "outside": 0,
+        "npcs": {
+          "Great Hawk": {
+            "init": 1,
+            "love": 60
+          }
+        },
+        "flags": {
+          "syndromebird": 1,
+          "bird": {
+            "upgrades": {
+              "telescope": 1
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:widget:angeltransform": {
+      "titleZhCN": "天使形态蜕变（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "flags": {
+          "transformations": {
+            "angel": 6
+          },
+          "settings": {
+            "transformDivineEnabled": true
+          },
+          "angelbuild": 50,
+          "timeMessages": []
+        },
+        "variables": {
+          "angelbuild": 50,
+          "timeMessages": []
+        }
+      }
+    },
+    "dol-0.5.13.8:widget:fallentransform": {
+      "titleZhCN": "堕落天使形态蜕变（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "flags": {
+          "transformations": {
+            "angel": 6,
+            "fallenangel": 0
+          },
+          "settings": {
+            "transformDivineEnabled": true
+          },
+          "angelbuild": 0,
+          "fallenbuild": 30,
+          "purity": 0,
+          "traumamax": 5000,
+          "timeMessages": []
+        },
+        "variables": {
+          "angel": 6,
+          "fallenangel": 0,
+          "angelbuild": 0,
+          "fallenbuild": 30,
+          "timeMessages": []
+        }
+      }
+    },
+    "dol-0.5.13.8:widget:demontransform": {
+      "titleZhCN": "恶魔形态蜕变（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "flags": {
+          "transformations": {
+            "demon": 6
+          },
+          "settings": {
+            "transformDivineEnabled": true
+          },
+          "demonbuild": 30,
+          "timeMessages": []
+        },
+        "variables": {
+          "demonbuild": 30,
+          "timeMessages": []
+        }
+      }
+    },
+    "dol-0.5.13.8:widget:wolftransform": {
+      "titleZhCN": "狼人形态蜕变（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "flags": {
+          "transformations": {
+            "wolf": 6
+          },
+          "settings": {
+            "transformAnimalEnabled": true
+          },
+          "wolfbuild": 35,
+          "timeMessages": []
+        },
+        "variables": {
+          "wolfbuild": 35,
+          "timeMessages": []
+        }
+      }
+    },
+    "dol-0.5.13.8:widget:cattransform": {
+      "titleZhCN": "猫形态蜕变（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "flags": {
+          "transformations": {
+            "cat": 6
+          },
+          "settings": {
+            "transformAnimalEnabled": true
+          },
+          "catbuild": 55,
+          "timeMessages": []
+        },
+        "variables": {
+          "catbuild": 55,
+          "timeMessages": []
+        }
+      }
+    },
+    "dol-0.5.13.8:widget:cowtransform": {
+      "titleZhCN": "牛形态蜕变（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "flags": {
+          "transformations": {
+            "cow": 6
+          },
+          "settings": {
+            "transformAnimalEnabled": true
+          },
+          "cowbuild": 30,
+          "timeMessages": []
+        },
+        "variables": {
+          "cowbuild": 30,
+          "timeMessages": []
+        }
+      }
+    },
+    "dol-0.5.13.8:widget:harpytransform": {
+      "titleZhCN": "哈比鸟人形态蜕变（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "flags": {
+          "transformations": {
+            "harpy": 6
+          },
+          "settings": {
+            "transformAnimalEnabled": true
+          },
+          "birdbuild": 35,
+          "timeMessages": []
+        },
+        "variables": {
+          "birdbuild": 35,
+          "timeMessages": []
+        }
+      }
+    },
+    "dol-0.5.13.8:widget:foxtransform": {
+      "titleZhCN": "狐形态蜕变（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "flags": {
+          "transformations": {
+            "fox": 6
+          },
+          "settings": {
+            "transformAnimalEnabled": true
+          },
+          "foxbuild": 30,
+          "timeMessages": []
+        },
+        "variables": {
+          "foxbuild": 30,
+          "timeMessages": []
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:children-activity-events": {
+      "titleZhCN": "育儿日常互动事件（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "home",
+        "npcs": {
+          "Robin": {
+            "init": 1,
+            "love": 40
+          }
+        },
+        "flags": {
+          "childActivityEvent": {
+            "childid": "child-1",
+            "event": "stroke"
+          },
+          "childRecords": {
+            "child-1": {
+              "development": {
+                "event": true,
+                "activity": "sleeping"
+              }
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:childrens-home": {
+      "titleZhCN": "育儿室（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "location": "home"
+      }
+    },
+    "dol-0.5.13.8:passage:farm-cottage-nighttime-nursery": {
+      "titleZhCN": "农庄小屋夜间育儿房（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 23,
+          "minute": 0,
+          "daystate": "night"
+        },
+        "location": "farm",
+        "bus": "farm_alex_room",
+        "npcs": {
+          "Alex": {
+            "init": 1,
+            "love": 70
+          }
+        },
+        "flags": {
+          "farm_stage": 7,
+          "phase": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:givebirth": {
+      "titleZhCN": "寄生体分娩（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "location": "hospital",
+        "flags": {
+          "giveBirthLocation": "vagina",
+          "parasiteBirthDebug": 1,
+          "container": {
+            "lastLocation": "hospital"
+          },
+          "pregnancyStats": {
+            "namesParasitesChild": true,
+            "parasiteTypesSeen": [],
+            "parasiteVariantsSeen": []
+          },
+          "sexStats": {
+            "vagina": {
+              "pregnancy": {
+                "motherStatus": 2,
+                "parasiteFeltMovement": false,
+                "fetus": [
+                  {
+                    "stats": {
+                      "gender": "Male"
+                    },
+                    "fertilised": true,
+                    "daysLeft": 0
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:pregnancy-birth-forest-shop": {
+      "titleZhCN": "森林商店分娩（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "forest_shop_garden",
+        "npcs": {
+          "Gwylan": {
+            "init": 1,
+            "love": 30
+          }
+        },
+        "flags": {
+          "gwylanSeen": [
+            "garden",
+            "ritual_beast"
+          ],
+          "pregnancyStats": {
+            "humanToysUnlocked": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:pregnancy-birth-hospital": {
+      "titleZhCN": "医院分娩（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "location": "hospital",
+        "npcs": {
+          "Harper": {
+            "init": 1
+          }
+        },
+        "flags": {
+          "phase": 0,
+          "harperSeen": [
+            "hospital"
+          ],
+          "pregnancyStats": {
+            "humanToysUnlocked": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:pregnancy-birth-hospital-alex": {
+      "titleZhCN": "医院分娩 · Alex 陪护接回（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "location": "hospital",
+        "npcs": {
+          "Alex": {
+            "init": 1,
+            "love": 60
+          }
+        },
+        "flags": {
+          "alexRescued": true,
+          "recentBirthId": "alex-birth-1",
+          "litter_size": 1,
+          "bornChildrenIds": [
+            "alex-child-1"
+          ]
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:pregnancy-birth-wolf-rescue": {
+      "titleZhCN": "荒野分娩 · 狼群营救（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "location": "forest",
+        "npcs": {
+          "Black Wolf": {
+            "init": 1,
+            "love": 40
+          }
+        },
+        "flags": {
+          "syndromewolves": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:pregnancy-introduction": {
+      "titleZhCN": "寄生怀孕初诊（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "town",
+        "npcs": {
+          "Harper": {
+            "init": 1
+          }
+        },
+        "flags": {
+          "pregnancyStats": {
+            "parasiteDoctorEvents": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:pregnancy-ultrasound": {
+      "titleZhCN": "医院产检 B 超（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "hospital",
+        "npcs": {
+          "Harper": {
+            "init": 1
+          }
+        },
+        "flags": {
+          "pregnancyStats": {
+            "humanToysUnlocked": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:childrenevents:wolfcavemultiple": {
+      "titleZhCN": "狼穴多胎育儿事件（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "childrenEvents",
+        "poolEventId": "wolfCaveMultiple",
+        "widgetArgs": [
+          "wolf_cave",
+          "Wolf Cave"
+        ],
+        "entryPassage": "Wolf Cave"
+      },
+      "setup": {
+        "location": "wolf_cave",
+        "npcs": {
+          "Black Wolf": {
+            "init": 1,
+            "love": 40
+          }
+        },
+        "flags": {
+          "syndromewolves": 1,
+          "childrenIds": [
+            "wolf-pup-1",
+            "wolf-pup-2"
+          ],
+          "childPassageExit": "Wolf Cave"
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:farm-alex-birth": {
+      "titleZhCN": "农庄 · Alex 分娩（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "location": "farm",
+        "npcs": {
+          "Alex": {
+            "init": 1,
+            "love": 80,
+            "pregnancy": {
+              "nursery": true
+            }
+          }
+        },
+        "flags": {
+          "farm_stage": 7,
+          "alexBabiesCount": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:farm-alex-forgotten-birth": {
+      "titleZhCN": "农庄 · Alex 遗忘分娩后续（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "location": "farm",
+        "npcs": {
+          "Alex": {
+            "init": 1,
+            "love": 50
+          }
+        },
+        "flags": {
+          "farm_stage": 7
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:farm-alex-missed-birth": {
+      "titleZhCN": "农庄 · 错过 Alex 分娩（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "location": "farm",
+        "npcs": {
+          "Alex": {
+            "init": 1,
+            "love": 40,
+            "pregnancy": {
+              "nursery": false
+            }
+          },
+          "Bailey": {
+            "init": 1
+          }
+        },
+        "flags": {
+          "farm_stage": 7,
+          "phase": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:farm-pc-birth": {
+      "titleZhCN": "农庄 · 主角临产（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "location": "farm",
+        "npcs": {
+          "Alex": {
+            "init": 1,
+            "love": 80
+          }
+        },
+        "flags": {
+          "farm_stage": 7,
+          "pcBabyCount": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:pregnancy-birth-prison": {
+      "titleZhCN": "监狱囚禁分娩（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "prison",
+        "flags": {
+          "pregnancyStats": {
+            "humanToysUnlocked": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:pregnancy-birth-asylum": {
+      "titleZhCN": "精神病院囚禁分娩（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "asylum",
+        "npcs": {
+          "Harper": {
+            "init": 1
+          }
+        },
+        "flags": {
+          "pregnancyStats": {
+            "humanToysUnlocked": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:pregnancy-birth-livestock": {
+      "titleZhCN": "牧场囚禁转院分娩（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "livestock",
+        "npcs": {
+          "Remy": {
+            "init": 1
+          }
+        },
+        "flags": {
+          "harper_appointments": {
+            "hypnosis_intro": true
+          },
+          "livestock": {
+            "escape": "birth"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:widget:nightmarecheck": {
+      "titleZhCN": "噩梦判定检查（nightmareCheck · L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "trigger": {
+        "kind": "widget",
+        "widget": "nightmareCheck",
+        "widgetArgs": [
+          "Sleep"
+        ],
+        "entryPassage": "Bed",
+        "followOverride": true
+      },
+      "setup": {
+        "location": "bedroom",
+        "flags": {
+          "nightmares": 1,
+          "controlled": 0,
+          "nightmareTimer": 0,
+          "asylumstatus": 0
+        },
+        "variables": {
+          "nightmares": 1,
+          "controlled": 0,
+          "nightmareTimer": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:nightmare:nightmare-alex": {
+      "titleZhCN": "噩梦 · Alex（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "alex_cottage",
+        "npcs": {
+          "Alex": {
+            "init": 1,
+            "love": 50
+          }
+        },
+        "flags": {
+          "nightmares": 1,
+          "controlled": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:nightmare:nightmare-bird": {
+      "titleZhCN": "噩梦 · 大鹰（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "tower",
+        "npcs": {
+          "Great Hawk": {
+            "init": 1,
+            "love": 60
+          }
+        },
+        "flags": {
+          "nightmares": 1,
+          "controlled": 0,
+          "syndromebird": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:nightmare:nightmare-corrupt-sydney": {
+      "titleZhCN": "噩梦 · 堕落悉尼（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "temple",
+        "npcs": {
+          "Sydney": {
+            "init": 1,
+            "love": 50
+          }
+        },
+        "flags": {
+          "nightmares": 1,
+          "controlled": 0,
+          "sydneySeen": [
+            "corruptroom"
+          ]
+        }
+      }
+    },
+    "dol-0.5.13.8:nightmare:nightmare-eden": {
+      "titleZhCN": "噩梦 · Eden（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "cabin",
+        "npcs": {
+          "Eden": {
+            "init": 1,
+            "love": 150
+          }
+        },
+        "flags": {
+          "nightmares": 1,
+          "controlled": 0,
+          "syndromeeden": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:nightmare:nightmare-gwylan": {
+      "titleZhCN": "噩梦 · Gwylan（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "docks",
+        "npcs": {
+          "Gwylan": {
+            "init": 1,
+            "love": 30
+          }
+        },
+        "flags": {
+          "nightmares": 1,
+          "controlled": 0,
+          "gwylanSeen": [
+            "yearning"
+          ]
+        }
+      }
+    },
+    "dol-0.5.13.8:nightmare:nightmare-harper": {
+      "titleZhCN": "噩梦 · 哈珀医生（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "asylum",
+        "npcs": {
+          "Harper": {
+            "init": 1
+          }
+        },
+        "flags": {
+          "nightmares": 1,
+          "controlled": 0,
+          "asylumstatus": 50
+        }
+      }
+    },
+    "dol-0.5.13.8:nightmare:nightmare-mine": {
+      "titleZhCN": "噩梦 · 深渊矿井（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "mines",
+        "flags": {
+          "nightmares": 1,
+          "controlled": 0,
+          "mine": true
+        }
+      }
+    },
+    "dol-0.5.13.8:nightmare:nightmare-office": {
+      "titleZhCN": "噩梦 · 写字楼（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "office",
+        "flags": {
+          "nightmares": 1,
+          "controlled": 0,
+          "daily": {
+            "officeHoursWorked": 3
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:nightmare:nightmare-witch": {
+      "titleZhCN": "噩梦 · 女巫（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "old_temple",
+        "flags": {
+          "nightmares": 1,
+          "controlled": 0,
+          "hcEndings": [
+            "F"
+          ]
+        }
+      }
+    },
+    "dol-0.5.13.8:nightmare:nightmare-wraith": {
+      "titleZhCN": "噩梦 · 苍白怨灵（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "temple",
+        "flags": {
+          "nightmares": 1,
+          "controlled": 0,
+          "wraithPrison": {
+            "vision": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:school-lesson-slime": {
+      "titleZhCN": "耳史莱姆课堂命令结算（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "location": "school",
+        "flags": {
+          "phase": 0,
+          "lessonPassage": "Maths Classroom",
+          "earSlime": {
+            "corruption": 70,
+            "growth": 50,
+            "defyCooldown": 0
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:sleepslimeeventdefy": {
+      "titleZhCN": "睡前耳史莱姆命令 · 违抗（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "location": "bedroom",
+        "flags": {
+          "phase": 0,
+          "slimeBedExit": "Bed",
+          "slimeBedroomExit": "Bedroom",
+          "earSlime": {
+            "corruption": 75,
+            "growth": 60,
+            "defyCooldown": 0,
+            "event": "go commando"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:sleepslimeeventobey": {
+      "titleZhCN": "睡前耳史莱姆命令 · 服从（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "location": "bedroom",
+        "flags": {
+          "slimeBedExit": "Bed",
+          "slimeBedroomExit": "Bedroom",
+          "earSlime": {
+            "corruption": 75,
+            "growth": 60,
+            "event": "go commando"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:widget:classroomearslime": {
+      "titleZhCN": "耳史莱姆校园课堂触发（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "trigger": {
+        "kind": "widget",
+        "widget": "classRoomEarSlime",
+        "widgetArgs": [
+          "maths"
+        ],
+        "entryPassage": "Maths Classroom"
+      },
+      "setup": {
+        "location": "school",
+        "flags": {
+          "justEntered": 1,
+          "daily": {
+            "earSlimeSkipLesson": false
+          },
+          "weekly": {
+            "earSlimeSkipLesson": false
+          },
+          "earSlime": {
+            "corruption": 80,
+            "growth": 50,
+            "startedThreats": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:widget:setslimesleepevents": {
+      "titleZhCN": "睡前耳史莱姆命令分配（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "time": {
+          "hour": 22,
+          "minute": 0,
+          "daystate": "night"
+        },
+        "location": "home",
+        "flags": {
+          "earSlime": {
+            "corruption": 85,
+            "growth": 70,
+            "eventTimer": 0,
+            "defyCooldown": 0,
+            "exhibitionism": 2
+          }
+        },
+        "variables": {
+          "earSlime": {
+            "corruption": 85,
+            "growth": 70,
+            "eventTimer": 0,
+            "defyCooldown": 0,
+            "exhibitionism": 2
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:widget:slimewakealleyway": {
+      "titleZhCN": "耳史莱姆梦游暗巷醒来（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "location": "alley",
+        "flags": {
+          "earSlime": {
+            "corruption": 85,
+            "growth": 70,
+            "deviancy": 3,
+            "promiscuity": 3
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:widget:slimewakebodyliquid": {
+      "titleZhCN": "耳史莱姆醒后体液任务结算（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "trigger": {
+        "kind": "widget",
+        "widget": "slimeWakeBodyliquid",
+        "widgetArgs": [
+          "semen"
+        ]
+      },
+      "setup": {
+        "location": "bedroom",
+        "flags": {
+          "earSlime": {
+            "corruption": 80,
+            "growth": 60
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:widget:slimewakemasturbation": {
+      "titleZhCN": "耳史莱姆催情自慰醒来（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": true,
+      "setup": {
+        "location": "bedroom",
+        "flags": {
+          "sleephour": 4,
+          "earSlime": {
+            "corruption": 85,
+            "growth": 70
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:asylum-button-press": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum"
+      }
+    },
+    "dol-0.5.13.8:passage:asylum-cell": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum",
+        "npcs": {
+          "Eden": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:asylum-escape": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum"
+      }
+    },
+    "dol-0.5.13.8:passage:asylum-fake-treatment": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum"
+      }
+    },
+    "dol-0.5.13.8:passage:asylum-garden": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum"
+      }
+    },
+    "dol-0.5.13.8:passage:asylum-inkblot-answer-honestly": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum"
+      }
+    },
+    "dol-0.5.13.8:passage:asylum-intro": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum",
+        "npcs": {
+          "Harper": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:asylum-machine": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum"
+      }
+    },
+    "dol-0.5.13.8:passage:asylum-masturbation": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum"
+      }
+    },
+    "dol-0.5.13.8:passage:asylum-pill-sit": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum"
+      }
+    },
+    "dol-0.5.13.8:passage:asylum-shower": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum"
+      }
+    },
+    "dol-0.5.13.8:passage:asylum-socialise": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum",
+        "npcs": {
+          "Eden": {
+            "init": 1
+          },
+          "Harper": {
+            "init": 1
+          },
+          "Kylar": {
+            "init": 1
+          },
+          "Winter": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:asylum-study": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum"
+      }
+    },
+    "dol-0.5.13.8:pool:asylumevents:asylum-answer": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum"
+      }
+    },
+    "dol-0.5.13.8:pool:asylumevents:asylum-exposure": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum"
+      }
+    },
+    "dol-0.5.13.8:pool:asylumevents:asylum-fake-treatment": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum"
+      }
+    },
+    "dol-0.5.13.8:pool:asylumevents:asylum-flirt": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum"
+      }
+    },
+    "dol-0.5.13.8:pool:asylumevents:asylum-flower-patch": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum"
+      }
+    },
+    "dol-0.5.13.8:pool:asylumevents:asylum-nurse-grope": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum"
+      }
+    },
+    "dol-0.5.13.8:pool:asylumevents:asylum-puzzle": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum"
+      }
+    },
+    "dol-0.5.13.8:pool:asylumtreatments:asylum-treatment-1": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum",
+        "npcs": {
+          "Harper": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:asylumtreatments:asylum-treatment-10": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum",
+        "npcs": {
+          "Harper": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:asylumtreatments:asylum-treatment-2": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum",
+        "npcs": {
+          "Harper": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:asylumtreatments:asylum-treatment-3": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum",
+        "npcs": {
+          "Harper": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:asylumtreatments:asylum-treatment-7": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum",
+        "npcs": {
+          "Harper": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:asylumtreatments:asylum-treatment-8": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum",
+        "npcs": {
+          "Harper": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:asylumtreatments:asylum-treatment-9": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        },
+        "location": "asylum",
+        "npcs": {
+          "Harper": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:island": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-beach": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-build": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-build-raft": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-build-simple-camouflage": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-build-simple-curtains": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-build-simple-trap": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-castle-approach": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-cats-run": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-defeat": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-explore": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-hunger": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-hunted-confront": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-masturbation": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-passout": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-plumeria": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-return-voyage": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-rope": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-runes-physique": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-runes-submit": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-runes-willpower": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-sail": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-sleep": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-slugs": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-snake-rape": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-trap-fight": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-treeline": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-walnut-gather": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-walnut-punch": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:island-wood-ask": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:islander": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island",
+        "npcs": {
+          "Zephyr": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:islander-pirate-return": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:islander-return-held": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-antiques:island-events-arrow": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-antiques:island-events-broken-mask": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-antiques:island-events-trilobite": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-islanders:island-events-battle": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-islanders:island-events-duel": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-islanders:island-events-overhear": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-islanders:island-events-sing": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-walnuts:island-events-walnut": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-walnuts:island-events-walnut-2": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-walnuts:island-events-walnut-3": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-wood:island-events-wood-1": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-wood:island-events-wood-2": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-wood:island-events-wood-3": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-wood:island-events-wood-4": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-explore:island-events-cat": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-explore:island-events-cat-2": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-explore:island-events-category-antiques": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-explore:island-events-category-islanders": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-explore:island-events-category-miscellaneous": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-explore:island-events-category-walnuts": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-explore:island-events-category-wood": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-explore:island-events-duel": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-explore:island-events-flower": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-explore:island-events-hunted": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-explore:island-events-mosquitoes": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-explore:island-events-rope": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-explore:island-events-slugs": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-explore:island-events-snake": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-explore:island-events-tear": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:pool:island-explore:island-events-trap": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "island": {
+            "explored": 1,
+            "tide": 0,
+            "tide_distance": 5,
+            "raft": 100
+          }
+        },
+        "location": "island"
+      }
+    },
+    "dol-0.5.13.8:passage:livestock-barn": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "livestock": {
+            "intro": true,
+            "obey": 40,
+            "job": "milk"
+          }
+        },
+        "location": "livestock",
+        "npcs": {
+          "Remy": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:livestock-dig-escape": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "livestock": {
+            "intro": true,
+            "obey": 40,
+            "job": "milk"
+          }
+        },
+        "location": "livestock"
+      }
+    },
+    "dol-0.5.13.8:passage:livestock-eden-escape": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "livestock": {
+            "intro": true,
+            "obey": 40,
+            "job": "milk"
+          }
+        },
+        "location": "livestock",
+        "npcs": {
+          "Remy": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:livestock-escape": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "livestock": {
+            "intro": true,
+            "obey": 40,
+            "job": "milk"
+          }
+        },
+        "location": "livestock",
+        "npcs": {
+          "Remy": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:livestock-field": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "livestock": {
+            "intro": true,
+            "obey": 40,
+            "job": "milk"
+          }
+        },
+        "location": "livestock",
+        "npcs": {
+          "Remy": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:livestock-harper-medical-exam": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "livestock": {
+            "intro": true,
+            "obey": 40,
+            "job": "milk"
+          }
+        },
+        "location": "livestock"
+      }
+    },
+    "dol-0.5.13.8:passage:livestock-intro": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "livestock": {
+            "intro": true,
+            "obey": 40,
+            "job": "milk"
+          }
+        },
+        "location": "farm",
+        "npcs": {
+          "Remy": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:livestock-job": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "livestock": {
+            "intro": true,
+            "obey": 40,
+            "job": "milk"
+          }
+        },
+        "location": "livestock",
+        "npcs": {
+          "Harper": {
+            "init": 1
+          },
+          "Niki": {
+            "init": 1
+          },
+          "Remy": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:livestock-lock-intro": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "livestock": {
+            "intro": true,
+            "obey": 40,
+            "job": "milk"
+          }
+        },
+        "location": "livestock"
+      }
+    },
+    "dol-0.5.13.8:passage:livestock-wait": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "livestock": {
+            "intro": true,
+            "obey": 40,
+            "job": "milk"
+          }
+        },
+        "location": "livestock"
+      }
+    },
+    "dol-0.5.13.8:passage:tentacle-escape": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "tentnorth": 0,
+          "tenteast": 0,
+          "tentportalnorth": 4,
+          "tentportaleast": 0,
+          "settings": {
+            "tentaclesEnabled": true
+          }
+        },
+        "location": "tentworld"
+      }
+    },
+    "dol-0.5.13.8:passage:tentacle-wolf-escape": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "tentnorth": 0,
+          "tenteast": 0,
+          "tentportalnorth": 4,
+          "tentportaleast": 0,
+          "settings": {
+            "tentaclesEnabled": true
+          },
+          "wolfgirl": 6
+        },
+        "location": "tentworld",
+        "npcs": {
+          "Black Wolf": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:tentacle-world-intro": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "tentnorth": 0,
+          "tenteast": 0,
+          "tentportalnorth": 4,
+          "tentportaleast": 0,
+          "settings": {
+            "tentaclesEnabled": true
+          }
+        },
+        "location": "tentworld"
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-attack": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship",
+        "npcs": {
+          "Zephyr": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-dawn": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-deck": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship",
+        "npcs": {
+          "Zephyr": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-dusk": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-end": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-intro": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship",
+        "npcs": {
+          "Zephyr": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-passout": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-punish": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-punish-figurehead": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship",
+        "npcs": {
+          "Zephyr": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-return": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-rope": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-scum-bilge-endure": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-scum-cabin-show": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-scum-deck-mop-kick": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-scum-deck-rope": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-scum-deck-shanty-join": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-search": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-smuggler-entrance": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-socialise": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-swab": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-work-refuse": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:pool:events-pirate-bilge:pirate-scum-bilge-1": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:pool:events-pirate-bilge:pirate-scum-bilge-2": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:pool:events-pirate-bilge:pirate-scum-bilge-3": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:pool:events-pirate-bilge:pirate-scum-bilge-4": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:pool:events-pirate-cabin:pirate-scum-cabin-1": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:pool:events-pirate-cabin:pirate-scum-cabin-2": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:pool:events-pirate-cabin:pirate-scum-cabin-3": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:pool:events-pirate-cabin:pirate-scum-cabin-4": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:pool:events-pirate-deck:pirate-scum-deck-1": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:pool:events-pirate-deck:pirate-scum-deck-2": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:pool:events-pirate-deck:pirate-scum-deck-3": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:pool:events-pirate-deck:pirate-scum-deck-4": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:pool:pirate-rope:pirate-rope-day-1": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:pool:pirate-rope:pirate-rope-day-2": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:pool:pirate-rope:pirate-rope-day-3": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "pirates": {
+            "active": true
+          },
+          "pirate_status": 50,
+          "pirate_rank": 1
+        },
+        "location": "pirate_ship"
+      }
+    },
+    "dol-0.5.13.8:passage:police-prison-intro": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "prison": {
+            "schedule": "free",
+            "guards": 50,
+            "inmates": 50,
+            "active": true,
+            "teeth": 5,
+            "kylar": 0,
+            "wren": 0
+          }
+        },
+        "location": "town",
+        "npcs": {
+          "Bailey": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:prison-beach-wren": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "prison": {
+            "schedule": "free",
+            "guards": 50,
+            "inmates": 50,
+            "active": true,
+            "teeth": 5,
+            "kylar": 0,
+            "wren": 0
+          }
+        },
+        "location": "prison"
+      }
+    },
+    "dol-0.5.13.8:passage:prison-canteen": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "prison": {
+            "schedule": "free",
+            "guards": 50,
+            "inmates": 50,
+            "active": true,
+            "teeth": 5,
+            "kylar": 0,
+            "wren": 0
+          }
+        },
+        "location": "prison"
+      }
+    },
+    "dol-0.5.13.8:passage:prison-escape": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "prison": {
+            "schedule": "free",
+            "guards": 50,
+            "inmates": 50,
+            "active": true,
+            "teeth": 5,
+            "kylar": 0,
+            "wren": 0
+          }
+        },
+        "location": "prison"
+      }
+    },
+    "dol-0.5.13.8:passage:prison-intro": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "prison": {
+            "schedule": "free",
+            "guards": 50,
+            "inmates": 50,
+            "active": true,
+            "teeth": 5,
+            "kylar": 0,
+            "wren": 0
+          }
+        },
+        "location": "prison"
+      }
+    },
+    "dol-0.5.13.8:passage:prison-kylar": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "prison": {
+            "schedule": "free",
+            "guards": 50,
+            "inmates": 50,
+            "active": true,
+            "teeth": 5,
+            "kylar": 0,
+            "wren": 0
+          }
+        },
+        "location": "prison",
+        "npcs": {
+          "Kylar": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:prison-pimp-start": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "prison": {
+            "schedule": "free",
+            "guards": 50,
+            "inmates": 50,
+            "active": true,
+            "teeth": 5,
+            "kylar": 0,
+            "wren": 0
+          }
+        },
+        "location": "prison"
+      }
+    },
+    "dol-0.5.13.8:passage:prison-revolt": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "prison": {
+            "schedule": "free",
+            "guards": 50,
+            "inmates": 50,
+            "active": true,
+            "teeth": 5,
+            "kylar": 0,
+            "wren": 0
+          }
+        },
+        "location": "prison"
+      }
+    },
+    "dol-0.5.13.8:passage:prison-wren-intro": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "prison": {
+            "schedule": "free",
+            "guards": 50,
+            "inmates": 50,
+            "active": true,
+            "teeth": 5,
+            "kylar": 0,
+            "wren": 0
+          }
+        },
+        "location": "prison"
+      }
+    },
+    "dol-0.5.13.8:passage:underground-avery-reunion": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "undergroundbrothel": {
+            "active": true
+          }
+        },
+        "location": "underground",
+        "npcs": {
+          "Avery": {
+            "init": 1
+          },
+          "Whitney": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:underground-cell": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "undergroundbrothel": {
+            "active": true
+          }
+        },
+        "location": "underground"
+      }
+    },
+    "dol-0.5.13.8:passage:underground-cell-robin-talk": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "undergroundbrothel": {
+            "active": true
+          }
+        },
+        "location": "underground",
+        "npcs": {
+          "Robin": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:underground-escape": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "undergroundbrothel": {
+            "active": true
+          }
+        },
+        "location": "underground",
+        "npcs": {
+          "Robin": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:underground-film-intro": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "undergroundbrothel": {
+            "active": true
+          }
+        },
+        "location": "underground"
+      }
+    },
+    "dol-0.5.13.8:passage:underground-intro": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "undergroundbrothel": {
+            "active": true
+          }
+        },
+        "location": "underground",
+        "npcs": {
+          "Robin": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:underground-robin-dice-intro": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "undergroundbrothel": {
+            "active": true
+          }
+        },
+        "location": "underground"
+      }
+    },
+    "dol-0.5.13.8:passage:underground-robin-escape-orphanage": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "undergroundbrothel": {
+            "active": true
+          }
+        },
+        "location": "home",
+        "npcs": {
+          "Robin": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:underground-robin-escape-shore": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "undergroundbrothel": {
+            "active": true
+          }
+        },
+        "location": "beach",
+        "npcs": {
+          "Robin": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:underground-robin-escape-stalk": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "undergroundbrothel": {
+            "active": true
+          }
+        },
+        "location": "forest"
+      }
+    },
+    "dol-0.5.13.8:passage:underground-robin-escape-stay": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "undergroundbrothel": {
+            "active": true
+          }
+        },
+        "location": "beach",
+        "npcs": {
+          "Robin": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:underground-robin-escape-swim": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "undergroundbrothel": {
+            "active": true
+          }
+        },
+        "location": "sea"
+      }
+    },
+    "dol-0.5.13.8:passage:underground-robin-hunt-intro": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "undergroundbrothel": {
+            "active": true
+          }
+        },
+        "location": "forest"
+      }
+    },
+    "dol-0.5.13.8:passage:underground-robin-kiss-intro": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "undergroundbrothel": {
+            "active": true
+          }
+        },
+        "location": "underground",
+        "npcs": {
+          "Robin": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:underground-robin-machine-intro": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "undergroundbrothel": {
+            "active": true
+          }
+        },
+        "location": "underground",
+        "npcs": {
+          "Robin": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:underground-robin-stage-intro": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "undergroundbrothel": {
+            "active": true
+          }
+        },
+        "location": "underground"
+      }
+    },
+    "dol-0.5.13.8:passage:underground-robin-tentacles-intro": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "undergroundbrothel": {
+            "active": true
+          }
+        },
+        "location": "underground",
+        "npcs": {
+          "Robin": {
+            "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:underground-stage-intro": {
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "flags": {
+          "undergroundbrothel": {
+            "active": true
+          }
+        },
+        "location": "underground"
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-a": {
+      "titleZhCN": "无尽轮回结局 A（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 80,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "A",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-a-2": {
+      "titleZhCN": "无尽轮回结局 A 2（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 80,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "A",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-a-3": {
+      "titleZhCN": "无尽轮回结局 A 3（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 80,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "A",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-a-4": {
+      "titleZhCN": "无尽轮回结局 A 4（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 80,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "A",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-a-5": {
+      "titleZhCN": "无尽轮回结局 A 5（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 80,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "A",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-a-6": {
+      "titleZhCN": "无尽轮回结局 A 6（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 80,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "A",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-b": {
+      "titleZhCN": "无尽轮回结局 B（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 20,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "B",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-b-2": {
+      "titleZhCN": "无尽轮回结局 B 2（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 20,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "B",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-b-3": {
+      "titleZhCN": "无尽轮回结局 B 3（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 20,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "B",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-b-4": {
+      "titleZhCN": "无尽轮回结局 B 4（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 20,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "B",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-b-5": {
+      "titleZhCN": "无尽轮回结局 B 5（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 20,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "B",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-b-forest": {
+      "titleZhCN": "无尽轮回结局 B Forest（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 20,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "B",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-c": {
+      "titleZhCN": "无尽轮回结局 C（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 20,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "C",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-c-2": {
+      "titleZhCN": "无尽轮回结局 C 2（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 20,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "C",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-c-3": {
+      "titleZhCN": "无尽轮回结局 C 3（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 20,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "C",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-d": {
+      "titleZhCN": "无尽轮回结局 D（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 20,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "D",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-d-2": {
+      "titleZhCN": "无尽轮回结局 D 2（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "lake",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 20,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "D",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-e": {
+      "titleZhCN": "无尽轮回结局 E（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "old_temple",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 20,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "E",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-e-2": {
+      "titleZhCN": "无尽轮回结局 E 2（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 20,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "E",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-f": {
+      "titleZhCN": "无尽轮回结局 F（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 20,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "F",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-s": {
+      "titleZhCN": "无尽轮回结局 S（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 80,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "S",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-s-2": {
+      "titleZhCN": "无尽轮回结局 S 2（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 80,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "S",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-s-3": {
+      "titleZhCN": "无尽轮回结局 S 3（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 80,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "S",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-s-4": {
+      "titleZhCN": "无尽轮回结局 S 4（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 80,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "S",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-s-5": {
+      "titleZhCN": "无尽轮回结局 S 5（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 80,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "S",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-s-6": {
+      "titleZhCN": "无尽轮回结局 S 6（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "museum",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 80,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "S",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:ending:hopeless-cycle-ending-s-7": {
+      "titleZhCN": "无尽轮回结局 S 7（L2）",
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "allowCommit": false,
+      "setup": {
+        "location": "lake",
+        "flags": {
+          "prisoner": {
+            "name": "Fayne",
+            "love": 80,
+            "health": 8,
+            "cleanBody": 2,
+            "cleanBandages": 1,
+            "bandagesOn": true,
+            "state": "lucid"
+          },
+          "prisonerEvents": [
+            "talkHairBlooms"
+          ],
+          "hc": {
+            "intro": false,
+            "hour": 10,
+            "day": 10,
+            "daysPassed": 7,
+            "daily": {},
+            "suspicion": 0,
+            "ending": "S",
+            "trueEndAvailable": true
+          },
+          "hcEndings": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A"
+          ],
+          "hcChallenge": {
+            "prisonerClean": false,
+            "faithBanish": false,
+            "faithBurden": false,
+            "waterEarly": false
+          },
+          "hcChallengesCompleted": {},
+          "museumAntiques": {
+            "antiques": {}
+          },
+          "frozenValues": {
+            "hcSandbox": true
+          }
+        }
+      }
+    }
+  },
+  "events": [
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:passage:eden-fence-rescue",
+      "title": "Eden Fence Rescue",
+      "titleZhCN": "Eden 栅栏营救（L2）",
+      "interactionForm": "named-npc",
+      "groupId": "npc:eden",
+      "groupTitle": "Eden",
+      "groupTitleZhCN": "Eden",
+      "tags": [
+        "eden",
+        "livestock",
+        "rescue"
+      ],
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "gameVersion": "0.5.13.8",
+      "entryPassage": "Livestock Field",
+      "storyStart": "Eden Fence Rescue",
+      "sourceFile": "overworld-plains/loc-livestock/field.twee",
+      "trigger": {
+        "kind": "passage",
+        "passage": "Eden Fence Rescue",
+        "entryPassage": "Livestock Field"
+      },
+      "setup": {
+        "time": {
+          "hour": 14,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "farm",
+        "outside": 1,
+        "npcs": {
+          "Eden": {
+            "init": 1,
+            "love": 130,
+            "dom": 80,
+            "trust": 85
+          }
+        },
+        "flags": {
+          "syndromeeden": 1,
+          "edenfreedom": 1,
+          "livestock": {
+            "intro": true,
+            "obey": 40
+          }
+        }
+      },
+      "allowCommit": false,
+      "requirements": []
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:passage:eden-passout-rescue",
+      "title": "Eden Passout Rescue",
+      "titleZhCN": "Eden 昏厥营救（L2）",
+      "interactionForm": "named-npc",
+      "groupId": "npc:eden",
+      "groupTitle": "Eden",
+      "groupTitleZhCN": "Eden",
+      "tags": [
+        "eden",
+        "rescue"
+      ],
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "gameVersion": "0.5.13.8",
+      "entryPassage": "Forest",
+      "storyStart": "Eden Passout Rescue",
+      "sourceFile": "overworld-town/special-eden/main.twee",
+      "trigger": {
+        "kind": "passage",
+        "passage": "Eden Passout Rescue",
+        "entryPassage": "Forest"
+      },
+      "setup": {
+        "time": {
+          "hour": 15,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "forest",
+        "outside": 1,
+        "npcs": {
+          "Eden": {
+            "init": 1,
+            "love": 120,
+            "dom": 80,
+            "trust": 80
+          }
+        },
+        "flags": {
+          "syndromeeden": 1
+        }
+      },
+      "allowCommit": true,
+      "requirements": []
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:passage:street-alex-cafe",
+      "title": "Street Alex Cafe",
+      "titleZhCN": "街头偶遇 Alex 咖啡馆（L2）",
+      "interactionForm": "named-npc",
+      "groupId": "npc:alex",
+      "groupTitle": "Alex",
+      "groupTitleZhCN": "Alex",
+      "tags": [
+        "alex",
+        "town",
+        "whitney"
+      ],
+      "playabilityTier": "L2",
+      "defaultMode": "live",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "entryPassage": "Town Street",
+      "storyStart": "Street Alex Cafe",
+      "sourceFile": "overworld-town/special-alex/main.twee",
+      "trigger": {
+        "kind": "passage",
+        "passage": "Street Alex Cafe",
+        "entryPassage": "Town Street"
+      },
+      "setup": {
+        "time": {
+          "hour": 14,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "town",
+        "outside": 0,
+        "clothing": "casual",
+        "npcs": {
+          "Alex": {
+            "init": 1,
+            "love": 35,
+            "dom": 25
+          },
+          "Whitney": {
+            "init": 1,
+            "state": "active"
+          }
+        },
+        "flags": {
+          "farm_stage": 7,
+          "phase": 1,
+          "whitneySeen": []
+        }
+      },
+      "allowCommit": true,
+      "requirements": []
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:passage:bird-tower-player-egg-laying",
+      "title": "Bird Tower Player Egg Laying",
+      "titleZhCN": "高塔产卵剧情（哈比卵 · L2）",
+      "interactionForm": "physiology-supernatural",
+      "groupId": "state:pregnancy-birth",
+      "groupTitle": "Pregnancy & Birth",
+      "groupTitleZhCN": "怀孕与分娩",
+      "tags": [
+        "great-hawk",
+        "pregnancy",
+        "harpy",
+        "egg"
+      ],
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "gameVersion": "0.5.13.8",
+      "entryPassage": "Bird Tower",
+      "storyStart": "Bird Tower Player Egg Laying",
+      "sourceFile": "overworld-plains/loc-bird/main.twee",
+      "trigger": {
+        "kind": "passage",
+        "passage": "Bird Tower Player Egg Laying",
+        "entryPassage": "Bird Tower"
+      },
+      "setup": {
+        "time": {
+          "hour": 14,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "tower",
+        "outside": 0,
+        "npcs": {
+          "Great Hawk": {
+            "init": 1,
+            "love": 70
+          }
+        },
+        "flags": {
+          "syndromebird": 1,
+          "monster": 0,
+          "phase": 0,
+          "eggLayNumber": 2,
+          "arousalmax": 10000
+        }
+      },
+      "allowCommit": true,
+      "requirements": []
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:widget:earslimepregnancy",
+      "title": "Ear Slime Pregnancy Reaction",
+      "titleZhCN": "耳史莱姆分娩嘉奖反应（earSlimePregnancy · L2）",
+      "interactionForm": "physiology-supernatural",
+      "groupId": "state:ear-slime",
+      "groupTitle": "Ear Slime",
+      "groupTitleZhCN": "耳史莱姆",
+      "tags": [
+        "ear-slime",
+        "pregnancy"
+      ],
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "sourceFile": "base-system/pregnancy/pregnancy.twee",
+      "trigger": {
+        "kind": "widget",
+        "widget": "earSlimePregnancy",
+        "widgetArgs": [
+          "human",
+          false
+        ]
+      },
+      "setup": {
+        "location": "hospital",
+        "flags": {
+          "parasite": {
+            "left_ear": {
+              "name": "slime"
+            },
+            "right_ear": {
+              "name": "slime"
+            }
+          },
+          "earSlime": {
+            "corruption": 85,
+            "growth": 60
+          }
+        }
+      },
+      "allowCommit": true,
+      "requirements": []
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:passage:asylum-depths",
+      "title": "Asylum Depths",
+      "titleZhCN": "精神病院废弃深层（L2）",
+      "interactionForm": "captivity-ending",
+      "groupId": "captivity:asylum",
+      "groupTitle": "Asylum",
+      "groupTitleZhCN": "精神病院",
+      "tags": [
+        "asylum",
+        "depths"
+      ],
+      "playabilityTier": "L2",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "gameVersion": "0.5.13.8",
+      "entryPassage": "Asylum",
+      "storyStart": "Asylum Depths",
+      "sourceFile": "overworld-forest/loc-asylum/depths.twee",
+      "trigger": {
+        "kind": "passage",
+        "passage": "Asylum Depths",
+        "entryPassage": "Asylum"
+      },
+      "setup": {
+        "time": {
+          "hour": 14,
+          "minute": 0,
+          "daystate": "day"
+        },
+        "location": "asylum",
+        "outside": 0,
+        "npcs": {
+          "Harper": {
+            "init": 1
+          }
+        },
+        "flags": {
+          "asylumstatus": 50,
+          "asylumsuspicion": 0,
+          "asylumstate": "free",
+          "asylum_mirror": 0,
+          "asylum_office": 0,
+          "asylum_garden": 0,
+          "wardrobes": {
+            "asylum": {
+              "unlocked": true
+            }
+          }
+        }
+      },
+      "allowCommit": false,
+      "requirements": []
+    }
+  ]
+}
