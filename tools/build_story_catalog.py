@@ -10,6 +10,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_BASE_CATALOG = ROOT / "data/story/0.5.13.8/base-l1-catalog.json"
+DEFAULT_RECIPES_DIR = ROOT / "data/story/0.5.13.8/recipes"
 DEFAULT_REGISTRY = ROOT / "story-events.json"
 DEFAULT_OUTPUT = ROOT / "scripts/CE_StoryCatalog.js"
 
@@ -194,6 +196,16 @@ SUFFIX_V2 = '''
         );
     }
 
+    function tierCounts(events = EVENTS) {
+        let L1 = 0;
+        let L2 = 0;
+        for (const event of events) {
+            if (event.playabilityTier === "L1") L1 += 1;
+            else if (event.playabilityTier === "L2") L2 += 1;
+        }
+        return Object.freeze({ L1, L2, total: events.length });
+    }
+
     function interactionFormProgress(events = EVENTS) {
         const groups = new Map();
         for (const event of events) {
@@ -320,6 +332,7 @@ SUFFIX_V2 = '''
         INTERACTION_FORM_TITLES,
         counts,
         enabledEvents,
+        tierCounts,
         interactionFormProgress,
         groupProgress,
         seriesProgress,
@@ -330,15 +343,16 @@ SUFFIX_V2 = '''
 });
 '''
 
-INTERACTION_FORMS = {
-    "named-npc",
-    "random-encounter",
-    "storyline",
-    "occupation-activity",
-    "physiology-supernatural",
-    "time-weather-festival",
-    "captivity-ending",
+INTERACTION_FORM_ORDER = {
+    "named-npc": 1,
+    "random-encounter": 2,
+    "storyline": 3,
+    "occupation-activity": 4,
+    "physiology-supernatural": 5,
+    "time-weather-festival": 6,
+    "captivity-ending": 7,
 }
+INTERACTION_FORMS = set(INTERACTION_FORM_ORDER)
 PLAYABILITY_TIERS = {"L1", "L2"}
 LAUNCH_MODES = {"sandbox", "live"}
 TRIGGER_TYPES = {"passage", "pool-pin", "widget", "chain"}
@@ -501,6 +515,24 @@ def validate_v2_events(events: list[dict]) -> list[str]:
                 errors.append(f"{label} setup.variables must be an object")
             if "chastity" in setup and not isinstance(setup["chastity"], (bool, dict)):
                 errors.append(f"{label} setup.chastity must be a boolean or object")
+        if isinstance(trigger, dict) and trigger.get("kind") == "pool-pin":
+            pool_name = _first_non_empty((
+                trigger.get("pool"),
+                trigger.get("poolName"),
+                trigger.get("poolPassage"),
+                trigger.get("poolWidget"),
+            ))
+            if pool_name in ("eventAmbient", "Ambient Weather And Seasonal Event Widgets"):
+                has_chastity_tag = isinstance(tags, list) and any(
+                    isinstance(tag, str) and (tag.strip() == "贞操带" or tag.strip().lower() == "chastity")
+                    for tag in tags
+                )
+                chastity_spec = setup.get("chastity") if isinstance(setup, dict) else None
+                has_chastity_req = chastity_spec is True or (
+                    isinstance(chastity_spec, dict) and chastity_spec.get("required") is True
+                )
+                if not (has_chastity_tag or has_chastity_req or event.get("chastityOverride") is True):
+                    errors.append(f"{label} is a forbidden non-chastity eventAmbient filler")
     return errors
 
 
@@ -613,19 +645,48 @@ def _extract_overlay_entries(parsed: object, path: Path) -> list[dict]:
     if isinstance(parsed, list):
         return parsed
     if isinstance(parsed, dict):
-        if isinstance(parsed.get("events"), list):
-            return parsed["events"]
-        if isinstance(parsed.get("recipes"), list):
-            return parsed["recipes"]
-        if "eventId" in parsed:
-            return [parsed]
+        entries: list[dict] = []
+        matched = False
+        overrides = parsed.get("overrides")
+        if overrides is not None:
+            if not isinstance(overrides, dict):
+                raise ValueError(f"overrides must be an object in {path}")
+            matched = True
+            for event_id in sorted(overrides):
+                patch = overrides[event_id]
+                if not isinstance(patch, dict):
+                    raise ValueError(f"override for {event_id} must be an object in {path}")
+                item = dict(patch)
+                item.setdefault("eventId", event_id)
+                entries.append(item)
+        if "events" in parsed:
+            if not isinstance(parsed["events"], list):
+                raise ValueError(f"events must be an array in {path}")
+            matched = True
+            entries.extend(parsed["events"])
+        if "recipes" in parsed:
+            if not isinstance(parsed["recipes"], list):
+                raise ValueError(f"recipes must be an array in {path}")
+            matched = True
+            entries.extend(parsed["recipes"])
+        if not matched and "eventId" in parsed:
+            matched = True
+            entries.append(parsed)
+        if matched:
+            return entries
     raise ValueError(f"unsupported recipe overlay format in {path}")
+
+
+def _recipe_sort_key(path: Path, recipes_dir: Path) -> tuple[int, str]:
+    rel = path.relative_to(recipes_dir).as_posix()
+    priority = 0 if rel in ("chastity-override.json", "legacy-l2.json") else 1
+    return (priority, rel)
 
 
 def load_recipe_overlays(recipes_dir: Path) -> tuple[list[dict], bytes]:
     if not recipes_dir.is_dir():
         raise ValueError(f"recipes directory not found: {recipes_dir}")
-    files = sorted((p for p in recipes_dir.rglob("*.json") if p.is_file()), key=lambda p: p.relative_to(recipes_dir).as_posix())
+    files = sorted((p for p in recipes_dir.rglob("*.json") if p.is_file()), key=lambda p: _recipe_sort_key(p, recipes_dir))
     entries: list[dict] = []
     digest_chunks: list[bytes] = []
     for path in files:
@@ -634,6 +695,41 @@ def load_recipe_overlays(recipes_dir: Path) -> tuple[list[dict], bytes]:
         digest_chunks.append(rel.encode("utf-8") + b"\0" + raw + b"\0")
         entries.extend(_extract_overlay_entries(json.loads(raw), path))
     return entries, b"".join(digest_chunks)
+
+
+def _deep_merge_dict(base: dict, patch: dict) -> dict:
+    merged = dict(base)
+    for key, value in patch.items():
+        if isinstance(value, dict) and isinstance(merged.get(key), dict):
+            merged[key] = _deep_merge_dict(merged[key], value)
+        else:
+            merged[key] = value
+    return merged
+
+
+def _merge_overlay_entry(base: dict, overlay: dict) -> dict:
+    merged = dict(base)
+    for key, value in overlay.items():
+        if key == "addTags" and isinstance(value, list):
+            existing = list(merged.get("tags") or []) if isinstance(merged.get("tags"), list) else []
+            merged["tags"] = [*existing, *value]
+        elif key == "setup" and isinstance(value, dict) and isinstance(merged.get("setup"), dict):
+            merged["setup"] = _deep_merge_dict(merged["setup"], value)
+        elif key == "trigger" and isinstance(value, dict) and isinstance(merged.get("trigger"), dict):
+            base_kind = merged["trigger"].get("kind")
+            next_kind = value.get("kind") or value.get("type")
+            merged["trigger"] = _deep_merge_dict(merged["trigger"], value) if (not next_kind or next_kind == base_kind) else dict(value)
+        else:
+            merged[key] = value
+    return merged
+
+
+def _composed_sort_key(event: dict) -> tuple[int, str, str]:
+    return (
+        INTERACTION_FORM_ORDER.get(str(event.get("interactionForm") or ""), 99),
+        str(event.get("groupId") or ""),
+        str(event.get("eventId") or ""),
+    )
 
 
 def compose_catalog(
@@ -658,16 +754,22 @@ def compose_catalog(
         if not isinstance(overlay, dict) or not _non_empty_str(overlay.get("eventId")):
             raise ValueError("overlay entry must be an object with eventId")
         event_id = overlay["eventId"]
-        merged = {**by_id[event_id], **overlay} if event_id in by_id else overlay
+        merged = _merge_overlay_entry(by_id[event_id], overlay) if event_id in by_id else overlay
         by_id[event_id] = normalize_v2_recipe(merged)
-    events = list(by_id.values())
+    events = sorted(by_id.values(), key=_composed_sort_key)
     errors = validate_v2_events(events)
     if errors:
         raise ValueError("invalid composed schema v2 catalog: " + "; ".join(errors[:5]))
-    composed = dict(base_registry)
-    composed["schemaVersion"] = 2
-    composed["events"] = events
+    composed = {
+        "schemaVersion": 2,
+        "gameVersion": base_registry.get("gameVersion", "0.5.13.8"),
+        "events": events,
+    }
     return composed
+
+
+def serialize_registry(registry: dict) -> bytes:
+    return (json.dumps(registry, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
 
 def load_registry(path: Path) -> tuple[dict, bytes]:
@@ -697,17 +799,63 @@ def render(registry: dict, source_payload: bytes) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--registry", type=Path, default=DEFAULT_REGISTRY)
+    parser.add_argument("--registry", type=Path, default=None)
     parser.add_argument("--recipes-dir", type=Path, default=None)
+    parser.add_argument("--registry-out", type=Path, default=None)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
 
-    registry, payload = load_registry(args.registry)
+    if args.registry is None and args.recipes_dir is None:
+        base_path = DEFAULT_BASE_CATALOG
+        recipes_dir = DEFAULT_RECIPES_DIR
+        registry_out = args.registry_out or DEFAULT_REGISTRY
+        registry, _ = load_registry(base_path)
+        overlay_entries, _ = load_recipe_overlays(recipes_dir)
+        registry = compose_catalog(registry, recipes_dir, _overlays=overlay_entries)
+        composed_bytes = serialize_registry(registry)
+        expected_js = render(registry, composed_bytes)
+        if args.check:
+            if not registry_out.is_file() or registry_out.read_bytes() != composed_bytes:
+                print(f"composed registry is stale: {registry_out}")
+                return 1
+            if not args.output.is_file() or args.output.read_text(encoding="utf-8") != expected_js:
+                print(f"generated catalog is stale: {args.output}")
+                return 1
+            print(f"generated catalog is current: {len(registry['events'])} events")
+            return 0
+        registry_out.parent.mkdir(parents=True, exist_ok=True)
+        registry_out.write_bytes(composed_bytes)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(expected_js, encoding="utf-8")
+        print(f"generated {registry_out} and {args.output}: {len(registry['events'])} events")
+        return 0
+
+    registry_in = args.registry or DEFAULT_REGISTRY
+    registry, payload = load_registry(registry_in)
     if args.recipes_dir is not None:
         overlay_entries, overlay_digest_bytes = load_recipe_overlays(args.recipes_dir)
         registry = compose_catalog(registry, args.recipes_dir, _overlays=overlay_entries)
+        if args.registry_out is not None:
+            composed_bytes = serialize_registry(registry)
+            expected = render(registry, composed_bytes)
+            if args.check:
+                if not args.registry_out.is_file() or args.registry_out.read_bytes() != composed_bytes:
+                    print(f"composed registry is stale: {args.registry_out}")
+                    return 1
+                if not args.output.is_file() or args.output.read_text(encoding="utf-8") != expected:
+                    print(f"generated catalog is stale: {args.output}")
+                    return 1
+                print(f"generated catalog is current: {len(registry['events'])} events")
+                return 0
+            args.registry_out.parent.mkdir(parents=True, exist_ok=True)
+            args.registry_out.write_bytes(composed_bytes)
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(expected, encoding="utf-8")
+            print(f"generated {args.registry_out} and {args.output}: {len(registry['events'])} events")
+            return 0
         payload = payload + b"\0" + overlay_digest_bytes
+
     expected = render(registry, payload)
     if args.check:
         if not args.output.is_file() or args.output.read_text(encoding="utf-8") != expected:
@@ -715,6 +863,7 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print(f"generated catalog is current: {len(registry['events'])} events")
         return 0
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(expected, encoding="utf-8")
     print(f"generated {args.output}: {len(registry['events'])} events")
     return 0

@@ -46,5 +46,11 @@ test('Wave 2 adapters remain in boot and their nodes are present in the full cat
     'scripts/CE_StoryAdapter_Wave2_CombatCaptivity.js',
   ]) assert.equal(boot.scriptFileList.includes(file), true, file);
   const registry = load('story-events.json');
-  assert.equal([...ids].every(eventId => registry.events.some(event => event.eventId === eventId)), true);
+  assert.equal(
+    [...ids].every(eventId => registry.events.some(
+      event => event.eventId === eventId
+        || (Array.isArray(event.legacyEventIds) && event.legacyEventIds.includes(eventId)),
+    )),
+    true,
+  );
 });
