@@ -98,30 +98,616 @@ SUFFIX = '''
 });
 '''
 
+PREFIX_V2 = '''/**
+ * Generated Schema v2 Launch Recipe catalog by tools/build_story_catalog.py.
+ * Source SHA-256: {digest}
+ * Do not edit event definitions in this file.
+ */
+(function (root, factory) {{
+    "use strict";
+    const api = factory();
+    api.register = target => register(target, api);
+    if (typeof module === "object" && module.exports) module.exports = api;
+    if (typeof window !== "undefined") api.register(root);
+
+    function register(target, catalogApi) {{
+        if (!target.setup || !Object.isExtensible(target.setup)) return false;
+        target.setup.CEStoryCatalog = catalogApi;
+        return true;
+    }}
+}})(typeof window !== "undefined" ? window : globalThis, function () {{
+    "use strict";
+
+    const SCHEMA_VERSION = 2;
+
+    function deepFreeze(value) {{
+        if (!value || typeof value !== "object" || Object.isFrozen(value)) return value;
+        for (const child of Object.values(value)) deepFreeze(child);
+        return Object.freeze(value);
+    }}
+
+    const EVENTS = deepFreeze(
+'''
+
+SUFFIX_V2 = '''
+    );
+
+    const INTERACTION_FORM_TITLES = Object.freeze({
+        "named-npc": "具名 NPC",
+        "random-encounter": "随机与异种遭遇",
+        "storyline": "故事线",
+        "occupation-activity": "职业活动",
+        "physiology-supernatural": "生理心理与超自然",
+        "time-weather-festival": "时间天气与节日",
+        "captivity-ending": "囚禁与结局",
+    });
+
+    function resolveRecipeSchema() {
+        if (typeof require === "function") {
+            try {
+                return require("./CE_StoryRecipeSchema.js");
+            } catch {
+                // Standalone generated output (for example in temp dirs) uses inline fallback.
+            }
+        }
+        if (typeof window !== "undefined" && window.setup?.CEStoryRecipeSchema) {
+            return window.setup.CEStoryRecipeSchema;
+        }
+        return null;
+    }
+
+    function hasChastityTag(event) {
+        return Array.isArray(event?.tags) && (event.tags.includes("chastity") || event.tags.includes("贞操带"));
+    }
+
+    function counts(events = EVENTS) {
+        const result = {
+            total: events.length,
+            L1: 0,
+            L2: 0,
+            sandbox: 0,
+            live: 0,
+            chastity: 0,
+            candidate: 0,
+            cataloged: 0,
+            "condition-planned": 0,
+            "direct-safe": 0,
+            "source-adapted": 0,
+            verified: 0,
+        };
+        for (const event of events) {
+            if (event.playabilityTier === "L1") result.L1 += 1;
+            else if (event.playabilityTier === "L2") result.L2 += 1;
+            if (event.defaultMode === "sandbox") result.sandbox += 1;
+            else if (event.defaultMode === "live") result.live += 1;
+            if (hasChastityTag(event)) result.chastity += 1;
+            if (Object.prototype.hasOwnProperty.call(result, event.adaptationStatus)) {
+                result[event.adaptationStatus] += 1;
+            }
+        }
+        return Object.freeze(result);
+    }
+
+    function enabledEvents(events = EVENTS) {
+        return events.filter(event =>
+            event.playabilityTier === "L1" || event.playabilityTier === "L2" || event.adaptationStatus === "verified"
+        );
+    }
+
+    function interactionFormProgress(events = EVENTS) {
+        const groups = new Map();
+        for (const event of events) {
+            const key = event.interactionForm;
+            const current = groups.get(key) || {
+                interactionForm: key,
+                titleZhCN: INTERACTION_FORM_TITLES[key] || key,
+                total: 0,
+                L1: 0,
+                L2: 0,
+                sandbox: 0,
+                live: 0,
+                chastity: 0,
+            };
+            current.total += 1;
+            if (event.playabilityTier === "L1") current.L1 += 1;
+            else if (event.playabilityTier === "L2") current.L2 += 1;
+            if (event.defaultMode === "sandbox") current.sandbox += 1;
+            else if (event.defaultMode === "live") current.live += 1;
+            if (hasChastityTag(event)) current.chastity += 1;
+            groups.set(key, current);
+        }
+        return [...groups.values()].map(Object.freeze);
+    }
+
+    function groupProgress(events = EVENTS) {
+        const groups = new Map();
+        for (const event of events) {
+            const groupId = event.groupId || event.seriesId;
+            const current = groups.get(groupId) || {
+                groupId,
+                groupTitle: event.groupTitle || event.seriesTitle || groupId,
+                groupTitleZhCN: event.groupTitleZhCN || event.seriesTitleZhCN || groupId,
+                interactionForm: event.interactionForm,
+                total: 0,
+                L1: 0,
+                L2: 0,
+                sandbox: 0,
+                live: 0,
+                chastity: 0,
+            };
+            current.total += 1;
+            if (event.playabilityTier === "L1") current.L1 += 1;
+            else if (event.playabilityTier === "L2") current.L2 += 1;
+            if (event.defaultMode === "sandbox") current.sandbox += 1;
+            else if (event.defaultMode === "live") current.live += 1;
+            if (hasChastityTag(event)) current.chastity += 1;
+            groups.set(groupId, current);
+        }
+        return [...groups.values()].map(Object.freeze);
+    }
+
+    function seriesProgress(events = EVENTS) {
+        const groups = new Map();
+        for (const event of events) {
+            const seriesId = event.seriesId || event.groupId;
+            const current = groups.get(seriesId) || {
+                seriesId,
+                title: event.seriesTitle || event.groupTitle || seriesId,
+                titleZhCN: event.seriesTitleZhCN || event.groupTitleZhCN || seriesId,
+                total: 0,
+                verified: 0,
+                adapted: 0,
+                L1: 0,
+                L2: 0,
+            };
+            current.total += 1;
+            if (event.adaptationStatus === "verified") current.verified += 1;
+            if (["source-adapted", "verified"].includes(event.adaptationStatus)) current.adapted += 1;
+            if (event.playabilityTier === "L1") current.L1 += 1;
+            else if (event.playabilityTier === "L2") current.L2 += 1;
+            groups.set(seriesId, current);
+        }
+        return [...groups.values()].map(Object.freeze);
+    }
+
+    function byInteractionForm(interactionForm, events = EVENTS) {
+        return events.filter(event => event.interactionForm === interactionForm);
+    }
+
+    function byTag(tag, events = EVENTS) {
+        return events.filter(event => Array.isArray(event.tags) && event.tags.includes(tag));
+    }
+
+    function validate(events = EVENTS) {
+        const schemaApi = resolveRecipeSchema();
+        if (schemaApi && typeof schemaApi.validateCatalog === "function") {
+            return schemaApi.validateCatalog(events);
+        }
+        const errors = [];
+        const ids = new Set();
+        const forms = new Set(Object.keys(INTERACTION_FORM_TITLES));
+        const tiers = new Set(["L1", "L2"]);
+        const modes = new Set(["sandbox", "live"]);
+        const triggerKinds = new Set(["passage", "pool-pin", "widget", "chain"]);
+        for (const event of events) {
+            if (!event || typeof event !== "object" || Array.isArray(event)) {
+                errors.push("recipe must be a plain object");
+                continue;
+            }
+            const id = typeof event.eventId === "string" && event.eventId.trim() ? event.eventId : "";
+            if (!id || ids.has(id)) errors.push(`duplicate or missing eventId: ${event.eventId || "<unknown>"}`);
+            if (id) ids.add(id);
+            if (!forms.has(event.interactionForm)) errors.push(`${id || "<unknown>"} has invalid interactionForm`);
+            if (typeof event.groupId !== "string" || !event.groupId.trim()) errors.push(`${id || "<unknown>"} requires groupId`);
+            if (!Array.isArray(event.tags)) errors.push(`${id || "<unknown>"} requires tags[]`);
+            if (!tiers.has(event.playabilityTier)) errors.push(`${id || "<unknown>"} has invalid playabilityTier`);
+            if (!modes.has(event.defaultMode)) errors.push(`${id || "<unknown>"} has invalid defaultMode`);
+            if (!["R0", "R1", "R2", "R3"].includes(event.riskLevel)) errors.push(`${id || "<unknown>"} has invalid riskLevel`);
+            if (!event.trigger || typeof event.trigger !== "object" || !triggerKinds.has(event.trigger.kind)) {
+                errors.push(`${id || "<unknown>"} has invalid trigger`);
+            }
+            if (!event.setup || typeof event.setup !== "object" || Array.isArray(event.setup)) {
+                errors.push(`${id || "<unknown>"} requires setup object`);
+            }
+            if (typeof event.allowCommit !== "boolean") errors.push(`${id || "<unknown>"} requires boolean allowCommit`);
+        }
+        return Object.freeze({ valid: errors.length === 0, errors: Object.freeze(errors) });
+    }
+
+    return {
+        SCHEMA_VERSION,
+        EVENTS,
+        INTERACTION_FORM_TITLES,
+        counts,
+        enabledEvents,
+        interactionFormProgress,
+        groupProgress,
+        seriesProgress,
+        byInteractionForm,
+        byTag,
+        validate,
+    };
+});
+'''
+
+INTERACTION_FORMS = {
+    "named-npc",
+    "random-encounter",
+    "storyline",
+    "occupation-activity",
+    "physiology-supernatural",
+    "time-weather-festival",
+    "captivity-ending",
+}
+PLAYABILITY_TIERS = {"L1", "L2"}
+LAUNCH_MODES = {"sandbox", "live"}
+TRIGGER_TYPES = {"passage", "pool-pin", "widget", "chain"}
+RISK_LEVELS = {"R0", "R1", "R2", "R3"}
+
+LEGACY_L2_ADAPTERS = {
+    "dol-0.5.10.12:dance-studio:dancing-lesson": {
+        "adapterKey": "CEStoryB1DancingLesson",
+        "entryPassage": "Dance Studio",
+        "storyStart": "Dancing Lesson",
+    },
+    "dol-0.5.10.12:dance-studio:heel-lesson": {
+        "adapterKey": "CEStoryD1HeelLesson",
+        "entryPassage": "Dance Studio",
+        "storyStart": "Heel Lesson",
+    },
+    "dol-0.5.10.12:dance-studio:yoga-class": {
+        "adapterKey": "CEStoryB2YogaClass",
+        "entryPassage": "Dance Studio",
+        "storyStart": "Yoga Classes Change Room",
+    },
+    "dol-0.5.10.12:soup-kitchen:maths-help": {
+        "adapterKey": "CEStoryC1SoupKitchenMaths",
+        "entryPassage": "Soup Kitchen",
+        "storyStart": "Soup Kitchen Maths",
+    },
+    "dol-0.5.10.12:market:stall-rent": {
+        "adapterKey": "CEStoryD2StallRent",
+        "entryPassage": "Connudatus Street",
+        "storyStart": "Stall Rent",
+    },
+    "dol-0.5.10.12:school-project:maths": {
+        "adapterKey": "CEStoryW2MathsProject",
+        "entryPassage": "School Library",
+        "storyStart": "Maths Project",
+    },
+    "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines-intro": {
+        "adapterKey": "CEStoryMineAdapter",
+        "entryPassage": "Mine Intro",
+        "storyStart": "Mine Intro",
+    },
+    "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines": {
+        "adapterKey": "CEStoryMineAdapter",
+        "entryPassage": "Mine",
+        "storyStart": "Mine",
+    },
+    "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines-escape": {
+        "adapterKey": "CEStoryMineAdapter",
+        "entryPassage": "Mine Escape",
+        "storyStart": "Mine Escape",
+    },
+}
+LEGACY_L2_ADAPTER_KEYS = {item["adapterKey"] for item in LEGACY_L2_ADAPTERS.values()}
+
+V1_SERIES_PREFIX_FORMS = (
+    ("seasonal-", "time-weather-festival"),
+    ("asylum-", "captivity-ending"),
+    ("prison-", "captivity-ending"),
+    ("hopeless-cycle", "captivity-ending"),
+    ("monster-tower", "captivity-ending"),
+    ("pirate-punishments", "captivity-ending"),
+    ("pirate-return-escape", "captivity-ending"),
+    ("islander-contact-captivity", "captivity-ending"),
+    ("underground-", "captivity-ending"),
+    ("exhibition-", "physiology-supernatural"),
+    ("masturbation-", "physiology-supernatural"),
+    ("nightmare-", "physiology-supernatural"),
+    ("pregnancy-", "physiology-supernatural"),
+    ("tentacle-world-", "physiology-supernatural"),
+    ("adult-shop-", "occupation-activity"),
+    ("brothel-", "occupation-activity"),
+    ("cafe-", "occupation-activity"),
+    ("clothing-shop-", "occupation-activity"),
+    ("dance-studio-", "occupation-activity"),
+    ("docks-", "occupation-activity"),
+    ("farm-house-", "occupation-activity"),
+    ("farmers-centre-", "occupation-activity"),
+    ("livestock-jobs-", "occupation-activity"),
+    ("market-stall-", "occupation-activity"),
+    ("photography-", "occupation-activity"),
+    ("pound-", "occupation-activity"),
+    ("riding-", "occupation-activity"),
+    ("strip-club-", "occupation-activity"),
+    ("school-", "storyline"),
+    ("smuggler-", "storyline"),
+    ("rent-home-", "storyline"),
+    ("orphanage-", "storyline"),
+    ("hospital-", "storyline"),
+    ("museum-", "storyline"),
+    ("police-", "storyline"),
+    ("island-arrival-", "storyline"),
+    ("island-construction-", "storyline"),
+    ("pirate-arrival-", "storyline"),
+    ("forest-shop-", "storyline"),
+)
+
+
+def _non_empty_str(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def validate_v2_events(events: list[dict]) -> list[str]:
+    errors: list[str] = []
+    seen_ids: set[str] = set()
+    for event in events:
+        if not isinstance(event, dict):
+            errors.append("recipe must be an object")
+            continue
+        event_id = event.get("eventId")
+        label = event_id if _non_empty_str(event_id) else "<unknown>"
+        if not _non_empty_str(event_id):
+            errors.append(f"{label} requires eventId")
+        elif event_id in seen_ids:
+            errors.append(f"duplicate eventId: {event_id}")
+        else:
+            seen_ids.add(event_id)
+        if not (_non_empty_str(event.get("title")) or _non_empty_str(event.get("titleZhCN"))):
+            errors.append(f"{label} requires title or titleZhCN")
+        if event.get("interactionForm") not in INTERACTION_FORMS:
+            errors.append(f"{label} has invalid interactionForm: {event.get('interactionForm')!r}")
+        if not _non_empty_str(event.get("groupId")):
+            errors.append(f"{label} requires groupId")
+        tags = event.get("tags")
+        if not isinstance(tags, list) or any(not _non_empty_str(tag) for tag in tags):
+            errors.append(f"{label} requires tags[] of non-empty strings")
+        if event.get("playabilityTier") not in PLAYABILITY_TIERS:
+            errors.append(f"{label} has invalid playabilityTier: {event.get('playabilityTier')!r}")
+        if event.get("defaultMode") not in LAUNCH_MODES:
+            errors.append(f"{label} has invalid defaultMode: {event.get('defaultMode')!r}")
+        if event.get("riskLevel") not in RISK_LEVELS:
+            errors.append(f"{label} has invalid riskLevel: {event.get('riskLevel')!r}")
+        if not isinstance(event.get("allowCommit"), bool):
+            errors.append(f"{label} requires boolean allowCommit")
+        trigger = event.get("trigger")
+        if not isinstance(trigger, dict) or trigger.get("kind") not in TRIGGER_TYPES:
+            errors.append(f"{label} has invalid trigger")
+        else:
+            kind = trigger["kind"]
+            if kind == "passage" and not any(_non_empty_str(trigger.get(k)) for k in ("passage", "target", "storyStart", "entryPassage")):
+                errors.append(f"{label} passage trigger requires passage or target")
+            elif kind == "pool-pin":
+                if not any(_non_empty_str(trigger.get(k)) for k in ("pool", "poolName", "poolPassage")):
+                    errors.append(f"{label} pool-pin trigger requires pool")
+                if not any(_non_empty_str(trigger.get(k)) for k in ("poolEventId", "event", "target", "eventId")):
+                    errors.append(f"{label} pool-pin trigger requires poolEventId or event")
+            elif kind == "widget" and not any(_non_empty_str(trigger.get(k)) for k in ("widget", "target", "widgetName")):
+                errors.append(f"{label} widget trigger requires widget")
+            elif kind == "chain":
+                has_target = any(_non_empty_str(trigger.get(k)) for k in ("adapterKey", "target", "storyStart", "entryPassage")) or _non_empty_str(event.get("adapterKey"))
+                has_steps = isinstance(trigger.get("steps"), list) and len(trigger["steps"]) > 0
+                if not has_target and not has_steps:
+                    errors.append(f"{label} chain trigger requires adapterKey, target, or steps")
+        setup = event.get("setup")
+        if not isinstance(setup, dict):
+            errors.append(f"{label} requires setup object")
+        else:
+            if "npcs" in setup and not isinstance(setup["npcs"], list):
+                errors.append(f"{label} setup.npcs must be an array")
+            if "variables" in setup and not isinstance(setup["variables"], dict):
+                errors.append(f"{label} setup.variables must be an object")
+            if "chastity" in setup and not isinstance(setup["chastity"], (bool, dict)):
+                errors.append(f"{label} setup.chastity must be a boolean or object")
+    return errors
+
+
+def _first_non_empty(candidates: tuple[object, ...]) -> str:
+    for value in candidates:
+        if _non_empty_str(value):
+            return str(value)
+    return ""
+
+
+def _infer_interaction_form(entry: dict) -> str:
+    if "interactionForm" in entry:
+        return entry["interactionForm"]
+    series_id = str(entry.get("seriesId") or "")
+    if series_id.startswith("dol-") and ":" in series_id:
+        series_slug = series_id.split(":", 1)[1]
+    else:
+        series_slug = series_id
+    for prefix, form in V1_SERIES_PREFIX_FORMS:
+        if series_slug.startswith(prefix):
+            return form
+    if entry.get("seriesCategory") == "Character and Relationship Series":
+        return "named-npc"
+    return "random-encounter"
+
+
+def _normalize_tags(raw_tags: object) -> object:
+    if raw_tags is None:
+        return []
+    if not isinstance(raw_tags, list):
+        return raw_tags
+    if any(not isinstance(tag, str) for tag in raw_tags):
+        return list(raw_tags)
+    seen: set[str] = set()
+    result: list[str] = []
+    for tag in raw_tags:
+        trimmed = tag.strip()
+        if not trimmed:
+            return list(raw_tags)
+        if trimmed not in seen:
+            seen.add(trimmed)
+            result.append(trimmed)
+    return result
+
+
+def normalize_v2_recipe(entry: dict) -> dict:
+    if not isinstance(entry, dict):
+        raise ValueError("recipe entry must be an object")
+    event_id = entry.get("eventId")
+    legacy = LEGACY_L2_ADAPTERS.get(event_id) if _non_empty_str(event_id) else None
+    adapter_key = _first_non_empty((entry.get("adapterKey"), legacy["adapterKey"] if legacy else "", "CEStoryDirectEntry"))
+    is_legacy_l2 = bool(legacy) or adapter_key in LEGACY_L2_ADAPTER_KEYS
+
+    interaction_form = _infer_interaction_form(entry)
+    group_id = entry["groupId"] if "groupId" in entry else _first_non_empty((entry.get("seriesId"),))
+    group_title = entry["groupTitle"] if "groupTitle" in entry else _first_non_empty((entry.get("seriesTitle"), group_id))
+    group_title_zh = entry["groupTitleZhCN"] if "groupTitleZhCN" in entry else _first_non_empty((entry.get("seriesTitleZhCN"), group_title, group_id))
+    tier = entry["playabilityTier"] if "playabilityTier" in entry else ("L2" if is_legacy_l2 else "L1")
+    default_mode = entry["defaultMode"] if "defaultMode" in entry else (
+        "sandbox" if entry.get("riskLevel") in ("R2", "R3") or interaction_form == "captivity-ending" else "live"
+    )
+    allow_commit = entry["allowCommit"] if "allowCommit" in entry else (entry.get("riskLevel") != "R3")
+
+    if "trigger" in entry:
+        trigger = dict(entry["trigger"]) if isinstance(entry["trigger"], dict) else entry["trigger"]
+        if isinstance(trigger, dict) and not _non_empty_str(trigger.get("kind")) and _non_empty_str(trigger.get("type")):
+            trigger["kind"] = trigger.pop("type")
+    else:
+        entry_passage = _first_non_empty((entry.get("entryPassage"), legacy["entryPassage"] if legacy else "", entry.get("storyStart")))
+        story_start = _first_non_empty((entry.get("storyStart"), legacy["storyStart"] if legacy else "", entry_passage))
+        if is_legacy_l2:
+            trigger = {
+                "kind": "chain",
+                "adapterKey": adapter_key,
+                "entryPassage": entry_passage,
+                "storyStart": story_start,
+                "target": story_start or entry_passage,
+            }
+        else:
+            trigger = {
+                "kind": "passage",
+                "passage": story_start or entry_passage,
+                "entryPassage": entry_passage,
+                "storyStart": story_start,
+                "target": story_start or entry_passage,
+            }
+
+    normalized = json.loads(json.dumps(entry, ensure_ascii=False))
+    normalized["schemaVersion"] = 2
+    if adapter_key and not normalized.get("adapterKey"):
+        normalized["adapterKey"] = adapter_key
+    normalized["interactionForm"] = interaction_form
+    normalized["groupId"] = group_id
+    if group_title:
+        normalized["groupTitle"] = group_title
+    if group_title_zh:
+        normalized["groupTitleZhCN"] = group_title_zh
+    normalized["tags"] = _normalize_tags(entry.get("tags"))
+    normalized["playabilityTier"] = tier
+    normalized["defaultMode"] = default_mode
+    normalized["trigger"] = trigger
+    normalized["setup"] = json.loads(json.dumps(entry.get("setup", {}), ensure_ascii=False)) if isinstance(entry.get("setup", {}), dict) else entry.get("setup")
+    normalized["allowCommit"] = allow_commit
+    if not isinstance(normalized.get("requirements"), list):
+        normalized["requirements"] = []
+    return normalized
+
+
+def _extract_overlay_entries(parsed: object, path: Path) -> list[dict]:
+    if isinstance(parsed, list):
+        return parsed
+    if isinstance(parsed, dict):
+        if isinstance(parsed.get("events"), list):
+            return parsed["events"]
+        if isinstance(parsed.get("recipes"), list):
+            return parsed["recipes"]
+        if "eventId" in parsed:
+            return [parsed]
+    raise ValueError(f"unsupported recipe overlay format in {path}")
+
+
+def load_recipe_overlays(recipes_dir: Path) -> tuple[list[dict], bytes]:
+    if not recipes_dir.is_dir():
+        raise ValueError(f"recipes directory not found: {recipes_dir}")
+    files = sorted((p for p in recipes_dir.rglob("*.json") if p.is_file()), key=lambda p: p.relative_to(recipes_dir).as_posix())
+    entries: list[dict] = []
+    digest_chunks: list[bytes] = []
+    for path in files:
+        rel = path.relative_to(recipes_dir).as_posix()
+        raw = path.read_bytes()
+        digest_chunks.append(rel.encode("utf-8") + b"\0" + raw + b"\0")
+        entries.extend(_extract_overlay_entries(json.loads(raw), path))
+    return entries, b"".join(digest_chunks)
+
+
+def compose_catalog(
+    base_registry: dict,
+    recipes_dir: Path,
+    *,
+    _overlays: list[dict] | None = None,
+) -> dict:
+    if not isinstance(base_registry, dict) or not isinstance(base_registry.get("events"), list):
+        raise ValueError("base registry must have an events array")
+    overlay_entries = _overlays if _overlays is not None else load_recipe_overlays(recipes_dir)[0]
+    by_id: dict[str, dict] = {}
+    for entry in base_registry["events"]:
+        normalized = normalize_v2_recipe(entry)
+        event_id = normalized.get("eventId")
+        if not _non_empty_str(event_id):
+            raise ValueError("base entry missing eventId")
+        if event_id in by_id:
+            raise ValueError(f"duplicate base eventId: {event_id}")
+        by_id[event_id] = normalized
+    for overlay in overlay_entries:
+        if not isinstance(overlay, dict) or not _non_empty_str(overlay.get("eventId")):
+            raise ValueError("overlay entry must be an object with eventId")
+        event_id = overlay["eventId"]
+        merged = {**by_id[event_id], **overlay} if event_id in by_id else overlay
+        by_id[event_id] = normalize_v2_recipe(merged)
+    events = list(by_id.values())
+    errors = validate_v2_events(events)
+    if errors:
+        raise ValueError("invalid composed schema v2 catalog: " + "; ".join(errors[:5]))
+    composed = dict(base_registry)
+    composed["schemaVersion"] = 2
+    composed["events"] = events
+    return composed
+
 
 def load_registry(path: Path) -> tuple[dict, bytes]:
     payload = path.read_bytes()
     registry = json.loads(payload)
-    if registry.get("schemaVersion") != 1 or not isinstance(registry.get("events"), list):
-        raise ValueError("registry must have schemaVersion=1 and an events array")
+    schema_version = registry.get("schemaVersion")
+    if schema_version not in (1, 2) or not isinstance(registry.get("events"), list):
+        raise ValueError("registry must have schemaVersion=1 or 2 and an events array")
+    if schema_version == 2:
+        errors = validate_v2_events(registry["events"])
+        if errors:
+            raise ValueError("invalid schema v2 registry: " + "; ".join(errors[:5]))
     return registry, payload
 
 
 def render(registry: dict, source_payload: bytes) -> str:
+    schema_version = registry.get("schemaVersion", 1)
+    if schema_version not in (1, 2):
+        raise ValueError(f"unsupported schemaVersion: {schema_version!r}")
     digest = hashlib.sha256(source_payload).hexdigest()
     events = json.dumps(registry["events"], ensure_ascii=False, indent=4)
     indented = "\n".join("        " + line for line in events.splitlines())
+    if schema_version == 2:
+        return PREFIX_V2.format(digest=digest) + indented + SUFFIX_V2
     return PREFIX.format(digest=digest) + indented + SUFFIX
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--registry", type=Path, default=DEFAULT_REGISTRY)
+    parser.add_argument("--recipes-dir", type=Path, default=None)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
 
     registry, payload = load_registry(args.registry)
+    if args.recipes_dir is not None:
+        overlay_entries, overlay_digest_bytes = load_recipe_overlays(args.recipes_dir)
+        registry = compose_catalog(registry, args.recipes_dir, _overlays=overlay_entries)
+        payload = payload + b"\0" + overlay_digest_bytes
     expected = render(registry, payload)
     if args.check:
         if not args.output.is_file() or args.output.read_text(encoding="utf-8") != expected:

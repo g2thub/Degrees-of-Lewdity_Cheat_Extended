@@ -29,6 +29,8 @@
     "use strict";
 
     const BASELINE_VERSION = "0.5.10.12";
+    const PHASE1_BASELINE_VERSION = "0.5.13.8";
+    const SUPPORTED_CATALOG_VERSIONS = Object.freeze([BASELINE_VERSION, PHASE1_BASELINE_VERSION]);
     const SUPPORTED_RANGE = Object.freeze({
         enforced: false,
         minInclusive: null,
@@ -71,15 +73,15 @@
     }
 
     function validateCatalogVersion(value) {
-        return typeof value === "string" && value === BASELINE_VERSION;
+        return typeof value === "string" && SUPPORTED_CATALOG_VERSIONS.includes(value);
     }
 
-    function assessment(status, actual, code, supported) {
+    function assessment(status, actual, code, supported, expected = BASELINE_VERSION) {
         return Object.freeze({
             supported,
             status,
             code,
-            expected: BASELINE_VERSION,
+            expected,
             actual: actual == null ? null : String(actual),
             range: SUPPORTED_RANGE,
         });
@@ -87,26 +89,109 @@
 
     function assessHostVersion(actual, catalogVersion = BASELINE_VERSION) {
         if (!validateCatalogVersion(catalogVersion)) {
-            return assessment("unsupported-catalog", actual, "unsupported-catalog-version", false);
+            return assessment("unsupported-catalog", actual, "unsupported-catalog-version", false, BASELINE_VERSION);
         }
         const parsed = parseGameVersion(actual);
-        if (parsed && compareGameVersions(parsed, BASELINE_VERSION) === 0) {
-            return assessment("exact", actual, null, true);
+        if (parsed && compareGameVersions(parsed, catalogVersion) === 0) {
+            return assessment("exact", actual, null, true, catalogVersion);
         }
-        return assessment("ignored", actual, null, true);
+        return assessment("ignored", actual, null, true, catalogVersion);
     }
 
     function isHostVersionSupported(actual, catalogVersion = BASELINE_VERSION) {
         return assessHostVersion(actual, catalogVersion).supported;
     }
 
+    function isObject(value) {
+        return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+    }
+
+    function assessFacadeDependencies(host) {
+        const setup = host?.setup || null;
+        const deps = host?.dependencies || null;
+        const checks = [
+            ["versionPolicy", "setup.CEStoryVersionPolicy", Boolean(setup?.CEStoryVersionPolicy || deps?.versionPolicy)],
+            ["recipeSchema", "setup.CEStoryRecipeSchema", Boolean(setup?.CEStoryRecipeSchema || deps?.recipeSchema)],
+            ["catalog", "setup.CEStoryCatalog", Boolean(setup?.CEStoryCatalog || deps?.catalog)],
+            ["runtime", "setup.CEStoryRuntime", Boolean(setup?.CEStoryRuntime || deps?.runtime)],
+            ["directEntry", "setup.CEStoryDirectEntry", Boolean(setup?.CEStoryDirectEntry || deps?.directEntry)],
+            ["tabManager", "CE_TabManager.register", typeof host?.CE_TabManager?.register === "function"],
+            ["document", "document", Boolean(host?.document)],
+        ];
+        const capabilities = {};
+        const missing = [];
+        for (const [key, label, present] of checks) {
+            capabilities[key] = present;
+            if (!present) missing.push(label);
+        }
+        return {
+            ready: missing.length === 0,
+            missing: Object.freeze(missing),
+            capabilities: Object.freeze(capabilities),
+        };
+    }
+
+    function assessHostCapabilities(host) {
+        const story = host?.SugarCube?.Story || host?.Story || null;
+        const engine = host?.SugarCube?.Engine || host?.Engine || null;
+        const state = host?.SugarCube?.State || host?.State || null;
+        const macro = host?.SugarCube?.Macro || host?.Macro || null;
+        const wikifier = host?.SugarCube?.Wikifier || host?.Wikifier || null;
+
+        const requiredChecks = [
+            ["storyHas", "Story.has", typeof story?.has === "function"],
+            ["storyGet", "Story.get", typeof story?.get === "function"],
+            ["enginePlay", "Engine.play", typeof engine?.play === "function"],
+            ["stateVariables", "State.variables", isObject(state?.variables)],
+            ["stateTemporary", "State.temporary", isObject(state?.temporary)],
+            ["wikifier", "Wikifier", typeof wikifier === "function" || typeof wikifier?.wikifyEval === "function"],
+        ];
+
+        const capabilities = {};
+        const missing = [];
+        for (const [key, label, present] of requiredChecks) {
+            capabilities[key] = present;
+            if (!present) missing.push(label);
+        }
+
+        const hasPoolOverrideVar = isObject(state?.variables)
+            && Object.prototype.hasOwnProperty.call(state.variables, "eventPoolOverride");
+        const hasRuneventpool = typeof macro?.has === "function" && macro.has("runeventpool") === true;
+        const eventPoolOverride = Boolean(
+            hasPoolOverrideVar
+            || hasRuneventpool
+            || host?.eventPoolOverride === true
+            || host?.capabilities?.eventPoolOverride === true
+        );
+        capabilities.eventPoolOverride = eventPoolOverride;
+        const optionalMissing = eventPoolOverride ? [] : ["eventPoolOverride"];
+
+        const facade = assessFacadeDependencies(host);
+        capabilities.facade = facade.capabilities;
+
+        const ok = missing.length === 0;
+        return Object.freeze({
+            ok,
+            supported: ok,
+            ready: ok && facade.ready,
+            facadeReady: facade.ready,
+            capabilities: Object.freeze(capabilities),
+            missing: Object.freeze(missing),
+            optionalMissing: Object.freeze(optionalMissing),
+            facadeMissing: facade.missing,
+        });
+    }
+
     return {
         BASELINE_VERSION,
+        PHASE1_BASELINE_VERSION,
+        SUPPORTED_CATALOG_VERSIONS,
         SUPPORTED_RANGE,
         parseGameVersion,
         compareGameVersions,
         validateCatalogVersion,
         assessHostVersion,
         isHostVersionSupported,
+        assessHostCapabilities,
     };
 });
