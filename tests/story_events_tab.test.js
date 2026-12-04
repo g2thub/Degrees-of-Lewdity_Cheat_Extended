@@ -99,6 +99,12 @@ test('story registry is valid release data declared by the manifest', () => {
   }
 });
 
+const DANCE_GROUP_STATE = {
+  interactionForm: 'occupation-activity',
+  expandedGroups: ['dol-0.5.10.12:dance-studio-courses'],
+};
+const DANCE_GROUP_COUNT = tab.EVENT_DEFINITIONS.filter(event => event.seriesId === 'dol-0.5.10.12:dance-studio-courses').length;
+
 test('render keeps an unmet event visible and shows its blocking diagnostic', () => {
   const target = new FakeElement('main');
   const value = dependencies({
@@ -106,18 +112,18 @@ test('render keeps an unmet event visible and shows its blocking diagnostic', ()
     diagnostics: [{ requirementId: 'exposure', code: 'clothing-adapter-required' }],
   });
 
-  assert.equal(tab.render(document, target, value), true);
+  assert.equal(tab.render(document, target, value, DANCE_GROUP_STATE), true);
   const nodes = descendants(target);
   const cards = nodes.filter(node => node.className.split(/\s+/).includes('CE-story-event'));
   const buttons = nodes.filter(node => node.tagName === 'BUTTON'
     && node.className.split(/\s+/).includes('CE-story-launch'));
   const visibleText = nodes.map(node => node.textContent).filter(Boolean).join('\n');
 
-  assert.equal(cards.length, tab.EVENT_DEFINITIONS.length);
-  assert.equal(buttons.length, tab.EVENT_DEFINITIONS.length);
+  assert.equal(cards.length, DANCE_GROUP_COUNT);
+  assert.equal(buttons.length, DANCE_GROUP_COUNT);
   assert.equal(buttons.every(button => button.disabled), true);
-  assert.match(visibleText, /Dancing Lesson \/ Dancing Lesson/);
-  assert.match(visibleText, /剧情系列：Dance Studio courses/);
+  assert.match(visibleText, /Dancing Lesson/);
+  assert.match(visibleText, /分组：Dance Studio courses/);
   assert.match(visibleText, /exposure: 当前衣着不满足入口要求，需要可回滚的原生衣柜调整/);
   assert.match(visibleText, /无直接写入（需先解决上述条件）/);
 });
@@ -132,7 +138,7 @@ test('render explains native weekday and clothing transaction failures', () => {
     ],
   });
 
-  assert.equal(tab.render(document, target, value), true);
+  assert.equal(tab.render(document, target, value, DANCE_GROUP_STATE), true);
   const visibleText = descendants(target).map(node => node.textContent).filter(Boolean).join('\n');
   assert.match(visibleText, /weekday: 游戏未提供完整恢复日期与时间的接口/);
   assert.match(visibleText, /footwear: 受诅咒衣物阻止了可回滚的换装/);
@@ -150,7 +156,7 @@ test('render shows the minimum planned state changes before launch', () => {
     ],
   });
 
-  assert.equal(tab.render(document, target, value), true);
+  assert.equal(tab.render(document, target, value, DANCE_GROUP_STATE), true);
   const visibleText = descendants(target).map(node => node.textContent).filter(Boolean).join('\n');
   assert.match(visibleText, /准备修改/);
   assert.match(visibleText, /V\.money -> 1200/);
@@ -219,17 +225,17 @@ test('forward-compatible host revision keeps the verified Story button enabled',
   const value = dependencies({ ok: true, diagnostics: [], writes: [] }, probes);
   value.gameVersion = '0.5.10.13';
 
-  assert.equal(tab.render(document, target, value), true);
+  assert.equal(tab.render(document, target, value, DANCE_GROUP_STATE), true);
   const card = descendants(target).find(node => node.className.split(/\s+/).includes('CE-story-event')
-    && descendants(node).some(child => child.className.split(/\s+/).includes('dol-label')
-      && child.textContent === 'Dancing Lesson / Dancing Lesson'));
+    && descendants(node).some(child => child.className.split(/\s+/).includes('CE-story-entry-title')
+      && child.textContent === 'Dancing Lesson'));
   assert.ok(card);
   const button = descendants(card).find(node => node.className.split(/\s+/).includes('CE-story-launch'));
   assert.equal(button.disabled, false);
   assert.match(descendants(card).map(node => node.textContent).join('\n'),
     /宿主版本号已忽略：0\.5\.10\.13；仅按实际运行能力检查/);
   assert.equal(tab.launchEvent(b1.EVENT_ID, value).ok, true);
-  assert.equal(probes.inspections, tab.EVENT_DEFINITIONS.length + 1);
+  assert.equal(probes.inspections, DANCE_GROUP_COUNT + 1);
   assert.equal(probes.launches, 1);
 });
 
@@ -246,10 +252,10 @@ test('unrecognized host versions do not disable the UI', () => {
   const b1Item = listed.find(item => item.definition.eventId === b1.EVENT_ID);
   assert.equal(b1Item.canLaunch, true);
   assert.equal(b1Item.diagnostics.some(item => item.code === 'game-version-mismatch'), false);
-  assert.equal(tab.render(document, target, value), true);
+  assert.equal(tab.render(document, target, value, DANCE_GROUP_STATE), true);
   const card = descendants(target).find(node => node.className.split(/\s+/).includes('CE-story-event')
-    && descendants(node).some(child => child.className.split(/\s+/).includes('dol-label')
-      && child.textContent === 'Dancing Lesson / Dancing Lesson'));
+    && descendants(node).some(child => child.className.split(/\s+/).includes('CE-story-entry-title')
+      && child.textContent === 'Dancing Lesson'));
   const button = descendants(card).find(node => node.className.split(/\s+/).includes('CE-story-launch'));
   assert.equal(button.disabled, false);
   assert.match(descendants(target).map(node => node.textContent).join('\n'),
