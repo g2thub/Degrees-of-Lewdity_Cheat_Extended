@@ -1,6 +1,6 @@
 /**
  * Generated Schema v2 Launch Recipe catalog by tools/build_story_catalog.py.
- * Source SHA-256: 01e97fd08a806853329b54be34ca976bcd666e08b191e2a87f539d2235427b19
+ * Source SHA-256: 8fbea0d9d30cfcd6acd0e053b00c4dac2368fce5595700651fb3620314416661
  * Do not edit event definitions in this file.
  */
 (function (root, factory) {
@@ -1097,15 +1097,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:avery-card",
                 "title": "Avery Card",
-                "titleZhCN": "Avery Card",
+                "titleZhCN": "艾弗里 × 兰德里：典藏卡牌递交挽回",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
                 "tags": [
-                    "avery"
+                    "avery",
+                    "l2-town-li",
+                    "crossover",
+                    "pub"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -1116,9 +1119,26 @@
                 },
                 "setup": {
                     "location": "town",
-                    "npcs": [
-                        "Avery"
-                    ]
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "dismissed",
+                            "love": 15,
+                            "rage": 40
+                        },
+                        "Landry": {
+                            "init": 1
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 19,
+                        "minute": 0,
+                        "daystate": "dusk"
+                    },
+                    "flags": {
+                        "avery_card_gift": 1
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Domus Street",
@@ -1134,15 +1154,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:avery-date",
                 "title": "Avery Date",
-                "titleZhCN": "Avery Date",
+                "titleZhCN": "艾弗里：上流晚宴约会出发",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
                 "tags": [
-                    "avery"
+                    "avery",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -1153,9 +1175,55 @@
                 },
                 "setup": {
                     "location": "town",
-                    "npcs": [
-                        "Avery"
-                    ]
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 40,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 20,
+                        "minute": 0,
+                        "daystate": "dusk"
+                    },
+                    "clothing": {
+                        "preset": "casual",
+                        "worn": {
+                            "upper": {
+                                "name": "tuxedo jacket",
+                                "variable": "tuxedojacket",
+                                "type": [
+                                    "formal",
+                                    "normal"
+                                ],
+                                "integrity": 200,
+                                "exposed": 0
+                            },
+                            "lower": {
+                                "name": "tuxedo trousers",
+                                "variable": "tuxedotrousers",
+                                "type": [
+                                    "formal",
+                                    "normal"
+                                ],
+                                "integrity": 200,
+                                "exposed": 0
+                            }
+                        }
+                    },
+                    "flags": {
+                        "averydate": 1,
+                        "dateCount": {
+                            "Total": 1,
+                            "Avery": 1
+                        },
+                        "averySeen": [
+                            "meetStreet"
+                        ]
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Domus Street",
@@ -1171,15 +1239,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:avery-dismissal-bar",
                 "title": "Avery Dismissal Bar",
-                "titleZhCN": "Avery Dismissal Bar",
+                "titleZhCN": "艾弗里 × 兰德里：酒馆吧台冷战对峙",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
                 "tags": [
-                    "avery"
+                    "avery",
+                    "l2-town-li",
+                    "crossover",
+                    "pub"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -1189,7 +1260,24 @@
                     "entryPassage": "Pub"
                 },
                 "setup": {
-                    "location": "town"
+                    "location": "pub",
+                    "time": {
+                        "weekDay": 6,
+                        "hour": 21,
+                        "minute": 0,
+                        "daystate": "night"
+                    },
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "dismissed",
+                            "love": 10,
+                            "rage": 60
+                        },
+                        "Landry": {
+                            "init": 1
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Pub",
@@ -1205,15 +1293,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:avery-dismissal-intro",
                 "title": "Avery Dismissal Intro",
-                "titleZhCN": "Avery Dismissal Intro",
+                "titleZhCN": "艾弗里：决裂退场与酒馆冲突开端",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
                 "tags": [
-                    "avery"
+                    "avery",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -1222,7 +1312,21 @@
                     "passage": "Avery Dismissal Intro"
                 },
                 "setup": {
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 20,
+                        "minute": 0,
+                        "daystate": "dusk"
+                    },
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "dismissed",
+                            "love": 10,
+                            "rage": 70
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Avery Dismissal Intro",
@@ -1234,15 +1338,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:avery-helicopter",
                 "title": "Avery Helicopter",
-                "titleZhCN": "Avery Helicopter",
+                "titleZhCN": "艾弗里：私人直升机兜风护送",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
                 "tags": [
-                    "avery"
+                    "avery",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -1253,9 +1359,30 @@
                 },
                 "setup": {
                     "location": "town",
-                    "npcs": [
-                        "Avery"
-                    ]
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 80,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "weekDay": 3,
+                        "hour": 15,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "averySeen": [
+                            "meetStreet",
+                            "office"
+                        ],
+                        "avery_fate": "ascended",
+                        "avery_helicopter": {
+                            "destination": "office"
+                        }
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Oxford Street",
@@ -1271,15 +1398,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:avery-office-assistant",
                 "title": "Avery Office Assistant",
-                "titleZhCN": "Avery Office Assistant",
+                "titleZhCN": "艾弗里：高街写字楼助理接洽",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
                 "tags": [
-                    "avery"
+                    "avery",
+                    "l2-town-li",
+                    "office"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -1289,10 +1418,29 @@
                     "entryPassage": "Office Agency"
                 },
                 "setup": {
-                    "location": "town",
-                    "npcs": [
-                        "Avery"
-                    ]
+                    "location": "office",
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 50,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 10,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "averySeen": [
+                            "meetStreet",
+                            "office"
+                        ],
+                        "daily.averyOfficeBan": 0
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Office Agency",
@@ -1308,15 +1456,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:avery-office-meeting",
                 "title": "Avery Office Meeting",
-                "titleZhCN": "Avery Office Meeting",
+                "titleZhCN": "艾弗里：顶楼办公室御夫石密钥面谈",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
                 "tags": [
-                    "avery"
+                    "avery",
+                    "l2-town-li",
+                    "office",
+                    "artefact"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -1326,10 +1477,31 @@
                     "entryPassage": "Office Agency Manager"
                 },
                 "setup": {
-                    "location": "town",
-                    "npcs": [
-                        "Avery"
-                    ]
+                    "location": "office",
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 55,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 10,
+                        "minute": 30,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "averySeen": [
+                            "meetStreet",
+                            "office",
+                            "officeAssistant"
+                        ],
+                        "phase": 1,
+                        "auriga_artefact": "Avery"
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Office Agency Manager",
@@ -1440,15 +1612,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:mansion-intro",
                 "title": "Mansion Intro",
-                "titleZhCN": "Mansion Intro",
+                "titleZhCN": "艾弗里：迁入多瑙河街庄园宅邸",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
                 "tags": [
-                    "avery"
+                    "avery",
+                    "l2-town-li",
+                    "mansion"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -1458,9 +1632,41 @@
                 },
                 "setup": {
                     "location": "avery_mansion",
-                    "npcs": [
-                        "Avery"
-                    ]
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 70,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 18,
+                        "minute": 0,
+                        "daystate": "dusk"
+                    },
+                    "flags": {
+                        "avery_mansion": {
+                            "rage": {
+                                "assess": 0,
+                                "work": false,
+                                "dinner_done": false
+                            },
+                            "days_absent": 0,
+                            "schedule": "work",
+                            "study_secret": 1,
+                            "vault_known": 1,
+                            "chase": {
+                                "active": false
+                            },
+                            "fox": {
+                                "known": true,
+                                "progress": 0
+                            },
+                            "guest": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Mansion Intro",
@@ -1472,15 +1678,19 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:mansion-intro-orphanage-avery",
                 "title": "Mansion Intro Orphanage Avery",
-                "titleZhCN": "Mansion Intro Orphanage Avery",
+                "titleZhCN": "艾弗里 × 贝利：孤儿院代偿赎身搬入庄园",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
                 "tags": [
-                    "avery"
+                    "avery",
+                    "l2-town-li",
+                    "crossover",
+                    "mansion",
+                    "bailey"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -1490,7 +1700,27 @@
                     "entryPassage": "Mansion Intro Orphanage 3"
                 },
                 "setup": {
-                    "location": "town"
+                    "location": "home",
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 75,
+                            "rage": 0
+                        },
+                        "Bailey": {
+                            "init": 1
+                        }
+                    },
+                    "flags": {
+                        "rentmoney": 5000
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Mansion Intro Orphanage 3",
@@ -1506,15 +1736,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:mansion-return-bed-work",
                 "title": "Mansion Return Bed Work",
-                "titleZhCN": "Mansion Return Bed Work",
+                "titleZhCN": "艾弗里：庄园家务考评与同宿归返",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
                 "tags": [
-                    "avery"
+                    "avery",
+                    "l2-town-li",
+                    "mansion"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -1523,7 +1755,41 @@
                     "passage": "Mansion Return Bed Work"
                 },
                 "setup": {
-                    "location": "town"
+                    "location": "avery_mansion",
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 19,
+                        "minute": 0,
+                        "daystate": "dusk"
+                    },
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 75,
+                            "rage": 0
+                        }
+                    },
+                    "flags": {
+                        "avery_mansion": {
+                            "rage": {
+                                "assess": 0,
+                                "work": false,
+                                "dinner_done": false
+                            },
+                            "days_absent": 0,
+                            "schedule": "work",
+                            "study_secret": 1,
+                            "vault_known": 1,
+                            "chase": {
+                                "active": false
+                            },
+                            "fox": {
+                                "known": true,
+                                "progress": 0
+                            }
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Mansion Return Bed Work",
@@ -1535,15 +1801,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:skyscraper-foundation-avery",
                 "title": "Skyscraper Foundation Avery",
-                "titleZhCN": "Skyscraper Foundation Avery",
+                "titleZhCN": "艾弗里：摩天大楼地基核心决战",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
                 "tags": [
-                    "avery"
+                    "avery",
+                    "l2-town-li",
+                    "artefact"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -1553,7 +1821,24 @@
                     "entryPassage": "Skyscraper Foundation Yes"
                 },
                 "setup": {
-                    "location": "town"
+                    "location": "office",
+                    "time": {
+                        "weekDay": 3,
+                        "hour": 15,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 80,
+                            "rage": 0
+                        }
+                    },
+                    "flags": {
+                        "auriga_artefact": "Avery"
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Skyscraper Foundation Yes",
@@ -1656,13 +1941,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:avery-office-work:avery-office-lunch-break",
                 "title": "Avery Office Work: Avery Office Lunch Break",
-                "titleZhCN": "Avery：Avery Office Lunch Break",
+                "titleZhCN": "艾弗里：办公室午间跑腿（池内点播）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:avery",
                 "groupTitle": "Avery",
                 "groupTitleZhCN": "Avery",
-                "tags": [],
-                "playabilityTier": "L1",
+                "tags": [
+                    "l2-town-li",
+                    "office",
+                    "pool-pin"
+                ],
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -1673,10 +1962,29 @@
                     "poolEventId": "avery_office_lunch_break"
                 },
                 "setup": {
-                    "location": "town",
-                    "npcs": [
-                        "Avery"
-                    ]
+                    "location": "office",
+                    "npcs": {
+                        "Avery": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 55,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 12,
+                        "minute": 30,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "daily.averyOfficeLunch": false,
+                        "weekly.averyAssistant": {
+                            "work": 0,
+                            "approval": 0
+                        },
+                        "endear": 0
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -4904,6 +5212,71 @@
             },
             {
                 "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:crossover:gwylan-forest-wraith-rescue",
+                "title": "Forest Wraith Gwylan",
+                "titleZhCN": "格温兰 × 苍白怨灵：森林受附身危机营救联动",
+                "interactionForm": "named-npc",
+                "groupId": "npc:gwylan",
+                "groupTitle": "Gwylan",
+                "groupTitleZhCN": "Gwylan",
+                "tags": [
+                    "gwylan",
+                    "ivory-wraith",
+                    "forest",
+                    "crossover",
+                    "rescue",
+                    "l2-town-li"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R3",
+                "gameVersion": "0.5.13.8",
+                "entryPassage": "Forest",
+                "storyStart": "Forest Wraith Gwylan",
+                "adapterKey": "CEStoryDirectEntry",
+                "allowCommit": false,
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Forest Wraith Gwylan",
+                    "entryPassage": "Forest"
+                },
+                "setup": {
+                    "location": "forest",
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 21,
+                        "minute": 0,
+                        "daystate": "night"
+                    },
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 65,
+                            "dom": 50
+                        },
+                        "Ivory Wraith": {
+                            "init": 1
+                        }
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "gwylanSeen": [
+                            "met",
+                            "romance"
+                        ],
+                        "gwylan": {
+                            "timer": {
+                                "bloodVisit": 1
+                            }
+                        }
+                    }
+                },
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:forest-christmas-robin",
                 "title": "Forest Christmas Robin",
                 "titleZhCN": "Forest Christmas Robin",
@@ -4940,15 +5313,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:forest-shop",
                 "title": "Forest Shop",
-                "titleZhCN": "Forest Shop",
+                "titleZhCN": "格温兰：森林杂货铺柜台选购",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
-                    "gwylan"
+                    "gwylan",
+                    "l2-town-li",
+                    "forest"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -4958,7 +5333,31 @@
                     "entryPassage": "Forest Shop Entrance"
                 },
                 "setup": {
-                    "location": "forest_shop"
+                    "location": "forest_shop",
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 12,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 50,
+                            "dom": 40
+                        }
+                    },
+                    "flags": {
+                        "forest_shop_intro": 1,
+                        "gwylanSeen": [
+                            "met"
+                        ],
+                        "tryOn": {
+                            "autoReset": true
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Forest Shop Entrance",
@@ -4974,15 +5373,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:forest-shop-entrance",
                 "title": "Forest Shop Entrance",
-                "titleZhCN": "Forest Shop Entrance",
+                "titleZhCN": "格温兰：森林杂货铺入口剧情分派",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
-                    "gwylan"
+                    "gwylan",
+                    "l2-town-li",
+                    "forest"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -4993,10 +5394,26 @@
                 },
                 "setup": {
                     "location": "forest_shop",
-                    "npcs": [
-                        "Gwylan",
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 55
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 12,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "forest_shop_intro": 1,
+                        "enteringForestShop": 1,
+                        "robin_in_forest_shop": 0,
+                        "daily.gwylan": {}
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Forest",
@@ -5012,15 +5429,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:forest-shop-hunt-intro",
                 "title": "Forest Shop Hunt Intro",
-                "titleZhCN": "Forest Shop Hunt Intro",
+                "titleZhCN": "格温兰 × 伊甸：森林店铺人偶寻钥试炼",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
-                    "gwylan"
+                    "gwylan",
+                    "l2-town-li",
+                    "crossover",
+                    "forest"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -5031,10 +5451,26 @@
                 },
                 "setup": {
                     "location": "forest_shop",
-                    "npcs": [
-                        "Eden",
-                        "Gwylan"
-                    ]
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 55
+                        },
+                        "Eden": {
+                            "init": 1
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 12,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "phase": "garden"
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Forest Gwylan Eden Shop",
@@ -5050,15 +5486,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:forest-shop-intro",
                 "title": "Forest Shop Intro",
-                "titleZhCN": "Forest Shop Intro",
+                "titleZhCN": "格温兰：森林杂货铺初遇入店",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
-                    "gwylan"
+                    "gwylan",
+                    "l2-town-li",
+                    "forest"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -5069,9 +5507,44 @@
                 },
                 "setup": {
                     "location": "forest_shop",
-                    "npcs": [
-                        "Gwylan"
-                    ]
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 25,
+                            "dom": 30
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 12,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "gwylan": {
+                            "progress": 1,
+                            "stage": 1,
+                            "sea": 0,
+                            "wary": 0,
+                            "robin": 0,
+                            "purged": 0,
+                            "timer": {
+                                "lastSeen": 36000
+                            },
+                            "request": {},
+                            "requestLast": {},
+                            "requestCount": 0,
+                            "requestDone": false
+                        },
+                        "gwylanSeen": [
+                            "met"
+                        ],
+                        "daily.gwylan": {
+                            "firstMet": true
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Forest Shop Entrance",
@@ -5235,16 +5708,19 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:gwylan-dog-bed-request",
                 "title": "Gwylan Dog Bed Request",
-                "titleZhCN": "Gwylan Dog Bed Request",
+                "titleZhCN": "格温兰：森林店铺专属宠物软床留宿",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
                     "gwylan",
-                    "stray-dog"
+                    "stray-dog",
+                    "l2-town-li",
+                    "romance",
+                    "forest"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -5254,9 +5730,26 @@
                 },
                 "setup": {
                     "location": "forest_shop",
-                    "npcs": [
-                        "Gwylan"
-                    ]
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 70,
+                            "dom": 55
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 21,
+                        "minute": 0,
+                        "daystate": "night"
+                    },
+                    "flags": {
+                        "gwylanSeen": [
+                            "met"
+                        ]
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Gwylan Dog Bed Request",
@@ -5268,15 +5761,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:gwylan-gifts",
                 "title": "Gwylan Gifts",
-                "titleZhCN": "Gwylan Gifts",
+                "titleZhCN": "格温兰：赠送梅子布丁美食礼物",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
-                    "gwylan"
+                    "gwylan",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -5287,9 +5782,25 @@
                 },
                 "setup": {
                     "location": "forest_shop",
-                    "npcs": [
-                        "Gwylan"
-                    ]
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 60,
+                            "dom": 45
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 13,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "gift": "plum_pudding",
+                        "phase": 1
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Gwylan Gifts List",
@@ -5305,15 +5816,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:gwylan-hypnosis-start",
                 "title": "Gwylan Hypnosis Start",
-                "titleZhCN": "Gwylan Hypnosis Start",
+                "titleZhCN": "格温兰：森林安神与催眠辅导",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
-                    "gwylan"
+                    "gwylan",
+                    "l2-town-li",
+                    "forest"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -5323,9 +5836,32 @@
                 },
                 "setup": {
                     "location": "forest_shop",
-                    "npcs": [
-                        "Gwylan"
-                    ]
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 70,
+                            "dom": 60
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "gwylanSeen": [
+                            "met",
+                            "hypnosis"
+                        ],
+                        "gwylan": {
+                            "requestLast": {}
+                        },
+                        "settings.hypnosisEnabled": true,
+                        "phase": "peace"
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Gwylan Hypnosis Start",
@@ -5337,15 +5873,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:gwylan-ocean-breeze",
                 "title": "Gwylan Ocean Breeze",
-                "titleZhCN": "Gwylan Ocean Breeze",
+                "titleZhCN": "格温兰 × 罗宾：海风咖啡厅阳台聚餐联动",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
-                    "gwylan"
+                    "gwylan",
+                    "l2-town-li",
+                    "crossover",
+                    "cafe"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -5355,11 +5894,32 @@
                     "entryPassage": "Ocean Breeze"
                 },
                 "setup": {
-                    "location": "forest_shop",
-                    "npcs": [
-                        "Gwylan",
-                        "Robin"
-                    ]
+                    "location": "cafe",
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 65,
+                            "dom": 45
+                        },
+                        "Robin": {
+                            "init": 1,
+                            "love": 65
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 13,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "phase": 2,
+                        "gwylanSeen": [
+                            "met"
+                        ]
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Ocean Breeze",
@@ -5375,15 +5935,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:gwylan-request",
                 "title": "Gwylan Request",
-                "titleZhCN": "Gwylan Request",
+                "titleZhCN": "格温兰：杂货铺日常跑腿委托",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
-                    "gwylan"
+                    "gwylan",
+                    "l2-town-li",
+                    "forest"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -5393,9 +5955,44 @@
                 },
                 "setup": {
                     "location": "forest_shop",
-                    "npcs": [
-                        "Gwylan"
-                    ]
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 55,
+                            "dom": 45
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 13,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "forest_shop_intro": 1,
+                        "gwylan": {
+                            "progress": 1,
+                            "stage": 1,
+                            "sea": 0,
+                            "wary": 0,
+                            "robin": 0,
+                            "purged": 0,
+                            "timer": {
+                                "lastSeen": 36000
+                            },
+                            "request": {},
+                            "requestLast": {},
+                            "requestCount": 0,
+                            "requestDone": false
+                        },
+                        "gwylanSeen": [
+                            "met",
+                            "request_intro"
+                        ],
+                        "daily.gwylan": {}
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Gwylan Request",
@@ -5764,15 +6361,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:gwylan-ritual-select",
                 "title": "Gwylan Ritual Select",
-                "titleZhCN": "Gwylan Ritual Select",
+                "titleZhCN": "格温兰：森林净化仪式路线抉择",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
-                    "gwylan"
+                    "gwylan",
+                    "l2-town-li",
+                    "ritual",
+                    "forest"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -5783,9 +6383,54 @@
                 },
                 "setup": {
                     "location": "forest_shop",
-                    "npcs": [
-                        "Gwylan"
-                    ]
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 70,
+                            "dom": 60,
+                            "lust": 40
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 12,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "gwylan": {
+                            "progress": 2,
+                            "stage": 2,
+                            "sea": 0,
+                            "wary": 0,
+                            "robin": 0,
+                            "purged": 0,
+                            "hunting": 2,
+                            "ritualNext": "sex",
+                            "timer": {
+                                "lastSeen": 36000
+                            },
+                            "request": {},
+                            "requestLast": {},
+                            "requestCount": 0,
+                            "requestDone": false
+                        },
+                        "gwylanSeen": [
+                            "met",
+                            "ritual_beast",
+                            "ritual_sex",
+                            "yearning"
+                        ],
+                        "dateCount": {
+                            "GwylanBeast": 2,
+                            "GwylanSex": 2
+                        },
+                        "settings.tentaclesEnabled": true,
+                        "settings.hypnosisEnabled": true,
+                        "daily.gwylan": {}
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Gwylan Widgets",
@@ -5801,16 +6446,19 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:gwylan-ritual-start",
                 "title": "Gwylan Ritual Start",
-                "titleZhCN": "Gwylan Ritual Start",
+                "titleZhCN": "格温兰：充当森林容器深层净化仪式",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
                     "gwylan",
-                    "贞操带"
+                    "贞操带",
+                    "l2-town-li",
+                    "ritual",
+                    "forest"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -5821,11 +6469,51 @@
                 },
                 "setup": {
                     "location": "forest_shop",
-                    "npcs": [
-                        "Gwylan"
-                    ],
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 75,
+                            "dom": 65,
+                            "lust": 45
+                        }
+                    },
                     "chastity": {
                         "required": false
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 12,
+                        "minute": 30,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "gwylan": {
+                            "progress": 2,
+                            "stage": 2,
+                            "hunting": 2,
+                            "ritualNext": "sex",
+                            "timer": {
+                                "lastSeen": 36000
+                            },
+                            "request": {},
+                            "requestLast": {},
+                            "requestCount": 0,
+                            "requestDone": false
+                        },
+                        "gwylanSeen": [
+                            "met",
+                            "ritual_beast",
+                            "ritual_sex",
+                            "yearning"
+                        ],
+                        "dateCount": {
+                            "GwylanBeast": 2,
+                            "GwylanSex": 2
+                        },
+                        "settings.tentaclesEnabled": true,
+                        "settings.hypnosisEnabled": true
                     }
                 },
                 "allowCommit": false,
@@ -6150,15 +6838,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:gwylan-yearning-start",
                 "title": "Gwylan Yearning Start",
-                "titleZhCN": "Gwylan Yearning Start",
+                "titleZhCN": "格温兰：满溢渴望夜店暗门迷雾",
                 "interactionForm": "named-npc",
                 "groupId": "npc:gwylan",
                 "groupTitle": "Gwylan",
                 "groupTitleZhCN": "Gwylan",
                 "tags": [
-                    "gwylan"
+                    "gwylan",
+                    "l2-town-li",
+                    "romance",
+                    "forest"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -6169,9 +6860,28 @@
                 },
                 "setup": {
                     "location": "forest_shop",
-                    "npcs": [
-                        "Gwylan"
-                    ]
+                    "npcs": {
+                        "Gwylan": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 75,
+                            "lust": 55,
+                            "dom": 60
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "monthDay": 15,
+                        "hour": 21,
+                        "minute": 0,
+                        "daystate": "night"
+                    },
+                    "flags": {
+                        "gwylanSeen": [
+                            "met",
+                            "yearning"
+                        ]
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Forest Shop Locked",
@@ -6811,15 +7521,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:kylar-abduction-intro",
                 "title": "Kylar Abduction Intro",
-                "titleZhCN": "Kylar Abduction Intro",
+                "titleZhCN": "凯拉尔：极高妒意掳回绑椅监禁开端",
                 "interactionForm": "named-npc",
                 "groupId": "npc:kylar",
                 "groupTitle": "Kylar",
                 "groupTitleZhCN": "Kylar",
                 "tags": [
-                    "kylar"
+                    "kylar",
+                    "l2-town-li",
+                    "jealousy",
+                    "captivity"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -6830,9 +7543,30 @@
                 },
                 "setup": {
                     "location": "kylarmanor",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 85,
+                            "rage": 85,
+                            "dom": 60
+                        }
+                    },
+                    "time": {
+                        "weekDay": 6,
+                        "hour": 22,
+                        "minute": 0,
+                        "daystate": "night"
+                    },
+                    "flags": {
+                        "kylar_state": "active",
+                        "kylar_manor_secret": 1,
+                        "kylarSeen": [
+                            "basement"
+                        ],
+                        "leftarm": "bound",
+                        "rightarm": "bound"
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Widgets Street",
@@ -6848,15 +7582,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:kylar-arcade",
                 "title": "Kylar Arcade",
-                "titleZhCN": "Kylar Arcade",
+                "titleZhCN": "凯拉尔：电玩城破纪录陪伴",
                 "interactionForm": "named-npc",
                 "groupId": "npc:kylar",
                 "groupTitle": "Kylar",
                 "groupTitleZhCN": "Kylar",
                 "tags": [
-                    "kylar"
+                    "kylar",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -6867,9 +7603,25 @@
                 },
                 "setup": {
                     "location": "arcade",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 70,
+                            "rage": 20
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "kylar_state": "active",
+                        "daily.kylar": {}
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Arcade",
@@ -6885,15 +7637,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:kylar-basement",
                 "title": "Kylar Basement",
-                "titleZhCN": "Kylar Basement",
+                "titleZhCN": "凯拉尔：学校地下室嫉妒监禁对峙",
                 "interactionForm": "named-npc",
                 "groupId": "npc:kylar",
                 "groupTitle": "Kylar",
                 "groupTitleZhCN": "Kylar",
                 "tags": [
-                    "kylar"
+                    "kylar",
+                    "l2-town-li",
+                    "jealousy",
+                    "captivity"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -6904,9 +7659,27 @@
                 },
                 "setup": {
                     "location": "school",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 75,
+                            "rage": 85,
+                            "dom": 40
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "kylar_state": "active",
+                        "kylarSeen": [],
+                        "leftarm": "bound",
+                        "rightarm": "bound"
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "School Passout",
@@ -6922,15 +7695,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:kylar-courtyard",
                 "title": "Kylar Courtyard",
-                "titleZhCN": "Kylar Courtyard",
+                "titleZhCN": "凯拉尔：校园后院树桩午休会面",
                 "interactionForm": "named-npc",
                 "groupId": "npc:kylar",
                 "groupTitle": "Kylar",
                 "groupTitleZhCN": "Kylar",
                 "tags": [
-                    "kylar"
+                    "kylar",
+                    "l2-town-li",
+                    "romance",
+                    "school"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -6941,9 +7717,30 @@
                 },
                 "setup": {
                     "location": "school",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 65,
+                            "rage": 20,
+                            "lust": 25
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 12,
+                        "minute": 15,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "kylar_state": "active",
+                        "schoolstate": "lunch",
+                        "kylar_camera": 0,
+                        "daily.kylar": {}
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "School Rear Courtyard",
@@ -6959,15 +7756,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:kylar-halloween",
                 "title": "Kylar Halloween",
-                "titleZhCN": "Kylar Halloween",
+                "titleZhCN": "凯拉尔 × 惠特尼：万圣节庄园逃脱联动",
                 "interactionForm": "named-npc",
                 "groupId": "npc:kylar",
                 "groupTitle": "Kylar",
                 "groupTitleZhCN": "Kylar",
                 "tags": [
-                    "kylar"
+                    "kylar",
+                    "l2-town-li",
+                    "crossover",
+                    "halloween"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -6976,7 +7776,38 @@
                     "passage": "Kylar Halloween"
                 },
                 "setup": {
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "year": 2022,
+                        "month": 10,
+                        "monthDay": 31,
+                        "hour": 20,
+                        "minute": 0,
+                        "daystate": "dusk"
+                    },
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 75,
+                            "rage": 30
+                        },
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "dom": 20
+                        }
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "kylar_state": "active",
+                        "halloween": 1,
+                        "whitneySeen": [],
+                        "dateCount": {
+                            "Total": 1,
+                            "Kylar": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Kylar Halloween",
@@ -7046,15 +7877,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:kylar-intro-intervene",
                 "title": "Kylar Intro Intervene",
-                "titleZhCN": "Kylar Intro Intervene",
+                "titleZhCN": "凯拉尔：校园走廊出手相助初遇",
                 "interactionForm": "named-npc",
                 "groupId": "npc:kylar",
                 "groupTitle": "Kylar",
                 "groupTitleZhCN": "Kylar",
                 "tags": [
-                    "kylar"
+                    "kylar",
+                    "l2-town-li",
+                    "school"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -7064,9 +7897,27 @@
                 },
                 "setup": {
                     "location": "school",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 10,
+                            "rage": 0
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 8,
+                        "minute": 30,
+                        "daystate": "dawn"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "kylar_state": "active",
+                        "bodysize": 1
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Kylar Intro Intervene",
@@ -7078,15 +7929,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:kylar-library",
                 "title": "Kylar Library",
-                "titleZhCN": "Kylar Library",
+                "titleZhCN": "凯拉尔：校园图书馆课桌画册互动",
                 "interactionForm": "named-npc",
                 "groupId": "npc:kylar",
                 "groupTitle": "Kylar",
                 "groupTitleZhCN": "Kylar",
                 "tags": [
-                    "kylar"
+                    "kylar",
+                    "l2-town-li",
+                    "romance",
+                    "school"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -7096,10 +7950,33 @@
                     "entryPassage": "Library Widgets"
                 },
                 "setup": {
-                    "location": "school",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "location": {
+                        "location": "school",
+                        "bus": "schoollibrary"
+                    },
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 65,
+                            "rage": 45
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 12,
+                        "minute": 20,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "kylar_state": "active",
+                        "schoolstate": "lunch",
+                        "kylar_camera": 0,
+                        "daily.kylar": {}
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Library Widgets",
@@ -7115,15 +7992,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:kylar-park",
                 "title": "Kylar Park",
-                "titleZhCN": "Kylar Park",
+                "titleZhCN": "凯拉尔：公园喷泉旁速写互动",
                 "interactionForm": "named-npc",
                 "groupId": "npc:kylar",
                 "groupTitle": "Kylar",
                 "groupTitleZhCN": "Kylar",
                 "tags": [
-                    "kylar"
+                    "kylar",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -7134,9 +8013,27 @@
                 },
                 "setup": {
                     "location": "park",
-                    "npcs": [
-                        "Kylar"
-                    ]
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 70,
+                            "rage": 20
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "kylar_state": "active",
+                        "kylar.fountain": 1,
+                        "kylar_camera": 0,
+                        "daily.kylar": {}
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Park",
@@ -7180,13 +8077,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:kylar-tease:kylarflirtcheek",
                 "title": "Kylar Tease: Kylar Flirt Cheek",
-                "titleZhCN": "Kylar：Kylar Flirt Cheek",
+                "titleZhCN": "凯拉尔：轻抚脸颊调情（池内点播）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:kylar",
                 "groupTitle": "Kylar",
                 "groupTitleZhCN": "Kylar",
-                "tags": [],
-                "playabilityTier": "L1",
+                "tags": [
+                    "l2-town-li",
+                    "romance",
+                    "pool-pin"
+                ],
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -7198,7 +8099,26 @@
                     "entryPassage": "School Courtyard"
                 },
                 "setup": {
-                    "location": "school"
+                    "location": "school",
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 12,
+                        "minute": 15,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 65,
+                            "rage": 10,
+                            "lust": 25
+                        }
+                    },
+                    "flags": {
+                        "kylar_state": "active",
+                        "kylar_action": "tease"
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -7824,13 +8744,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:kylarwatched:kylarwatchstaring",
                 "title": "kylarwatched: Kylar Watch Staring",
-                "titleZhCN": "Kylar：Kylar Watch Staring",
+                "titleZhCN": "凯拉尔：街头暗中凝视（池内点播）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:kylar",
                 "groupTitle": "Kylar",
                 "groupTitleZhCN": "Kylar",
-                "tags": [],
-                "playabilityTier": "L1",
+                "tags": [
+                    "l2-town-li",
+                    "jealousy",
+                    "pool-pin"
+                ],
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -7842,7 +8766,24 @@
                     "entryPassage": "Domus Street"
                 },
                 "setup": {
-                    "location": "town"
+                    "location": "town",
+                    "time": {
+                        "weekDay": 3,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Kylar": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 50,
+                            "rage": 40
+                        }
+                    },
+                    "flags": {
+                        "kylar_state": "active"
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -8646,17 +9587,148 @@
             },
             {
                 "schemaVersion": 2,
-                "eventId": "dol-0.5.13.8:passage:bailey-s-office",
-                "title": "Bailey's Office",
-                "titleZhCN": "Bailey's Office",
+                "eventId": "dol-0.5.13.8:crossover:canteen-robin-whitney",
+                "title": "Canteen Robin Whitney",
+                "titleZhCN": "罗宾 × 惠特尼：食堂霸凌挑衅联动",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "whitney",
+                    "school",
+                    "crossover",
+                    "l2-town-li"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
+                "gameVersion": "0.5.13.8",
+                "entryPassage": "Canteen",
+                "storyStart": "Canteen Robin Whitney",
+                "adapterKey": "CEStoryDirectEntry",
+                "allowCommit": true,
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Canteen Robin Whitney",
+                    "entryPassage": "Canteen"
+                },
+                "setup": {
+                    "location": "school",
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 12,
+                        "minute": 30,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 70,
+                            "trauma": 10
+                        },
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "dom": 15,
+                            "love": 10
+                        }
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "robinromance": 1,
+                        "robinmissing": 0,
+                        "schoolstate": "lunch",
+                        "robin.timer.hurt": 0
+                    }
+                },
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:crossover:robin-bailey-underground-escape",
+                "title": "Underground Escape: Forest Robin",
+                "titleZhCN": "罗宾 × 贝利：地下场所携带罗宾逃入森林",
+                "interactionForm": "named-npc",
+                "groupId": "npc:robin",
+                "groupTitle": "Robin",
+                "groupTitleZhCN": "Robin",
+                "tags": [
+                    "robin",
+                    "bailey",
+                    "underground",
+                    "crossover",
+                    "l2-town-li"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R3",
+                "gameVersion": "0.5.13.8",
+                "entryPassage": "Underground Robin Escape Stalk",
+                "storyStart": "Underground Robin Escape Stalk",
+                "adapterKey": "CEStoryDirectEntry",
+                "allowCommit": false,
+                "trigger": {
+                    "kind": "widget",
+                    "widget": "undergroundEscapeForestRobin",
+                    "args": [],
+                    "followPassage": "Underground Robin Escape Stalk"
+                },
+                "setup": {
+                    "location": "forest",
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 15,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 70,
+                            "trauma": 30,
+                            "trust": 50
+                        },
+                        "Bailey": {
+                            "init": 1
+                        }
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "robinromance": 1,
+                        "robinmissing": "docks",
+                        "robindebtevent": 1,
+                        "undergroundbrothel": {
+                            "robin": true,
+                            "robinTalk": 1
+                        },
+                        "robinSeen": [
+                            "ubDouble"
+                        ],
+                        "molestationstart": 1
+                    }
+                },
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:bailey-s-office",
+                "title": "Bailey's Office",
+                "titleZhCN": "罗宾 × 贝利 × 艾利克斯：孤儿院债务对峙",
+                "interactionForm": "named-npc",
+                "groupId": "npc:robin",
+                "groupTitle": "Robin",
+                "groupTitleZhCN": "Robin",
+                "tags": [
+                    "robin",
+                    "l2-town-li",
+                    "crossover",
+                    "bailey"
+                ],
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -8667,10 +9739,35 @@
                 },
                 "setup": {
                     "location": "home",
-                    "npcs": [
-                        "Alex",
-                        "Bailey"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 70,
+                            "trauma": 15
+                        },
+                        "Bailey": {
+                            "init": 1
+                        },
+                        "Alex": {
+                            "init": 1
+                        }
+                    },
+                    "time": {
+                        "weekDay": 1,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "robindebt": 5,
+                        "robindebtlimit": 5,
+                        "robindebtevent": 1,
+                        "robinpaid": 0,
+                        "robinmissing": 0,
+                        "money": 20000,
+                        "daily.robin": {}
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Orphanage",
@@ -8720,15 +9817,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:bed-robin-sex",
                 "title": "Bed Robin Sex",
-                "titleZhCN": "Bed Robin Sex",
+                "titleZhCN": "罗宾：卧室亲密依恋",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -8738,7 +9837,33 @@
                     "entryPassage": "Sleep"
                 },
                 "setup": {
-                    "location": "orphanage"
+                    "location": "home",
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 22,
+                        "minute": 0,
+                        "daystate": "night"
+                    },
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 90,
+                            "lust": 60,
+                            "trauma": 5
+                        },
+                        "Kylar": {
+                            "init": 1,
+                            "state": "inactive"
+                        }
+                    },
+                    "clothing": "sleep",
+                    "flags": {
+                        "sexstart": 1,
+                        "robinromance": 1,
+                        "robinmissing": 0,
+                        "kylar_camera": 0,
+                        "robin.timer.hurt": 0
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Sleep",
@@ -8754,15 +9879,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:canteen-lunch-robin",
                 "title": "Canteen Lunch Robin",
-                "titleZhCN": "Canteen Lunch Robin",
+                "titleZhCN": "罗宾：学校食堂午餐共坐",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "l2-town-li",
+                    "school"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -8773,11 +9900,30 @@
                 },
                 "setup": {
                     "location": "school",
-                    "npcs": [
-                        "Kylar",
-                        "Robin",
-                        "Sydney"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 70,
+                            "trauma": 10
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 12,
+                        "minute": 15,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "robinromance": 1,
+                        "robinmissing": 0,
+                        "schoolstate": "lunch",
+                        "robin.stayup": 0,
+                        "cool": 60,
+                        "pain": 0
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Canteen",
@@ -8830,15 +9976,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:robin-amusements",
                 "title": "Robin Amusements",
-                "titleZhCN": "Robin Amusements",
+                "titleZhCN": "罗宾：海星街游乐厅约会",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -8848,10 +9996,27 @@
                     "entryPassage": "Robin Walk"
                 },
                 "setup": {
-                    "location": "town",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "location": "home",
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 75,
+                            "trauma": 5
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "robinromance": 1,
+                        "robinmissing": 0,
+                        "money": 1500,
+                        "daily.robin": {}
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Robin Walk",
@@ -9006,15 +10171,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:robin-cd-socialise",
                 "title": "Robin CD Socialise",
-                "titleZhCN": "Robin CD Socialise",
+                "titleZhCN": "罗宾：女装日常与守护回应",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "l2-town-li",
+                    "crossdress"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -9025,9 +10192,27 @@
                 },
                 "setup": {
                     "location": "home",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 75,
+                            "trauma": 10,
+                            "crossdress": 5,
+                            "cdquest": 2,
+                            "dom": 40
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "robinromance": 1,
+                        "robinmissing": 0,
+                        "daily.robin": {}
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Orphanage",
@@ -9117,15 +10302,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:robin-hug-cuddle",
                 "title": "Robin Hug Cuddle",
-                "titleZhCN": "Robin Hug Cuddle",
+                "titleZhCN": "罗宾：房间依偎拥抱",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -9134,7 +10321,26 @@
                     "passage": "Robin Hug Cuddle"
                 },
                 "setup": {
-                    "location": "home"
+                    "location": "home",
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 16,
+                        "minute": 30,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 80,
+                            "trauma": 5,
+                            "dom": 30
+                        }
+                    },
+                    "flags": {
+                        "robinromance": 1,
+                        "robinmissing": 0,
+                        "daily.robin": {}
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Robin Hug Cuddle",
@@ -9149,15 +10355,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:robin-mist-intro",
                 "title": "Robin Mist Intro",
-                "titleZhCN": "Robin Mist Intro",
+                "titleZhCN": "罗宾：垃圾场迷雾营救",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "l2-town-li",
+                    "rescue"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -9167,9 +10375,23 @@
                 },
                 "setup": {
                     "location": "landfill",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 80,
+                            "trauma": 40
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "robinmissing": "landfill",
+                        "robinromance": 1
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Robin Mist Intro",
@@ -9250,15 +10472,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:robin-pillory-intro",
                 "title": "Robin Pillory Intro",
-                "titleZhCN": "Robin Pillory Intro",
+                "titleZhCN": "罗宾：欠款被带走与枷台追查",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "l2-town-li",
+                    "rescue",
+                    "crossover"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -9268,9 +10493,31 @@
                 },
                 "setup": {
                     "location": "home",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 75,
+                            "trauma": 45
+                        },
+                        "Bailey": {
+                            "init": 1
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 12,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "robinmissing": "pillory",
+                        "robindebtevent": 1,
+                        "robinPillory": {
+                            "active": true,
+                            "known": 0,
+                            "danger": 1
+                        }
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Robin Pillory Intro",
@@ -9421,15 +10668,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:robin-s-lemonade",
                 "title": "Robin's Lemonade",
-                "titleZhCN": "Robin's Lemonade",
+                "titleZhCN": "罗宾：海滩柠檬水摊位",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -9440,9 +10689,35 @@
                 },
                 "setup": {
                     "location": "beach",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 65,
+                            "trauma": 5
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "month": 7,
+                        "monthDay": 12,
+                        "hour": 13,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "robinromance": 1,
+                        "robinlemonadeintro": 1,
+                        "robinpaid": 1,
+                        "robinmissing": 0,
+                        "money": 500,
+                        "robin.stayup": 0,
+                        "robin.timer.hurt": 0,
+                        "robin.timer.customer": 0,
+                        "balloonStand.robin.status": "helped",
+                        "balloonStand.robin.talked": true,
+                        "daily.robin": {}
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Beach",
@@ -9458,15 +10733,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:robin-s-room-entrance",
                 "title": "Robin's Room Entrance",
-                "titleZhCN": "Robin's Room Entrance",
+                "titleZhCN": "罗宾：敲门进入房间",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -9477,9 +10754,31 @@
                 },
                 "setup": {
                     "location": "home",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 60,
+                            "trauma": 5,
+                            "dom": 30
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "robinromance": 1,
+                        "robinmissing": 0,
+                        "robindebt": 0,
+                        "robindebtlimit": 5,
+                        "robin.stayup": 0,
+                        "robin.timer.hurt": 0,
+                        "robin.timer.customer": 0,
+                        "daily.robin": {}
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Start2",
@@ -9564,15 +10863,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:robin-walk-cinema",
                 "title": "Robin Walk Cinema",
-                "titleZhCN": "Robin Walk Cinema",
+                "titleZhCN": "罗宾：电影院约会",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -9582,10 +10883,30 @@
                     "entryPassage": "Robin Walk"
                 },
                 "setup": {
-                    "location": "town",
-                    "npcs": [
-                        "Robin"
-                    ]
+                    "location": "home",
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 70,
+                            "trauma": 5
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 18,
+                        "minute": 0,
+                        "daystate": "dusk"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "robinromance": 1,
+                        "robinmissing": 0,
+                        "money": 3000,
+                        "balloonStand.robin.status": "helped",
+                        "balloonStand.robin.knows": false,
+                        "robin.timer.hurt": 0,
+                        "daily.robin": {}
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Robin Walk",
@@ -9638,15 +10959,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:robin-walk-school",
                 "title": "Robin Walk School",
-                "titleZhCN": "Robin Walk School",
+                "titleZhCN": "罗宾：清晨牵手同行上学",
                 "interactionForm": "named-npc",
                 "groupId": "npc:robin",
                 "groupTitle": "Robin",
                 "groupTitleZhCN": "Robin",
                 "tags": [
-                    "robin"
+                    "robin",
+                    "l2-town-li",
+                    "romance",
+                    "school"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -9657,10 +10981,28 @@
                 },
                 "setup": {
                     "location": "town",
-                    "npcs": [
-                        "Avery",
-                        "Robin"
-                    ]
+                    "npcs": {
+                        "Robin": {
+                            "init": 1,
+                            "love": 70,
+                            "trauma": 10
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 8,
+                        "minute": 15,
+                        "daystate": "dawn"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "tutorial": 1,
+                        "robinromance": 1,
+                        "robinmissing": 0,
+                        "robin.stayup": 0
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "SV Tutorial",
@@ -10115,17 +11457,78 @@
             },
             {
                 "schemaVersion": 2,
-                "eventId": "dol-0.5.13.8:passage:canteen-lunch-sydney",
-                "title": "Canteen Lunch Sydney",
-                "titleZhCN": "Canteen Lunch Sydney",
+                "eventId": "dol-0.5.13.8:crossover:sydney-adultshop-backroom",
+                "title": "Sydney Backroom Invitation Enter",
+                "titleZhCN": "悉尼 × 西里斯：成人用品店后仓独处邀约",
                 "interactionForm": "named-npc",
                 "groupId": "npc:sydney",
                 "groupTitle": "Sydney",
                 "groupTitleZhCN": "Sydney",
                 "tags": [
-                    "sydney"
+                    "sydney",
+                    "sirris",
+                    "adult-shop",
+                    "crossover",
+                    "l2-town-li"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
+                "gameVersion": "0.5.13.8",
+                "entryPassage": "Adult Shop",
+                "storyStart": "Sydney Backroom Invitation Enter",
+                "adapterKey": "CEStoryDirectEntry",
+                "allowCommit": true,
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Sydney Backroom Invitation Enter",
+                    "entryPassage": "Adult Shop"
+                },
+                "setup": {
+                    "location": "adult_shop",
+                    "time": {
+                        "weekDay": 6,
+                        "hour": 17,
+                        "minute": 30,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 70,
+                            "lust": 35,
+                            "purity": 45,
+                            "corruption": 45
+                        },
+                        "Sirris": {
+                            "init": 1
+                        }
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "adultshopunlocked": 1,
+                        "adultshopstate": "sydney",
+                        "sydneyromance": 1,
+                        "daily.sydney": {}
+                    }
+                },
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:passage:canteen-lunch-sydney",
+                "title": "Canteen Lunch Sydney",
+                "titleZhCN": "悉尼：校园食堂共进午餐",
+                "interactionForm": "named-npc",
+                "groupId": "npc:sydney",
+                "groupTitle": "Sydney",
+                "groupTitleZhCN": "Sydney",
+                "tags": [
+                    "sydney",
+                    "l2-town-li",
+                    "school"
+                ],
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -10136,11 +11539,25 @@
                 },
                 "setup": {
                     "location": "school",
-                    "npcs": [
-                        "Kylar",
-                        "Sirris",
-                        "Sydney"
-                    ]
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 60,
+                            "purity": 85,
+                            "corruption": 5
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 12,
+                        "minute": 25,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "phase2": 1,
+                        "daily.sydney": {}
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Canteen",
@@ -10190,15 +11607,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:sydney-gifts",
                 "title": "Sydney Gifts",
-                "titleZhCN": "Sydney Gifts",
+                "titleZhCN": "悉尼：赠送苹果酥美食礼物",
                 "interactionForm": "named-npc",
                 "groupId": "npc:sydney",
                 "groupTitle": "Sydney",
                 "groupTitleZhCN": "Sydney",
                 "tags": [
-                    "sydney"
+                    "sydney",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -10208,11 +11627,26 @@
                     "entryPassage": "Sydney Gifts List"
                 },
                 "setup": {
-                    "location": "temple",
-                    "npcs": [
-                        "Kylar",
-                        "Sydney"
-                    ]
+                    "location": "school",
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 60,
+                            "purity": 85,
+                            "corruption": 5
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 12,
+                        "minute": 20,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "sydneyromance": 1,
+                        "gift": "apple_crumble",
+                        "phase": 1
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Sydney Gifts List",
@@ -10228,15 +11662,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:sydney-leighton-intervene",
                 "title": "Sydney Leighton Intervene",
-                "titleZhCN": "Sydney Leighton Intervene",
+                "titleZhCN": "悉尼 × 礼顿 × 西里斯：图书馆失窃对峙",
                 "interactionForm": "named-npc",
                 "groupId": "npc:sydney",
                 "groupTitle": "Sydney",
                 "groupTitleZhCN": "Sydney",
                 "tags": [
-                    "sydney"
+                    "sydney",
+                    "l2-town-li",
+                    "crossover",
+                    "school"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -10246,11 +11683,34 @@
                     "entryPassage": "School Library"
                 },
                 "setup": {
-                    "location": "temple",
-                    "npcs": [
-                        "Sirris",
-                        "Sydney"
-                    ]
+                    "location": {
+                        "location": "school",
+                        "bus": "schoollibrary"
+                    },
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 65,
+                            "purity": 80,
+                            "corruption": 10
+                        },
+                        "Leighton": {
+                            "init": 1
+                        },
+                        "Sirris": {
+                            "init": 1
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "sydneyLeightonPlayerGuilty": 0
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "School Library",
@@ -10266,15 +11726,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:sydney-library-intro",
                 "title": "Sydney Library Intro",
-                "titleZhCN": "Sydney Library Intro",
+                "titleZhCN": "悉尼：学校图书馆初遇借书柜台",
                 "interactionForm": "named-npc",
                 "groupId": "npc:sydney",
                 "groupTitle": "Sydney",
                 "groupTitleZhCN": "Sydney",
                 "tags": [
-                    "sydney"
+                    "sydney",
+                    "l2-town-li",
+                    "school"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -10284,11 +11746,35 @@
                     "entryPassage": "School Library"
                 },
                 "setup": {
-                    "location": "school",
-                    "npcs": [
-                        "Leighton",
-                        "Sydney"
-                    ]
+                    "location": {
+                        "location": "school",
+                        "bus": "schoollibrary"
+                    },
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 20,
+                            "purity": 90,
+                            "corruption": 0
+                        },
+                        "Leighton": {
+                            "init": 1
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 8,
+                        "minute": 30,
+                        "daystate": "dawn"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "sydneySeen": [],
+                        "temple_rank": "initiate",
+                        "daily.sydney": {}
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "School Library",
@@ -10338,15 +11824,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:sydney-romance",
                 "title": "Sydney Romance",
-                "titleZhCN": "Sydney Romance",
+                "titleZhCN": "悉尼：纯洁与堕落分歧告白触发",
                 "interactionForm": "named-npc",
                 "groupId": "npc:sydney",
                 "groupTitle": "Sydney",
                 "groupTitleZhCN": "Sydney",
                 "tags": [
-                    "sydney"
+                    "sydney",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -10356,10 +11844,32 @@
                     "entryPassage": "Widgets Sydney"
                 },
                 "setup": {
-                    "location": "temple",
-                    "npcs": [
-                        "Sydney"
-                    ]
+                    "location": "school",
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 100,
+                            "lust": 20,
+                            "purity": 90,
+                            "corruption": 0
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 12,
+                        "minute": 30,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "sydneySeen": [
+                            "mass",
+                            "library"
+                        ],
+                        "sydneyromance": 0
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Widgets Sydney",
@@ -10375,16 +11885,19 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:sydney-temple-corrupt",
                 "title": "Sydney Temple Corrupt",
-                "titleZhCN": "Sydney Temple Corrupt",
+                "titleZhCN": "悉尼：神殿堕落路线夜潜破誓",
                 "interactionForm": "named-npc",
                 "groupId": "npc:sydney",
                 "groupTitle": "Sydney",
                 "groupTitleZhCN": "Sydney",
                 "tags": [
                     "sydney",
-                    "贞操带"
+                    "贞操带",
+                    "l2-town-li",
+                    "romance",
+                    "temple"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -10395,12 +11908,33 @@
                 },
                 "setup": {
                     "location": "temple",
-                    "npcs": [
-                        "Jordan",
-                        "Sydney"
-                    ],
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 100,
+                            "lust": 60,
+                            "purity": 10,
+                            "corruption": 90
+                        }
+                    },
                     "chastity": {
                         "required": false
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 21,
+                        "minute": 30,
+                        "daystate": "night"
+                    },
+                    "flags": {
+                        "sydneyromance": 1,
+                        "temple_rank": "initiate",
+                        "sydneyChastityRemoveCorrupt": 1,
+                        "sydneySeen": [
+                            "mass",
+                            "library",
+                            "initiate"
+                        ]
                     }
                 },
                 "allowCommit": false,
@@ -10454,16 +11988,19 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:sydney-temple-pure",
                 "title": "Sydney Temple Pure",
-                "titleZhCN": "Sydney Temple Pure",
+                "titleZhCN": "悉尼：神殿纯洁路线订婚与守誓评估",
                 "interactionForm": "named-npc",
                 "groupId": "npc:sydney",
                 "groupTitle": "Sydney",
                 "groupTitleZhCN": "Sydney",
                 "tags": [
                     "sydney",
-                    "贞操带"
+                    "贞操带",
+                    "l2-town-li",
+                    "romance",
+                    "temple"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -10474,12 +12011,38 @@
                 },
                 "setup": {
                     "location": "temple",
-                    "npcs": [
-                        "Jordan",
-                        "Sydney"
-                    ],
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 120,
+                            "purity": 100,
+                            "corruption": 0
+                        },
+                        "Jordan": {
+                            "init": 1
+                        }
+                    },
                     "chastity": {
                         "required": false
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 12,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "sydneyromance": 1,
+                        "temple_rank": "initiate",
+                        "grace": 100,
+                        "sydneyFirstSeen": "mass",
+                        "sydneySeen": [
+                            "mass",
+                            "library",
+                            "initiate",
+                            "parent"
+                        ]
                     }
                 },
                 "allowCommit": true,
@@ -10496,16 +12059,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:sydney-temple-test",
                 "title": "Sydney Temple Test",
-                "titleZhCN": "Sydney Temple Test",
+                "titleZhCN": "悉尼：神殿联合纯洁度检查",
                 "interactionForm": "named-npc",
                 "groupId": "npc:sydney",
                 "groupTitle": "Sydney",
                 "groupTitleZhCN": "Sydney",
                 "tags": [
                     "sydney",
-                    "贞操带"
+                    "贞操带",
+                    "l2-town-li",
+                    "temple"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -10516,11 +12081,29 @@
                 },
                 "setup": {
                     "location": "temple",
-                    "npcs": [
-                        "Sydney"
-                    ],
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 90,
+                            "purity": 85,
+                            "corruption": 5
+                        },
+                        "Jordan": {
+                            "init": 1
+                        }
+                    },
                     "chastity": {
                         "required": false
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 12,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "sydneyromance": 1,
+                        "temple_rank": "initiate"
                     }
                 },
                 "allowCommit": true,
@@ -10537,15 +12120,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:sydney-walk",
                 "title": "Sydney Walk",
-                "titleZhCN": "Sydney Walk",
+                "titleZhCN": "悉尼：放学结伴散步（修配眼镜）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:sydney",
                 "groupTitle": "Sydney",
                 "groupTitleZhCN": "Sydney",
                 "tags": [
-                    "sydney"
+                    "sydney",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -10555,12 +12140,27 @@
                     "entryPassage": "Widgets Sydney"
                 },
                 "setup": {
-                    "location": "town",
-                    "npcs": [
-                        "Leighton",
-                        "Sirris",
-                        "Sydney"
-                    ]
+                    "location": "school",
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 70,
+                            "purity": 85,
+                            "corruption": 5
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 15,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "sydneyromance": 1,
+                        "sydney.glasses": "broken",
+                        "schoolstate": "afternoon"
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Widgets Sydney",
@@ -10576,15 +12176,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:sydney-walk-beach",
                 "title": "Sydney Walk Beach",
-                "titleZhCN": "Sydney Walk Beach",
+                "titleZhCN": "悉尼：午后海滩散步约会",
                 "interactionForm": "named-npc",
                 "groupId": "npc:sydney",
                 "groupTitle": "Sydney",
                 "groupTitleZhCN": "Sydney",
                 "tags": [
-                    "sydney"
+                    "sydney",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -10594,12 +12196,26 @@
                     "entryPassage": "Sydney Walk"
                 },
                 "setup": {
-                    "location": "town",
-                    "npcs": [
-                        "Jordan",
-                        "Sirris",
-                        "Sydney"
-                    ]
+                    "location": "school",
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 75,
+                            "purity": 85,
+                            "corruption": 5
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 15,
+                        "minute": 30,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "sydneyromance": 1,
+                        "schoolstate": "afternoon"
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Sydney Walk",
@@ -10653,16 +12269,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:temple-sydney",
                 "title": "Temple Sydney",
-                "titleZhCN": "Temple Sydney",
+                "titleZhCN": "悉尼：神殿日常共处祷告",
                 "interactionForm": "named-npc",
                 "groupId": "npc:sydney",
                 "groupTitle": "Sydney",
                 "groupTitleZhCN": "Sydney",
                 "tags": [
                     "sydney",
-                    "贞操带"
+                    "贞操带",
+                    "l2-town-li",
+                    "temple"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -10673,12 +12291,25 @@
                 },
                 "setup": {
                     "location": "temple",
-                    "npcs": [
-                        "Jordan",
-                        "Sydney"
-                    ],
+                    "npcs": {
+                        "Sydney": {
+                            "init": 1,
+                            "love": 80,
+                            "purity": 85,
+                            "corruption": 5
+                        }
+                    },
                     "chastity": {
                         "required": false
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "sydneyromance": 1
                     }
                 },
                 "allowCommit": true,
@@ -11069,6 +12700,127 @@
             },
             {
                 "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:crossover:alex-whitney-cafe",
+                "title": "Street Alex Cafe",
+                "titleZhCN": "艾利克斯 × 惠特尼：商业街咖啡馆偶遇联动",
+                "interactionForm": "named-npc",
+                "groupId": "npc:whitney",
+                "groupTitle": "Whitney",
+                "groupTitleZhCN": "Whitney",
+                "tags": [
+                    "alex",
+                    "whitney",
+                    "cafe",
+                    "crossover",
+                    "l2-town-li"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
+                "gameVersion": "0.5.13.8",
+                "entryPassage": "Barb Street",
+                "storyStart": "Street Alex Cafe",
+                "adapterKey": "CEStoryDirectEntry",
+                "allowCommit": true,
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Street Alex Cafe",
+                    "entryPassage": "Barb Street"
+                },
+                "setup": {
+                    "location": "town",
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Alex": {
+                            "init": 1,
+                            "love": 40,
+                            "dom": 30
+                        },
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 25,
+                            "dom": 15
+                        }
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "farm_stage": 7,
+                        "whitneySeen": [],
+                        "whitneyromance": 1,
+                        "phase": 1
+                    }
+                },
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:crossover:whitney-sydney-dildo-thief",
+                "title": "Whitney Dildo Thief",
+                "titleZhCN": "惠特尼 × 悉尼：成人用品店偷窃追逐联动",
+                "interactionForm": "named-npc",
+                "groupId": "npc:whitney",
+                "groupTitle": "Whitney",
+                "groupTitleZhCN": "Whitney",
+                "tags": [
+                    "whitney",
+                    "sydney",
+                    "adult-shop",
+                    "crossover",
+                    "l2-town-li"
+                ],
+                "playabilityTier": "L2",
+                "defaultMode": "sandbox",
+                "riskLevel": "R2",
+                "gameVersion": "0.5.13.8",
+                "entryPassage": "Adult Shop",
+                "storyStart": "Whitney Dildo Thief",
+                "adapterKey": "CEStoryDirectEntry",
+                "allowCommit": true,
+                "trigger": {
+                    "kind": "passage",
+                    "passage": "Whitney Dildo Thief",
+                    "entryPassage": "Adult Shop"
+                },
+                "setup": {
+                    "location": "adult_shop",
+                    "time": {
+                        "weekDay": 6,
+                        "hour": 17,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 15,
+                            "dom": 12
+                        },
+                        "Sydney": {
+                            "init": 1,
+                            "love": 30,
+                            "corruption": 25,
+                            "purity": 75
+                        }
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "adultshopunlocked": 1,
+                        "adultshophelped": 0,
+                        "adultshopstate": "sydney",
+                        "speech_attitude": "bratty"
+                    }
+                },
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:fishing-whitney-pier-bet",
                 "title": "Fishing Whitney Pier Bet",
                 "titleZhCN": "Whitney 码头钓鱼打赌",
@@ -11111,15 +12863,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:school-leave-whitney",
                 "title": "School Leave Whitney",
-                "titleZhCN": "School Leave Whitney",
+                "titleZhCN": "惠特尼：放学后校门拦截与发落",
                 "interactionForm": "named-npc",
                 "groupId": "npc:whitney",
                 "groupTitle": "Whitney",
                 "groupTitleZhCN": "Whitney",
                 "tags": [
-                    "whitney"
+                    "whitney",
+                    "l2-town-li",
+                    "school",
+                    "bully"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -11130,9 +12885,30 @@
                 },
                 "setup": {
                     "location": "school",
-                    "npcs": [
-                        "Whitney"
-                    ]
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 25,
+                            "lust": 20,
+                            "dom": 15
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 15,
+                        "minute": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "halloween": 0,
+                        "bullytimer": 100,
+                        "whitneyromance": 1,
+                        "daily.whitney": {}
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "School Front Courtyard",
@@ -11148,15 +12924,18 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:street-bully-orphanage-wait",
                 "title": "Street Bully Orphanage Wait",
-                "titleZhCN": "Street Bully Orphanage Wait",
+                "titleZhCN": "惠特尼 × 贝利：孤儿院门外等待与交易联动",
                 "interactionForm": "named-npc",
                 "groupId": "npc:whitney",
                 "groupTitle": "Whitney",
                 "groupTitleZhCN": "Whitney",
                 "tags": [
-                    "whitney"
+                    "whitney",
+                    "l2-town-li",
+                    "crossover",
+                    "bailey"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -11165,10 +12944,27 @@
                     "passage": "Street Bully Orphanage Wait"
                 },
                 "setup": {
-                    "location": "school",
-                    "npcs": [
-                        "Whitney"
-                    ]
+                    "location": "home",
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 25,
+                            "dom": 20
+                        },
+                        "Bailey": {
+                            "init": 1
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 16,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "whitney_bailey_met": 1
+                    }
                 },
                 "allowCommit": true,
                 "storyStart": "Street Bully Orphanage Wait",
@@ -11180,15 +12976,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:whitney-abduction",
                 "title": "Whitney Abduction",
-                "titleZhCN": "Whitney Abduction",
+                "titleZhCN": "惠特尼：街头绑架交易与地牢危机",
                 "interactionForm": "named-npc",
                 "groupId": "npc:whitney",
                 "groupTitle": "Whitney",
                 "groupTitleZhCN": "Whitney",
                 "tags": [
-                    "whitney"
+                    "whitney",
+                    "l2-town-li",
+                    "captivity"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -11199,9 +12997,25 @@
                 },
                 "setup": {
                     "location": "town",
-                    "npcs": [
-                        "Whitney"
-                    ]
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 5,
+                            "rage": 60,
+                            "dom": 30
+                        }
+                    },
+                    "time": {
+                        "weekDay": 3,
+                        "hour": 18,
+                        "minute": 0,
+                        "daystate": "dusk"
+                    },
+                    "flags": {
+                        "leftarm": "bound",
+                        "rightarm": "bound"
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Passout street",
@@ -11217,15 +13031,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:whitney-gifts",
                 "title": "Whitney Gifts",
-                "titleZhCN": "Whitney Gifts",
+                "titleZhCN": "惠特尼：赠送手作美食礼物",
                 "interactionForm": "named-npc",
                 "groupId": "npc:whitney",
                 "groupTitle": "Whitney",
                 "groupTitleZhCN": "Whitney",
                 "tags": [
-                    "whitney"
+                    "whitney",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R2",
                 "gameVersion": "0.5.13.8",
@@ -11235,10 +13051,26 @@
                     "entryPassage": "Whitney Gifts List"
                 },
                 "setup": {
-                    "location": "school",
-                    "npcs": [
-                        "Whitney"
-                    ]
+                    "location": "park",
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 30,
+                            "dom": 15
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "flags": {
+                        "whitneyromance": 1,
+                        "gift": "pizza",
+                        "phase": 1
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Whitney Gifts List",
@@ -11492,15 +13324,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:whitney-home-knock",
                 "title": "Whitney Home Knock",
-                "titleZhCN": "Whitney Home Knock",
+                "titleZhCN": "惠特尼：周末造访公寓敲门",
                 "interactionForm": "named-npc",
                 "groupId": "npc:whitney",
                 "groupTitle": "Whitney",
                 "groupTitleZhCN": "Whitney",
                 "tags": [
-                    "whitney"
+                    "whitney",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -11510,10 +13344,33 @@
                     "entryPassage": "Barb Street"
                 },
                 "setup": {
-                    "location": "flats",
-                    "npcs": [
-                        "Whitney"
-                    ]
+                    "location": {
+                        "location": "flats",
+                        "weather": "clear"
+                    },
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 35,
+                            "lust": 25,
+                            "dom": 15
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "month": 9,
+                        "monthDay": 17,
+                        "hour": 12,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "whitneyromance": 1,
+                        "whitney_home_stage": 1,
+                        "daily.whitney": {}
+                    }
                 },
                 "allowCommit": true,
                 "entryPassage": "Barb Street",
@@ -11529,16 +13386,19 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:whitney-maths-exam",
                 "title": "Whitney Maths Exam",
-                "titleZhCN": "Whitney Maths Exam",
+                "titleZhCN": "惠特尼 × 里弗：数学考试课桌下骚扰联动",
                 "interactionForm": "named-npc",
                 "groupId": "npc:whitney",
                 "groupTitle": "Whitney",
                 "groupTitleZhCN": "Whitney",
                 "tags": [
                     "whitney",
-                    "贞操带"
+                    "贞操带",
+                    "l2-town-li",
+                    "crossover",
+                    "school"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -11548,12 +13408,33 @@
                 },
                 "setup": {
                     "location": "school",
-                    "npcs": [
-                        "River",
-                        "Whitney"
-                    ],
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 20,
+                            "lust": 30,
+                            "dom": 15
+                        },
+                        "River": {
+                            "init": 1
+                        }
+                    },
                     "chastity": {
                         "required": false
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 11,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "physiqueSuccess": 1,
+                        "exam_chance": 50
                     }
                 },
                 "allowCommit": true,
@@ -11566,15 +13447,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:whitney-park",
                 "title": "Whitney Park",
-                "titleZhCN": "Whitney Park",
+                "titleZhCN": "惠特尼：公园伞下告白与抽烟试探",
                 "interactionForm": "named-npc",
                 "groupId": "npc:whitney",
                 "groupTitle": "Whitney",
                 "groupTitleZhCN": "Whitney",
                 "tags": [
-                    "whitney"
+                    "whitney",
+                    "l2-town-li",
+                    "romance"
                 ],
-                "playabilityTier": "L1",
+                "playabilityTier": "L2",
                 "defaultMode": "sandbox",
                 "riskLevel": "R3",
                 "gameVersion": "0.5.13.8",
@@ -11584,10 +13467,33 @@
                     "entryPassage": "Park"
                 },
                 "setup": {
-                    "location": "park",
-                    "npcs": [
-                        "Whitney"
-                    ]
+                    "location": {
+                        "location": "park",
+                        "weather": "clear"
+                    },
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 25,
+                            "lust": 30,
+                            "dom": 15
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "month": 9,
+                        "monthDay": 17,
+                        "hour": 14,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "whitneyromance": 1,
+                        "whitney_home_timer": 21,
+                        "daily.whitney": {}
+                    }
                 },
                 "allowCommit": false,
                 "entryPassage": "Park",
@@ -11689,13 +13595,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:school-leave-whitney:whitney-gate-kiss",
                 "title": "School Leave Whitney: Whitney Gate Kiss",
-                "titleZhCN": "Whitney：Whitney Gate Kiss",
+                "titleZhCN": "惠特尼：校门墙角强吻（池内点播）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:whitney",
                 "groupTitle": "Whitney",
                 "groupTitleZhCN": "Whitney",
-                "tags": [],
-                "playabilityTier": "L1",
+                "tags": [
+                    "l2-town-li",
+                    "romance",
+                    "pool-pin"
+                ],
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -11707,9 +13617,30 @@
                 },
                 "setup": {
                     "location": "school",
-                    "npcs": [
-                        "Whitney"
-                    ]
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 25,
+                            "lust": 25,
+                            "dom": 15
+                        }
+                    },
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 15,
+                        "minute": 10,
+                        "daystate": "day"
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "halloween": 0,
+                        "bullytimer": 100,
+                        "whitneyromance": 1,
+                        "daily.whitney": {}
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -11803,13 +13734,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:school-leave-whitney:whitney-gate-shopping-romance",
                 "title": "School Leave Whitney: Whitney Gate Shopping Romance",
-                "titleZhCN": "Whitney：Whitney Gate Shopping Romance",
+                "titleZhCN": "惠特尼：恋人逛街拖行（池内点播）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:whitney",
                 "groupTitle": "Whitney",
                 "groupTitleZhCN": "Whitney",
-                "tags": [],
-                "playabilityTier": "L1",
+                "tags": [
+                    "l2-town-li",
+                    "romance",
+                    "pool-pin"
+                ],
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -11820,7 +13755,31 @@
                     "poolEventId": "whitney_gate_shopping_romance"
                 },
                 "setup": {
-                    "location": "school"
+                    "location": "school",
+                    "time": {
+                        "weekDay": 2,
+                        "month": 9,
+                        "monthDay": 12,
+                        "hour": 15,
+                        "minute": 10,
+                        "daystate": "day"
+                    },
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 30,
+                            "lust": 25,
+                            "dom": 20
+                        }
+                    },
+                    "clothing": "school",
+                    "flags": {
+                        "halloween": 0,
+                        "bullytimer": 100,
+                        "whitneyromance": 1,
+                        "daily.whitney": {}
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
@@ -12076,13 +14035,17 @@
                 "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:pool:whitney-home-events:whitney-flat-search",
                 "title": "whitney_home_events: Whitney Flat Search",
-                "titleZhCN": "Whitney：Whitney Flat Search",
+                "titleZhCN": "惠特尼：翻找房间秘密玩偶（池内点播）",
                 "interactionForm": "named-npc",
                 "groupId": "npc:whitney",
                 "groupTitle": "Whitney",
                 "groupTitleZhCN": "Whitney",
-                "tags": [],
-                "playabilityTier": "L1",
+                "tags": [
+                    "l2-town-li",
+                    "romance",
+                    "pool-pin"
+                ],
+                "playabilityTier": "L2",
                 "defaultMode": "live",
                 "riskLevel": "R1",
                 "gameVersion": "0.5.13.8",
@@ -12093,10 +14056,32 @@
                     "poolEventId": "whitney_flat_search"
                 },
                 "setup": {
-                    "location": "school",
-                    "npcs": [
-                        "Whitney"
-                    ]
+                    "location": "flats",
+                    "npcs": {
+                        "Whitney": {
+                            "init": 1,
+                            "state": "active",
+                            "love": 35,
+                            "lust": 25,
+                            "dom": 15
+                        }
+                    },
+                    "time": {
+                        "weekDay": 7,
+                        "month": 9,
+                        "monthDay": 17,
+                        "hour": 13,
+                        "minute": 0,
+                        "daystate": "day"
+                    },
+                    "clothing": "casual",
+                    "flags": {
+                        "whitneyromance": 1,
+                        "whitney_home_stage": 1,
+                        "loft_whitney": 6,
+                        "whitney_toys_search": [],
+                        "daily.whitney": {}
+                    }
                 },
                 "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
