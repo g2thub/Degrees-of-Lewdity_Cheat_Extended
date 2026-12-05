@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.22.8] - 2026-12-05
+
+## Fixed
+- 加固 **随身换装 / 随身衣柜 (`CEPortableWardrobe`)** 在战斗与多弹窗切换场景下的全链路稳定性（Commit `66cf16c`）：
+  - **首屏单件分类与列表渲染**：`game/CEoverlayReplace.twee` 改为直接向 `#customOverlayContent` 渲染 `<<CE_portableWardrobe>>`，在渲染周期内设置 `Dynamic.Stage.SugarCubeRender` 并立即调用 `Dynamic.processTasks()`（非 Dynamic 环境保留补齐兜底），修复战斗或日常打开随身衣柜时 `#wardrobeLinks` / `#wardrobeList` 首屏空白及 `Unable to locate element {#wardrobeLinks}/{#wardrobeList}`、`Unable to find Dynamic id` 告警，并在 `restoreContext()` 中清理 `Dynamic.liveIds` 引用。
+  - **消除 `CE_LastTab` 粘滞弹窗**：`scripts/CE_sideBarIcon.js` 为 `portableWardrobe` 标签新增 `rememberTab: false` 并在 `CE_TabManager.restore()` 跳过与清理旧存档残留值，避免按 `ESC` 取消后下次打开作弊菜单再次自动弹出确认框。
+  - **跨弹窗切换与 `:passagestart` 孤立弹窗防护**：`scripts/CE_portableWardrobe.js` 引入 `#customOverlay` `MutationObserver` 与同步状态自愈逻辑，切入 `characteristics` / `outfitEditor` 等弹窗后立即还原 `$wardrobe_location` 并解除 `active` 接管；区分底部「關閉衣櫃」返回 `CEcheatMenu` 与标题栏右上角 `✖` / `window.closeOverlay()` 直接关闭弹窗；修复 `:passagestart` 在缺失 `T.buttons.reset()` 时调用原版 `closeOverlay()` 抛 `TypeError` 的问题。
+  - **战斗受限判定、`$safePassage` 校验、标题栏按钮与束缚提示**：当 `V.combat` 为真或位于 `setup.majorAreas` 外时均触发确认弹窗（包含战斗结束红色警告）；校验 `Story.has($safePassage)` 并在无效时安全回退 `Bedroom` 且清理命名空间 `:passageend` 监听；增加 `promptToken` 与 `isVisible()` 恢复以防止并发/异常关闭后 `prompting` 锁死；在标题栏添加 `.CE-portable-wardrobe-close-btn`（`✖`），并在 `leftarm`/`rightarm`/`feetuse === "bound"` 时显示 `.CE-portable-wardrobe-notice` 非阻断提示（受诅咒装备仍受原版规则保护）。
+
+## Testing
+- 新增 [tests/portable_wardrobe.test.js](tests/portable_wardrobe.test.js)（9/9）覆盖上述渲染、生命周期、边界回退与 Tab 状态行为。
+- `node --test tests/*.test.js`（393/393）
+- `/usr/bin/python3 -m unittest discover -s tools -p 'test_*.py'`（128/128）
+- `node tools/pre-e2e-checks.js`、`node tools/test_capture_runtime_story_fingerprint.js`、`python3 tools/build_story_catalog.py --check`、`python3 tools/release_regression.py --json`、`python3 tools/test_build_release.py`、`python3 tools/story_state_fixtures.py check`
+- GitHub Actions `Cloud Browser E2E` 实机 Playwright Chromium（DoL `0.5.13.8` + ModLoader `2.101.1` + MapleBirch `v5.6.3`）验证：[Run #47501524588](https://github.com/g2thub/Degrees-of-Lewdity_Cheat_Extended/actions/runs/47501524588)（`e2e_browser_smoke.mjs` PASS；战斗随身换装 12 场景专项测试 12/12 PASS、WARN=0、FAIL=0、locateWarns=0、dynamicWarns=0、`pageErrors=0`）
+
+## Rollback
+- 回退到 `v1.22.7` 可恢复上一稳定版本。
+
 ## [1.22.7] - 2026-12-05
 
 ## Added

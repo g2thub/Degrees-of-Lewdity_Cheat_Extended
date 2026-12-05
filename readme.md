@@ -4,7 +4,7 @@
 
 面向《Degrees of Lewdity》的开源综合辅助扩展 Mod，基于上游 [chris81605/Degrees-of-Lewdity_Cheat_Extended][upstream] 持续维护与扩展。
 
-- **当前版本**：`v1.22.7`（[GitHub Releases](https://github.com/g2thub/Degrees-of-Lewdity_Cheat_Extended/releases) · [更新日志](CHANGELOG.md)）
+- **当前版本**：`v1.22.8`（[GitHub Releases](https://github.com/g2thub/Degrees-of-Lewdity_Cheat_Extended/releases) · [更新日志](CHANGELOG.md)）
 - **验证基线**：Degrees of Lewdity `0.5.13.8` · MapleBirchFramework `>=5.6.3` · ModLoader `>=2.17.0`
 - **开源协议**：[CC BY-NC-SA 4.0](LICENSE.txt)
 
@@ -96,7 +96,7 @@
 
 | 功能 | 说明 |
 | --- | --- |
-| 随身换装 | 随时弹窗打开衣柜换装；处于战斗或非安全受限地点时弹出确认，支持传送回安全屋换装或原地开启。 |
+| 随身换装 | 随时弹窗打开衣柜直接单件穿脱或换装（适配 `Dynamic` 渲染时序）；处于战斗或非安全受限地点时均弹出确认（含结束战斗提示），支持验证 `$safePassage` 后传回安全屋或原地开启，束缚状态下显示非阻断提示且受诅咒装备仍受原版保护；支持标题栏 `✖` 直接关闭与底部按钮返回 CE 菜单，并在跨弹窗切换或段落跳转时自动清理状态。 |
 | 大容量衣柜 | 突破原版衣柜容量上限，可调节至最多 10,000 件并支持衣柜分页显示。 |
 | PC 缝衣中 | 每日按比例自动修复服装耐久度，并支持按部位开关耐久锁定。 |
 | 一键添加所有服装+ | 支持按部位一键全添加、指定添加与多关键词筛选添加各类服装（部分特殊约束服装需谨慎穿脱）。 |
