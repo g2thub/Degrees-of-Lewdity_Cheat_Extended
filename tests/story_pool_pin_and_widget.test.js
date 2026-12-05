@@ -1342,3 +1342,390 @@ test('Regression: applyNpcsPreset initializes DoL NPC speaker state, skips <<npc
   assert.equal(plainHost.V.NPCList[0].intro, 0);
   assert.equal(plainHost.V.NPCList[0].fullDescription, 'Gwylan');
 });
+
+test('Regression (#46): chain recipe synchronous navigation rollback propagates failure and rolls back Live Launch and Scene Sandbox', () => {
+  const runtimeMod = require('../scripts/CE_StoryRuntime.js');
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+
+  for (const mode of ['sandbox', 'live']) {
+    const host = createSugarCubeMockHost({
+      passages: ['Bedroom', 'Chain Entry', 'Chain Start'],
+    });
+    host.setTimeout = setTimeout;
+    host.clearTimeout = clearTimeout;
+    const runtime = runtimeMod.createRuntime(runtimeMod.browserEnvironment(host));
+    host.setup.CEStoryRuntime = runtime;
+    host.setup.TestChainAdapter = {
+      inspect() {
+        return { ok: true, diagnostics: [] };
+      },
+      launch() {
+        return runtime.begin({
+          eventId: 'dol-0.5.10.12:test:sync-chain',
+          gameVersion: '0.5.10.12',
+          entryPassage: 'Chain Entry',
+          storyStart: 'Chain Start',
+          allowedPaths: ['V.chainStep'],
+          writes: [{ path: 'V.chainStep', value: 1 }],
+          onPassageStart: () => false,
+        });
+      },
+    };
+
+    const runner = runnerMod.createRunner(host);
+    const beforeVars = sandboxMod.cloneValue(host.V);
+    const res = runner.launch({
+      schemaVersion: 2,
+      eventId: 'dol-0.5.10.12:test:sync-chain',
+      title: 'Sync Chain Rollback',
+      interactionForm: 'storyline',
+      groupId: 'story:test',
+      tags: [],
+      playabilityTier: 'L2',
+      verificationMode: 'simulated-host',
+      defaultMode: mode,
+      riskLevel: 'R1',
+      gameVersion: '0.5.10.12',
+      trigger: {
+        kind: 'chain',
+        adapterKey: 'TestChainAdapter',
+        entryPassage: 'Chain Entry',
+        storyStart: 'Chain Start',
+      },
+      setup: { location: 'town', variables: { money: 999 } },
+      allowCommit: true,
+    }, { mode });
+
+    assert.equal(res.ok, false, mode);
+    assert.equal(res.reason, 'launch-failed', mode);
+    assert.equal(res.detailReason, 'entry-trigger-rejected', mode);
+    assert.equal(res.rolledBack, true, mode);
+    assert.equal(runner.getSandbox().isActive(), false, mode);
+    assert.equal(runtime.getPending(), null, mode);
+    assert.deepEqual(host.V, beforeVars, mode);
+  }
+});
+
+test('Regression (#46): pool-pin releases interception immediately on match so nested <<runeventpool>> inside matched event runs normally', () => {
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+  const host = createSugarCubeMockHost({
+    passages: [
+      'Bedroom',
+      { title: 'Outer Pool Passage', text: '<<outerPoolWidget>>' },
+    ],
+    widgets: {
+      outerPoolWidget() {
+        host.Macro.get('cleareventpool').handler.call(this);
+        host.Macro.get('addinlineevent').handler.call(this, 'outerNoise', 5, 'Outer Noise');
+        host.Macro.get('addinlineevent').handler.call(this, 'outerPin', 1, '<<nestedSubPool>>');
+        host.Macro.get('runeventpool').handler.call(this);
+      },
+      nestedSubPool() {
+        host.Macro.get('cleareventpool').handler.call(this);
+        host.Macro.get('addinlineevent').handler.call(this, 'innerVariantA', 2, 'Inner Variant A');
+        host.Macro.get('addinlineevent').handler.call(this, 'innerVariantB', 1, 'Inner Variant B');
+        host.Macro.get('runeventpool').handler.call(this);
+      },
+    },
+  });
+
+  const runner = runnerMod.createRunner(host);
+  const res = runner.launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:nested-pool-pin',
+    title: 'Nested Pool Pin',
+    interactionForm: 'random-encounter',
+    groupId: 'loc:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'pool-pin', poolPassage: 'Outer Pool Passage', pinId: 'outerPin' },
+    setup: {},
+    allowCommit: true,
+  });
+
+  assert.equal(res.ok, true);
+  assert.deepEqual(host.executedEvents, ['outerPin', 'innerVariantA']);
+  assert.equal(host.randomFallbackCalls, 1);
+  assert.equal(Object.hasOwn(host.V, 'eventPoolOverride'), false);
+  assert.match(findAll(host.document.getElementById('passages'), () => true).map(n => n.textContent).join(' '), /Inner Variant A/);
+});
+
+test('Regression (#46): rollWeightedRandomFromArray guard is scoped strictly to <<runeventpool>> and does not break pre-pool passage or widget setup', () => {
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+
+  for (const mode of ['passage', 'widget']) {
+    const setupPicks = [];
+    const host = createSugarCubeMockHost({
+      passages: [
+        'Bedroom',
+        { title: 'Beach Pool Passage', text: '<<beachPreSetupAndPool>>' },
+      ],
+      widgets: {
+        beachPreSetupAndPool() {
+          const mood = host.rollWeightedRandomFromArray([
+            { name: 'breeze', weight: 2 },
+            { name: 'calm', weight: 1 },
+          ]);
+          assert.ok(mood && mood.name === 'breeze', `${mode}: pre-pool rollWeightedRandomFromArray must return setup item`);
+          setupPicks.push(mood.name);
+          host.V.beachMood = mood.name;
+          host.Macro.get('cleareventpool').handler.call(this);
+          host.Macro.get('addinlineevent').handler.call(this, 'otherBeachEvent', 5, 'Other Beach');
+          host.Macro.get('addinlineevent').handler.call(this, 'pinnedBeachEvent', 1, `Pinned Beach (${mood.name})`);
+          host.Macro.get('runeventpool').handler.call(this);
+        },
+      },
+    });
+
+    const runner = runnerMod.createRunner(host);
+    const trigger = mode === 'passage'
+      ? { kind: 'pool-pin', poolPassage: 'Beach Pool Passage', pinId: 'pinnedBeachEvent' }
+      : { kind: 'pool-pin', poolWidget: 'beachPreSetupAndPool', pinId: 'pinnedBeachEvent' };
+    const res = runner.launch({
+      schemaVersion: 2,
+      eventId: `dol-0.5.13.8:test:pre-pool-roll-${mode}`,
+      title: 'Pre-Pool Roll',
+      interactionForm: 'random-encounter',
+      groupId: 'loc:beach',
+      tags: [],
+      playabilityTier: 'L1',
+      defaultMode: 'sandbox',
+      riskLevel: 'R1',
+      gameVersion: '0.5.13.8',
+      trigger,
+      setup: {},
+      allowCommit: true,
+    });
+
+    assert.equal(res.ok, true, mode);
+    assert.deepEqual(host.executedEvents, ['pinnedBeachEvent'], mode);
+    assert.equal(host.V.beachMood, 'breeze', mode);
+    assert.equal(setupPicks.length, mode === 'passage' ? 2 : 1, mode);
+    assert.match(findAll(host.document.getElementById('passages'), () => true).map(n => n.textContent).join(' '), /Pinned Beach \(breeze\)/);
+  }
+});
+
+test('Regression (#46): strict widget identifier and argument validation blocks whitespace, parens, backticks, dangerous macros, and expression injection', () => {
+  const poolPinMod = require('../scripts/CE_StoryPoolPin.js');
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+
+  const host = createSugarCubeMockHost({
+    passages: ['Bedroom'],
+    widgets: {
+      safeWidget() {},
+      // Even if a host somehow registers a dangerous macro name, CE must refuse to invoke it.
+      script() { throw new Error('script macro must never execute'); },
+      run() { throw new Error('run macro must never execute'); },
+      set() { throw new Error('set macro must never execute'); },
+      eval() { throw new Error('eval macro must never execute'); },
+    },
+  });
+  const runner = runnerMod.createRunner(host);
+
+  // 1) formatWidgetCall rejects unsafe widget names & args directly
+  for (const badName of [
+    '', '   ', 'safeWidget ', ' safeWidget', 'bad widget', 'bad\nwidget',
+    'evil()', 'foo(1)', '`evil`', 'a`b', 'a<b>c', '$evil',
+    'script', 'SCRIPT', 'run', 'set', 'eval', 'print', 'goto', 'include', 'widget',
+  ]) {
+    assert.throws(() => poolPinMod.helpers.formatWidgetCall(badName), /invalid pool widget name/, `name: ${JSON.stringify(badName)}`);
+  }
+
+  for (const badArgs of [
+    '   ', 'foo bar', 'alert(1)', '(window.x=1)', '`alert(1)`', '$V.money = 999', 'a;b', 'a<b>c', 'a\nb',
+    ['`alert(1)`'], ['alert(1)'], ['x>><<script>>'], ['line1\nline2'], ['${evil}'], [{ evil: 1 }], [NaN], [Infinity],
+    { notAnArray: true }, 123,
+  ]) {
+    assert.throws(() => poolPinMod.helpers.formatWidgetCall('safeWidget', badArgs), /unsafe widget args/, `args: ${JSON.stringify(badArgs)}`);
+  }
+
+  // Valid calls remain accepted
+  assert.equal(poolPinMod.helpers.formatWidgetCall('man-stalk', []), '<<man-stalk>>');
+  assert.equal(poolPinMod.helpers.formatWidgetCall('earSlimePregnancy', ['human', false]), '<<earSlimePregnancy "human" false>>');
+  assert.equal(poolPinMod.helpers.formatWidgetCall('childrenEvents', ['wolf_cave', 'Wolf Cave']), '<<childrenEvents "wolf_cave" "Wolf Cave">>');
+  assert.equal(poolPinMod.helpers.formatWidgetCall('nightmareCheck', 'Sleep'), '<<nightmareCheck "Sleep">>');
+
+  // 2) CEStoryWidgetTrigger inspect & execute reject unsafe widget names, args, and preWidgets
+  const baseWidgetRecipe = trigger => ({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:unsafe-widget',
+    title: 'Unsafe Widget',
+    interactionForm: 'physiology-supernatural',
+    groupId: 'state:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'widget', ...trigger },
+    setup: {},
+    allowCommit: false,
+  });
+
+  for (const badTrigger of [
+    { widgetName: 'safeWidget ' },
+    { widgetName: 'bad widget' },
+    { widgetName: 'evil()' },
+    { widgetName: '`evil`' },
+    { widgetName: 'script' },
+    { widgetName: 'RUN' },
+    { widgetName: 'set', widgetArgs: ['$money = 99999'] },
+    { widgetName: 'eval', widgetArgs: ['alert(1)'] },
+    { widgetName: 'safeWidget', widgetArgs: '`alert(1)`' },
+    { widgetName: 'safeWidget', widgetArgs: 'foo()' },
+    { widgetName: 'safeWidget', widgetArgs: ['`evil`'] },
+    { widgetName: 'safeWidget', widgetArgs: ['foo()'] },
+    { widgetName: 'safeWidget', preWidgets: ['script'] },
+    { widgetName: 'safeWidget', preWidgets: ['bad()'] },
+    { widgetName: 'safeWidget', preWidgets: [{ widgetName: 'safeWidget', widgetArgs: '`1+1`' }] },
+  ]) {
+    const inspected = runner.inspect(baseWidgetRecipe(badTrigger));
+    assert.equal(inspected.ok, false, `widget inspect must reject: ${JSON.stringify(badTrigger)}`);
+    assert.ok(
+      inspected.diagnostics.some(d => d.code === 'invalid-widget-name' || d.code === 'invalid-widget-args'),
+      `expected invalid-widget-* diagnostic for ${JSON.stringify(badTrigger)}, got ${JSON.stringify(inspected.diagnostics)}`
+    );
+    const launched = runner.launch(baseWidgetRecipe(badTrigger));
+    assert.equal(launched.ok, false, `widget launch must fail: ${JSON.stringify(badTrigger)}`);
+  }
+
+  // Direct handler.execute() bypass check on WidgetTrigger & PoolPin
+  const widgetHandler = require('../scripts/CE_StoryWidgetTrigger.js').createHandler(host);
+  assert.throws(() => widgetHandler.execute({
+    recipe: baseWidgetRecipe({ widgetName: 'script' }),
+    host,
+  }), /invalid pool widget name/);
+  assert.throws(() => widgetHandler.execute({
+    recipe: baseWidgetRecipe({ widgetName: 'safeWidget', widgetArgs: '`alert(1)`' }),
+    host,
+  }), /unsafe widget args/);
+
+  // 3) CEStoryPoolPin inspect & execute reject unsafe poolWidget & widgetArgs
+  const basePoolRecipe = trigger => ({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:unsafe-pool-widget',
+    title: 'Unsafe Pool Widget',
+    interactionForm: 'random-encounter',
+    groupId: 'loc:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'pool-pin', pinId: 'p1', ...trigger },
+    setup: {},
+    allowCommit: false,
+  });
+
+  for (const badPoolTrigger of [
+    { poolWidget: 'script' },
+    { poolWidget: 'evil()' },
+    { poolWidget: '`evil`' },
+    { poolWidget: 'safeWidget ' },
+    { poolWidget: 'safeWidget', widgetArgs: '`alert(1)`' },
+    { poolWidget: 'safeWidget', widgetArgs: ['foo()'] },
+  ]) {
+    const inspected = runner.inspect(basePoolRecipe(badPoolTrigger));
+    assert.equal(inspected.ok, false, `pool inspect must reject: ${JSON.stringify(badPoolTrigger)}`);
+    assert.ok(
+      inspected.diagnostics.some(d => d.code === 'invalid-widget-name' || d.code === 'invalid-widget-args'),
+      `expected invalid-widget-* diagnostic for ${JSON.stringify(badPoolTrigger)}, got ${JSON.stringify(inspected.diagnostics)}`
+    );
+  }
+
+  const poolHandler = poolPinMod.createHandler(host);
+  assert.throws(() => poolHandler.execute({
+    recipe: basePoolRecipe({ poolWidget: 'script' }),
+    host,
+  }), /invalid pool widget name/);
+  assert.equal(host.V.passage, 'Bedroom');
+});
+
+test('Regression (#46): merge and preset helpers filter __proto__, prototype, and constructor across CEStoryWidgetTrigger and CEStoryPoolPin', () => {
+  const poolPinMod = require('../scripts/CE_StoryPoolPin.js');
+  const widgetMod = require('../scripts/CE_StoryWidgetTrigger.js');
+
+  const host = createSugarCubeMockHost({ passages: ['Bedroom'] });
+  const vars = host.V;
+
+  // 1) applyFlagsPreset (top-level, nested, new nested, dot-path, transformations)
+  const maliciousFlags = JSON.parse(
+    '{"__proto__":{"pollutedFromFlags":true},"constructor":{"prototype":{"pollutedCtor":true}},"prototype":{"pollutedProto":true},"rentThug":{"__proto__":{"pollutedNested":true},"anger":5},"newNested":{"__proto__":{"pollutedNewNested":true},"ok":1},"__proto__.pollutedDot":1,"constructor.prototype.pollutedDot2":1,"mine.hope":25,"transformations":{"__proto__":{"pollutedTf":true},"constructor":{"pollutedTf2":true},"toString":{"level":1},"cat":4},"grace":40}'
+  );
+  const flagWrites = widgetMod.applyFlagsPreset(maliciousFlags, { host, vars });
+
+  // 2) applyNpcsPreset (object form, slot form, array form)
+  const maliciousNpcsObj = JSON.parse(
+    '{"__proto__":{"pollutedNpc":true},"constructor":{"pollutedNpc2":true},"prototype":{"pollutedNpc3":true},"Robin":{"__proto__":{"pollutedRobin":true},"love":55},"0":{"__proto__":{"pollutedSlot":true},"name":"Thug"}}'
+  );
+  widgetMod.applyNpcsPreset(maliciousNpcsObj, { host, vars });
+  widgetMod.applyNpcsPreset([
+    JSON.parse('{"name":"__proto__","polluted":true}'),
+    JSON.parse('{"name":"Kylar","__proto__":{"pollutedArr":true},"love":40}'),
+  ], { host, vars });
+
+  // 3) applyItemsPreset (foodstuff, bait, keys object & array)
+  const maliciousItems = JSON.parse(
+    '{"foodstuff":{"__proto__":{"pollutedFood":true},"constructor":{"amount":9},"apple":3},"bait":{"type":"__proto__","amount":9},"keys":{"__proto__.pollutedKey":1,"__proto__":{"pollutedObj":1},"prison.yard_key":1}}'
+  );
+  widgetMod.applyItemsPreset(maliciousItems, { host, vars });
+  widgetMod.applyItemsPreset({ keys: ['__proto__.pollutedArrKey', 'constructor.bad', 'prison.cell_key'] }, { host, vars });
+
+  // 4) applyClothingPreset (worn, wardrobe, outfits, preset lookup)
+  const maliciousClothing = JSON.parse(
+    '{"preset":"constructor","worn":{"__proto__":{"pollutedWorn":true},"upper":{"name":"school shirt","__proto__":{"pollutedShirt":true}}},"wardrobe":{"__proto__":["evil"],"upper":["school shirt"]},"outfits":[{"name":"uniform","__proto__":{"pollutedOutfit":true}}]}'
+  );
+  widgetMod.applyClothingPreset(maliciousClothing, { host, vars });
+
+  // Verify Object.prototype was never polluted anywhere
+  const probe = {};
+  for (const key of [
+    'pollutedFromFlags', 'pollutedCtor', 'pollutedProto', 'pollutedNested',
+    'pollutedNewNested', 'pollutedDot', 'pollutedDot2', 'pollutedTf', 'pollutedTf2',
+    'pollutedNpc', 'pollutedNpc2', 'pollutedNpc3', 'pollutedRobin', 'pollutedSlot',
+    'pollutedArr', 'pollutedFood', 'pollutedKey', 'pollutedObj', 'pollutedArrKey',
+    'pollutedWorn', 'pollutedShirt', 'pollutedOutfit', 'amount', 'undefined',
+  ]) {
+    assert.equal(Object.hasOwn(Object.prototype, key), false, `Object.prototype leaked ${key}`);
+    assert.equal(probe[key], undefined, `({}).${key} leaked`);
+  }
+  assert.equal(Object.hasOwn(vars, 'undefined'), false);
+  assert.equal(Object.hasOwn(vars, 'toString'), false);
+
+  // Verify legitimate sibling presets still applied cleanly
+  assert.equal(vars.grace, 40);
+  assert.equal(vars.rentThug.anger, 5);
+  assert.equal(vars.newNested.ok, 1);
+  assert.equal(Object.hasOwn(vars.newNested, '__proto__'), false);
+  assert.equal(vars.mine.hope, 25);
+  assert.equal(vars.cat, 4);
+  assert.equal(host.C.npc.Robin.love, 55);
+  assert.equal(host.C.npc.Kylar.love, 40);
+  assert.equal(vars.NPCList[0].name, 'Thug');
+  assert.equal(Object.hasOwn(vars.NPCList[0], '__proto__'), false);
+  assert.equal(vars.foodstuff.apple.amount, 3);
+  assert.equal(vars.prison.yard_key, 1);
+  assert.equal(vars.prison.cell_key, 1);
+  assert.equal(vars.worn.upper.name, 'school shirt');
+  assert.equal(Object.hasOwn(vars.worn.upper, '__proto__'), false);
+  assert.equal(Object.hasOwn(vars.wardrobe, '__proto__'), false);
+  assert.equal(flagWrites.some(w => w.path.includes('__proto__') || w.path.includes('constructor') || w.path.includes('prototype')), false);
+
+  // 5) CEStoryPoolPin setByDotPath & fallback helpers reject forbidden keys
+  for (const unsafePath of ['V.__proto__.polluted', 'T.constructor.x', 'V.a.prototype.b']) {
+    assert.throws(() => poolPinMod.helpers.setByDotPath({}, unsafePath, 1), /unsafe variable path/);
+  }
+  const fallbackHelpers = poolPinMod.helpers.resolveHelpers({});
+  assert.equal(typeof fallbackHelpers.setByDotPath, 'function');
+  for (const unsafePath of ['V.__proto__.polluted', 'T.constructor.x', 'V.a.prototype.b']) {
+    assert.throws(() => fallbackHelpers.setByDotPath({}, unsafePath, 1), /unsafe variable path/);
+  }
+  const cloned = fallbackHelpers.cloneValue(JSON.parse('{"__proto__":{"polluted":true},"safe":{"ok":1}}'));
+  assert.equal(Object.hasOwn(cloned, '__proto__'), false);
+  assert.equal(cloned.safe.ok, 1);
+  assert.equal(({}).polluted, undefined);
+});

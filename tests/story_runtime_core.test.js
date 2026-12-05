@@ -409,3 +409,137 @@ test('browser environment resolves Story and Engine from the SugarCube namespace
   env.play('Start');
   assert.deepEqual(played, ['Start']);
 });
+
+test('begin propagates failure when synchronous play triggers lifecycle validation failure and rollback', () => {
+  const cases = [
+    {
+      name: 'post-apply assertion failure during synchronous :passageinit',
+      mutatePlan: plan => { plan.assertions = [() => false]; },
+      expectedReason: 'post-apply-validation',
+      playLifecycle: emit => {
+        emit(':passageinit', 'Entry');
+      },
+    },
+    {
+      name: 'onPassageStart rejection during synchronous navigation',
+      mutatePlan: plan => { plan.onPassageStart = () => false; },
+      expectedReason: 'entry-trigger-rejected',
+      playLifecycle: emit => {
+        emit(':passageinit', 'Entry');
+        emit(':passagestart', 'Entry');
+      },
+    },
+    {
+      name: 'story-start verify failure during synchronous navigation to storyStart',
+      mutatePlan: plan => {
+        plan.verify = () => false;
+        plan.onEntryDisplay = () => {
+          return true;
+        };
+      },
+      expectedReason: 'story-start-validation',
+      playLifecycle: emit => {
+        emit(':passageinit', 'Entry');
+        emit(':passagestart', 'Entry');
+        emit(':passagedisplay', 'Entry');
+        emit(':passageinit', 'Start');
+        emit(':passagestart', 'Start');
+        emit(':passagedisplay', 'Start');
+      },
+    },
+  ];
+
+  for (const scenario of cases) {
+    let compensated = 0;
+    let runtime;
+    const handlers = new Map();
+    const emit = (event, passage) => handlers.get(event)?.(passage);
+    const V = { money: 100, nested: { stage: 2 }, unchanged: ['a'] };
+    const T = {};
+    runtime = storyRuntime.createRuntime({
+      roots: { V: () => V, T: () => T },
+      gameVersion: () => '0.5.10.12',
+      passageExists: name => ['Entry', 'Start'].includes(name),
+      play() {
+        scenario.playLifecycle(emit);
+      },
+      passageTitle: value => value,
+      on(event, handler) { handlers.set(event, handler); },
+      off(event, handler) { if (handlers.get(event) === handler) handlers.delete(event); },
+    });
+
+    const plan = {
+      eventId: 'test:sync-rollback',
+      gameVersion: '0.5.10.12',
+      entryPassage: 'Entry',
+      storyStart: 'Start',
+      allowedPaths: ['V.money', 'V.nested.stage', 'T.phase'],
+      writes: [
+        { path: 'V.money', value: 120 },
+        { path: 'V.nested.stage', value: 3 },
+        { path: 'T.phase', value: 0 },
+      ],
+      beforeNavigation: ctx => {
+        ctx.registerCompensation(() => { compensated += 1; });
+        return true;
+      },
+      onPassageStart: () => true,
+      verify: () => true,
+    };
+    scenario.mutatePlan(plan);
+
+    const result = runtime.begin(plan);
+
+    assert.equal(result.ok, false, scenario.name);
+    assert.equal(result.reason, scenario.expectedReason, scenario.name);
+    assert.equal(result.recoveryPolicy, 'history-first', scenario.name);
+    assert.equal(compensated, 1, scenario.name);
+    assert.equal(V.money, 100, scenario.name);
+    assert.equal(V.nested.stage, 2, scenario.name);
+    assert.equal(Object.hasOwn(T, 'phase'), false, scenario.name);
+    assert.equal(runtime.getPending(), null, scenario.name);
+    assert.equal(handlers.size, 0, scenario.name);
+    assert.deepEqual(result, runtime.getLastResult(), scenario.name);
+  }
+});
+
+test('begin preserves synchronous commit status when play finishes all phases cleanly', () => {
+  const handlers = new Map();
+  const emit = (event, passage) => handlers.get(event)?.(passage);
+  const V = { money: 100, nested: { stage: 2 } };
+  const T = {};
+  const runtime = storyRuntime.createRuntime({
+    roots: { V: () => V, T: () => T },
+    gameVersion: () => '0.5.10.12',
+    passageExists: name => ['Entry', 'Start'].includes(name),
+    play() {
+      emit(':passageinit', 'Entry');
+      emit(':passagestart', 'Entry');
+      emit(':passagedisplay', 'Start');
+    },
+    passageTitle: value => value,
+    on(event, handler) { handlers.set(event, handler); },
+    off(event, handler) { if (handlers.get(event) === handler) handlers.delete(event); },
+  });
+
+  const result = runtime.begin({
+    eventId: 'test:sync-commit',
+    gameVersion: '0.5.10.12',
+    entryPassage: 'Entry',
+    storyStart: 'Start',
+    allowedPaths: ['V.money', 'V.nested.stage', 'T.phase'],
+    writes: [
+      { path: 'V.money', value: 120 },
+      { path: 'V.nested.stage', value: 3 },
+      { path: 'T.phase', value: 0 },
+    ],
+    onPassageStart: () => true,
+    verify: () => true,
+  });
+
+  assert.equal(result.ok, true);
+  assert.equal(result.status, 'committed');
+  assert.equal(V.money, 120);
+  assert.equal(runtime.getPending(), null);
+  assert.equal(handlers.size, 0);
+});
