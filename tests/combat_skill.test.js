@@ -615,6 +615,340 @@ test('multi-NPC body-part actions and debugCombatTargets resolve vanilla NPCList
   assert.equal(capturedCtx.targets.length, 1);
 });
 
+test('catTransform.lick is selectable when mouth is inserted despite V.mouthuse being occupied', () => {
+  const host = createCombatSkillHost({
+    V: {
+      combat: 1,
+      catbuild: 60,
+      mouthuse: 'penis',
+      orgasmdown: 0,
+      pain: 0,
+      willpowerpain: 1,
+      dissociation: 0,
+      panicviolence: 0,
+      panicparalysis: 0,
+      trance: 0,
+      possessed: false,
+      NPCList: [
+        {
+          fullDescription: 'Robin',
+          active: 'active',
+          health: 200,
+          healthmax: 200,
+          penis: 'mouth',
+        },
+      ],
+    },
+  });
+
+  const lickAction = host.registeredActions.find(a => a.id === 'catTransform.lick.mouthaction');
+  assert.ok(lickAction, 'catTransform.lick.mouthaction must be registered');
+  assert.equal(lickAction.cond(), true);
+
+  host.context.V.NPCList[0].penis = 0;
+  host.context.V.mouthuse = 0;
+  assert.equal(lickAction.cond(), false);
+});
+
+test('demonTransform.corrupt and demonTransform.corruptMouth use distinct values so dual selection does not double-settle targets', () => {
+  const npcLower = {
+    fullDescription: 'LowerNPC',
+    active: 'active',
+    health: 1000,
+    healthmax: 1000,
+    penis: 'vagina',
+    penisdesc: 'penis',
+  };
+  const npcMouth = {
+    fullDescription: 'MouthNPC',
+    active: 'active',
+    health: 1000,
+    healthmax: 1000,
+    penis: 'mouth',
+    penisdesc: 'penis',
+  };
+
+  const host = createCombatSkillHost({
+    V: {
+      combat: 1,
+      demonbuild: 60,
+      purity: 500,
+      arousal: 1000,
+      enemyhealth: 2000,
+      enemyarousal: 0,
+      enemyarousalmax: 1000,
+      vaginatarget: 0,
+      mouthtarget: 1,
+      NPCList: [npcLower, npcMouth],
+    },
+  });
+
+  const lowerAction = host.registeredActions.find(a => a.id === 'demonTransform.corrupt.vaginaaction');
+  const mouthAction = host.registeredActions.find(a => a.id === 'demonTransform.corruptMouth.mouthaction');
+  assert.ok(lowerAction && mouthAction);
+  assert.notEqual(lowerAction.value(), mouthAction.value());
+
+  const { V, setup } = host.context;
+  V.vaginaaction = lowerAction.value();
+  V.mouthaction = mouthAction.value();
+
+  host.trigger(':passagestart');
+
+  assert.equal(npcLower.health, 990);
+  assert.equal(npcMouth.health, 990);
+  assert.equal(V.enemyhealth, 1980);
+  assert.equal(V.purity, 450);
+  assert.equal(V.enemyarousal, 300);
+  assert.equal(setup.myModCombatSkill.messageQueue.length, 2);
+  assert.equal(setup.myModCombatSkill.messageQueue[0].includes('LowerNPC'), true);
+  assert.equal(setup.myModCombatSkill.messageQueue[0].includes('MouthNPC'), false);
+  assert.equal(setup.myModCombatSkill.messageQueue[1].includes('MouthNPC'), true);
+  assert.equal(setup.myModCombatSkill.messageQueue[1].includes('LowerNPC'), false);
+});
+
+test('holyLight queues and flushes defeated NPCs when reducing health to zero in single and multi-NPC combat', () => {
+  const singleNpc = { fullDescription: 'Solo', health: 1, healthmax: 100 };
+  const singleHost = createCombatSkillHost({
+    V: {
+      combat: 1,
+      angelbuild: 60,
+      angelBanish: 2,
+      enemyhealth: 1,
+      enemyanger: 0,
+      enemyangermax: 100,
+      enemytrust: 50,
+      leftaction: 'myModAngelHolyLight',
+      NPCList: [singleNpc],
+    },
+    onWikify(output, text, ctx) {
+      const m = text.match(/<<defeatnpc (\d+)>>/);
+      if (m) {
+        const idx = Number(m[1]);
+        if (ctx.V.NPCList[idx]) ctx.V.NPCList[idx].stance = 'defeated';
+      }
+    },
+  });
+
+  singleHost.trigger(':passagestart');
+  assert.equal(singleNpc.health, 0);
+  assert.equal(singleHost.context.V.enemyhealth, 0);
+  assert.equal(singleNpc.stance, 'defeated');
+  assert.equal(
+    singleHost.wikifierCalls.some(c => c.text === '<<set _thedamage to 1>><<defeatnpc 0>>'),
+    true,
+  );
+
+  const npc0 = { fullDescription: 'LowA', health: 1, healthmax: 100 };
+  const npc1 = { fullDescription: 'TankB', health: 30, healthmax: 100 };
+  const npc2 = { fullDescription: 'LowC', health: 1, healthmax: 100 };
+  const multiHost = createCombatSkillHost({
+    V: {
+      combat: 1,
+      angelbuild: 60,
+      angelBanish: 2,
+      enemyhealth: 32,
+      enemyanger: 0,
+      enemyangermax: 100,
+      enemytrust: 50,
+      leftaction: 'myModAngelHolyLight',
+      NPCList: [npc0, npc1, npc2],
+    },
+    onWikify(output, text, ctx) {
+      const m = text.match(/<<defeatnpc (\d+)>>/);
+      if (m) {
+        const idx = Number(m[1]);
+        if (ctx.V.NPCList[idx]) ctx.V.NPCList[idx].stance = 'defeated';
+      }
+    },
+  });
+
+  multiHost.trigger(':passagestart');
+  assert.equal(npc0.health, 0);
+  assert.equal(npc0.stance, 'defeated');
+  assert.equal(npc1.health, 20);
+  assert.notEqual(npc1.stance, 'defeated');
+  assert.equal(npc2.health, 0);
+  assert.equal(npc2.stance, 'defeated');
+  assert.equal(multiHost.context.V.enemyhealth, 20);
+  assert.equal(
+    multiHost.wikifierCalls.some(c => c.text === '<<set _thedamage to 1>><<defeatnpc 0>>'),
+    true,
+  );
+  assert.equal(
+    multiHost.wikifierCalls.some(c => c.text === '<<set _thedamage to 1>><<defeatnpc 2>>'),
+    true,
+  );
+});
+
+test('processSkills does not execute skills or queue messages outside combat when V.combat != 1', () => {
+  const npc = { fullDescription: 'Townsman', health: 200, healthmax: 200, penis: 'vagina', penisdesc: 'penis' };
+  const host = createCombatSkillHost({
+    V: {
+      combat: 0,
+      purity: 500,
+      enemyhealth: 200,
+      leftaction: 'myModCatClaw',
+      lefttarget: 0,
+      vaginaaction: 'demonCorrupt',
+      vaginatarget: 0,
+      NPCList: [npc],
+    },
+  });
+
+  host.trigger(':passagestart');
+
+  assert.equal(npc.health, 200);
+  assert.equal(host.context.V.enemyhealth, 200);
+  assert.equal(host.context.V.purity, 500);
+  assert.equal(host.context.setup.myModCombatSkill.messageQueue.length, 0);
+
+  host.context.V.combat = undefined;
+  host.trigger(':passagestart');
+  assert.equal(npc.health, 200);
+  assert.equal(host.context.setup.myModCombatSkill.messageQueue.length, 0);
+});
+
+test('clearSelectedAction and processSkills clear all 8 selected action slots and actiondefaults uniformly', () => {
+  const host = createCombatSkillHost({
+    V: {
+      combat: 1,
+      angelbuild: 60,
+      angelBanish: 2,
+      demonbuild: 60,
+      purity: 500,
+      arousal: 1000,
+      enemyhealth: 500,
+      enemyarousal: 0,
+      enemyarousalmax: 1000,
+      NPCList: [{ fullDescription: 'Dummy', health: 500, healthmax: 500, penis: 'vagina', penisdesc: 'penis' }],
+      leftaction: 'testEightSlotSkill',
+      leftactiondefault: 'testEightSlotSkill',
+      rightaction: 'vanillaPunch',
+      rightactiondefault: 'vanillaPunch',
+      feetaction: 'testEightSlotSkill',
+      feetactiondefault: 'testEightSlotSkill',
+      mouthaction: 'testEightSlotSkill',
+      mouthactiondefault: 'testEightSlotSkill',
+      chestaction: 'testEightSlotSkill',
+      chestactiondefault: 'testEightSlotSkill',
+      thighaction: 'testEightSlotSkill',
+      thighactiondefault: 'testEightSlotSkill',
+      vaginaaction: 'testEightSlotSkill',
+      vaginaactiondefault: 'testEightSlotSkill',
+      anusaction: 'testEightSlotSkill',
+      anusactiondefault: 'testEightSlotSkill',
+    },
+  });
+
+  host.context.setup.myModCombatSkill.reg({
+    id: 'test.eightSlots',
+    actionType: [
+      'leftaction',
+      'rightaction',
+      'feetaction',
+      'mouthaction',
+      'chestaction',
+      'thighaction',
+      'vaginaaction',
+      'anusaction',
+    ],
+    value: 'testEightSlotSkill',
+    effect() {},
+  });
+
+  host.trigger(':passagestart');
+
+  const { V } = host.context;
+  for (const part of ['left', 'feet', 'mouth', 'chest', 'thigh', 'vagina', 'anus']) {
+    assert.equal(V[`${part}action`], 0, `${part}action should reset to 0`);
+    assert.equal(V[`${part}actiondefault`], 'rest', `${part}actiondefault should reset to rest`);
+  }
+  assert.equal(V.rightaction, 'vanillaPunch', 'unmatched vanilla slot must stay untouched');
+  assert.equal(V.rightactiondefault, 'vanillaPunch');
+
+  // Also verify built-in non-tentacle and tentacle skills clear their selected slots
+  V.leftaction = 'myModAngelHolyLight';
+  V.leftactiondefault = 'myModAngelHolyLight';
+  V.vaginaaction = 'demonCorrupt';
+  V.vaginaactiondefault = 'demonCorrupt';
+  V.vaginatarget = 0;
+  host.trigger(':passagestart');
+
+  assert.equal(V.leftaction, 0);
+  assert.equal(V.leftactiondefault, 'rest');
+  assert.equal(V.vaginaaction, 0);
+  assert.equal(V.vaginaactiondefault, 'rest');
+
+  // pushAwayTentacle on mouthaction and angelPrayer on rightaction (even when no tentacle entrance threat matches)
+  V.tentacles = { max: 1, active: 1, 0: { id: 0, head: 0, shaft: 0 } };
+  V.mouthaction = 'tentaclePushAway';
+  V.mouthactiondefault = 'tentaclePushAway';
+  V.rightaction = 'angelPrayer';
+  V.rightactiondefault = 'angelPrayer';
+  host.trigger(':passagestart');
+
+  assert.equal(V.mouthaction, 0);
+  assert.equal(V.mouthactiondefault, 'rest');
+  assert.equal(V.rightaction, 0);
+  assert.equal(V.rightactiondefault, 'rest');
+});
+
+test('demonTentacleTransfer initializes missing tentaclehealthstart and tentaclehealth without producing NaN', () => {
+  const inserted = {
+    id: 0,
+    fullDesc: 'InsertedT',
+    head: 'vagina',
+    shaft: 'waist',
+    tentaclehealth: 20,
+    // tentaclehealthstart intentionally omitted
+  };
+  const freeNoStart = {
+    id: 1,
+    fullDesc: 'FreeNoStart',
+    head: 0,
+    shaft: 0,
+    tentaclehealth: 15,
+    // tentaclehealthstart intentionally omitted
+  };
+  const freeNoHealth = {
+    id: 2,
+    fullDesc: 'FreeNoHealth',
+    head: 0,
+    shaft: 0,
+    // both tentaclehealth and tentaclehealthstart omitted
+  };
+
+  const host = createCombatSkillHost({
+    V: {
+      combat: 1,
+      demonbuild: 60,
+      pain: 0,
+      vaginaaction: 'demonTentacleTransfer',
+      tentacles: {
+        max: 3,
+        active: 3,
+        0: inserted,
+        1: freeNoStart,
+        2: freeNoHealth,
+      },
+    },
+  });
+
+  host.trigger(':passagestart');
+
+  assert.equal(inserted.tentaclehealth, 0);
+  // totalMaxHealth = 20, gainPerTentacle = 20 / 2 = 10
+  assert.equal(Number.isFinite(freeNoStart.tentaclehealth), true);
+  assert.equal(Number.isFinite(freeNoStart.tentaclehealthstart), true);
+  assert.equal(freeNoStart.tentaclehealth, 25);
+  assert.equal(freeNoStart.tentaclehealthstart, 25);
+
+  assert.equal(Number.isFinite(freeNoHealth.tentaclehealth), true);
+  assert.equal(Number.isFinite(freeNoHealth.tentaclehealthstart), true);
+  assert.equal(freeNoHealth.tentaclehealth, 10);
+  assert.equal(freeNoHealth.tentaclehealthstart, 25);
+});
+
 
 
 
