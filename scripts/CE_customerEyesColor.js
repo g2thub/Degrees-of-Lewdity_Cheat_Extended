@@ -5,17 +5,39 @@
 /* -------------------------
     更新模型顯示
     ------------------------- */
-function refreshEyesSidebar(useFullRedraw = false, delay = 50) {
-    setTimeout(() => {
+var pendingEyesSidebarTimer = typeof pendingEyesSidebarTimer !== 'undefined' ? pendingEyesSidebarTimer : null;
+
+function executeEyesSidebarRefresh(useFullRedraw = false) {
+    if (typeof Renderer !== 'undefined' && Renderer?.lastAnimation) {
         if (useFullRedraw) {
-            Renderer.lastAnimation.stop();
-            Renderer.animateLayersAgain();
+            Renderer.lastAnimation.stop?.();
+            Renderer.animateLayersAgain?.();
         } else {
-            Renderer.lastAnimation.invalidateCaches();
-            Renderer.lastAnimation.redraw();
+            Renderer.lastAnimation.invalidateCaches?.();
+            Renderer.lastAnimation.redraw?.();
         }
-        //Renderer.CanvasModelCaches = {};
+    }
+    //Renderer.CanvasModelCaches = {};
+    if (typeof Wikifier !== 'undefined' && typeof Wikifier.wikifyEval === 'function') {
         Wikifier.wikifyEval('<<updatesidebarimg true>>');
+    }
+}
+
+function refreshEyesSidebar(useFullRedraw = false, delay = 50) {
+    if (pendingEyesSidebarTimer !== null) {
+        clearTimeout(pendingEyesSidebarTimer);
+    }
+    pendingEyesSidebarTimer = setTimeout(() => {
+        pendingEyesSidebarTimer = null;
+        executeEyesSidebarRefresh(useFullRedraw);
+    }, delay);
+}
+
+function throttledRefreshEyesSidebar(useFullRedraw = false, delay = 80) {
+    if (pendingEyesSidebarTimer !== null) return;
+    pendingEyesSidebarTimer = setTimeout(() => {
+        pendingEyesSidebarTimer = null;
+        executeEyesSidebarRefresh(useFullRedraw);
     }, delay);
 }
 
@@ -68,8 +90,36 @@ $(document).on(':passagedisplay', () => {
 	}
 });
 
+var eyeOutputCleanups = typeof eyeOutputCleanups !== 'undefined' ? eyeOutputCleanups : new WeakMap();
+var activeEyeManagers = typeof activeEyeManagers !== 'undefined' ? activeEyeManagers : new Set();
+
+function destroyEyeSpectrumInputs(inputs) {
+    while (inputs.length) {
+        const el = inputs.pop();
+        if (typeof $ !== 'function') continue;
+        try {
+            const $el = $(el);
+            if ($el && typeof $el.spectrum === 'function') {
+                $el.spectrum('destroy');
+            }
+        } catch (e) { /* ignore cleanup errors */ }
+    }
+}
+
 Macro.add('eyeCustomManager', {
     handler() {
+        const prevForOutput = this.output && typeof this.output === 'object'
+            ? eyeOutputCleanups.get(this.output)
+            : null;
+        if (typeof prevForOutput === 'function') {
+            prevForOutput();
+        }
+        for (const entry of [...activeEyeManagers]) {
+            if (entry.container && entry.container.isConnected === false) {
+                entry.cleanup();
+            }
+        }
+
         const container = document.createElement('div');
         container.className = 'dol-settings dol-shadow';
         if(!V.customEye) V.customEye = [];
@@ -80,13 +130,27 @@ Macro.add('eyeCustomManager', {
             both: '設定雙眼'        
         };
         const self = this;
+        const activeSpectrumInputs = [];
+        const cleanup = () => {
+            destroyEyeSpectrumInputs(activeSpectrumInputs);
+            activeEyeManagers.delete(managerEntry);
+        };
+        const managerEntry = { container, cleanup };
+        activeEyeManagers.add(managerEntry);
+        if (this.output && typeof this.output === 'object') {
+            eyeOutputCleanups.set(this.output, cleanup);
+        }
 
         function render() {
+            destroyEyeSpectrumInputs(activeSpectrumInputs);
             container.innerHTML = '';
 
             const header = document.createElement('div');
             header.className = 'dol-header';
-            header.innerHTML = `<span class="dol-title">自訂眼睛顏色管理器</span>`;
+            const titleSpan = document.createElement('span');
+            titleSpan.className = 'dol-title';
+            titleSpan.textContent = '自訂眼睛顏色管理器';
+            header.appendChild(titleSpan);
             container.appendChild(header);
 
             const body = document.createElement('div');
@@ -128,6 +192,7 @@ Macro.add('eyeCustomManager', {
                 colorInput.value=eye.canvasfilter?.blend||'#ffffff';
                 colorInput.style.width='70px';
                 eyeBlock.appendChild(colorInput);
+                activeSpectrumInputs.push(colorInput);
 
                 $(colorInput).spectrum({
                     theme: "sp-dark",
@@ -141,9 +206,21 @@ Macro.add('eyeCustomManager', {
                     maxSelectionSize: 8,
                     palette: V.customEye.map(e=>[e.canvasfilter?.blend||'#ffffff']),
                     change: function(tc){
+                        if (!tc || typeof tc.toHexString !== 'function') return;
                         eye.canvasfilter = eye.canvasfilter||{};
                         eye.canvasfilter.blend=tc.toHexString();
                         pushCustomEyesToSetup();
+                        refreshEyesSidebar();
+                        render();
+                    },
+                    move: function(tc){
+                        if (!tc || typeof tc.toHexString !== 'function') return;
+                        const hex = tc.toHexString();
+                        colorInput.value = hex;
+                        eye.canvasfilter = eye.canvasfilter||{};
+                        eye.canvasfilter.blend = hex;
+                        pushCustomEyesToSetup();
+                        throttledRefreshEyesSidebar();
                     }
                 });
 
@@ -219,9 +296,11 @@ Macro.add('eyeCustomManager', {
                     // 如果正在使用，切換到 fallback
                     if (V.leftEyeColour === removed.variable || V.rightEyeColour === removed.variable) {
                         const fallback = setup.colours.eyes.filter(e => !V.customEye.some(c => c.variable === e.variable));
-                        const randomEye = fallback[Math.floor(Math.random() * fallback.length)];
-                        if (V.leftEyeColour === removed.variable) V.leftEyeColour = randomEye.variable;
-                        if (V.rightEyeColour === removed.variable) V.rightEyeColour = randomEye.variable;
+                        if (fallback.length > 0) {
+                            const randomEye = fallback[Math.floor(Math.random() * fallback.length)];
+                            if (V.leftEyeColour === removed.variable) V.leftEyeColour = randomEye.variable;
+                            if (V.rightEyeColour === removed.variable) V.rightEyeColour = randomEye.variable;
+                        }
                     }
 
                     // 重新建立 map
@@ -349,23 +428,42 @@ CE_TabManager.register({
 (function(){
     const originalBuildEyeDetails = window.buildEyeDetails;
 
+    function hasActiveCustomEye(vars, lenses) {
+        const customList = Array.isArray(vars?.customEye) ? vars.customEye : [];
+        if (!customList.length) return false;
+        const customVars = new Set(customList.map(e => e && e.variable).filter(Boolean));
+        if (!customVars.size) return false;
+        return (
+            customVars.has(vars.leftEyeColour) ||
+            customVars.has(vars.rightEyeColour) ||
+            customVars.has(lenses.left) ||
+            customVars.has(lenses.right)
+        );
+    }
+
     window.buildEyeDetails = function(){
+        const vars = (typeof V === 'object' && V !== null) ? V : {};
+        const lenses = vars.makeup?.eyelenses || {};
+
+        if (!hasActiveCustomEye(vars, lenses) && typeof originalBuildEyeDetails === 'function') {
+            return originalBuildEyeDetails.apply(this, arguments);
+        }
+
         let sentence = "";
         let concatFlag = false;
-        const lenses = V.makeup.eyelenses || {};
-        const colourMap = setup.colours.eyes_map || {};
+        const colourMap = (typeof setup === 'object' && setup?.colours?.eyes_map) || {};
 
         // 隱形眼鏡部分
         if (lenses.right || lenses.left) {
             if (typeof lenses.left === "string") {
                 const leftL = colourMap[lenses.left];
-                sentence += leftL ? leftL.name : lenses.left;
+                sentence += escapeHtml(leftL ? (leftL.name || leftL.variable || lenses.left) : lenses.left);
                 concatFlag = true;
             }
             if (typeof lenses.right === "string" && lenses.left !== lenses.right) {
                 if (concatFlag) sentence += "和";
                 const rightL = colourMap[lenses.right];
-                sentence += rightL ? rightL.name : lenses.right;
+                sentence += escapeHtml(rightL ? (rightL.name || rightL.variable || lenses.right) : lenses.right);
                 concatFlag = true;
             }
             if (concatFlag) sentence += "的隐形眼镜";
@@ -375,47 +473,193 @@ CE_TabManager.register({
         }
         concatFlag = false;
 
-        const leftEye = colourMap[V.leftEyeColour] || {};
-        const rightEye = colourMap[V.rightEyeColour] || {};
+        const resolveEye = varName => {
+            if (typeof varName === 'string' && Object.prototype.hasOwnProperty.call(colourMap, varName)) {
+                return colourMap[varName];
+            }
+            if (Array.isArray(vars.customEye)) {
+                const found = vars.customEye.find(e => e && e.variable === varName);
+                if (found) return found;
+            }
+            return varName ? { variable: varName } : {};
+        };
+
+        const leftEye = resolveEye(vars.leftEyeColour);
+        const rightEye = resolveEye(vars.rightEyeColour);
 
         function colourSpan(eye){
             const blend = eye.canvasfilter?.blend || '#ffffff';
             const brightness = eye.canvasfilter?.brightness ?? 0;
             const color = adjustBrightness(blend, brightness);
+            const label = escapeHtml(eye.name || eye.variable || '');
 
-            return `<span style="
-                color:${color};
-                padding:0 2px;
-                border-radius:2px;
-                text-shadow:
-                    1px 1px 2px rgba(0,0,0,0.6),
-                   -1px 1px 2px rgba(0,0,0,0.6),
-                    1px -1px 2px rgba(0,0,0,0.6),
-                   -1px -1px 2px rgba(0,0,0,0.6);
-            ">${eye.name || eye.variable}</span>`;
+            return `<span style="color:${color};padding:0 2px;border-radius:2px;text-shadow:1px 1px 2px rgba(0,0,0,0.6),-1px 1px 2px rgba(0,0,0,0.6),1px -1px 2px rgba(0,0,0,0.6),-1px -1px 2px rgba(0,0,0,0.6);">${label}</span>`;
         }
 
         let leftText = colourSpan(leftEye);
-        let rightText = (V.leftEyeColour !== V.rightEyeColour) ? colourSpan(rightEye) : '';
+        let rightText = (vars.leftEyeColour !== vars.rightEyeColour) ? colourSpan(rightEye) : '';
         if (rightText) sentence += leftText + "和" + rightText + "的眼睛";
         else sentence += leftText + "的眼睛";
 
         return sentence + "。";
     };
 
-    function adjustBrightness(hex, amount){
-        const rgb = hexToRgb(hex);
-        const r = clamp(rgb.r * (1 + amount), 0, 255);
-        const g = clamp(rgb.g * (1 + amount), 0, 255);
-        const b = clamp(rgb.b * (1 + amount), 0, 255);
-        return `rgb(${r},${g},${b})`;
+    const CSS_NAMED_COLORS = {
+        aliceblue:'f0f8ff',antiquewhite:'faebd7',aqua:'00ffff',aquamarine:'7fffd4',azure:'f0ffff',
+        beige:'f5f5dc',bisque:'ffe4c4',black:'000000',blanchedalmond:'ffebcd',blue:'0000ff',
+        blueviolet:'8a2be2',brown:'a52a2a',burlywood:'deb887',cadetblue:'5f9ea0',chartreuse:'7fff00',
+        chocolate:'d2691e',coral:'ff7f50',cornflowerblue:'6495ed',cornsilk:'fff8dc',crimson:'dc143c',
+        cyan:'00ffff',darkblue:'00008b',darkcyan:'008b8b',darkgoldenrod:'b8860b',darkgray:'a9a9a9',
+        darkgreen:'006400',darkgrey:'a9a9a9',darkkhaki:'bdb76b',darkmagenta:'8b008b',darkolivegreen:'556b2f',
+        darkorange:'ff8c00',darkorchid:'9932cc',darkred:'8b0000',darksalmon:'e9967a',darkseagreen:'8fbc8f',
+        darkslateblue:'483d8b',darkslategray:'2f4f4f',darkslategrey:'2f4f4f',darkturquoise:'00ced1',darkviolet:'9400d3',
+        deeppink:'ff1493',deepskyblue:'00bfff',dimgray:'696969',dimgrey:'696969',dodgerblue:'1e90ff',
+        firebrick:'b22222',floralwhite:'fffaf0',forestgreen:'228b22',fuchsia:'ff00ff',gainsboro:'dcdcdc',
+        ghostwhite:'f8f8ff',gold:'ffd700',goldenrod:'daa520',gray:'808080',green:'008000',
+        greenyellow:'adff2f',grey:'808080',honeydew:'f0fff0',hotpink:'ff69b4',indianred:'cd5c5c',
+        indigo:'4b0082',ivory:'fffff0',khaki:'f0e68c',lavender:'e6e6fa',lavenderblush:'fff0f5',
+        lawngreen:'7cfc00',lemonchiffon:'fffacd',lightblue:'add8e6',lightcoral:'f08080',lightcyan:'e0ffff',
+        lightgoldenrodyellow:'fafad2',lightgray:'d3d3d3',lightgreen:'90ee90',lightgrey:'d3d3d3',lightpink:'ffb6c1',
+        lightsalmon:'ffa07a',lightseagreen:'20b2aa',lightskyblue:'87cefa',lightslategray:'778899',lightslategrey:'778899',
+        lightsteelblue:'b0c4de',lightyellow:'ffffe0',lime:'00ff00',limegreen:'32cd32',linen:'faf0e6',
+        magenta:'ff00ff',maroon:'800000',mediumaquamarine:'66cdaa',mediumblue:'0000cd',mediumorchid:'ba55d3',
+        mediumpurple:'9370db',mediumseagreen:'3cb371',mediumslateblue:'7b68ee',mediumspringgreen:'00fa9a',mediumturquoise:'48d1cc',
+        mediumvioletred:'c71585',midnightblue:'191970',mintcream:'f5fffa',mistyrose:'ffe4e1',moccasin:'ffe4b5',
+        navajowhite:'ffdead',navy:'000080',oldlace:'fdf5e6',olive:'808000',olivedrab:'6b8e23',
+        orange:'ffa500',orangered:'ff4500',orchid:'da70d6',palegoldenrod:'eee8aa',palegreen:'98fb98',
+        paleturquoise:'afeeee',palevioletred:'db7093',papayawhip:'ffefd5',peachpuff:'ffdab9',peru:'cd853f',
+        pink:'ffc0cb',plum:'dda0dd',powderblue:'b0e0e6',purple:'800080',rebeccapurple:'663399',
+        red:'ff0000',rosybrown:'bc8f8f',royalblue:'4169e1',saddlebrown:'8b4513',salmon:'fa8072',
+        sandybrown:'f4a460',seagreen:'2e8b57',seashell:'fff5ee',sienna:'a0522d',silver:'c0c0c0',
+        skyblue:'87ceeb',slateblue:'6a5acd',slategray:'708090',slategrey:'708090',snow:'fffafa',
+        springgreen:'00ff7f',steelblue:'4682b4',tan:'d2b48c',teal:'008080',thistle:'d8bfd8',
+        tomato:'ff6347',turquoise:'40e0d0',violet:'ee82ee',wheat:'f5deb3',white:'ffffff',
+        whitesmoke:'f5f5f5',yellow:'ffff00',yellowgreen:'9acd32'
+    };
+
+    function escapeHtml(value){
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
     }
 
-    function hexToRgb(hex){
-        hex = hex.replace('#','');
-        if(hex.length === 3) hex = hex.split('').map(c=>c+c).join('');
-        const bigint = parseInt(hex,16);
-        return { r:(bigint>>16)&255, g:(bigint>>8)&255, b:bigint&255 };
+    function parseAlpha(token){
+        if (token === undefined) return 1;
+        const trimmed = String(token).trim();
+        if (trimmed.endsWith('%')) {
+            const pct = parseFloat(trimmed.slice(0, -1));
+            return Number.isFinite(pct) ? clamp(pct / 100, 0, 1) : 1;
+        }
+        const num = parseFloat(trimmed);
+        return Number.isFinite(num) ? clamp(num, 0, 1) : 1;
+    }
+
+    function parseHexColor(str){
+        const m = str.match(/^#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/);
+        if (!m) return null;
+        let hex = m[1];
+        if (hex.length === 3 || hex.length === 4) {
+            hex = hex.split('').map(c => c + c).join('');
+        }
+        return {
+            r: parseInt(hex.slice(0, 2), 16),
+            g: parseInt(hex.slice(2, 4), 16),
+            b: parseInt(hex.slice(4, 6), 16),
+            alpha: hex.length === 8 ? Math.round((parseInt(hex.slice(6, 8), 16) / 255) * 1000) / 1000 : 1
+        };
+    }
+
+    function parseRgbColor(str){
+        const m = str.match(/^rgba?\(\s*([^)]+)\s*\)$/i);
+        if (!m) return null;
+        const parts = m[1].replace(/\//g, ' ').split(/[\s,]+/).filter(Boolean);
+        if (parts.length < 3 || parts.length > 4) return null;
+        const toChannel = token => {
+            if (token.endsWith('%')) {
+                const p = parseFloat(token.slice(0, -1));
+                return Number.isFinite(p) ? clamp((p / 100) * 255, 0, 255) : NaN;
+            }
+            const v = parseFloat(token);
+            return Number.isFinite(v) ? clamp(v, 0, 255) : NaN;
+        };
+        const r = toChannel(parts[0]);
+        const g = toChannel(parts[1]);
+        const b = toChannel(parts[2]);
+        if (!Number.isFinite(r) || !Number.isFinite(g) || !Number.isFinite(b)) return null;
+        return { r, g, b, alpha: parseAlpha(parts[3]) };
+    }
+
+    function parseHslColor(str){
+        const m = str.match(/^hsla?\(\s*([^)]+)\s*\)$/i);
+        if (!m) return null;
+        const parts = m[1].replace(/\//g, ' ').split(/[\s,]+/).filter(Boolean);
+        if (parts.length < 3 || parts.length > 4) return null;
+        const hueToken = parts[0].toLowerCase();
+        let hueDeg;
+        if (hueToken.endsWith('deg')) hueDeg = parseFloat(hueToken.slice(0, -3));
+        else if (hueToken.endsWith('rad')) hueDeg = parseFloat(hueToken.slice(0, -3)) * (180 / Math.PI);
+        else if (hueToken.endsWith('grad')) hueDeg = parseFloat(hueToken.slice(0, -4)) * 0.9;
+        else if (hueToken.endsWith('turn')) hueDeg = parseFloat(hueToken.slice(0, -4)) * 360;
+        else hueDeg = parseFloat(hueToken);
+        const sPct = parts[1].endsWith('%') ? parseFloat(parts[1].slice(0, -1)) : NaN;
+        const lPct = parts[2].endsWith('%') ? parseFloat(parts[2].slice(0, -1)) : NaN;
+        if (!Number.isFinite(hueDeg) || !Number.isFinite(sPct) || !Number.isFinite(lPct)) return null;
+
+        const h = ((hueDeg % 360) + 360) % 360;
+        const s = clamp(sPct / 100, 0, 1);
+        const l = clamp(lPct / 100, 0, 1);
+        const c = (1 - Math.abs(2 * l - 1)) * s;
+        const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+        const mod = l - c / 2;
+        let r1 = 0, g1 = 0, b1 = 0;
+        if (h < 60) { r1 = c; g1 = x; }
+        else if (h < 120) { r1 = x; g1 = c; }
+        else if (h < 180) { g1 = c; b1 = x; }
+        else if (h < 240) { g1 = x; b1 = c; }
+        else if (h < 300) { r1 = x; b1 = c; }
+        else { r1 = c; b1 = x; }
+
+        return {
+            r: (r1 + mod) * 255,
+            g: (g1 + mod) * 255,
+            b: (b1 + mod) * 255,
+            alpha: parseAlpha(parts[3])
+        };
+    }
+
+    function parseColorToRgb(colorStr){
+        if (typeof colorStr !== 'string') return null;
+        const trimmed = colorStr.trim();
+        if (!trimmed) return null;
+        if (trimmed.startsWith('#')) return parseHexColor(trimmed);
+        if (/^rgba?\(/i.test(trimmed)) return parseRgbColor(trimmed);
+        if (/^hsla?\(/i.test(trimmed)) return parseHslColor(trimmed);
+        const lower = trimmed.toLowerCase();
+        if (Object.prototype.hasOwnProperty.call(CSS_NAMED_COLORS, lower)) {
+            return parseHexColor(`#${CSS_NAMED_COLORS[lower]}`);
+        }
+        return null;
+    }
+
+    function adjustBrightness(colorStr, amount){
+        const safeAmount = Number.isFinite(Number(amount)) ? Number(amount) : 0;
+        const rgb = parseColorToRgb(colorStr);
+        if (!rgb) {
+            if (typeof colorStr === 'string' && /^[a-zA-Z]{1,32}$/.test(colorStr.trim())) {
+                return colorStr.trim();
+            }
+            return 'rgb(255,255,255)';
+        }
+        const r = Math.round(clamp(rgb.r * (1 + safeAmount), 0, 255)) || 0;
+        const g = Math.round(clamp(rgb.g * (1 + safeAmount), 0, 255)) || 0;
+        const b = Math.round(clamp(rgb.b * (1 + safeAmount), 0, 255)) || 0;
+        if (rgb.alpha !== undefined && rgb.alpha < 1) {
+            return `rgba(${r},${g},${b},${rgb.alpha})`;
+        }
+        return `rgb(${r},${g},${b})`;
     }
 
     function clamp(value, min, max){ return Math.min(Math.max(value,min),max); }
