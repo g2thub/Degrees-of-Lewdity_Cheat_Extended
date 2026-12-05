@@ -198,6 +198,25 @@ async function run() {
     });
     const page = await context.newPage();
 
+    const tinyPng = Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
+      "base64",
+    );
+    const tinySvg = '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"></svg>';
+    const originUrl = new URL(ready.url).origin;
+    await context.route("**/img/**", route => {
+      const reqUrl = route.request().url();
+      if (!reqUrl.startsWith(originUrl + "/img/")) {
+        return route.continue();
+      }
+      const isSvg = reqUrl.toLowerCase().split("?")[0].endsWith(".svg");
+      return route.fulfill({
+        status: 200,
+        contentType: isSvg ? "image/svg+xml" : "image/png",
+        body: isSvg ? tinySvg : tinyPng,
+      });
+    });
+
     page.on("console", msg => {
       const entry = `[${msg.type()}] ${msg.text()}`;
       consoleLogs.push(entry);

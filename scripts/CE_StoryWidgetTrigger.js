@@ -227,68 +227,195 @@
         }
     }
 
-    function applyNpcListEntries(vars, listSpec, cloneFn) {
-        if (!vars) return;
+    const CANONICAL_CLOTHING_KEYS = Object.freeze([
+        "index",
+        "slot",
+        "name",
+        "name_cap",
+        "variable",
+        "set",
+        "modder",
+        "outfitPrimary",
+        "outfitSecondary",
+    ]);
+
+    function resolveNameList(host, vars) {
+        return Array.isArray(host?.setup?.NPCNameList)
+            ? host.setup.NPCNameList
+            : (Array.isArray(vars?.NPCNameList) ? vars.NPCNameList : null);
+    }
+
+    function applyNpcListEntries(vars, listSpec, cloneFn, host) {
+        if (!vars) return [];
         if (!Array.isArray(vars.NPCList)) vars.NPCList = [];
         const entries = Array.isArray(listSpec)
             ? listSpec.map((item, index) => [index, item])
             : Object.entries(listSpec);
+        const applied = [];
+        const baseNpc = isPlainObject(host?.setup?.baseNPC) ? host.setup.baseNPC : null;
         for (const [rawIdx, patch] of entries) {
             const idx = Number(rawIdx);
             if (!Number.isInteger(idx) || idx < 0 || !isPlainObject(patch)) continue;
-            if (!isPlainObject(vars.NPCList[idx])) vars.NPCList[idx] = {};
+            if (!isPlainObject(vars.NPCList[idx])) {
+                vars.NPCList[idx] = baseNpc ? cloneFn(baseNpc) : {};
+            }
             mergePlainObjects(vars.NPCList[idx], patch, cloneFn);
+            const slotObj = vars.NPCList[idx];
+            if (slotObj.intro === undefined) slotObj.intro = 0;
+            if (slotObj.role === undefined) slotObj.role = "normal";
+            if (patch.name && slotObj.name_known === undefined) slotObj.name_known = 1;
+            if (slotObj.description === undefined) slotObj.description = patch.name || "person";
+            if (slotObj.fullDescription === undefined) slotObj.fullDescription = patch.name || "person";
+            applied.push([idx, patch]);
         }
+        return applied;
     }
 
-    function applyNpcsPreset(npcsSpec, ctx) {
-        const { host, vars } = ctx;
-        const helpers = getShared(host).resolveHelpers(host);
-        const cloneFn = helpers.cloneValue;
-        const writes = [];
-        if (!vars || npcsSpec == null) return writes;
+    function collectNpcOperations(npcsSpec) {
+        const slotEntries = [];
+        const namedOps = [];
 
         if (Array.isArray(npcsSpec)) {
             for (const entry of npcsSpec) {
                 if (typeof entry === "string" && entry.trim()) {
-                    patchNamedNpc(host, vars, entry.trim(), { init: 1 }, cloneFn);
-                    writes.push({ path: `V.NPCName[${entry.trim()}]`, value: { init: 1 } });
+                    const name = entry.trim();
+                    namedOps.push({ name, patch: { init: 1 }, writePath: `V.NPCName[${name}]`, writeValue: { init: 1 } });
                 } else if (isPlainObject(entry)) {
                     if (entry.slot != null || entry.npcListIndex != null) {
                         const slot = Number(entry.slot ?? entry.npcListIndex);
                         const rest = { ...entry };
                         delete rest.slot;
                         delete rest.npcListIndex;
-                        applyNpcListEntries(vars, { [slot]: rest }, cloneFn);
-                        writes.push({ path: `V.NPCList.${slot}`, value: rest });
+                        if (Number.isInteger(slot) && slot >= 0) {
+                            slotEntries.push([slot, rest, `V.NPCList.${slot}`]);
+                        }
                     } else {
                         const npcName = entry.name || entry.id || entry.nam;
                         if (typeof npcName === "string" && npcName.trim()) {
+                            const name = npcName.trim();
                             const patch = { ...entry };
                             delete patch.name;
                             delete patch.id;
                             delete patch.nam;
-                            patchNamedNpc(host, vars, npcName.trim(), patch, cloneFn);
-                            writes.push({ path: `V.NPCName[${npcName.trim()}]`, value: patch });
+                            namedOps.push({ name, patch, writePath: `V.NPCName[${name}]`, writeValue: patch });
                         }
                     }
                 }
             }
-            return writes;
+            return { slotEntries, namedOps };
         }
 
-        if (!isPlainObject(npcsSpec)) return writes;
+        if (!isPlainObject(npcsSpec)) return { slotEntries, namedOps };
         for (const [key, patch] of Object.entries(npcsSpec)) {
             if (key === "NPCList" && (Array.isArray(patch) || isPlainObject(patch))) {
-                applyNpcListEntries(vars, patch, cloneFn);
-                writes.push({ path: "V.NPCList", value: patch });
+                const listPairs = Array.isArray(patch)
+                    ? patch.map((item, index) => [index, item])
+                    : Object.entries(patch).map(([k, v]) => [Number(k), v]);
+                for (const [idx, item] of listPairs) {
+                    if (Number.isInteger(idx) && idx >= 0 && isPlainObject(item)) {
+                        slotEntries.push([idx, item, null]);
+                    }
+                }
+                slotEntries._rawNpcListWrite = { path: "V.NPCList", value: patch };
             } else if (/^\d+$/.test(key) && isPlainObject(patch)) {
-                applyNpcListEntries(vars, { [key]: patch }, cloneFn);
-                writes.push({ path: `V.NPCList.${key}`, value: patch });
+                slotEntries.push([Number(key), patch, `V.NPCList.${key}`]);
             } else {
-                patchNamedNpc(host, vars, key, patch, cloneFn);
-                writes.push({ path: `V.NPCName[${key}]`, value: patch });
+                namedOps.push({ name: key, patch, writePath: `V.NPCName[${key}]`, writeValue: patch });
             }
+        }
+        return { slotEntries, namedOps };
+    }
+
+    function syncActiveSlotSpeaker(host, vars, sortedSlots) {
+        if (!sortedSlots.length) return;
+        const firstSlot = sortedSlots[0][0];
+        vars.index = firstSlot;
+        const primary = vars.NPCList?.[firstSlot];
+        if (primary?.pronoun) {
+            vars.pronoun = primary.pronoun;
+        } else if (vars.pronoun == null || vars.pronoun === 0) {
+            vars.pronoun = primary?.gender === "f" ? "f" : "m";
+        }
+        if (!Array.isArray(vars.npcrow)) vars.npcrow = [];
+        if (!Array.isArray(vars.npc)) vars.npc = [];
+        if (!Array.isArray(vars.npcnum)) vars.npcnum = [];
+        const nameList = resolveNameList(host, vars);
+        for (const [idx, patch] of sortedSlots) {
+            const slotName = patch?.name || vars.NPCList?.[idx]?.fullDescription;
+            if (typeof slotName === "string" && Array.isArray(nameList)) {
+                const nameIdx = nameList.indexOf(slotName);
+                if (nameIdx >= 0 && !vars.npcrow.includes(idx)) {
+                    vars.npcrow.push(idx);
+                    if (!vars.npc.includes(slotName)) vars.npc.push(slotName);
+                    if (!vars.npcnum.includes(nameIdx)) vars.npcnum.push(nameIdx);
+                }
+            }
+        }
+    }
+
+    function maybeInitDoLSlotNpcs(host, vars, sortedSlots, shared) {
+        if (!sortedSlots.length) return;
+        if (!shared?.hasWikifier?.(host)) return;
+        if (
+            shared.widgetExists(host, "npc") !== true ||
+            shared.widgetExists(host, "clearnpc") !== true ||
+            shared.widgetExists(host, "personselect") !== true
+        ) {
+            return;
+        }
+        const nameList = resolveNameList(host, vars);
+        if (!Array.isArray(nameList)) return;
+        const namedSlots = sortedSlots.filter(([idx, patch]) => (
+            idx <= 5 && typeof patch?.name === "string" && nameList.includes(patch.name)
+        ));
+        if (!namedSlots.length) return;
+
+        if (!Array.isArray(vars.NPCList)) vars.NPCList = [];
+        if (!Array.isArray(vars.npc)) vars.npc = [];
+        if (!Array.isArray(vars.npcnum)) vars.npcnum = [];
+        if (!Array.isArray(vars.npcrow)) vars.npcrow = [];
+        const sinkEl = host?.document?.createElement ? host.document.createElement("div") : null;
+        shared.wikifyText(host, "<<clearnpc>>", sinkEl);
+        for (const [idx, patch] of namedSlots) {
+            shared.wikifyText(host, shared.formatWidgetCall("npc", [patch.name, idx + 1]), sinkEl);
+        }
+        shared.wikifyText(host, shared.formatWidgetCall("personselect", [sortedSlots[0][0]]), sinkEl);
+        if (Object.prototype.hasOwnProperty.call(vars, "endeventerror")) {
+            delete vars.endeventerror;
+        }
+    }
+
+    function applyNpcsPreset(npcsSpec, ctx) {
+        const { host, vars } = ctx;
+        const shared = getShared(host);
+        const helpers = shared.resolveHelpers(host);
+        const cloneFn = helpers.cloneValue;
+        const writes = [];
+        if (!vars || npcsSpec == null) return writes;
+
+        const { slotEntries, namedOps } = collectNpcOperations(npcsSpec);
+        if (slotEntries.length > 0) {
+            const sortedSlots = [...slotEntries].sort((a, b) => a[0] - b[0]);
+            maybeInitDoLSlotNpcs(host, vars, sortedSlots, shared);
+            const listMap = Object.fromEntries(sortedSlots.map(([idx, patch]) => [idx, patch]));
+            applyNpcListEntries(vars, listMap, cloneFn, host);
+            syncActiveSlotSpeaker(host, vars, sortedSlots);
+
+            const recordedPaths = new Set();
+            for (const [idx, patch, writePath] of sortedSlots) {
+                if (writePath && !recordedPaths.has(writePath)) {
+                    recordedPaths.add(writePath);
+                    writes.push({ path: writePath, value: patch });
+                }
+            }
+            if (slotEntries._rawNpcListWrite) {
+                writes.push(slotEntries._rawNpcListWrite);
+            }
+        }
+
+        for (const op of namedOps) {
+            patchNamedNpc(host, vars, op.name, op.patch, cloneFn);
+            writes.push({ path: op.writePath, value: op.writeValue });
         }
         return writes;
     }
@@ -306,7 +433,14 @@
             const found = spec.name && Array.isArray(list)
                 ? list.find(item => item && (item.name === spec.name || item.variable === spec.name))
                 : null;
-            return found ? { ...cloneFn(found), ...cloneFn(spec) } : cloneFn(spec);
+            if (!found) return cloneFn(spec);
+            const merged = { ...cloneFn(found), ...cloneFn(spec) };
+            for (const key of CANONICAL_CLOTHING_KEYS) {
+                if (Object.prototype.hasOwnProperty.call(found, key)) {
+                    merged[key] = cloneFn(found[key]);
+                }
+            }
+            return merged;
         }
         return null;
     }

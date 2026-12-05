@@ -1262,3 +1262,83 @@ test('Slice 4: reusable declarative setup presets (time, location, npcs, items, 
   assert.equal(host.Time.hour, initialHour);
   assert.equal(host.Time.weekDay, initialWeekDay);
 });
+
+test('Regression: applyNpcsPreset initializes DoL NPC speaker state, skips <<npc>> on named-only setup, and applyClothingPreset preserves canonical variable identity', () => {
+  const widgetTrigger = require('../scripts/CE_StoryWidgetTrigger.js');
+  const macroCalls = [];
+  const host = createSugarCubeMockHost({
+    passages: ['Bedroom', 'Gwylan Scene'],
+    widgets: {
+      clearnpc() {
+        macroCalls.push(['clearnpc']);
+        host.V.NPCList = [{}, {}, {}, {}, {}, {}];
+        host.V.npc = [];
+        host.V.npcnum = [];
+        host.V.npcrow = [];
+        host.V.pronoun = 0;
+      },
+      npc(name, rawSlot) {
+        const slot = rawSlot ? Number(rawSlot) - 1 : 0;
+        macroCalls.push(['npc', name, slot]);
+        const idx = host.V.NPCNameList.indexOf(name);
+        host.V.NPCName[idx].love = 0; // simulate <<initnpc>> default reset before patch
+        host.V.NPCName[idx].init = 1;
+        host.V.NPCList[slot] = { fullDescription: name, description: name, intro: 1, pronoun: 'm', gender: 'm' };
+        host.V.npc.push(name);
+        host.V.npcnum.push(idx);
+        host.V.npcrow.push(slot);
+      },
+      personselect(rawIdx) {
+        const idx = Number(rawIdx);
+        macroCalls.push(['personselect', idx]);
+        host.V.index = idx;
+        host.V.pronoun = host.V.NPCList[idx]?.pronoun;
+      },
+    },
+  });
+  host.setup.clothes = {
+    upper: [
+      { index: 87, slot: 'upper', name: 'patient gown', name_cap: 'Patient gown', variable: 'patient', set: 'patient', type: ['asylum'], integrity: 100 },
+    ],
+  };
+
+  // 1. Named NPC with explicit slot 0 (e.g. Gwylan Chastity Removal Gold 3):
+  // runs <<clearnpc>>, <<npc "Gwylan" 1>>, <<personselect 0>>, preserves love=5 override, and preserves variable='patient'.
+  widgetTrigger.applyNpcsPreset({
+    Gwylan: { init: 1, love: 5, dom: 10 },
+    0: { name: 'Gwylan', pronoun: 'm', gender: 'm' },
+  }, { host, vars: host.V });
+  widgetTrigger.applyClothingPreset({
+    worn: {
+      upper: { name: 'patient gown', variable: 'patientgown', colour: 'white' },
+    },
+  }, { host, vars: host.V });
+
+  assert.deepEqual(macroCalls, [
+    ['clearnpc'],
+    ['npc', 'Gwylan', 0],
+    ['personselect', 0],
+  ]);
+  assert.equal(host.V.index, 0);
+  assert.equal(host.V.pronoun, 'm');
+  assert.equal(host.V.NPCList[0].intro, 1);
+  assert.equal(host.V.NPCList[0].fullDescription, 'Gwylan');
+  assert.equal(host.C.npc.Gwylan.love, 5);
+  assert.equal(host.V.worn.upper.variable, 'patient');
+  assert.equal(host.V.worn.upper.index, 87);
+  assert.equal(host.V.worn.upper.colour, 'white');
+
+  // 2. Named-only setup (no slot entry) must NOT invoke <<clearnpc>> / <<npc>>:
+  macroCalls.length = 0;
+  widgetTrigger.applyNpcsPreset({ Robin: { love: 70 } }, { host, vars: host.V });
+  assert.deepEqual(macroCalls, []);
+  assert.equal(host.C.npc.Robin.love, 70);
+
+  // 3. Fallback mock host without SugarCube NPC macros still sets safe speaker & intro defaults:
+  const plainHost = createSugarCubeMockHost({ passages: ['Bedroom'] });
+  widgetTrigger.applyNpcsPreset({ 0: { name: 'Gwylan', pronoun: 'm', gender: 'm' } }, { host: plainHost, vars: plainHost.V });
+  assert.equal(plainHost.V.index, 0);
+  assert.equal(plainHost.V.pronoun, 'm');
+  assert.equal(plainHost.V.NPCList[0].intro, 0);
+  assert.equal(plainHost.V.NPCList[0].fullDescription, 'Gwylan');
+});
