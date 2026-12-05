@@ -86,14 +86,14 @@
 	<!--架構優化 by 北極星@ QQ 北极星mod测试群521994232-->
 	<!--言靈管理功能優化 by隨風飄逸@ QQ 污度孤儿中国模组交流群671114833-->
 		<summary><span class="gold">言靈集</span></summary><br>
-		<<if $cccheat is undefined>>
+		<<if $cccheat is undefined or not Array.isArray($cccheat)>>
 			<<set $cccheat to []>>
 			<<set $cccheat_name to []>>
 			<<set $cccheat_display to "">>
 			<<set $cccheat_name_display to "">>
 		<<else>>
 		    <!--自檢，防止第三方言靈管理模組新增言靈造成言靈管理索引失效（CE的言靈管理索引依靠言靈名稱做索引）-->
-		    <<if $cccheat_name.length != $cccheat.length or $cccheat_name is undefined>>
+		    <<if $cccheat_name is undefined or not Array.isArray($cccheat_name) or $cccheat_name.length isnot $cccheat.length>>
 		        <<run alert("作弊拓展：檢測到第三方言靈管理造成作弊拓展言靈索引（言靈名稱）失效，言靈名稱將全數重新命名。")>>
 		        <<set $cccheat_name to []>>
 		        <<for _i to 0; _i lt $cccheat.length; _i++>>
@@ -104,11 +104,14 @@
 		
 		<<for _i to 0; _i lt $cccheat.length; _i++>>
 			<<set _j to _i + 1>>
-			<<if _args[0] is "left">>
-				(_j) $cccheat[_i]<br>
-			<<elseif _args[0] is "cheat_menu">>
-				(_j) $cccheat[_i]
-				<<if _j%10 is 0>>
+			<<if _args[0] is "left" or _args[0] is "cheat_menu">>
+				<span class="CE-yanling-item"><<script>>
+					const entry = document.createElement("span");
+					entry.className = "CE-yanling-text";
+					entry.textContent = "(" + State.temporary.j + ") " + String(State.variables.cccheat?.[State.temporary.i] ?? "");
+					output.appendChild(entry);
+				<</script>></span>
+				<<if _args[0] is "left" or _j % 10 is 0>>
 					<br>
 				<</if>>
 			<</if>>	
@@ -132,26 +135,25 @@
 		<span class="gold">在此輸入言靈名稱(可留空)</span><br>
 		<<textbox "_cccheat_name" $cccheat_name_display>><br>
 		<<button "加入">>
-		    <<if _args[0] is "cheat_menu">>
+		    <<if _args[0] is "cheat_menu" and document.getElementById("cccheatarea") isnot null>>
 		        <<set _cccheat to document.getElementById("cccheatarea").value>>
 		    <</if>>    
-			<<if _cccheat != "">>
+			<<if typeof _cccheat is "string" and _cccheat != "">>
 				<<set $cccheat[$cccheat.length] to _cccheat>>
-				<<if _cccheat_name is "">>
+				<<if _cccheat_name is "" or _cccheat_name is undefined>>
 				    <<set _cccheat_name to "言靈NO." + ($cccheat_name.length + 1)>>
 				<</if>>
 				<<set _name_fix_no to 0>>
 				<<set _cccheat_name_temp to _cccheat_name>>
 				<<set _cccheat_name_temp2 to _cccheat_name>>
-				<<for _l to -1; _l lt $cccheat_name.length; _l++>> <!--檢查當前是否已經有相同命名的言靈-->
+				<<for _l to 0; _l lt $cccheat_name.length; _l++>> <!--檢查當前是否已經有相同命名的言靈-->
 				    <<if _cccheat_name_temp is $cccheat_name[_l]>>
 				        <<set _name_fix_no += 1 >>
 				        <<set _cccheat_name_temp to _cccheat_name_temp2 + "-" + _name_fix_no>> <!--自動重新命名(名字後加編號-->
 				        <<set _l to -1>> <!-- 迴圈重置，重新檢查重新命名後的言靈名稱是否有重複的-->
-				    <<else>>
-				        <<set _cccheat_name to _cccheat_name_temp>><!--當無重複命名時套用新名稱-->
 				    <</if>>
 				<</for>>
+				<<set _cccheat_name to _cccheat_name_temp>><!--當無重複命名時套用新名稱-->
 				<<set $cccheat_name[$cccheat_name.length] to _cccheat_name>>	
 				<<set $cccheat_display to "">>
 				<<set $cccheat_name_display to "">>	
@@ -173,13 +175,13 @@
 			<summary><span style="color: gold;">選擇言靈：</span></summary><br>
 		<<listbox "_cccount" autoselect>><<option "未选中">><<optionsfrom $cccheat_name>><</listbox>><br>
 		<<button "查看选中">>
+			<<set _cccheat_display_temp to "">>
 			<<if _cccount isnot "未选中">>
 				<<for _l to 0 ;_l lt $cccheat_name.length ;_l++>>
 					<<if _cccount is $cccheat_name[_l]>>
-					    <<if document.getElementById("cccheatarea") isnot null>>
-					        <<set _cccheat_display_temp to $cccheat[_l]>>    
-						<</if>>
-						<<set $cccheat_display to $cccheat[_l]>>    
+					    <<set _cccheat_display_temp to $cccheat[_l]>>
+						<<set $cccheat_display to $cccheat[_l]>>
+						<<break>>
 					<</if>>	
 				<</for>>
 				<<set $cccheat_name_display to _cccount>>
@@ -193,7 +195,9 @@
 			<<if _args[0] is "cheat_menu">>		<!--當在作弊選單內時，更新選單顯示-->
 				<!--<<replace #cheat_extended_options>><<cheat_extended_options>><</replace>>-->
 				<<replace #CE_settingsDiv>><<swich_yanling>><br><br><</replace>>
-				<<set document.getElementById("cccheatarea").value to _cccheat_display_temp>>
+				<<if document.getElementById("cccheatarea") isnot null>>
+					<<set document.getElementById("cccheatarea").value to _cccheat_display_temp>>
+				<</if>>
 			<</if>>	
 		<</button>><br>
 		
@@ -201,36 +205,34 @@
             <<if _cccount isnot "未选中">>
                 <<for _l to 0; _l lt $cccheat_name.length; _l++>>
                     <<if _cccount is $cccheat_name[_l]>>
-                        <<if document.getElementById("cccheatarea") isnot null>>
+                        <<if _args[0] is "cheat_menu" and document.getElementById("cccheatarea") isnot null>>
                             <<set _cccheat to document.getElementById("cccheatarea").value>>
-                            <<if _cccheat != "">>
-                                <<set $cccheat[_l] to _cccheat>>
-                            <</if>>
-                        <<else>>
-                            <<if _cccheat != "">>
-                                <<set $cccheat[_l] to _cccheat>>
-                            <</if>>
                         <</if>>
-                    <</if>>
-
-                    <<if _cccheat_name is "">>
-                        <<set _cccheat_name to "言靈NO." + $cccheat_name.length>>
-                    <</if>>
-                    <<set _name_fix_no to 0>>
-                    <<set _cccheat_name_temp to _cccheat_name>>
-                    <<set _cccheat_name_temp2 to _cccheat_name>>
-
-                    <<for _i to -1; _i lt $cccheat_name.length; _i++>> <!--檢查當前是否已經有相同命名的言靈-->
-                        <<if _cccheat_name_temp is $cccheat_name[_i]>>
-                            <<set _name_fix_no += 1>>
-                            <<set _cccheat_name_temp to _cccheat_name_temp2 + "-" + _name_fix_no>> <!--自動重新命名 (名字後加編號)-->
-                            <<set _i to -1>> <!--迴圈重置，重新檢查重新命名後的言靈名稱是否有重複的-->
-                        <<else>>
-                            <<set _cccheat_name to _cccheat_name_temp>> <!--當無重複命名時套用新名稱-->
+                        <<if typeof _cccheat is "string" and _cccheat != "">>
+                            <<set $cccheat[_l] to _cccheat>>
                         <</if>>
-                    <</for>>
 
-                    <<set $cccheat_name[_l] to _cccheat_name>>
+                        <<set _editedName to (typeof _cccheat_name is "string" ? _cccheat_name : "")>>
+                        <<if _editedName is "">>
+                            <<set _editedName to "言靈NO." + (_l + 1)>>
+                        <</if>>
+                        <<set _name_fix_no to 0>>
+                        <<set _cccheat_name_temp to _editedName>>
+                        <<set _cccheat_name_temp2 to _editedName>>
+
+                        <<for _i to 0; _i lt $cccheat_name.length; _i++>> <!--檢查當前是否已經有相同命名的言靈-->
+                            <<if _i isnot _l and _cccheat_name_temp is $cccheat_name[_i]>>
+                                <<set _name_fix_no += 1>>
+                                <<set _cccheat_name_temp to _cccheat_name_temp2 + "-" + _name_fix_no>> <!--自動重新命名 (名字後加編號)-->
+                                <<set _i to -1>> <!--迴圈重置，重新檢查重新命名後的言靈名稱是否有重複的-->
+                            <</if>>
+                        <</for>>
+
+                        <<set $cccheat_name[_l] to _cccheat_name_temp>>
+                        <<set $cccheat_display to "">>
+                        <<set $cccheat_name_display to "">>
+                        <<break>>
+                    <</if>>
                 <</for>>
             <</if>>
 
@@ -250,6 +252,7 @@
 					<<if _cccount is $cccheat_name[_l]>>
 						<<set $cccheat.deleteAt(_l)>>
 						<<set $cccheat_name.deleteAt(_l)>>
+						<<break>>
 					<</if>>	
 				<</for>>
 			<</if>>
@@ -293,30 +296,34 @@
         <summary><span style="color: gold;">重新排列言靈</span></summary><br>
         在下方輸入數字<br>
         <!-- 數字輸入框 -->
-        起始位置: <input type="number" id="fromIndexInput" value="<<= $fromIndex>>" min="0" max="<<= $cccheat_name.length - 1>>" style="width: 50px; height: 30px;"><br>
-        目標位置: <input type="number" id="toIndexInput" value="<<= $toIndex>>" min="0" max="<<= $cccheat_name.length - 1>>" style="width: 50px; height: 30px;"><br>
+        起始位置: <input type="number" id="fromIndexInput" @value="$fromIndex" min="1" @max="Math.max(1, $cccheat_name?.length || 0)" style="width: 50px; height: 30px;"><br>
+        目標位置: <input type="number" id="toIndexInput" @value="$toIndex" min="1" @max="Math.max(1, $cccheat_name?.length || 0)" style="width: 50px; height: 30px;"><br>
 
         <<button "更新言靈索引">>
-            <<set _fromIndexValue to document.getElementById('fromIndexInput').value>>  <!-- 獲取起始索引的值 -->
-            <<set _toIndexValue to document.getElementById('toIndexInput').value>>  <!-- 獲取目標索引的值 -->
+            <<set _fromIndexValue to document.getElementById('fromIndexInput')?.value ?? "">>  <!-- 獲取起始索引的值 -->
+            <<set _toIndexValue to document.getElementById('toIndexInput')?.value ?? "">>  <!-- 獲取目標索引的值 -->
+            <<set _fromNum to parseInt(_fromIndexValue, 10)>>
+            <<set _toNum to parseInt(_toIndexValue, 10)>>
             <<if _fromIndexValue == "" or _toIndexValue == "" >>  <!-- 檢查是否有輸入值為空 -->
                 <<run alert("輸入錯誤：輸入索引不能為空白")>>  <!-- 彈窗提示錯誤 -->
-            <<elseif parseInt(_fromIndexValue) > $cccheat_name.length or parseInt(_toIndexValue) > $cccheat_name.length>>  <!-- 檢查索引是否超出範圍 -->
+            <<elseif Number.isNaN(_fromNum) or Number.isNaN(_toNum) or _fromNum lt 0 or _toNum lt 0>>
+                <<run alert("輸入錯誤：索引必須為正整數")>>
+            <<elseif not $cccheat_name or _fromNum > $cccheat_name.length or _toNum > $cccheat_name.length>>  <!-- 檢查索引是否超出範圍 -->
                 <<run alert("輸入錯誤：索引超過數組長度")>>  <!-- 彈窗提示錯誤 -->
-            <<elseif parseInt(_fromIndexValue) == 0 or parseInt(_toIndexValue) == 0>>  <!-- 檢查索引是否為零 -->
+            <<elseif _fromNum == 0 or _toNum == 0>>  <!-- 檢查索引是否為零 -->
                 <<run alert("輸入錯誤：索引不能為零")>>  <!-- 彈窗提示錯誤 -->
             <<else>>  <!-- 若索引有效，更新索引並移動元素 -->
-                <<set $fromIndex to parseInt(_fromIndexValue)>>  <!-- 更新起始索引（字串轉整數） -->
-                <<set $toIndex to parseInt(_toIndexValue)>>  <!-- 更新目標索引（字串轉整數） -->
+                <<set $fromIndex to _fromNum>>  <!-- 更新起始索引（字串轉整數） -->
+                <<set $toIndex to _toNum>>  <!-- 更新目標索引（字串轉整數） -->
                 <<run console.log("更新索引: fromIndex =", $fromIndex, "toIndex =", $toIndex)>>  <!-- 記錄更新索引信息 -->
-                <<set $fromIndex to $fromIndex - 1>>  <!-- 起始索引減一以符合數組索引 -->
-                <<set $toIndex to $toIndex - 1>>  <!-- 目標索引減一以符合數組索引 -->
-                <<set _item1 to $cccheat[$fromIndex]>>  <!-- 保存移動的元素 -->
-                <<set _item2 to $cccheat_name[$fromIndex]>>  <!-- 保存移動的元素名稱 -->
-                <<run $cccheat.splice($fromIndex, 1)>>  <!-- 從數組中移除元素 -->
-                <<run $cccheat_name.splice($fromIndex, 1)>>  <!-- 從數組中移除元素名稱 -->
-                <<run $cccheat.splice($toIndex, 0, _item1)>>  <!-- 在目標位置插入元素 -->
-                <<run $cccheat_name.splice($toIndex, 0, _item2)>>  <!-- 在目標位置插入元素名稱 -->
+                <<set _fromIdx to $fromIndex - 1>>  <!-- 起始索引減一以符合數組索引 -->
+                <<set _toIdx to $toIndex - 1>>  <!-- 目標索引減一以符合數組索引 -->
+                <<set _item1 to $cccheat[_fromIdx]>>  <!-- 保存移動的元素 -->
+                <<set _item2 to $cccheat_name[_fromIdx]>>  <!-- 保存移動的元素名稱 -->
+                <<run $cccheat.splice(_fromIdx, 1)>>  <!-- 從數組中移除元素 -->
+                <<run $cccheat_name.splice(_fromIdx, 1)>>  <!-- 從數組中移除元素名稱 -->
+                <<run $cccheat.splice(_toIdx, 0, _item1)>>  <!-- 在目標位置插入元素 -->
+                <<run $cccheat_name.splice(_toIdx, 0, _item2)>>  <!-- 在目標位置插入元素名稱 -->
 			    <<replace #CEstatebox>>
 			        <<CE_UiLists>>
 		        <</replace>>

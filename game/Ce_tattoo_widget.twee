@@ -351,7 +351,7 @@
                                     <<replace #result>>
                                         <div class="dol-desc">
                                             當前狀態：<span class="green">完成，切換場景後，狀態將更新。</span><br>
-                                            你將 <span class="blue">_CE_tattoo_text</span>
+                                            你將 <span class="blue"><<script>>output.appendChild(document.createTextNode(String(State.temporary.CE_tattoo_text ?? "")));<</script>></span>
                                             用 <<CE_tattoo_result_text _penstyle>> 在 
                                             <span class="blue"><<CE_tattoo_result_text _bodyPartSelected>></span> 上。
                                             屬性為 <span class="blue"><<CE_tattoo_result_text $skin[_bodyPartSelected].special>></span>
@@ -378,56 +378,21 @@
 </div>
 <</widget>>
 
-<<widget "CE_tattoo_color">>
-	<<set _ce_bw_text to $skin[_active_bodypart].writ_cn || $skin[_active_bodypart].writing>>
-	<<set _ce_bw_key to setup.bodywriting_namebyindex?.[$skin[_active_bodypart].index] || "">>
-	<<set _ce_is_custom_tattoo to _ce_bw_key.startsWith("tattoo_CE") or ($skin[_active_bodypart].index gte 1000 and $skin[_active_bodypart].index lte 1012)>>
-	<<if _ce_is_custom_tattoo>>
-		<<if $skin[_active_bodypart].color is "red">>
-			"<span class="red"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "orange">>
-			"<span class="orange"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "burntorange">>
-			"<span class="burntorange"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "yellow">>
-			"<span class="yellow"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "tangerine">>
-			"<span class="tangerine"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "ashy">>
-			"<span class="ashy"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "platinum">>
-			"<span class="platinum"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "softblond">>
-			"<span class="softblond"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "strawberry">>
-			"<span class="strawberry"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "gold">>
-			"<span class="gold"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "green">>
-			"<span class="green"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "lime-green">>
-			"<span class="lime-green"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "lblue">>
-			"<span class="lblue"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "blue">>
-			"<span class="blue"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "pink">>
-			"<span class="pink"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "purple">>
-			"<span class="purple"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "black">>
-			"<span class="black"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "white">>
-			"<span class="white"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "lustful">>
-			"<span class="lustful"><<print _ce_bw_text>></span>"
-		<<else>>
-			"<span class="red"><<print _ce_bw_text>></span>"
-		<</if>>
-	<<else>>
-		"<span class="purple"><<print _ce_bw_text>></span>"
+<<widget "CE_tattoo_color">><<silently>>
+	<<set _ce_part to $skin ? $skin[_active_bodypart] : null>>
+	<<if _ce_part>>
+		<<set _ce_bw_text to _ce_part.writ_cn || _ce_part.writing || "">>
+		<<set _ce_bw_key to setup.bodywriting_namebyindex?.[_ce_part.index] || "">>
+		<<set _ce_is_custom_tattoo to _ce_bw_key.startsWith("tattoo_CE") or (_ce_part.index gte 1000 and _ce_part.index lte 1012)>>
+		<<set _ce_allowed_colors to ["red", "orange", "burntorange", "yellow", "tangerine", "ashy", "platinum", "softblond", "strawberry", "gold", "green", "lime-green", "lblue", "blue", "pink", "purple", "black", "white", "lustful"]>>
+		<<set _ce_color_class to _ce_is_custom_tattoo ? (_ce_allowed_colors.includes(_ce_part.color) ? _ce_part.color : "red") : "purple">>
 	<</if>>
-<</widget>>
+<</silently>><<if _ce_part>>"<<script>>
+	const span = document.createElement("span");
+	span.className = String(State.temporary.ce_color_class || "purple");
+	span.textContent = String(State.temporary.ce_bw_text ?? "");
+	output.appendChild(span);
+<</script>>"<</if>><</widget>>
 
 <<widget "CE_tattoo_result_text">>
 	<<if _args[0] is "pen">>

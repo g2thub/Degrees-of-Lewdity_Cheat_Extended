@@ -1,11 +1,16 @@
 :: CE_inventory_helper [widget]
 <<widget "CE_inventory_helper">>
     <<set _allTypes = []>>
-    <<for _id, _item range setup.plants>>
-        <<if !_allTypes.includes(_item.type)>>
-            <<set _allTypes.push(_item.type)>>
-        <</if>>
-    <</for>>
+    <<if setup.foodstuff>>
+        <<for _id, _item range setup.foodstuff>>
+            <<if _item>>
+                <<set _itemType to _item.type || "other">>
+                <<if not _allTypes.includes(_itemType)>>
+                    <<set _allTypes.push(_itemType)>>
+                <</if>>
+            <</if>>
+        <</for>>
+    <</if>>
 
     <<set _select_amount = [1, 10, 100, 500, 1000]>>
 <div class="dol-settings dol-shadow">
@@ -68,41 +73,61 @@
 
 <<widget "CE_inventory_helper_dp">>
     <<set _tempProductType to _args[0]>>
-    <<set _tempAmount to _args[1]>>
-    <<for _id, _item range setup.plants>>
-            <<set _tempId to _id>>
-            <<if _item.type is _tempProductType>>
+    <<set _tempAmount to Number(_args[1]) || 1>>
+    <<if setup.foodstuff>>
+        <<for _id, _item range setup.foodstuff>>
+            <<if _item and (_item.type || "other") is _tempProductType>>
+                <<set _tempId to _id>>
+                <<set _itemLabel to _item.plural || _item.name || _tempId>>
+                <<set _linkLabel to _itemLabel + "（+" + _tempAmount + "）">>
                 <div class="dol-section plant_item" style="flex: 0 0 22%; display: flex; flex-direction: column; align-items: center; border: 1px solid #ccc; padding: 4px; border-radius: 4px; box-sizing: border-box; min-height: 80px;">
                     <!-- 圖標 + 連結一行 -->
                     <div style="display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%;">
-                        <img class="tending_icon"
-                             @src="`img/misc/icon/tending/` + setup.plants[_tempId].icon"
-                             width="32">
-                        <<capture _tempId _amount>>
-                            <span class="dol-link"><<link "{_item.plural}（+_amount）">>
+                        <<if _item.icon>>
+                            <img class="tending_icon"
+                                 @src="_item.icon.startsWith('img/') ? _item.icon : 'img/misc/icon/tending/' + _item.icon"
+                                 width="32">
+                        <</if>>
+                        <<capture _tempId _tempAmount _tempProductType>>
+                            <span class="dol-link"><<link `_linkLabel`>>
                                 <<CE_item_give _tempId _tempAmount>>
                                 <<replace #item_grid>>
-                                     <<CE_inventory_helper_dp _productType _amount>>
+                                     <<CE_inventory_helper_dp _tempProductType _tempAmount>>
                                 <</replace>>
                             <</link>></span>
                         <</capture>>
                     </div>
                     <!-- 數量在下面 -->
-                    <span style="margin-top: 4px;">數量: <<= $plants[_tempId]?.amount || 0>></span>
+                    <span style="margin-top: 4px;">數量: <<= ($foodstuff && $foodstuff[_tempId] ? $foodstuff[_tempId].amount : 0) || 0>></span>
                 </div>
             <</if>>
-    <</for>>
+        <</for>>
+    <</if>>
 <</widget>>
 
 <<widget "CE_item_give">>
-	<<if _args[0]>>
-		<<set $_type to _args[0]>>
-		<<if $plants[$_type] is undefined>>
-			<<set $plants[$_type] to {"name": setup.plants[$_type].name, "plural": setup.plants[$_type].plural, "amount": 0}>>
-		<<elseif $plants[$_type].name is undefined>>
-			<<set $plants[$_type] to {"name": setup.plants[$_type].name, "plural": setup.plants[$_type].plural, "amount": $plants[$_type].amount}>>
-		<</if>>
+	<<if _args[0] and setup.foodstuff and Object.prototype.hasOwnProperty.call(setup.foodstuff, _args[0])>>
+		<<set _type to _args[0]>>
+		<<set _def to setup.foodstuff[_type]>>
+		<<if _def>>
+			<<if $foodstuff is undefined>>
+				<<set $foodstuff to {}>>
+			<</if>>
+			<<if $foodstuff[_type] is undefined>>
+				<<set $foodstuff[_type] to {
+					"name": _def.name || _type,
+					"plural": _def.plural || _def.name || _type,
+					"amount": 0
+				}>>
+			<<elseif $foodstuff[_type].name is undefined>>
+				<<set $foodstuff[_type].name to _def.name || _type>>
+				<<if $foodstuff[_type].plural is undefined>>
+					<<set $foodstuff[_type].plural to _def.plural || _def.name || _type>>
+				<</if>>
+			<</if>>
 
-		<<set $plants[$_type].amount += (_args[1] ? _args[1] : 1)>>
+			<<set _delta to Number(_args[1])>>
+			<<set $foodstuff[_type].amount to (Number($foodstuff[_type].amount) || 0) + (Number.isFinite(_delta) and _delta gt 0 ? _delta : 1)>>
+		<</if>>
 	<</if>>
 <</widget>>
