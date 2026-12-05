@@ -39,6 +39,7 @@
     "scripts/CE_locationLabelsZhCN.js",
     "scripts/CE_fullMapTeleport.js",
     "scripts/CE_StoryVersionPolicy.js",
+    "scripts/CE_StoryRecipeSchema.js",
     "scripts/CE_StoryCatalog.js",
     "scripts/CE_StoryTimeAdapter.js",
     "scripts/CE_StoryClothingAdapter.js",
@@ -71,6 +72,11 @@
     "scripts/CE_StoryAdapter_Wave3C.js",
     "scripts/CE_StoryNativeLinkRegistry.js",
     "scripts/CE_StoryDirectEntryAdapter.js",
+    "scripts/CE_StorySandbox.js",
+    "scripts/CE_StoryPoolPin.js",
+    "scripts/CE_StoryWidgetTrigger.js",
+    "scripts/CE_StoryChastityOverride.js",
+    "scripts/CE_StoryRecipeRunner.js",
     "scripts/CE_StoryEventsTab.js"
   ],
   "tweeFileList": [
@@ -118,6 +124,7 @@
     "addon-replace/Widgets_6.txt",
     "addon-replace/StoryCaption.txt",
     "story-events.json",
+    "data/story/0.5.13.8/release-profile.json",
     "data/story/0.5.10.12/mvp-release-profile.json",
     "CHANGELOG.md",
     "readme.md",

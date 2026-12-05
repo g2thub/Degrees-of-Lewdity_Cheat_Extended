@@ -69,10 +69,13 @@ test('Wave 3 readiness keeps manifest, formal catalog, and deferred-family bound
     < boot.scriptFileList.indexOf('scripts/CE_StoryAdapter_Wave3A.js'), true);
   assert.equal(boot.scriptFileList.indexOf('scripts/CE_StoryLowRiskBulkContracts.js')
     < boot.scriptFileList.indexOf('scripts/CE_StoryAdapter_LowRiskBulk.js'), true);
-  assert.equal(registry.events.length, 453);
+  assert.equal(registry.schemaVersion, 2);
+  assert.equal(registry.gameVersion, '0.5.13.8');
+  assert.ok(registry.events.length >= 1000 && registry.events.length <= 2000);
+  assert.ok(registry.events.filter(event => event.playabilityTier === 'L2').length >= 9);
   assert.equal(registry.events.filter(event => event.adaptationStatus === 'verified').length, 5);
-  assert.equal(registry.events.filter(event => event.adaptationStatus === 'source-adapted').length, 132);
-  assert.equal(new Set(registry.events.map(event => event.eventId)).size, 453);
+  assert.equal(new Set(registry.events.map(event => event.interactionForm)).size, 7);
+  assert.equal(new Set(registry.events.map(event => event.eventId)).size, registry.events.length);
 
   const worklist = load('data/story-node-worklist-0.5.10.12.json');
   const deferred = {

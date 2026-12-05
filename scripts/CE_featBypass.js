@@ -8,6 +8,14 @@ function patchEarnFeatMacro() {
     
     macro.handler = function earnFeatPatched() {
         const featName = this.args[0];
+        const ceSandbox = (typeof setup !== 'undefined' && setup?.CEStorySandbox)
+            || (typeof window !== 'undefined' && window.setup?.CEStorySandbox)
+            || (typeof globalThis !== 'undefined' && globalThis.setup?.CEStorySandbox);
+        if (ceSandbox?.isActive?.()) {
+            console.log(`[cheat Extended] ⏸ 沙盒試玩中：已屏蔽成就 ${featName}`);
+            return;
+        }
+
         console.log(`[cheat Extended] ▶ 執行 earnFeat: ${featName}`);
 
         // 🚪 檢查全局開關

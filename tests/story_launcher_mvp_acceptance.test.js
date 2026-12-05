@@ -38,21 +38,31 @@ test('MVP profile freezes exactly five verified R1 launch IDs', () => {
   assert.equal(profile.scope.bulkContractsEnabled, false);
 });
 
-test('MVP profile, formal catalog, generated catalog and worklist agree without promoting bulk rows', () => {
+test('MVP profile, 0.5.13.8 release profile, formal catalog and worklist keep legacy 5 verified R1 IDs as L2 without promoting bulk rows', () => {
   const profile = load(PROFILE_PATH);
+  const releaseProfile = load('data/story/0.5.13.8/release-profile.json');
   const registry = load('story-events.json');
   const catalog = require('../scripts/CE_StoryCatalog.js');
   const worklist = load('data/story-node-worklist-0.5.10.12.json');
   const byId = new Map(registry.events.map(event => [event.eventId, event]));
   const workById = new Map(worklist.nodes.map(node => [node.eventId, node]));
+  const enabledIds = new Set(catalog.enabledEvents().map(event => event.eventId));
 
-  assert.deepEqual(new Set(catalog.enabledEvents().map(event => event.eventId)), EXPECTED_ID_SET);
-  assert.deepEqual(new Set(registry.events.filter(event => event.adaptationStatus === 'verified').map(event => event.eventId)), EXPECTED_ID_SET);
+  assert.equal(registry.schemaVersion, 2);
+  assert.equal(registry.gameVersion, releaseProfile.gameVersion);
+  assert.deepEqual(releaseProfile.mvpFiveEventIds, EXPECTED_IDS);
+  assert.equal(catalog.enabledEvents().length, registry.events.length);
+  assert.deepEqual(
+    new Set(registry.events.filter(event => event.adaptationStatus === 'verified').map(event => event.eventId)),
+    EXPECTED_ID_SET,
+  );
   for (const eventId of EXPECTED_IDS) {
     const event = byId.get(eventId);
     const node = workById.get(eventId);
     assert.ok(event, `missing formal event: ${eventId}`);
     assert.ok(node, `missing worklist node: ${eventId}`);
+    assert.equal(enabledIds.has(eventId), true);
+    assert.equal(event.playabilityTier, 'L2');
     assert.equal(event.gameVersion, profile.gameVersion);
     assert.equal(event.riskLevel, 'R1');
     assert.equal(event.adaptationStatus, 'verified');
@@ -60,8 +70,6 @@ test('MVP profile, formal catalog, generated catalog and worklist agree without 
     assert.equal(node.verified, true);
   }
 
-  const unverifiedFormal = registry.events.filter(event => !EXPECTED_ID_SET.has(event.eventId));
-  assert.equal(unverifiedFormal.every(event => event.adaptationStatus !== 'verified'), true);
   const bulkFiles = [
     'data/story/0.5.10.12/wave3a-contracts.json',
     'data/story/0.5.10.12/wave3-low-risk-bulk-contracts.json',

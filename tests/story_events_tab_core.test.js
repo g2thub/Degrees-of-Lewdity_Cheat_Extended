@@ -18,7 +18,10 @@ function dependencies(plan, calls = []) {
   };
   return {
     gameVersion: GAME_VERSION,
-    adapters: Object.fromEntries(tab.EVENT_DEFINITIONS.map(event => [event.adapterKey, adapter])),
+    adapters: {
+      CEStoryC2RobinHugCuddle: adapter,
+      ...Object.fromEntries(tab.EVENT_DEFINITIONS.map(event => [event.adapterKey, adapter])),
+    },
   };
 }
 
@@ -65,9 +68,24 @@ test('unmet events remain listed with diagnostics and cannot launch', () => {
   assert.deepEqual(calls, ['inspect', 'inspect']);
 });
 
+const LEGACY_SOURCE_ADAPTED_V1 = {
+  eventId: 'dol-0.5.10.12:robin:hug-cuddle',
+  seriesId: 'dol-0.5.10.12:robin',
+  title: 'Robin Hug Cuddle',
+  gameVersion: GAME_VERSION,
+  entryPassage: 'Robin Room',
+  storyStart: 'Robin Hug Cuddle',
+  riskLevel: 'R1',
+  adaptationStatus: 'source-adapted',
+  adapterKey: 'CEStoryC2RobinHugCuddle',
+  directEntry: true,
+  requirements: [],
+};
+
 test('source-adapted event remains disabled until real-host verification', () => {
   const calls = [];
   const value = dependencies({ ok: true, diagnostics: [], writes: [] }, calls);
+  value.events = [LEGACY_SOURCE_ADAPTED_V1];
   const result = tab.launchEvent('dol-0.5.10.12:robin:hug-cuddle', value);
   assert.equal(result.reason, 'conditions-unresolved');
   assert.equal(result.inspected.canLaunch, false);
@@ -84,13 +102,12 @@ test('testing mode defaults off and rejects non-boolean opt-in values', () => {
   }
   assert.equal(tab.testingModeEnabled({ allowUnverifiedForTesting: true }), true);
 
-  const definition = tab.EVENT_DEFINITIONS.find(event => event.adaptationStatus === 'source-adapted');
-  assert.ok(definition);
-  const omitted = tab.inspectEvent(definition, dependencies({ ok: true, diagnostics: [], writes: [] }));
-  assert.equal(omitted.canLaunch, false);
-  assert.equal(omitted.diagnostics.at(-1).code, 'event-not-verified');
+  const definition = LEGACY_SOURCE_ADAPTED_V1;
+  const omitted = { ...dependencies({ ok: true, diagnostics: [], writes: [] }), events: [definition] };
+  assert.equal(tab.inspectEvent(definition, omitted).canLaunch, false);
+  assert.equal(tab.inspectEvent(definition, omitted).diagnostics.at(-1).code, 'event-not-verified');
 
-  const explicitOff = dependencies({ ok: true, diagnostics: [], writes: [] });
+  const explicitOff = { ...dependencies({ ok: true, diagnostics: [], writes: [] }), events: [definition] };
   explicitOff.allowUnverifiedForTesting = false;
   const blocked = tab.inspectEvent(definition, explicitOff);
   assert.equal(blocked.canLaunch, false);
@@ -99,15 +116,14 @@ test('testing mode defaults off and rejects non-boolean opt-in values', () => {
 });
 
 test('unverified testing requires an explicit boolean opt-in and reports a warning', () => {
-  const definition = tab.EVENT_DEFINITIONS.find(event => event.adaptationStatus === 'source-adapted');
-  assert.ok(definition);
+  const definition = LEGACY_SOURCE_ADAPTED_V1;
   const rejectedCalls = [];
-  const rejected = dependencies({ ok: true, diagnostics: [], writes: [] }, rejectedCalls);
+  const rejected = { ...dependencies({ ok: true, diagnostics: [], writes: [] }, rejectedCalls), events: [definition] };
   rejected.allowUnverifiedForTesting = 'true';
   assert.equal(tab.inspectEvent(definition, rejected).canLaunch, false);
 
   const calls = [];
-  const value = dependencies({ ok: true, diagnostics: [], writes: [] }, calls);
+  const value = { ...dependencies({ ok: true, diagnostics: [], writes: [] }, calls), events: [definition] };
   value.allowUnverifiedForTesting = true;
   value.confirmRisk = () => true;
   const inspected = tab.inspectEvent(definition, value);
@@ -118,13 +134,15 @@ test('unverified testing requires an explicit boolean opt-in and reports a warni
 });
 
 test('opt-in testing still cannot launch when the plan is not ok', () => {
-  const definition = tab.EVENT_DEFINITIONS.find(event => event.adaptationStatus === 'source-adapted');
-  assert.ok(definition);
+  const definition = LEGACY_SOURCE_ADAPTED_V1;
   const calls = [];
-  const value = dependencies({
-    ok: false,
-    diagnostics: [{ requirementId: 'exposure', code: 'clothing-adapter-required' }],
-  }, calls);
+  const value = {
+    ...dependencies({
+      ok: false,
+      diagnostics: [{ requirementId: 'exposure', code: 'clothing-adapter-required' }],
+    }, calls),
+    events: [definition],
+  };
   value.allowUnverifiedForTesting = true;
   const inspected = tab.inspectEvent(definition, value);
   assert.equal(inspected.canLaunch, false);
@@ -134,11 +152,10 @@ test('opt-in testing still cannot launch when the plan is not ok', () => {
 });
 
 test('testing diagnostics do not mutate the adapter plan', () => {
-  const definition = tab.EVENT_DEFINITIONS.find(event => event.adaptationStatus === 'source-adapted');
-  assert.ok(definition);
+  const definition = LEGACY_SOURCE_ADAPTED_V1;
   const diagnostics = [];
   const plan = { ok: true, diagnostics, writes: [] };
-  const value = dependencies(plan);
+  const value = { ...dependencies(plan), events: [definition] };
   value.allowUnverifiedForTesting = true;
 
   const inspected = tab.inspectEvent(definition, value);
@@ -174,14 +191,14 @@ test('verified nodes can launch regardless of the testing-mode switch', () => {
 });
 
 test('browser facade enables direct-entry catalog nodes in production', () => {
-  const definition = tab.EVENT_DEFINITIONS.find(event => event.directEntry && event.adaptationStatus === 'source-adapted');
-  assert.ok(definition);
+  const definition = LEGACY_SOURCE_ADAPTED_V1;
   const adapter = {
     inspect: () => ({ ok: true, diagnostics: [], writes: [] }),
     launch: () => ({ ok: true, source: 'adapter' }),
   };
   const root = {
     setup: {
+      CEStoryCatalog: { EVENTS: [definition] },
       [definition.adapterKey]: adapter,
       CEStoryDirectEntry: { createEventAdapter: () => adapter },
     },

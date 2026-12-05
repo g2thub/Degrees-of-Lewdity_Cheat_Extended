@@ -1,0 +1,4274 @@
+{
+  "schemaVersion": 2,
+  "gameVersion": "0.5.13.8",
+  "counts": {
+    "dedicatedPassages": 42,
+    "seasonalAmbient": 12,
+    "nonSeasonalInline": 16,
+    "totalStandalone": 70,
+    "playerChastityPassages": 313,
+    "chastityMentionPassages": 479,
+    "audienceUnnamedChastityBlocks": 21,
+    "audienceUnnamedGenitalsBlocks": 26
+  },
+  "audienceUnnamedBlocks": {
+    "file": "base-combat/audience.twee",
+    "widget": "audiencecamera",
+    "reason": "All 21 chastity-mentioning (and 5 worn.genitals-only) inline combat audience camera blocks use empty name \"\", so T.eventpool.find(e => e.name === V.eventPoolOverride) cannot deterministically pin an individual block.",
+    "chastityCount": 21,
+    "wornGenitalsTotalCount": 26,
+    "blocks": [
+      {
+        "line": 111,
+        "widget": "audiencecamera",
+        "args": "\"\" 3",
+        "hasPlayerChastity": true,
+        "hasWornGenitals": false
+      },
+      {
+        "line": 171,
+        "widget": "audiencecamera",
+        "args": "\"\" 3",
+        "hasPlayerChastity": true,
+        "hasWornGenitals": false
+      },
+      {
+        "line": 245,
+        "widget": "audiencecamera",
+        "args": "\"\" 3",
+        "hasPlayerChastity": true,
+        "hasWornGenitals": false
+      },
+      {
+        "line": 279,
+        "widget": "audiencecamera",
+        "args": "\"\" 3",
+        "hasPlayerChastity": true,
+        "hasWornGenitals": false
+      },
+      {
+        "line": 303,
+        "widget": "audiencecamera",
+        "args": "\"\" 3",
+        "hasPlayerChastity": true,
+        "hasWornGenitals": false
+      },
+      {
+        "line": 1227,
+        "widget": "audiencecamera",
+        "args": "\"\" 2",
+        "hasPlayerChastity": true,
+        "hasWornGenitals": true
+      },
+      {
+        "line": 1345,
+        "widget": "audiencecamera",
+        "args": "\"\" 2",
+        "hasPlayerChastity": true,
+        "hasWornGenitals": true
+      },
+      {
+        "line": 1393,
+        "widget": "audiencecamera",
+        "args": "\"\" 2",
+        "hasPlayerChastity": true,
+        "hasWornGenitals": false
+      },
+      {
+        "line": 1446,
+        "widget": "audiencecamera",
+        "args": "\"\" 2",
+        "hasPlayerChastity": true,
+        "hasWornGenitals": true
+      },
+      {
+        "line": 1472,
+        "widget": "audiencecamera",
+        "args": "\"\" 2",
+        "hasPlayerChastity": true,
+        "hasWornGenitals": true
+      },
+      {
+        "line": 1523,
+        "widget": "audiencecamera",
+        "args": "\"\" 4",
+        "hasPlayerChastity": false,
+        "hasWornGenitals": true
+      },
+      {
+        "line": 1607,
+        "widget": "audiencecamera",
+        "args": "\"\" 1",
+        "hasPlayerChastity": true,
+        "hasWornGenitals": false
+      },
+      {
+        "line": 1910,
+        "widget": "audiencecamera",
+        "args": "\"\" 3",
+        "hasPlayerChastity": true,
+        "hasWornGenitals": true
+      },
+      {
+        "line": 2021,
+        "widget": "audiencecamera",
+        "args": "\"\" 3",
+        "hasPlayerChastity": true,
+        "hasWornGenitals": true
+      },
+      {
+        "line": 2134,
+        "widget": "audiencecamera",
+        "args": "\"\" 3",
+        "hasPlayerChastity": true,
+        "hasWornGenitals": true
+      },
+      {
+        "line": 2231,
+        "widget": "audiencecamera",
+        "args": "\"\" 3",
+        "hasPlayerChastity": true,
+        "hasWornGenitals": true
+      },
+      {
+        "line": 2287,
+        "widget": "audiencecamera",
+        "args": "\"\" 2",
+        "hasPlayerChastity": true,
+        "hasWornGenitals": true
+      },
+      {
+        "line": 2347,
+        "widget": "audiencecamera",
+        "args": "\"\" 2",
+        "hasPlayerChastity": true,
+        "hasWornGenitals": true
+      },
+      {
+        "line": 3512,
+        "widget": "audiencecamera",
+        "args": "\"\" 0.5",
+        "hasPlayerChastity": false,
+        "hasWornGenitals": false
+      },
+      {
+        "line": 4010,
+        "widget": "audiencecamera",
+        "args": "\"\" 0.5",
+        "hasPlayerChastity": false,
+        "hasWornGenitals": false
+      },
+      {
+        "line": 4144,
+        "widget": "audiencecamera",
+        "args": "\"\" 0.5",
+        "hasPlayerChastity": false,
+        "hasWornGenitals": false
+      }
+    ]
+  },
+  "playerChastityPassages": [
+    "Adult Shop Sydney Beads Sex",
+    "Ambient Weather And Seasonal Event Widgets",
+    "Asylum Fake Treatment",
+    "Asylum Masturbation",
+    "Avery Date Strip",
+    "Avery Helicopter Sex End",
+    "Avery Hotel Bath Naked",
+    "Avery Hotel Strip",
+    "Avery Hotel Strip 2",
+    "Avery Office Copies 2",
+    "Avery Office Copies End",
+    "Avery Office Warming Paperwork 2",
+    "Avery Office Warming Phone",
+    "Avery Party Dance Fair",
+    "Avery Spa Oral Finish",
+    "Avery Valentines Sex 2",
+    "Bartending VIP Compete Allow",
+    "Bath",
+    "Bath Ask",
+    "Beach Abduction Collared",
+    "Brothel Show",
+    "Brothel Show Virginity Chastity",
+    "Brothel Show Virginity Intro",
+    "Brothel Show Virginity Rape",
+    "Brothel Show Virginity Rape End",
+    "Brothel Show Virginity Stage",
+    "Bully Panties",
+    "Bully Panties Vibrator",
+    "Bully Panties Vibrator 2",
+    "Bully Panties Vibrator 3",
+    "Bully Piss 2",
+    "Bully Romance Sex Finish",
+    "Bully Spitroast 2",
+    "Bully Spitroast 3",
+    "Bus School Strip",
+    "Canteen Robin Sex Finish",
+    "Catacombs Passout 2",
+    "Catcall Shorts",
+    "Catcall Skirt",
+    "Clearing Fondle",
+    "Cliff Street Prisoner Escape Fail 4",
+    "Cliff Street Prisoner Night Molestation",
+    "Containers",
+    "Courtyard Crush Sex Finish",
+    "Danube Breast Continue",
+    "Danube Delivery Molestation",
+    "Danube Doll",
+    "Danube Meal",
+    "Danube Meal2",
+    "Dilapidated Beads",
+    "Doctor Harper's Office Dog Strip Licking",
+    "Doctor Harper's Office Exam 1",
+    "Domus Errand",
+    "Domus Gutters",
+    "Domus House Nude",
+    "Domus Loft Machine Start",
+    "Domus Model Intro",
+    "Eden Prey Sex Finish",
+    "Elk Compound Experiment",
+    "English Lesson Masturbate Finish",
+    "English Molest",
+    "Farm Alex Somno Wake 2",
+    "Farm Alex Somno Wake 3",
+    "Farm Barn",
+    "Farm Breakfast Receive Oral",
+    "Farm Breakfast Tea Receive",
+    "Farm Hitchhike Assistant Driver 3",
+    "Farm Hitchhike Pair Handjob",
+    "Farm Shower",
+    "Farm Widgets",
+    "Farm Woodland Tend Alex Taunt 2",
+    "Flyover Ex Naked Run",
+    "Forest Gwylan Ritual Forced",
+    "Forest Gwylan Stalk Resist",
+    "Forest Gwylan Stalk Submit",
+    "Forest Plant Passout",
+    "Gwylan Forest Journey 4",
+    "Gwylan Gift Strap-on",
+    "Gwylan Hypnosis Peace Heat 2",
+    "Gwylan Ritual Bait End Plant",
+    "Gwylan Ritual Bait End Wash Foot",
+    "Gwylan Ritual Bait End Wash Help",
+    "Gwylan Ritual Bait End Wash Sex",
+    "Gwylan Ritual Start",
+    "Gwylan Ritual Start Forced",
+    "Gwylan Strap-on Sex Finish",
+    "Gwylan Strap-on Sex Refuse",
+    "Gwylan Widgets",
+    "Hallways Low Status Molestation",
+    "Hallways Pantsed Reveal",
+    "Head's Office Refusal",
+    "History Masturbate Strip",
+    "Hospital Breast Enlargement 3",
+    "Hospital Breast Reduction 3",
+    "Hospital Parasite Private",
+    "Hospital Parasite Public",
+    "Hospital Paternity Test 2",
+    "Hospital Penis Enlargement 3",
+    "Hospital Penis Reduction 3",
+    "Hospital Tattoo Removal 2",
+    "Kylar Bathroom Sex Finish",
+    "Kylar Halloween Known Sex Finish",
+    "Kylar Halloween Mansion Sex Finish",
+    "Kylar Halloween Sex Finish",
+    "Kylar Orphanage Sex Finish",
+    "Lake Depths",
+    "Lake Shallows",
+    "Livestock Cell",
+    "Livestock Intro Allow",
+    "Livestock Intro Chomp",
+    "Livestock Job",
+    "Livestock Job Harper 2 Obey 2",
+    "Livestock Job Harper 3 Obey",
+    "Livestock Job Harper 3 Obey 2",
+    "Livestock Job Harper Obey",
+    "Livestock Lactate",
+    "Livestock Lactate Tubes",
+    "Livestock Milking End",
+    "Livestock Milking Obey",
+    "Livestock Penis",
+    "Livestock Tie Stall Punishment Photos 2",
+    "Manor Kylar Sex Finish",
+    "Mason Beside Pond Naked",
+    "Mason In Pond Naked",
+    "Maths Competition Finish Shorts",
+    "Maths Competition Finish Skirt",
+    "Maths Ruler",
+    "Maths Whitney Grope Allow",
+    "Men's Toilets Masturbation Finish",
+    "Moor Box Naked",
+    "Nightmare Harper 4",
+    "Nude Oral",
+    "Ocean Breeze Oral",
+    "Office Meeting Molest Ignore",
+    "Office Meeting Molest Resist",
+    "Passout Park Heatstroke Whitney 2",
+    "Penis Inspection Expose",
+    "Penis Inspection Flaunt",
+    "Penis Inspection Flaunt No Penis",
+    "Penis Inspection Forced",
+    "Penis Inspection Forced Defiant",
+    "Pharmacy Encounter Sex",
+    "Pillory Lower",
+    "Pillory Skirt",
+    "Portal Panties",
+    "Pound Show End 5",
+    "Pound Tease",
+    "Pregnancy Birth Asylum",
+    "Pregnancy Birth Forest Shop 2",
+    "Pregnancy Birth Hospital",
+    "Pregnancy Birth Hospital Wolf",
+    "Pregnancy Birth Hospital Wolf 4",
+    "Pregnancy Birth Prison",
+    "Prison Scarred Molestation",
+    "Pussy Inspection Comply",
+    "Pussy Inspection Flaunt",
+    "Pussy Inspection Flaunt No Pussy",
+    "Pussy Inspection Forced",
+    "Pussy Inspection Forced Defiant",
+    "Remove Futa Pregnancy",
+    "Residential Meow",
+    "Riding School Lesson Endure",
+    "Robin Bath Sex Finish",
+    "Robin Chocolate Endure",
+    "Robin Mischief Sex Finish",
+    "Robin Room Bed Sex Finish",
+    "Robin Room Naked Sex Finish",
+    "Robin Unwrap Sex Finish",
+    "Rocks",
+    "School Changing Room Knees 2",
+    "School Changing Room Refuse Molestation",
+    "School Changing Room Refuse Molestation Finish",
+    "School Changing Room Strip",
+    "School Detention",
+    "School Detention Paddle Cream",
+    "School Detention Paddle Masturbate",
+    "School Detention Paddle Masturbate Finish",
+    "School Infirmary Robin CD Give Oral",
+    "School Infirmary Robin CD Widgets",
+    "School Leave Whitney Strip",
+    "School Passout",
+    "School Pool",
+    "School Pool Ask Naked",
+    "Science Lesson Masturbate Finish",
+    "Science Undress",
+    "Science Undress Desk",
+    "Service Allow",
+    "Service Pose",
+    "Sewers Nursing Handjob Orgasm",
+    "Sewers Nursing Handjob Start",
+    "Sewers Slime 3",
+    "Sewers Slime 4",
+    "Shave",
+    "Sold Work Foot",
+    "Spa Lewd Man",
+    "Spa Lewd Man Stop",
+    "Spa Lewd Strip",
+    "Spa Lewd Woman",
+    "Street Bully Flash Forced",
+    "Street Follow Strip",
+    "Street Kylar Sex Finish",
+    "Street Police Extreme",
+    "Street Police Full",
+    "Street Police Lite 2",
+    "Street Police Mid",
+    "Street Police Run Extreme",
+    "Street Private Show Alley",
+    "Street Private Show Strip",
+    "Street Urination Show",
+    "Sydney Backroom Lifted Fall",
+    "Sydney Chastity Remove Intro",
+    "Sydney Flirt Book Grab",
+    "Sydney Leighton Spank 2",
+    "Sydney Temple Corrupt",
+    "Sydney Temple Corrupt 4",
+    "Sydney Temple Corrupt Search",
+    "Sydney Temple Corrupt Sex Finish",
+    "Sydney Temple Pure Pass",
+    "Sydney Temple Pure Test",
+    "Sydney Temple Test",
+    "Sydney Temple Test 2",
+    "Temple Buy Forgiveness",
+    "Temple Chastity",
+    "Temple Chastity Removal",
+    "Temple Confess Self Purge",
+    "Temple Firewalk Success",
+    "Temple Test",
+    "Tentacle Plains",
+    "Tentacle Plains Ear Slime 2",
+    "Tie Stall Barn Release",
+    "Trash Compare Combat Loss",
+    "Trash Compare Penis Show All",
+    "Trash Compare Show",
+    "Underground Virgin Rape",
+    "Whitney Flats Sex Finish",
+    "Whitney Flirt 2",
+    "Whitney Maths Exam",
+    "Whitney Milkshake Cherry Flats Sex Finish",
+    "Whitney Milkshake Cherry Reward",
+    "Whitney Milkshake Cherry Sex Finish",
+    "Whitney Park Cigarette Smoke Oral",
+    "Whitney Park Sex Finish",
+    "Whitney Pub",
+    "Whitney Pub Walk Sex Finish",
+    "Whitney Roof Bully Sell Panty End",
+    "Widgets",
+    "Widgets Actions Anus",
+    "Widgets Actions Either Hand",
+    "Widgets Actions Left Hand",
+    "Widgets Actions Penis",
+    "Widgets Actions Right Hand",
+    "Widgets Actions Vagina",
+    "Widgets Audience",
+    "Widgets BeastEjaculation",
+    "Widgets Changing Room",
+    "Widgets Clothing caption text",
+    "Widgets Combat",
+    "Widgets Combat Beast",
+    "Widgets Combat Man-Combat",
+    "Widgets Combat Tentacle Adv",
+    "Widgets Combat Tentacle Test",
+    "Widgets Dance Effects",
+    "Widgets Dance Speech",
+    "Widgets Effects Hands",
+    "Widgets Effects Man",
+    "Widgets Effects Penis",
+    "Widgets Ejaculation",
+    "Widgets Ejaculation-ALEX",
+    "Widgets Ejaculation-EDEN",
+    "Widgets Ejaculation-GLORYHOLE",
+    "Widgets Ejaculation-GWYLAN",
+    "Widgets Ejaculation-KYLAR",
+    "Widgets Ejaculation-LEIGHTON",
+    "Widgets Ejaculation-PILLORY",
+    "Widgets Ejaculation-PLANT",
+    "Widgets Ejaculation-ROBIN",
+    "Widgets Ejaculation-SYDNEY",
+    "Widgets Ejaculation-WALL",
+    "Widgets Events English",
+    "Widgets Events Swimming",
+    "Widgets Forest",
+    "Widgets High Low",
+    "Widgets Home",
+    "Widgets Inspection",
+    "Widgets Journal",
+    "Widgets Machine",
+    "Widgets Mason",
+    "Widgets Masturbation",
+    "Widgets Named Npcs",
+    "Widgets Orgasm",
+    "Widgets Parasites",
+    "Widgets School Events",
+    "Widgets Sleep",
+    "Widgets Speech",
+    "Widgets Street",
+    "Widgets Struggle",
+    "Widgets Swarm",
+    "Widgets Swarm Actions",
+    "Widgets Swarm Actions Generation",
+    "Widgets Sydney",
+    "Widgets Tentacles",
+    "Widgets Text",
+    "Widgets Whitney",
+    "Widgets Wraith",
+    "Widgets speech-Avery",
+    "Widgets speech-GWYLAN",
+    "Widgets speech-SYDNEY",
+    "Widgets speech-Whitney",
+    "Wolf Cave Calm",
+    "Wolf Liquid Clean",
+    "Wolf Liquid Clean Spread",
+    "Wolf Relax",
+    "Women's Toilets Masturbation Finish"
+  ],
+  "chastityMentionPassages": [
+    "Adult Shop Sydney Beads Finish",
+    "Adult Shop Sydney Beads Sex",
+    "Adult Shop Sydney Cuffed Finish",
+    "Adult Shop Sydney Uncuffed Finish",
+    "Adult Shop Widgets",
+    "Ambient Weather And Seasonal Event Widgets",
+    "Ambulance Sydney",
+    "Arcade Exposure Fix",
+    "Arcade Exposure Keep 3",
+    "Asylum Fake Treatment",
+    "Asylum Masturbation",
+    "Avery Date Strip",
+    "Avery Helicopter Sex End",
+    "Avery Hotel Bath Naked",
+    "Avery Hotel Strip",
+    "Avery Hotel Strip 2",
+    "Avery Office Copies 2",
+    "Avery Office Copies End",
+    "Avery Office Warming Paperwork 2",
+    "Avery Office Warming Phone",
+    "Avery Party Dance Fair",
+    "Avery Spa No Reward",
+    "Avery Spa Oral Finish",
+    "Avery Valentines Sex 2",
+    "Avery Valentines Sex Penis",
+    "Avery Valentines Sex Vagina",
+    "Bartending VIP Compete Allow",
+    "Bath",
+    "Bath Ask",
+    "Beach Abduction Collared",
+    "Beach Exposed",
+    "Beach Strip",
+    "Body Comment Random Flavour Text Widgets",
+    "Brothel Show",
+    "Brothel Show Virginity Chastity",
+    "Brothel Show Virginity Fight Finish",
+    "Brothel Show Virginity Intro",
+    "Brothel Show Virginity Rape",
+    "Brothel Show Virginity Rape End",
+    "Brothel Show Virginity Rape Finish",
+    "Brothel Show Virginity Stage",
+    "Bully Panties",
+    "Bully Panties Vibrator",
+    "Bully Panties Vibrator 2",
+    "Bully Panties Vibrator 3",
+    "Bully Piss 2",
+    "Bully Romance Sex Finish",
+    "Bully Spitroast 2",
+    "Bully Spitroast 3",
+    "Bus School Strip",
+    "Canteen Robin Sex Finish",
+    "Catacombs Passout 2",
+    "Catcall Shorts",
+    "Catcall Skirt",
+    "Cheats",
+    "Clearing Fondle",
+    "Cliff Street Prisoner Escape Fail 4",
+    "Cliff Street Prisoner Night Molestation",
+    "Containers",
+    "Courtyard Crush Sex Finish",
+    "Danube Breast Continue",
+    "Danube Delivery Molestation",
+    "Danube Doll",
+    "Danube Meal",
+    "Danube Meal2",
+    "Dilapidated Beads",
+    "Doctor Harper's Office Dog Strip Licking",
+    "Doctor Harper's Office Exam 1",
+    "Domus Errand",
+    "Domus Gutters",
+    "Domus House Nude",
+    "Domus Loft Machine Start",
+    "Domus Model Intro",
+    "Eden Prey Sex Finish",
+    "Elk Compound Experiment",
+    "English Lesson Masturbate Finish",
+    "English Molest",
+    "English Play Backstage Sydney Sex",
+    "English Play Backstage Sydney Sex Finish",
+    "Farm Alex Somno Wake 2",
+    "Farm Alex Somno Wake 3",
+    "Farm Barn",
+    "Farm Breakfast Receive Oral",
+    "Farm Breakfast Tea Receive",
+    "Farm Hitchhike Assistant Driver 3",
+    "Farm Hitchhike Pair Handjob",
+    "Farm Shower",
+    "Farm Widgets",
+    "Farm Woodland Tend Alex Taunt 2",
+    "Flats Canal Turn",
+    "Flyover Ex Naked Run",
+    "Forest Gwylan Ritual Forced",
+    "Forest Gwylan Stalk Resist",
+    "Forest Gwylan Stalk Submit",
+    "Forest Plant Passout",
+    "Gift Strap-on Sydney Counter",
+    "Gift Strap-on Sydney Temple",
+    "Gwylan Chastity Removal",
+    "Gwylan Chastity Removal 2",
+    "Gwylan Chastity Removal Gold",
+    "Gwylan Chastity Removal Gold 2",
+    "Gwylan Chastity Removal Gold 3",
+    "Gwylan Chastity Removal Gold 4",
+    "Gwylan Chastity Removal Gold 5",
+    "Gwylan Chastity Removal Sex",
+    "Gwylan Chastity Removal Sex Refuse",
+    "Gwylan Chastity Removed",
+    "Gwylan Forest Journey 4",
+    "Gwylan Gift Strap-on",
+    "Gwylan Hypnosis Peace Heat 2",
+    "Gwylan Request Widgets",
+    "Gwylan Ritual Bait End Plant",
+    "Gwylan Ritual Bait End Wash Foot",
+    "Gwylan Ritual Bait End Wash Help",
+    "Gwylan Ritual Bait End Wash Sex",
+    "Gwylan Ritual Start",
+    "Gwylan Ritual Start Forced",
+    "Gwylan Strap-on Sex Finish",
+    "Gwylan Strap-on Sex Refuse",
+    "Gwylan Talk Clothes Jasper",
+    "Gwylan Talk Clothes Jasper 2",
+    "Gwylan Talk Clothes Pendant",
+    "Gwylan Widgets",
+    "Hallways Low Status Molestation",
+    "Hallways Pantsed Reveal",
+    "Head's Office Refusal",
+    "History Lesson Masturbate Finish",
+    "History Masturbate Strip",
+    "Hopeless Cycle Ending E",
+    "Hopeless Cycle Prayer Report 2",
+    "Hospital Breast Enlargement 3",
+    "Hospital Breast Reduction 3",
+    "Hospital Foyer",
+    "Hospital Parasite",
+    "Hospital Parasite Private",
+    "Hospital Parasite Public",
+    "Hospital Paternity Test 2",
+    "Hospital Penis Enlargement",
+    "Hospital Penis Enlargement 3",
+    "Hospital Penis Reduction",
+    "Hospital Penis Reduction 3",
+    "Hospital Tattoo Removal 2",
+    "Kylar Bathroom Sex Finish",
+    "Kylar Halloween Known Sex Finish",
+    "Kylar Halloween Mansion Sex Finish",
+    "Kylar Halloween Sex Finish",
+    "Kylar Orphanage Sex Finish",
+    "Lake Depths",
+    "Lake Gold Chastity Belt",
+    "Lake Pots",
+    "Lake Ruin Box",
+    "Lake Ruin Plinth",
+    "Lake Ruin Prison Masturbation Finish",
+    "Lake Ruin Prison Masturbation Start",
+    "Lake Shallows",
+    "Livestock Cell",
+    "Livestock Intro Allow",
+    "Livestock Intro Chomp",
+    "Livestock Job",
+    "Livestock Job Harper 2 Obey 2",
+    "Livestock Job Harper 3 Obey",
+    "Livestock Job Harper 3 Obey 2",
+    "Livestock Job Harper Obey",
+    "Livestock Lactate",
+    "Livestock Lactate Tubes",
+    "Livestock Milking End",
+    "Livestock Milking Obey",
+    "Livestock Penis",
+    "Livestock Tie Stall Punishment Photos 2",
+    "Manor Kylar Sex Finish",
+    "Mansion Party Jordan",
+    "Mansion Talk Chat 2",
+    "Mason Beside Pond Naked",
+    "Mason Chastity Accept",
+    "Mason Chastity Ask",
+    "Mason Chastity Prompt",
+    "Mason In Pond Naked",
+    "Maths Competition Finish Shorts",
+    "Maths Competition Finish Skirt",
+    "Maths Events Widgets",
+    "Maths Ruler",
+    "Maths Whitney Grope Allow",
+    "Maths Whitney Grope Stifle",
+    "Men's Toilets Masturbation Finish",
+    "Moor Box Naked",
+    "Museum Golden Chastity Belt",
+    "Museum Sell",
+    "MuseumAntiques",
+    "Nightmare Harper 4",
+    "Nude Oral",
+    "Ocean Breeze Oral",
+    "Office Meeting Molest Ignore",
+    "Office Meeting Molest Resist",
+    "Passout Park Heatstroke Whitney 2",
+    "Penis Inspection Expose",
+    "Penis Inspection Flaunt",
+    "Penis Inspection Flaunt No Penis",
+    "Penis Inspection Forced",
+    "Penis Inspection Forced Defiant",
+    "Pharmacy Encounter Sex",
+    "Pharmacy Encounter Sex Finish",
+    "Pillory Lower",
+    "Pillory Skirt",
+    "Portal Panties",
+    "Pound Show End 5",
+    "Pound Tease",
+    "Pregnancy Birth Asylum",
+    "Pregnancy Birth Forest Shop 2",
+    "Pregnancy Birth Hospital",
+    "Pregnancy Birth Hospital Wolf",
+    "Pregnancy Birth Hospital Wolf 4",
+    "Pregnancy Birth Prison",
+    "Pregnancy2",
+    "Prison Scarred Molestation",
+    "Pub Landry",
+    "Pussy Inspection Comply",
+    "Pussy Inspection Flaunt",
+    "Pussy Inspection Flaunt No Pussy",
+    "Pussy Inspection Forced",
+    "Pussy Inspection Forced Defiant",
+    "Remove Futa Pregnancy",
+    "Residential Meow",
+    "Riding School Lesson Endure",
+    "Robin Bath Sex Finish",
+    "Robin Chocolate Endure",
+    "Robin Mischief Sex Finish",
+    "Robin Room Bed Sex Finish",
+    "Robin Room Naked Sex Finish",
+    "Robin Unwrap Sex Finish",
+    "Rocks",
+    "Schism 10",
+    "Schism Lichen Refuse",
+    "Schism Lichen Refuse 3",
+    "School Boy Changing Room",
+    "School Changing Room Knees 2",
+    "School Changing Room Refuse Molestation",
+    "School Changing Room Refuse Molestation Finish",
+    "School Changing Room Strip",
+    "School Detention",
+    "School Detention Paddle Cream",
+    "School Detention Paddle Masturbate",
+    "School Detention Paddle Masturbate Finish",
+    "School Girl Changing Room",
+    "School Infirmary Robin CD Give Oral",
+    "School Infirmary Robin CD Widgets",
+    "School Leave Whitney Strip",
+    "School Passout",
+    "School Pool",
+    "School Pool Ask Naked",
+    "Science Lesson Masturbate Finish",
+    "Science Undress",
+    "Science Undress Desk",
+    "Sea Pair Distance",
+    "Sea Pair Stay",
+    "Service Allow",
+    "Service Pose",
+    "Sewers Nursing Handjob Orgasm",
+    "Sewers Nursing Handjob Start",
+    "Sewers Slime 3",
+    "Sewers Slime 4",
+    "Sextoys Inventory",
+    "Sextoys Inventory Gold Chastity Belt",
+    "Shave",
+    "Sold Work Foot",
+    "Soup Kitchen Peek",
+    "Spa Lewd Man",
+    "Spa Lewd Man Stop",
+    "Spa Lewd Strip",
+    "Spa Lewd Woman",
+    "StoryCaption",
+    "Street Bondage Widgets",
+    "Street Bully Flash Forced",
+    "Street Exhibitionism Fame Flaunt",
+    "Street Exhibitionism Fame Flaunt Slime Defy",
+    "Street Follow Strip",
+    "Street Kylar Sex Finish",
+    "Street Police Extreme",
+    "Street Police Full",
+    "Street Police Lite 2",
+    "Street Police Mid",
+    "Street Police Run Extreme",
+    "Street Private Show Alley",
+    "Street Private Show Strip",
+    "Street Urination Show",
+    "Sydney Backroom Lift Sex Finish",
+    "Sydney Backroom Lifted Fall",
+    "Sydney Backroom Lifting Lick",
+    "Sydney Backroom Lifting Still",
+    "Sydney Beach Promenade Soak",
+    "Sydney Beach Promenade Soak Both",
+    "Sydney Canteen Break",
+    "Sydney Canteen Encourage",
+    "Sydney Chastity Remove Intro",
+    "Sydney Chat",
+    "Sydney Crawl",
+    "Sydney Crawl Oral Finish",
+    "Sydney Crawl Sex",
+    "Sydney Crawl Sex Finish",
+    "Sydney Flirt",
+    "Sydney Flirt Book Grab",
+    "Sydney Leighton Spank",
+    "Sydney Leighton Spank 2",
+    "Sydney Library Rescue Reward",
+    "Sydney Library Rescue Reward End",
+    "Sydney Peek Sex",
+    "Sydney Peek Sex Finish",
+    "Sydney Reward Sex",
+    "Sydney Reward Sex Finish",
+    "Sydney Shopping Lock",
+    "Sydney Shopping Lock End",
+    "Sydney Shopping Sex",
+    "Sydney Shopping Sex Finish",
+    "Sydney Shopping Swim Enter",
+    "Sydney Shopping Swim Peek",
+    "Sydney Temple Corrupt",
+    "Sydney Temple Corrupt 4",
+    "Sydney Temple Corrupt End 2",
+    "Sydney Temple Corrupt End 4",
+    "Sydney Temple Corrupt End 5",
+    "Sydney Temple Corrupt End 6",
+    "Sydney Temple Corrupt Pick",
+    "Sydney Temple Corrupt Search",
+    "Sydney Temple Corrupt Sex Finish",
+    "Sydney Temple Punish End",
+    "Sydney Temple Punish Repeat",
+    "Sydney Temple Pure",
+    "Sydney Temple Pure 5",
+    "Sydney Temple Pure Eavesdrop 2",
+    "Sydney Temple Pure Final",
+    "Sydney Temple Pure Pass",
+    "Sydney Temple Pure Ritual",
+    "Sydney Temple Pure Ritual 2",
+    "Sydney Temple Pure Test",
+    "Sydney Temple Sex",
+    "Sydney Temple Sex Finish",
+    "Sydney Temple Test",
+    "Sydney Temple Test 2",
+    "Temple",
+    "Temple Arcade 2",
+    "Temple Arcade End",
+    "Temple Buy Forgiveness",
+    "Temple Chastity",
+    "Temple Chastity Fitting",
+    "Temple Chastity Removal",
+    "Temple Chastity Replace",
+    "Temple Chastity Shield Removal",
+    "Temple Confess",
+    "Temple Confess Repent",
+    "Temple Confess Self Purge",
+    "Temple Confess Self Purge 2",
+    "Temple Confess Sydney Sex",
+    "Temple Confess Sydney Sex Finish",
+    "Temple Confess Sydney Tempt",
+    "Temple Confess Sydney Tempt End",
+    "Temple Firewalk 8",
+    "Temple Firewalk Success",
+    "Temple Forgiveness Chastity Check",
+    "Temple Jordan",
+    "Temple Parasite",
+    "Temple Sydney",
+    "Temple Test",
+    "Tentacle Plains",
+    "Tentacle Plains Ear Slime 2",
+    "Tie Stall Barn Release",
+    "Traits",
+    "Trash Compare Combat Loss",
+    "Trash Compare Penis Show All",
+    "Trash Compare Show",
+    "Trash Compare Widgets",
+    "Underground Virgin Rape",
+    "Whitney Chastity Beg",
+    "Whitney Chastity Beg 2",
+    "Whitney Chastity Beg Relief",
+    "Whitney Chastity Replace",
+    "Whitney Flats Sex Finish",
+    "Whitney Flirt 2",
+    "Whitney Maths Exam",
+    "Whitney Milkshake Cherry Flats Sex Finish",
+    "Whitney Milkshake Cherry Reward",
+    "Whitney Milkshake Cherry Sex Finish",
+    "Whitney Park Cigarette Smoke Oral",
+    "Whitney Park Sex Finish",
+    "Whitney Pub",
+    "Whitney Pub Chastity",
+    "Whitney Pub Hand",
+    "Whitney Pub Let",
+    "Whitney Pub Resist",
+    "Whitney Pub Rub",
+    "Whitney Pub Thrust",
+    "Whitney Pub Walk Sex Finish",
+    "Whitney Roof Bully Sell Panty End",
+    "Widgets",
+    "Widgets Actions Anus",
+    "Widgets Actions Either Hand",
+    "Widgets Actions Feet",
+    "Widgets Actions Generation",
+    "Widgets Actions Left Hand",
+    "Widgets Actions Mouth",
+    "Widgets Actions Penis",
+    "Widgets Actions Right Hand",
+    "Widgets Actions Speak",
+    "Widgets Actions Vagina",
+    "Widgets Audience",
+    "Widgets Beast Generation",
+    "Widgets BeastEjaculation",
+    "Widgets Blackjack",
+    "Widgets Brothel",
+    "Widgets Changing Room",
+    "Widgets Clothing",
+    "Widgets Clothing caption text",
+    "Widgets Combat",
+    "Widgets Combat Beast",
+    "Widgets Combat Man-Combat",
+    "Widgets Combat Tentacle Adv",
+    "Widgets Combat Tentacle Test",
+    "Widgets Dance Effects",
+    "Widgets Dance Speech",
+    "Widgets Effects Anus",
+    "Widgets Effects Hands",
+    "Widgets Effects Man",
+    "Widgets Effects Penis",
+    "Widgets Effects Vagina",
+    "Widgets Ejaculation",
+    "Widgets Ejaculation-ALEX",
+    "Widgets Ejaculation-EDEN",
+    "Widgets Ejaculation-GLORYHOLE",
+    "Widgets Ejaculation-GWYLAN",
+    "Widgets Ejaculation-KYLAR",
+    "Widgets Ejaculation-LEIGHTON",
+    "Widgets Ejaculation-PILLORY",
+    "Widgets Ejaculation-PLANT",
+    "Widgets Ejaculation-ROBIN",
+    "Widgets Ejaculation-SYDNEY",
+    "Widgets Ejaculation-WALL",
+    "Widgets End Speech",
+    "Widgets Events English",
+    "Widgets Events Maths",
+    "Widgets Events Swimming",
+    "Widgets Forest",
+    "Widgets High Low",
+    "Widgets Home",
+    "Widgets Inspection",
+    "Widgets Journal",
+    "Widgets Machine",
+    "Widgets Mason",
+    "Widgets Masturbation",
+    "Widgets Museum",
+    "Widgets NPC Generation",
+    "Widgets NPC Types",
+    "Widgets NPCs",
+    "Widgets Named Npcs",
+    "Widgets Orgasm",
+    "Widgets Parasites",
+    "Widgets School Events",
+    "Widgets Sleep",
+    "Widgets Speech",
+    "Widgets Street",
+    "Widgets Struggle",
+    "Widgets Swarm",
+    "Widgets Swarm Actions",
+    "Widgets Swarm Actions Generation",
+    "Widgets Sydney",
+    "Widgets Temple",
+    "Widgets Tentacles",
+    "Widgets Text",
+    "Widgets Tips",
+    "Widgets Whitney",
+    "Widgets Wraith",
+    "Widgets Wraith Snatched",
+    "Widgets reaction-Sydney",
+    "Widgets speech-Avery",
+    "Widgets speech-GWYLAN",
+    "Widgets speech-SYDNEY",
+    "Widgets speech-Whitney",
+    "Wolf Cave Calm",
+    "Wolf Liquid Clean",
+    "Wolf Liquid Clean Spread",
+    "Wolf Relax",
+    "Women's Toilets Masturbation Finish"
+  ],
+  "events": [
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal",
+      "title": "Gwylan Chastity Removal",
+      "titleZhCN": "Gwylan 摘除贞操带",
+      "interactionForm": "named-npc",
+      "groupId": "npc:gwylan",
+      "groupTitle": "Gwylan",
+      "groupTitleZhCN": "Gwylan",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "origin:Whitney"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-forest/loc-forestshop/gwylan-requests.twee",
+      "sourceLine": 1686,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Gwylan Chastity Removal"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "origin": "Whitney"
+        },
+        "location": "forest_shop",
+        "npcs": {
+          "Gwylan": {
+            "init": 1
+          },
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "gwylan": {
+            "request": {
+              "event": null,
+              "items": [],
+              "command": false
+            },
+            "requestLast": {}
+          },
+          "gwylanSeen": [
+            "request_tutorial"
+          ]
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal-2",
+      "title": "Gwylan Chastity Removal 2",
+      "titleZhCN": "Gwylan 撬开神殿贞操带",
+      "interactionForm": "named-npc",
+      "groupId": "npc:gwylan",
+      "groupTitle": "Gwylan",
+      "groupTitleZhCN": "Gwylan",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "origin:temple"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-forest/loc-forestshop/gwylan-requests.twee",
+      "sourceLine": 1928,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Gwylan Chastity Removal 2"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "origin": "temple"
+        },
+        "location": "forest_shop",
+        "npcs": {
+          "Gwylan": {
+            "init": 1
+          },
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "gwylan": {
+            "request": {
+              "event": null,
+              "items": [],
+              "command": false
+            },
+            "requestLast": {}
+          },
+          "gwylanSeen": [
+            "request_tutorial"
+          ]
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal-gold",
+      "title": "Gwylan Chastity Removal Gold",
+      "titleZhCN": "Gwylan 溶解黄金贞操带（准备）",
+      "interactionForm": "named-npc",
+      "groupId": "npc:gwylan",
+      "groupTitle": "Gwylan",
+      "groupTitleZhCN": "Gwylan",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "gold-chastity",
+        "origin:Underwater Temple"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-forest/loc-forestshop/gwylan-requests.twee",
+      "sourceLine": 2057,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Gwylan Chastity Removal Gold"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "variant": "gold chastity belt",
+          "origin": "Underwater Temple"
+        },
+        "location": "forest_shop_garden",
+        "npcs": {
+          "Gwylan": {
+            "init": 1
+          },
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "gwylan": {
+            "request": {
+              "event": "chastity",
+              "items": [],
+              "command": false
+            },
+            "requestLast": {}
+          },
+          "gwylanSeen": [
+            "request_tutorial",
+            "chastity_gold"
+          ]
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal-gold-2",
+      "title": "Gwylan Chastity Removal Gold 2",
+      "titleZhCN": "Gwylan 溶解黄金贞操带（换装）",
+      "interactionForm": "named-npc",
+      "groupId": "npc:gwylan",
+      "groupTitle": "Gwylan",
+      "groupTitleZhCN": "Gwylan",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "gold-chastity",
+        "origin:Underwater Temple"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-forest/loc-forestshop/gwylan-requests.twee",
+      "sourceLine": 2151,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Gwylan Chastity Removal Gold 2"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "variant": "gold chastity belt",
+          "origin": "Underwater Temple"
+        },
+        "location": "forest_shop",
+        "npcs": {
+          "Gwylan": {
+            "init": 1
+          },
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "gwylan": {
+            "request": {
+              "event": "chastity",
+              "items": [],
+              "command": false
+            },
+            "requestLast": {}
+          },
+          "gwylanSeen": [
+            "request_tutorial",
+            "chastity_gold"
+          ]
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal-gold-3",
+      "title": "Gwylan Chastity Removal Gold 3",
+      "titleZhCN": "Gwylan 溶解黄金贞操带（防护）",
+      "interactionForm": "named-npc",
+      "groupId": "npc:gwylan",
+      "groupTitle": "Gwylan",
+      "groupTitleZhCN": "Gwylan",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "gold-chastity",
+        "origin:Underwater Temple"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-forest/loc-forestshop/gwylan-requests.twee",
+      "sourceLine": 2177,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Gwylan Chastity Removal Gold 3"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "variant": "gold chastity belt",
+          "origin": "Underwater Temple"
+        },
+        "location": "forest_shop",
+        "npcs": {
+          "Gwylan": {
+            "init": 1
+          },
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "gwylan": {
+            "request": {
+              "event": "chastity",
+              "items": [],
+              "command": false
+            },
+            "requestLast": {}
+          },
+          "gwylanSeen": [
+            "request_tutorial",
+            "chastity_gold"
+          ]
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal-gold-4",
+      "title": "Gwylan Chastity Removal Gold 4",
+      "titleZhCN": "Gwylan 溶解黄金贞操带（酸蚀）",
+      "interactionForm": "named-npc",
+      "groupId": "npc:gwylan",
+      "groupTitle": "Gwylan",
+      "groupTitleZhCN": "Gwylan",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "gold-chastity",
+        "origin:Underwater Temple"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-forest/loc-forestshop/gwylan-requests.twee",
+      "sourceLine": 2303,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Gwylan Chastity Removal Gold 4"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "variant": "gold chastity belt",
+          "origin": "Underwater Temple"
+        },
+        "location": "forest_shop",
+        "npcs": {
+          "Gwylan": {
+            "init": 1
+          },
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "gwylan": {
+            "request": {
+              "event": "chastity",
+              "items": [],
+              "command": false
+            },
+            "requestLast": {}
+          },
+          "gwylanSeen": [
+            "request_tutorial",
+            "chastity_gold"
+          ]
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal-gold-5",
+      "title": "Gwylan Chastity Removal Gold 5",
+      "titleZhCN": "Gwylan 溶解黄金贞操带（完成）",
+      "interactionForm": "named-npc",
+      "groupId": "npc:gwylan",
+      "groupTitle": "Gwylan",
+      "groupTitleZhCN": "Gwylan",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "gold-chastity",
+        "origin:Underwater Temple"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-forest/loc-forestshop/gwylan-requests.twee",
+      "sourceLine": 2356,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Gwylan Chastity Removal Gold 5"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "variant": "gold chastity belt",
+          "origin": "Underwater Temple"
+        },
+        "location": "forest_shop",
+        "npcs": {
+          "Gwylan": {
+            "init": 1
+          },
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "gwylan": {
+            "request": {
+              "event": "chastity",
+              "items": [],
+              "command": false
+            },
+            "requestLast": {}
+          },
+          "gwylanSeen": [
+            "request_tutorial",
+            "chastity_gold"
+          ]
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:gwylan-chastity-removed",
+      "title": "Gwylan Chastity Removed",
+      "titleZhCN": "Gwylan 贞操带已摘除汇报",
+      "interactionForm": "named-npc",
+      "groupId": "npc:gwylan",
+      "groupTitle": "Gwylan",
+      "groupTitleZhCN": "Gwylan",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "live",
+      "riskLevel": "R0",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-forest/loc-forestshop/gwylan-requests.twee",
+      "sourceLine": 2460,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Gwylan Chastity Removed"
+      },
+      "setup": {
+        "chastity": {
+          "required": false
+        },
+        "location": "forest_shop",
+        "npcs": {
+          "Gwylan": {
+            "init": 1
+          },
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "gwylan": {
+            "request": {
+              "event": null,
+              "items": [],
+              "command": false
+            },
+            "requestLast": {}
+          },
+          "gwylanSeen": [
+            "request_tutorial"
+          ]
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal-sex-refuse",
+      "title": "Gwylan Chastity Removal Sex Refuse",
+      "titleZhCN": "Gwylan 摘除后拒绝亲密",
+      "interactionForm": "named-npc",
+      "groupId": "npc:gwylan",
+      "groupTitle": "Gwylan",
+      "groupTitleZhCN": "Gwylan",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-forest/loc-forestshop/gwylan-requests.twee",
+      "sourceLine": 2505,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Gwylan Chastity Removal Sex Refuse"
+      },
+      "setup": {
+        "chastity": {
+          "required": false
+        },
+        "location": "forest_shop",
+        "npcs": {
+          "Gwylan": {
+            "init": 1
+          },
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "gwylan": {
+            "request": {
+              "event": null,
+              "items": [],
+              "command": false
+            },
+            "requestLast": {}
+          },
+          "gwylanSeen": [
+            "request_tutorial"
+          ]
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal-sex",
+      "title": "Gwylan Chastity Removal Sex",
+      "titleZhCN": "Gwylan 摘除后亲密互动",
+      "interactionForm": "named-npc",
+      "groupId": "npc:gwylan",
+      "groupTitle": "Gwylan",
+      "groupTitleZhCN": "Gwylan",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-forest/loc-forestshop/gwylan-requests.twee",
+      "sourceLine": 2543,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Gwylan Chastity Removal Sex"
+      },
+      "setup": {
+        "chastity": {
+          "required": false
+        },
+        "location": "forest_shop",
+        "npcs": {
+          "Gwylan": {
+            "init": 1
+          },
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "gwylan": {
+            "request": {
+              "event": null,
+              "items": [],
+              "command": false
+            },
+            "requestLast": {}
+          },
+          "gwylanSeen": [
+            "request_tutorial"
+          ],
+          "sexstart": 1
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal-sex-finish",
+      "title": "Gwylan Chastity Removal Sex Finish",
+      "titleZhCN": "Gwylan 摘除后亲密结束",
+      "interactionForm": "named-npc",
+      "groupId": "npc:gwylan",
+      "groupTitle": "Gwylan",
+      "groupTitleZhCN": "Gwylan",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-forest/loc-forestshop/gwylan-requests.twee",
+      "sourceLine": 2599,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Gwylan Chastity Removal Sex Finish"
+      },
+      "setup": {
+        "chastity": {
+          "required": false
+        },
+        "location": "forest_shop",
+        "npcs": {
+          "Gwylan": {
+            "init": 1
+          },
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "gwylan": {
+            "request": {
+              "event": null,
+              "items": [],
+              "command": false
+            },
+            "requestLast": {}
+          },
+          "gwylanSeen": [
+            "request_tutorial"
+          ],
+          "combat_player_orgasm_target": 0
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:mason-chastity-prompt",
+      "title": "Mason Chastity Prompt",
+      "titleZhCN": "Mason 湖边询问贞操带",
+      "interactionForm": "named-npc",
+      "groupId": "npc:mason",
+      "groupTitle": "Mason",
+      "groupTitleZhCN": "Mason",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "origin:Winter"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-forest/loc-lake/mason.twee",
+      "sourceLine": 660,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Mason Chastity Prompt"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "origin": "Winter",
+          "keys": {
+            "C.npc.Mason.chastityKeyCarried": 1
+          }
+        },
+        "location": "lake",
+        "npcs": {
+          "Mason": {
+            "init": 1,
+            "chastityKeyCarried": 1,
+            "love": 25,
+            "lust": 25
+          },
+          "0": {
+            "name": "Mason",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:mason-chastity-decline",
+      "title": "Mason Chastity Decline",
+      "titleZhCN": "Mason 婉拒摘除贞操带",
+      "interactionForm": "named-npc",
+      "groupId": "npc:mason",
+      "groupTitle": "Mason",
+      "groupTitleZhCN": "Mason",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "origin:Winter"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-forest/loc-lake/mason.twee",
+      "sourceLine": 706,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Mason Chastity Decline"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "origin": "Winter",
+          "keys": {
+            "C.npc.Mason.chastityKeyCarried": 1
+          }
+        },
+        "location": "lake",
+        "npcs": {
+          "Mason": {
+            "init": 1,
+            "chastityKeyCarried": 1,
+            "love": 25,
+            "lust": 25
+          },
+          "0": {
+            "name": "Mason",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:mason-chastity-ask",
+      "title": "Mason Chastity Ask",
+      "titleZhCN": "Mason 询问 Winter 钥匙",
+      "interactionForm": "named-npc",
+      "groupId": "npc:mason",
+      "groupTitle": "Mason",
+      "groupTitleZhCN": "Mason",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "origin:Winter"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-forest/loc-lake/mason.twee",
+      "sourceLine": 721,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Mason Chastity Ask"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "origin": "Winter",
+          "keys": {
+            "C.npc.Mason.chastityKeyCarried": 1
+          }
+        },
+        "location": "lake",
+        "npcs": {
+          "Mason": {
+            "init": 1,
+            "chastityKeyCarried": 1,
+            "love": 25,
+            "lust": 25
+          },
+          "0": {
+            "name": "Mason",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:mason-chastity-accept",
+      "title": "Mason Chastity Accept",
+      "titleZhCN": "Mason 尝试解锁贞操带",
+      "interactionForm": "named-npc",
+      "groupId": "npc:mason",
+      "groupTitle": "Mason",
+      "groupTitleZhCN": "Mason",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "origin:Winter"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-forest/loc-lake/mason.twee",
+      "sourceLine": 741,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Mason Chastity Accept"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "origin": "Winter",
+          "keys": {
+            "C.npc.Mason.chastityKeyCarried": 1
+          }
+        },
+        "location": "lake",
+        "npcs": {
+          "Mason": {
+            "init": 1,
+            "chastityKeyCarried": 1,
+            "love": 25,
+            "lust": 25
+          },
+          "0": {
+            "name": "Mason",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:mason-chastity-escape",
+      "title": "Mason Chastity Escape",
+      "titleZhCN": "Mason 摘除后收手",
+      "interactionForm": "named-npc",
+      "groupId": "npc:mason",
+      "groupTitle": "Mason",
+      "groupTitleZhCN": "Mason",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "origin:Winter"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-forest/loc-lake/mason.twee",
+      "sourceLine": 831,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Mason Chastity Escape"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "origin": "Winter",
+          "keys": {
+            "C.npc.Mason.chastityKeyCarried": 1
+          }
+        },
+        "location": "lake",
+        "npcs": {
+          "Mason": {
+            "init": 1,
+            "chastityKeyCarried": 1,
+            "love": 25,
+            "lust": 25
+          },
+          "0": {
+            "name": "Mason",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:mason-chastity-grab",
+      "title": "Mason Chastity Grab",
+      "titleZhCN": "Mason 摘除时主动拉手",
+      "interactionForm": "named-npc",
+      "groupId": "npc:mason",
+      "groupTitle": "Mason",
+      "groupTitleZhCN": "Mason",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "origin:Winter"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-forest/loc-lake/mason.twee",
+      "sourceLine": 844,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Mason Chastity Grab"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "origin": "Winter",
+          "keys": {
+            "C.npc.Mason.chastityKeyCarried": 1
+          }
+        },
+        "location": "lake",
+        "npcs": {
+          "Mason": {
+            "init": 1,
+            "chastityKeyCarried": 1,
+            "love": 25,
+            "lust": 25
+          },
+          "0": {
+            "name": "Mason",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:lake-gold-chastity-belt",
+      "title": "Lake Gold Chastity Belt",
+      "titleZhCN": "湖底遗迹试戴黄金贞操带",
+      "interactionForm": "random-encounter",
+      "groupId": "encounter:lake-ruin",
+      "groupTitle": "Lake Ruin",
+      "groupTitleZhCN": "湖底遗迹",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "live",
+      "riskLevel": "R0",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-forest/loc-lake/underwater.twee",
+      "sourceLine": 891,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Lake Gold Chastity Belt"
+      },
+      "setup": {
+        "chastity": {
+          "required": false
+        },
+        "location": "lake_ruin",
+        "inwater": 1,
+        "variables": {
+          "gold_chastity_count": 1,
+          "antiquemoney": 2000
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:sextoys-inventory-gold-chastity-belt",
+      "title": "Sextoys Inventory Gold Chastity Belt",
+      "titleZhCN": "成人店库存试戴黄金贞操带",
+      "interactionForm": "occupation-activity",
+      "groupId": "occupation:adult-shop",
+      "groupTitle": "Adult Shop",
+      "groupTitleZhCN": "成人用品店",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "live",
+      "riskLevel": "R0",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/loc-adultshop/sex-shop-menu.twee",
+      "sourceLine": 78,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Sextoys Inventory Gold Chastity Belt"
+      },
+      "setup": {
+        "chastity": {
+          "required": false
+        },
+        "location": "adult_shop",
+        "variables": {
+          "gold_chastity_count": 1,
+          "antiquemoney": 2000
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:brothel-show-virginity-chastity",
+      "title": "Brothel Show Virginity Chastity",
+      "titleZhCN": "妓院贞洁秀硬拆贞操带",
+      "interactionForm": "occupation-activity",
+      "groupId": "occupation:brothel",
+      "groupTitle": "Brothel",
+      "groupTitleZhCN": "妓院",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/loc-brothel/shows.twee",
+      "sourceLine": 1459,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Brothel Show Virginity Chastity"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "notParasite": true
+        },
+        "location": "brothel",
+        "npcs": {
+          "Briar": {
+            "init": 1
+          },
+          "0": {
+            "name": "Briar",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "phase": 0
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:museum-golden-chastity-belt",
+      "title": "Museum Golden Chastity Belt",
+      "titleZhCN": "博物馆研究黄金贞操带",
+      "interactionForm": "storyline",
+      "groupId": "story:museum",
+      "groupTitle": "Museum",
+      "groupTitleZhCN": "博物馆",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "gold-chastity",
+        "origin:Underwater Temple"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/loc-museum/main.twee",
+      "sourceLine": 747,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Museum Golden Chastity Belt"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "variant": "gold chastity belt",
+          "origin": "Underwater Temple"
+        },
+        "location": "museum",
+        "npcs": [
+          "Winter"
+        ],
+        "variables": {
+          "gold_chastity_held": false
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:street-police-mid-chastity",
+      "title": "Street Police Mid Chastity",
+      "titleZhCN": "街头警察盘查贞操带（中度）",
+      "interactionForm": "random-encounter",
+      "groupId": "encounter:street-police",
+      "groupTitle": "Street Police",
+      "groupTitleZhCN": "街头警察盘查",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/loc-street/events.twee",
+      "sourceLine": 6504,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Street Police Mid Chastity"
+      },
+      "setup": {
+        "chastity": {
+          "required": true
+        },
+        "location": "town",
+        "outside": 1,
+        "npcs": {
+          "0": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "1": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "2": {
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:street-police-full-chastity",
+      "title": "Street Police Full Chastity",
+      "titleZhCN": "街头警察盘查贞操带（重度）",
+      "interactionForm": "random-encounter",
+      "groupId": "encounter:street-police",
+      "groupTitle": "Street Police",
+      "groupTitleZhCN": "街头警察盘查",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/loc-street/events.twee",
+      "sourceLine": 6686,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Street Police Full Chastity"
+      },
+      "setup": {
+        "chastity": {
+          "required": true
+        },
+        "location": "town",
+        "outside": 1,
+        "npcs": {
+          "0": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "1": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "2": {
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:street-police-extreme-chastity",
+      "title": "Street Police Extreme Chastity",
+      "titleZhCN": "街头警察电击测试贞操带",
+      "interactionForm": "random-encounter",
+      "groupId": "encounter:street-police",
+      "groupTitle": "Street Police",
+      "groupTitleZhCN": "街头警察盘查",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/loc-street/events.twee",
+      "sourceLine": 6808,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Street Police Extreme Chastity"
+      },
+      "setup": {
+        "chastity": {
+          "required": true
+        },
+        "location": "town",
+        "outside": 1,
+        "npcs": {
+          "0": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "1": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "2": {
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:temple-chastity",
+      "title": "Temple Chastity",
+      "titleZhCN": "神殿贞洁与贞操带服务",
+      "interactionForm": "storyline",
+      "groupId": "story:temple",
+      "groupTitle": "Temple",
+      "groupTitleZhCN": "神殿",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "origin:temple"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/loc-temple/main.twee",
+      "sourceLine": 1178,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Temple Chastity"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "temple",
+          "analShield": 0,
+          "integrity": 1000
+        },
+        "location": "temple",
+        "npcs": {
+          "Jordan": {
+            "init": 1
+          },
+          "0": {
+            "name": "Jordan",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "money": 10000
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:temple-male-chastity-fitting",
+      "title": "Temple Male Chastity Fitting",
+      "titleZhCN": "神殿佩戴男性贞操笼",
+      "interactionForm": "storyline",
+      "groupId": "story:temple",
+      "groupTitle": "Temple",
+      "groupTitleZhCN": "神殿",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "origin:temple"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/loc-temple/main.twee",
+      "sourceLine": 1631,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Temple Male Chastity Fitting"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "variant": "chastity cage",
+          "origin": "temple"
+        },
+        "location": "town",
+        "npcs": {
+          "Jordan": {
+            "init": 1
+          },
+          "0": {
+            "name": "Jordan",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:temple-chastity-fitting",
+      "title": "Temple Chastity Fitting",
+      "titleZhCN": "神殿量身佩戴贞操带",
+      "interactionForm": "storyline",
+      "groupId": "story:temple",
+      "groupTitle": "Temple",
+      "groupTitleZhCN": "神殿",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "live",
+      "riskLevel": "R0",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/loc-temple/main.twee",
+      "sourceLine": 1646,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Temple Chastity Fitting"
+      },
+      "setup": {
+        "chastity": {
+          "required": false
+        },
+        "location": "temple",
+        "npcs": {
+          "Jordan": {
+            "init": 1
+          },
+          "0": {
+            "name": "Jordan",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:temple-chastity-shield",
+      "title": "Temple Chastity Shield",
+      "titleZhCN": "神殿加装肛门护盾",
+      "interactionForm": "storyline",
+      "groupId": "story:temple",
+      "groupTitle": "Temple",
+      "groupTitleZhCN": "神殿",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "origin:temple"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/loc-temple/main.twee",
+      "sourceLine": 1694,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Temple Chastity Shield"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "temple",
+          "analShield": 0
+        },
+        "location": "temple",
+        "npcs": {
+          "Jordan": {
+            "init": 1
+          },
+          "0": {
+            "name": "Jordan",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:temple-chastity-shield-removal",
+      "title": "Temple Chastity Shield Removal",
+      "titleZhCN": "神殿移除肛门护盾",
+      "interactionForm": "storyline",
+      "groupId": "story:temple",
+      "groupTitle": "Temple",
+      "groupTitleZhCN": "神殿",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "origin:temple"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/loc-temple/main.twee",
+      "sourceLine": 1707,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Temple Chastity Shield Removal"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "temple",
+          "analShield": 1
+        },
+        "location": "temple",
+        "npcs": {
+          "Jordan": {
+            "init": 1
+          },
+          "0": {
+            "name": "Jordan",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:temple-chastity-removal",
+      "title": "Temple Chastity Removal",
+      "titleZhCN": "神殿解除贞操带",
+      "interactionForm": "storyline",
+      "groupId": "story:temple",
+      "groupTitle": "Temple",
+      "groupTitleZhCN": "神殿",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "origin:temple"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/loc-temple/main.twee",
+      "sourceLine": 1725,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Temple Chastity Removal"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt",
+          "origin": "temple"
+        },
+        "location": "temple",
+        "npcs": {
+          "Jordan": {
+            "init": 1
+          },
+          "0": {
+            "name": "Jordan",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:temple-chastity-replace",
+      "title": "Temple Chastity Replace",
+      "titleZhCN": "神殿更换受损贞操带",
+      "interactionForm": "storyline",
+      "groupId": "story:temple",
+      "groupTitle": "Temple",
+      "groupTitleZhCN": "神殿",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "origin:temple"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/loc-temple/main.twee",
+      "sourceLine": 1801,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Temple Chastity Replace"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "origin": "temple",
+          "integrity": 1000
+        },
+        "location": "temple",
+        "npcs": {
+          "Jordan": {
+            "init": 1
+          },
+          "0": {
+            "name": "Jordan",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "money": 10000
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:temple-forgiveness-chastity-check",
+      "title": "Temple Forgiveness Chastity Check",
+      "titleZhCN": "神殿宽恕仪式贞操带检查",
+      "interactionForm": "storyline",
+      "groupId": "story:temple",
+      "groupTitle": "Temple",
+      "groupTitleZhCN": "神殿",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "origin:temple"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/loc-temple/main.twee",
+      "sourceLine": 1917,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Temple Forgiveness Chastity Check"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "origin": "temple"
+        },
+        "location": "temple",
+        "npcs": {
+          "Jordan": {
+            "init": 1
+          },
+          "0": {
+            "name": "Jordan",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:avery-office-warming-chastity",
+      "title": "Avery Office Warming Chastity",
+      "titleZhCN": "Avery 办公室取暖撞见贞操带",
+      "interactionForm": "named-npc",
+      "groupId": "npc:avery",
+      "groupTitle": "Avery",
+      "groupTitleZhCN": "Avery",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/special-avery/office.twee",
+      "sourceLine": 3132,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Avery Office Warming Chastity"
+      },
+      "setup": {
+        "chastity": {
+          "required": true
+        },
+        "location": "office",
+        "npcs": {
+          "Avery": {
+            "init": 1,
+            "rage": 25
+          },
+          "0": {
+            "name": "Avery",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "averyragerevealed": 1,
+          "averyWarming": {
+            "work": "paper"
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:sydney-chastity-remove-intro",
+      "title": "Sydney Chastity Remove Intro",
+      "titleZhCN": "Sydney 决定解除贞操带",
+      "interactionForm": "named-npc",
+      "groupId": "npc:sydney",
+      "groupTitle": "Sydney",
+      "groupTitleZhCN": "Sydney",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "live",
+      "riskLevel": "R0",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/special-sydney/main.twee",
+      "sourceLine": 1570,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Sydney Chastity Remove Intro"
+      },
+      "setup": {
+        "chastity": {
+          "required": false
+        },
+        "npcs": {
+          "Sydney": {
+            "init": 1
+          },
+          "0": {
+            "name": "Sydney",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:bully-chastity",
+      "title": "Bully Chastity",
+      "titleZhCN": "Whitney 强行锁上贞操带",
+      "interactionForm": "named-npc",
+      "groupId": "npc:whitney",
+      "groupTitle": "Whitney",
+      "groupTitleZhCN": "Whitney",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/special-whitney/main.twee",
+      "sourceLine": 8414,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Bully Chastity"
+      },
+      "setup": {
+        "chastity": {
+          "required": true
+        },
+        "location": "school",
+        "npcs": {
+          "Whitney": {
+            "init": 1
+          },
+          "0": {
+            "name": "Whitney",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "phase": 0
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:whitney-pub-chastity",
+      "title": "Whitney Pub Chastity",
+      "titleZhCN": "Whitney 酒吧当众掀开贞操带",
+      "interactionForm": "named-npc",
+      "groupId": "npc:whitney",
+      "groupTitle": "Whitney",
+      "groupTitleZhCN": "Whitney",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "origin:Whitney"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/special-whitney/main.twee",
+      "sourceLine": 8668,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Whitney Pub Chastity"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "origin": "Whitney"
+        },
+        "location": "pub",
+        "npcs": {
+          "Whitney": {
+            "init": 1
+          },
+          "0": {
+            "name": "Whitney",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:whitney-pub-chastity-2",
+      "title": "Whitney Pub Chastity 2",
+      "titleZhCN": "Whitney 酒吧炫耀贞操带归属",
+      "interactionForm": "named-npc",
+      "groupId": "npc:whitney",
+      "groupTitle": "Whitney",
+      "groupTitleZhCN": "Whitney",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "origin:Whitney"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/special-whitney/main.twee",
+      "sourceLine": 8686,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Whitney Pub Chastity 2"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "origin": "Whitney"
+        },
+        "location": "pub",
+        "npcs": {
+          "Whitney": {
+            "init": 1
+          },
+          "0": {
+            "name": "Whitney",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:whitney-chastity-beg",
+      "title": "Whitney Chastity Beg",
+      "titleZhCN": "Whitney 恳求解锁或慰藉",
+      "interactionForm": "named-npc",
+      "groupId": "npc:whitney",
+      "groupTitle": "Whitney",
+      "groupTitleZhCN": "Whitney",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "origin:Whitney"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/special-whitney/main.twee",
+      "sourceLine": 9370,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Whitney Chastity Beg"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "origin": "Whitney"
+        },
+        "location": "park",
+        "npcs": {
+          "Whitney": {
+            "init": 1
+          },
+          "0": {
+            "name": "Whitney",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:whitney-chastity-beg-2",
+      "title": "Whitney Chastity Beg 2",
+      "titleZhCN": "Whitney 钥匙解锁或带走",
+      "interactionForm": "named-npc",
+      "groupId": "npc:whitney",
+      "groupTitle": "Whitney",
+      "groupTitleZhCN": "Whitney",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "origin:Whitney"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/special-whitney/main.twee",
+      "sourceLine": 9403,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Whitney Chastity Beg 2"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "origin": "Whitney"
+        },
+        "location": "park",
+        "npcs": {
+          "Whitney": {
+            "init": 1
+          },
+          "0": {
+            "name": "Whitney",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "phase": 0
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:whitney-chastity-beg-relief",
+      "title": "Whitney Chastity Beg Relief",
+      "titleZhCN": "Whitney 贞操慰藉互动",
+      "interactionForm": "named-npc",
+      "groupId": "npc:whitney",
+      "groupTitle": "Whitney",
+      "groupTitleZhCN": "Whitney",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "origin:Whitney"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/special-whitney/main.twee",
+      "sourceLine": 9429,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Whitney Chastity Beg Relief"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "origin": "Whitney"
+        },
+        "location": "park",
+        "npcs": {
+          "Whitney": {
+            "init": 1
+          },
+          "0": {
+            "name": "Whitney",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "sexstart": 1
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:whitney-chastity-beg-relief-finish",
+      "title": "Whitney Chastity Beg Relief Finish",
+      "titleZhCN": "Whitney 贞操慰藉结束",
+      "interactionForm": "named-npc",
+      "groupId": "npc:whitney",
+      "groupTitle": "Whitney",
+      "groupTitleZhCN": "Whitney",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "origin:Whitney"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/special-whitney/main.twee",
+      "sourceLine": 9452,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Whitney Chastity Beg Relief Finish"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "origin": "Whitney"
+        },
+        "location": "park",
+        "npcs": {
+          "Whitney": {
+            "init": 1
+          },
+          "0": {
+            "name": "Whitney",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:passage:whitney-chastity-replace",
+      "title": "Whitney Chastity Replace",
+      "titleZhCN": "Whitney 更换受损贞操带",
+      "interactionForm": "named-npc",
+      "groupId": "npc:whitney",
+      "groupTitle": "Whitney",
+      "groupTitleZhCN": "Whitney",
+      "tags": [
+        "贞操带",
+        "chastity-dedicated",
+        "origin:Whitney"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "dedicated-passage",
+      "sourceFile": "overworld-town/special-whitney/main.twee",
+      "sourceLine": 9486,
+      "trigger": {
+        "kind": "passage",
+        "passage": "Whitney Chastity Replace"
+      },
+      "setup": {
+        "chastity": {
+          "required": true,
+          "origin": "Whitney",
+          "integrity": 1000
+        },
+        "location": "park",
+        "npcs": {
+          "Whitney": {
+            "init": 1
+          },
+          "0": {
+            "name": "Whitney",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:seasonal:winter-anywhere-2",
+      "title": "Winter Deep Snow Slip",
+      "titleZhCN": "冬日深雪滑倒（贞操带防水保护）",
+      "interactionForm": "time-weather-festival",
+      "groupId": "weather:seasonal-chastity",
+      "groupTitle": "Seasonal Ambient (Chastity)",
+      "groupTitleZhCN": "四季天气氛围（贞操带）",
+      "tags": [
+        "贞操带",
+        "ambient",
+        "seasonal"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "seasonal-ambient",
+      "sourceFile": "flavour-text-generators/seasonal-events.twee",
+      "sourceLine": 21,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "eventAmbient",
+        "poolEventId": "winter_anywhere_2"
+      },
+      "setup": {
+        "time": {
+          "month": 1,
+          "hour": 12
+        },
+        "location": {
+          "location": "town",
+          "outside": 1,
+          "weather": "lightPrecipitation"
+        },
+        "variables": {
+          "weatherObj.snow": 50
+        },
+        "chastity": {
+          "required": true
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:seasonal:winter-anystreet-1",
+      "title": "Winter Slush Spray",
+      "titleZhCN": "冬日街头雪泥溅湿（贞操带保护）",
+      "interactionForm": "time-weather-festival",
+      "groupId": "weather:seasonal-chastity",
+      "groupTitle": "Seasonal Ambient (Chastity)",
+      "groupTitleZhCN": "四季天气氛围（贞操带）",
+      "tags": [
+        "贞操带",
+        "ambient",
+        "seasonal"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "seasonal-ambient",
+      "sourceFile": "flavour-text-generators/seasonal-events.twee",
+      "sourceLine": 53,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "eventAmbient",
+        "poolEventId": "winter_anystreet_1"
+      },
+      "setup": {
+        "time": {
+          "month": 1,
+          "hour": 12
+        },
+        "location": {
+          "location": "town",
+          "outside": 1,
+          "weather": "lightPrecipitation"
+        },
+        "variables": {
+          "weatherObj.snow": 50
+        },
+        "chastity": {
+          "required": true,
+          "upperChastity": true
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:seasonal:snow-anyalley-3",
+      "title": "Snow Alley Wind Gust",
+      "titleZhCN": "雪天小巷寒风吹湿（贞操带保护）",
+      "interactionForm": "time-weather-festival",
+      "groupId": "weather:seasonal-chastity",
+      "groupTitle": "Seasonal Ambient (Chastity)",
+      "groupTitleZhCN": "四季天气氛围（贞操带）",
+      "tags": [
+        "贞操带",
+        "ambient",
+        "seasonal"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "seasonal-ambient",
+      "sourceFile": "flavour-text-generators/seasonal-events.twee",
+      "sourceLine": 236,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "eventAmbient",
+        "poolEventId": "snow_anyalley_3"
+      },
+      "setup": {
+        "time": {
+          "month": 1,
+          "hour": 12
+        },
+        "location": {
+          "location": "alley",
+          "outside": 1,
+          "weather": "lightPrecipitation"
+        },
+        "variables": {
+          "weatherObj.snow": 50
+        },
+        "chastity": {
+          "required": true,
+          "upperChastity": true
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:seasonal:snow-park-1",
+      "title": "Snow Park Black Ice Slip",
+      "titleZhCN": "雪天公园黑冰滑倒（贞操带保护）",
+      "interactionForm": "time-weather-festival",
+      "groupId": "weather:seasonal-chastity",
+      "groupTitle": "Seasonal Ambient (Chastity)",
+      "groupTitleZhCN": "四季天气氛围（贞操带）",
+      "tags": [
+        "贞操带",
+        "ambient",
+        "seasonal"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "seasonal-ambient",
+      "sourceFile": "flavour-text-generators/seasonal-events.twee",
+      "sourceLine": 252,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "eventAmbient",
+        "poolEventId": "snow_park_1"
+      },
+      "setup": {
+        "time": {
+          "month": 1,
+          "hour": 12
+        },
+        "location": {
+          "location": "park",
+          "outside": 1,
+          "weather": "lightPrecipitation"
+        },
+        "variables": {
+          "weatherObj.snow": 50
+        },
+        "chastity": {
+          "required": true
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:seasonal:snow-bog-3",
+      "title": "Snow Bog Slippery Walkway",
+      "titleZhCN": "雪天沼泽栈道滑落（贞操带保护）",
+      "interactionForm": "time-weather-festival",
+      "groupId": "weather:seasonal-chastity",
+      "groupTitle": "Seasonal Ambient (Chastity)",
+      "groupTitleZhCN": "四季天气氛围（贞操带）",
+      "tags": [
+        "贞操带",
+        "ambient",
+        "seasonal"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "seasonal-ambient",
+      "sourceFile": "flavour-text-generators/seasonal-events.twee",
+      "sourceLine": 306,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "eventAmbient",
+        "poolEventId": "snow_bog_3"
+      },
+      "setup": {
+        "time": {
+          "month": 1,
+          "hour": 12
+        },
+        "location": {
+          "location": "bog",
+          "outside": 1,
+          "weather": "lightPrecipitation"
+        },
+        "variables": {
+          "weatherObj.snow": 50,
+          "bogwater": 0
+        },
+        "chastity": {
+          "required": true
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:seasonal:rain-anystreet-1",
+      "title": "Rain Street Vehicle Splash",
+      "titleZhCN": "雨天街头车辆溅水（贞操带保护）",
+      "interactionForm": "time-weather-festival",
+      "groupId": "weather:seasonal-chastity",
+      "groupTitle": "Seasonal Ambient (Chastity)",
+      "groupTitleZhCN": "四季天气氛围（贞操带）",
+      "tags": [
+        "贞操带",
+        "ambient",
+        "seasonal"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "seasonal-ambient",
+      "sourceFile": "flavour-text-generators/seasonal-events.twee",
+      "sourceLine": 356,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "eventAmbient",
+        "poolEventId": "rain_anystreet_1"
+      },
+      "setup": {
+        "time": {
+          "month": 7,
+          "hour": 12
+        },
+        "location": {
+          "location": "town",
+          "outside": 1,
+          "weather": "lightPrecipitation"
+        },
+        "chastity": {
+          "required": true,
+          "upperChastity": true
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:seasonal:rain-anystreet-2",
+      "title": "Rain Street Puddle Slip",
+      "titleZhCN": "雨天街头积水滑倒（贞操带保护）",
+      "interactionForm": "time-weather-festival",
+      "groupId": "weather:seasonal-chastity",
+      "groupTitle": "Seasonal Ambient (Chastity)",
+      "groupTitleZhCN": "四季天气氛围（贞操带）",
+      "tags": [
+        "贞操带",
+        "ambient",
+        "seasonal"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "seasonal-ambient",
+      "sourceFile": "flavour-text-generators/seasonal-events.twee",
+      "sourceLine": 379,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "eventAmbient",
+        "poolEventId": "rain_anystreet_2"
+      },
+      "setup": {
+        "time": {
+          "month": 7,
+          "hour": 12
+        },
+        "location": {
+          "location": "town",
+          "outside": 1,
+          "weather": "lightPrecipitation"
+        },
+        "chastity": {
+          "required": true
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:seasonal:rain-anyalley-2",
+      "title": "Rain Alley Gutter Torrent",
+      "titleZhCN": "雨天小巷排水管灌水（贞操带保护）",
+      "interactionForm": "time-weather-festival",
+      "groupId": "weather:seasonal-chastity",
+      "groupTitle": "Seasonal Ambient (Chastity)",
+      "groupTitleZhCN": "四季天气氛围（贞操带）",
+      "tags": [
+        "贞操带",
+        "ambient",
+        "seasonal"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "seasonal-ambient",
+      "sourceFile": "flavour-text-generators/seasonal-events.twee",
+      "sourceLine": 412,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "eventAmbient",
+        "poolEventId": "rain_anyalley_2"
+      },
+      "setup": {
+        "time": {
+          "month": 7,
+          "hour": 12
+        },
+        "location": {
+          "location": "alley",
+          "outside": 1,
+          "weather": "lightPrecipitation"
+        },
+        "chastity": {
+          "required": true,
+          "upperChastity": true
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:seasonal:rain-park-3",
+      "title": "Rain Park Wet Grass Slip",
+      "titleZhCN": "雨天公园湿草滑倒（贞操带保护）",
+      "interactionForm": "time-weather-festival",
+      "groupId": "weather:seasonal-chastity",
+      "groupTitle": "Seasonal Ambient (Chastity)",
+      "groupTitleZhCN": "四季天气氛围（贞操带）",
+      "tags": [
+        "贞操带",
+        "ambient",
+        "seasonal"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "seasonal-ambient",
+      "sourceFile": "flavour-text-generators/seasonal-events.twee",
+      "sourceLine": 444,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "eventAmbient",
+        "poolEventId": "rain_park_3"
+      },
+      "setup": {
+        "time": {
+          "month": 7,
+          "hour": 12
+        },
+        "location": {
+          "location": "park",
+          "outside": 1,
+          "weather": "lightPrecipitation"
+        },
+        "chastity": {
+          "required": true
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:seasonal:rain-bog-4",
+      "title": "Rain Bog Slippery Walkway",
+      "titleZhCN": "雨天沼泽栈道滑落（贞操带保护）",
+      "interactionForm": "time-weather-festival",
+      "groupId": "weather:seasonal-chastity",
+      "groupTitle": "Seasonal Ambient (Chastity)",
+      "groupTitleZhCN": "四季天气氛围（贞操带）",
+      "tags": [
+        "贞操带",
+        "ambient",
+        "seasonal"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "seasonal-ambient",
+      "sourceFile": "flavour-text-generators/seasonal-events.twee",
+      "sourceLine": 472,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "eventAmbient",
+        "poolEventId": "rain_bog_4"
+      },
+      "setup": {
+        "time": {
+          "month": 7,
+          "hour": 12
+        },
+        "location": {
+          "location": "bog",
+          "outside": 1,
+          "weather": "lightPrecipitation"
+        },
+        "variables": {
+          "bogwater": 0
+        },
+        "chastity": {
+          "required": true
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:seasonal:autumn-anywhere-3",
+      "title": "Autumn Branch Trip",
+      "titleZhCN": "秋日枯枝绊倒湿叶（贞操带保护）",
+      "interactionForm": "time-weather-festival",
+      "groupId": "weather:seasonal-chastity",
+      "groupTitle": "Seasonal Ambient (Chastity)",
+      "groupTitleZhCN": "四季天气氛围（贞操带）",
+      "tags": [
+        "贞操带",
+        "ambient",
+        "seasonal"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "seasonal-ambient",
+      "sourceFile": "flavour-text-generators/seasonal-events.twee",
+      "sourceLine": 514,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "eventAmbient",
+        "poolEventId": "autumn_anywhere_3"
+      },
+      "setup": {
+        "time": {
+          "month": 10,
+          "hour": 12
+        },
+        "location": {
+          "location": "town",
+          "outside": 1,
+          "weather": "clear"
+        },
+        "chastity": {
+          "required": true
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:seasonal:summer-residentialstreet-1",
+      "title": "Summer Lawn Hose Spray",
+      "titleZhCN": "夏日住宅区水管喷水（贞操带保护）",
+      "interactionForm": "time-weather-festival",
+      "groupId": "weather:seasonal-chastity",
+      "groupTitle": "Seasonal Ambient (Chastity)",
+      "groupTitleZhCN": "四季天气氛围（贞操带）",
+      "tags": [
+        "贞操带",
+        "ambient",
+        "seasonal"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R0",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "seasonal-ambient",
+      "sourceFile": "flavour-text-generators/seasonal-events.twee",
+      "sourceLine": 670,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "eventAmbient",
+        "poolEventId": "summer_residentialstreet_1"
+      },
+      "setup": {
+        "time": {
+          "month": 7,
+          "hour": 12
+        },
+        "location": {
+          "location": "town",
+          "bus": "domus",
+          "outside": 1,
+          "weather": "clear"
+        },
+        "chastity": {
+          "required": true,
+          "upperChastity": true
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:pool:lake-ruin-silver-ring",
+      "title": "Lake Ruin Box: Silver Ring",
+      "titleZhCN": "湖底遗迹宝箱：银戒指（黄金贞操带计数器）",
+      "interactionForm": "random-encounter",
+      "groupId": "encounter:lake-ruin",
+      "groupTitle": "Lake Ruin",
+      "groupTitleZhCN": "湖底遗迹",
+      "tags": [
+        "贞操带"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "inline-pool",
+      "sourceFile": "overworld-forest/loc-lake/underwater.twee",
+      "sourceLine": 827,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "Lake Ruin Box",
+        "poolEventId": "silver ring"
+      },
+      "setup": {
+        "location": "lake_ruin",
+        "inwater": 1,
+        "variables": {
+          "skulduggery": 1000,
+          "skulduggerysuccess": 1,
+          "lakeRuin": {
+            "goldChastityAttempts": 0
+          }
+        },
+        "chastity": {
+          "required": false
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:pool:lake-ruin-gold-necklace",
+      "title": "Lake Ruin Box: Gold Necklace",
+      "titleZhCN": "湖底遗迹宝箱：金项链（黄金贞操带计数器）",
+      "interactionForm": "random-encounter",
+      "groupId": "encounter:lake-ruin",
+      "groupTitle": "Lake Ruin",
+      "groupTitleZhCN": "湖底遗迹",
+      "tags": [
+        "贞操带",
+        "gold-chastity"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "inline-pool",
+      "sourceFile": "overworld-forest/loc-lake/underwater.twee",
+      "sourceLine": 833,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "Lake Ruin Box",
+        "poolEventId": "gold necklace"
+      },
+      "setup": {
+        "location": "lake_ruin",
+        "inwater": 1,
+        "variables": {
+          "skulduggery": 1000,
+          "skulduggerysuccess": 1,
+          "lakeRuin": {
+            "goldChastityAttempts": 0
+          }
+        },
+        "chastity": {
+          "required": false
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:pool:lake-ruin-gold-chastity-belt",
+      "title": "Lake Ruin Box: Gold Chastity Belt",
+      "titleZhCN": "湖底遗迹宝箱：发现黄金贞操带",
+      "interactionForm": "random-encounter",
+      "groupId": "encounter:lake-ruin",
+      "groupTitle": "Lake Ruin",
+      "groupTitleZhCN": "湖底遗迹",
+      "tags": [
+        "贞操带",
+        "gold-chastity"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "inline-pool",
+      "sourceFile": "overworld-forest/loc-lake/underwater.twee",
+      "sourceLine": 839,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "Lake Ruin Box",
+        "poolEventId": "gold chastity belt"
+      },
+      "setup": {
+        "location": "lake_ruin",
+        "inwater": 1,
+        "variables": {
+          "skulduggery": 1000,
+          "skulduggerysuccess": 1,
+          "lakeRuin": {
+            "goldChastityAttempts": 0
+          }
+        },
+        "chastity": {
+          "required": false
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:pool:domus-nude-school",
+      "title": "Domus House Nude: Schoolmate Recognises You",
+      "titleZhCN": "住宅区全裸敲门：同学认出你（贞操带检定）",
+      "interactionForm": "random-encounter",
+      "groupId": "encounter:domus-homes",
+      "groupTitle": "Domus Homes",
+      "groupTitleZhCN": "住宅区",
+      "tags": [
+        "贞操带"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "inline-pool",
+      "sourceFile": "overworld-town/loc-domus-homes/nude.twee",
+      "sourceLine": 65,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "Domus House Nude",
+        "poolEventId": "nude_school"
+      },
+      "setup": {
+        "time": {
+          "weekDay": 1,
+          "hour": 12
+        },
+        "location": {
+          "location": "town",
+          "bus": "domus",
+          "outside": 1
+        },
+        "clothing": "naked",
+        "variables": {
+          "player.penisExist": true,
+          "player.vaginaExist": true,
+          "schoolrep.crossdress": 2
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt"
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:pool:school-changing-boys-towel",
+      "title": "Boys Changing Room: Towel Yanked (Chastity Cage)",
+      "titleZhCN": "男生更衣室：毛巾被扯掉（贞操笼检定）",
+      "interactionForm": "storyline",
+      "groupId": "story:school",
+      "groupTitle": "School",
+      "groupTitleZhCN": "学校",
+      "tags": [
+        "贞操带",
+        "school"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "inline-pool",
+      "sourceFile": "overworld-town/loc-school/changing-rooms-widgets.twee",
+      "sourceLine": 144,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "eventsSchoolChangingRoomsBoys",
+        "poolEventId": "schoolChangingRoomBoysEvent",
+        "entryPassage": "School Boy Changing Room"
+      },
+      "setup": {
+        "location": "pool",
+        "clothing": "towel",
+        "variables": {
+          "poolroomstate": "own",
+          "player.penisExist": true,
+          "worn.under_lower": {
+            "name": "naked",
+            "type": [
+              "naked"
+            ],
+            "integrity": 0
+          },
+          "daily.school.changingRoomBoyEvent": 0
+        },
+        "temporary": {
+          "genderChance": 100
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity cage"
+        }
+      },
+      "allowCommit": true,
+      "branchKey": "towel-yank"
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:pool:school-changing-boys-naked",
+      "title": "Boys Changing Room: Arms Grabbed Naked (Chastity Cage)",
+      "titleZhCN": "男生更衣室：赤裸被架住双臂（贞操笼检定）",
+      "interactionForm": "storyline",
+      "groupId": "story:school",
+      "groupTitle": "School",
+      "groupTitleZhCN": "学校",
+      "tags": [
+        "贞操带",
+        "school"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "inline-pool",
+      "sourceFile": "overworld-town/loc-school/changing-rooms-widgets.twee",
+      "sourceLine": 166,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "eventsSchoolChangingRoomsBoys",
+        "poolEventId": "schoolChangingRoomBoysEvent",
+        "entryPassage": "School Boy Changing Room"
+      },
+      "setup": {
+        "location": "pool",
+        "clothing": "naked",
+        "variables": {
+          "poolroomstate": "own",
+          "player.penisExist": true,
+          "daily.school.changingRoomBoyEvent": 0
+        },
+        "temporary": {
+          "genderChance": 100
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity cage"
+        }
+      },
+      "allowCommit": true,
+      "branchKey": "naked-arm-grab"
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:pool:school-changing-boys-bump",
+      "title": "Boys Changing Room: Crotch Grind (Penis Chastity)",
+      "titleZhCN": "男生更衣室：摩擦胯部检定（贞操锁定）",
+      "interactionForm": "storyline",
+      "groupId": "story:school",
+      "groupTitle": "School",
+      "groupTitleZhCN": "学校",
+      "tags": [
+        "贞操带",
+        "school"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "inline-pool",
+      "sourceFile": "overworld-town/loc-school/changing-rooms-widgets.twee",
+      "sourceLine": 284,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "eventsSchoolChangingRoomsBoys",
+        "poolEventId": "schoolChangingRoomBoysEvent",
+        "entryPassage": "School Boy Changing Room"
+      },
+      "setup": {
+        "location": "pool",
+        "clothing": "school",
+        "variables": {
+          "poolroomstate": "other",
+          "player.penisExist": true,
+          "daily.school.changingRoomBoyEvent": 0
+        },
+        "temporary": {
+          "genderChance": 100
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity cage"
+        }
+      },
+      "allowCommit": true,
+      "branchKey": "crotch-grind"
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:pool:school-changing-girls-bump",
+      "title": "Girls Changing Room: Crotch Bump (Penis Chastity)",
+      "titleZhCN": "女生更衣室：胯部碰撞检定（贞操带保护）",
+      "interactionForm": "storyline",
+      "groupId": "story:school",
+      "groupTitle": "School",
+      "groupTitleZhCN": "学校",
+      "tags": [
+        "贞操带",
+        "school"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "inline-pool",
+      "sourceFile": "overworld-town/loc-school/changing-rooms-widgets.twee",
+      "sourceLine": 400,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "eventsSchoolChangingRoomsGirls",
+        "poolEventId": "schoolChangingRoomGirlsEvent",
+        "entryPassage": "School Girl Changing Room"
+      },
+      "setup": {
+        "location": "pool",
+        "variables": {
+          "player.penisExist": true,
+          "daily.school.changingRoomGirlEvent": 0
+        },
+        "temporary": {
+          "genderChance": 100
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt"
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:pool:school-changing-girls-whitney-comment",
+      "title": "Girls Changing Room: Whitney Chastity Tease",
+      "titleZhCN": "女生更衣室：议论 Whitney 的贞操带钥匙",
+      "interactionForm": "storyline",
+      "groupId": "story:school",
+      "groupTitle": "School",
+      "groupTitleZhCN": "学校",
+      "tags": [
+        "贞操带",
+        "school"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "inline-pool",
+      "sourceFile": "overworld-town/loc-school/changing-rooms.twee",
+      "sourceLine": 259,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "School Girl Changing Room",
+        "poolEventId": "schoolChangingRoomGirlsComment"
+      },
+      "setup": {
+        "location": "pool",
+        "variables": {
+          "schoolrep.crossdress": 3,
+          "settings.forcedCrossdressingEnabled": true,
+          "whitneyCrossdressSwimwear": 1,
+          "daily.school.changingRoomGirlComment": 0
+        },
+        "chastity": {
+          "required": true,
+          "origin": "Whitney"
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:pool:school-pool-entrance-whitney",
+      "title": "Girls Changing Room: Whitney Goons Confrontation",
+      "titleZhCN": "女生更衣室：Whitney 跟班盘问贞操带（源码已注释）",
+      "interactionForm": "storyline",
+      "groupId": "story:school",
+      "groupTitle": "School",
+      "groupTitleZhCN": "学校",
+      "tags": [
+        "贞操带",
+        "school"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "inline-pool",
+      "sourceFile": "overworld-town/loc-school/changing-rooms.twee",
+      "sourceLine": 363,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "School Girl Changing Room",
+        "poolEventId": "schoolPoolEntranceWhitney"
+      },
+      "setup": {
+        "location": "pool",
+        "variables": {
+          "player.gender_appearance": "m",
+          "settings.forcedCrossdressingEnabled": true,
+          "whitneyCrossdressSwimwear": 1
+        },
+        "chastity": {
+          "required": true,
+          "origin": "Whitney"
+        }
+      },
+      "allowCommit": true,
+      "sourceCommentedOut": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:pool:detention-paddle-receive",
+      "title": "School Detention: Paddle Chastity Inspection",
+      "titleZhCN": "学校留堂：戒尺惩戒（贞操带遮挡检定）",
+      "interactionForm": "storyline",
+      "groupId": "story:school",
+      "groupTitle": "School",
+      "groupTitleZhCN": "学校",
+      "tags": [
+        "贞操带",
+        "school"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "inline-pool",
+      "sourceFile": "overworld-town/loc-school/detention.twee",
+      "sourceLine": 190,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "School Detention",
+        "poolEventId": "paddle receive"
+      },
+      "setup": {
+        "location": "school",
+        "npcs": {
+          "Leighton": {
+            "init": 1
+          },
+          "0": {
+            "name": "Leighton",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "detention": 50,
+          "delinquency": 1000
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt"
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:pool:detention-paddle-audience",
+      "title": "School Detention: Paddle with Audience (Chastity)",
+      "titleZhCN": "学校留堂：当众戒尺惩戒（贞操带检定）",
+      "interactionForm": "storyline",
+      "groupId": "story:school",
+      "groupTitle": "School",
+      "groupTitleZhCN": "学校",
+      "tags": [
+        "贞操带",
+        "school"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "inline-pool",
+      "sourceFile": "overworld-town/loc-school/detention.twee",
+      "sourceLine": 273,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "School Detention",
+        "poolEventId": "paddle audience"
+      },
+      "setup": {
+        "location": "school",
+        "npcs": {
+          "Leighton": {
+            "init": 1
+          },
+          "0": {
+            "name": "Leighton",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "detention": 65,
+          "delinquency": 1000
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt"
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:pool:detention-spank-naked",
+      "title": "School Detention: Naked Search & Chastity Probe",
+      "titleZhCN": "学校留堂：裸身搜查并拨弄贞操装备",
+      "interactionForm": "storyline",
+      "groupId": "story:school",
+      "groupTitle": "School",
+      "groupTitleZhCN": "学校",
+      "tags": [
+        "贞操带",
+        "school"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "inline-pool",
+      "sourceFile": "overworld-town/loc-school/detention.twee",
+      "sourceLine": 305,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "School Detention",
+        "poolEventId": "spank naked"
+      },
+      "setup": {
+        "location": "school",
+        "npcs": {
+          "Leighton": {
+            "init": 1
+          },
+          "0": {
+            "name": "Leighton",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "detention": 65,
+          "delinquency": 0
+        },
+        "chastity": {
+          "required": true
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:pool:detention-paddle-large-audience",
+      "title": "School Detention: Large Audience Chastity Shock",
+      "titleZhCN": "学校留堂：多人围观下的贞操装备羞辱",
+      "interactionForm": "storyline",
+      "groupId": "story:school",
+      "groupTitle": "School",
+      "groupTitleZhCN": "学校",
+      "tags": [
+        "贞操带",
+        "school"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R2",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "inline-pool",
+      "sourceFile": "overworld-town/loc-school/detention.twee",
+      "sourceLine": 363,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "School Detention",
+        "poolEventId": "paddle large audience"
+      },
+      "setup": {
+        "location": "school",
+        "npcs": {
+          "Leighton": {
+            "init": 1
+          },
+          "0": {
+            "name": "Leighton",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "detention": 75,
+          "delinquency": 1000
+        },
+        "chastity": {
+          "required": true
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:pool:english-glue",
+      "title": "English Class: Glued Seat Skirt/Trouser Tear (Chastity)",
+      "titleZhCN": "英语课：胶水黏椅撕裂下装（贞操带护体）",
+      "interactionForm": "storyline",
+      "groupId": "story:school",
+      "groupTitle": "School",
+      "groupTitleZhCN": "学校",
+      "tags": [
+        "贞操带",
+        "school"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "sandbox",
+      "riskLevel": "R1",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "inline-pool",
+      "sourceFile": "overworld-town/loc-school/widgets.twee",
+      "sourceLine": 1806,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "eventsenglish",
+        "poolEventId": "englishGlue",
+        "entryPassage": "English Lesson"
+      },
+      "setup": {
+        "location": "school",
+        "npcs": [
+          "Doren"
+        ],
+        "variables": {
+          "halloween": 0,
+          "cool": 20,
+          "worn.under_lower": {
+            "name": "naked",
+            "type": [
+              "naked"
+            ],
+            "integrity": 0
+          }
+        },
+        "chastity": {
+          "required": true,
+          "variant": "chastity belt"
+        }
+      },
+      "allowCommit": true
+    },
+    {
+      "schemaVersion": 2,
+      "eventId": "dol-0.5.13.8:chastity:pool:confession-sydney-romance",
+      "title": "Temple Confess: Sydney Chastity Vow Temptation",
+      "titleZhCN": "神殿告解室：Sydney 倾诉贞操带与誓言动摇",
+      "interactionForm": "named-npc",
+      "groupId": "npc:sydney",
+      "groupTitle": "Sydney",
+      "groupTitleZhCN": "Sydney",
+      "tags": [
+        "贞操带",
+        "temple"
+      ],
+      "playabilityTier": "L1",
+      "defaultMode": "live",
+      "riskLevel": "R0",
+      "gameVersion": "0.5.13.8",
+      "chastitySourceKind": "inline-pool",
+      "sourceFile": "overworld-town/loc-temple/confess.twee",
+      "sourceLine": 1891,
+      "trigger": {
+        "kind": "pool-pin",
+        "pool": "Temple Confess",
+        "poolEventId": "confession_sydney_romance"
+      },
+      "setup": {
+        "time": {
+          "weekDay": 1,
+          "hour": 12
+        },
+        "location": "temple",
+        "npcs": {
+          "Sydney": {
+            "init": 1
+          }
+        },
+        "variables": {
+          "sydney_templeWork": "pray",
+          "confessionsTaken": 5,
+          "sydneyromance": 1,
+          "sydney.sexTotal": 1,
+          "daily.sydneyConfession": false,
+          "daily.sydney.punish": 0,
+          "templePromised": ""
+        },
+        "chastity": {
+          "required": false
+        }
+      },
+      "allowCommit": true
+    }
+  ]
+}

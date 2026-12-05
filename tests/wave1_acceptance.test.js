@@ -25,24 +25,41 @@ test('Current denominator and node status counts match the active progress plan'
     assert.equal(worklist.nodes.filter(node => node.adaptationStatus === 'verified').length, 5);
 });
 
-test('runtime catalog contains the full 453-node worklist while retaining five mature nodes', () => {
+test('runtime catalog contains the curated 0.5.13.8 Schema v2 catalog while preserving legacy L2 nodes', () => {
     const registry = load('story-events.json');
+    assert.equal(registry.schemaVersion, 2);
+    assert.equal(registry.gameVersion, '0.5.13.8');
     assert.deepEqual(registry.events, catalog.EVENTS);
-    assert.equal(registry.events.length, 453);
+    assert.ok(registry.events.length >= 1000 && registry.events.length <= 2000);
+    assert.ok(registry.events.filter(event => event.playabilityTier === 'L2').length >= 9);
     assert.equal(registry.events.filter(event => event.adaptationStatus === 'verified').length, 5);
-    assert.equal(registry.events.filter(event => event.adaptationStatus === 'source-adapted').length, 132);
-    assert.equal(new Set(registry.events.map(event => event.eventId)).size, 453);
+    assert.equal(new Set(registry.events.map(event => event.interactionForm)).size, 7);
+    assert.equal(new Set(registry.events.map(event => event.eventId)).size, registry.events.length);
 });
 
-test('formal Wave 1 UI enables only verified events', () => {
-    const definitions = catalog.EVENTS.map(definition => ({ definition }));
-    const filtered = tab.filterItems(definitions, { status: 'verified' });
-    assert.equal(filtered.length, 5);
-    assert.equal(definitions.filter(item => item.definition.adaptationStatus === 'source-adapted').every(item => tab.inspectEvent(item.definition, {
-        gameVersion: item.definition.gameVersion,
+test('legacy unverified v1 definitions stay gated while Schema v2 catalog entries remain enabled', () => {
+    const legacyV1Unverified = {
+        eventId: 'dol-0.5.10.12:test:v1-unverified',
+        title: 'Legacy Unverified',
+        gameVersion: '0.5.10.12',
+        entryPassage: 'Town Street',
+        storyStart: 'Town Street',
+        riskLevel: 'R1',
+        adaptationStatus: 'source-adapted',
+        adapterKey: 'CEStoryDirectEntry',
+        requirements: [],
+    };
+    const inspectedV1 = tab.inspectEvent(legacyV1Unverified, {
+        gameVersion: '0.5.10.12',
         adapterFor: () => ({
             inspect: () => ({ ok: true, diagnostics: [] }),
             launch: () => ({ ok: true }),
         }),
-    }).canLaunch === false), true);
+    });
+    assert.equal(inspectedV1.canLaunch, false);
+    assert.equal(inspectedV1.diagnostics.at(-1).code, 'event-not-verified');
+
+    const v2Sample = catalog.EVENTS.find(event => event.playabilityTier === 'L1');
+    assert.ok(v2Sample);
+    assert.equal(catalog.enabledEvents(catalog.EVENTS).includes(v2Sample), true);
 });
