@@ -1,81 +1,272 @@
+(function () {
+const CE_FEAT_METADATA_KEYS = new Set(["points", "specialClothes", "seeds"]);
+const CE_FEAT_FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
+function ceFeatGetRoot() {
+    return typeof window !== "undefined" ? window : globalThis;
+}
+
+function ceFeatGetVars() {
+    if (typeof State !== "undefined" && State && typeof State.variables === "object" && State.variables !== null) {
+        return State.variables;
+    }
+    if (typeof V === "object" && V !== null) {
+        return V;
+    }
+    return null;
+}
+
+function ceFeatGetSetup() {
+    if (typeof setup === "object" && setup !== null) {
+        return setup;
+    }
+    const root = ceFeatGetRoot();
+    if (root.setup && typeof root.setup === "object") {
+        return root.setup;
+    }
+    return null;
+}
+
+function ceFeatIsSandboxActive() {
+    const setupObj = ceFeatGetSetup();
+    const sandbox = setupObj?.CEStorySandbox
+        || (typeof window !== "undefined" && window.setup?.CEStorySandbox)
+        || (typeof globalThis !== "undefined" && globalThis.setup?.CEStorySandbox);
+    return Boolean(sandbox && typeof sandbox.isActive === "function" && sandbox.isActive());
+}
+
+function isValidFeatKey(featName) {
+    return typeof featName === "string"
+        && featName.length > 0
+        && !CE_FEAT_METADATA_KEYS.has(featName)
+        && !CE_FEAT_FORBIDDEN_KEYS.has(featName);
+}
+
+function ceFeatGetStorage() {
+    try {
+        if (typeof localStorage !== "undefined" && localStorage && typeof localStorage.getItem === "function" && typeof localStorage.setItem === "function") {
+            return localStorage;
+        }
+    } catch (_) {
+        return null;
+    }
+    return null;
+}
+
+function ceFeatDefaultAllSaves() {
+    return { points: 0, specialClothes: [], seeds: [] };
+}
+
+function ceFeatIsPlainObject(value) {
+    return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+
+function ceFeatUniqueArray(arr) {
+    if (!Array.isArray(arr)) return [];
+    const out = [];
+    for (const item of arr) {
+        if (item !== undefined && !out.includes(item)) out.push(item);
+    }
+    return out;
+}
+
+function ceFeatSanitizeAllSaves(obj) {
+    const clean = ceFeatDefaultAllSaves();
+    if (!ceFeatIsPlainObject(obj)) return clean;
+
+    if (typeof obj.points === "number" && Number.isFinite(obj.points) && obj.points >= 0) {
+        clean.points = obj.points;
+    }
+    clean.specialClothes = ceFeatUniqueArray(obj.specialClothes);
+    clean.seeds = ceFeatUniqueArray(obj.seeds);
+
+    for (const key of Object.keys(obj)) {
+        if (!isValidFeatKey(key)) continue;
+        if (obj[key] !== undefined) {
+            clean[key] = obj[key];
+        }
+    }
+    return clean;
+}
+
+function ceFeatReadStoredFeats() {
+    const storage = ceFeatGetStorage();
+    if (!storage) return ceFeatDefaultAllSaves();
+    try {
+        const raw = storage.getItem("dolFeats");
+        if (!raw) return ceFeatDefaultAllSaves();
+        const parsed = JSON.parse(raw);
+        if (!ceFeatIsPlainObject(parsed)) return ceFeatDefaultAllSaves();
+        return ceFeatSanitizeAllSaves(parsed);
+    } catch (e) {
+        console.warn('[cheat Extended] ⚠️ dolFeats JSON 解析失败，已安全回退:', e);
+        return ceFeatDefaultAllSaves();
+    }
+}
+
+function ceFeatWriteStoredFeats(data) {
+    const storage = ceFeatGetStorage();
+    if (!storage) return;
+    storage.setItem("dolFeats", JSON.stringify(data));
+}
+
+function ceFeatMergeAllSaves(baseData, incomingData) {
+    const base = ceFeatSanitizeAllSaves(baseData);
+    const incoming = ceFeatSanitizeAllSaves(incomingData);
+    const merged = ceFeatDefaultAllSaves();
+
+    merged.points = Math.max(base.points, incoming.points);
+    merged.specialClothes = ceFeatUniqueArray([...base.specialClothes, ...incoming.specialClothes]);
+    merged.seeds = ceFeatUniqueArray([...base.seeds, ...incoming.seeds]);
+
+    for (const key of Object.keys(base)) {
+        if (isValidFeatKey(key)) merged[key] = base[key];
+    }
+    for (const key of Object.keys(incoming)) {
+        if (isValidFeatKey(key)) merged[key] = incoming[key];
+    }
+    return merged;
+}
+
+function ceFeatRunUpdateFeats() {
+    const root = ceFeatGetRoot();
+    if (typeof updateFeats === "function") {
+        updateFeats();
+    } else if (typeof root.updateFeats === "function") {
+        root.updateFeats();
+    }
+}
+
 function unlockAllFeats() {
-    if (!V.feats) V.feats = {};
-    if (!V.feats.currentSave) V.feats.currentSave = {};
-    
+    if (ceFeatIsSandboxActive()) {
+        console.warn('[cheat Extended] ⏸ 沙盒试玩激活中：已禁止解锁全部成就及写入全局存档');
+        return false;
+    }
+    const vars = ceFeatGetVars();
+    if (!vars) return false;
+    if (!vars.feats) vars.feats = {};
+    if (!vars.feats.currentSave) vars.feats.currentSave = {};
+    if (!vars.feats.allSaves) vars.feats.allSaves = ceFeatDefaultAllSaves();
+
+    const storedBefore = ceFeatReadStoredFeats();
+
     // Unlock achievements
-    V.feats.locked = false;
-    Object.keys(setup.feats).forEach(feat => {
-        if (["points", "specialClothes", "seeds"].includes(feat)) return;
-        V.feats.currentSave[feat] = new Date();
+    vars.feats.locked = false;
+    const setupObj = ceFeatGetSetup();
+    const featsDef = (setupObj?.feats && typeof setupObj.feats === "object") ? setupObj.feats : {};
+    Object.keys(featsDef).forEach(feat => {
+        if (!isValidFeatKey(feat)) return;
+        const unlockedAt = new Date();
+        vars.feats.currentSave[feat] = unlockedAt;
+        vars.feats.allSaves[feat] = unlockedAt;
     });
     
     // Unlock all special clothes sets
-    const specialClothes = V.feats.allSaves?.specialClothes || [];
-    if (setup.specialClothesSets) {
-        Object.keys(setup.specialClothesSets).forEach(set => {
-            if (setup.specialClothesSets[set].feat && !specialClothes.includes(set)) {
+    const specialClothes = ceFeatUniqueArray(vars.feats.allSaves.specialClothes);
+    if (setupObj?.specialClothesSets) {
+        Object.keys(setupObj.specialClothesSets).forEach(set => {
+            if (setupObj.specialClothesSets[set]?.feat && !specialClothes.includes(set)) {
                 specialClothes.push(set);
             }
         });
     }
-    if (!V.feats.allSaves) V.feats.allSaves = {};
-    V.feats.allSaves.specialClothes = specialClothes;
-    if (!Array.isArray(V.feats.allSaves.seeds)) V.feats.allSaves.seeds = [];
-    
-    updateFeats();
-    localStorage.setItem("dolFeats", JSON.stringify(V.feats.allSaves));
+    vars.feats.allSaves.specialClothes = specialClothes;
+    if (!Array.isArray(vars.feats.allSaves.seeds)) vars.feats.allSaves.seeds = [];
+
+    vars.feats.allSaves = ceFeatMergeAllSaves(storedBefore, vars.feats.allSaves);
+    ceFeatWriteStoredFeats(vars.feats.allSaves);
+    ceFeatRunUpdateFeats();
+
+    vars.feats.allSaves = ceFeatMergeAllSaves(ceFeatReadStoredFeats(), vars.feats.allSaves);
+    ceFeatWriteStoredFeats(vars.feats.allSaves);
     console.log('[cheat Extended] 🔓 已解锁全部成就并同步全局存档');
+    return true;
 }
-window.unlockAllFeats = unlockAllFeats;
+ceFeatGetRoot().unlockAllFeats = unlockAllFeats;
 
 function resetAllFeats() {
-    if (!V.feats) V.feats = {};
-    V.feats.currentSave = {};
-    V.feats.allSaves = { points: 0, specialClothes: [], seeds: [] };
-    localStorage.setItem("dolFeats", JSON.stringify(V.feats.allSaves));
-    updateFeats();
+    if (ceFeatIsSandboxActive()) {
+        console.warn('[cheat Extended] ⏸ 沙盒试玩激活中：已禁止重置全部成就及写入全局存档');
+        return false;
+    }
+    const vars = ceFeatGetVars();
+    if (!vars) return false;
+    if (!vars.feats) vars.feats = {};
+    vars.feats.currentSave = {};
+    vars.feats.allSaves = ceFeatDefaultAllSaves();
+    ceFeatWriteStoredFeats(vars.feats.allSaves);
+    ceFeatRunUpdateFeats();
     console.log('[cheat Extended] 🔒 已重置全部成就并清空全局存档');
+    return true;
 }
-window.resetAllFeats = resetAllFeats;
+ceFeatGetRoot().resetAllFeats = resetAllFeats;
 
 function toggleFeat(featName, unlock) {
-    if (!V.feats) V.feats = {};
-    if (!V.feats.currentSave) V.feats.currentSave = {};
-    if (!V.feats.allSaves) V.feats.allSaves = { points: 0, specialClothes: [], seeds: [] };
+    if (ceFeatIsSandboxActive()) {
+        console.warn('[cheat Extended] ⏸ 沙盒试玩激活中：已禁止修改成就及写入全局存档');
+        return false;
+    }
+    if (!isValidFeatKey(featName)) {
+        console.warn('[cheat Extended] ⚠️ 拒绝修改内部元数据或非法成就键:', featName);
+        return false;
+    }
+    const vars = ceFeatGetVars();
+    if (!vars) return false;
+    if (!vars.feats) vars.feats = {};
+    if (!vars.feats.currentSave) vars.feats.currentSave = {};
+    if (!vars.feats.allSaves) vars.feats.allSaves = ceFeatDefaultAllSaves();
+
+    const stored = ceFeatReadStoredFeats();
 
     if (unlock) {
-        V.feats.locked = false;
-        V.feats.currentSave[featName] = new Date();
-        V.feats.allSaves[featName] = V.feats.currentSave[featName];
+        vars.feats.locked = false;
+        const unlockedAt = new Date();
+        vars.feats.currentSave[featName] = unlockedAt;
+        vars.feats.allSaves[featName] = unlockedAt;
         
         // 播放原版成就解锁动画提示
         try {
+            const root = ceFeatGetRoot();
             if (typeof displayFeat === "function") {
                 displayFeat(featName);
-            } else if (typeof window.displayFeat === "function") {
-                window.displayFeat(featName);
-            } else if (typeof $.wiki === "function") {
-                $.wiki('<<displayFeat `' + featName + '`>>');
+            } else if (typeof root.displayFeat === "function") {
+                root.displayFeat(featName);
+            } else if (typeof $ === "function" && typeof $.wiki === "function") {
+                $.wiki('<<displayFeat ' + JSON.stringify(featName) + '>>');
             }
         } catch (e) {
             console.error('[cheat Extended] 无法播放成就解锁提示动画:', e);
         }
+
+        vars.feats.allSaves = ceFeatMergeAllSaves(stored, vars.feats.allSaves);
+        ceFeatWriteStoredFeats(vars.feats.allSaves);
+        ceFeatRunUpdateFeats();
+        vars.feats.allSaves = ceFeatMergeAllSaves(ceFeatReadStoredFeats(), vars.feats.allSaves);
+        ceFeatWriteStoredFeats(vars.feats.allSaves);
     } else {
-        delete V.feats.currentSave[featName];
-        delete V.feats.allSaves[featName];
-        let featData = localStorage.getItem("dolFeats");
-        if (featData) {
-            featData = JSON.parse(featData);
-            delete featData[featName];
-            localStorage.setItem("dolFeats", JSON.stringify(featData));
+        delete vars.feats.currentSave[featName];
+        delete vars.feats.allSaves[featName];
+        delete stored[featName];
+
+        const mergedBefore = ceFeatMergeAllSaves(stored, vars.feats.allSaves);
+        delete mergedBefore[featName];
+        vars.feats.allSaves = mergedBefore;
+        ceFeatWriteStoredFeats(mergedBefore);
+        ceFeatRunUpdateFeats();
+
+        const mergedAfter = ceFeatMergeAllSaves(ceFeatReadStoredFeats(), vars.feats.allSaves);
+        delete mergedAfter[featName];
+        if (typeof vars.feats.allSaves?.points === "number" && Number.isFinite(vars.feats.allSaves.points) && vars.feats.allSaves.points < stored.points) {
+            mergedAfter.points = vars.feats.allSaves.points;
         }
+        vars.feats.allSaves = mergedAfter;
+        ceFeatWriteStoredFeats(mergedAfter);
     }
-    
-    updateFeats();
-    localStorage.setItem("dolFeats", JSON.stringify(V.feats.allSaves));
+
     console.log(`[cheat Extended] ⚙️ 成就 [${featName}] 状态已切换为: ${unlock ? '解锁' : '未解锁'}`);
+    return true;
 }
-window.toggleFeat = toggleFeat;
+ceFeatGetRoot().toggleFeat = toggleFeat;
 
 /* =========================================================
  * CE_FeatUnlockerPanel
@@ -93,6 +284,7 @@ window.toggleFeat = toggleFeat;
  * - 支援搜尋與篩選
  * ========================================================= */
 
+if (typeof Macro !== "undefined" && typeof Macro?.add === "function") {
 Macro.add("CE_FeatUnlockerPanel", {
 	handler() {
 
@@ -134,8 +326,8 @@ Macro.add("CE_FeatUnlockerPanel", {
 		 * 這裡用 optional chaining 避免變數不存在報錯。
 		 * =============================== */
 		const getUnlockedKeys = () => {
-			const V = State.variables;
-			return Object.keys(V.feats?.currentSave ?? {});
+			const vars = ceFeatGetVars();
+			return Object.keys(vars?.feats?.currentSave ?? {});
 		};
 
 		/* ===============================
@@ -154,21 +346,24 @@ Macro.add("CE_FeatUnlockerPanel", {
 		 * }
 		 * =============================== */
 		const getFeatList = () => {
-			const feats = setup.feats ?? {};
+			const setupObj = ceFeatGetSetup();
+			const feats = (setupObj?.feats && typeof setupObj.feats === "object") ? setupObj.feats : {};
 			const unlockedKeys = getUnlockedKeys();
 
-			return Object.keys(feats).map(key => {
-				const feat = feats[key] ?? {};
-				const unlocked = unlockedKeys.includes(key);
+			return Object.keys(feats)
+				.filter(key => isValidFeatKey(key))
+				.map(key => {
+					const feat = (feats[key] && typeof feats[key] === "object") ? feats[key] : {};
+					const unlocked = unlockedKeys.includes(key);
 
-				return {
-					key,
-					title: feat.title ?? key,
-					desc: feat.desc ?? "",
-					hint: feat.hint ?? "",
-					unlocked,
-				};
-			});
+					return {
+						key,
+						title: feat.title ?? key,
+						desc: feat.desc ?? "",
+						hint: feat.hint ?? "",
+						unlocked,
+					};
+				});
 		};
 
 		/* ===============================
@@ -243,6 +438,7 @@ Macro.add("CE_FeatUnlockerPanel", {
 
 			/* 取得全部成就 */
 			const allFeats = getFeatList();
+			const sandboxLocked = ceFeatIsSandboxActive();
 
 			/* ===============================
 			 * 套用篩選與搜尋
@@ -327,21 +523,23 @@ Macro.add("CE_FeatUnlockerPanel", {
 						button("一键解锁全部成就 (Unlock All)", () => {
 							unlockAllFeats();
 							render();
-						}),
+						}, sandboxLocked),
 
 						button("一键重置全部成就 (Reset All)", () => {
 							resetAllFeats();
 							state.page = 1;
 							render();
-						}),
+						}, sandboxLocked),
 					]),
 
 					el("div", {
 						className: "dol-desc",
-						text: "※ 解锁或重置会直接同步修改当前存档及浏览器的本地全局成就 localStorage。",
+						text: sandboxLocked
+							? "⏸ 沙盒试玩 (Scene Sandbox) 激活期间已禁止修改当前存档与全局成就 localStorage。"
+							: "※ 解锁或重置会直接同步修改当前存档及浏览器的本地全局成就 localStorage。",
 						style: {
 							fontSize: "0.85em",
-							color: "gray",
+							color: sandboxLocked ? "#d9534f" : "gray",
 							marginTop: "6px",
 						},
 					}),
@@ -501,7 +699,7 @@ Macro.add("CE_FeatUnlockerPanel", {
 					button(feat.unlocked ? "上锁 (Lock)" : "解锁 (Unlock)", () => {
 						toggleFeat(feat.key, !feat.unlocked);
 						render();
-					}),
+					}, sandboxLocked),
 				]);
 
 				card.appendChild(
@@ -556,3 +754,5 @@ Macro.add("CE_FeatUnlockerPanel", {
 		render();
 	},
 });
+}
+})();
