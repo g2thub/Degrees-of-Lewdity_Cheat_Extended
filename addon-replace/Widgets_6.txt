@@ -1,10 +1,14 @@
-		<<if _ce_npc_health_before isnot undefined and _thedamage gt _ce_npc_health_before>>
-			<<set _thedamage = _ce_npc_health_before>>
+		<<set _thedamage to (typeof _thedamage is "number" and Number.isFinite(_thedamage) and _thedamage gt 0) ? _thedamage : 0>>
+		<<if typeof _ce_npc_health_before is "number" and Number.isFinite(_ce_npc_health_before)>>
+			<<set _ce_npc_health_cap to Math.max(0, _ce_npc_health_before)>>
+			<<if _thedamage gt _ce_npc_health_cap>>
+				<<set _thedamage to _ce_npc_health_cap>>
+			<</if>>
 		<</if>>
 		<<if $enemyno lt 2>>
-			<<set _d to _args[1]>>
-			<<if $NPCList[_d]>>
-				<<set $NPCList[_d].health -= _thedamage>>
+			<<set _ce_d to _args[1]>>
+			<<if _ce_d isnot undefined and $NPCList[_ce_d]>>
+				<<set $NPCList[_ce_d].health -= _thedamage>>
 			<</if>>
 		<</if>>
 		<<set $enemyhealth -= _thedamage>>
