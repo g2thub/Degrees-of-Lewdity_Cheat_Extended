@@ -49,61 +49,137 @@
  */
 
 (function(){
+    "use strict";
+
+    function getStateVariables() {
+        if (typeof State !== "undefined" && typeof State?.variables === "object" && State.variables !== null) {
+            return State.variables;
+        }
+        if (typeof V === "object" && V !== null) {
+            return V;
+        }
+        return null;
+    }
+
+    function parseFiniteNumber(value) {
+        if (typeof value === "number") {
+            return Number.isFinite(value) ? value : null;
+        }
+        if (typeof value === "string") {
+            const trimmed = value.trim();
+            if (!trimmed) return null;
+            const num = Number(trimmed);
+            return Number.isFinite(num) ? num : null;
+        }
+        return null;
+    }
+
     // ------------------- 通用 Hook 函數 -------------------
     function hookMacro(macroName, {
         cheatVar,          // V.CE_xxx 作弊開關
         multiplierVar,     // V.CE_xxxMultiplier 正數倍率
         negativeVar,       // V.CE_xxxNegativeMultiplier 負數倍率（可選）
-        modifyFunc,        // 自訂修改函數 (args) → 回傳新的 args
+        modifyFunc,        // 自訂修改函數 (args, stateV) → 回傳新的 args
         logFunc            // 自訂 log 函數 (macroName, oldArgs, newArgs)
     }) {
+        if (typeof Macro === "undefined" || typeof Macro?.get !== "function") {
+            return false;
+        }
+
         const macro = Macro.get(macroName);
-        if (!macro) {
+        if (!macro || typeof macro.handler !== "function") {
             console.warn(`[Cheat Extended] ⚠️ 找不到宏: ${macroName}`);
-            return;
+            return false;
+        }
+
+        if (macro._CE_hooked || macro.handler._CE_timeMultiplierHooked) {
+            return true;
         }
 
         const originalHandler = macro.handler;
 
-        // 初始化作弊變數
-        if (typeof V[cheatVar] !== 'boolean') V[cheatVar] = false;
-        if (typeof V[multiplierVar] !== 'number') V[multiplierVar] = 1;
-        if (negativeVar && typeof V[negativeVar] !== 'number') V[negativeVar] = 1;
+        // 初始化作弊變數（僅在 V 就緒時）
+        const initV = getStateVariables();
+        if (initV) {
+            if (typeof initV[cheatVar] !== 'boolean') initV[cheatVar] = false;
+            const initMult = parseFiniteNumber(initV[multiplierVar]);
+            if (initMult === null || initMult < 0) initV[multiplierVar] = 1;
+            if (negativeVar) {
+                const initNeg = parseFiniteNumber(initV[negativeVar]);
+                if (initNeg === null || initNeg < 0) initV[negativeVar] = 1;
+            }
+        }
 
-        macro.handler = function(){
-            let args = Array.from(this.args);
-            const oldArgs = [...args];
-
-            if (V[cheatVar] && modifyFunc) {
-                args = modifyFunc(args);
+        const wrappedHandler = function(){
+            const currentV = getStateVariables();
+            const hasArgs = this && this.args && typeof this.args.length === 'number' && this.args.length > 0;
+            if (!currentV || !currentV[cheatVar] || !modifyFunc || !hasArgs) {
+                return originalHandler.call(this);
             }
 
-            // 覆寫回 this.args
-            for (let i = 0; i < args.length; i++) this.args[i] = args[i];
+            const oldArgs = Array.from(this.args);
+            const nextArgs = modifyFunc(Array.from(this.args), currentV);
 
-            if (logFunc) logFunc(macroName, oldArgs, args);
+            if (Array.isArray(nextArgs)) {
+                for (let i = 0; i < nextArgs.length; i++) {
+                    if (!Object.is(nextArgs[i], this.args[i])) {
+                        this.args[i] = nextArgs[i];
+                    }
+                }
+            }
+
+            if (logFunc && oldArgs.length > 0 && !Object.is(this.args[0], oldArgs[0])) {
+                logFunc(macroName, oldArgs, this.args);
+            }
 
             return originalHandler.call(this);
         };
 
+        wrappedHandler._CE_timeMultiplierHooked = true;
+        macro._CE_hooked = true;
+        macro.handler = wrappedHandler;
+
         console.log(`[Cheat Extended] ✅ 宏 ${macroName} 已 Hook`);
+        return true;
     }
 
-    // ------------------- time_pass -------------------
-    ['pass'].forEach(name => {
-        hookMacro(name, {
+    function installTimePassHooks() {
+        return ['pass'].every(name => hookMacro(name, {
             cheatVar: 'CE_timePassMultiplier',
             multiplierVar: 'CE_timeMultiplier',
             negativeVar: 'CE_timeMultiplier',
-            modifyFunc: args => {
-                let baseTime = Number(args[0] ?? 0);
-                let scaledTime = baseTime * V.CE_timeMultiplier;               
-                args[0] = Math.round(scaledTime);
-                   
-                return args;         
+            modifyFunc: (args, stateV) => {
+                const baseTime = parseFiniteNumber(args[0]);
+                if (baseTime === null) return args;
+
+                const rawMult = parseFiniteNumber(stateV.CE_timeMultiplier);
+                const mult = rawMult !== null && rawMult >= 0 ? rawMult : 1;
+
+                if (baseTime <= 0) {
+                    args[0] = baseTime;
+                    return args;
+                }
+
+                if (mult === 0) {
+                    args[0] = 0;
+                    return args;
+                }
+
+                const scaled = Math.max(1, Math.round(baseTime * mult));
+                if (Number.isFinite(scaled)) {
+                    args[0] = scaled;
+                }
+                return args;
             },
             logFunc: (name, oldArgs, newArgs) => console.log(`[Cheat Extended] ⌛ ${name} ${oldArgs[0]} → ${newArgs[0]}`)
+        }));
+    }
+
+    // ------------------- time_pass -------------------
+    if (!installTimePassHooks() && typeof document !== "undefined" && typeof $ === "function") {
+        $(document).one(':storyready.CE_timeMultiplier', () => {
+            installTimePassHooks();
         });
-    });
+    }
 
 })();

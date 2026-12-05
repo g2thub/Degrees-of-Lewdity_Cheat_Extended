@@ -206,7 +206,7 @@
         {
           "passage": "Pregnancy",
           "findString": "<<case 0 1 2 3>>",
-          "replace": "<<case _args[0] is a number>>",
+          "replace": "<<case `(typeof _args[0] === 'number' && Number.isFinite(_args[0]) && _args[0] >= 0 ? _args[0] : {})`>>",
           "all": true,
           "comments": "寄生物插槽擴充分娩相關代碼patch"
         },
@@ -245,7 +245,7 @@
           {
             "TODO": "function=>patch earnHourlyFeats",
             "from": "if (V.feats.locked || V.cheatsEnabled === true || V.debug || V.gamemode === \"soft\" || V.settings.allureModifier < 1 || V.replayScene) return false;",
-            "to": "if (V.gamemode === \"soft\" || V.replayScene) return false;",
+            "to": "if (V.gamemode === \"soft\" || V.replayScene || ((typeof setup !== \"undefined\" && setup?.CEStorySandbox?.isActive?.()) || (typeof window !== \"undefined\" && window.setup?.CEStorySandbox?.isActive?.()) || (typeof globalThis !== \"undefined\" && globalThis.setup?.CEStorySandbox?.isActive?.())) || (!V.CE_featBypass && (V.feats?.locked || V.cheatsEnabled === true || V.debug || V.settings?.allureModifier < 1))) return false;",
             "fileName": "feats.js"
           },
           {
