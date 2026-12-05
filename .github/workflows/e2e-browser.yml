@@ -1,0 +1,154 @@
+name: Cloud Browser E2E
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'scripts/**'
+      - 'game/**'
+      - 'css/**'
+      - 'boot.json'
+      - 'story-events.json'
+      - 'data/story/0.5.13.8/**'
+      - 'tools/runtime_baseline_harness.py'
+      - 'tools/extract_host_mod_inventory.py'
+      - 'tools/capture_runtime_story_fingerprint.js'
+      - 'tools/prepare_dol_0_5_13_8_host.py'
+      - 'tools/e2e_browser_smoke.mjs'
+      - '.github/workflows/e2e-browser.yml'
+  workflow_dispatch:
+    inputs:
+      host_html_url:
+        description: 'Optional direct download URL for a prebuilt DoL 0.5.13.8 ModLoader HTML (blank = auto-build)'
+        required: false
+        default: ''
+        type: string
+      maplebirch_zip_url:
+        description: 'Optional direct download URL for MapleBirch .mod.zip (blank = official v5.6.3)'
+        required: false
+        default: ''
+        type: string
+      exclude_embedded_mods:
+        description: 'Optional comma-separated embedded donor mod names to exclude during auto-build'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloud-e2e-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  HOST_CACHE_DIR: /tmp/ce-e2e-host-cache
+  PW_DIR: /tmp/ce-e2e-pw
+  ARTIFACT_DIR: /tmp/ce-e2e-artifacts
+  DOL_SOURCE_REPO: https://gitgud.io/Vrelnir/degrees-of-lewdity.git
+  DOL_TAG: 0.5.13.8
+  DONOR_MODLOADER_ZIP_URL: https://github.com/Lyoko-Jeremie/DoLModLoaderBuild/releases/download/v2.101.1-dol-0.5.12.13-update-submodule-210d837b351ae70dc58ff2b5393aa5fd0c1a2cf3/DoL-ModLoader-2.101.1-dol-0.5.12.13-update-submodule-210d837b351ae70dc58ff2b5393aa5fd0c1a2cf3.zip
+  DEFAULT_MAPLEBIRCH_ZIP_URL: https://github.com/MaplebirchLeaf/SCML-DOL-maplebirchFramework/releases/download/maplebirch-release-v5.6.3/maplebirch-0.5.13.8-v5.6.3.mod.zip
+
+jobs:
+  cloud-e2e:
+    name: Cloud Browser E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Determine host bundle cache mode
+        id: cache_cfg
+        env:
+          INPUT_HOST_URL: ${{ inputs.host_html_url }}
+          SECRET_HOST_URL: ${{ secrets.DOL_HOST_HTML_URL }}
+          INPUT_MB_URL: ${{ inputs.maplebirch_zip_url }}
+          SECRET_MB_URL: ${{ secrets.MAPLEBIRCH_ZIP_URL }}
+          INPUT_EXCLUDES: ${{ inputs.exclude_embedded_mods }}
+        run: |
+          if [ -n "$INPUT_HOST_URL" ] || [ -n "$SECRET_HOST_URL" ] || [ -n "$INPUT_MB_URL" ] || [ -n "$SECRET_MB_URL" ] || [ -n "$INPUT_EXCLUDES" ]; then
+            echo "use_cache=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "use_cache=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Cache built DoL 0.5.13.8 + ModLoader + MapleBirch host bundle
+        if: steps.cache_cfg.outputs.use_cache == 'true'
+        id: host_cache
+        uses: actions/cache@v4
+        with:
+          path: /tmp/ce-e2e-host-cache
+          key: dol-0.5.13.8-modloader-2.101.1-mb-5.6.3-${{ hashFiles('tools/prepare_dol_0_5_13_8_host.py') }}-v1
+
+      - name: Prepare DoL 0.5.13.8 ModLoader host & MapleBirch ZIP
+        if: steps.host_cache.outputs.cache-hit != 'true'
+        env:
+          INPUT_HOST_URL: ${{ inputs.host_html_url }}
+          SECRET_HOST_URL: ${{ secrets.DOL_HOST_HTML_URL }}
+          INPUT_MB_URL: ${{ inputs.maplebirch_zip_url }}
+          SECRET_MB_URL: ${{ secrets.MAPLEBIRCH_ZIP_URL }}
+          INPUT_EXCLUDES: ${{ inputs.exclude_embedded_mods }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOST_CACHE_DIR"
+          MB_URL="${INPUT_MB_URL:-${SECRET_MB_URL:-$DEFAULT_MAPLEBIRCH_ZIP_URL}}"
+          curl -fsSL --retry 3 -o "$HOST_CACHE_DIR/maplebirch-0.5.13.8-v5.6.3.mod.zip" "$MB_URL"
+
+          CUSTOM_HOST_URL="${INPUT_HOST_URL:-${SECRET_HOST_URL:-}}"
+          if [ -n "$CUSTOM_HOST_URL" ]; then
+            curl -fsSL --retry 3 -o "$HOST_CACHE_DIR/DoL-0.5.13.8-ModLoader.html" "$CUSTOM_HOST_URL"
+          else
+            WORK_TMP="$(mktemp -d /tmp/dol-host-build-XXXXXX)"
+            trap 'rm -rf "$WORK_TMP"' EXIT
+            git clone --depth 1 --branch "$DOL_TAG" "$DOL_SOURCE_REPO" "$WORK_TMP/dol"
+            chmod +x "$WORK_TMP/dol/compile.sh" "$WORK_TMP/dol/devTools/tweego/tweego_linux64"
+            (
+              cd "$WORK_TMP/dol"
+              FORCE_VERSION="$DOL_TAG" ./compile.sh
+            )
+            curl -fsSL --retry 3 -o "$WORK_TMP/donor-modloader.zip" "$DONOR_MODLOADER_ZIP_URL"
+            python3 tools/prepare_dol_0_5_13_8_host.py \
+              --vanilla-html "$WORK_TMP/dol/Degrees of Lewdity $DOL_TAG.html" \
+              --donor-zip "$WORK_TMP/donor-modloader.zip" \
+              --exclude-embedded-mods "$INPUT_EXCLUDES" \
+              --output "$HOST_CACHE_DIR/DoL-0.5.13.8-ModLoader.html"
+          fi
+
+      - name: Install Playwright & Chromium in isolated scratch directory
+        run: |
+          set -euo pipefail
+          mkdir -p "$PW_DIR"
+          npm install --prefix "$PW_DIR" --no-save playwright@1
+          "$PW_DIR/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Run real-browser Cloud E2E suite
+        run: |
+          set -euo pipefail
+          NODE_PATH="$PW_DIR/node_modules" node tools/e2e_browser_smoke.mjs \
+            --host-html "$HOST_CACHE_DIR/DoL-0.5.13.8-ModLoader.html" \
+            --maplebirch-zip "$HOST_CACHE_DIR/maplebirch-0.5.13.8-v5.6.3.mod.zip" \
+            --ce-root "$PWD" \
+            --output-dir "$ARTIFACT_DIR" \
+            --summary-file "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Cloud E2E report & screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloud-e2e-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/ce-e2e-artifacts
+          retention-days: 14
