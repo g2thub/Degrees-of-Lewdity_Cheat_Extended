@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.22.7] - 2026-12-05
+
+## Added
+- 面向 **Degrees of Lewdity `0.5.13.8`** + **MapleBirchFramework `v5.6.3`** 上线全量「剧情事件」启动配方体系与双体验模式（PR #38，闭环 Spec `#24` / `#25` 及 `#26`–`#37`）：
+  - **Schema v2 与全量事件目录**：共收敛 **1,979** 条事件入口（**652** 条 `L2` 完整闭环 + **1,327** 条 `L1` 基础可启动），覆盖 `810` 条 `passage`、`1,141` 条 `pool-pin`、`9` 条 `chain` 与 `19` 条 `widget` 入口（`scripts/CE_StoryRecipeSchema.js`、`scripts/CE_StoryCatalog.js`、`story-events.json`）。
+  - **独立「沙盒试玩」与安全就地触发**：原子快照/还原、成就屏蔽、SugarCube `Save.onSave` / 存档警示条、`allowCommit` 高危/结局防保留保护、池内点播（`pool-pin`）Fail-Closed 校验、Widget 容器触发及 `R2`/`R3` 就地触发写入摘要确认（`scripts/CE_StorySandbox.js`、`scripts/CE_StoryRecipeRunner.js`、`scripts/CE_StoryPoolPin.js`、`scripts/CE_StoryWidgetTrigger.js`）。
+  - **贞操带优先覆盖专题**：涵盖 `70` 条独立 `L2` 贞操带事件入口与一般场景贞操关联标注、UI 一键「贞操带」筛选，以及进入前自动临时佩戴与退出还原（`scripts/CE_StoryChastityOverride.js`）。
+  - **七大交互形态三级懒加载导航 Tab**：「剧情事件」Tab 重构为 7 大交互形态分组与按需渲染树（`scripts/CE_StoryEventsTab.js`、`css/CE_CSS.css`），兼容原有收藏/最近记录与一键搜索筛选。
+  - **核心专题 L2 闭环**：覆盖钓鱼全系统、新版矿井、圣殿抄经室、万圣节南瓜大赛、Bailey 打手、Kylar 父母庄园、高街传单、城镇/荒野可攻略角色、妊娠/转化/噩梦与 27 个绝望循环正式结局等。
+  - **GitHub Actions 云端真机 E2E 基础设施**：新增 `.github/workflows/e2e-browser.yml`、`tools/prepare_dol_0_5_13_8_host.py`、`tools/e2e_browser_smoke.mjs`，支持 PR 自动及 `workflow_dispatch` 手动构建 DoL `0.5.13.8` + ModLoader + MapleBirch `v5.6.3` 并执行 Playwright Headless Chromium 全链路实机验证。
+
+## Testing
+- `node --test tests/*.test.js`（384/384）
+- `python3 -m unittest tools/test_prepare_dol_0_5_13_8_host.py tools/test_build_story_catalog.py tools/test_build_release.py tools/test_release_regression.py`（17/17）
+- `node tools/pre-e2e-checks.js`、`python3 tools/build_story_catalog.py --check`、`python3 tools/release_regression.py`、`python3 tools/build_release.py --ce-root .`
+- GitHub Actions `Cloud Browser E2E` 实机 Playwright Chromium 验证通过（1,979/1,979 目标存在且 `missing=0`、`pageErrors=0`、`blockingConsoleErrors=0`）
+
+## Rollback
+- 回退到 `v1.22.6` 可恢复上一稳定版本。
+
 ## [1.22.6] - 2026-11-29
 
 ## Changed

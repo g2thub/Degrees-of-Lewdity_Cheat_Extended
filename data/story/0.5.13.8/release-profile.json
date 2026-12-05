@@ -3,7 +3,7 @@
   "profileId": "story-launcher-0.5.13.8-v2",
   "profileVersion": "2.0.0",
   "gameVersion": "0.5.13.8",
-  "ceVersion": "1.22.6",
+  "ceVersion": "1.22.7",
   "releaseTarget": "cheat-extended-story-launcher-0.5.13.8",
   "verificationProfile": "schema-v2-catalog-contract",
   "legacyL2EventIds": [
