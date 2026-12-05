@@ -419,19 +419,27 @@
                 });
             }
 
+            // SugarCube 2.36+ deprecates Config.saves.onSave with a throwing accessor in favor of Save.onSave.
             const configSaves = config?.saves || null;
             if (configSaves && typeof configSaves === "object") {
-                if (typeof configSaves.onSave === "function") {
-                    wrapFunctionProp(configSaves, "onSave", original => function ceSandboxConfigOnSave(save, details) {
-                        if (active) validateSaveAttempt({ source: "Config.saves.onSave", save, details });
-                        return original.apply(this, arguments);
-                    });
-                } else if (configSaves.onSave === undefined) {
-                    const installed = function ceSandboxConfigOnSave(save, details) {
-                        if (active) validateSaveAttempt({ source: "Config.saves.onSave", save, details });
-                    };
-                    installed._ceSandboxWrapped = true;
-                    configSaves.onSave = installed;
+                const desc = Object.getOwnPropertyDescriptor(configSaves, "onSave");
+                if (!desc?.get && !desc?.set) {
+                    try {
+                        if (typeof configSaves.onSave === "function") {
+                            wrapFunctionProp(configSaves, "onSave", original => function ceSandboxConfigOnSave(save, details) {
+                                if (active) validateSaveAttempt({ source: "Config.saves.onSave", save, details });
+                                return original.apply(this, arguments);
+                            });
+                        } else if (configSaves.onSave === undefined) {
+                            const installed = function ceSandboxConfigOnSave(save, details) {
+                                if (active) validateSaveAttempt({ source: "Config.saves.onSave", save, details });
+                            };
+                            installed._ceSandboxWrapped = true;
+                            configSaves.onSave = installed;
+                        }
+                    } catch {
+                        // Ignore hosts whose Config.saves.onSave accessor throws.
+                    }
                 }
             }
 

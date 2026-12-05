@@ -1006,3 +1006,35 @@ test('Slice 5: live launch enforces R2/R3 confirmation, rolls back setup on fail
   assert.equal(rtHost.setup.CEStoryRuntime.getPending(), null);
   assert.equal(rtHost.V.money, 500);
 });
+
+test('Slice 8 (real-browser SugarCube 2.36+ guard): CEStorySandbox avoids deprecated throwing Config.saves.onSave getter when Save.onSave is present', () => {
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+  const listeners = [];
+  const host = createMockHost({ passages: ['Bedroom'] });
+  host.Config = { saves: {} };
+  host.SugarCube.Config = host.Config;
+  Object.defineProperty(host.Config.saves, 'onSave', {
+    enumerable: true,
+    configurable: true,
+    get() {
+      throw new Error('Config.saves.onSave has been deprecated, use the Save.onSave API instead');
+    },
+  });
+  host.Save = {
+    onSave: {
+      add(fn) {
+        listeners.push(fn);
+      },
+    },
+  };
+  host.SugarCube.Save = host.Save;
+
+  const warnings = [];
+  host.onSaveWarning = payload => warnings.push(payload);
+  const sandbox = sandboxMod.createSandbox(host);
+  assert.equal(sandbox.begin({ eventId: 'test:sc2-save-getter', title: 'Save Getter Guard' }).ok, true);
+  assert.equal(listeners.length, 1);
+  listeners[0]({}, { type: 'slot' });
+  assert.equal(warnings.length, 1);
+  assert.equal(sandbox.exit({ navigate: false }).ok, true);
+});

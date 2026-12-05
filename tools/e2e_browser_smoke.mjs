@@ -253,6 +253,19 @@ async function run() {
     await page.screenshot({ path: path.join(outputDir, "01-boot-title.png") });
     report.boot = baselineResult;
 
+    // Dismiss first-time MapleBirch notice overlay if displayed
+    await page.evaluate(() => {
+      const dialog = document.getElementById("ui-dialog-body");
+      if (dialog && (dialog.textContent || "").toLowerCase().includes("maplebirch")) {
+        const cb = dialog.querySelector('input[type="checkbox"]');
+        if (cb && !cb.checked) cb.click();
+        const btn = Array.from(dialog.querySelectorAll("button"))
+          .find(b => (b.textContent || "").toLowerCase().includes("understand"));
+        if (btn) btn.click();
+      }
+    });
+    await page.waitForTimeout(200);
+
     const bootOk =
       assertCondition(baselineResult.status === "ok", `Boot capture error: ${JSON.stringify(baselineResult.error)}`, failures) &&
       assertCondition(baselineResult.storyReadyObserved, "storyready was not observed", failures) &&
@@ -654,14 +667,16 @@ async function run() {
     });
 
     report.passed = failures.length === 0;
+  } catch (err) {
+    failures.push(`Unhandled E2E runner error: ${err?.stack || err?.message || String(err)}`);
+    report.passed = false;
   } finally {
     if (browser) await browser.close();
     await stop();
+    fs.writeFileSync(path.join(outputDir, "console.log"), consoleLogs.join("\n") + "\n", "utf8");
+    fs.writeFileSync(path.join(outputDir, "harness-stderr.log"), stderrLines.join("\n") + "\n", "utf8");
+    fs.writeFileSync(path.join(outputDir, "e2e-report.json"), JSON.stringify(report, null, 2) + "\n", "utf8");
   }
-
-  fs.writeFileSync(path.join(outputDir, "console.log"), consoleLogs.join("\n") + "\n", "utf8");
-  fs.writeFileSync(path.join(outputDir, "harness-stderr.log"), stderrLines.join("\n") + "\n", "utf8");
-  fs.writeFileSync(path.join(outputDir, "e2e-report.json"), JSON.stringify(report, null, 2) + "\n", "utf8");
 
   const summaryMd = formatSummaryMarkdown(report);
   process.stdout.write(summaryMd);
