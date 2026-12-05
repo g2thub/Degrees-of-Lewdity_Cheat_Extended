@@ -1,0 +1,620 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const ROOT = path.resolve(__dirname, '..');
+
+function createCombatSkillHost(options = {}) {
+  const listeners = new Map();
+  const registeredActions = [];
+  const wikifierCalls = [];
+  const consoleErrors = [];
+  const consoleWarns = [];
+  const consoleLogs = [];
+  const consoleTables = [];
+
+  function parseEvent(eventSpec) {
+    const dotIdx = eventSpec.indexOf('.');
+    return {
+      type: dotIdx >= 0 ? eventSpec.slice(0, dotIdx) : eventSpec,
+      ns: dotIdx >= 0 ? eventSpec.slice(dotIdx + 1) : '',
+    };
+  }
+
+  const document = {
+    getElementById() {
+      return null;
+    },
+    createElement(tag) {
+      return {
+        tagName: tag.toUpperCase(),
+        id: '',
+        className: '',
+        innerHTML: '',
+        children: [],
+        firstChild: null,
+        appendChild(child) {
+          this.children.push(child);
+          if (!this.firstChild) this.firstChild = child;
+          return child;
+        },
+        insertBefore(child) {
+          this.children.unshift(child);
+          this.firstChild = child;
+          return child;
+        },
+        querySelector() {
+          return null;
+        },
+        querySelectorAll() {
+          return [];
+        },
+      };
+    },
+  };
+
+  const jq = target => ({
+    on(eventSpec, handler) {
+      const { type, ns } = parseEvent(eventSpec);
+      if (!listeners.has(type)) listeners.set(type, []);
+      listeners.get(type).push({ target, ns, handler, once: false });
+      return this;
+    },
+    one(eventSpec, handler) {
+      const { type, ns } = parseEvent(eventSpec);
+      if (!listeners.has(type)) listeners.set(type, []);
+      listeners.get(type).push({ target, ns, handler, once: true });
+      return this;
+    },
+    trigger(eventType) {
+      const list = listeners.get(eventType) || [];
+      const toRun = list.filter(entry => entry.target === target);
+      listeners.set(
+        eventType,
+        list.filter(entry => !(entry.target === target && entry.once)),
+      );
+      for (const entry of toRun) {
+        entry.handler({ type: eventType });
+      }
+    },
+  });
+
+  function Wikifier(output, text) {
+    wikifierCalls.push({ output, text });
+    if (typeof options.onWikify === 'function') {
+      options.onWikify(output, text, context);
+    }
+  }
+
+  const V = {
+    combat: 1,
+    debug: 0,
+    NPCList: [],
+    ...(options.V || {}),
+  };
+
+  const sandbox = {
+    console: {
+      log: (...args) => consoleLogs.push(args),
+      warn: (...args) => consoleWarns.push(args),
+      error: (...args) => consoleErrors.push(args),
+      table: data => consoleTables.push(data),
+    },
+    document,
+    $: jq,
+    jQuery: jq,
+    V,
+    State: {
+      passage: options.passage ?? 'Molestation',
+      variables: V,
+    },
+    setup: {},
+    maplebirch: {
+      combat: {
+        CombatAction: {
+          reg(def) {
+            registeredActions.push(def);
+          },
+        },
+      },
+    },
+    Wikifier,
+    random: options.random ?? (() => 1),
+  };
+
+  if (options.omitT !== true) {
+    sandbox.T = { ...(options.T || {}) };
+  }
+
+  const context = vm.createContext(sandbox);
+  context.window = context;
+  context.globalThis = context;
+
+  const src = fs.readFileSync(path.join(ROOT, 'scripts/CE_CombatSkill.js'), 'utf8');
+  new vm.Script(src, { filename: 'scripts/CE_CombatSkill.js' }).runInContext(context);
+
+  return {
+    context,
+    registeredActions,
+    wikifierCalls,
+    consoleErrors,
+    consoleWarns,
+    consoleLogs,
+    consoleTables,
+    trigger(eventName) {
+      jq(document).trigger(eventName);
+    },
+  };
+}
+
+test('demonPainTransfer applies high-arousal bonus, damages inserted NPCs, and recovers player stats', () => {
+  const npcInserted = {
+    fullDescription: 'Robin',
+    health: 500,
+    healthmax: 500,
+    penis: 'vagina',
+  };
+  const npcNotInserted = {
+    fullDescription: 'Bailey',
+    health: 500,
+    healthmax: 500,
+    penis: 0,
+  };
+
+  const host = createCombatSkillHost({
+    V: {
+      combat: 1,
+      demonbuild: 50,
+      arousal: 8500,
+      pain: 100,
+      stress: 1000,
+      trauma: 500,
+      tiredness: 400,
+      enemyhealth: 1000,
+      enemyanger: 10,
+      enemyangermax: 100,
+      enemytrust: 80,
+      vaginaaction: 'demonPainTransfer',
+      vaginatarget: 0,
+      NPCList: [npcInserted, npcNotInserted],
+    },
+  });
+
+  host.trigger(':passagestart');
+
+  // base = 100*1.5 + 1000/100 + 500/50 + 400/20 = 190; *1.25 = 237.5 -> rounded 238
+  assert.equal(host.consoleErrors.length, 0);
+  assert.equal(npcInserted.health, 500 - 238);
+  assert.equal(npcNotInserted.health, 500);
+  assert.equal(host.context.V.enemyhealth, 1000 - 238);
+  assert.equal(host.context.V.pain, 0);
+  assert.equal(host.context.V.stress, 0);
+  assert.equal(host.context.V.trauma, 0);
+  assert.equal(host.context.V.tiredness, 0);
+  assert.equal(host.context.V.arousal, 10000);
+  assert.equal(host.context.V.enemyanger, 60);
+  assert.equal(host.context.V.enemytrust, 30);
+  assert.equal(host.context.setup.myModCombatSkill.once.isUsed('demonPainTransfer'), true);
+});
+
+test('demonPainTransfer does not consume once-per-combat mark when no valid inserted target exists', () => {
+  const npcNotInserted = {
+    fullDescription: 'Bailey',
+    health: 500,
+    healthmax: 500,
+    penis: 0,
+  };
+
+  const host = createCombatSkillHost({
+    V: {
+      combat: 1,
+      demonbuild: 50,
+      arousal: 8500,
+      pain: 100,
+      stress: 1000,
+      trauma: 500,
+      tiredness: 400,
+      enemyhealth: 500,
+      vaginaaction: 'demonPainTransfer',
+      vaginatarget: 0,
+      NPCList: [npcNotInserted],
+    },
+  });
+
+  host.trigger(':passagestart');
+
+  assert.equal(host.consoleErrors.length, 0);
+  assert.equal(npcNotInserted.health, 500);
+  assert.equal(host.context.V.pain, 100);
+  assert.equal(host.context.setup.myModCombatSkill.once.isUsed('demonPainTransfer'), false);
+});
+
+test('processSkills always logs execution errors via console.error even when debug mode is disabled', () => {
+  const host = createCombatSkillHost({
+    V: {
+      combat: 1,
+      debug: 0,
+      leftaction: 'testThrowingSkill',
+      rightaction: 'testFollowingSkill',
+    },
+  });
+
+  let followingRan = false;
+  const thrown = new Error('boom');
+
+  host.context.setup.myModCombatSkill.reg(
+    {
+      id: 'test.throw',
+      actionType: ['leftaction'],
+      value: 'testThrowingSkill',
+      effect() {
+        throw thrown;
+      },
+    },
+    {
+      id: 'test.follow',
+      actionType: ['rightaction'],
+      value: 'testFollowingSkill',
+      effect() {
+        followingRan = true;
+      },
+    },
+  );
+
+  host.trigger(':passagestart');
+
+  assert.equal(followingRan, true);
+  assert.equal(host.consoleErrors.length, 1);
+  assert.equal(host.consoleErrors[0].includes('test.throw'), true);
+  assert.equal(host.consoleErrors[0].includes(thrown), true);
+});
+
+const ONCE_KEYS = [
+  'angelPray',
+  'angelBarrier',
+  'demonPainTransfer',
+  'demonTentacleHarvest',
+  'catHeat',
+  'tightenCrush',
+];
+
+const ONCE_SKILL_BUTTON_IDS = {
+  angelPray: 'angelTransform.pray.leftaction',
+  angelBarrier: 'angelTransform.barrier.vaginaaction',
+  demonPainTransfer: 'demonTransform.painTransfer.vaginaaction',
+  demonTentacleHarvest: 'demonTransform.tentacle.harvest.vaginaaction',
+  catHeat: 'catTransform.heat.vaginaaction',
+  tightenCrush: 'instinct.tightenCrush.vaginaaction',
+};
+
+function setupEligibleOnceCombatState(V) {
+  Object.assign(V, {
+    combat: 1,
+    angelbuild: 60,
+    angelBanish: 2,
+    demonbuild: 60,
+    catbuild: 60,
+    consensual: 0,
+    mouthuse: 0,
+    leftarm: 0,
+    rightarm: 0,
+    orgasmdown: 0,
+    pain: 0,
+    willpowerpain: 1,
+    dissociation: 0,
+    panicviolence: 0,
+    panicparalysis: 0,
+    trance: 0,
+    possessed: false,
+    NPCList: [
+      {
+        fullDescription: 'Tester',
+        active: 'active',
+        health: 300,
+        healthmax: 300,
+        penis: 'vagina',
+      },
+    ],
+    tentacles: {
+      max: 1,
+      active: 1,
+      0: {
+        id: 't0',
+        head: 'vagina',
+        shaft: 'waist',
+        tentaclehealth: 30,
+        tentaclehealthstart: 30,
+        myModDemonTentacleMarked: true,
+      },
+    },
+  });
+}
+
+test('once-per-combat flags persist across combat turns and reset when combat ends without T.combatend', () => {
+  const host = createCombatSkillHost({
+    V: {},
+  });
+  const { V, setup } = host.context;
+  setupEligibleOnceCombatState(V);
+
+  const actionById = new Map(host.registeredActions.map(a => [a.id, a]));
+
+  // Verify all 6 buttons are initially usable in Combat 1
+  V.NPCList[0].penis = 'vaginaimminent';
+  assert.equal(actionById.get(ONCE_SKILL_BUTTON_IDS.angelBarrier).cond(), true);
+  V.NPCList[0].penis = 'vagina';
+  for (const key of ['angelPray', 'demonPainTransfer', 'demonTentacleHarvest', 'catHeat', 'tightenCrush']) {
+    assert.equal(actionById.get(ONCE_SKILL_BUTTON_IDS[key]).cond(), true, `${key} should initially be usable`);
+  }
+
+  // Mark all 6 once-per-combat skills used during combat 1
+  for (const key of ONCE_KEYS) {
+    setup.myModCombatSkill.once.markUsed(key);
+    assert.equal(setup.myModCombatSkill.once.isUsed(key), true);
+  }
+
+  // Round 2 in same combat (V.combat === 1, no T.combatend): must stay used
+  host.trigger(':passagestart');
+  host.trigger(':passagedisplay');
+
+  for (const key of ONCE_KEYS) {
+    assert.equal(setup.myModCombatSkill.once.isUsed(key), true, `${key} should stay used in same combat`);
+    const action = actionById.get(ONCE_SKILL_BUTTON_IDS[key]);
+    assert.ok(action, `missing registered action for ${key}`);
+    assert.equal(action.cond(), false, `${key} button should be hidden while used`);
+  }
+
+  // Combat ends and SugarCube transitions to post-combat passage (T cleared, V.combat = 0)
+  V.combat = 0;
+  host.context.T = {};
+  host.trigger(':passagestart');
+
+  for (const key of ONCE_KEYS) {
+    assert.equal(setup.myModCombatSkill.once.isUsed(key), false, `${key} must reset after combat`);
+  }
+
+  // Enter next combat: buttons are available again and skills can be cast again
+  V.combat = 1;
+  V.NPCList[0].penis = 'vaginaimminent';
+  assert.equal(actionById.get(ONCE_SKILL_BUTTON_IDS.angelBarrier).cond(), true);
+  V.NPCList[0].penis = 'vagina';
+  for (const key of ['angelPray', 'demonPainTransfer', 'demonTentacleHarvest', 'catHeat', 'tightenCrush']) {
+    assert.equal(actionById.get(ONCE_SKILL_BUTTON_IDS[key]).cond(), true, `${key} should be usable in next combat`);
+  }
+
+  // Re-cast a once-per-combat skill in Combat 2 via :passagestart
+  V.pain = 50;
+  V.leftaction = 'angelPray';
+  host.trigger(':passagestart');
+  assert.equal(V.pain, 30);
+  assert.equal(setup.myModCombatSkill.once.isUsed('angelPray'), true);
+});
+
+test('once-per-combat flags reset when combat ends mid-passage or when T is undefined', () => {
+  // Case 1: <<endcombat>> sets V.combat = 0 between :passagestart and :passagedisplay,
+  // followed directly by a new combat on next passage.
+  const host = createCombatSkillHost({ V: {} });
+  setupEligibleOnceCombatState(host.context.V);
+  for (const key of ONCE_KEYS) {
+    host.context.setup.myModCombatSkill.once.markUsed(key);
+  }
+
+  host.trigger(':passagestart');
+  host.context.V.combat = 0;
+  host.trigger(':passagedisplay');
+
+  for (const key of ONCE_KEYS) {
+    assert.equal(host.context.setup.myModCombatSkill.once.isUsed(key), false, `${key} should reset on :passagedisplay after <<endcombat>>`);
+  }
+
+  // Case 2: T is completely undefined (e.g. pre-init or stripped context)
+  const hostNoT = createCombatSkillHost({
+    omitT: true,
+    V: { combat: 0 },
+  });
+  hostNoT.context.setup.myModCombatSkill.once.markUsed('angelPray');
+  assert.doesNotThrow(() => hostNoT.trigger(':passagestart'));
+  assert.equal(hostNoT.context.setup.myModCombatSkill.once.isUsed('angelPray'), false);
+});
+
+test('angel banishTentacle zeroes target tentacle health, decrements active count, and ends tentacle combat without double-decrementing', () => {
+  const t0 = {
+    id: 0,
+    fullDesc: '黏滑觸手A',
+    tentaclehealth: 30,
+    tentaclehealthstart: 30,
+    shaft: 'waist',
+    head: 'vagina',
+  };
+  const t1 = {
+    id: 't1',
+    fullDesc: '黏滑觸手B',
+    tentaclehealth: 25,
+    tentaclehealthstart: 25,
+    shaft: 0,
+    head: 0,
+  };
+
+  const host = createCombatSkillHost({
+    V: {
+      combat: 1,
+      angelbuild: 70,
+      arousal: 0,
+      leftaction: 'angelBanishTentacle',
+      leftactionTarget: 0,
+      rightaction: 0,
+      tentacles: {
+        max: 2,
+        active: 2,
+        0: t0,
+        1: t1,
+      },
+    },
+  });
+
+  const { V, setup } = host.context;
+
+  assert.equal(setup.myModCombatSkill.isTentacleCombat(), true);
+
+  // Banish first tentacle (with numeric id 0)
+  host.trigger(':passagestart');
+
+  assert.equal(host.consoleErrors.length, 0);
+  assert.equal(host.wikifierCalls.some(c => c.text === '<<tentacleadvdisable $tentacles[0]>>'), true);
+  assert.equal(t0.tentaclehealth, 0);
+  assert.equal(t0.shaft, 'finished');
+  assert.equal(t0.head, 'finished');
+  assert.equal(V.tentacles.active, 1);
+  assert.equal(V.angelbuild, 65);
+  assert.equal(V.leftaction, 0);
+  assert.equal(setup.myModCombatSkill.isTentacleCombat(), true);
+
+  // Attempting to banish already-finished t0 must not decrement active count again
+  V.leftaction = 'angelBanishTentacle';
+  V.leftactionTarget = 0;
+  host.trigger(':passagestart');
+  assert.equal(V.tentacles.active, 1);
+
+  // Banish second (last) tentacle -> active drops to 0 and tentacle combat can end
+  V.rightaction = 'angelBanishTentacle';
+  V.rightactionTarget = 't1';
+  V.leftaction = 0;
+  host.trigger(':passagestart');
+
+  assert.equal(host.wikifierCalls.some(c => c.text === '<<tentacleadvdisable $tentacles[1]>>'), true);
+  assert.equal(t1.tentaclehealth, 0);
+  assert.equal(t1.shaft, 'finished');
+  assert.equal(t1.head, 'finished');
+  assert.equal(V.tentacles.active, 0);
+  assert.equal(setup.myModCombatSkill.getActiveTentacles().length, 0);
+  assert.equal(setup.myModCombatSkill.isTentacleCombat(), false);
+});
+
+test('multi-NPC body-part actions and debugCombatTargets resolve vanilla NPCList indices despite empty/invalid slots', () => {
+  const npcA = { fullDescription: 'Slot2_A', active: 'active', health: 100, healthmax: 100, penis: 0 };
+  const npcB = { fullDescription: 'Slot4_B', active: 'active', health: 100, healthmax: 100, penis: 'vagina' };
+  const npcC = { fullDescription: 'Slot5_C', active: 'active', health: 100, healthmax: 100, penis: 'anus' };
+
+  const host = createCombatSkillHost({
+    V: {
+      combat: 1,
+      consensual: 0,
+      catbuild: 60,
+      enemyhealth: 300,
+      NPCList: [
+        null,
+        { fullDescription: 'GhostSlot', health: null },
+        npcA,
+        undefined,
+        npcB,
+        npcC,
+      ],
+      leftaction: 'testAllParts',
+      lefttarget: 2,
+      rightaction: 'testAllParts',
+      righttarget: 4,
+      feetaction: 'testAllParts',
+      feettarget: 5,
+      mouthaction: 'testAllParts',
+      mouthtarget: 4,
+      chestaction: 'testAllParts',
+      chesttarget: 2,
+      thighaction: 'testAllParts',
+      thightarget: 5,
+      vaginaaction: 'testAllParts',
+      vaginatarget: 4,
+      anusaction: 'testAllParts',
+      anustarget: 5,
+    },
+  });
+
+  let capturedCtx = null;
+  host.context.setup.myModCombatSkill.reg({
+    id: 'test.allParts',
+    actionType: [
+      'leftaction',
+      'rightaction',
+      'feetaction',
+      'mouthaction',
+      'chestaction',
+      'thighaction',
+      'vaginaaction',
+      'anusaction',
+    ],
+    value: 'testAllParts',
+    effect(ctx) {
+      capturedCtx = ctx;
+    },
+  });
+
+  host.trigger(':passagestart');
+
+  assert.ok(capturedCtx);
+  assert.equal(capturedCtx.target.left, npcA);
+  assert.equal(capturedCtx.target.right, npcB);
+  assert.equal(capturedCtx.target.feet, npcC);
+  assert.equal(capturedCtx.target.mouth, npcB);
+  assert.equal(capturedCtx.target.chest, npcA);
+  assert.equal(capturedCtx.target.thigh, npcC);
+  assert.equal(capturedCtx.target.vagina, npcB);
+  assert.equal(capturedCtx.target.anus, npcC);
+  assert.equal(capturedCtx.targets.length, 8);
+
+  // Verify debugCombatTargets resolves original slots too
+  host.context.setup.debugCombatTargets();
+  const mappingTable = host.consoleTables[1];
+  assert.ok(Array.isArray(mappingTable));
+  assert.equal(mappingTable.find(r => r.part === 'left').targetName, 'Slot2_A');
+  assert.equal(mappingTable.find(r => r.part === 'right').targetName, 'Slot4_B');
+  assert.equal(mappingTable.find(r => r.part === 'feet').targetName, 'Slot5_C');
+  assert.equal(mappingTable.find(r => r.part === 'vagina').targetName, 'Slot4_B');
+  assert.equal(mappingTable.find(r => r.part === 'anus').targetName, 'Slot5_C');
+
+  // Built-in skill damages only the intended sparse NPCList slot (e.g. Slot4_B at index 4)
+  const { V } = host.context;
+  V.leftaction = 'myModCatClaw';
+  V.lefttarget = 4;
+  V.rightaction = 0;
+  V.feetaction = 0;
+  V.mouthaction = 0;
+  V.chestaction = 0;
+  V.thighaction = 0;
+  V.vaginaaction = 0;
+  V.anusaction = 0;
+
+  host.trigger(':passagestart');
+  assert.equal(npcB.health < 100, true, 'Slot4_B should take catClaw damage');
+  assert.equal(npcA.health, 100, 'Slot2_A should remain untouched');
+  assert.equal(npcC.health, 100, 'Slot5_C should remain untouched');
+
+  // Pointing at empty/invalid slots (0, 1, 3, whitespace, negative) resolves to undefined and hits nothing,
+  // while numeric string indices ('4') still resolve to the exact NPCList slot
+  capturedCtx = null;
+  V.leftaction = 'testAllParts';
+  V.lefttarget = 0;
+  V.rightaction = 'testAllParts';
+  V.righttarget = 1;
+  V.mouthaction = 'testAllParts';
+  V.mouthtarget = 3;
+  V.feetaction = 'testAllParts';
+  V.feettarget = '   ';
+  V.chestaction = 'testAllParts';
+  V.chesttarget = -1;
+  V.vaginaaction = 'testAllParts';
+  V.vaginatarget = '4';
+  host.trigger(':passagestart');
+
+  assert.equal(capturedCtx.target.left, undefined);
+  assert.equal(capturedCtx.target.right, undefined);
+  assert.equal(capturedCtx.target.mouth, undefined);
+  assert.equal(capturedCtx.target.feet, undefined);
+  assert.equal(capturedCtx.target.chest, undefined);
+  assert.equal(capturedCtx.target.vagina, npcB);
+  assert.equal(capturedCtx.targets.length, 1);
+});
+
+
+
+
