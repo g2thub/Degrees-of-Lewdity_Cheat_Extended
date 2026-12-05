@@ -633,7 +633,7 @@ test('Slice 3: sandbox suppresses feats even with $CE_featBypass enabled, avoids
   host.idb.saveState(2);
 
   assert.equal(host.warnings.length, 4);
-  assert.deepEqual(rawSavedSlots, [2]);
+  assert.deepEqual(rawSavedSlots, []);
   const bar = host.document.getElementById('CE-story-sandbox-bar');
   assert.ok(findAll(bar, n => hasClass(n, 'CE-story-sandbox-save-warning')).length > 0);
 
@@ -642,6 +642,10 @@ test('Slice 3: sandbox suppresses feats even with $CE_featBypass enabled, avoids
   assert.equal(Object.hasOwn(host.V.feats.currentSave, 'RogueFeat'), false);
   assert.equal(host.localStorage.getItem('dolFeats'), initialDolFeats);
   assert.equal(host.V.feats.locked, true);
+
+  // Writable idb.saveState works normally again after exiting sandbox
+  host.idb.saveState(2);
+  assert.deepEqual(rawSavedSlots, [2]);
 
   const postExitSave = sandbox.validateSaveAttempt({ source: 'manual' });
   assert.equal(postExitSave.ok, true);
@@ -1040,4 +1044,594 @@ test('Slice 8 (real-browser SugarCube 2.36+ guard): CEStorySandbox avoids deprec
   listeners[0]({}, { type: 'slot' });
   assert.equal(warnings.length, 1);
   assert.equal(sandbox.exit({ navigate: false }).ok, true);
+});
+
+test('Slice 9 (#45 AC1): cloneValue and sandbox roundtrip preserve custom prototypes, Cloneable .clone(), TypedArrays, DataView, null-proto, and cycles', () => {
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+
+  class CustomInventory {
+    constructor(items) {
+      this.items = items;
+    }
+    countItems() {
+      return this.items.length;
+    }
+  }
+
+  class CloneableTracker {
+    #secret;
+    constructor(label, secret) {
+      this.label = label;
+      this.#secret = secret;
+    }
+    getSecret() {
+      return this.#secret;
+    }
+    clone() {
+      return new CloneableTracker(this.label, this.#secret);
+    }
+  }
+
+  // Simulate SugarCube 2.36 clone() which supports .clone() and Object.create(proto)
+  // but breaks TypedArrays and infinite-loops on cycles.
+  let scCloneCalls = 0;
+  function sugarCubeClone(orig) {
+    scCloneCalls += 1;
+    if (orig === null || typeof orig !== 'object') return orig;
+    if (orig instanceof Date) return new Date(orig.getTime());
+    if (orig instanceof RegExp) return new RegExp(orig.source, orig.flags);
+    if (typeof orig.clone === 'function') return orig.clone();
+    const copy = Array.isArray(orig) ? [] : Object.create(Object.getPrototypeOf(orig));
+    for (const key of Object.keys(orig)) {
+      copy[key] = sugarCubeClone(orig[key]);
+    }
+    return copy;
+  }
+
+  const nullProtoObj = Object.create(null);
+  nullProtoObj.flag = 'keep-null-proto';
+
+  const cyclicNode = { name: 'root' };
+  cyclicNode.self = cyclicNode;
+
+  const rawBuffer = new Uint8Array([10, 20, 30, 40]).buffer;
+  const subView = new DataView(rawBuffer, 1, 2);
+
+  const host = createMockHost({ passages: ['Bedroom'] });
+  host.V.inv = new CustomInventory(['coat', 'hat']);
+  host.V.tracker = new CloneableTracker('alpha', 42);
+  host.V.bytes = new Uint8Array([1, 2, 3, 4]);
+  host.V.floats = new Float32Array([1.5, -2.5]);
+  host.V.subView = subView;
+  host.V.nullProto = nullProtoObj;
+  host.V.cyclic = cyclicNode;
+  host.clone = sugarCubeClone;
+
+  // Standalone cloneValue fallback (without SugarCube clone) must also preserve prototypes & TypedArrays
+  const standaloneCopy = sandboxMod.cloneValue({
+    inv: host.V.inv,
+    bytes: host.V.bytes,
+    nullProto: host.V.nullProto,
+  });
+  assert.equal(standaloneCopy.inv instanceof CustomInventory, true);
+  assert.equal(standaloneCopy.inv.countItems(), 2);
+  assert.equal(standaloneCopy.bytes instanceof Uint8Array, true);
+  assert.deepEqual(Array.from(standaloneCopy.bytes), [1, 2, 3, 4]);
+  assert.equal(Object.getPrototypeOf(standaloneCopy.nullProto), null);
+
+  const sandbox = sandboxMod.createSandbox(host);
+  assert.equal(sandbox.begin({ eventId: 'test:prototypes', title: 'Prototypes' }).ok, true);
+  assert.ok(scCloneCalls >= 1, 'safe objects should prefer SugarCube clone() when available');
+
+  // Mutate, overwrite prototypes, and wipe fields inside sandbox
+  host.V.inv.items.push('gloves');
+  host.V.inv = { items: [] };
+  host.V.tracker = { label: 'broken' };
+  host.V.bytes[0] = 255;
+  host.V.floats[0] = 999;
+  host.V.subView.setUint8(0, 99);
+  host.V.nullProto = {};
+  delete host.V.cyclic;
+
+  assert.equal(sandbox.exit({ navigate: false }).ok, true);
+
+  // Verify prototypes, private-field .clone(), TypedArrays, DataView, null-proto, and cycles restored
+  assert.equal(host.V.inv instanceof CustomInventory, true);
+  assert.equal(host.V.inv.countItems(), 2);
+  assert.deepEqual(host.V.inv.items, ['coat', 'hat']);
+
+  assert.equal(host.V.tracker instanceof CloneableTracker, true);
+  assert.equal(host.V.tracker.label, 'alpha');
+  assert.equal(host.V.tracker.getSecret(), 42);
+
+  assert.equal(host.V.bytes instanceof Uint8Array, true);
+  assert.equal(ArrayBuffer.isView(host.V.bytes), true);
+  assert.deepEqual(Array.from(host.V.bytes), [1, 2, 3, 4]);
+
+  assert.equal(host.V.floats instanceof Float32Array, true);
+  assert.deepEqual(Array.from(host.V.floats), [1.5, -2.5]);
+
+  assert.equal(host.V.subView instanceof DataView, true);
+  assert.equal(host.V.subView.byteLength, 2);
+  assert.equal(host.V.subView.getUint8(0), 20);
+  assert.equal(host.V.subView.getUint8(1), 30);
+
+  assert.equal(Object.getPrototypeOf(host.V.nullProto), null);
+  assert.equal(host.V.nullProto.flag, 'keep-null-proto');
+
+  assert.equal(host.V.cyclic.name, 'root');
+  assert.equal(host.V.cyclic.self, host.V.cyclic);
+});
+
+test('Slice 10 (#45 AC2): sandbox captures and truncates State.history + activeIdx/activeIndex and redraws via Engine.show without replaying returnPassage side effects', () => {
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+
+  function createHistoryHost({ useReadOnlyAccessors = true } = {}) {
+    const played = [];
+    const shown = [];
+    let history = [
+      { title: 'Town', variables: { passage: 'Town', timeStamp: 35700, money: 500 } },
+      { title: 'Bedroom', variables: { passage: 'Bedroom', timeStamp: 36000, money: 500 } },
+    ];
+    let activeIdx = 1;
+    let expired = [];
+    let turns = 2;
+    let variables = sandboxMod.cloneValue(history[activeIdx].variables);
+    const temporary = {};
+
+    const state = {
+      get active() {
+        return useReadOnlyAccessors ? history[activeIdx] : state.history[state.activeIdx];
+      },
+      get passage() {
+        return state.active?.title;
+      },
+      get variables() { return variables; },
+      get temporary() { return temporary; },
+    };
+
+    if (useReadOnlyAccessors) {
+      Object.defineProperties(state, {
+        history: { get: () => history, enumerable: true },
+        activeIndex: { get: () => activeIdx, enumerable: true },
+        expired: { get: () => expired, enumerable: true },
+        turns: { get: () => turns, enumerable: true },
+      });
+      state.marshalForSave = () => ({
+        index: activeIdx,
+        history: sandboxMod.cloneValue(history),
+        expired: sandboxMod.cloneValue(expired),
+        turns,
+      });
+      state.unmarshalForSave = saved => {
+        history = sandboxMod.cloneValue(saved.history);
+        expired = sandboxMod.cloneValue(saved.expired || []);
+        activeIdx = saved.index;
+        turns = saved.turns;
+        variables = sandboxMod.cloneValue(history[activeIdx].variables);
+      };
+    } else {
+      state.history = history;
+      state.activeIdx = activeIdx;
+      state.expired = expired;
+      state.turns = turns;
+    }
+
+    const Engine = {
+      play(title) {
+        played.push(title);
+        // Simulate passage side effect on Bedroom (advances clock +300s every time Bedroom is played)
+        if (title === 'Bedroom') variables.timeStamp += 300;
+        variables.passage = title;
+        const moment = { title, variables: sandboxMod.cloneValue(variables) };
+        if (useReadOnlyAccessors) {
+          history.splice(activeIdx + 1);
+          history.push(moment);
+          activeIdx = history.length - 1;
+          turns += 1;
+        } else {
+          state.history.splice(state.activeIdx + 1);
+          state.history.push(moment);
+          state.activeIdx = state.history.length - 1;
+          state.turns += 1;
+        }
+        return true;
+      },
+      show() {
+        const idx = useReadOnlyAccessors ? activeIdx : state.activeIdx;
+        const hist = useReadOnlyAccessors ? history : state.history;
+        const current = hist[idx];
+        shown.push(current?.title || null);
+        return true;
+      },
+      backward() {
+        const idx = useReadOnlyAccessors ? activeIdx : state.activeIdx;
+        if (idx <= 0) return false;
+        if (useReadOnlyAccessors) activeIdx -= 1;
+        else state.activeIdx -= 1;
+        const nextIdx = useReadOnlyAccessors ? activeIdx : state.activeIdx;
+        const hist = useReadOnlyAccessors ? history : state.history;
+        variables = sandboxMod.cloneValue(hist[nextIdx].variables);
+        Engine.show();
+        return true;
+      },
+      forward() {
+        const idx = useReadOnlyAccessors ? activeIdx : state.activeIdx;
+        const hist = useReadOnlyAccessors ? history : state.history;
+        if (idx >= hist.length - 1) return false;
+        if (useReadOnlyAccessors) activeIdx += 1;
+        else state.activeIdx += 1;
+        const nextIdx = useReadOnlyAccessors ? activeIdx : state.activeIdx;
+        variables = sandboxMod.cloneValue(hist[nextIdx].variables);
+        Engine.show();
+        return true;
+      },
+    };
+
+    const host = {
+      SugarCube: { State: state, Engine, Story: { has: () => true } },
+      State: state,
+      Engine,
+      Story: { has: () => true },
+      played,
+      shown,
+    };
+    Object.defineProperty(host, 'V', { get: () => state.variables, enumerable: true });
+    Object.defineProperty(host, 'T', { get: () => state.temporary, enumerable: true });
+    return host;
+  }
+
+  for (const useReadOnlyAccessors of [true, false]) {
+    const host = createHistoryHost({ useReadOnlyAccessors });
+    const sandbox = sandboxMod.createSandbox(host);
+
+    // Mid-passage variable mutation before entering sandbox must also survive unmarshalForSave
+    host.V.midPassageNote = 'before-sandbox';
+    const expectedTime = host.V.timeStamp;
+
+    assert.equal(sandbox.begin({ eventId: 'test:history', title: 'History Guard' }).ok, true);
+    host.Engine.play('Sandbox 1');
+    host.Engine.play('Sandbox 2');
+    host.Engine.play('Sandbox 3');
+    assert.equal(host.State.history.length, 5);
+    assert.equal(useReadOnlyAccessors ? host.State.activeIndex : host.State.activeIdx, 4);
+
+    const exitRes = sandbox.exit();
+    assert.equal(exitRes.ok, true);
+    assert.equal(exitRes.navigated, true);
+
+    assert.deepEqual(host.State.history.map(m => m.title), ['Town', 'Bedroom']);
+    assert.equal(useReadOnlyAccessors ? host.State.activeIndex : host.State.activeIdx, 1);
+    assert.equal(host.State.turns, 2);
+    assert.equal(host.State.active.title, 'Bedroom');
+    assert.equal(host.V.timeStamp, expectedTime, 'returnPassage must not replay time-advancing side effects');
+    assert.equal(host.V.midPassageNote, 'before-sandbox');
+    assert.deepEqual(host.played, ['Sandbox 1', 'Sandbox 2', 'Sandbox 3'], 'Engine.play(returnPassage) must not be called');
+    assert.deepEqual(host.shown, ['Bedroom']);
+
+    // Forward cannot re-enter sandbox; Backward steps to Town, never Sandbox 3
+    assert.equal(host.Engine.forward(), false);
+    assert.equal(host.Engine.backward(), true);
+    assert.equal(host.State.active.title, 'Town');
+  }
+});
+
+test('Slice 11 (#45 AC3): sandbox synchronously blocks autosave and manual save via Config.saves.isAllowed/autosave and Save hooks without throwing, and restores on exit and commit', () => {
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+
+  for (const finishMode of ['exit', 'commit']) {
+    const slotWrites = [];
+    const autosaveWrites = [];
+    const idbWrites = [];
+    const warnings = [];
+    const listeners = [];
+    let getterThrown = false;
+
+    const origIsAllowed = saveType => saveType !== 'forbidden';
+    const host = createMockHost({ passages: ['Bedroom'] });
+    host.onSaveWarning = info => warnings.push(info);
+    host.Config = {
+      saves: {
+        autosave: true,
+        isAllowed: origIsAllowed,
+      },
+    };
+    Object.defineProperty(host.Config.saves, 'onSave', {
+      enumerable: true,
+      configurable: true,
+      get() {
+        getterThrown = true;
+        throw new Error('Config.saves.onSave getter must not be read');
+      },
+    });
+    host.SugarCube.Config = host.Config;
+
+    host.Save = {
+      ok: () => (typeof host.Config.saves.isAllowed === 'function' ? host.Config.saves.isAllowed() : true),
+      serialize: () => {
+        if (typeof host.Config.saves.isAllowed === 'function' && !host.Config.saves.isAllowed()) return null;
+        return 'serialized-save';
+      },
+      onSave: {
+        add: fn => listeners.push(fn),
+      },
+      slots: {
+        ok: () => (typeof host.Config.saves.isAllowed === 'function' ? host.Config.saves.isAllowed('slot') : true),
+        save(slot, title) {
+          slotWrites.push({ slot, title });
+          return true;
+        },
+      },
+      autosave: {
+        ok: () => Boolean(host.Config.saves.autosave) && (typeof host.Config.saves.isAllowed === 'function' ? host.Config.saves.isAllowed('autosave') : true),
+        save() {
+          autosaveWrites.push('auto');
+          return true;
+        },
+      },
+    };
+    host.SugarCube.Save = host.Save;
+    host.idb = {
+      saveState: slot => {
+        idbWrites.push(slot);
+        return true;
+      },
+    };
+
+    const sandbox = sandboxMod.createSandbox(host);
+    assert.equal(sandbox.begin({ eventId: 'test:save-block', title: 'Save Block', allowCommit: true }).ok, true);
+    assert.equal(getterThrown, false);
+
+    // Passive Config.saves.isAllowed / ok checks synchronously return false without throwing or warning spam
+    assert.equal(host.Config.saves.isAllowed(), false);
+    assert.equal(host.Config.saves.autosave, false);
+    assert.equal(host.Save.ok(), false);
+    assert.equal(host.Save.slots.ok(), false);
+    assert.equal(host.Save.autosave.ok(), false);
+    assert.equal(warnings.length, 0);
+
+    // Active save / autosave attempts are synchronously blocked before writing to slots/storage
+    assert.equal(host.Save.autosave.save(), false);
+    assert.equal(host.Save.slots.save(1, 'Bad Save'), false);
+    assert.equal(host.Save.serialize(), null);
+    assert.equal(host.idb.saveState(2), false);
+    assert.deepEqual(autosaveWrites, []);
+    assert.deepEqual(slotWrites, []);
+    assert.deepEqual(idbWrites, []);
+    assert.equal(warnings.length, 4);
+
+    if (finishMode === 'exit') {
+      assert.equal(sandbox.exit({ navigate: false }).ok, true);
+    } else {
+      assert.equal(sandbox.commit({ confirmed: true }).ok, true);
+    }
+
+    assert.equal(getterThrown, false);
+    assert.equal(host.Config.saves.autosave, true);
+    assert.equal(host.Config.saves.isAllowed, origIsAllowed);
+    assert.equal(host.Save.ok(), true);
+    assert.equal(host.Save.slots.ok(), true);
+    assert.equal(host.Save.autosave.ok(), true);
+    assert.equal(host.Save.autosave.save(), true);
+    assert.equal(host.Save.slots.save(1, 'Real Save'), true);
+    assert.equal(host.Save.serialize(), 'serialized-save');
+    assert.equal(host.idb.saveState(2), true);
+    assert.deepEqual(autosaveWrites, ['auto']);
+    assert.deepEqual(slotWrites, [{ slot: 1, title: 'Real Save' }]);
+    assert.deepEqual(idbWrites, [2]);
+  }
+});
+
+test('Slice 12 (#45 AC4): exit preserves active/snapshot/bar/guards on state or storage restoration error for retry and suppresses feats during exit navigation', () => {
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+
+  // Part A: storage restoration failure leaves active/snapshot/bar/save-guards intact for clean retry
+  let failStorageWrite = true;
+  const hostA = createMockHost({
+    passages: ['Bedroom', 'Scene A'],
+    localStorageEntries: { dolFeats: '{"Initial":1}' },
+  });
+  const baseSetItem = hostA.localStorage.setItem;
+  hostA.localStorage.setItem = (key, val) => {
+    if (failStorageWrite && key === 'dolFeats') {
+      throw new Error('storage write failed');
+    }
+    return baseSetItem(key, val);
+  };
+  hostA.Config = { saves: { autosave: true, isAllowed: () => true } };
+  hostA.SugarCube.Config = hostA.Config;
+
+  const sandboxA = sandboxMod.createSandbox(hostA);
+  assert.equal(sandboxA.begin({ eventId: 'test:atomic-exit', title: 'Atomic Exit' }).ok, true);
+  hostA.V.money = 9999;
+
+  assert.throws(() => sandboxA.exit(), /storage write failed/);
+  assert.equal(sandboxA.isActive(), true);
+  assert.equal(sandboxA.getState().eventId, 'test:atomic-exit');
+  assert.ok(hostA.document.getElementById('CE-story-sandbox-bar'), 'bar must remain mounted when exit fails');
+  assert.equal(hostA.Config.saves.isAllowed(), false, 'save guard must remain active after failed exit');
+  assert.equal(hostA.Config.saves.autosave, false);
+
+  // Clear transient failure and retry exit cleanly
+  failStorageWrite = false;
+  const retryRes = sandboxA.exit();
+  assert.equal(retryRes.ok, true);
+  assert.equal(sandboxA.isActive(), false);
+  assert.equal(hostA.document.getElementById('CE-story-sandbox-bar'), null);
+  assert.equal(hostA.V.money, 500);
+  assert.equal(hostA.localStorage.getItem('dolFeats'), '{"Initial":1}');
+  assert.equal(hostA.Config.saves.isAllowed(), true);
+  assert.equal(hostA.Config.saves.autosave, true);
+
+  // Part B: exit navigation executes while feat suppression is still active, then releases after exit
+  const displayed = [];
+  let activeDuringReturnShow = null;
+  const earnFeatMacro = {
+    name: 'earnFeat',
+    handler(name) {
+      const feat = name || this?.args?.[0];
+      hostB.V.feats.currentSave[feat] = true;
+      displayed.push(feat);
+    },
+  };
+  const hostB = createMockHost({
+    passages: ['Bedroom', 'Scene B'],
+  });
+  hostB.Macro = { get: n => (n === 'earnFeat' ? earnFeatMacro : null) };
+  hostB.SugarCube.Macro = hostB.Macro;
+  hostB.earnHourlyFeats = () => {
+    earnFeatMacro.handler('ExitHourly');
+    return true;
+  };
+  hostB.displayFeat = name => displayed.push(name);
+  hostB.updateFeats = () => {
+    hostB.localStorage.setItem('dolFeats', '{"LeakedOnExit":true}');
+  };
+  hostB.Engine.show = () => {
+    activeDuringReturnShow = sandboxB.isActive();
+    earnFeatMacro.handler.call({ args: ['ExitReturnFeat'] });
+    hostB.earnHourlyFeats();
+    hostB.displayFeat('ExitPopup');
+    hostB.updateFeats();
+    return true;
+  };
+  hostB.SugarCube.Engine = hostB.Engine;
+
+  const sandboxB = sandboxMod.createSandbox(hostB);
+  assert.equal(sandboxB.begin({ eventId: 'test:exit-feat-guard', title: 'Exit Feat Guard' }).ok, true);
+  hostB.Engine.play('Scene B');
+
+  const exitB = sandboxB.exit();
+  assert.equal(exitB.ok, true);
+  assert.equal(activeDuringReturnShow, true, 'sandbox must still be active during return navigation');
+  assert.equal(sandboxB.isActive(), false);
+  assert.equal(Object.hasOwn(hostB.V.feats.currentSave, 'ExitReturnFeat'), false);
+  assert.equal(Object.hasOwn(hostB.V.feats.currentSave, 'ExitHourly'), false);
+  assert.deepEqual(displayed, []);
+  assert.ok(sandboxB.getState().featSuppressCount >= 4);
+
+  // Post-exit feat calls succeed normally
+  earnFeatMacro.handler.call({ args: ['NormalPostExit'] });
+  assert.equal(hostB.V.feats.currentSave.NormalPostExit, true);
+});
+
+test('Slice 13 (#45 AC5): sandbox suppresses CE_featUnlocker globals, all feat macros/functions, and dolFeats localStorage writes while active and after commit', () => {
+  const vm = require('node:vm');
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+  const featUnlockerSource = fs.readFileSync(path.join(ROOT, 'scripts/CE_featUnlocker.js'), 'utf8');
+
+  const initialDolFeats = JSON.stringify({ ExistingFeat: '2026-01-01T00:00:00.000Z', points: 1 });
+  const host = createMockHost({
+    passages: ['Bedroom'],
+    localStorageEntries: { dolFeats: initialDolFeats },
+    V: {
+      passage: 'Bedroom',
+      feats: {
+        locked: false,
+        currentSave: { ExistingFeat: '2026-01-01T00:00:00.000Z' },
+        allSaves: { points: 1, ExistingFeat: '2026-01-01T00:00:00.000Z' },
+      },
+    },
+  });
+
+  const displayed = [];
+  const macros = new Map([
+    ['earnFeat', { name: 'earnFeat', handler(name) { host.V.feats.currentSave[name || this?.args?.[0]] = true; } }],
+    ['displayFeat', { name: 'displayFeat', handler(name) { displayed.push(name || this?.args?.[0]); } }],
+    ['updateFeats', { name: 'updateFeats', handler() { host.localStorage.setItem('dolFeats', JSON.stringify(host.V.feats.allSaves)); } }],
+    ['earnHourlyFeats', { name: 'earnHourlyFeats', handler() { host.V.feats.currentSave.Hourly = true; return true; } }],
+  ]);
+  host.Macro = { get: n => macros.get(n) || null, add() {} };
+  host.SugarCube.Macro = host.Macro;
+  host.earnFeat = name => macros.get('earnFeat').handler(name);
+  host.displayFeat = name => macros.get('displayFeat').handler(name);
+  host.updateFeats = () => macros.get('updateFeats').handler();
+  host.earnHourlyFeats = () => macros.get('earnHourlyFeats').handler();
+  host.setup = {
+    feats: {
+      points: {},
+      specialClothes: {},
+      seeds: {},
+      ExistingFeat: { title: 'Existing' },
+      NewFeat: { title: 'New' },
+    },
+    specialClothesSets: {},
+  };
+  host.console = { log() {}, warn() {}, error() {} };
+
+  // Evaluate real CE_featUnlocker.js against host
+  const vmCtx = vm.createContext({
+    console: host.console,
+    get V() { return host.V; },
+    State: host.State,
+    setup: host.setup,
+    Macro: host.Macro,
+    localStorage: host.localStorage,
+    updateFeats: () => host.updateFeats(),
+    displayFeat: name => host.displayFeat(name),
+    window: host,
+    globalThis: host,
+  });
+  new vm.Script(featUnlockerSource, { filename: 'scripts/CE_featUnlocker.js' }).runInContext(vmCtx);
+
+  const sandbox = sandboxMod.createSandbox(host);
+  assert.equal(sandbox.begin({ eventId: 'test:feat-storage-block', title: 'Feat Storage Block', allowCommit: true }).ok, true);
+
+  // Call all feat award/check/unlocker entry points + direct localStorage dolFeats writes while active
+  host.unlockAllFeats();
+  host.resetAllFeats();
+  host.toggleFeat('NewFeat', true);
+  host.toggleFeat('ExistingFeat', false);
+  host.earnFeat('HostEarn');
+  assert.equal(host.earnHourlyFeats(), false);
+  host.displayFeat('HostDisplay');
+  host.updateFeats();
+  macros.get('earnFeat').handler.call({ args: ['MacroEarn'] });
+  macros.get('displayFeat').handler.call({ args: ['MacroDisplay'] });
+  macros.get('updateFeats').handler();
+  assert.equal(macros.get('earnHourlyFeats').handler(), false);
+  host.localStorage.setItem('dolFeats', '{"Hacked":true}');
+  host.localStorage.removeItem('dolFeats');
+  host.localStorage.setItem('unrelatedKey', 'keep-me');
+
+  // Even BEFORE exit, dolFeats and V.feats were never overwritten; unrelated localStorage keys still work
+  assert.equal(host.localStorage.getItem('dolFeats'), initialDolFeats);
+  assert.equal(host.localStorage.getItem('unrelatedKey'), 'keep-me');
+  assert.deepEqual(Object.keys(host.V.feats.currentSave), ['ExistingFeat']);
+  assert.deepEqual(displayed, []);
+  assert.ok(sandbox.getState().featSuppressCount >= 14);
+
+  // Committing sandbox must NOT leak dolFeats writes
+  assert.equal(sandbox.commit({ confirmed: true }).ok, true);
+  assert.equal(host.localStorage.getItem('dolFeats'), initialDolFeats);
+
+  // Post-commit, feat unlocker & dolFeats writes resume normally
+  host.toggleFeat('NewFeat', true);
+  assert.ok(host.V.feats.currentSave.NewFeat);
+  assert.equal(JSON.parse(host.localStorage.getItem('dolFeats')).NewFeat !== undefined, true);
+
+  // Also test Storage.prototype fallback when localStorage instance is non-extensible
+  function FakeStorage(map) { this._map = map; }
+  FakeStorage.prototype.getItem = function (k) { return this._map.has(k) ? this._map.get(k) : null; };
+  FakeStorage.prototype.setItem = function (k, v) { this._map.set(k, String(v)); };
+  FakeStorage.prototype.removeItem = function (k) { this._map.delete(k); };
+
+  const lsMap = new Map([['dolFeats', initialDolFeats]]);
+  const ssMap = new Map();
+  const protoLocalStorage = Object.preventExtensions(new FakeStorage(lsMap));
+  const protoSessionStorage = new FakeStorage(ssMap);
+  const protoHost = createMockHost({ passages: ['Bedroom'] });
+  protoHost.Storage = FakeStorage;
+  protoHost.localStorage = protoLocalStorage;
+
+  const protoSandbox = sandboxMod.createSandbox(protoHost);
+  assert.equal(protoSandbox.begin({ eventId: 'test:storage-proto', title: 'Storage Proto' }).ok, true);
+  protoLocalStorage.setItem('dolFeats', '{"Mutated":true}');
+  protoLocalStorage.removeItem('dolFeats');
+  protoSessionStorage.setItem('dolFeats', 'session-only');
+  assert.equal(protoLocalStorage.getItem('dolFeats'), initialDolFeats);
+  assert.equal(protoSessionStorage.getItem('dolFeats'), 'session-only');
+  assert.equal(protoSandbox.exit({ navigate: false }).ok, true);
+  protoLocalStorage.setItem('dolFeats', '{"AfterExit":true}');
+  assert.equal(protoLocalStorage.getItem('dolFeats'), '{"AfterExit":true}');
 });
