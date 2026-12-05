@@ -373,6 +373,7 @@
                 compensationErrors,
                 cleanupErrors,
             });
+            if (transaction) transaction.terminalResult = lastResult;
             if (typeof env.log === "function") {
                 try {
                     env.log(lastResult);
@@ -597,6 +598,7 @@
                 compensations: [],
                 handlers: null,
                 timeoutHandle: null,
+                terminalResult: null,
             };
             pending = transaction;
             try {
@@ -609,8 +611,24 @@
                 }
                 if (typeof env.play !== "function") throw new Error("navigation adapter is unavailable");
                 const navigationResult = env.play(plan.entryPassage);
+                if (transaction.terminalResult) {
+                    if (transaction.terminalResult.ok === false) {
+                        return transaction.terminalResult;
+                    }
+                    return {
+                        ok: true,
+                        token: transaction.token,
+                        recoveryPolicy: transaction.plan.recoveryPolicy,
+                        status: transaction.terminalResult.status,
+                    };
+                }
                 if (!passed(navigationResult)) {
                     throw new Error("navigation adapter rejected entry passage");
+                }
+                if (!pending || pending.token !== transaction.token) {
+                    return lastResult?.ok === false
+                        ? lastResult
+                        : { ok: false, reason: "transaction-terminated" };
                 }
                 return {
                     ok: true,
@@ -618,6 +636,9 @@
                     recoveryPolicy: transaction.plan.recoveryPolicy,
                 };
             } catch (error) {
+                if (transaction.terminalResult && transaction.terminalResult.ok === false) {
+                    return transaction.terminalResult;
+                }
                 return finish({ ok: false, reason: "navigation-error", error: String(error?.message || error) }, { rollback: true });
             }
         }

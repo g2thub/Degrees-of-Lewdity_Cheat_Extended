@@ -104,6 +104,8 @@
         locationsFound: [],
     });
 
+    const FORBIDDEN_KEYS = new Set(["__proto__", "prototype", "constructor"]);
+
     function getShared(host) {
         return host?.setup?.CEStoryPoolPin?.helpers || nodePoolPin?.helpers;
     }
@@ -112,12 +114,50 @@
         return Boolean(value) && typeof value === "object" && !Array.isArray(value);
     }
 
+    function isSafeKey(key) {
+        return typeof key === "string" && key.length > 0 && !FORBIDDEN_KEYS.has(key);
+    }
+
+    function hasForbiddenPathSegment(rawPath) {
+        if (typeof rawPath !== "string" || !rawPath.trim()) return true;
+        const segments = rawPath.trim().replace(/^(V|T)\./, "").split(".");
+        return !segments.length || segments.some(seg => !seg || FORBIDDEN_KEYS.has(seg));
+    }
+
+    function sanitizeValue(value, cloneFn, seen = new Map()) {
+        if (value === null || typeof value !== "object") return value;
+        if (seen.has(value)) return seen.get(value);
+        const safeClone = typeof cloneFn === "function" ? cloneFn : (v => v);
+        if (value instanceof Date || value instanceof RegExp || value instanceof Set || value instanceof Map) {
+            return safeClone(value);
+        }
+        if (Array.isArray(value)) {
+            const out = [];
+            seen.set(value, out);
+            for (const item of value) out.push(sanitizeValue(item, safeClone, seen));
+            return out;
+        }
+        const out = {};
+        seen.set(value, out);
+        for (const [key, val] of Object.entries(value)) {
+            if (!isSafeKey(key)) continue;
+            out[key] = sanitizeValue(val, safeClone, seen);
+        }
+        return out;
+    }
+
     function mergePlainObjects(target, source, cloneFn) {
+        if (!isPlainObject(target) || !isPlainObject(source)) return;
         for (const [key, value] of Object.entries(source)) {
-            if (isPlainObject(value) && isPlainObject(target[key])) {
+            if (!isSafeKey(key)) continue;
+            const hasOwn = Object.prototype.hasOwnProperty.call(target, key);
+            if (isPlainObject(value)) {
+                if (!hasOwn || !isPlainObject(target[key])) {
+                    target[key] = {};
+                }
                 mergePlainObjects(target[key], value, cloneFn);
             } else {
-                target[key] = cloneFn(value);
+                target[key] = sanitizeValue(value, cloneFn);
             }
         }
     }
@@ -181,6 +221,7 @@
     }
 
     function patchNamedNpc(host, vars, npcName, rawPatch, cloneFn) {
+        if (!isSafeKey(npcName)) return;
         const patch = isPlainObject(rawPatch) ? rawPatch : {};
         const nameList = host?.setup?.NPCNameList || vars?.NPCNameList || null;
         let npcNameEntry = null;
@@ -203,8 +244,8 @@
             }
         }
 
-        const cNpcHost = host?.C?.npc?.[npcName];
-        const cNpcVars = vars?.C?.npc?.[npcName];
+        const cNpcHost = (host?.C?.npc && Object.prototype.hasOwnProperty.call(host.C.npc, npcName)) ? host.C.npc[npcName] : undefined;
+        const cNpcVars = (vars?.C?.npc && Object.prototype.hasOwnProperty.call(vars.C.npc, npcName)) ? vars.C.npc[npcName] : undefined;
 
         if (!npcNameEntry && !isPlainObject(cNpcHost) && !isPlainObject(cNpcVars)) {
             if (vars) {
@@ -279,11 +320,12 @@
             for (const entry of npcsSpec) {
                 if (typeof entry === "string" && entry.trim()) {
                     const name = entry.trim();
+                    if (!isSafeKey(name)) continue;
                     namedOps.push({ name, patch: { init: 1 }, writePath: `V.NPCName[${name}]`, writeValue: { init: 1 } });
                 } else if (isPlainObject(entry)) {
                     if (entry.slot != null || entry.npcListIndex != null) {
                         const slot = Number(entry.slot ?? entry.npcListIndex);
-                        const rest = { ...entry };
+                        const rest = sanitizeValue(entry, v => v);
                         delete rest.slot;
                         delete rest.npcListIndex;
                         if (Number.isInteger(slot) && slot >= 0) {
@@ -293,7 +335,8 @@
                         const npcName = entry.name || entry.id || entry.nam;
                         if (typeof npcName === "string" && npcName.trim()) {
                             const name = npcName.trim();
-                            const patch = { ...entry };
+                            if (!isSafeKey(name)) continue;
+                            const patch = sanitizeValue(entry, v => v);
                             delete patch.name;
                             delete patch.id;
                             delete patch.nam;
@@ -307,20 +350,24 @@
 
         if (!isPlainObject(npcsSpec)) return { slotEntries, namedOps };
         for (const [key, patch] of Object.entries(npcsSpec)) {
+            if (!isSafeKey(key)) continue;
             if (key === "NPCList" && (Array.isArray(patch) || isPlainObject(patch))) {
-                const listPairs = Array.isArray(patch)
-                    ? patch.map((item, index) => [index, item])
-                    : Object.entries(patch).map(([k, v]) => [Number(k), v]);
+                const safeList = sanitizeValue(patch, v => v);
+                const listPairs = Array.isArray(safeList)
+                    ? safeList.map((item, index) => [index, item])
+                    : Object.entries(safeList).map(([k, v]) => [Number(k), v]);
                 for (const [idx, item] of listPairs) {
                     if (Number.isInteger(idx) && idx >= 0 && isPlainObject(item)) {
                         slotEntries.push([idx, item, null]);
                     }
                 }
-                slotEntries._rawNpcListWrite = { path: "V.NPCList", value: patch };
+                slotEntries._rawNpcListWrite = { path: "V.NPCList", value: safeList };
             } else if (/^\d+$/.test(key) && isPlainObject(patch)) {
-                slotEntries.push([Number(key), patch, `V.NPCList.${key}`]);
+                const safePatch = sanitizeValue(patch, v => v);
+                slotEntries.push([Number(key), safePatch, `V.NPCList.${key}`]);
             } else {
-                namedOps.push({ name: key, patch, writePath: `V.NPCName[${key}]`, writeValue: patch });
+                const safePatch = sanitizeValue(patch, v => v);
+                namedOps.push({ name: key, patch: safePatch, writePath: `V.NPCName[${key}]`, writeValue: safePatch });
             }
         }
         return { slotEntries, namedOps };
@@ -421,23 +468,29 @@
     }
 
     function lookupClothingItem(host, slot, spec, fallbackFactory, cloneFn) {
-        const list = host?.setup?.clothes?.[slot];
+        if (!isSafeKey(slot)) return null;
+        const list = (host?.setup?.clothes && Object.prototype.hasOwnProperty.call(host.setup.clothes, slot))
+            ? host.setup.clothes[slot]
+            : null;
         if (typeof spec === "string") {
             const found = Array.isArray(list)
                 ? list.find(item => item && (item.name === spec || item.variable === spec))
                 : null;
-            if (found) return cloneFn(found);
+            if (found) return sanitizeValue(found, cloneFn);
             return fallbackFactory ? fallbackFactory(spec) : { name: spec, variable: spec.replace(/\s+/g, ""), type: ["normal"], integrity: 150, exposed: 0 };
         }
         if (isPlainObject(spec)) {
-            const found = spec.name && Array.isArray(list)
-                ? list.find(item => item && (item.name === spec.name || item.variable === spec.name))
+            const safeSpec = sanitizeValue(spec, cloneFn);
+            const found = safeSpec.name && Array.isArray(list)
+                ? list.find(item => item && (item.name === safeSpec.name || item.variable === safeSpec.name))
                 : null;
-            if (!found) return cloneFn(spec);
-            const merged = { ...cloneFn(found), ...cloneFn(spec) };
+            if (!found) return safeSpec;
+            const merged = {};
+            mergePlainObjects(merged, found, cloneFn);
+            mergePlainObjects(merged, safeSpec, cloneFn);
             for (const key of CANONICAL_CLOTHING_KEYS) {
                 if (Object.prototype.hasOwnProperty.call(found, key)) {
-                    merged[key] = cloneFn(found[key]);
+                    merged[key] = sanitizeValue(found[key], cloneFn);
                 }
             }
             return merged;
@@ -492,12 +545,18 @@
             const baitSpec = typeof itemsSpec.bait === "string" ? { type: itemsSpec.bait } : itemsSpec.bait;
             if (isPlainObject(baitSpec)) {
                 const baitName = baitSpec.type || baitSpec.name || baitSpec.current;
-                if (baitName) {
+                if (typeof baitName === "string" && isSafeKey(baitName)) {
                     vars.fishing.currentBait = baitName;
-                    const existingAmount = Number(vars.foodstuff[baitName]?.amount || 0);
+                    const existingFood = Object.prototype.hasOwnProperty.call(vars.foodstuff, baitName) && isPlainObject(vars.foodstuff[baitName])
+                        ? vars.foodstuff[baitName]
+                        : {};
+                    const existingAmount = Number(existingFood.amount || 0);
                     const amount = baitSpec.amount != null ? baitSpec.amount : Math.max(1, existingAmount);
-                    const template = isPlainObject(host?.setup?.foodstuff?.[baitName]) ? cloneFn(host.setup.foodstuff[baitName]) : { name: baitName };
-                    vars.foodstuff[baitName] = { ...template, ...(vars.foodstuff[baitName] || {}), amount };
+                    const hasTemplate = host?.setup?.foodstuff
+                        && Object.prototype.hasOwnProperty.call(host.setup.foodstuff, baitName)
+                        && isPlainObject(host.setup.foodstuff[baitName]);
+                    const template = hasTemplate ? sanitizeValue(host.setup.foodstuff[baitName], cloneFn) : { name: baitName };
+                    vars.foodstuff[baitName] = { ...template, ...existingFood, amount };
                     writes.push({ path: "V.fishing.currentBait", value: baitName });
                 }
                 if (typeof baitSpec.autoRebait === "boolean") {
@@ -510,15 +569,17 @@
             const setter = helpers.setByDotPath || shared.setByDotPath;
             if (Array.isArray(itemsSpec.keys)) {
                 for (const keyPath of itemsSpec.keys) {
-                    if (typeof keyPath === "string" && keyPath.trim()) {
+                    if (typeof keyPath === "string" && keyPath.trim() && !hasForbiddenPathSegment(keyPath)) {
                         setter(vars, keyPath.trim(), 1, cloneFn);
                         writes.push({ path: `V.${keyPath.trim().replace(/^V\./, "")}`, value: 1 });
                     }
                 }
             } else if (isPlainObject(itemsSpec.keys)) {
                 for (const [keyPath, value] of Object.entries(itemsSpec.keys)) {
-                    setter(vars, keyPath, value, cloneFn);
-                    writes.push({ path: `V.${keyPath.replace(/^V\./, "")}`, value });
+                    if (!isSafeKey(keyPath) || hasForbiddenPathSegment(keyPath)) continue;
+                    const safeValue = sanitizeValue(value, cloneFn);
+                    setter(vars, keyPath, safeValue, cloneFn);
+                    writes.push({ path: `V.${keyPath.replace(/^V\./, "")}`, value: safeValue });
                 }
             }
         }
@@ -526,14 +587,25 @@
         if (isPlainObject(itemsSpec.foodstuff)) {
             if (!isPlainObject(vars.foodstuff)) vars.foodstuff = {};
             for (const [foodKey, spec] of Object.entries(itemsSpec.foodstuff)) {
-                const template = isPlainObject(host?.setup?.foodstuff?.[foodKey]) ? cloneFn(host.setup.foodstuff[foodKey]) : { name: foodKey };
-                const current = isPlainObject(vars.foodstuff[foodKey]) ? vars.foodstuff[foodKey] : {};
+                if (!isSafeKey(foodKey)) continue;
+                const hasTemplate = host?.setup?.foodstuff
+                    && Object.prototype.hasOwnProperty.call(host.setup.foodstuff, foodKey)
+                    && isPlainObject(host.setup.foodstuff[foodKey]);
+                const template = hasTemplate ? sanitizeValue(host.setup.foodstuff[foodKey], cloneFn) : { name: foodKey };
+                const current = (Object.prototype.hasOwnProperty.call(vars.foodstuff, foodKey) && isPlainObject(vars.foodstuff[foodKey]))
+                    ? vars.foodstuff[foodKey]
+                    : {};
                 if (typeof spec === "number") {
                     vars.foodstuff[foodKey] = { ...template, ...current, amount: spec };
+                    writes.push({ path: `V.foodstuff.${foodKey}`, value: vars.foodstuff[foodKey] });
                 } else if (isPlainObject(spec)) {
-                    vars.foodstuff[foodKey] = { ...template, ...current, ...cloneFn(spec) };
+                    const mergedFood = {};
+                    mergePlainObjects(mergedFood, template, cloneFn);
+                    mergePlainObjects(mergedFood, current, cloneFn);
+                    mergePlainObjects(mergedFood, spec, cloneFn);
+                    vars.foodstuff[foodKey] = mergedFood;
+                    writes.push({ path: `V.foodstuff.${foodKey}`, value: vars.foodstuff[foodKey] });
                 }
-                writes.push({ path: `V.foodstuff.${foodKey}`, value: vars.foodstuff[foodKey] });
             }
         }
 
@@ -564,12 +636,15 @@
     }
 
     function applyOutfitPresetByName(host, vars, presetName, cloneFn, writes) {
-        const presetSlots = CLOTHING_PRESETS[String(presetName).toLowerCase()];
+        const presetKey = String(presetName).toLowerCase();
+        const presetSlots = Object.prototype.hasOwnProperty.call(CLOTHING_PRESETS, presetKey)
+            ? CLOTHING_PRESETS[presetKey]
+            : null;
         if (!presetSlots) return;
         if (!isPlainObject(vars.worn)) vars.worn = {};
         for (const [slot, fallbackItem] of Object.entries(presetSlots)) {
-            if (slot === "genitals") continue;
-            if (vars.worn[slot]?.cursed === 1) continue;
+            if (!isSafeKey(slot) || slot === "genitals") continue;
+            if (Object.prototype.hasOwnProperty.call(vars.worn, slot) && vars.worn[slot]?.cursed === 1) continue;
             const resolved = lookupClothingItem(host, slot, fallbackItem.name, () => cloneFn(fallbackItem), cloneFn);
             vars.worn[slot] = resolved;
             writes.push({ path: `V.worn.${slot}`, value: resolved });
@@ -597,6 +672,7 @@
         if (isPlainObject(clothingSpec.worn)) {
             if (!isPlainObject(vars.worn)) vars.worn = {};
             for (const [slot, itemSpec] of Object.entries(clothingSpec.worn)) {
+                if (!isSafeKey(slot)) continue;
                 const resolved = lookupClothingItem(host, slot, itemSpec, null, cloneFn);
                 if (resolved) {
                     vars.worn[slot] = resolved;
@@ -608,8 +684,10 @@
         if (isPlainObject(clothingSpec.wardrobe)) {
             if (!isPlainObject(vars.wardrobe)) vars.wardrobe = {};
             for (const [slot, items] of Object.entries(clothingSpec.wardrobe)) {
-                if (!Array.isArray(items)) continue;
-                if (!Array.isArray(vars.wardrobe[slot])) vars.wardrobe[slot] = [];
+                if (!isSafeKey(slot) || !Array.isArray(items)) continue;
+                if (!Object.prototype.hasOwnProperty.call(vars.wardrobe, slot) || !Array.isArray(vars.wardrobe[slot])) {
+                    vars.wardrobe[slot] = [];
+                }
                 for (const itemSpec of items) {
                     const resolved = lookupClothingItem(host, slot, itemSpec, null, cloneFn);
                     if (resolved) vars.wardrobe[slot].push(resolved);
@@ -621,7 +699,7 @@
         if (Array.isArray(clothingSpec.outfits)) {
             if (!Array.isArray(vars.outfit)) vars.outfit = [];
             for (const entry of clothingSpec.outfits) {
-                vars.outfit.push(cloneFn(entry));
+                vars.outfit.push(sanitizeValue(entry, cloneFn));
             }
             writes.push({ path: "V.outfit", value: vars.outfit });
         }
@@ -645,9 +723,14 @@
             };
         }
         for (const [rawKey, rawVal] of Object.entries(tfSpec)) {
-            const rule = TRANSFORMATION_RULES[rawKey.toLowerCase()];
+            if (!isSafeKey(rawKey)) continue;
+            const lower = rawKey.toLowerCase();
+            const rule = Object.prototype.hasOwnProperty.call(TRANSFORMATION_RULES, lower)
+                ? TRANSFORMATION_RULES[lower]
+                : null;
             if (!rule) {
-                vars[rawKey] = cloneFn(rawVal);
+                if (Object.prototype.hasOwnProperty.call(Object.prototype, rawKey)) continue;
+                vars[rawKey] = sanitizeValue(rawVal, cloneFn);
                 continue;
             }
             const level = typeof rawVal === "number" ? rawVal : Number(rawVal?.level ?? 0);
@@ -675,13 +758,16 @@
         if (!vars || !isPlainObject(flagsSpec)) return writes;
 
         for (const [key, value] of Object.entries(flagsSpec)) {
+            if (!isSafeKey(key)) continue;
             if (key === "transformations" && isPlainObject(value)) {
                 applyTransformations(vars, value, cloneFn);
                 writes.push({ path: "V.transformationParts", value: vars.transformationParts });
             } else if (key.includes(".")) {
+                if (hasForbiddenPathSegment(key)) continue;
                 const setter = helpers.setByDotPath || shared.setByDotPath;
-                setter(vars, key, value, cloneFn);
-                writes.push({ path: key.startsWith("V.") ? key : `V.${key}`, value });
+                const safeValue = sanitizeValue(value, cloneFn);
+                setter(vars, key, safeValue, cloneFn);
+                writes.push({ path: key.startsWith("V.") ? key : `V.${key}`, value: safeValue });
             } else if (key === "mine" && value === true) {
                 if (!isPlainObject(vars.mine)) vars.mine = cloneFn(DEFAULT_MINE_STATE);
                 writes.push({ path: "V.mine", value: vars.mine });
@@ -689,7 +775,7 @@
                 if (!isPlainObject(vars.fishing)) vars.fishing = cloneFn(DEFAULT_FISHING_STATE);
                 writes.push({ path: "V.fishing", value: vars.fishing });
             } else if (isPlainObject(value)) {
-                if (!isPlainObject(vars[key])) {
+                if (!Object.prototype.hasOwnProperty.call(vars, key) || !isPlainObject(vars[key])) {
                     const defaults = key === "mine"
                         ? cloneFn(DEFAULT_MINE_STATE)
                         : (key === "fishing" ? cloneFn(DEFAULT_FISHING_STATE) : {});
@@ -698,11 +784,19 @@
                 mergePlainObjects(vars[key], value, cloneFn);
                 writes.push({ path: `V.${key}`, value: vars[key] });
             } else {
-                vars[key] = cloneFn(value);
-                writes.push({ path: `V.${key}`, value });
+                const safeValue = sanitizeValue(value, cloneFn);
+                vars[key] = safeValue;
+                writes.push({ path: `V.${key}`, value: safeValue });
             }
         }
         return writes;
+    }
+
+    function pickRawWidgetName(shared, candidates) {
+        if (typeof shared.firstRawNonEmptyString === "function") {
+            return shared.firstRawNonEmptyString(candidates);
+        }
+        return shared.firstNonEmptyString(candidates);
     }
 
     function resolveWidgetTrigger(recipe, shared, host) {
@@ -711,7 +805,8 @@
         const resolved = typeof schema?.resolveTriggerTarget === "function"
             ? schema.resolveTriggerTarget(recipe)
             : null;
-        const widgetName = resolved?.widget || shared.firstNonEmptyString([trigger.widgetName, trigger.widget, trigger.target]);
+        const rawWidgetName = pickRawWidgetName(shared, [trigger.widgetName, trigger.widget, trigger.target]);
+        const widgetName = rawWidgetName || resolved?.widget || "";
         const widgetArgs = trigger.widgetArgs !== undefined ? trigger.widgetArgs : trigger.args;
         const preWidgets = Array.isArray(trigger.preWidgets) ? trigger.preWidgets : [];
         const containerPassage = resolved?.containerPassage || shared.firstNonEmptyString([
@@ -732,7 +827,7 @@
             navigateContainer: trigger.navigateContainer === true,
             followPassage,
             followOverride: trigger.followOverride === true,
-            linkOverride: isPlainObject(trigger.linkOverride) ? trigger.linkOverride : null,
+            linkOverride: isPlainObject(trigger.linkOverride) ? sanitizeValue(trigger.linkOverride, v => v) : null,
             pinId: shared.firstNonEmptyString([trigger.pinId, trigger.poolEventId]),
         };
     }
@@ -741,11 +836,13 @@
         const parts = [];
         for (const item of preWidgets) {
             if (typeof item === "string") {
-                parts.push(shared.formatWidgetCall(item.trim(), undefined));
+                parts.push(shared.formatWidgetCall(item, undefined));
             } else if (isPlainObject(item)) {
-                const name = shared.firstNonEmptyString([item.widgetName, item.widget, item.name]);
+                const name = pickRawWidgetName(shared, [item.widgetName, item.widget, item.name]);
                 const args = item.widgetArgs !== undefined ? item.widgetArgs : item.args;
                 parts.push(shared.formatWidgetCall(name, args));
+            } else {
+                throw new Error(`invalid pool widget name: ${String(item)}`);
             }
         }
         return parts;
@@ -785,20 +882,44 @@
                 const spec = resolveWidgetTrigger(recipe, shared, host);
                 const diagnostics = [];
 
+                const validWidgetNameFn = typeof shared.isValidWidgetName === "function"
+                    ? shared.isValidWidgetName
+                    : name => Boolean(name) && !shared.UNSAFE_WIDGET_CHARS.test(name);
+                const validWidgetArgsFn = typeof shared.isValidWidgetArgs === "function"
+                    ? shared.isValidWidgetArgs
+                    : () => true;
+
                 if (!spec.widgetName) {
                     diagnostics.push({ code: "widget-target-missing" });
-                } else if (shared.UNSAFE_WIDGET_CHARS.test(spec.widgetName)) {
+                } else if (!validWidgetNameFn(spec.widgetName)) {
                     diagnostics.push({ code: "invalid-widget-name", widget: spec.widgetName });
                 } else if (shared.widgetExists(host, spec.widgetName) === false) {
                     diagnostics.push({ code: "widget-unavailable", widget: spec.widgetName });
                 }
+                if (spec.widgetName && !validWidgetArgsFn(spec.widgetArgs)) {
+                    diagnostics.push({ code: "invalid-widget-args", widget: spec.widgetName });
+                }
 
                 for (const item of spec.preWidgets) {
-                    const preName = typeof item === "string"
-                        ? item.trim()
-                        : shared.firstNonEmptyString([item?.widgetName, item?.widget, item?.name]);
-                    if (!preName || shared.widgetExists(host, preName) === false) {
-                        diagnostics.push({ code: "widget-unavailable", widget: preName || "<unknown>" });
+                    const isStr = typeof item === "string";
+                    const isObj = isPlainObject(item);
+                    if (!isStr && !isObj) {
+                        diagnostics.push({ code: "invalid-widget-name", widget: "<unknown>" });
+                        continue;
+                    }
+                    const preName = isStr
+                        ? item
+                        : pickRawWidgetName(shared, [item.widgetName, item.widget, item.name]);
+                    const preArgs = isObj ? (item.widgetArgs !== undefined ? item.widgetArgs : item.args) : undefined;
+                    if (!preName || !preName.trim()) {
+                        diagnostics.push({ code: "widget-unavailable", widget: "<unknown>" });
+                    } else if (!validWidgetNameFn(preName)) {
+                        diagnostics.push({ code: "invalid-widget-name", widget: preName });
+                    } else if (shared.widgetExists(host, preName) === false) {
+                        diagnostics.push({ code: "widget-unavailable", widget: preName });
+                    }
+                    if (isObj && !validWidgetArgsFn(preArgs)) {
+                        diagnostics.push({ code: "invalid-widget-args", widget: preName || "<unknown>" });
                     }
                 }
 
@@ -835,6 +956,8 @@
                 const helpers = shared.resolveHelpers(host);
                 const apis = helpers.resolveHostApis(host);
                 const spec = resolveWidgetTrigger(recipe, shared, host);
+                const preCalls = formatPreWidgets(spec.preWidgets, shared);
+                const primaryCall = shared.formatWidgetCall(spec.widgetName, spec.widgetArgs);
 
                 if (spec.linkOverride && typeof host?.General?.linkOverride === "function") {
                     host.General.linkOverride(spec.linkOverride);
@@ -860,9 +983,9 @@
                     }
                 }
 
-                const calls = formatPreWidgets(spec.preWidgets, shared);
+                const calls = [...preCalls];
                 if (!skipPrimaryWidget) {
-                    calls.push(shared.formatWidgetCall(spec.widgetName, spec.widgetArgs));
+                    calls.push(primaryCall);
                 }
 
                 if (spec.pinId && apis.variables) {

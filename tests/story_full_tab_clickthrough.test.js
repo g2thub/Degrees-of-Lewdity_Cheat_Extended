@@ -22,6 +22,7 @@ function browser() {
       event.trigger?.entryPassage,
       event.trigger?.poolPassage,
       event.trigger?.storyStart,
+      /\s/.test(event.trigger?.pool || '') ? event.trigger.pool : null,
     ]) {
       if (typeof p === 'string' && p.trim()) existing.add(p);
     }

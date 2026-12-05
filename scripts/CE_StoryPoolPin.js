@@ -31,7 +31,23 @@
 
     const nodeSandbox = typeof require === "function" ? require("./CE_StorySandbox.js") : null;
     const nodeSchema = typeof require === "function" ? require("./CE_StoryRecipeSchema.js") : null;
-    const UNSAFE_WIDGET_CHARS = /[<>\r\n]/;
+    const UNSAFE_WIDGET_CHARS = /[\s()<>`"'${}\[\];=\\\r\n\0]/;
+    const WIDGET_NAME_PATTERN = /^[A-Za-z_][A-Za-z0-9_-]*$/;
+    const SAFE_STRING_ARG_LITERAL = /^(?:-?\d+(?:\.\d+)?|true|false|[A-Za-z_][A-Za-z0-9_-]*)$/;
+    const UNSAFE_ARRAY_STRING_ARG = /[\u0000-\u001F\u007F<>`()${}\[\];=\\"]/;
+    const FORBIDDEN_SEGMENTS = new Set(["__proto__", "prototype", "constructor"]);
+    const FORBIDDEN_WIDGET_MACROS = Object.freeze(new Set([
+        "script", "run", "set", "unset", "eval", "print", "silently",
+        "if", "elseif", "else", "switch", "case", "default",
+        "for", "break", "continue", "capture", "include", "goto",
+        "link", "linkappend", "linkprepend", "linkreplace", "button", "actions", "choice",
+        "timed", "repeat", "stop", "replace", "append", "prepend", "remove", "copy",
+        "addclass", "removeclass", "toggleclass", "do", "redo", "done",
+        "type", "textbox", "textarea", "checkbox", "radiobutton", "listbox", "cycle", "numberbox",
+        "widget", "remember", "forget",
+        "cacheaudio", "audio", "masteraudio", "playlist", "createaudiogroup", "createplaylist", "waitforaudio",
+        "back", "return",
+    ]));
     const canonicalSetByDotPath = (
         nodeSandbox?.setByDotPath
         || (typeof window !== "undefined" ? window.setup?.CEStorySandbox?.helpers?.setByDotPath : null)
@@ -48,16 +64,87 @@
         return "";
     }
 
+    function firstRawNonEmptyString(candidates) {
+        for (const value of candidates) {
+            if (isNonEmptyString(value)) return value;
+        }
+        return "";
+    }
+
+    function isValidWidgetName(name) {
+        if (typeof name !== "string" || !WIDGET_NAME_PATTERN.test(name)) return false;
+        return !FORBIDDEN_WIDGET_MACROS.has(name.toLowerCase());
+    }
+
+    function isValidWidgetArgs(widgetArgs) {
+        if (widgetArgs === undefined || widgetArgs === null) return true;
+        if (Array.isArray(widgetArgs)) {
+            return widgetArgs.every(arg => {
+                if (typeof arg === "boolean") return true;
+                if (typeof arg === "number") return Number.isFinite(arg);
+                if (typeof arg === "string") return !UNSAFE_ARRAY_STRING_ARG.test(arg);
+                return false;
+            });
+        }
+        if (typeof widgetArgs === "string") {
+            if (widgetArgs === "") return true;
+            if (widgetArgs === "null" || widgetArgs === "undefined") return false;
+            return SAFE_STRING_ARG_LITERAL.test(widgetArgs);
+        }
+        return false;
+    }
+
     function resolveSchema(host) {
         return host?.setup?.CEStoryRecipeSchema || nodeSchema;
+    }
+
+    function fallbackCloneValue(value, seen = new Map()) {
+        if (value === null || typeof value !== "object") return value;
+        if (seen.has(value)) return seen.get(value);
+        if (value instanceof Date) return new Date(value.getTime());
+        if (value instanceof RegExp) return new RegExp(value.source, value.flags);
+        if (Array.isArray(value)) {
+            const copy = [];
+            seen.set(value, copy);
+            for (const item of value) copy.push(fallbackCloneValue(item, seen));
+            return copy;
+        }
+        const copy = {};
+        seen.set(value, copy);
+        for (const key of Object.keys(value)) {
+            if (FORBIDDEN_SEGMENTS.has(key)) continue;
+            copy[key] = fallbackCloneValue(value[key], seen);
+        }
+        return copy;
+    }
+
+    function fallbackSetByDotPath(rootObj, rawPath, value, cloneFn = fallbackCloneValue) {
+        if (!rootObj || typeof rootObj !== "object") throw new Error("state root is unavailable");
+        if (typeof rawPath !== "string" || !rawPath.trim()) throw new Error("variable path must be a non-empty string");
+        const cleanPath = rawPath.trim().replace(/^(V|T)\./, "");
+        const segments = cleanPath.split(".");
+        if (!segments.length || segments.some(seg => !seg || FORBIDDEN_SEGMENTS.has(seg))) {
+            throw new Error(`unsafe variable path: ${rawPath}`);
+        }
+        let cursor = rootObj;
+        for (let i = 0; i < segments.length - 1; i += 1) {
+            const segment = segments[i];
+            const nextSegment = segments[i + 1];
+            if (!Object.prototype.hasOwnProperty.call(cursor, segment) || cursor[segment] == null || typeof cursor[segment] !== "object") {
+                cursor[segment] = /^\d+$/.test(nextSegment) ? [] : {};
+            }
+            cursor = cursor[segment];
+        }
+        const clone = typeof cloneFn === "function" ? cloneFn : fallbackCloneValue;
+        cursor[segments[segments.length - 1]] = fallbackCloneValue(clone(value));
     }
 
     function resolveHelpers(host) {
         if (host?.setup?.CEStorySandbox?.helpers) return host.setup.CEStorySandbox.helpers;
         if (nodeSandbox) return nodeSandbox;
         return {
-            cloneValue: value => (value && typeof value === "object" ? JSON.parse(JSON.stringify(value)) : value),
-            setByDotPath: canonicalSetByDotPath,
+            cloneValue: fallbackCloneValue,
+            setByDotPath: canonicalSetByDotPath || fallbackSetByDotPath,
             resolveHostApis: target => {
                 const story = target?.SugarCube?.Story || target?.Story || null;
                 const engine = target?.SugarCube?.Engine || target?.Engine || null;
@@ -109,7 +196,9 @@
         ]);
         const { story } = resolveHelpers(host).resolveHostApis(host);
         const explicitPassage = resolved?.poolPassage || firstNonEmptyString([trigger.poolPassage]);
-        const explicitWidget = resolved?.poolWidget || firstNonEmptyString([trigger.poolWidget]);
+        const rawExplicitWidget = firstRawNonEmptyString([trigger.poolWidget]);
+        const explicitWidget = rawExplicitWidget || resolved?.poolWidget || "";
+        const rawGenericPool = firstRawNonEmptyString([trigger.pool, trigger.poolName]);
         const genericPool = firstNonEmptyString([trigger.pool, trigger.poolName]);
         const entryPassage = resolved?.entryPassage || firstNonEmptyString([trigger.entryPassage, explicitPassage]);
 
@@ -119,10 +208,8 @@
             if (genericPool) {
                 if (typeof story?.has === "function" && story.has(genericPool)) {
                     poolPassage = genericPool;
-                } else if (widgetExists(host, genericPool) === true) {
-                    poolWidget = genericPool;
                 } else {
-                    poolWidget = genericPool;
+                    poolWidget = rawGenericPool || genericPool;
                 }
             } else if (entryPassage) {
                 poolPassage = entryPassage;
@@ -156,18 +243,21 @@
     }
 
     function formatWidgetCall(widgetName, widgetArgs) {
-        if (!isNonEmptyString(widgetName) || UNSAFE_WIDGET_CHARS.test(widgetName)) {
+        if (!isValidWidgetName(widgetName)) {
             throw new Error(`invalid pool widget name: ${widgetName}`);
+        }
+        if (!isValidWidgetArgs(widgetArgs)) {
+            throw new Error(`unsafe widget args for ${widgetName}`);
         }
         if (Array.isArray(widgetArgs) && widgetArgs.length > 0) {
             const formatted = widgetArgs.map(arg => JSON.stringify(arg));
             return `<<${widgetName} ${formatted.join(" ")}>>`;
         }
-        if (isNonEmptyString(widgetArgs)) {
-            if (UNSAFE_WIDGET_CHARS.test(widgetArgs)) {
-                throw new Error(`unsafe widget args for ${widgetName}`);
+        if (typeof widgetArgs === "string" && widgetArgs.length > 0) {
+            if (/^(?:-?\d+(?:\.\d+)?|true|false)$/.test(widgetArgs)) {
+                return `<<${widgetName} ${widgetArgs}>>`;
             }
-            return `<<${widgetName} ${widgetArgs.trim()}>>`;
+            return `<<${widgetName} ${JSON.stringify(widgetArgs)}>>`;
         }
         return `<<${widgetName}>>`;
     }
@@ -239,6 +329,7 @@
         const pinState = host._cePoolPinState;
         const { macro } = resolveHelpers(host).resolveHostApis(host);
         const runMacro = typeof macro?.get === "function" ? macro.get("runeventpool") : null;
+        pinState.hasRuneventpoolMacro = Boolean(runMacro && typeof runMacro.handler === "function");
         if (runMacro && typeof runMacro.handler === "function" && !runMacro.handler._cePoolPinWrapped) {
             const originalHandler = runMacro.handler;
             const wrappedHandler = function cePoolPinRuneventpool(...args) {
@@ -246,30 +337,41 @@
                 if (!session || !session.active) {
                     return originalHandler.apply(this, args);
                 }
-                const apis = resolveHelpers(host).resolveHostApis(host);
-                const pool = Array.isArray(apis.temporary?.eventpool) ? apis.temporary.eventpool : [];
-                session.seenRuneventpool = true;
-                session.availablePoolIds = collectAvailablePoolIds(pool);
-                const match = pool.find(entry => entry && entry.name === session.pinId);
+                session.inRuneventpoolDepth = (session.inRuneventpoolDepth || 0) + 1;
+                try {
+                    const apis = resolveHelpers(host).resolveHostApis(host);
+                    const pool = Array.isArray(apis.temporary?.eventpool) ? apis.temporary.eventpool : [];
+                    session.seenRuneventpool = true;
+                    session.availablePoolIds = collectAvailablePoolIds(pool);
+                    const match = pool.find(entry => entry && entry.name === session.pinId);
 
-                if (session.probeOnly) {
-                    session.matched = Boolean(match);
-                    if (apis.variables) delete apis.variables.eventPoolOverride;
-                    return undefined;
+                    if (session.probeOnly) {
+                        session.matched = Boolean(match);
+                        if (apis.variables) delete apis.variables.eventPoolOverride;
+                        return undefined;
+                    }
+
+                    if (!match) {
+                        session.matched = false;
+                        session.aborted = true;
+                        if (apis.variables) delete apis.variables.eventPoolOverride;
+                        return undefined;
+                    }
+
+                    session.matched = true;
+                    session.active = false;
+                    if (pinState.activeSession === session) pinState.activeSession = null;
+                    if (apis.variables) apis.variables.eventPoolOverride = session.pinId;
+                    try {
+                        return originalHandler.apply(this, args);
+                    } finally {
+                        if (apis.variables && apis.variables.eventPoolOverride === session.pinId) {
+                            delete apis.variables.eventPoolOverride;
+                        }
+                    }
+                } finally {
+                    session.inRuneventpoolDepth = Math.max(0, (session.inRuneventpoolDepth || 1) - 1);
                 }
-
-                if (!match) {
-                    session.matched = false;
-                    session.aborted = true;
-                    if (apis.variables) delete apis.variables.eventPoolOverride;
-                    return undefined;
-                }
-
-                session.matched = true;
-                if (apis.variables) apis.variables.eventPoolOverride = session.pinId;
-                const res = originalHandler.apply(this, args);
-                if (apis.variables) delete apis.variables.eventPoolOverride;
-                return res;
             };
             wrappedHandler._cePoolPinWrapped = true;
             runMacro.handler = wrappedHandler;
@@ -280,11 +382,16 @@
             const wrappedRoll = function cePoolPinRollGuard(items, ...rest) {
                 const session = pinState.activeSession;
                 if (session && session.active && (session.probeOnly || !session.matched)) {
-                    session.aborted = true;
-                    session.availablePoolIds = collectAvailablePoolIds(items);
                     const apis = resolveHelpers(host).resolveHostApis(host);
-                    if (apis.variables) delete apis.variables.eventPoolOverride;
-                    return null;
+                    const inPoolScope = session.hasRuneventpoolMacro
+                        ? session.inRuneventpoolDepth > 0
+                        : (!Array.isArray(apis.temporary?.eventpool) || items === apis.temporary.eventpool);
+                    if (inPoolScope) {
+                        session.aborted = true;
+                        session.availablePoolIds = collectAvailablePoolIds(items);
+                        if (apis.variables) delete apis.variables.eventPoolOverride;
+                        return null;
+                    }
                 }
                 return originalRoll.call(this, items, ...rest);
             };
@@ -320,12 +427,19 @@
                         diagnostics.push({ code: "native-navigation-unavailable" });
                     }
                 } else {
-                    const widgetKnown = widgetExists(host, spec.poolWidget);
-                    const passageKnown = typeof story?.has === "function" && story.has(spec.poolWidget);
-                    if (widgetKnown === false && !passageKnown) {
-                        diagnostics.push({ code: "pool-container-unavailable", pool: spec.poolWidget });
-                    } else if (widgetKnown === null && !passageKnown) {
-                        diagnostics.push({ code: "pool-container-unavailable", pool: spec.poolWidget });
+                    if (!isValidWidgetName(spec.poolWidget)) {
+                        diagnostics.push({ code: "invalid-widget-name", widget: spec.poolWidget });
+                    } else {
+                        const widgetKnown = widgetExists(host, spec.poolWidget);
+                        const passageKnown = typeof story?.has === "function" && story.has(spec.poolWidget);
+                        if (widgetKnown === false && !passageKnown) {
+                            diagnostics.push({ code: "pool-container-unavailable", pool: spec.poolWidget });
+                        } else if (widgetKnown === null && !passageKnown) {
+                            diagnostics.push({ code: "pool-container-unavailable", pool: spec.poolWidget });
+                        }
+                    }
+                    if (!isValidWidgetArgs(spec.widgetArgs)) {
+                        diagnostics.push({ code: "invalid-widget-args", widget: spec.poolWidget });
                     }
                     if (!hasWikifier(host)) {
                         diagnostics.push({ code: "wikifier-unavailable" });
@@ -353,6 +467,8 @@
                 const session = {
                     active: true,
                     probeOnly: false,
+                    hasRuneventpoolMacro: pinState.hasRuneventpoolMacro === true,
+                    inRuneventpoolDepth: 0,
                     pinId: spec.pinId,
                     containerLabel: spec.containerLabel,
                     seenRuneventpool: false,
@@ -432,12 +548,12 @@
                             return { ok: false, reason: "navigation-rejected", targetPassage };
                         }
                     } else {
+                        const invocation = formatWidgetCall(spec.poolWidget, spec.widgetArgs);
                         if (spec.entryPassage && apis.variables) {
                             apis.variables.passage = spec.entryPassage;
                         }
                         if (apis.variables) apis.variables.eventPoolOverride = spec.pinId;
                         const renderEl = host?.document?.createElement ? host.document.createElement("div") : null;
-                        const invocation = formatWidgetCall(spec.poolWidget, spec.widgetArgs);
                         wikifyText(host, invocation, renderEl);
 
                         const currentPool = apis.temporary?.eventpool;
@@ -500,6 +616,9 @@
         helpers: Object.freeze({
             isNonEmptyString,
             firstNonEmptyString,
+            firstRawNonEmptyString,
+            isValidWidgetName,
+            isValidWidgetArgs,
             resolveHelpers,
             resolveWikifier,
             hasWikifier,
@@ -508,9 +627,11 @@
             wikifyText,
             findPassageMountNode,
             mountRenderedChildren,
-            setByDotPath: canonicalSetByDotPath || ((rootObj, rawPath, value, cloneFn) => setByDotPathValue(null, rootObj, rawPath, value, cloneFn)),
+            setByDotPath: canonicalSetByDotPath || fallbackSetByDotPath,
             installTempHook,
             UNSAFE_WIDGET_CHARS,
+            WIDGET_NAME_PATTERN,
+            FORBIDDEN_WIDGET_MACROS,
         }),
     };
 });
