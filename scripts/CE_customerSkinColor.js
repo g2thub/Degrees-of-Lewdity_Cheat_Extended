@@ -130,11 +130,19 @@ var pendingSkinSidebarTimer = typeof pendingSkinSidebarTimer !== 'undefined' ? p
 function executeSkinSidebarRefresh(useFullRedraw = false) {
     if (typeof Renderer !== 'undefined' && Renderer?.lastAnimation) {
         if (useFullRedraw) {
-            Renderer.lastAnimation.stop?.();
-            Renderer.animateLayersAgain?.();
+            if (typeof Renderer.lastAnimation.stop === 'function') {
+                Renderer.lastAnimation.stop();
+            }
+            if (typeof Renderer.animateLayersAgain === 'function') {
+                Renderer.animateLayersAgain();
+            }
         } else {
-            Renderer.lastAnimation.invalidateCaches?.();
-            Renderer.lastAnimation.redraw?.();
+            if (typeof Renderer.lastAnimation.invalidateCaches === 'function') {
+                Renderer.lastAnimation.invalidateCaches();
+            }
+            if (typeof Renderer.lastAnimation.redraw === 'function') {
+                Renderer.lastAnimation.redraw();
+            }
         }
     }
     //Renderer.CanvasModelCaches = {};
@@ -164,12 +172,144 @@ function throttledRefreshSkinSidebar(useFullRedraw = false, delay = 80) {
 // -------------------------
 // 推送自訂膚色到 setup
 // -------------------------
-function pushCustomSkinsToSetup(options = {}){
-	if(!Array.isArray(V.customSkin) || !setup?.colours?.skin_options) return;
-    const shouldSortInPlace = options.sort !== false;
+var FORBIDDEN_SKIN_KEYS = typeof FORBIDDEN_SKIN_KEYS !== 'undefined'
+    ? FORBIDDEN_SKIN_KEYS
+    : new Set(['__proto__', 'constructor', 'prototype']);
+var vanillaSkinKeys = typeof vanillaSkinKeys !== 'undefined' ? vanillaSkinKeys : null;
+var ceManagedSkinKeys = typeof ceManagedSkinKeys !== 'undefined' ? ceManagedSkinKeys : new Set();
+var lastSyncedSkinSignature = typeof lastSyncedSkinSignature !== 'undefined' ? lastSyncedSkinSignature : null;
 
-	V.customSkin.forEach(skin => {
-        if (!skin || !skin.name || skin.name === '__proto__' || skin.name === 'constructor' || skin.name === 'prototype') return;
+function getSkinVars() {
+    if (typeof State !== 'undefined' && State && typeof State.variables === 'object' && State.variables !== null) {
+        return State.variables;
+    }
+    if (typeof V === 'object' && V !== null) {
+        return V;
+    }
+    return null;
+}
+
+function isValidCustomSkinName(name) {
+    return typeof name === 'string' && name.length > 0 && !FORBIDDEN_SKIN_KEYS.has(name);
+}
+
+function ensureVanillaSkinKeys() {
+    const skinOptions = typeof setup === 'object' && setup !== null ? setup?.colours?.skin_options : null;
+    if (!skinOptions || typeof skinOptions !== 'object') return null;
+    if (vanillaSkinKeys === null) {
+        vanillaSkinKeys = new Set();
+        for (const key of Object.keys(skinOptions)) {
+            if (!ceManagedSkinKeys.has(key)) {
+                vanillaSkinKeys.add(key);
+            }
+        }
+    }
+    return vanillaSkinKeys;
+}
+
+function isVanillaSkinKey(name) {
+    const vanilla = ensureVanillaSkinKeys();
+    return Boolean(vanilla && vanilla.has(name));
+}
+
+function computeSkinSignature(vars) {
+    if (!vars || !Array.isArray(vars.customSkin) || vars.customSkin.length === 0) return '';
+    return vars.customSkin
+        .map(s => (s && typeof s === 'object'
+            ? [
+                String(s.name ?? ''),
+                Array.isArray(s.colors) ? s.colors.join(',') : '',
+                s.desaturate ? '1' : '0',
+                String(s.alpha ?? 1)
+            ].join('|')
+            : ''))
+        .join(';');
+}
+
+var skinNextIdBySave = typeof skinNextIdBySave !== 'undefined' ? skinNextIdBySave : new WeakMap();
+var fallbackNextSkinId = typeof fallbackNextSkinId !== 'undefined' ? fallbackNextSkinId : 1;
+
+function generateUniqueCustomSkinName(vars) {
+    const list = Array.isArray(vars?.customSkin) ? vars.customSkin : [];
+    const skinOptions = typeof setup === 'object' && setup !== null ? setup?.colours?.skin_options : null;
+    const vanilla = ensureVanillaSkinKeys();
+    let maxExisting = 0;
+    for (const s of list) {
+        if (s && typeof s.name === 'string') {
+            const m = s.name.match(/^自訂膚色(\d+)$/);
+            if (m) maxExisting = Math.max(maxExisting, Number(m[1]));
+        }
+    }
+    const savedNext = (vars && typeof vars === 'object') ? (skinNextIdBySave.get(vars) || 1) : fallbackNextSkinId;
+    let candidateId = Math.max(savedNext, maxExisting + 1);
+    while (true) {
+        const candidate = `自訂膚色${candidateId}`;
+        const takenInCustom = list.some(s => s && s.name === candidate);
+        const takenInVanilla = Boolean(vanilla && vanilla.has(candidate));
+        const takenInSetup = Boolean(skinOptions && Object.prototype.hasOwnProperty.call(skinOptions, candidate));
+        if (!takenInCustom && !takenInVanilla && !takenInSetup) {
+            if (vars && typeof vars === 'object') {
+                skinNextIdBySave.set(vars, candidateId + 1);
+            } else {
+                fallbackNextSkinId = candidateId + 1;
+            }
+            return candidate;
+        }
+        candidateId++;
+    }
+}
+
+function getVanillaSkinFallback() {
+    const skinOptions = typeof setup === 'object' && setup !== null ? setup?.colours?.skin_options : null;
+    const vanilla = ensureVanillaSkinKeys();
+    if (skinOptions && typeof skinOptions === 'object') {
+        if (
+            Object.prototype.hasOwnProperty.call(skinOptions, 'light') &&
+            (!vanilla || vanilla.has('light') || !ceManagedSkinKeys.has('light'))
+        ) {
+            return 'light';
+        }
+        if (vanilla) {
+            for (const key of vanilla) {
+                if (Object.prototype.hasOwnProperty.call(skinOptions, key)) {
+                    return key;
+                }
+            }
+        }
+        for (const key of Object.keys(skinOptions)) {
+            if (!ceManagedSkinKeys.has(key)) {
+                return key;
+            }
+        }
+    }
+    return 'light';
+}
+
+function pushCustomSkinsToSetup(options = {}){
+	const skinOptions = typeof setup === 'object' && setup !== null ? setup?.colours?.skin_options : null;
+	if (!skinOptions || typeof skinOptions !== 'object') return false;
+	const vars = options.vars || getSkinVars();
+	const vanilla = ensureVanillaSkinKeys();
+	const shouldSortInPlace = options.sort !== false;
+	const list = Array.isArray(vars?.customSkin) ? vars.customSkin : [];
+
+	const activeNames = new Set();
+	list.forEach(skin => {
+		if (!skin || !isValidCustomSkinName(skin.name)) return;
+		if (vanilla && vanilla.has(skin.name)) return;
+		activeNames.add(skin.name);
+	});
+
+	for (const staleKey of [...ceManagedSkinKeys]) {
+		if (!activeNames.has(staleKey) && !(vanilla && vanilla.has(staleKey))) {
+			delete skinOptions[staleKey];
+			ceManagedSkinKeys.delete(staleKey);
+		}
+	}
+
+	list.forEach(skin => {
+        if (!skin || !isValidCustomSkinName(skin.name)) return;
+        if (vanilla && vanilla.has(skin.name)) return;
         let gradient;
         if (shouldSortInPlace) {
             sortColorsByLuminance(skin);
@@ -177,43 +317,81 @@ function pushCustomSkinsToSetup(options = {}){
         } else {
             gradient = getLuminanceSortedColors(skin.colors);
         }
-		setup.colours.skin_options[skin.name] = {
+		skinOptions[skin.name] = {
 			gradient,
 			blendMode: "multiply",
 			desaturate: !!skin.desaturate,
 			alpha: skin.alpha ?? 1
 		};
+		ceManagedSkinKeys.add(skin.name);
 	});
+
+	lastSyncedSkinSignature = computeSkinSignature(vars);
+	return true;
+}
+
+function syncCustomSkinsIfNeeded(varsOverride) {
+    const skinOptions = typeof setup === 'object' && setup !== null ? setup?.colours?.skin_options : null;
+    if (!skinOptions || typeof skinOptions !== 'object') return false;
+    const vars = varsOverride || getSkinVars();
+    const vanilla = ensureVanillaSkinKeys();
+    const sig = computeSkinSignature(vars);
+    const needsCleanup = ceManagedSkinKeys.size > 0 && sig === '';
+    let missingFromSetup = false;
+
+    if (!needsCleanup && lastSyncedSkinSignature === sig && Array.isArray(vars?.customSkin)) {
+        for (const skin of vars.customSkin) {
+            if (skin && isValidCustomSkinName(skin.name) && !(vanilla && vanilla.has(skin.name))) {
+                if (!Object.prototype.hasOwnProperty.call(skinOptions, skin.name)) {
+                    missingFromSetup = true;
+                    break;
+                }
+            }
+        }
+    }
+
+    if (needsCleanup || lastSyncedSkinSignature !== sig || missingFromSetup || (typeof setup === 'object' && setup?.skinCustomInit)) {
+        const ok = pushCustomSkinsToSetup({ vars });
+        if (ok && typeof setup === 'object' && setup !== null) {
+            delete setup.skinCustomInit;
+        }
+        return ok;
+    }
+    return true;
 }
 
 // -------------------------
-// 讀檔後膚色資料檢查(設定觸發旗標)
+// 讀檔後膚色資料檢查(同步至 setup)
 // -------------------------
-function checkCSC() {    
+function checkCSC(saveObj) {
     console.log(`[cheat extended][SkinCustom] 🧾 正在執行讀檔後膚色資料檢查……`);
-    setup.skinCustomInit = true; 
-} 
-     
-Save.onLoad.add(checkCSC);
-
-$(document).one(':passageinit', () => {
-    if(!V.customSkin || !V.customSkin.length) return;
-
-    if(Array.isArray(V.customSkin)) {
-        console.log(`[cheat extended][SkinCustom] 🧾 正在執行膚色資料檢查……`);
-        setup.skinCustomInit = true;             
+    const loadedVars = saveObj?.state?.history?.[saveObj.state.index]?.variables || getSkinVars();
+    if (typeof setup === 'object' && setup !== null) {
+        setup.skinCustomInit = true;
     }
-});
+    syncCustomSkinsIfNeeded(loadedVars);
+}
 
-$(document).on(':passagedisplay', () => {
-	if(!setup.skinCustomInit) return;
+if (typeof Save !== 'undefined' && typeof Save?.onLoad?.add === 'function') {
+    Save.onLoad.add(checkCSC);
+}
 
-	if(Array.isArray(V.customSkin)){
-		console.log('[cheat extended][SkinCustom] 🔹 初始化自訂膚色...');
-		pushCustomSkinsToSetup();
-		delete setup.skinCustomInit;
-	}
-});
+if (typeof $ === 'function') {
+    $(document).one(':passageinit', () => {
+        syncCustomSkinsIfNeeded();
+    });
+
+    $(document).on(':passageinit', () => {
+        syncCustomSkinsIfNeeded();
+    });
+
+    $(document).on(':passagedisplay', () => {
+        if (typeof setup === 'object' && setup?.skinCustomInit) {
+            console.log('[cheat extended][SkinCustom] 🔹 初始化自訂膚色...');
+            syncCustomSkinsIfNeeded();
+        }
+    });
+}
 
 /* =========================
    Skin Color Presets
@@ -403,6 +581,7 @@ function destroySkinSpectrumInputs(inputs) {
     }
 }
 
+if (typeof Macro !== 'undefined' && typeof Macro?.add === 'function') {
 Macro.add('skinCustomManager', {
     handler() {
         const prevForOutput = this.output && typeof this.output === 'object'
@@ -482,12 +661,33 @@ Macro.add('skinCustomManager', {
                 nameInput.value = skin.name;
                 nameInput.style.width='140px';
                 nameInput.onchange = function(){
-                    for(const key in setup.colours.skin_options){
-                        if(key===skin.name) delete setup.colours.skin_options[key];
+                    const oldName = skin.name;
+                    const trimmed = this.value.trim();
+                    if (trimmed && (!isValidCustomSkinName(trimmed) || isVanillaSkinKey(trimmed))) {
+                        this.value = oldName;
+                        return;
                     }
-                    skin.name = this.value.trim() || `自訂膚色${idx+1}`;
+                    if (trimmed && V.customSkin.some((other, oIdx) => oIdx !== idx && other && other.name === trimmed)) {
+                        this.value = oldName;
+                        return;
+                    }
+                    const nextName = trimmed || generateUniqueCustomSkinName(V);
+                    if (
+                        oldName &&
+                        isValidCustomSkinName(oldName) &&
+                        !isVanillaSkinKey(oldName) &&
+                        !V.customSkin.some((other, oIdx) => oIdx !== idx && other && other.name === oldName)
+                    ) {
+                        if (setup?.colours?.skin_options) {
+                            delete setup.colours.skin_options[oldName];
+                        }
+                        ceManagedSkinKeys.delete(oldName);
+                    }
+                    skin.name = nextName;
                     pushCustomSkinsToSetup();
-                    if (V.player?.skin) V.player.skin.color = skin.name;
+                    if (V.player?.skin && ((V.player.skin.color === oldName && !isVanillaSkinKey(oldName)) || !V.player.skin.color)) {
+                        V.player.skin.color = skin.name;
+                    }
                     render();
                 };
                 nameRow.appendChild(nameInput);
@@ -653,8 +853,21 @@ Macro.add('skinCustomManager', {
                 delBtn.className='dol-btn';
                 delBtn.textContent='刪除';
                 delBtn.onclick = function(){
-                    V.customSkin.splice(idx,1);
-                    delete setup.colours.skin_options[skin.name];
+                    const removed = V.customSkin.splice(idx, 1)[0];
+                    if (removed && isValidCustomSkinName(removed.name) && !isVanillaSkinKey(removed.name)) {
+                        const stillReferenced = V.customSkin.some(s => s && s.name === removed.name);
+                        if (!stillReferenced) {
+                            if (setup?.colours?.skin_options) {
+                                delete setup.colours.skin_options[removed.name];
+                            }
+                            ceManagedSkinKeys.delete(removed.name);
+                        }
+                        if (V.player?.skin?.color === removed.name) {
+                            V.player.skin.color = getVanillaSkinFallback();
+                            refreshSkinSidebar();
+                        }
+                    }
+                    lastSyncedSkinSignature = computeSkinSignature(V);
                     render();
                 };
                 opRow.appendChild(delBtn);
@@ -672,7 +885,7 @@ Macro.add('skinCustomManager', {
             addBtn.textContent='＋ 新增膚色';
             addBtn.onclick = function(){
                 const newSkin = {
-                    name:`自訂膚色${V.customSkin.length+1}`,
+                    name: generateUniqueCustomSkinName(V),
                     colors:['#fff1e8','#8a5a3c'],
                     desaturate: false,
                     alpha: 1
@@ -685,8 +898,10 @@ Macro.add('skinCustomManager', {
             body.appendChild(document.createElement('br'));
 
             // ===== 原版膚色區 =====
-            const originalSkins = Object.keys(setup.colours.skin_options)
-                .filter(name => !V.customSkin.some(s => s.name === name));
+            const vanillaKeys = ensureVanillaSkinKeys();
+            const skinOpts = (typeof setup === 'object' && setup?.colours?.skin_options) || {};
+            const originalSkins = Object.keys(skinOpts)
+                .filter(name => (vanillaKeys && vanillaKeys.has(name)) || (!ceManagedSkinKeys.has(name) && !V.customSkin.some(s => s && s.name === name)));
 
             if(originalSkins.length){
                 // 折疊容器
@@ -761,18 +976,22 @@ Macro.add('skinCustomManager', {
         }
 
         render();
-        self.output.append(container);
+        appendNodeToOutput(self.output, container);
     },
 });
+}
 
+if (typeof CE_TabManager !== 'undefined' && typeof CE_TabManager?.register === 'function') {
 CE_TabManager.register({
     id: 'skinCustomManager',
     title: '膚色自定義',
     //condition: () => V.debug
     onClick: () => CE_renderSettings('<<skinCustomManager>>')
 });
+}
 
 //針對自定義膚色輸出對應文字
+if (typeof Macro !== 'undefined' && typeof Macro?.add === 'function') {
 Macro.add('skinColourFallback', {
     handler() {
         const key = V.player?.skin?.color;
@@ -813,3 +1032,4 @@ Macro.add('skinColourFallback', {
         appendNodeToOutput(this.output, span);
     }
 });
+}
