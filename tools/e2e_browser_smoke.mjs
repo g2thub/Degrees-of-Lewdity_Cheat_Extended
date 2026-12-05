@@ -4,8 +4,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
+import { createRequire } from "node:module";
 import readline from "node:readline";
 import process from "node:process";
+
+const require = createRequire(import.meta.url);
 
 function parseArgs(argv) {
   const args = {};
@@ -147,7 +150,12 @@ async function run() {
   const outputDir = path.resolve(args["output-dir"]);
   fs.mkdirSync(outputDir, { recursive: true });
 
-  const { chromium } = await import("playwright");
+  const nodePathDirs = (process.env.NODE_PATH || "")
+    .split(path.delimiter)
+    .filter(Boolean);
+  const { chromium } = require(
+    require.resolve("playwright", { paths: [process.cwd(), ...nodePathDirs] }),
+  );
   const { ready, stop, stderrLines } = await startHarnessServer({
     hostHtml: args["host-html"],
     maplebirchZip: args["maplebirch-zip"],
