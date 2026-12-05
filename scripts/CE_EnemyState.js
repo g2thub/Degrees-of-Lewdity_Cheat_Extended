@@ -4,6 +4,17 @@
     // CE StateBar UI Animation
     // ================================
 
+    function toSafeRoundedInt(raw, fallback = 0) {
+        const num = Number(raw);
+        return Number.isFinite(num) ? Math.round(num) : fallback;
+    }
+
+    function toClampedPercent(value, max) {
+        const safeMax = Math.max(1, max);
+        const pct = Math.round((value / safeMax) * 100);
+        return Math.max(0, Math.min(100, Number.isFinite(pct) ? pct : 0));
+    }
+
     const lastPercents = Object.create(null);
     
     setup.CE_StateBarInitialized ??= false;
@@ -123,18 +134,18 @@
 
                 /* --- 數值安全處理 ---
                  *  - 四捨五入
-                 *  - 防止出現負值
+                 *  - 信任保留真實有符號負值，其餘狀態不小於 0
                  */
-                let value = Math.max(Math.round(state.value), 0);
-                let max = Math.round(state.max);
+                const roundedValue = toSafeRoundedInt(state.value, 0);
+                let value = state.key === 'trust'
+                    ? roundedValue
+                    : Math.max(roundedValue, 0);
+                let max = Math.max(toSafeRoundedInt(state.max, 0), 0);
 
                 /* --- 條狀百分比計算 ---
-                 *  - 最大不超過 100%
+                 *  - 安全鉗制在 [0, 100]%
                  */
-                let percent = Math.min(
-                    Math.round((value / max) * 100),
-                    100
-                );
+                let percent = toClampedPercent(value, max);
 
                 /* --- 視覺相關變數 ---
                  * color    ：填充顏色
@@ -190,10 +201,7 @@
                     case 'anger': {
                         const softMax = 200;
 
-                        percent = Math.min(
-                            Math.round((value / softMax) * 100),
-                            100
-                        );
+                        percent = toClampedPercent(value, softMax);
 
                         // 0 = 正常
                         // 1 = 爆怒（閃爍）
@@ -222,10 +230,7 @@
                          */
                         const softMax = 100;
 
-                        percent = Math.min(
-                            Math.round((value / softMax) * 100),
-                            100
-                        );
+                        percent = toClampedPercent(value, softMax);
 
                         // 0 = 正常
                         // 1 = 滿信任（流動高光）
@@ -362,9 +367,9 @@
 
             // 每個有效 NPC 血條
             validNPCs.forEach((npc, i) => {
-                const value = Math.max(0, Math.round(npc.health));
-                const max = Math.max(1, Math.round(npc.healthmax || 100));
-                const percent = Math.min(100, Math.round((value / max) * 100));
+                const value = Math.max(0, toSafeRoundedInt(npc.health, 0));
+                const max = Math.max(1, toSafeRoundedInt(npc.healthmax, 100));
+                const percent = toClampedPercent(value, max);
                 const name = npc.fullDescription || `NPC ${i + 1}`;
 
                 let healthLevel = 0;
@@ -422,38 +427,30 @@
     Macro.add('CE_TentacleState', {
         handler() {
 
-            if (!V.tentacles || !Number(V.tentacles.max || 0)) return;
+            const tentacleMaxCount = Number(V.tentacles?.max);
+            if (!V.tentacles || !Number.isFinite(tentacleMaxCount) || tentacleMaxCount <= 0) return;
 
             const container = document.createElement('div');
             container.className = 'ce-enemy-state ce-tentacle-state';
 
-            for (let i = 0; i < V.tentacles.max; i++) {
+            for (let i = 0; i < tentacleMaxCount; i++) {
                 const tentacle = V.tentacles[i];
 
                 if (!tentacle) continue;
                 if (tentacle.head === 'finished') continue;
                 if (tentacle.shaft === 'finished') continue;
 
-                const value = Math.max(
-                    0,
-                    Math.round(Number(tentacle.tentaclehealth || 0))
-                );
+                const value = Math.max(0, toSafeRoundedInt(tentacle.tentaclehealth, 0));
 
                 const max = Math.max(
                     1,
-                    Math.round(
-                        Number(
-                            tentacle.tentaclehealthstart ??
-                            tentacle.tentaclehealth ??
-                            15
-                        )
+                    toSafeRoundedInt(
+                        tentacle.tentaclehealthstart ?? tentacle.tentaclehealth,
+                        15
                     )
                 );
 
-                const percent = Math.min(
-                    100,
-                    Math.round((value / max) * 100)
-                );
+                const percent = toClampedPercent(value, max);
 
                 const color = percent > 70
                     ? '#2ecc71'
@@ -527,6 +524,7 @@
     setup.CE_HadCombatBarTarget ??= false;
 
     $(document).on(':passagestart', () => {
+        if (typeof V === 'undefined' || !V) return;
         const hasTarget = CE_HasAnyCombatBarTarget();
 
         // 上一輪有目標，這一輪沒有目標 = 戰鬥血條結束
@@ -578,6 +576,7 @@
     // passage 顯示後執行
     // ================================
     $(document).on(':passagedisplay', () => {
+        if (typeof V === 'undefined' || !V) return;
         if (V.combat !== 1) return;
         if (V.stalk === true) return;
         if (!V.CE_EnemyStateEnable) return;
@@ -585,10 +584,13 @@
         // 開始堆疊widget，最後插入的會顯示在最上面
 
         // 第二個 widget（NPC血條，僅在 NPCList.length > 1）
-        const validNPCs = V.NPCList.filter(npc =>
-            npc.health !== undefined &&
-            npc.health !== null
-        );
+        const validNPCs = Array.isArray(V.NPCList)
+            ? V.NPCList.filter(npc =>
+                npc &&
+                npc.health !== undefined &&
+                npc.health !== null
+            )
+            : [];
 
         if (validNPCs.length > 1) {
             const slotNPC = insertCEContainerAtThirdDiv('CE_EnemyState_Slot_NPC');
