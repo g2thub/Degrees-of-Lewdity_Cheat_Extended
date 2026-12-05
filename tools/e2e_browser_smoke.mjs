@@ -7,8 +7,106 @@ import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import readline from "node:readline";
 import process from "node:process";
+import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
+
+const LOOPBACK_HOSTS = new Set(["127.0.0.1", "localhost", "[::1]"]);
+const LOCAL_NON_NETWORK_PROTOCOLS = new Set(["data:", "about:", "file:"]);
+const LOOPBACK_NETWORK_PROTOCOLS = new Set(["http:", "https:", "ws:", "wss:"]);
+
+export const TINY_PNG = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
+  "base64",
+);
+export const TINY_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"></svg>';
+
+/** Allow only local loopback HTTP/HTTPS/WS URLs and non-network local schemes. */
+export function isAllowedNetworkUrl(rawUrl) {
+  if (typeof rawUrl !== "string" || !rawUrl.trim()) return false;
+  let parsed;
+  try {
+    parsed = new URL(rawUrl);
+  } catch {
+    return false;
+  }
+  if (LOCAL_NON_NETWORK_PROTOCOLS.has(parsed.protocol)) {
+    return true;
+  }
+  if (parsed.protocol === "blob:") {
+    return parsed.origin === "null" || isAllowedNetworkUrl(parsed.origin);
+  }
+  if (LOOPBACK_NETWORK_PROTOCOLS.has(parsed.protocol)) {
+    return LOOPBACK_HOSTS.has(parsed.hostname.toLowerCase());
+  }
+  return false;
+}
+
+/**
+ * Enforce outbound network isolation on a Playwright BrowserContext while
+ * fulfilling local /img/* placeholders on originUrl.
+ */
+export async function installNetworkIsolation(
+  context,
+  { originUrl, tinyPng = TINY_PNG, tinySvg = TINY_SVG, blockedRequests = [] } = {},
+) {
+  let normalizedOrigin = null;
+  if (originUrl) {
+    try {
+      normalizedOrigin = new URL(originUrl).origin;
+    } catch {
+      normalizedOrigin = null;
+    }
+  }
+
+  await context.route("**/*", route => {
+    const req = route.request();
+    const reqUrl = req.url();
+    if (!isAllowedNetworkUrl(reqUrl)) {
+      blockedRequests.push({
+        url: reqUrl,
+        method: typeof req.method === "function" ? req.method() : "GET",
+        resourceType: typeof req.resourceType === "function" ? req.resourceType() : "other",
+      });
+      return route.abort("blockedbyclient");
+    }
+
+    if (normalizedOrigin) {
+      try {
+        const parsed = new URL(reqUrl);
+        if (parsed.origin === normalizedOrigin && parsed.pathname.startsWith("/img/")) {
+          const isSvg = parsed.pathname.toLowerCase().endsWith(".svg");
+          return route.fulfill({
+            status: 200,
+            contentType: isSvg ? "image/svg+xml" : "image/png",
+            body: isSvg ? tinySvg : tinyPng,
+          });
+        }
+      } catch {
+        // Already validated by isAllowedNetworkUrl; fall through to continue.
+      }
+    }
+
+    return route.continue();
+  });
+
+  if (typeof context.routeWebSocket === "function") {
+    await context.routeWebSocket("**/*", wsRoute => {
+      const wsUrl = wsRoute.url();
+      if (!isAllowedNetworkUrl(wsUrl)) {
+        blockedRequests.push({
+          url: wsUrl,
+          method: "WS",
+          resourceType: "websocket",
+        });
+        return wsRoute.close();
+      }
+      return wsRoute.connectToServer();
+    });
+  }
+
+  return { blockedRequests };
+}
 
 function parseArgs(argv) {
   const args = {};
@@ -133,6 +231,7 @@ function formatSummaryMarkdown(report) {
     `- **Loaded Mods**: ${report.boot?.modCount ?? 0} (\`cheat extended\` ${report.boot?.ceVersion || "?"}, \`maplebirch\` ${report.boot?.maplebirchVersion || "?"})`,
     `- **Catalog Live Target Audit**: ${report.catalogAudit?.total ?? 0} total, **${report.catalogAudit?.missingCount ?? "?"}** missing targets`,
     `- **Page Errors / Blocking Console Errors**: ${report.console?.pageErrorCount ?? 0} / ${report.console?.blockingErrorCount ?? 0}`,
+    `- **Blocked Outbound Requests**: ${report.network?.blockedCount ?? 0}`,
     "",
     "| Check | Result | Detail |",
     "| --- | --- | --- |",
@@ -166,6 +265,7 @@ async function run() {
   const consoleLogs = [];
   const pageErrors = [];
   const dialogs = [];
+  const blockedRequests = [];
   const failures = [];
   const checks = [];
   const report = {
@@ -180,6 +280,10 @@ async function run() {
     uiCheck: null,
     playthroughs: {},
     console: null,
+    network: {
+      blockedCount: 0,
+      blockedRequests,
+    },
     checks,
     failures,
     passed: false,
@@ -198,23 +302,12 @@ async function run() {
     });
     const page = await context.newPage();
 
-    const tinyPng = Buffer.from(
-      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
-      "base64",
-    );
-    const tinySvg = '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"></svg>';
     const originUrl = new URL(ready.url).origin;
-    await context.route("**/img/**", route => {
-      const reqUrl = route.request().url();
-      if (!reqUrl.startsWith(originUrl + "/img/")) {
-        return route.continue();
-      }
-      const isSvg = reqUrl.toLowerCase().split("?")[0].endsWith(".svg");
-      return route.fulfill({
-        status: 200,
-        contentType: isSvg ? "image/svg+xml" : "image/png",
-        body: isSvg ? tinySvg : tinyPng,
-      });
+    await installNetworkIsolation(context, {
+      originUrl,
+      tinyPng: TINY_PNG,
+      tinySvg: TINY_SVG,
+      blockedRequests,
     });
 
     page.on("console", msg => {
@@ -695,11 +788,28 @@ async function run() {
       detail: `pageErrors=${pageErrors.length}, blockingConsoleErrors=${blockingErrors.length}, dialogs=${dialogs.length}`,
     });
 
+    // Check 6: Outbound Network Isolation gate
+    report.network = {
+      blockedCount: blockedRequests.length,
+      blockedRequests,
+    };
+    const networkOk = assertCondition(
+      blockedRequests.length === 0,
+      `Unexpected non-loopback outbound requests attempted & aborted: ${JSON.stringify(blockedRequests.slice(0, 20))}`,
+      failures,
+    );
+    checks.push({
+      name: "6. Outbound Network Isolation Gate",
+      passed: networkOk,
+      detail: `blockedOutbound=${blockedRequests.length}`,
+    });
+
     report.passed = failures.length === 0;
   } catch (err) {
     failures.push(`Unhandled E2E runner error: ${err?.stack || err?.message || String(err)}`);
     report.passed = false;
   } finally {
+    report.network.blockedCount = blockedRequests.length;
     if (browser) await browser.close();
     await stop();
     fs.writeFileSync(path.join(outputDir, "console.log"), consoleLogs.join("\n") + "\n", "utf8");
@@ -716,9 +826,21 @@ async function run() {
   return report.passed ? 0 : 1;
 }
 
-run()
-  .then(code => process.exit(code))
-  .catch(err => {
-    console.error(err?.stack || err);
-    process.exit(1);
-  });
+function isDirectExecution() {
+  if (!process.argv[1]) return false;
+  const selfPath = fileURLToPath(import.meta.url);
+  try {
+    return fs.realpathSync(process.argv[1]) === fs.realpathSync(selfPath);
+  } catch {
+    return path.resolve(process.argv[1]) === path.resolve(selfPath);
+  }
+}
+
+if (isDirectExecution()) {
+  run()
+    .then(code => process.exit(code))
+    .catch(err => {
+      console.error(err?.stack || err);
+      process.exit(1);
+    });
+}
