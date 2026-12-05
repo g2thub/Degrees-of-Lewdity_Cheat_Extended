@@ -398,24 +398,34 @@ setup.myModCombatSkill.hasAnusInsertion = function () {
 setup.myModCombatSkill.once ??= {};
 
 setup.myModCombatSkill.once.isUsed = function (key) {
+    if (typeof V === 'undefined' || !V) return false;
     V.myModCombatSkillOnceUsed ??= {};
     return V.myModCombatSkillOnceUsed[key] === true;
 };
 
 setup.myModCombatSkill.once.markUsed = function (key) {
+    if (typeof V === 'undefined' || !V) return;
     V.myModCombatSkillOnceUsed ??= {};
     V.myModCombatSkillOnceUsed[key] = true;
 };
 
 setup.myModCombatSkill.once.reset = function () {
+    if (typeof V === 'undefined' || !V) return;
     V.myModCombatSkillOnceUsed = {};
 };
 
-$(document).on(':passagestart', function () {
-    if (T.combatend) {
-        setup.myModCombatSkill.once.reset();
+(function () {
+    function resetOnceIfCombatEnded() {
+        if (typeof V === 'undefined' || !V) return;
+        const combatEnded = typeof T !== 'undefined' && Boolean(T && T.combatend);
+        if (V.combat != 1 || combatEnded) {
+            setup.myModCombatSkill.once.reset();
+        }
     }
-});
+
+    $(document).on(':passagestart', resetOnceIfCombatEnded);
+    $(document).on(':passagedisplay', resetOnceIfCombatEnded);
+})();
 
 // 擊敗處理鏈
 // 記錄本次技能造成擊敗的 NPC index
@@ -664,7 +674,7 @@ setup.myModCombatSkill.modEnemyStat = function (
     setup.myModCombatSkill.messageQueue ??= [];
     setup.myModCombatSkill.effects ??= {};
 
-    const DEBUG = () => V.debug == 1;
+    const DEBUG = () => typeof V !== 'undefined' && V?.debug == 1;
 
     function log(...args) {
         if (DEBUG()) console.log('[myModCombatSkill]', ...args);
@@ -672,6 +682,10 @@ setup.myModCombatSkill.modEnemyStat = function (
 
     function warn(...args) {
         if (DEBUG()) console.warn('[myModCombatSkill]', ...args);
+    }
+
+    function error(...args) {
+        console.error('[myModCombatSkill]', ...args);
     }
 
     /**
@@ -682,13 +696,39 @@ setup.myModCombatSkill.modEnemyStat = function (
      * - undefined
      * - 沒有 health 的 NPC
      */
+    setup.myModCombatSkill.isValidNPC = function (npc) {
+        return Boolean(
+            npc &&
+            npc.health !== undefined &&
+            npc.health !== null
+        );
+    };
+
+    setup.myModCombatSkill.getValidNPCByIndex = function (index) {
+        if (typeof V === 'undefined' || !V || !Array.isArray(V.NPCList)) {
+            return undefined;
+        }
+        if (typeof index !== 'number' && typeof index !== 'string') {
+            return undefined;
+        }
+        if (typeof index === 'string' && index.trim() === '') {
+            return undefined;
+        }
+        const numericIndex = Number(index);
+        if (
+            !Number.isInteger(numericIndex) ||
+            numericIndex < 0 ||
+            numericIndex >= V.NPCList.length
+        ) {
+            return undefined;
+        }
+        const npc = V.NPCList[numericIndex];
+        return setup.myModCombatSkill.isValidNPC(npc) ? npc : undefined;
+    };
+
     function getValidNPCs() {
         return Array.isArray(V.NPCList)
-            ? V.NPCList.filter(npc =>
-                npc &&
-                npc.health !== undefined &&
-                npc.health !== null
-            )
+            ? V.NPCList.filter(setup.myModCombatSkill.isValidNPC)
             : [];
     }
 
@@ -863,17 +903,17 @@ setup.myModCombatSkill.modEnemyStat = function (
                 };
 
                 const targetMap = {
-                    left: validNPCs[V.lefttarget],
-                    right: validNPCs[V.righttarget],
+                    left: setup.myModCombatSkill.getValidNPCByIndex(V.lefttarget),
+                    right: setup.myModCombatSkill.getValidNPCByIndex(V.righttarget),
 
-                    feet: validNPCs[V.feettarget],
-                    mouth: validNPCs[V.mouthtarget],
+                    feet: setup.myModCombatSkill.getValidNPCByIndex(V.feettarget),
+                    mouth: setup.myModCombatSkill.getValidNPCByIndex(V.mouthtarget),
 
-                    chest: validNPCs[V.chesttarget],
-                    thigh: validNPCs[V.thightarget],
+                    chest: setup.myModCombatSkill.getValidNPCByIndex(V.chesttarget),
+                    thigh: setup.myModCombatSkill.getValidNPCByIndex(V.thightarget),
 
-                    vagina: validNPCs[V.vaginatarget],
-                    anus: validNPCs[V.anustarget]
+                    vagina: setup.myModCombatSkill.getValidNPCByIndex(V.vaginatarget),
+                    anus: setup.myModCombatSkill.getValidNPCByIndex(V.anustarget)
                 };
 
                 const targets = [];
@@ -931,7 +971,7 @@ setup.myModCombatSkill.modEnemyStat = function (
                 log('技能已執行', skill.id);
 
             } catch (e) {
-                warn('技能執行失敗', skill.id, e);
+                error('技能執行失敗', skill.id, e);
             }
         });
     }
@@ -1308,11 +1348,13 @@ setup.myModCombatSkill.getSelectedTentacleInfoByAction = function (ctx) {
         targetId = V.rightactionTarget;
     }
 
-    if (!targetId || !V.tentacles) return null;
+    if (targetId === null || targetId === undefined || targetId === '' || !V.tentacles) return null;
 
-    for (let i = 0; i < V.tentacles.max; i++) {
+    const max = Number(V.tentacles.max || 0);
+    for (let i = 0; i < max; i++) {
         const tentacle = V.tentacles[i];
         if (!tentacle) continue;
+        if (tentacle.head === 'finished' || tentacle.shaft === 'finished') continue;
 
         if (tentacle.id === targetId) {
             return {
@@ -1461,6 +1503,7 @@ setup.myModCombatSkill.effects.banishTentacle = function (ctx) {
     }
 
     const { index, tentacle } = info;
+    const wasFinished = tentacle.shaft === 'finished' || tentacle.head === 'finished';
 
     ctx.banishedTentacle = tentacle.fullDesc ?? '觸手';
 
@@ -1474,8 +1517,16 @@ setup.myModCombatSkill.effects.banishTentacle = function (ctx) {
         `<<tentacleadvdisable $tentacles[${index}]>>`
     );
 
+    tentacle.tentaclehealth = 0;
     tentacle.shaft = 'finished';
     tentacle.head = 'finished';
+
+    if (!wasFinished && V.tentacles) {
+        V.tentacles.active = Math.max(
+            0,
+            Number(V.tentacles.active || 0) - 1
+        );
+    }
 
     setup.myModCombatSkill.clearSelectedAction(ctx);
 };
@@ -1775,8 +1826,6 @@ setup.myModCombatSkill.effects.demonTouch = function ({ targets }) {
 // 痛苦轉嫁
 setup.myModCombatSkill.effects.demonPainTransfer = function (ctx) {
 
-    setup.myModCombatSkill.once.markUsed('demonPainTransfer');
-
     // 只作用於插入中的有效 NPC
     const insertedTargets = (ctx.npc?.valid ?? []).filter(npc =>
         npc &&
@@ -1797,7 +1846,7 @@ setup.myModCombatSkill.effects.demonPainTransfer = function (ctx) {
     const tirednessRecover = Math.min(Number(V.tiredness || 0), 1800);
 
     // 將恢復量轉換成傷害
-    const totalDamage = Math.max(
+    let totalDamage = Math.max(
         1,
         Math.round(
             painRecover * 1.5 +
@@ -1807,7 +1856,7 @@ setup.myModCombatSkill.effects.demonPainTransfer = function (ctx) {
         )
     );
     // 性奮加乘
-    if (V.arousal >=8000) totalDamage *= 1.25;
+    if (V.arousal >= 8000) totalDamage *= 1.25;
 
     // 多目標時平均分配傷害
     const damagePerTarget = Math.max(
@@ -1833,6 +1882,8 @@ setup.myModCombatSkill.effects.demonPainTransfer = function (ctx) {
     setup.myModCombatSkill.modEnemyStat('enemytrust', -50, 0);
     
     setup.myModCombatSkill.modPlayerStat('arousal', 1800, 0, 10000);
+
+    setup.myModCombatSkill.once.markUsed('demonPainTransfer');
 
     // 訊息用
     ctx.demonPainTransferTargets = insertedTargets.map(
@@ -3680,12 +3731,7 @@ setup.myModCombatSkill.reg({
 setup.debugCombatTargets = function () {
 
     const validNPCs = Array.isArray(V.NPCList)
-        ? V.NPCList.filter(
-            npc =>
-                npc &&
-                npc.health !== undefined &&
-                npc.health !== null
-        )
+        ? V.NPCList.filter(setup.myModCombatSkill.isValidNPC)
         : [];
 
     const parts = [
@@ -3731,7 +3777,7 @@ setup.debugCombatTargets = function () {
         parts.map(([part, actionKey, targetKey]) => {
 
             const targetIndex = V[targetKey];
-            const npc = validNPCs[targetIndex];
+            const npc = setup.myModCombatSkill.getValidNPCByIndex(targetIndex);
 
             return {
                 part,
