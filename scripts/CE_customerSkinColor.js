@@ -18,6 +18,35 @@
  *   - 合法顏色 → "#rrggbb"
  *   - 非法或不可用 → null
  */
+function sanitizeCssColor(color, fallback = '#ffffff') {
+    if (typeof color !== 'string') return fallback;
+    const trimmed = color.trim();
+    if (/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(trimmed)) {
+        return trimmed;
+    }
+    if (/^rgba?\(\s*\d{1,3}%?\s*[,\s]\s*\d{1,3}%?\s*[,\s]\s*\d{1,3}%?(?:\s*[,\/]\s*(?:\d+(?:\.\d+)?%?|\.\d+))?\s*\)$/i.test(trimmed)) {
+        return trimmed;
+    }
+    if (/^hsla?\(\s*-?\d+(?:\.\d+)?(?:deg|rad|grad|turn)?\s*[,\s]\s*\d+(?:\.\d+)?%\s*[,\s]\s*\d+(?:\.\d+)?%(?:\s*[,\/]\s*(?:\d+(?:\.\d+)?%?|\.\d+))?\s*\)$/i.test(trimmed)) {
+        return trimmed;
+    }
+    if (/^[a-zA-Z]{1,32}$/.test(trimmed)) {
+        return trimmed;
+    }
+    return fallback;
+}
+
+function appendNodeToOutput(output, node) {
+    if (!output) return;
+    if (typeof output.appendChild === 'function') {
+        output.appendChild(node);
+    } else if (typeof output.append === 'function') {
+        output.append(node);
+    } else if (typeof $ === 'function') {
+        $(output).append(node);
+    }
+}
+
 function normalizeHexColor(hex){
     if (typeof hex !== 'string') return null;
 
@@ -72,8 +101,9 @@ function colorLuminance(hex) {
  *
  * @param {{ colors: string[] }} skin
  */
-function sortColorsByLuminance(skin){
-    skin.colors = skin.colors
+function getLuminanceSortedColors(colors) {
+    if (!Array.isArray(colors)) return [];
+    return colors
         .map((color, index) => ({
             color, // 原樣保留
             index,
@@ -88,33 +118,67 @@ function sortColorsByLuminance(skin){
         .map(o => o.color); // 原封不動回去
 }
 
+function sortColorsByLuminance(skin){
+    skin.colors = getLuminanceSortedColors(skin.colors);
+}
+
 // -------------------------
 // 更新模型顯示
 // -------------------------
-function refreshSkinSidebar(useFullRedraw = false, delay = 50) {
-    setTimeout(() => {
+var pendingSkinSidebarTimer = typeof pendingSkinSidebarTimer !== 'undefined' ? pendingSkinSidebarTimer : null;
+
+function executeSkinSidebarRefresh(useFullRedraw = false) {
+    if (typeof Renderer !== 'undefined' && Renderer?.lastAnimation) {
         if (useFullRedraw) {
-            Renderer.lastAnimation.stop();
-            Renderer.animateLayersAgain();
+            Renderer.lastAnimation.stop?.();
+            Renderer.animateLayersAgain?.();
         } else {
-            Renderer.lastAnimation.invalidateCaches();
-            Renderer.lastAnimation.redraw();
+            Renderer.lastAnimation.invalidateCaches?.();
+            Renderer.lastAnimation.redraw?.();
         }
-        //Renderer.CanvasModelCaches = {};
+    }
+    //Renderer.CanvasModelCaches = {};
+    if (typeof Wikifier !== 'undefined' && typeof Wikifier.wikifyEval === 'function') {
         Wikifier.wikifyEval('<<updatesidebarimg true>>');
+    }
+}
+
+function refreshSkinSidebar(useFullRedraw = false, delay = 50) {
+    if (pendingSkinSidebarTimer !== null) {
+        clearTimeout(pendingSkinSidebarTimer);
+    }
+    pendingSkinSidebarTimer = setTimeout(() => {
+        pendingSkinSidebarTimer = null;
+        executeSkinSidebarRefresh(useFullRedraw);
+    }, delay);
+}
+
+function throttledRefreshSkinSidebar(useFullRedraw = false, delay = 80) {
+    if (pendingSkinSidebarTimer !== null) return;
+    pendingSkinSidebarTimer = setTimeout(() => {
+        pendingSkinSidebarTimer = null;
+        executeSkinSidebarRefresh(useFullRedraw);
     }, delay);
 }
 
 // -------------------------
 // 推送自訂膚色到 setup
 // -------------------------
-function pushCustomSkinsToSetup(){
-	if(!Array.isArray(V.customSkin)) return;
+function pushCustomSkinsToSetup(options = {}){
+	if(!Array.isArray(V.customSkin) || !setup?.colours?.skin_options) return;
+    const shouldSortInPlace = options.sort !== false;
 
 	V.customSkin.forEach(skin => {
-        sortColorsByLuminance(skin);
+        if (!skin || !skin.name || skin.name === '__proto__' || skin.name === 'constructor' || skin.name === 'prototype') return;
+        let gradient;
+        if (shouldSortInPlace) {
+            sortColorsByLuminance(skin);
+            gradient = skin.colors;
+        } else {
+            gradient = getLuminanceSortedColors(skin.colors);
+        }
 		setup.colours.skin_options[skin.name] = {
-			gradient: skin.colors,
+			gradient,
 			blendMode: "multiply",
 			desaturate: !!skin.desaturate,
 			alpha: skin.alpha ?? 1
@@ -323,21 +387,63 @@ setup.getSkinPalette = function () {
    自訂多組膚色系統 (DOL Style) + 去飽和 + 透明度滑桿
    ========================= */
 
+var skinOutputCleanups = typeof skinOutputCleanups !== 'undefined' ? skinOutputCleanups : new WeakMap();
+var activeSkinManagers = typeof activeSkinManagers !== 'undefined' ? activeSkinManagers : new Set();
+
+function destroySkinSpectrumInputs(inputs) {
+    while (inputs.length) {
+        const el = inputs.pop();
+        if (typeof $ !== 'function') continue;
+        try {
+            const $el = $(el);
+            if ($el && typeof $el.spectrum === 'function') {
+                $el.spectrum('destroy');
+            }
+        } catch (e) { /* ignore cleanup errors */ }
+    }
+}
+
 Macro.add('skinCustomManager', {
     handler() {
+        const prevForOutput = this.output && typeof this.output === 'object'
+            ? skinOutputCleanups.get(this.output)
+            : null;
+        if (typeof prevForOutput === 'function') {
+            prevForOutput();
+        }
+        for (const entry of [...activeSkinManagers]) {
+            if (entry.container && entry.container.isConnected === false) {
+                entry.cleanup();
+            }
+        }
+
         const container = document.createElement('div');
         container.className = 'dol-settings dol-shadow';
         const self = this;
+        const activeSpectrumInputs = [];
+        const cleanup = () => {
+            destroySkinSpectrumInputs(activeSpectrumInputs);
+            activeSkinManagers.delete(managerEntry);
+        };
+        const managerEntry = { container, cleanup };
+        activeSkinManagers.add(managerEntry);
+        if (this.output && typeof this.output === 'object') {
+            skinOutputCleanups.set(this.output, cleanup);
+        }
 
         if(!V.customSkin) V.customSkin = [];
 
         function render() {
+            destroySkinSpectrumInputs(activeSpectrumInputs);
             container.innerHTML = '';
 
             // ===== 標題 =====
             const header = document.createElement('div');
             header.className = 'dol-header';
-            header.innerHTML = `<span class="dol-title">自訂膚色管理器</span>`;
+            const titleSpan = document.createElement('span');
+            titleSpan.className = 'dol-title';
+            titleSpan.textContent = '自訂膚色管理器';
+            header.appendChild(titleSpan);
             container.appendChild(header);
 
             // ===== 主體 =====
@@ -381,7 +487,7 @@ Macro.add('skinCustomManager', {
                     }
                     skin.name = this.value.trim() || `自訂膚色${idx+1}`;
                     pushCustomSkinsToSetup();
-                    V.player.skin.color = skin.name;
+                    if (V.player?.skin) V.player.skin.color = skin.name;
                     render();
                 };
                 nameRow.appendChild(nameInput);
@@ -418,6 +524,7 @@ Macro.add('skinCustomManager', {
                     input.style.marginRight = '4px';                    
                     
                     colorRow.appendChild(input);
+                    activeSpectrumInputs.push(input);
                     
                     $(input).spectrum({
                         theme: "sp-dark",
@@ -438,24 +545,25 @@ Macro.add('skinCustomManager', {
                         clickoutFiresChange: false,
                         palette: setup.getSkinPalette(),
                         change: function(tinycolor){
+                            if (!tinycolor || typeof tinycolor.toHexString !== 'function') return;
                             const hex = tinycolor.toHexString();
                             skin.colors[cidx] = hex;
 
                             sortColorsByLuminance(skin);
                             pushCustomSkinsToSetup();
-                            V.player.skin.color = skin.name;
+                            if (V.player?.skin) V.player.skin.color = skin.name;
                             refreshSkinSidebar();
                             render();
                         },
                         move: function(tinycolor){
+                            if (!tinycolor || typeof tinycolor.toHexString !== 'function') return;
                             const hex = tinycolor.toHexString();
                             skin.colors[cidx] = hex;
+                            input.value = hex;
 
-                            sortColorsByLuminance(skin);
-                            pushCustomSkinsToSetup();
-                            V.player.skin.color = skin.name;
-                            refreshSkinSidebar();
-                            render();
+                            pushCustomSkinsToSetup({ sort: false });
+                            if (V.player?.skin) V.player.skin.color = skin.name;
+                            throttledRefreshSkinSidebar();
                         },
                     });
                     
@@ -515,10 +623,6 @@ Macro.add('skinCustomManager', {
                 alphaSlider.value = skin.alpha != null ? skin.alpha : 1;
                 alphaSlider.style.marginLeft='12px';
                 alphaSlider.title='透明度';
-                alphaSlider.oninput=function(){
-                    skin.alpha = parseFloat(this.value);
-                    pushCustomSkinsToSetup();
-                };
                 effectRow.appendChild(alphaSlider);
                 const alphaLabel = document.createElement('span');
                 alphaLabel.textContent = ` ${parseFloat(alphaSlider.value).toFixed(2)}`;
@@ -540,7 +644,7 @@ Macro.add('skinCustomManager', {
                 useBtn.style.marginRight='4px';
                 useBtn.textContent='使用';
                 useBtn.onclick = function(){                   
-                    V.player.skin.color = skin.name;
+                    if (V.player?.skin) V.player.skin.color = skin.name;
                     refreshSkinSidebar();
                 };
                 opRow.appendChild(useBtn);
@@ -644,7 +748,7 @@ Macro.add('skinCustomManager', {
                     useBtn.style.marginLeft = '4px';
                     useBtn.textContent = '使用';
                     useBtn.onclick = function(){
-                        V.player.skin.color = name;
+                        if (V.player?.skin) V.player.skin.color = name;
                         refreshSkinSidebar();
                     };
                     row.appendChild(useBtn);
@@ -675,8 +779,9 @@ Macro.add('skinColourFallback', {
         if (!key) return;
         if(!V.customSkin) V.customSkin = [];
 
-        const vanilla = new Set(Object.keys(setup.colours.skin_options)
-            .filter(name => !V.customSkin.some(s => s.name === name))
+        const skinOptions = setup?.colours?.skin_options || {};
+        const vanilla = new Set(Object.keys(skinOptions)
+            .filter(name => !V.customSkin.some(s => s && s.name === name))
         );
         if (vanilla.has(key)) return;
 
@@ -684,7 +789,7 @@ Macro.add('skinColourFallback', {
         let colorHex = '#ffffff';
 
         try {
-            const skinOpt = setup.colours.skin_options[key];
+            const skinOpt = Object.prototype.hasOwnProperty.call(skinOptions, key) ? skinOptions[key] : null;
             if (skinOpt) {
                 colorHex = setup.colours.getSkinRgb(skinOpt, tan / 100);
             }
@@ -698,17 +803,13 @@ Macro.add('skinColourFallback', {
         else if (tan >= 10) tanText = '，上面有轻微的晒痕';
 
         // ===== CSS 加強可讀性 =====
-        const style = `
-            color: ${colorHex};
-            text-shadow:
-                1px 1px 2px rgba(0,0,0,0.8),
-               -1px 1px 2px rgba(0,0,0,0.8),
-                1px -1px 2px rgba(0,0,0,0.8),
-               -1px -1px 2px rgba(0,0,0,0.8);
-            padding: 0 2px;
-            border-radius: 2px;
-        `;
+        const span = document.createElement('span');
+        span.style.color = sanitizeCssColor(colorHex, '#ffffff');
+        span.style.textShadow = '1px 1px 2px rgba(0,0,0,0.8), -1px 1px 2px rgba(0,0,0,0.8), 1px -1px 2px rgba(0,0,0,0.8), -1px -1px 2px rgba(0,0,0,0.8)';
+        span.style.padding = '0 2px';
+        span.style.borderRadius = '2px';
+        span.textContent = `${key}${tanText}`;
 
-        $(this.output).wiki(`<span style="${style}">${key}${tanText}</span>`);
+        appendNodeToOutput(this.output, span);
     }
 });
