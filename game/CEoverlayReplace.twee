@@ -33,15 +33,57 @@
 			<<replace #customOverlayContent>><<bccmeditor>><</replace>>
 
 		<<case "CEportableWardrobe">>
-		    <<replace #customOverlayTitle>><span class="gold">隨身衣櫃</span><</replace>>
-		    <<replace #customOverlayContent>><<CE_portableWardrobe>><</replace>>
+		    <<replace #customOverlayTitle>><<title_portableWardrobe>><</replace>>
+		    <<script>>
+		        const contentEl = document.getElementById("customOverlayContent");
+		        if (contentEl) {
+		            const dyn = window.Dynamic;
+		            const hasDynamic = Boolean(
+		                dyn && typeof dyn.processTasks === "function" && dyn.Stage && dyn.Stage.SugarCubeRender
+		            );
+		            const prevStage = hasDynamic ? dyn.stage : null;
+		            if (hasDynamic) {
+		                dyn.stage = dyn.Stage.SugarCubeRender;
+		            }
+		            try {
+		                contentEl.innerHTML = "";
+		                new Wikifier(contentEl, "<<CE_portableWardrobe>>");
+		                if (hasDynamic) {
+		                    dyn.processTasks();
+		                } else {
+		                    const linksEl = contentEl.querySelector("#wardrobeLinks");
+		                    if (linksEl && linksEl.children.length === 0) {
+		                        new Wikifier(linksEl, "<<wardrobeLinks>>");
+		                    }
+		                    const listEl = contentEl.querySelector("#wardrobeList");
+		                    if (listEl && listEl.children.length === 0) {
+		                        new Wikifier(listEl, "<<wardrobeContents>>");
+		                    }
+		                }
+		            } finally {
+		                if (hasDynamic && dyn.stage !== dyn.Stage.Settled) {
+		                    dyn.stage = prevStage ?? dyn.Stage.Settled;
+		                }
+		            }
+		        }
+		    <</script>>
 	<</switch>>
+<</widget>>
+
+<<widget "title_portableWardrobe">>
+	<span class="gold">隨身衣櫃</span>
+	<button type="button" class="CE-close-btn CE-portable-wardrobe-close-btn" aria-label="關閉隨身衣櫃" onclick="window.closeOverlay?.()">✖</button>
 <</widget>>
 
 <<widget "CE_portableWardrobe">>
 	<!-- Keep the original passage in place; do not render wardrobeExits. -->
 	<<set $wardrobe_location to "wardrobe">>
 	<<wardrobeSelection true>>
+	<<if $leftarm is "bound" or $rightarm is "bound" or $feetuse is "bound">>
+		<div class="CE-portable-wardrobe-notice" role="status">
+			提示：當前處於束縛狀態，隨身衣櫃仍可直接替換一般衣物；受詛咒裝備（如貞操帶）仍遵循原版保護規則。
+		</div>
+	<</if>>
 	<div id="CE_portableWardrobeBody">
 		<div id="wardrobewear"><<wardrobewear>></div>
 		<<wardrobe>>

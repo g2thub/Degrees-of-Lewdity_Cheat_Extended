@@ -496,6 +496,36 @@ select, input[type="text"], textarea {
     margin-top: 6px;
 }
 
+/* Portable wardrobe header close button & bound-state notice */
+.CE-portable-wardrobe-close-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1000;
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-size: 1.5em;
+    line-height: 1;
+    padding: 4px 8px;
+    cursor: pointer;
+}
+
+.CE-portable-wardrobe-close-btn:hover {
+    color: #ffd75a;
+}
+
+.CE-portable-wardrobe-notice {
+    margin: 0 0 10px;
+    padding: 8px 10px;
+    border: 1px solid rgba(216, 176, 74, 0.55);
+    border-left: 3px solid #d8b04a;
+    border-radius: 4px;
+    background: rgba(216, 176, 74, 0.1);
+    color: #f3dfb0;
+    font-size: 0.9em;
+}
+
 @media (max-width: 640px) {
     .CE-story-group {
         margin-left: 4px;

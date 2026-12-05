@@ -9,12 +9,12 @@
  * physical wardrobe and are retained for compatibility with the game widget.
  *
  * Restricted-location behaviour (v1.20 Dev20260808):
- * When the player opens the wardrobe from a passage that is NOT in
- * setup.majorAreas, a SweetAlert2 prompt asks whether to teleport to the
- * last safe passage first, or open the overlay in place.
+ * When the player opens the wardrobe during combat or from a passage that is
+ * NOT in setup.majorAreas, a SweetAlert2 prompt asks whether to teleport to
+ * the last safe passage first, or open the overlay in place.
  *   - Confirm ("傳送回安全屋"): calls <<endcombat>> when in combat, then
- *     navigates to $safePassage (fallback: "Bedroom"), and opens the overlay
- *     once the new passage has fully rendered.
+ *     navigates to $safePassage (validated via Story.has, fallback: "Bedroom"),
+ *     and opens the overlay once the new passage has fully rendered.
  *   - Cancel  ("留在原地開啟"): opens the overlay immediately, no navigation.
  *   - Dismiss (ESC / backdrop / ×): aborts entirely; nothing happens.
  * If modSweetAlert2Mod is unavailable the restriction check is skipped and
@@ -24,39 +24,140 @@
     const state = {
         active: false,
         prompting: false,   // true while the restriction prompt is awaited
+        promptToken: 0,
         snapshot: null,
         entry: null,
         originalCloseOverlay: null,
         closeWrapperInstalled: false,
+        overlayTracked: false,
+        overlayElement: null,
+        overlayObserver: null,
     };
 
     function getVariables() {
-        return window.V || window.State?.variables;
+        return window.V || window.State?.variables || window.SugarCube?.State?.variables;
+    }
+
+    function clearRememberedTab(variables) {
+        if (variables?.CE_LastTab === 'portableWardrobe') {
+            delete variables.CE_LastTab;
+        }
+    }
+
+    function disconnectOverlayObserver() {
+        if (state.overlayObserver && typeof state.overlayObserver.disconnect === 'function') {
+            state.overlayObserver.disconnect();
+        }
+        state.overlayObserver = null;
+        state.overlayElement = null;
+        state.overlayTracked = false;
+    }
+
+    function isPortableWardrobeOverlayShown() {
+        if (typeof document === 'undefined' || typeof document.getElementById !== 'function') {
+            return true;
+        }
+        const overlay = state.overlayElement || document.getElementById('customOverlay');
+        if (!overlay) return false;
+        const isHidden = overlay.classList
+            ? overlay.classList.contains('hidden')
+            : /\bhidden\b/.test(overlay.className || '');
+        if (isHidden) return false;
+        return overlay.getAttribute('data-overlay') === 'CEportableWardrobe';
     }
 
     function restoreContext() {
+        disconnectOverlayObserver();
         const variables = getVariables();
-        if (!variables || !state.snapshot) return;
-
-        variables.wardrobe_location = state.snapshot.wardrobeLocation;
+        const snapshot = state.snapshot;
         state.active = false;
+        state.entry = null;
         state.snapshot = null;
+        clearRememberedTab(variables);
+        if (window.Dynamic?.liveIds) {
+            delete window.Dynamic.liveIds.wardrobeLinks;
+            delete window.Dynamic.liveIds.wardrobeList;
+        }
+        if (!variables || !snapshot) return;
+
+        variables.wardrobe_location = snapshot.wardrobeLocation;
 
         // The wardrobe widgets persist changes through updateMoment(). Persist
         // the restored location as well, without creating a new history entry.
         if (typeof window.updateMoment === 'function') window.updateMoment();
     }
 
-    function close() {
-        if (!state.active) return;
-        const returnToCE = state.entry === 'ce';
-        restoreContext();
-        state.entry = null;
-        if (returnToCE) {
-            const variables = getVariables();
-            if (variables?.CE_LastTab === 'portableWardrobe') {
-                delete variables.CE_LastTab;
+    function hidePortableOverlayIfShown() {
+        if (typeof state.originalCloseOverlay === 'function' && typeof window.T?.buttons?.reset === 'function') {
+            try {
+                state.originalCloseOverlay();
+            } catch (err) {
+                console.warn('[Cheat Extended] Portable wardrobe closeOverlay fallback during passage transition:', err);
             }
+        }
+        if (typeof document !== 'undefined' && typeof document.getElementById === 'function') {
+            const overlay = document.getElementById('customOverlay');
+            if (overlay && overlay.getAttribute('data-overlay') === 'CEportableWardrobe') {
+                if (overlay.classList) overlay.classList.add('hidden');
+                if (overlay.parentElement?.classList) overlay.parentElement.classList.add('hidden');
+            }
+        }
+        if (window.T?.currentOverlay === 'CEportableWardrobe') {
+            delete window.T.currentOverlay;
+        }
+        const variables = getVariables();
+        if (variables && 'tempDisable' in variables) {
+            delete variables.tempDisable;
+        }
+    }
+
+    function abandonOverlay(options) {
+        if (!state.active) return;
+        restoreContext();
+        if (options?.hideOverlay) {
+            hidePortableOverlayIfShown();
+        }
+    }
+
+    function syncOverlayState() {
+        if (!state.active || !state.overlayTracked) return;
+        if (!isPortableWardrobeOverlayShown()) {
+            abandonOverlay({ hideOverlay: false });
+        }
+    }
+
+    function attachOverlayObserver() {
+        disconnectOverlayObserver();
+        const overlay = typeof document !== 'undefined' && typeof document.getElementById === 'function'
+            ? document.getElementById('customOverlay')
+            : null;
+        if (!overlay) return;
+
+        state.overlayElement = overlay;
+        state.overlayTracked = true;
+
+        if (!isPortableWardrobeOverlayShown()) {
+            abandonOverlay({ hideOverlay: false });
+            return;
+        }
+
+        if (typeof MutationObserver === 'function') {
+            state.overlayObserver = new MutationObserver(() => {
+                syncOverlayState();
+            });
+            state.overlayObserver.observe(overlay, {
+                attributes: true,
+                attributeFilter: ['data-overlay', 'class'],
+            });
+        }
+    }
+
+    function close(options) {
+        syncOverlayState();
+        if (!state.active) return;
+        const returnToCE = options?.returnToEntry !== false && state.entry === 'ce';
+        restoreContext();
+        if (returnToCE) {
             window.Wikifier.wikifyEval('<<CEoverlayReplace "CEcheatMenu">>');
             return;
         }
@@ -70,8 +171,9 @@
 
         state.originalCloseOverlay = window.closeOverlay;
         window.closeOverlay = function portableWardrobeAwareCloseOverlay() {
+            syncOverlayState();
             if (state.active) {
-                close();
+                close({ returnToEntry: false });
                 return;
             }
             return state.originalCloseOverlay.apply(this, arguments);
@@ -92,23 +194,49 @@
         }
 
         state.snapshot = { wardrobeLocation: variables.wardrobe_location };
-        state.entry = entry;
+        state.entry = entry ?? null;
         state.active = true;
         // Use the central wardrobe as the portable wardrobe store.
         variables.wardrobe_location = 'wardrobe';
-        window.Wikifier.wikifyEval('<<CEoverlayReplace "CEportableWardrobe">>');
+        try {
+            window.Wikifier.wikifyEval('<<CEoverlayReplace "CEportableWardrobe">>');
+        } catch (err) {
+            restoreContext();
+            console.warn('[Cheat Extended] Portable wardrobe failed to open overlay:', err);
+            return;
+        }
+        attachOverlayObserver();
+    }
+
+    function hasPassage(name) {
+        if (typeof name !== 'string' || !name.trim()) return false;
+        const story = window.Story || window.SugarCube?.Story;
+        if (typeof story?.has === 'function') {
+            return story.has(name);
+        }
+        return true;
+    }
+
+    function resolveSafePassage(variables) {
+        const candidate = typeof variables?.safePassage === 'string' ? variables.safePassage.trim() : '';
+        if (hasPassage(candidate)) return candidate;
+        if (hasPassage('Bedroom')) return 'Bedroom';
+        return null;
     }
 
     // Returns the SweetAlert2 result promise so the caller can inspect
     // isConfirmed / dismiss.  inCombat adds a red warning line to the body.
-    function showTeleportConfirm(inCombat) {
+    function showTeleportConfirm(inCombat, isOutsideMajorArea) {
+        const promptText = isOutsideMajorArea
+            ? '你正處於無法傳送的地點，是否傳送回安全屋後再開啟衣櫃？'
+            : '你正處於戰鬥中，是否先結束戰鬥並傳送回安全屋後再開啟衣櫃？';
         const combatWarning = inCombat
             ? '<br><span style="color:#e05252">（此操作将结束当前战斗）</span>'
             : '';
         return window.modSweetAlert2Mod.fire({
             title: '隨身衣櫃',
             icon: 'question',
-            html: '你正處於無法傳送的地點，是否傳送回安全屋後再開啟衣櫃？' + combatWarning,
+            html: promptText + combatWarning,
             showCancelButton: true,
             confirmButtonText: '傳送回安全屋',
             cancelButtonText: '留在原地開啟',
@@ -119,6 +247,11 @@
     }
 
     async function open(options) {
+        syncOverlayState();
+        if (state.prompting && typeof window.modSweetAlert2Mod?.isVisible === 'function' && !window.modSweetAlert2Mod.isVisible()) {
+            state.prompting = false;
+            state.promptToken += 1;
+        }
         if (state.active || state.prompting) return;
 
         const variables = getVariables();
@@ -127,50 +260,83 @@
             return;
         }
 
-        // Only prompt when the player is outside any major safe area AND the
-        // SweetAlert2 API is available.  Otherwise fall through to openOverlay.
-        const isRestricted = Array.isArray(setup?.majorAreas)
-            && !setup.majorAreas.includes(variables.passage);
+        // Prompt whenever the player is in combat OR outside any major safe area
+        // AND the SweetAlert2 API is available. Otherwise open in place.
+        const currentPassage = window.State?.passage || window.SugarCube?.State?.passage || variables.passage;
+        const inCombat = Boolean(variables.combat);
+        const isOutsideMajorArea = Array.isArray(window.setup?.majorAreas)
+            && !window.setup.majorAreas.includes(currentPassage);
+        const isRestricted = inCombat || isOutsideMajorArea;
 
         if (isRestricted && window.modSweetAlert2Mod) {
             state.prompting = true;
+            const token = ++state.promptToken;
             let result;
             try {
-                result = await showTeleportConfirm(!!variables.combat);
+                result = await showTeleportConfirm(inCombat, isOutsideMajorArea);
             } finally {
-                state.prompting = false;
+                if (state.promptToken === token) {
+                    state.prompting = false;
+                }
             }
+            if (state.promptToken !== token) return;
 
             if (result.isConfirmed) {
-                // Teleport path ------------------------------------------------
+                clearRememberedTab(variables);
+                const target = resolveSafePassage(variables);
+                const engine = window.Engine || window.SugarCube?.Engine;
+                if (!target || typeof engine?.play !== 'function') {
+                    console.warn('[Cheat Extended] Portable wardrobe unavailable safe passage; opening in place.');
+                    openOverlay(options?.entry);
+                    return;
+                }
                 // End combat before leaving so no stale battle state persists.
                 if (variables.combat) {
                     window.Wikifier.wikifyEval('<<endcombat>>');
                 }
-                const target = variables.safePassage || 'Bedroom';
                 // Open the overlay once the destination passage has rendered.
-                $(document).one(':passageend', function () {
+                const $doc = typeof $ === 'function' && typeof document !== 'undefined' ? $(document) : null;
+                if ($doc) {
+                    $doc.off(':passageend.CEPortableWardrobeTeleport')
+                        .one(':passageend.CEPortableWardrobeTeleport', function () {
+                            openOverlay(options?.entry);
+                        });
+                }
+                try {
+                    engine.play(target);
+                } catch (err) {
+                    if ($doc) $doc.off(':passageend.CEPortableWardrobeTeleport');
+                    console.warn('[Cheat Extended] Portable wardrobe failed to navigate to safe passage:', err);
                     openOverlay(options?.entry);
-                });
-                Engine.play(target);
+                }
                 return;
             }
 
             // 'cancel' dismiss means the player clicked "留在原地開啟" → fall
             // through to openOverlay below.
             // Any other dismiss reason (ESC / backdrop / ×) → abort entirely.
-            if (result.dismiss !== 'cancel') return;
+            if (result.dismiss !== 'cancel') {
+                clearRememberedTab(variables);
+                return;
+            }
         }
 
         openOverlay(options?.entry);
     }
 
     // A retained original wardrobe link may refresh the current passage. Do
-    // not let that navigation leave the runtime state in portable mode.
-    $(document).on(':passagestart', function () {
-        if (!state.active) return;
-        restoreContext();
-    });
+    // not let that navigation leave the runtime state or overlay orphaned.
+    if (typeof $ === 'function' && typeof document !== 'undefined') {
+        $(document).on(':passagestart.CEPortableWardrobe', function () {
+            if (state.prompting) {
+                state.prompting = false;
+                state.promptToken += 1;
+            }
+            if (!state.active) return;
+            const shouldHide = isPortableWardrobeOverlayShown();
+            abandonOverlay({ hideOverlay: shouldHide });
+        });
+    }
 
     const hostSetup = window.setup;
     if (!hostSetup || (typeof hostSetup !== 'object' && typeof hostSetup !== 'function')
@@ -180,6 +346,7 @@
         open,
         close,
         get active() {
+            syncOverlayState();
             return state.active;
         },
     });

@@ -151,7 +151,9 @@ Macro.add('CE_CheatExtendedVersion', {
                 btn.dataset.tabId = tab.id;
                 btn.onclick = () => {
                     tab.onClick?.();          // 執行 tab 功能
-                    V.CE_LastTab = tab.id;    // 記錄最後點擊 tab
+                    if (tab.rememberTab !== false) {
+                        V.CE_LastTab = tab.id;    // 記錄最後點擊 tab
+                    }
                 };
                 this._btnMap[tab.id] = btn;
                 container.appendChild(btn);
@@ -190,8 +192,18 @@ Macro.add('CE_CheatExtendedVersion', {
          */
         restore() {
             let tabId = V.CE_LastTab;
-            if (!tabId || !this._btnMap[tabId]) {
-                const firstTab = this.tabs.find(t => (!t.condition || t.condition()) && !V.CE_TabHidden?.[t.id]);
+            const savedTab = tabId ? this.tabs.find(t => t.id === tabId) : null;
+            if (!tabId || !this._btnMap[tabId] || savedTab?.rememberTab === false) {
+                if (savedTab?.rememberTab === false && V.CE_LastTab === tabId) {
+                    delete V.CE_LastTab;
+                }
+                const firstTab = this.tabs.find(
+                    t => t.id !== 'tabSort'
+                        && t.rememberTab !== false
+                        && Boolean(this._btnMap[t.id])
+                        && (!t.condition || t.condition())
+                        && !V.CE_TabHidden?.[t.id]
+                );
                 if (!firstTab) return;
                 tabId = firstTab.id;
             }
@@ -382,7 +394,7 @@ Macro.add('CE_CheatExtendedVersion', {
         { id: 'timeTravel', title: '時空穿越', onClick: () => CE_renderSettings('<<CE_TimeTravelPlus>>') },
         { id: 'debugMode', title: 'DEBUG MODE', onClick: () => CE_renderSettings('<<swich_DEBUG_MODE>>') },
         { id: 'study', title: '用功學習', onClick: () => CE_renderSettings('<<study_hard_mod>>') },
-        { id: 'portableWardrobe', title: '隨身換裝', onClick: () => window.setup.CEPortableWardrobe?.open({ entry: 'ce' }) },
+        { id: 'portableWardrobe', title: '隨身換裝', rememberTab: false, onClick: () => window.setup.CEPortableWardrobe?.open({ entry: 'ce' }) },
         { id: 'combatRestraint', title: '戰鬥束縛', onClick: () => CE_renderSettings('<<CE_combatRestraintPanel>>') },
         { id: 'wardrobe', title: '大容量衣櫃', onClick: () => CE_renderSettings('<<bigest_wardrobe_mod>>') },
         { id: 'pcRepair', title: 'Pc縫衣中', onClick: () => CE_renderSettings('<<CE_autoRepairClothesUI>>') },
