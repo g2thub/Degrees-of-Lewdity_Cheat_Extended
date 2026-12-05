@@ -1,6 +1,9 @@
-			<<set _pain = (_violence * _painMod * (1 - ($masochism / 1200)) * (1 - ($sciencetrait / 10)))>>
+			<<set _ce_pain to (_violence * _painMod * (1 - ($masochism / 1200)) * (1 - ($sciencetrait / 10)))>>
+			<<set _ce_pain to Number.isFinite(_ce_pain) ? _ce_pain : 0>>
 			<<if $CE_violenceEnabled is true>>
-				<<set $pain += _pain * $CE_violenceMultiplier>>
+				<<set _ce_violence_num to Number($CE_violenceMultiplier)>>
+				<<set _ce_violence_mult to ($CE_violenceMultiplier isnot "" and $CE_violenceMultiplier isnot null and typeof $CE_violenceMultiplier isnot "boolean" and Number.isFinite(_ce_violence_num) and _ce_violence_num gte 0) ? _ce_violence_num : 1>>
+				<<set $pain += _ce_pain * _ce_violence_mult>>
 			<<else>>
-			    <<set $pain += _pain>>	
+				<<set $pain += _ce_pain>>
 			<</if>>
