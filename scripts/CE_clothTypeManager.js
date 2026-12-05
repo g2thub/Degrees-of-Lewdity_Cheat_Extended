@@ -67,9 +67,16 @@ function collectClothDiffEntry(part, before, after) {
     return { part, added, removed };
 }
 
+function getSafeShopDetails() {
+    if (typeof setup !== "object" || setup === null) return {};
+    const details = setup.shopDetails;
+    if (!details || typeof details !== "object" || Array.isArray(details)) return {};
+    return details;
+}
+
 // 獲取原版特質
 // setup.clothTypeList = Object.keys(setup.shopDetails);
-defineSetupGetter("clothTypeList", () => Object.keys(setup.shopDetails || {}));
+defineSetupGetter("clothTypeList", () => Object.keys(getSafeShopDetails()));
 
 // 獲取对应中文名称
 /*
@@ -81,7 +88,7 @@ setup.clothTypeNameMap = Object.fromEntries(
 );
 */
 defineSetupGetter("clothTypeNameMap", () => {
-    const details = setup.shopDetails || {};
+    const details = getSafeShopDetails();
     const result = {};
     for (const key of Object.keys(details)) {
         result[key] = details[key]?.name ?? key;
@@ -410,14 +417,16 @@ Macro.add('clothTypeManager', {
     }
 });
 
-CE_TabManager.register({
-    id: 'clothTypeManager',
-    title: '服裝類型管理',
-    onClick: () => Wikifier.wikifyEval('<<replace #CE_settingsDiv>><<clothTypeManager>><</replace>>')
-});
+if (typeof CE_TabManager !== "undefined" && typeof CE_TabManager.register === "function") {
+    CE_TabManager.register({
+        id: 'clothTypeManager',
+        title: '服裝類型管理',
+        onClick: () => Wikifier.wikifyEval('<<replace #CE_settingsDiv>><<clothTypeManager>><</replace>>')
+    });
+}
 
 setup.autoApplyClothTypePreset = function () {
-    if (!V.clothTypeAutoApply) return;
+    if (typeof V !== "object" || V === null || !V.clothTypeAutoApply) return;
     const lastPreset = V.clothTypeLastPreset;
     if (!isSafeClothPresetName(lastPreset)) return;
     if (!V.clothTypePresets || !Object.prototype.hasOwnProperty.call(V.clothTypePresets, lastPreset)) return;
@@ -444,62 +453,71 @@ setup.autoApplyClothTypePreset = function () {
     );
 };
 
-$(document).on(':passagedisplay', () => {
-    setup.autoApplyClothTypePreset();
-});
+if (typeof $ === "function") {
+    $(document).on(':passagedisplay', () => {
+        setup.autoApplyClothTypePreset();
+    });
+}
 
 
 
 // 自动补全 setup.shopDetails 的函数
 
-$(document).one(':passagedisplay', () => {
-    console.log("[clothesTraitFix] === autoCompleteShopDetails 开始 ===");
-
-    if (!setup.clothes || typeof setup.clothes !== "object") {
-        console.warn("[clothesTraitFix] setup.clothes 未定义或不是对象，跳过补全特质");
-        return;
-    }
-
-    if (!setup.shopDetails || typeof setup.shopDetails !== "object") {
-        console.warn("[clothesTraitFix] setup.shopDetails 未定义或不是对象，跳过补全特质");
-        return;
-    }
-
-    if (setup.autoCompleteShopDetailsFixed === true) {
-        console.log("[clothesTraitFix] 特质已补全过，跳过本次执行");
-        return; 
-    }
-
-    console.log("[clothesTraitFix] 开始收集所有服装特质...");
-
-    const traitsInAllClothes = [
-        ...new Set(
-            Object.keys(setup.clothes)
-                .filter(cat => Array.isArray(setup.clothes[cat]))
-                .flatMap(cat => setup.clothes[cat])
-                .filter(item => item)
-                .flatMap(item => Array.isArray(item.type) ? item.type : [])
-        )
-    ];
-
-    console.log(`[clothesTraitFix] 共收集到 ${traitsInAllClothes.length} 个特质`);
-
-    let addedCount = 0;
-    traitsInAllClothes.forEach(trait => {
-        if (!setup.shopDetails[trait]) {
-            setup.shopDetails[trait] = {
-                name: trait,
-                desc: "未定义描述",
-                details: "无"
-            };
-            console.log(`[clothesTraitFix] 已补全特质: ${trait}`);
-            addedCount++;
+if (typeof $ === "function") {
+    const runAutoCompleteShopDetails = () => {
+        if (setup.autoCompleteShopDetailsFixed === true) {
+            return;
         }
-    });
 
-    console.log(`[clothesTraitFix] 本次补全特质数量: ${addedCount}`);
-    console.log("[clothesTraitFix] === autoCompleteShopDetails 完成 ===");
+        console.log("[clothesTraitFix] === autoCompleteShopDetails 开始 ===");
 
-    setup.autoCompleteShopDetailsFixed = true;
-});
+        if (!setup.clothes || typeof setup.clothes !== "object" || Array.isArray(setup.clothes)) {
+            console.warn("[clothesTraitFix] setup.clothes 未定义或不是对象，跳过补全特质");
+            return;
+        }
+
+        if (!setup.shopDetails || typeof setup.shopDetails !== "object" || Array.isArray(setup.shopDetails)) {
+            console.warn("[clothesTraitFix] setup.shopDetails 未定义或不是对象，跳过补全特质");
+            return;
+        }
+
+        console.log("[clothesTraitFix] 开始收集所有服装特质...");
+
+        const traitsInAllClothes = [
+            ...new Set(
+                Object.keys(setup.clothes)
+                    .filter(cat => Array.isArray(setup.clothes[cat]))
+                    .flatMap(cat => setup.clothes[cat])
+                    .filter(item => item)
+                    .flatMap(item => Array.isArray(item.type) ? item.type : [])
+                    .filter(isSafeClothPresetName)
+            )
+        ];
+
+        console.log(`[clothesTraitFix] 共收集到 ${traitsInAllClothes.length} 个特质`);
+
+        let addedCount = 0;
+        traitsInAllClothes.forEach(trait => {
+            if (!Object.prototype.hasOwnProperty.call(setup.shopDetails, trait)) {
+                setup.shopDetails[trait] = {
+                    name: trait,
+                    desc: "未定义描述",
+                    details: "无"
+                };
+                console.log(`[clothesTraitFix] 已补全特质: ${trait}`);
+                addedCount++;
+            }
+        });
+
+        console.log(`[clothesTraitFix] 本次补全特质数量: ${addedCount}`);
+        console.log("[clothesTraitFix] === autoCompleteShopDetails 完成 ===");
+
+        setup.autoCompleteShopDetailsFixed = true;
+        if (typeof $(document).off === "function") {
+            $(document).off(':passagedisplay.ceAutoCompleteShopDetails');
+        }
+    };
+
+    $(document).on(':passagedisplay.ceAutoCompleteShopDetails', runAutoCompleteShopDetails);
+}
 })();
