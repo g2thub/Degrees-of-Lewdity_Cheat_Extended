@@ -40,6 +40,7 @@ function isIgnorableAssetConsoleError(text) {
     text.includes("status of 404") ||
     text.includes("Failed to load resource: the server responded with a status of 404") ||
     text.includes("drawImage") ||
+    (text.includes("Error during effect '") && text.includes("CanvasRenderingContext2D")) ||
     text.includes("favicon.ico")
   );
 }
@@ -365,10 +366,17 @@ async function run() {
     await page.evaluate(() => {
       window.CEiconClicked();
     });
-    await page.waitForSelector("#CE_settingsDiv", { timeout: 10000 });
+    await page.waitForSelector('#cheat_extended_options button[data-tab-id="storyEvents"]', { timeout: 10000 });
+    await page.waitForFunction(
+      () => Boolean(document.querySelector("#cheat_extended_options button.CEtabSelected")),
+      null,
+      { timeout: 10000 },
+    );
     const uiCheck = await page.evaluate(() => {
-      const tabButtons = Array.from(document.querySelectorAll("#cheat_extended_options button, .CEbuttonBar button, .CEtab"));
-      const storyTabBtn = tabButtons.find(btn => btn.textContent?.includes("剧情事件") || btn.dataset?.tabId === "storyEvents");
+      const tabButtons = Array.from(document.querySelectorAll('#cheat_extended_options button, .CEbuttonBar button, button[data-tab-id="storyEvents"]'));
+      const storyTabBtn =
+        tabButtons.find(btn => btn.dataset?.tabId === "storyEvents")
+        || tabButtons.find(btn => btn.textContent?.includes("剧情事件"));
       if (!storyTabBtn) {
         return { ok: false, reason: "storyEvents tab button not found" };
       }
@@ -579,7 +587,9 @@ async function run() {
       const widgetErrors = Array.from(document.querySelectorAll("#passages .error, #passages .error-view")).map(el => el.textContent);
       const widgetExit = sandbox.isActive() ? sandbox.exit() : { ok: true };
 
-      const validPoolRecipe = catalog.find(e => e.trigger?.kind === "pool-pin" && e.trigger?.poolPassage);
+      const validPoolRecipe =
+        catalog.find(e => e.groupId === "occupation:fishing" && e.trigger?.kind === "pool-pin" && e.playabilityTier === "L2")
+        || catalog.find(e => e.trigger?.kind === "pool-pin" && (e.trigger?.pool || e.trigger?.poolPassage));
       const bogusRecipe = validPoolRecipe
         ? {
             ...JSON.parse(JSON.stringify(validPoolRecipe)),

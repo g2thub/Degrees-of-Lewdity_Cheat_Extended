@@ -305,7 +305,6 @@ CURATED_ENTRY_SPECS: list[dict[str, Any]] = [
     {"passage": "Domus Pumpkins", "zh": "居民区派发雕刻南瓜", "form": "time-weather-festival", "group": ("festival:halloween", "Halloween", "万圣节与南瓜大赛"), "loc": "domus", "setup": {"variables": {"halloween": 1}}, "tags": ["halloween", "pumpkin", "0.5.13"]},
     {"passage": "Robin Trick Hall", "zh": "万圣节陪 Robin 讨糖", "form": "time-weather-festival", "group": ("festival:halloween", "Halloween", "万圣节与南瓜大赛"), "loc": "town", "npcs": ["Robin"], "tags": ["halloween", "robin"]},
     {"passage": "Whitney Trick 1", "zh": "万圣节 Whitney 恶作剧讨糖", "form": "time-weather-festival", "group": ("festival:halloween", "Halloween", "万圣节与南瓜大赛"), "loc": "town", "npcs": ["Whitney"], "tags": ["halloween", "whitney"]},
-    {"passage": "Kylar Halloween Start", "zh": "万圣节 Kylar 树林幽会", "form": "time-weather-festival", "group": ("festival:halloween", "Halloween", "万圣节与南瓜大赛"), "loc": "forest", "npcs": ["Kylar"], "tags": ["halloween", "kylar"]},
     {"passage": "Wolf Halloween", "zh": "万圣节湖畔救治伤狼", "form": "time-weather-festival", "group": ("festival:halloween", "Halloween", "万圣节与南瓜大赛"), "loc": "lake", "npcs": ["Black Wolf"], "tags": ["halloween", "black-wolf"]},
     {"passage": "Eden Halloween", "zh": "万圣节 Eden 木屋刻南瓜", "form": "time-weather-festival", "group": ("festival:halloween", "Halloween", "万圣节与南瓜大赛"), "loc": "cabin", "npcs": ["Eden"], "tags": ["halloween", "eden"]},
     {"passage": "Eden Christmas Meal", "zh": "圣诞节 Eden 木屋大餐", "form": "time-weather-festival", "group": ("festival:christmas", "Christmas", "圣诞节限定"), "loc": "cabin", "npcs": ["Eden"], "tags": ["christmas", "eden"]},
@@ -409,6 +408,7 @@ WIDGET_ENTRY_SPECS: list[dict[str, Any]] = [
     {"widget": "passouttemperature", "title": "Temperature Extremes Passout", "zh": "极寒/酷暑昏迷池容器", "group": ("state:temperature-passout", "Temperature Passout", "体温昏迷"), "form": "physiology-supernatural", "setup": {"location": "town", "temporary": {"passout": "cold"}}, "tags": ["passout", "temperature"]},
     {"widget": "man-stalk", "title": "Street Stalker Chase Engine", "zh": "尾随与追逐遭遇容器", "group": ("encounter:creatures", "Creatures & Stalking", "尾随与野生遭遇"), "form": "random-encounter", "setup": {"location": "town"}, "tags": ["stalk"]},
     {"widget": "nightmareCheck", "title": "Nightmare Sleep Redirection", "zh": "睡前噩梦随机劫持触发器", "group": ("state:nightmares", "Nightmares", "主题噩梦"), "form": "physiology-supernatural", "setup": {"location": "bedroom", "variables": {"nightmares": 1}}, "tags": ["nightmare"]},
+    {"widget": "halloweenkylar", "title": "Kylar Halloween Start", "zh": "万圣节 Kylar 树林幽会", "group": ("festival:halloween", "Halloween", "万圣节与南瓜大赛"), "form": "time-weather-festival", "setup": {"location": "forest", "npcs": ["Kylar"]}, "tags": ["halloween", "kylar"]},
 ]
 
 POOL_TITLE_OVERRIDES: dict[str, tuple[str, str, list[str]]] = {
@@ -784,6 +784,8 @@ def _extract_curated_entries(
         if title in seen_passages or title in owned_passages or title not in by_title:
             continue
         p = by_title[title]
+        if "widget" in p["tags"]:
+            raise ValueError(f"curated passage entry {title!r} is tagged [widget]; move it to WIDGET_ENTRY_SPECS")
         group_id, group_title, group_zh = spec["group"]
         form = spec["form"]
         risk = spec.get("risk") or _infer_risk(title, p["body"], form, "R1")

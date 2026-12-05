@@ -364,12 +364,19 @@
 
         function wrapFunctionProp(holder, prop, wrapperFactory) {
             if (!holder || typeof holder[prop] !== "function") return;
+            if (Object.isFrozen(holder)) return;
+            const desc = Object.getOwnPropertyDescriptor(holder, prop);
+            if (desc && (desc.writable === false || (desc.get && !desc.set))) return;
             const current = holder[prop];
             if (current._ceSandboxWrapped) return;
             const wrapped = wrapperFactory(current);
             wrapped._ceSandboxWrapped = true;
             wrapped._ceSandboxOriginal = current;
-            holder[prop] = wrapped;
+            try {
+                holder[prop] = wrapped;
+            } catch {
+                // Ignore read-only or sealed host objects (e.g., SugarCube idb namespace).
+            }
         }
 
         function wrapMacro(macroApi, name, wrapperFactory) {

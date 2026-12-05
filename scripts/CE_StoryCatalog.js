@@ -1,6 +1,6 @@
 /**
  * Generated Schema v2 Launch Recipe catalog by tools/build_story_catalog.py.
- * Source SHA-256: d25cfb73c160f623a2d8e937a995e5adebd03270f7aa5133982475604b182c1e
+ * Source SHA-256: a13538b7f514358b8305480532116b0733c07b6eab95bc06d76ef6744b32476a
  * Do not edit event definitions in this file.
  */
 (function (root, factory) {
@@ -65001,39 +65001,6 @@
             },
             {
                 "schemaVersion": 2,
-                "eventId": "dol-0.5.13.8:passage:kylar-halloween-start",
-                "title": "Kylar Halloween Start",
-                "titleZhCN": "万圣节 Kylar 树林幽会",
-                "interactionForm": "time-weather-festival",
-                "groupId": "festival:halloween",
-                "groupTitle": "Halloween",
-                "groupTitleZhCN": "万圣节与南瓜大赛",
-                "tags": [
-                    "halloween",
-                    "kylar"
-                ],
-                "playabilityTier": "L1",
-                "defaultMode": "live",
-                "riskLevel": "R1",
-                "gameVersion": "0.5.13.8",
-                "trigger": {
-                    "kind": "passage",
-                    "passage": "Kylar Halloween Start"
-                },
-                "setup": {
-                    "location": "forest",
-                    "npcs": [
-                        "Kylar"
-                    ]
-                },
-                "allowCommit": true,
-                "storyStart": "Kylar Halloween Start",
-                "sourceFile": "overworld-town/special-kylar/halloween.twee",
-                "adapterKey": "CEStoryDirectEntry",
-                "requirements": []
-            },
-            {
-                "schemaVersion": 2,
                 "eventId": "dol-0.5.13.8:passage:library-pumpkin",
                 "title": "Library Pumpkin",
                 "titleZhCN": "学校图书馆研读南瓜雕刻",
@@ -65949,6 +65916,37 @@
                 "allowCommit": true,
                 "storyStart": "Wolf Halloween",
                 "sourceFile": "overworld-forest/loc-wolfpack/halloween.twee",
+                "adapterKey": "CEStoryDirectEntry",
+                "requirements": []
+            },
+            {
+                "schemaVersion": 2,
+                "eventId": "dol-0.5.13.8:widget:halloweenkylar",
+                "title": "Kylar Halloween Start",
+                "titleZhCN": "万圣节 Kylar 树林幽会",
+                "interactionForm": "time-weather-festival",
+                "groupId": "festival:halloween",
+                "groupTitle": "Halloween",
+                "groupTitleZhCN": "万圣节与南瓜大赛",
+                "tags": [
+                    "halloween",
+                    "kylar"
+                ],
+                "playabilityTier": "L1",
+                "defaultMode": "sandbox",
+                "riskLevel": "R1",
+                "gameVersion": "0.5.13.8",
+                "trigger": {
+                    "kind": "widget",
+                    "widget": "halloweenkylar"
+                },
+                "setup": {
+                    "location": "forest",
+                    "npcs": [
+                        "Kylar"
+                    ]
+                },
+                "allowCommit": true,
                 "adapterKey": "CEStoryDirectEntry",
                 "requirements": []
             },

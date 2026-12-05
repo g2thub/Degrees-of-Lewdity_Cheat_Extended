@@ -1028,6 +1028,9 @@ test('Slice 8 (real-browser SugarCube 2.36+ guard): CEStorySandbox avoids deprec
     },
   };
   host.SugarCube.Save = host.Save;
+  host.idb = Object.defineProperties(Object.create(null), {
+    saveState: { value: () => {} },
+  });
 
   const warnings = [];
   host.onSaveWarning = payload => warnings.push(payload);

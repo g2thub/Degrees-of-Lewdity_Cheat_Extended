@@ -242,10 +242,14 @@ test('Slice 3: composed story-events.json and CE_StoryCatalog.js meet full 0.5.1
   for (const reqWidget of [
     'angelTransform', 'fallenTransform', 'demonTransform', 'wolfTransform',
     'catTransform', 'cowTransform', 'harpyTransform', 'foxTransform',
-    'setSlimeSleepEvents', 'classRoomEarSlime',
+    'setSlimeSleepEvents', 'classRoomEarSlime', 'halloweenkylar',
   ]) {
     assert.equal(widgets.has(reqWidget), true, `missing required widget entry: ${reqWidget}`);
   }
+  assert.equal(events.some(e => e.eventId === 'dol-0.5.13.8:passage:kylar-halloween-start'), false);
+  const kylarHalloween = events.find(e => e.eventId === 'dol-0.5.13.8:widget:halloweenkylar');
+  assert.ok(kylarHalloween, 'missing dol-0.5.13.8:widget:halloweenkylar');
+  assert.deepEqual(kylarHalloween.trigger, { kind: 'widget', widget: 'halloweenkylar' });
 
   const endings = events.filter(e => String(e.trigger?.passage || '').startsWith('Hopeless Cycle Ending'));
   assert.equal(endings.length, 27, `expected exactly 27 Hopeless Cycle Endings, got ${endings.length}`);
