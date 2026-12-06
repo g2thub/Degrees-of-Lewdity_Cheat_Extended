@@ -170,6 +170,41 @@ test('validateRecipe and validateCatalog enforce Schema v2 fields, all 4 trigger
   assert.ok(dupResult.errors.some(err => err.includes(passageRecipe.eventId)));
 });
 
+test('Slice 1 (#52): validateSetup accepts top-level outside/inwater and rejects unknown top-level setup keys unless allowed', () => {
+  const schema = require('../scripts/CE_StoryRecipeSchema.js');
+
+  const base = {
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:setup-keys',
+    title: 'Setup Keys Test',
+    interactionForm: 'storyline',
+    groupId: 'story:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    trigger: { kind: 'passage', passage: 'Town' },
+    setup: { location: 'town', outside: 1, inwater: 0 },
+    allowCommit: false,
+  };
+
+  assert.equal(schema.validateRecipe(base).valid, true);
+  assert.equal(schema.validateRecipe({ ...base, setup: { outside: true, inwater: false } }).valid, true);
+
+  const badUnknown = schema.validateRecipe({ ...base, setup: { location: 'town', unknownTypoKey: 1 } });
+  assert.equal(badUnknown.valid, false);
+  assert.ok(badUnknown.errors.some(err => err.includes('unknownTypoKey')));
+
+  const badCustomWithoutAllow = schema.validateRecipe({ ...base, setup: { customPreset: 'x' } });
+  assert.equal(badCustomWithoutAllow.valid, false);
+
+  const okWithAllowed = schema.validateRecipe(
+    { ...base, setup: { customPreset: 'x' } },
+    { allowedSetupKeys: ['customPreset'] },
+  );
+  assert.equal(okWithAllowed.valid, true);
+});
+
 test('normalizeRecipe lifts v1 fixtures into Schema v2 and shipped story-events.json preserves valid Schema v2 + 9 legacy L2 adapters', () => {
   const schema = require('../scripts/CE_StoryRecipeSchema.js');
   const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'story-events.json'), 'utf8'));

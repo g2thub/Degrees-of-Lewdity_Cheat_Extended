@@ -8,20 +8,33 @@
 
     function register(target, pluginApi) {
         let facade = null;
+        let setupMounted = false;
+        let tabInstalled = false;
         const mount = () => {
-            if (!target.setup || !Object.isExtensible(target.setup)) return false;
-            facade ||= pluginApi.createBrowserFacade(target);
-            target.setup.CEStoryEvents = facade;
-            pluginApi.installTab(target, facade);
-            return true;
+            if (!target.setup || (typeof target.setup !== "object" && typeof target.setup !== "function")) return false;
+            if (!Object.isExtensible(target.setup)) return false;
+            if (!setupMounted || target.setup.CEStoryEvents !== facade) {
+                facade ||= pluginApi.createBrowserFacade(target);
+                target.setup.CEStoryEvents = facade;
+                setupMounted = true;
+            }
+            if (!tabInstalled) {
+                tabInstalled = pluginApi.installTab(target, facade) === true;
+            }
+            return setupMounted && tabInstalled;
         };
-        if (mount() || !target.document || typeof target.jQuery !== "function") return;
+        if (mount() || !target.document || typeof target.jQuery !== "function") return setupMounted && tabInstalled;
         const namespace = ".CEStoryEventsRegister";
         const retry = () => {
             if (!mount()) return;
-            target.jQuery(target.document).off(":storyready" + namespace, retry);
+            const jq = target.jQuery(target.document);
+            jq.off(":storyready" + namespace, retry);
+            jq.off(":passagedisplay" + namespace, retry);
         };
-        target.jQuery(target.document).off(":storyready" + namespace).on(":storyready" + namespace, retry);
+        const jq = target.jQuery(target.document);
+        jq.off(":storyready" + namespace).on(":storyready" + namespace, retry);
+        jq.off(":passagedisplay" + namespace).on(":passagedisplay" + namespace, retry);
+        return false;
     }
 })(typeof window !== "undefined" ? window : globalThis, function () {
     "use strict";
@@ -106,13 +119,17 @@
             || null;
     }
 
-    function catalogApi() {
+    function catalogApi(targetRoot) {
+        const win = targetRoot || (typeof window !== "undefined" ? window : null);
+        if (win?.setup?.CEStoryCatalog) return win.setup.CEStoryCatalog;
         if (typeof require === "function") return require("./CE_StoryCatalog.js");
-        if (typeof window !== "undefined" && window.setup?.CEStoryCatalog) return window.setup.CEStoryCatalog;
-        throw new Error("CEStoryCatalog is unavailable");
+        return null;
     }
 
-    const EVENT_DEFINITIONS = catalogApi().EVENTS;
+    function defaultEventDefinitions(targetRoot) {
+        const events = catalogApi(targetRoot)?.EVENTS;
+        return Array.isArray(events) ? events : [];
+    }
 
     const DIAGNOSTIC_LABELS = Object.freeze({
         "transactional-time-adapter-required": "当前时间不满足入口要求，需要可回滚的原生时间调整。",
@@ -292,7 +309,7 @@
             && window.setup.CEStoryCatalog.EVENTS.length > 0) {
             return window.setup.CEStoryCatalog.EVENTS;
         }
-        return EVENT_DEFINITIONS;
+        return defaultEventDefinitions();
     }
 
     function resolveChastityOverride(dependencies) {
@@ -639,7 +656,7 @@
         return aliasMap;
     }
 
-    function migrateUiState(value = {}, definitions = EVENT_DEFINITIONS) {
+    function migrateUiState(value = {}, definitions = defaultEventDefinitions()) {
         const src = isPlainObject(value) ? value : {};
         const normalized = normalizeUiState(src);
         const aliasMap = buildLegacyAliasMap(definitions);
@@ -1425,7 +1442,7 @@
             if (Array.isArray(root?.setup?.CEStoryCatalog?.EVENTS) && root.setup.CEStoryCatalog.EVENTS.length > 0) {
                 return root.setup.CEStoryCatalog.EVENTS;
             }
-            return EVENT_DEFINITIONS;
+            return defaultEventDefinitions(root);
         };
         const loadUiState = () => migrateUiState(stateContainer()?.CE_storyEventsUI, catalogEvents());
         const saveUiState = value => {
@@ -1508,7 +1525,9 @@
     return {
         TAB_ID,
         RECENT_LIMIT,
-        EVENT_DEFINITIONS,
+        get EVENT_DEFINITIONS() {
+            return defaultEventDefinitions();
+        },
         DIAGNOSTIC_LABELS,
         MODE_LABELS,
         VERIFICATION_MODE_LABELS,
