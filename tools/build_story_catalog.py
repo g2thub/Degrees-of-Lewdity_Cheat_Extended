@@ -29,9 +29,24 @@ PREFIX = '''/**
     if (typeof window !== "undefined") api.register(root);
 
     function register(target, catalogApi) {{
-        if (!target.setup || !Object.isExtensible(target.setup)) return false;
-        target.setup.CEStoryCatalog = catalogApi;
-        return true;
+        let installed = false;
+        const mount = () => {{
+            if (installed && target.setup?.CEStoryCatalog === catalogApi) return true;
+            const setup = target.setup;
+            if (!setup || (typeof setup !== "object" && typeof setup !== "function")) return false;
+            if (!Object.isExtensible(setup)) return false;
+            setup.CEStoryCatalog = catalogApi;
+            installed = true;
+            return true;
+        }};
+        if (mount() || !target.document || typeof target.jQuery !== "function") return installed;
+        const namespace = ".CEStoryCatalogRegister";
+        const retry = () => {{
+            if (!mount()) return;
+            target.jQuery(target.document).off(":storyready" + namespace, retry);
+        }};
+        target.jQuery(target.document).off(":storyready" + namespace).on(":storyready" + namespace, retry);
+        return false;
     }}
 }})(typeof window !== "undefined" ? window : globalThis, function () {{
     "use strict";
@@ -113,9 +128,24 @@ PREFIX_V2 = '''/**
     if (typeof window !== "undefined") api.register(root);
 
     function register(target, catalogApi) {{
-        if (!target.setup || !Object.isExtensible(target.setup)) return false;
-        target.setup.CEStoryCatalog = catalogApi;
-        return true;
+        let installed = false;
+        const mount = () => {{
+            if (installed && target.setup?.CEStoryCatalog === catalogApi) return true;
+            const setup = target.setup;
+            if (!setup || (typeof setup !== "object" && typeof setup !== "function")) return false;
+            if (!Object.isExtensible(setup)) return false;
+            setup.CEStoryCatalog = catalogApi;
+            installed = true;
+            return true;
+        }};
+        if (mount() || !target.document || typeof target.jQuery !== "function") return installed;
+        const namespace = ".CEStoryCatalogRegister";
+        const retry = () => {{
+            if (!mount()) return;
+            target.jQuery(target.document).off(":storyready" + namespace, retry);
+        }};
+        target.jQuery(target.document).off(":storyready" + namespace).on(":storyready" + namespace, retry);
+        return false;
     }}
 }})(typeof window !== "undefined" ? window : globalThis, function () {{
     "use strict";

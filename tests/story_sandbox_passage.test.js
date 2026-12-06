@@ -1011,6 +1011,80 @@ test('Slice 5: live launch enforces R2/R3 confirmation, rolls back setup on fail
   assert.equal(rtHost.V.money, 500);
 });
 
+test('Slice 1 (#52): runner previews and applies top-level setup.outside & setup.inwater in sandbox and live runs, and rejects unregistered unknown setup keys', () => {
+  const schema = require('../scripts/CE_StoryRecipeSchema.js');
+  const policy = require('../scripts/CE_StoryVersionPolicy.js');
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+
+  const confirmPrompts = [];
+  const host = createMockHost({
+    passages: ['Bedroom', 'Lake Shore'],
+    confirm: msg => {
+      confirmPrompts.push(msg);
+      return true;
+    },
+  });
+  host.V.outside = 0;
+  host.V.inwater = 0;
+  host.setup = { CEStoryRecipeSchema: schema, CEStoryVersionPolicy: policy };
+  const sandbox = sandboxMod.createSandbox(host);
+  const runner = runnerMod.createRunner(host, { sandbox });
+
+  const recipe = {
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:top-level-outside-inwater',
+    title: 'Top Level Flags',
+    titleZhCN: '顶层室外涉水标志',
+    interactionForm: 'random-encounter',
+    groupId: 'loc:lake',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R2',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'passage', passage: 'Lake Shore' },
+    setup: { location: 'lake', outside: 1, inwater: 1 },
+    allowCommit: true,
+  };
+
+  const inspected = runner.inspect(recipe);
+  assert.equal(inspected.ok, true);
+  assert.deepEqual(
+    inspected.writes.filter(w => w.path === 'V.outside' || w.path === 'V.inwater').map(w => [w.path, w.value]),
+    [['V.outside', 1], ['V.inwater', 1]],
+  );
+
+  // Sandbox run applies outside/inwater and restores them on exit
+  const sbxRes = runner.launch(recipe, { mode: 'sandbox' });
+  assert.equal(sbxRes.ok, true);
+  assert.equal(host.V.outside, 1);
+  assert.equal(host.V.inwater, 1);
+  assert.equal(sandbox.exit().ok, true);
+  assert.equal(host.V.outside, 0);
+  assert.equal(host.V.inwater, 0);
+
+  // Live run previews V.outside/V.inwater in R2 confirm prompt and writes them
+  const liveRes = runner.launch({
+    ...recipe,
+    setup: { location: 'lake', outside: true, inwater: true },
+  }, { mode: 'live' });
+  assert.equal(liveRes.ok, true);
+  assert.match(confirmPrompts[0], /V\.outside/);
+  assert.match(confirmPrompts[0], /V\.inwater/);
+  assert.equal(host.V.outside, 1);
+  assert.equal(host.V.inwater, 1);
+
+  // Unregistered unknown top-level setup key is rejected by inspect and launch
+  const badInspect = runner.inspect({
+    ...recipe,
+    setup: { location: 'lake', bogusTypoKey: 123 },
+  });
+  assert.equal(badInspect.ok, false);
+  assert.equal(badInspect.diagnostics[0].code, 'invalid-recipe');
+  assert.equal(runner.launch({ ...recipe, setup: { location: 'lake', bogusTypoKey: 123 } }).reason, 'inspect-failed');
+});
+
 test('Slice 8 (real-browser SugarCube 2.36+ guard): CEStorySandbox avoids deprecated throwing Config.saves.onSave getter when Save.onSave is present', () => {
   const sandboxMod = require('../scripts/CE_StorySandbox.js');
   const listeners = [];
@@ -1634,4 +1708,44 @@ test('Slice 13 (#45 AC5): sandbox suppresses CE_featUnlocker globals, all feat m
   assert.equal(protoSandbox.exit({ navigate: false }).ok, true);
   protoLocalStorage.setItem('dolFeats', '{"AfterExit":true}');
   assert.equal(protoLocalStorage.getItem('dolFeats'), '{"AfterExit":true}');
+});
+
+test('Slice 5 (#52): resolveTimeSpec Time.set fallback aligns with DoL 7am UTC epoch without +7h drift', () => {
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+  const setCalls = [];
+  const makeFallbackCtx = timeStamp => {
+    const vars = { timeStamp, daystate: 'dawn' };
+    const host = {
+      Time: {
+        set(ts) {
+          setCalls.push(ts);
+          vars.timeStamp = ts;
+        },
+      },
+    };
+    return { host, vars };
+  };
+
+  // Case A: timeStamp=0 (2022-09-04 07:00 UTC) -> hour 12:00 is 5h after epoch (18000), not 43200 (+7h drift)
+  const ctx0 = makeFallbackCtx(0);
+  sandboxMod.resolveTimeSpec({ hour: 12, minute: 0 }, ctx0);
+  assert.equal(ctx0.vars.timeStamp, 18000);
+  assert.equal(ctx0.vars.daystate, 'day');
+
+  // Case B: timeStamp=82800 (2022-09-05 06:00 UTC) -> hour 12:00 stays on 2022-09-05 -> 104400
+  const ctxNextMorning = makeFallbackCtx(82800);
+  sandboxMod.resolveTimeSpec({ hour: 12, minute: 0 }, ctxNextMorning);
+  assert.equal(ctxNextMorning.vars.timeStamp, 104400);
+
+  // Case C: timeStamp=104400 (2022-09-05 12:00 UTC) -> hour 07:30 is 86400 + 1800 = 88200
+  const ctxNextNoon = makeFallbackCtx(104400);
+  sandboxMod.resolveTimeSpec({ hour: 7, minute: 30 }, ctxNextNoon);
+  assert.equal(ctxNextNoon.vars.timeStamp, 88200);
+  assert.equal(ctxNextNoon.vars.daystate, 'dawn');
+
+  // Case D: timeStamp=0 (2022-09-04 07:00 UTC) -> hour 06:00 on same calendar date is -3600
+  const ctxEarly = makeFallbackCtx(0);
+  sandboxMod.resolveTimeSpec({ hour: 6, minute: 0 }, ctxEarly);
+  assert.equal(ctxEarly.vars.timeStamp, -3600);
+  assert.equal(setCalls.length, 4);
 });

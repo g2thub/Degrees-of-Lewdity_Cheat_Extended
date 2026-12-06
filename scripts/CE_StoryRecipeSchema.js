@@ -50,6 +50,11 @@
     const LAUNCH_MODES = Object.freeze(["sandbox", "live"]);
     const TRIGGER_TYPES = Object.freeze(["passage", "pool-pin", "widget", "chain"]);
     const RISK_LEVELS = Object.freeze(["R0", "R1", "R2", "R3"]);
+    const ALLOWED_SETUP_KEYS = Object.freeze([
+        "location", "bus", "weather", "outside", "inwater", "time",
+        "npcs", "items", "inventory", "clothing", "wardrobe",
+        "flags", "stage", "variables", "temporary", "chastity",
+    ]);
 
     const INTERACTION_FORM_SET = new Set(INTERACTION_FORM_IDS);
     const PLAYABILITY_TIER_SET = new Set(PLAYABILITY_TIERS);
@@ -57,6 +62,7 @@
     const LAUNCH_MODE_SET = new Set(LAUNCH_MODES);
     const TRIGGER_TYPE_SET = new Set(TRIGGER_TYPES);
     const RISK_LEVEL_SET = new Set(RISK_LEVELS);
+    const ALLOWED_SETUP_KEY_SET = new Set(ALLOWED_SETUP_KEYS);
 
     const LEGACY_L2_LIST = [
         { eventId: "dol-0.5.10.12:dance-studio:dancing-lesson", adapterKey: "CEStoryB1DancingLesson", entryPassage: "Dance Studio", storyStart: "Dancing Lesson" },
@@ -406,10 +412,19 @@
         }
     }
 
-    function validateSetup(setup, label, errors) {
+    function validateSetup(setup, label, errors, options = {}) {
         if (!isPlainObject(setup)) {
             errors.push(`${label} requires setup object`);
             return;
+        }
+        const rawAllowed = options?.allowedSetupKeys;
+        const extraAllowed = rawAllowed instanceof Set
+            ? rawAllowed
+            : (rawAllowed && typeof rawAllowed[Symbol.iterator] === "function" ? new Set(rawAllowed) : null);
+        for (const key of Object.keys(setup)) {
+            if (!ALLOWED_SETUP_KEY_SET.has(key) && (!extraAllowed || !extraAllowed.has(key))) {
+                errors.push(`${label} has unknown setup key: ${key}`);
+            }
         }
         if (setup.npcs !== undefined && !Array.isArray(setup.npcs) && !isPlainObject(setup.npcs)) {
             errors.push(`${label} setup.npcs must be an array or object`);
@@ -422,7 +437,7 @@
         }
     }
 
-    function collectRecipeErrors(entry) {
+    function collectRecipeErrors(entry, options = {}) {
         const errors = [];
         if (!isPlainObject(entry)) {
             errors.push("recipe must be a plain object");
@@ -467,16 +482,16 @@
             errors.push(`${label} forbids allowCommit=true for ${entry.riskLevel}/${entry.interactionForm}`);
         }
         validateTrigger(entry.trigger, entry, label, errors);
-        validateSetup(entry.setup, label, errors);
+        validateSetup(entry.setup, label, errors, options);
         return errors;
     }
 
-    function validateRecipe(entry) {
-        const errors = collectRecipeErrors(entry);
+    function validateRecipe(entry, options = {}) {
+        const errors = collectRecipeErrors(entry, options);
         return Object.freeze({ valid: errors.length === 0, errors: Object.freeze(errors) });
     }
 
-    function validateCatalog(entries) {
+    function validateCatalog(entries, options = {}) {
         const errors = [];
         if (!Array.isArray(entries)) {
             errors.push("catalog entries must be an array");
@@ -484,7 +499,7 @@
         }
         const ids = new Set();
         for (const entry of entries) {
-            errors.push(...collectRecipeErrors(entry));
+            errors.push(...collectRecipeErrors(entry, options));
             if (isPlainObject(entry) && isNonEmptyString(entry.eventId)) {
                 if (ids.has(entry.eventId)) errors.push(`duplicate eventId: ${entry.eventId}`);
                 ids.add(entry.eventId);
@@ -503,6 +518,7 @@
         LAUNCH_MODES,
         TRIGGER_TYPES,
         RISK_LEVELS,
+        ALLOWED_SETUP_KEYS,
         LEGACY_L2_ADAPTERS,
         resolveTriggerTarget,
         formatWriteEntry,

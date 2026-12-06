@@ -964,6 +964,7 @@
                 }
 
                 let skipPrimaryWidget = false;
+                let didNavigateContainer = false;
                 if (spec.containerPassage) {
                     if (spec.navigateContainer) {
                         if (typeof apis.engine?.play !== "function") {
@@ -974,6 +975,9 @@
                         );
                         if (!nav.ok) return { ok: false, reason: "navigation-rejected", targetPassage: spec.containerPassage };
                         skipPrimaryWidget = nav.invokedDuringNav;
+                        didNavigateContainer = true;
+                    } else if (typeof shared.bindPassageContext === "function") {
+                        shared.bindPassageContext(apis, spec.containerPassage, helpers);
                     } else {
                         if (apis.variables) apis.variables.passage = spec.containerPassage;
                         if (typeof helpers.assignWritableProperty === "function") {
@@ -981,6 +985,11 @@
                             helpers.assignWritableProperty(apis.state, "passage", spec.containerPassage);
                         }
                     }
+                }
+
+                // Clear stale T.* unless Engine.play already ran via navigateContainer (where SugarCube/hooks populate T).
+                if (!didNavigateContainer && typeof shared.resetTemporaryState === "function") {
+                    shared.resetTemporaryState(host, tempWrites, helpers);
                 }
 
                 const calls = [...preCalls];
@@ -995,9 +1004,18 @@
                 try {
                     if (calls.length > 0) {
                         const renderEl = host?.document?.createElement ? host.document.createElement("div") : null;
-                        shared.wikifyText(host, calls.join(""), renderEl);
-                        const mountTarget = options.container || shared.findPassageMountNode(host?.document);
-                        if (mountTarget && renderEl) shared.mountRenderedChildren(mountTarget, renderEl);
+                        const navTracker = typeof shared.trackSelfNavigation === "function"
+                            ? shared.trackSelfNavigation(host, apis)
+                            : null;
+                        try {
+                            shared.wikifyText(host, calls.join(""), renderEl);
+                        } finally {
+                            if (navTracker) navTracker.restore();
+                        }
+                        if (!navTracker || !navTracker.didNavigate()) {
+                            const mountTarget = options.container || shared.findPassageMountNode(host?.document);
+                            if (mountTarget && renderEl) shared.mountRenderedChildren(mountTarget, renderEl);
+                        }
                     }
 
                     const followTarget = spec.followPassage || (

@@ -762,3 +762,126 @@ test('Slice 5: delegates v2 recipes to CEStoryRecipeRunner with per-entry mode t
   assert.equal(directRes.ok, true);
   assert.equal(played.at(-1), directV1.storyStart);
 });
+
+test('Slice 6 (#52): browser-mode CEStoryCatalog and CEStoryEventsTab defer :storyready / :passagedisplay mounting and read catalog lazily', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const vm = require('node:vm');
+  const ROOT = path.resolve(__dirname, '..');
+  const catalogSource = fs.readFileSync(path.join(ROOT, 'scripts', 'CE_StoryCatalog.js'), 'utf8');
+  const eventsTabSource = fs.readFileSync(path.join(ROOT, 'scripts', 'CE_StoryEventsTab.js'), 'utf8');
+  const policySource = fs.readFileSync(path.join(ROOT, 'scripts', 'CE_StoryVersionPolicy.js'), 'utf8');
+  const schemaSource = fs.readFileSync(path.join(ROOT, 'scripts', 'CE_StoryRecipeSchema.js'), 'utf8');
+  const chastitySource = fs.readFileSync(path.join(ROOT, 'scripts', 'CE_StoryChastityOverride.js'), 'utf8');
+
+  const createDelayedBrowserRoot = () => {
+    const listeners = new Map();
+    const doc = {
+      body: new FakeElement('body'),
+      createElement: tag => new FakeElement(tag),
+      createDocumentFragment: () => new FakeElement('FRAGMENT'),
+      getElementById: () => null,
+    };
+    const jQuery = target => {
+      assert.equal(target, doc);
+      return {
+        off(event, handler) {
+          if (!handler) {
+            for (const key of [...listeners.keys()]) {
+              if (key === event || key.startsWith(event + '.')) listeners.delete(key);
+            }
+          } else {
+            listeners.set(event, (listeners.get(event) || []).filter(fn => fn !== handler));
+          }
+          return this;
+        },
+        on(event, handler) {
+          const list = listeners.get(event) || [];
+          list.push(handler);
+          listeners.set(event, list);
+          return this;
+        },
+      };
+    };
+    const root = {
+      document: doc,
+      jQuery,
+      StartConfig: { version: '0.5.13.8' },
+      State: { variables: {} },
+      Story: { has: () => true },
+      Engine: { play: () => true },
+      Object,
+      Array,
+      Map,
+      Set,
+      WeakMap,
+      Error,
+      JSON,
+      Math,
+      Number,
+      String,
+      Boolean,
+      console,
+      emit(event, payload) {
+        for (const [key, handlers] of [...listeners.entries()]) {
+          if (key === event || key.startsWith(event + '.')) {
+            for (const fn of [...handlers]) fn(payload);
+          }
+        }
+      },
+      listeners,
+    };
+    root.window = root;
+    root.globalThis = root;
+    return root;
+  };
+
+  // Scenario A: setup is undefined at eval, becomes available at :storyready, CE_TabManager becomes available at :passagedisplay
+  const rootA = createDelayedBrowserRoot();
+  const ctxA = vm.createContext(rootA);
+  new vm.Script(policySource, { filename: 'scripts/CE_StoryVersionPolicy.js' }).runInContext(ctxA);
+  new vm.Script(schemaSource, { filename: 'scripts/CE_StoryRecipeSchema.js' }).runInContext(ctxA);
+  new vm.Script(chastitySource, { filename: 'scripts/CE_StoryChastityOverride.js' }).runInContext(ctxA);
+  new vm.Script(catalogSource, { filename: 'scripts/CE_StoryCatalog.js' }).runInContext(ctxA);
+  new vm.Script(eventsTabSource, { filename: 'scripts/CE_StoryEventsTab.js' }).runInContext(ctxA);
+
+  assert.equal(rootA.setup, undefined);
+
+  rootA.setup = {};
+  rootA.setup.CEStoryVersionPolicy = rootA.setup.CEStoryVersionPolicy || require('../scripts/CE_StoryVersionPolicy.js');
+  rootA.emit(':storyready');
+
+  assert.ok(rootA.setup.CEStoryCatalog, 'CEStoryCatalog must mount on :storyready');
+  assert.ok(Array.isArray(rootA.setup.CEStoryCatalog.EVENTS) && rootA.setup.CEStoryCatalog.EVENTS.length > 0);
+  assert.ok(rootA.setup.CEStoryEvents, 'CEStoryEvents must mount on :storyready');
+  assert.equal(rootA.setup.CEStoryEvents.list().length, rootA.setup.CEStoryCatalog.EVENTS.length);
+
+  const container = new FakeElement('div');
+  assert.equal(rootA.setup.CEStoryEvents.render(container), true);
+  assert.ok(findAll(container, n => hasClass(n, 'CE-story-events')).length === 1);
+
+  const tabs = [];
+  rootA.CE_TabManager = {
+    tabs,
+    register(tabDef) {
+      tabs.push(tabDef);
+    },
+  };
+  rootA.emit(':passagedisplay');
+  rootA.emit(':passagedisplay');
+  assert.equal(tabs.filter(t => t.id === 'storyEvents').length, 1, 'CE_TabManager tab must mount lazily and remain idempotent');
+
+  // Scenario B: non-extensible setup initially blocks mounting until replaced with extensible setup before :storyready
+  const rootB = createDelayedBrowserRoot();
+  rootB.setup = Object.preventExtensions({});
+  const ctxB = vm.createContext(rootB);
+  new vm.Script(catalogSource, { filename: 'scripts/CE_StoryCatalog.js' }).runInContext(ctxB);
+  new vm.Script(eventsTabSource, { filename: 'scripts/CE_StoryEventsTab.js' }).runInContext(ctxB);
+  rootB.setup = {};
+  const tabsB = [];
+  rootB.CE_TabManager = { tabs: tabsB, register(t) { tabsB.push(t); } };
+  rootB.emit(':storyready');
+  assert.ok(rootB.setup.CEStoryCatalog);
+  assert.ok(rootB.setup.CEStoryEvents);
+  assert.equal(tabsB.filter(t => t.id === 'storyEvents').length, 1);
+});

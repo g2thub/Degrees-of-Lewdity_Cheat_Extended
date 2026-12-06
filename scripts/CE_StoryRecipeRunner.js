@@ -45,9 +45,19 @@
     }
 
     const BUILTIN_SETUP_KEYS = new Set([
-        "location", "bus", "weather", "time", "npcs", "items", "inventory",
+        "location", "bus", "weather", "outside", "inwater", "time", "npcs", "items", "inventory",
         "clothing", "wardrobe", "flags", "stage", "variables", "temporary", "chastity",
     ]);
+
+    function normalizeBinaryFlag(value) {
+        return typeof value === "boolean" ? (value ? 1 : 0) : value;
+    }
+
+    function recordWrite(writes, path, value) {
+        const existing = writes.find(w => w.path === path);
+        if (existing) existing.value = value;
+        else writes.push({ path, value });
+    }
 
     function summarizeLocationAndTimeWrites(setup, cloneFn, writes) {
         if (isNonEmptyString(setup.location)) {
@@ -59,11 +69,8 @@
                 }
             }
             for (const flagField of ["outside", "inwater"]) {
-                if (setup.location[flagField] !== undefined) {
-                    const val = typeof setup.location[flagField] === "boolean"
-                        ? (setup.location[flagField] ? 1 : 0)
-                        : setup.location[flagField];
-                    writes.push({ path: `V.${flagField}`, value: val });
+                if (setup.location[flagField] !== undefined && setup.location[flagField] !== null) {
+                    writes.push({ path: `V.${flagField}`, value: normalizeBinaryFlag(setup.location[flagField]) });
                 }
             }
             if (isNonEmptyString(setup.location.weather)) {
@@ -75,6 +82,11 @@
         }
         if (isNonEmptyString(setup.weather) && !writes.some(w => w.path === "V.weather")) {
             writes.push({ path: "V.weather", value: setup.weather });
+        }
+        for (const flagField of ["outside", "inwater"]) {
+            if (setup[flagField] !== undefined && setup[flagField] !== null) {
+                recordWrite(writes, `V.${flagField}`, normalizeBinaryFlag(setup[flagField]));
+            }
         }
         if (setup.time === undefined || setup.time === null) return;
         if (typeof setup.time === "number" && Number.isFinite(setup.time)) {
@@ -217,24 +229,37 @@
         const explicitReq = setup.chastity === true
             ? { required: true }
             : (isPlainObject(setup.chastity) && setup.chastity.required !== false
-                && (setup.chastity.required === true || setup.chastity.variant || setup.chastity.item || setup.chastity.name || setup.chastity.index !== undefined)
+                && (setup.chastity.required === true || setup.chastity.variant || setup.chastity.item || setup.chastity.name || setup.chastity.index !== undefined || setup.chastity.upperChastity)
                 ? setup.chastity
                 : null);
         const chastityReq = deps.chastityOverride?.detectRequiredChastity?.(recipe) || explicitReq;
         if (!chastityReq) return;
         const vars = deps.helpers?.resolveHostApis?.(host)?.variables;
-        const alreadyEquipped = typeof deps.chastityOverride?.hasMatchingChastityEquipped === "function"
-            ? deps.chastityOverride.hasMatchingChastityEquipped(vars, chastityReq)
-            : false;
-        if (!alreadyEquipped) {
+        const alreadyEquippedGenitals = typeof deps.chastityOverride?.hasMatchingGenitalChastityEquipped === "function"
+            ? deps.chastityOverride.hasMatchingGenitalChastityEquipped(vars, chastityReq)
+            : (typeof deps.chastityOverride?.hasMatchingChastityEquipped === "function"
+                ? deps.chastityOverride.hasMatchingChastityEquipped(vars, { ...chastityReq, upperChastity: false })
+                : false);
+        if (chastityReq.required !== false && !alreadyEquippedGenitals) {
             writes.push({ path: "V.worn.genitals", value: chastityReq.variant || chastityReq.item || chastityReq.name || "chastity" });
+        }
+        if (chastityReq.upperChastity) {
+            const alreadyEquippedUpper = typeof deps.chastityOverride?.hasMatchingUpperChastityEquipped === "function"
+                ? deps.chastityOverride.hasMatchingUpperChastityEquipped(vars)
+                : false;
+            if (!alreadyEquippedUpper) {
+                writes.push({ path: "V.worn.under_upper", value: "chastity bra" });
+            }
         }
         for (const flag of ["vaginalchastity", "penilechastity", "analchastity"]) {
             if (chastityReq[flag] !== undefined) writes.push({ path: `V.${flag}`, value: chastityReq[flag] });
         }
         if (isPlainObject(chastityReq.keys)) {
             for (const [keyPath, val] of Object.entries(chastityReq.keys)) {
-                writes.push({ path: `V.${keyPath.replace(/^V\./, "")}`, value: cloneFn(val) });
+                const writePath = keyPath.startsWith("C.npc.")
+                    ? keyPath
+                    : `V.${keyPath.replace(/^V\./, "")}`;
+                writes.push({ path: writePath, value: cloneFn(val) });
             }
         }
     }
@@ -290,6 +315,13 @@
                 vars.weather = setup.weather;
             }
             appliedWrites.push({ path: "V.weather", value: setup.weather });
+        }
+        for (const flagField of ["outside", "inwater"]) {
+            if (setup[flagField] !== undefined && setup[flagField] !== null && vars) {
+                const val = normalizeBinaryFlag(setup[flagField]);
+                vars[flagField] = val;
+                recordWrite(appliedWrites, `V.${flagField}`, val);
+            }
         }
         if (!options.hasTimeApplier && setup.time !== undefined) {
             const timeHandler = options.applyTime || helpers.resolveTimeSpec;
@@ -412,13 +444,11 @@
                     try {
                         const result = engine.play(targetPassage);
                         if (result === false || (result && typeof result === "object" && result.ok === false)) {
-                            if (cleanupTempHook) cleanupTempHook();
                             return { ok: false, reason: "navigation-rejected", targetPassage };
                         }
                         return { ok: true, targetPassage };
-                    } catch (error) {
+                    } finally {
                         if (cleanupTempHook) cleanupTempHook();
-                        throw error;
                     }
                 },
             };
@@ -483,7 +513,7 @@
             } catch (error) {
                 return { ok: false, diagnostics: [{ code: "invalid-recipe", message: String(error?.message || error) }] };
             }
-            const validation = schema.validateRecipe(recipe);
+            const validation = schema.validateRecipe(recipe, { allowedSetupKeys: [...setupAppliers.keys()] });
             if (!validation.valid) {
                 return {
                     ok: false,
@@ -674,20 +704,40 @@
                 liveSnapshot = deps.helpers.captureStateSnapshot(host, { includeStorage: false });
             }
 
-            const rollback = () => {
+            const currentPassageTitle = () => {
+                const apis = hostApis();
+                return apis.state?.active?.title ?? apis.state?.passage ?? apis.variables?.passage ?? null;
+            };
+            const initialPassage = currentPassageTitle();
+            const rollback = (rollbackOptions = {}) => {
+                const shouldNavigate = rollbackOptions.navigate === true;
                 if (mode === "sandbox") {
-                    deps.sandbox.exit({ navigate: false });
+                    deps.sandbox.exit({ navigate: shouldNavigate });
                 } else {
-                    deps.helpers.restoreStateSnapshot(host, liveSnapshot, { restoreStorage: false, navigate: false });
+                    deps.helpers.restoreStateSnapshot(host, liveSnapshot, { restoreStorage: false, navigate: shouldNavigate });
                 }
             };
 
             let cleanupDeferredHook = null;
+            const cleanupHook = () => {
+                if (!cleanupDeferredHook) return;
+                const fn = cleanupDeferredHook;
+                cleanupDeferredHook = null;
+                fn();
+            };
+            let execStarted = false;
+            let execSucceeded = false;
+            let deferredSetupError = null;
+            const shouldRestoreVisibleScene = () => Boolean(
+                execSucceeded
+                || deferredSetupError
+                || (execStarted && currentPassageTitle() !== initialPassage)
+            );
             try {
                 for (const hook of preLaunchHooks.values()) {
                     const hookResult = hook(recipe, { host, mode, options: launchOptions });
                     if (hookResult === false || (hookResult && typeof hookResult === "object" && hookResult.ok === false)) {
-                        rollback();
+                        rollback({ navigate: false });
                         return Object.freeze({
                             ok: false,
                             reason: hookResult?.reason || "pre-launch-rejected",
@@ -705,7 +755,6 @@
 
                 let appliedWrites = [];
                 let tempWrites = [];
-                let deferredSetupError = null;
 
                 if (shouldDeferSetup) {
                     const targetPassage = passageTarget(recipe);
@@ -724,6 +773,7 @@
                     tempWrites = setupOut.tempWrites;
                 }
 
+                execStarted = true;
                 const handler = triggerRegistry.get(recipe.trigger.kind);
                 const execResult = handler.execute({
                     recipe,
@@ -733,10 +783,10 @@
                     appliedWrites,
                     tempWrites,
                 });
+                cleanupHook();
 
                 if (deferredSetupError) {
-                    if (cleanupDeferredHook) cleanupDeferredHook();
-                    rollback();
+                    rollback({ navigate: shouldRestoreVisibleScene() });
                     return Object.freeze({
                         ok: false,
                         reason: "launch-failed",
@@ -749,8 +799,7 @@
                 }
 
                 if (!execResult || execResult.ok !== true) {
-                    if (cleanupDeferredHook) cleanupDeferredHook();
-                    rollback();
+                    rollback({ navigate: shouldRestoreVisibleScene() });
                     const failure = {
                         ok: false,
                         reason: "launch-failed",
@@ -764,11 +813,11 @@
                     return Object.freeze(failure);
                 }
 
+                execSucceeded = true;
                 if (typeof launchOptions.verify === "function") {
                     const verified = launchOptions.verify({ recipe, mode, host, execResult });
                     if (verified === false) {
-                        if (cleanupDeferredHook) cleanupDeferredHook();
-                        rollback();
+                        rollback({ navigate: shouldRestoreVisibleScene() });
                         return Object.freeze({
                             ok: false,
                             reason: "launch-failed",
@@ -789,8 +838,8 @@
                     sandbox: mode === "sandbox" ? deps.sandbox.getState() : null,
                 });
             } catch (error) {
-                if (cleanupDeferredHook) cleanupDeferredHook();
-                rollback();
+                cleanupHook();
+                rollback({ navigate: shouldRestoreVisibleScene() });
                 return Object.freeze({
                     ok: false,
                     reason: "launch-failed",
@@ -799,6 +848,8 @@
                     rolledBack: true,
                     error: String(error?.message || error),
                 });
+            } finally {
+                cleanupHook();
             }
         }
 
