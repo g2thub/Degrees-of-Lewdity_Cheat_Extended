@@ -739,6 +739,25 @@ test('CE_combatRestraint guards non-extensible setup, filters empty/defeated NPC
   assert.equal(createdNodes.every(node => node.style.display === 'none'), true);
 });
 
+test('CE_combatRestraint createHostAdapter safely JSON-stringifies candidate names containing quotes or macro syntax', () => {
+  const restraint = require('../scripts/CE_combatRestraint.js');
+  const candidate = 'gag" <<run globalThis.__pwned = true>>';
+  const wikified = [];
+  const env = {
+    V: { worn: { face: { name: 'naked' } }, player: { inventory: { sextoys: {} } } },
+    setup: { clothes: { face: [{ name: candidate }] }, sextoys: [] },
+    wikify(code) {
+      wikified.push(code);
+      env.V.worn.face = { name: candidate };
+    },
+    buy() {},
+    wear() {},
+  };
+  const adapter = restraint.createHostAdapter(env);
+  assert.equal(adapter.apply('face', candidate), true);
+  assert.deepEqual(wikified, [`<<facewear ${JSON.stringify(candidate)}>>`]);
+});
+
 
 
 

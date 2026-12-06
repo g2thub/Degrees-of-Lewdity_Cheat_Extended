@@ -8,7 +8,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from extract_host_mod_inventory import extract_inventory
+from extract_host_mod_inventory import MAX_MOD_BOOT_BYTES, MAX_MOD_ZIP_TOTAL_BYTES, extract_inventory
 
 
 def make_zip(files: dict[str, bytes]) -> bytes:
@@ -77,6 +77,19 @@ class HostModInventoryTest(unittest.TestCase):
             write_host(source, [base64.b64encode(zip_bytes).decode("ascii")])
             with self.assertRaisesRegex(ValueError, r"expected one boot.json, found 0"):
                 extract_inventory(source)
+
+    def test_rejects_embedded_mod_zip_bomb(self) -> None:
+        bomb_boot = make_zip({"boot.json": b" " * (MAX_MOD_BOOT_BYTES + 1024)})
+        bomb_total = make_zip({
+            "boot.json": b'{"name":"Bomb","version":"1.0.0"}',
+            "asset.bin": b"0" * (MAX_MOD_ZIP_TOTAL_BYTES + 1024),
+        })
+        for payload in (bomb_boot, bomb_total):
+            with tempfile.TemporaryDirectory() as directory:
+                source = Path(directory) / "game.html"
+                write_host(source, [base64.b64encode(payload).decode("ascii")])
+                with self.assertRaisesRegex(ValueError, r"embedded Mod #1.*exceeds"):
+                    extract_inventory(source)
 
 
 if __name__ == "__main__":

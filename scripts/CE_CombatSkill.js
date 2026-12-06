@@ -254,6 +254,29 @@ setup.myModCombatSkill.list ??= [];
 setup.myModCombatSkill.messageQueue ??= [];
 setup.myModCombatSkill.effects ??= {};
 
+const safeNum = value => {
+    const num = Number(value);
+    return Number.isFinite(num) ? num : 0;
+};
+
+const safeInt = value => {
+    const num = Number(value);
+    return Number.isInteger(num) ? num : Math.trunc(safeNum(num));
+};
+
+const escapeCombatText = value => String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+const sanitizeCombatMessageHtml = html => String(html ?? '')
+    .replace(/<</g, '&lt;&lt;')
+    .replace(/>>/g, '&gt;&gt;')
+    .replace(/<\s*\/?\s*script\b[^>]*>/gi, '')
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+
 // 判斷戰鬥類型(maplebirch 戰鬥類型註冊似乎有問題)
 setup.myModCombatSkill.isHumanCombat = function () {
     return (
@@ -493,7 +516,7 @@ setup.myModCombatSkill.defeatNpc = function (index) {
     // 並注入原版使用的 _thedamage
     new Wikifier(
         output,
-        `<<set _thedamage to ${damage}>><<defeatnpc ${index}>>`
+        `<<set _thedamage to ${safeNum(damage)}>><<defeatnpc ${safeInt(index)}>>`
     );
 
     const html = output.innerHTML.trim();
@@ -1011,7 +1034,7 @@ setup.myModCombatSkill.modEnemyStat = function (
                 if (typeof message !== 'string' || message.trim() === '') return;
                 new Wikifier(
                     slot,
-                    `<div class="my-mod-combat-skill-message">${message}</div>`
+                    `<div class="my-mod-combat-skill-message">${sanitizeCombatMessageHtml(message)}</div>`
                 );
             });
         } catch (e) {
@@ -1218,7 +1241,7 @@ setup.myModCombatSkill.effects.angelBarrier = function (ctx) {
         }
 
         ctx.angelBarrierTargets.push(
-            npc.fullDescription ?? '對方'
+            escapeCombatText(npc.fullDescription ?? '對方')
         );
     });
 
@@ -1426,7 +1449,7 @@ setup.myModCombatSkill.effects.pushAwayTentacle = function (ctx) {
     function pushReleased(tentacle, partName, partKey) {
         released.push({
             part: partName,
-            name: tentacle.fullDesc ?? '觸手',
+            name: escapeCombatText(tentacle.fullDesc ?? '觸手'),
             id: tentacle.id
         });
 
@@ -1517,7 +1540,7 @@ setup.myModCombatSkill.effects.banishTentacle = function (ctx) {
     const { index, tentacle } = info;
     const wasFinished = tentacle.shaft === 'finished' || tentacle.head === 'finished';
 
-    ctx.banishedTentacle = tentacle.fullDesc ?? '觸手';
+    ctx.banishedTentacle = escapeCombatText(tentacle.fullDesc ?? '觸手');
 
     V.angelbuild = Math.max(
         0,
@@ -1526,7 +1549,7 @@ setup.myModCombatSkill.effects.banishTentacle = function (ctx) {
 
     new Wikifier(
         null,
-        `<<tentacleadvdisable $tentacles[${index}]>>`
+        `<<tentacleadvdisable $tentacles[${safeInt(index)}]>>`
     );
 
     tentacle.tentaclehealth = 0;
@@ -1583,13 +1606,13 @@ setup.myModCombatSkill.effects.holyMarkTentacle = function (ctx) {
 
     new Wikifier(
         null,
-        `<<tentacle_record "banish" ${damage}>>`
+        `<<tentacle_record "banish" ${safeNum(damage)}>>`
     );
 
     const stacks =
         setup.myModCombatSkill.addHolyMarkStacks(tentacle, 1, 3);
 
-    ctx.holyMarkedTentacle = tentacle.fullDesc ?? '觸手';
+    ctx.holyMarkedTentacle = escapeCombatText(tentacle.fullDesc ?? '觸手');
     ctx.holyMarkDamage = damage;
     ctx.holyMarkStacks = stacks;
 
@@ -1614,7 +1637,7 @@ setup.myModCombatSkill.effects.holyJudgementTentacle = function (ctx) {
 
     const { index, tentacle } = info;
 
-    ctx.holyJudgementTentacle = tentacle.fullDesc ?? '觸手';
+    ctx.holyJudgementTentacle = escapeCombatText(tentacle.fullDesc ?? '觸手');
 
     V.angelbuild = Math.max(
         0,
@@ -1652,12 +1675,12 @@ setup.myModCombatSkill.effects.holyJudgementTentacle = function (ctx) {
 
     new Wikifier(
         null,
-        `<<tentacle_record "banish" ${actualDamage}>>`
+        `<<tentacle_record "banish" ${safeNum(actualDamage)}>>`
     );
 
     new Wikifier(
         null,
-        `<<tentacleadvdisable $tentacles[${index}]>>`
+        `<<tentacleadvdisable $tentacles[${safeInt(index)}]>>`
     );
 
     tentacle.head = 0;
@@ -1719,16 +1742,16 @@ setup.myModCombatSkill.effects.holyBurstTentacles = function (ctx) {
             oldHealth - actualDamage
         );
 
-        damaged.push(tentacle.fullDesc ?? '觸手');
+        damaged.push(escapeCombatText(tentacle.fullDesc ?? '觸手'));
 
         new Wikifier(
             null,
-            `<<tentacle_record "banish" ${actualDamage}>>`
+            `<<tentacle_record "banish" ${safeNum(actualDamage)}>>`
         );
 
         new Wikifier(
             null,
-            `<<tentacleadvdisable $tentacles[${i}]>>`
+            `<<tentacleadvdisable $tentacles[${safeInt(i)}]>>`
         );
 
         tentacle.head = 0;
@@ -1889,7 +1912,7 @@ setup.myModCombatSkill.effects.demonPainTransfer = function (ctx) {
 
     // 訊息用
     ctx.demonPainTransferTargets = insertedTargets.map(
-        npc => npc.fullDescription ?? '對方'
+        npc => escapeCombatText(npc.fullDescription ?? '對方')
     );
 };
 
@@ -2052,10 +2075,10 @@ setup.myModCombatSkill.effects.catClawTentacle = function (ctx) {
 
     new Wikifier(
         null,
-        `<<tentacle_record "damage" ${actualDamage}>>`
+        `<<tentacle_record "damage" ${safeNum(actualDamage)}>>`
     );
 
-    ctx.catClawTentacle = tentacle.fullDesc ?? '觸手';
+    ctx.catClawTentacle = escapeCombatText(tentacle.fullDesc ?? '觸手');
     ctx.catClawTentacleDamage = actualDamage;
 
     setup.myModCombatSkill.clearSelectedAction(ctx);
@@ -2114,11 +2137,11 @@ setup.myModCombatSkill.effects.catPurrTentacle = function (ctx) {
 
         new Wikifier(
             null,
-            `<<tentacle_record "soothe" ${actualDamage}>>`
+            `<<tentacle_record "soothe" ${safeNum(actualDamage)}>>`
         );
 
         soothed.push(
-            tentacle.fullDesc ?? '觸手'
+            escapeCombatText(tentacle.fullDesc ?? '觸手')
         );
     }
 
@@ -2176,21 +2199,21 @@ setup.myModCombatSkill.effects.catFlexTentacle = function (ctx) {
             case 'vaginaimminent':
                 tentacle.head = 0;
                 resetVagina();
-                avoided.push(tentacle.fullDesc ?? '觸手');
+                avoided.push(escapeCombatText(tentacle.fullDesc ?? '觸手'));
                 break;
 
             case 'anusentrance':
             case 'anusimminent':
                 tentacle.head = 0;
                 resetAnus();
-                avoided.push(tentacle.fullDesc ?? '觸手');
+                avoided.push(escapeCombatText(tentacle.fullDesc ?? '觸手'));
                 break;
 
             case 'mouthentrance':
             case 'mouthimminent':
                 tentacle.head = 0;
                 resetMouth();
-                avoided.push(tentacle.fullDesc ?? '觸手');
+                avoided.push(escapeCombatText(tentacle.fullDesc ?? '觸手'));
                 break;
         }
     }
@@ -2366,11 +2389,11 @@ setup.myModCombatSkill.effects.demonTentacleDrain = function (ctx) {
         );
 
         totalDrain += actualDamage;
-        names.push(tentacle.fullDesc ?? '觸手');
+        names.push(escapeCombatText(tentacle.fullDesc ?? '觸手'));
 
         new Wikifier(
             null,
-            `<<tentacle_record "damage" ${actualDamage}>>`
+            `<<tentacle_record "damage" ${safeNum(actualDamage)}>>`
         );
     });
 
@@ -2414,11 +2437,11 @@ setup.myModCombatSkill.effects.demonTentacleOffering = function (ctx) {
             tentacle.tentaclehealthstart = tentacle.tentaclehealth;
         }
 
-        names.push(tentacle.fullDesc ?? '觸手');
+        names.push(escapeCombatText(tentacle.fullDesc ?? '觸手'));
 
         new Wikifier(
             null,
-            `<<tentacle_record "soothe" ${heal}>>`
+            `<<tentacle_record "soothe" ${safeNum(heal)}>>`
         );
     });
 
@@ -2451,11 +2474,11 @@ setup.myModCombatSkill.effects.demonTentacleTransfer = function (ctx) {
 
         tentacle.tentaclehealth = 0;
 
-        consumedNames.push(tentacle.fullDesc ?? '觸手');
+        consumedNames.push(escapeCombatText(tentacle.fullDesc ?? '觸手'));
 
         new Wikifier(
             null,
-            `<<tentacle_record "damage" ${max}>>`
+            `<<tentacle_record "damage" ${safeNum(max)}>>`
         );
     });
 
@@ -2479,7 +2502,7 @@ setup.myModCombatSkill.effects.demonTentacleTransfer = function (ctx) {
             tentacle.fullDesc =
             `被惡魔標記的${tentacle.myModOriginalFullDesc}`;
 
-            markedNames.push(tentacle.fullDesc ?? '觸手');
+            markedNames.push(escapeCombatText(tentacle.fullDesc ?? '觸手'));
         });
     }
 
@@ -2530,12 +2553,12 @@ setup.myModCombatSkill.effects.demonTentacleHarvest = function (ctx) {
 
         delete tentacle.myModDemonTentacleMarked;
 
-        names.push(tentacle.fullDesc ?? '觸手');
+        names.push(escapeCombatText(tentacle.fullDesc ?? '觸手'));
         totalDamage += actualDamage;
 
         new Wikifier(
             null,
-            `<<tentacle_record "damage" ${actualDamage}>>`
+            `<<tentacle_record "damage" ${safeNum(actualDamage)}>>`
         );
     });
 
@@ -2589,7 +2612,7 @@ setup.myModCombatSkill.effects.tightenCrush = function (ctx) {
     );
 
     ctx.crushedTargets = crushedNPCs.map(
-        npc => npc.fullDescription ?? '對方'
+        npc => escapeCombatText(npc.fullDescription ?? '對方')
     );
 
     crushedNPCs.forEach(npc => {
@@ -2635,7 +2658,7 @@ setup.myModCombatSkill.effects.tightenCrush = function (ctx) {
 const formatNpcPenisTargets = targets =>
     (Array.isArray(targets) ? targets : [])
         .filter(Boolean)
-        .map(target => `${target.fullDescription ?? '敵人'}的${target.penisdesc ?? '性器'}`);
+        .map(target => `${escapeCombatText(target.fullDescription ?? '敵人')}的${escapeCombatText(target.penisdesc ?? '性器')}`);
 
 const handFreeCond = {
     leftaction: () => V.leftarm == 0,
@@ -3406,7 +3429,7 @@ setup.myModCombatSkill.reg({
     message: ({ targets }) => {
         const names = targets
             .filter(Boolean)
-            .map(target => target.fullDescription ?? '敵人');
+            .map(target => escapeCombatText(target.fullDescription ?? '敵人'));
 
         const targetText = names.length > 0
             ? names.join('與')

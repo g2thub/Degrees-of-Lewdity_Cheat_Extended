@@ -415,7 +415,7 @@ function registerMoneyWatchEvent() {
                 try {
                     // 嘗試先扣掉 V.money，然後透過 <<money>> 宏路由
                     vars.money = Number(vars.money) - deltaUnexpected;
-                    Wikifier.wikifyEval(`<<money ${deltaUnexpected} unknown>>`);
+                    Wikifier.wikifyEval(`<<money ${Number(deltaUnexpected)} unknown>>`);
                     console.log(`[Cheat Extended] ✅ 非經由宏金錢變動已路由：${deltaUnexpected}，V.money 已同步`);
 
                 } catch (e) {

@@ -15,13 +15,14 @@ class ReleaseRegressionTest(unittest.TestCase):
     def test_browser_free_release_lifecycle_passes(self):
         report = release_regression.run(ROOT)
         self.assertTrue(report["passed"], report)
-        self.assertEqual(report["e2ePolicy"], "cancelled")
+        self.assertEqual(report["e2ePolicy"], "enabled")
         self.assertEqual(
             [item["id"] for item in report["checks"]],
             ["reproducible", "clean-install", "upgrade", "uninstall", "packaged-contract-regression"],
         )
         packaged = report["checks"][-1]
         self.assertEqual(packaged["catalogEvents"], 1979)
+        self.assertEqual(packaged["e2ePolicy"], "enabled")
         self.assertTrue(set(packaged["requiredLegacyIds"]) <= set(packaged["legacyL2EventIds"]))
         self.assertEqual(len(packaged["requiredLegacyIds"]), 9)
         self.assertTrue(packaged["runtimeCatalogMatches"])
@@ -76,6 +77,26 @@ class ReleaseRegressionTest(unittest.TestCase):
             corrupted = release_regression.check_packaged_contract(Path(artifact["archive"]), temp, ce_root=fake_root)
             self.assertFalse(corrupted["passed"])
             self.assertNotEqual(corrupted["requiredLegacyIds"], corrupted["legacyL2EventIds"])
+
+            stale_count_root = temp / "stale-count-root"
+            shutil.copytree(ROOT / "data", stale_count_root / "data")
+            shutil.copyfile(ROOT / "story-events.json", stale_count_root / "story-events.json")
+            stale_profile_path = stale_count_root / release_regression.RELEASE_PROFILE_PATH
+            stale_profile = json.loads(stale_profile_path.read_text(encoding="utf-8"))
+            stale_profile["scope"]["expectedCatalogEvents"] = 1946
+            stale_profile_path.write_text(json.dumps(stale_profile), encoding="utf-8")
+            stale_count = release_regression.check_packaged_contract(Path(artifact["archive"]), temp, ce_root=stale_count_root)
+            self.assertFalse(stale_count["passed"])
+
+            disabled_e2e_root = temp / "disabled-e2e-root"
+            shutil.copytree(ROOT / "data", disabled_e2e_root / "data")
+            shutil.copyfile(ROOT / "story-events.json", disabled_e2e_root / "story-events.json")
+            disabled_profile_path = disabled_e2e_root / release_regression.RELEASE_PROFILE_PATH
+            disabled_profile = json.loads(disabled_profile_path.read_text(encoding="utf-8"))
+            disabled_profile["e2ePolicy"] = "cancelled-by-product-decision"
+            disabled_profile_path.write_text(json.dumps(disabled_profile), encoding="utf-8")
+            disabled_e2e = release_regression.check_packaged_contract(Path(artifact["archive"]), temp, ce_root=disabled_e2e_root)
+            self.assertFalse(disabled_e2e["passed"])
 
     def test_uninstall_keeps_user_file(self):
         with tempfile.TemporaryDirectory() as directory:

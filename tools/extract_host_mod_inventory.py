@@ -17,6 +17,8 @@ from typing import Any, Iterable
 
 
 ARRAY_PREFIX = b"window.modDataValueZipList = "
+MAX_MOD_BOOT_BYTES = 4 * 1024 * 1024
+MAX_MOD_ZIP_TOTAL_BYTES = 128 * 1024 * 1024
 VERSION_RE = re.compile(
     rb"(?:\bStartConfig\.version\s*=|"
     rb"\b(?:const|let|var)\s+StartConfig\s*=\s*\{.{0,8192}?\bversion\s*:)"
@@ -49,6 +51,44 @@ def _embedded_zip_strings(html: bytes) -> list[str]:
     return value
 
 
+def safe_read_zip_member(
+    archive: zipfile.ZipFile,
+    member_name: str,
+    *,
+    max_member_bytes: int,
+    max_total_bytes: int,
+) -> bytes:
+    """Validate uncompressed archive and entry sizes before reading a ZIP member."""
+    total_uncompressed = 0
+    for entry in archive.infolist():
+        if entry.file_size < 0:
+            raise ValueError(f"zip entry {entry.filename!r} has negative uncompressed size")
+        total_uncompressed += entry.file_size
+        if total_uncompressed > max_total_bytes:
+            raise ValueError(
+                f"zip total uncompressed size {total_uncompressed} exceeds limit {max_total_bytes}"
+            )
+    info = archive.getinfo(member_name)
+    if info.file_size > max_member_bytes:
+        raise ValueError(
+            f"zip entry {member_name!r} size {info.file_size} exceeds limit {max_member_bytes}"
+        )
+    with archive.open(info, "r") as stream:
+        chunks: list[bytes] = []
+        read_bytes = 0
+        while True:
+            chunk = stream.read(min(1024 * 1024, max_member_bytes + 1 - read_bytes))
+            if not chunk:
+                break
+            read_bytes += len(chunk)
+            if read_bytes > max_member_bytes:
+                raise ValueError(
+                    f"zip entry {member_name!r} actual uncompressed size exceeds limit {max_member_bytes}"
+                )
+            chunks.append(chunk)
+    return b"".join(chunks)
+
+
 def _boot_json(zip_bytes: bytes) -> tuple[str, dict[str, Any], bytes]:
     with zipfile.ZipFile(io.BytesIO(zip_bytes)) as archive:
         paths = [
@@ -58,7 +98,12 @@ def _boot_json(zip_bytes: bytes) -> tuple[str, dict[str, Any], bytes]:
         ]
         if len(paths) != 1:
             raise ValueError(f"expected one boot.json, found {len(paths)}")
-        raw = archive.read(paths[0])
+        raw = safe_read_zip_member(
+            archive,
+            paths[0],
+            max_member_bytes=MAX_MOD_BOOT_BYTES,
+            max_total_bytes=MAX_MOD_ZIP_TOTAL_BYTES,
+        )
     value = json.loads(raw)
     if not isinstance(value, dict):
         raise ValueError("boot.json root is not an object")

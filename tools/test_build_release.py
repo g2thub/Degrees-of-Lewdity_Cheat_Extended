@@ -106,6 +106,8 @@ class BuildReleaseTest(unittest.TestCase):
                 self.assertTrue(set(EXPECTED_MVP_EVENT_IDS) <= l2_ids)
                 self.assertGreaterEqual(len(events), profile["scope"]["minCuratedEvents"])
                 self.assertLessEqual(len(events), profile["scope"]["maxCuratedEvents"])
+                self.assertEqual(len(events), profile["scope"]["expectedCatalogEvents"])
+                self.assertEqual(profile["e2ePolicy"], "enabled")
                 self.assertEqual(build_story_catalog.validate_v2_events(events), [])
                 self.assertEqual(
                     {event["interactionForm"] for event in events},

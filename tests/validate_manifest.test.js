@@ -50,6 +50,32 @@ function assertSafeRelativeManifestPath(item) {
     `manifest path escapes CE repository: ${item}`);
 }
 
+function existsExactCase(relPath) {
+  const parts = relPath.split('/').filter(Boolean);
+  let cur = ROOT;
+  for (const part of parts) {
+    if (!fs.existsSync(cur)) return false;
+    const entries = fs.readdirSync(cur);
+    if (!entries.includes(part)) return false;
+    cur = path.join(cur, part);
+  }
+  return fs.statSync(cur).isFile();
+}
+
+function walkRelativeFiles(dirRel) {
+  const out = [];
+  const walk = currentRel => {
+    const abs = path.join(ROOT, currentRel);
+    for (const entry of fs.readdirSync(abs, { withFileTypes: true })) {
+      const rel = `${currentRel}/${entry.name}`;
+      if (entry.isDirectory()) walk(rel);
+      else if (entry.isFile()) out.push(rel);
+    }
+  };
+  walk(dirRel);
+  return out.sort();
+}
+
 function tweePassageNames(file) {
   return fs.readFileSync(file, 'utf8').split(/\r?\n/)
     .map(line => line.match(/^::\s*(.*?)\s*(?:\[.*\])?\s*$/))
@@ -98,9 +124,31 @@ test('boot.json is valid and declares existing resources', () => {
   const missing = [];
   for (const item of collectManifestPaths(boot)) {
     assertSafeRelativeManifestPath(item);
-    if (!fs.existsSync(path.join(ROOT, item))) missing.push(item);
+    if (!existsExactCase(item)) missing.push(item);
   }
-  assert.deepEqual(missing, [], `manifest resources missing: ${missing.join(', ')}`);
+  assert.deepEqual(missing, [], `manifest resources missing or case-mismatched: ${missing.join(', ')}`);
+});
+
+test('boot.json and disk files in scripts/, game/, css/, scriptEarly/, addon-replace/ match bidirectionally with exact case', () => {
+  const boot = readBoot();
+  const manifestPaths = new Set(collectManifestPaths(boot));
+  const managedDirs = ['scripts', 'game', 'css', 'scriptEarly', 'addon-replace'];
+
+  const unlisted = [];
+  for (const dir of managedDirs) {
+    for (const rel of walkRelativeFiles(dir)) {
+      if (!manifestPaths.has(rel)) unlisted.push(rel);
+    }
+  }
+  assert.deepEqual(unlisted, [], `disk files missing from boot.json: ${unlisted.join(', ')}`);
+
+  for (const rel of manifestPaths) {
+    assert.equal(existsExactCase(rel), true, `manifest path missing or exact case mismatch on disk: ${rel}`);
+    assert.equal(/^(?:data|docs|fixtures)\//.test(rel), false, `retired/non-runtime directory must not be in boot.json: ${rel}`);
+  }
+
+  assert.equal(boot.tweeFileList.includes('game/CE_tattoo_widget.twee'), true, 'boot.json must use normalized game/CE_tattoo_widget.twee');
+  assert.equal(manifestPaths.has('game/Ce_tattoo_widget.twee'), false, 'boot.json must not reference legacy Ce_tattoo_widget.twee');
 });
 
 test('all CE JavaScript files pass syntax compilation', () => {

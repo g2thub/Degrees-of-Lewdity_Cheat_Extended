@@ -1,4 +1,4 @@
-:: Ce_tattoo_widget [widget]
+:: CE_tattoo_widget [widget]
 
 <<widget "CE_tattoo_init">>
     <<set _addtattoo to {

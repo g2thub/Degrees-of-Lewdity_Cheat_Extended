@@ -1,3 +1,4 @@
+import ast
 import copy
 import hashlib
 import io
@@ -364,6 +365,28 @@ class StoryDeliveryGateTest(unittest.TestCase):
         report = json.loads(output.getvalue())
         self.assertFalse(report["complete"])
         self.assertEqual(report["metrics"]["series"]["total"], 99)
+
+    def test_all_zipfile_opens_in_tools_use_with_context_manager(self) -> None:
+        tools_dir = ROOT / "tools"
+        violations = []
+        for py_path in sorted(tools_dir.glob("*.py")):
+            tree = ast.parse(py_path.read_text(encoding="utf-8"), filename=str(py_path))
+            with_calls: set[int] = set()
+            for node in ast.walk(tree):
+                if isinstance(node, ast.With):
+                    for item in node.items:
+                        if isinstance(item.context_expr, ast.Call):
+                            with_calls.add(id(item.context_expr))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Call):
+                    func = node.func
+                    is_zipfile = (
+                        (isinstance(func, ast.Attribute) and func.attr == "ZipFile")
+                        or (isinstance(func, ast.Name) and func.id == "ZipFile")
+                    )
+                    if is_zipfile and id(node) not in with_calls:
+                        violations.append(f"{py_path.name}:{node.lineno}")
+        self.assertEqual(violations, [], f"Unclosed ZipFile outside `with` context manager: {violations}")
 
 
 if __name__ == "__main__":

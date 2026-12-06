@@ -52,7 +52,7 @@ function sendWardrobeCloth(type, index, color, accColor, api) {
 	const safeMain = normalizeColorArg(color, api);
 	const safeAcc = normalizeColorArg(accColor, api);
 	Wikifier.wikifyEval(
-		`<<generalSend "wardrobe" ${JSON.stringify(type)} ${index} ${JSON.stringify(safeMain)} ${JSON.stringify(safeAcc)}>>`
+		`<<generalSend "wardrobe" ${JSON.stringify(type)} ${Number(index)} ${JSON.stringify(safeMain)} ${JSON.stringify(safeAcc)}>>`
 	);
 	return true;
 }
@@ -193,7 +193,7 @@ api.wearGenitalsByName = function (name) {
 			item.name_cap === name ||
 			item.name === name
 		) {
-			Wikifier.wikifyEval(`<<genitalswear ${i}>>`);
+			Wikifier.wikifyEval(`<<genitalswear ${Number(i)}>>`);
 			Wikifier.wikifyEval(`<<set $worn.genitals.origin to "Temple">>`);
 			return true;
 		}

@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Machine-verifiable G0-G6 completion gate for the Story Launcher.
+"""Machine-verifiable G0-G6 completion gate for the retired 0.5.10.12 Story Launcher ledger.
 
-The project no longer runs browser/host E2E.  Source adaptation is proven by
+For the retired 0.5.10.12 historical ledger, source adaptation is proven by
 reproducible unit/contract evidence; ``nodeE2E`` is retained only as a legacy
-audit field and never gates promotion.
+0.5.10.12 audit field and never gates promotion.  Active 0.5.13.8 Cloud Browser
+E2E is governed separately by ``data/story/0.5.13.8/release-profile.json`` and
+``.github/workflows/e2e-browser.yml``.
 """
 
 import argparse
@@ -295,8 +297,8 @@ def evaluate(series_catalog, worklist, registry, evidence, *, root=ROOT, queue_s
         item = node_contracts.get(event_id, {})
         missing_checks = NODE_CONTRACT_CHECKS - _passed_names(item.get("checks"))
         # Contract evidence must cover the lifecycle states that can expose
-        # stale writes or failed compensation.  Browser E2E is retired, so
-        # these fixture declarations are the portable regression evidence.
+        # stale writes or failed compensation.  For the retired 0.5.10.12
+        # baseline, fixture declarations serve as portable regression evidence.
         missing_fixtures = FIXTURE_CLASSES - set(item.get("fixtures", []))
         if missing_checks or missing_fixtures:
             g5.append(
