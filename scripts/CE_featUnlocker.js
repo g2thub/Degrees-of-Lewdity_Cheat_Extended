@@ -291,9 +291,10 @@ Macro.add("CE_FeatUnlockerPanel", {
 		/* ===============================
 		 * 建立最外層面板容器
 		 * =============================== */
+		const panelOutput = this.output;
 		const root = document.createElement("div");
 		root.className = "dol-settings dol-shadow";
-		this.output.appendChild(root);
+		panelOutput.appendChild(root);
 
 		/* ===============================
 		 * UI 狀態
@@ -301,7 +302,8 @@ Macro.add("CE_FeatUnlockerPanel", {
 		 * 使用 window 保存狀態，避免面板重繪後
 		 * 搜尋內容、頁碼、篩選條件全部重置。
 		 * =============================== */
-		const state = window.CE_FeatUnlockerState ??= {
+		const rootObj = ceFeatGetRoot();
+		const state = rootObj.CE_FeatUnlockerState ??= {
 			page: 1,        // 目前頁碼
 			perPage: 10,    // 每頁顯示數量
 			filter: "all",  // all / unlocked / locked
@@ -345,23 +347,41 @@ Macro.add("CE_FeatUnlockerPanel", {
 		 *   unlocked: 是否已解鎖
 		 * }
 		 * =============================== */
+		const DEFAULT_SEARCH_DEBOUNCE_MS = 120;
+		const featSearchCache = new WeakMap();
+		const getFeatSearchText = (featObj, key, title, desc, hint) => {
+			if (featObj && typeof featObj === "object") {
+				const cached = featSearchCache.get(featObj);
+				if (cached && cached.key === key && cached.title === title && cached.desc === desc && cached.hint === hint) {
+					return cached.text;
+				}
+				const text = [key, title, desc, hint].join(" ").toLowerCase();
+				featSearchCache.set(featObj, { key, title, desc, hint, text });
+				return text;
+			}
+			return [key, title, desc, hint].join(" ").toLowerCase();
+		};
+
 		const getFeatList = () => {
 			const setupObj = ceFeatGetSetup();
 			const feats = (setupObj?.feats && typeof setupObj.feats === "object") ? setupObj.feats : {};
-			const unlockedKeys = getUnlockedKeys();
+			const unlockedKeys = new Set(getUnlockedKeys());
 
 			return Object.keys(feats)
 				.filter(key => isValidFeatKey(key))
 				.map(key => {
-					const feat = (feats[key] && typeof feats[key] === "object") ? feats[key] : {};
-					const unlocked = unlockedKeys.includes(key);
+					const feat = (feats[key] && typeof feats[key] === "object") ? feats[key] : null;
+					const title = feat?.title ?? key;
+					const desc = feat?.desc ?? "";
+					const hint = feat?.hint ?? "";
 
 					return {
 						key,
-						title: feat.title ?? key,
-						desc: feat.desc ?? "",
-						hint: feat.hint ?? "",
-						unlocked,
+						title,
+						desc,
+						hint,
+						unlocked: unlockedKeys.has(key),
+						searchText: getFeatSearchText(feat, key, title, desc, hint),
 					};
 				});
 		};
@@ -423,43 +443,275 @@ Macro.add("CE_FeatUnlockerPanel", {
 		};
 
 		/* ===============================
-		 * 主渲染函式
-		 *
-		 * 每次：
-		 * - 搜尋內容改變
-		 * - 篩選條件改變
-		 * - 換頁
-		 * - 解鎖 / 上鎖
-		 *
-		 * 都會重新呼叫 render() 更新畫面。
+		 * 固定外殼 DOM（保持搜尋框持久掛載）
 		 * =============================== */
-		const render = () => {
-			root.innerHTML = "";
+		let isComposing = false;
+		let searchTimer = null;
+		let hasPendingSearch = false;
+
+		const clearSearchTimer = () => {
+			if (searchTimer !== null && typeof clearTimeout === "function") {
+				clearTimeout(searchTimer);
+			}
+			searchTimer = null;
+			hasPendingSearch = false;
+		};
+
+		const flushPendingSearch = () => {
+			if (hasPendingSearch && !isComposing) {
+				clearSearchTimer();
+				if (state.search !== searchInput.value) {
+					state.search = searchInput.value;
+					state.page = 1;
+				}
+			}
+		};
+
+		const commitSearchNow = () => {
+			clearSearchTimer();
+			if (state.search !== searchInput.value) {
+				state.search = searchInput.value;
+				state.page = 1;
+				renderResults();
+			}
+		};
+
+		const scheduleSearch = () => {
+			const rawDelay = rootObj.CE_FeatUnlockerSearchDebounceMs;
+			const delay = (typeof rawDelay === "number" && Number.isFinite(rawDelay) && rawDelay >= 0)
+				? rawDelay
+				: DEFAULT_SEARCH_DEBOUNCE_MS;
+			if (delay === 0 || typeof setTimeout !== "function") {
+				commitSearchNow();
+				return;
+			}
+			clearSearchTimer();
+			hasPendingSearch = true;
+			searchTimer = setTimeout(() => {
+				searchTimer = null;
+				if (!hasPendingSearch || isComposing) return;
+				const isAttached = typeof panelOutput?.contains === "function"
+					? panelOutput.contains(root)
+					: (Array.isArray(panelOutput?.children) ? panelOutput.children.includes(root) : true);
+				if (!isAttached) return;
+				hasPendingSearch = false;
+				if (state.search !== searchInput.value) {
+					state.search = searchInput.value;
+					state.page = 1;
+					renderResults();
+				}
+			}, delay);
+		};
+
+		root.appendChild(
+			el("div", { className: "dol-header" }, [
+				el("span", {
+					className: "dol-title",
+					text: "🏆 成就解锁器 (Achievement Unlocker)",
+				}),
+			])
+		);
+
+		const body = el("div", { className: "dol-body" });
+		root.appendChild(body);
+
+		body.appendChild(
+			el("div", {
+				className: "dol-desc",
+				text: "管理当前存档与浏览器本地全局成就，可单独解锁、上锁，或一键批量处理。",
+			})
+		);
+
+		body.appendChild(el("br"));
+
+		/* ===============================
+		 * 全局操作區
+		 * =============================== */
+		body.appendChild(
+			el("div", { className: "dol-header" }, [
+				el("span", {
+					className: "dol-title",
+					text: "全局操作 (Bulk Operations)",
+				}),
+			])
+		);
+
+		body.appendChild(el("br"));
+
+		const unlockAllBtn = button("一键解锁全部成就 (Unlock All)", () => {
+			flushPendingSearch();
+			unlockAllFeats();
+			renderResults();
+		});
+		const resetAllBtn = button("一键重置全部成就 (Reset All)", () => {
+			flushPendingSearch();
+			resetAllFeats();
+			state.page = 1;
+			renderResults();
+		});
+		const bulkNotice = el("div", {
+			className: "dol-desc",
+			style: {
+				fontSize: "0.85em",
+				color: "gray",
+				marginTop: "6px",
+			},
+		});
+
+		body.appendChild(
+			el("div", { className: "dol-section" }, [
+				el("div", {
+					className: "dol-btn",
+					style: {
+						display: "flex",
+						gap: "10px",
+						flexWrap: "wrap",
+					},
+				}, [
+					unlockAllBtn,
+					resetAllBtn,
+				]),
+				bulkNotice,
+			])
+		);
+
+		body.appendChild(el("br"));
+		body.appendChild(el("br"));
+
+		/* ===============================
+		 * 成就列表標題
+		 * =============================== */
+		body.appendChild(
+			el("div", { className: "dol-header" }, [
+				el("span", {
+					className: "dol-title",
+					text: "成就列表 (Achievement List)",
+				}),
+			])
+		);
+
+		body.appendChild(el("br"));
+
+		const listSection = el("div", { className: "dol-section" });
+		body.appendChild(listSection);
+
+		/* ===============================
+		 * 搜尋框（持久掛載於結果容器外）
+		 * =============================== */
+		const searchInput = el("input", {
+			attrs: {
+				type: "text",
+				placeholder: "搜索成就标题 / 描述 / 提示...",
+			},
+			style: {
+				flex: "1",
+				minWidth: "180px",
+				padding: "4px",
+			},
+			on: {
+				compositionstart() {
+					isComposing = true;
+					clearSearchTimer();
+				},
+				compositionend() {
+					isComposing = false;
+					commitSearchNow();
+				},
+				input(event) {
+					if (isComposing || event?.isComposing === true) return;
+					scheduleSearch();
+				},
+				change() {
+					if (!isComposing) commitSearchNow();
+				},
+				search() {
+					if (!isComposing) commitSearchNow();
+				},
+			},
+		});
+
+		searchInput.value = state.search;
+
+		/* ===============================
+		 * 篩選選單
+		 * =============================== */
+		const filterSelect = el("select", {
+			style: { padding: "4px" },
+			on: {
+				change() {
+					flushPendingSearch();
+					state.filter = filterSelect.value;
+					state.page = 1;
+					renderResults();
+				},
+			},
+		});
+
+		[
+			["all", "全部"],
+			["unlocked", "已解锁"],
+			["locked", "未解锁"],
+		].forEach(([value, text]) => {
+			const option = el("option", {
+				text,
+				attrs: { value },
+			});
+
+			if (state.filter === value) {
+				option.selected = true;
+			}
+
+			filterSelect.appendChild(option);
+		});
+
+		/* 搜尋 + 篩選列 */
+		listSection.appendChild(
+			el("div", {
+				style: {
+					display: "flex",
+					gap: "8px",
+					flexWrap: "wrap",
+					alignItems: "center",
+					marginBottom: "10px",
+				},
+			}, [
+				searchInput,
+				filterSelect,
+			])
+		);
+
+		/* 動態結果容器：僅重繪列表與分頁 */
+		const resultsContainer = el("div", { className: "CE-feat-results" });
+		listSection.appendChild(resultsContainer);
+
+		/* ===============================
+		 * 局部結果渲染函式
+		 *
+		 * 僅重繪 resultsContainer 與操作狀態，
+		 * 保持搜尋輸入框與焦點、中文輸入法狀態不被重建。
+		 * =============================== */
+		const renderResults = () => {
+			resultsContainer.innerHTML = "";
 
 			/* 取得全部成就 */
 			const allFeats = getFeatList();
 			const sandboxLocked = ceFeatIsSandboxActive();
 
+			unlockAllBtn.disabled = sandboxLocked;
+			resetAllBtn.disabled = sandboxLocked;
+			bulkNotice.textContent = sandboxLocked
+				? "⏸ 沙盒试玩 (Scene Sandbox) 激活期间已禁止修改当前存档与全局成就 localStorage。"
+				: "※ 解锁或重置会直接同步修改当前存档及浏览器的本地全局成就 localStorage。";
+			bulkNotice.style.color = sandboxLocked ? "#d9534f" : "gray";
+
 			/* ===============================
 			 * 套用篩選與搜尋
 			 * =============================== */
+			const keyword = state.search.trim().toLowerCase();
 			let filtered = allFeats.filter(feat => {
 				if (state.filter === "unlocked" && !feat.unlocked) return false;
 				if (state.filter === "locked" && feat.unlocked) return false;
-
-				const keyword = state.search.trim().toLowerCase();
-
-				if (keyword) {
-					const text = [
-						feat.key,
-						feat.title,
-						feat.desc,
-						feat.hint,
-					].join(" ").toLowerCase();
-
-					if (!text.includes(keyword)) return false;
-				}
-
+				if (keyword && !feat.searchText.includes(keyword)) return false;
 				return true;
 			});
 
@@ -473,175 +725,10 @@ Macro.add("CE_FeatUnlockerPanel", {
 			const pageItems = filtered.slice(start, start + state.perPage);
 
 			/* ===============================
-			 * 標題區
-			 * =============================== */
-			root.appendChild(
-				el("div", { className: "dol-header" }, [
-					el("span", {
-						className: "dol-title",
-						text: "🏆 成就解锁器 (Achievement Unlocker)",
-					}),
-				])
-			);
-
-			const body = el("div", { className: "dol-body" });
-			root.appendChild(body);
-
-			body.appendChild(
-				el("div", {
-					className: "dol-desc",
-					text: "管理当前存档与浏览器本地全局成就，可单独解锁、上锁，或一键批量处理。",
-				})
-			);
-
-			body.appendChild(el("br"));
-
-			/* ===============================
-			 * 全局操作區
-			 * =============================== */
-			body.appendChild(
-				el("div", { className: "dol-header" }, [
-					el("span", {
-						className: "dol-title",
-						text: "全局操作 (Bulk Operations)",
-					}),
-				])
-			);
-
-			body.appendChild(el("br"));
-
-			body.appendChild(
-				el("div", { className: "dol-section" }, [
-					el("div", {
-						className: "dol-btn",
-						style: {
-							display: "flex",
-							gap: "10px",
-							flexWrap: "wrap",
-						},
-					}, [
-						button("一键解锁全部成就 (Unlock All)", () => {
-							unlockAllFeats();
-							render();
-						}, sandboxLocked),
-
-						button("一键重置全部成就 (Reset All)", () => {
-							resetAllFeats();
-							state.page = 1;
-							render();
-						}, sandboxLocked),
-					]),
-
-					el("div", {
-						className: "dol-desc",
-						text: sandboxLocked
-							? "⏸ 沙盒试玩 (Scene Sandbox) 激活期间已禁止修改当前存档与全局成就 localStorage。"
-							: "※ 解锁或重置会直接同步修改当前存档及浏览器的本地全局成就 localStorage。",
-						style: {
-							fontSize: "0.85em",
-							color: sandboxLocked ? "#d9534f" : "gray",
-							marginTop: "6px",
-						},
-					}),
-				])
-			);
-
-			body.appendChild(el("br"));
-			body.appendChild(el("br"));
-
-			/* ===============================
-			 * 成就列表標題
-			 * =============================== */
-			body.appendChild(
-				el("div", { className: "dol-header" }, [
-					el("span", {
-						className: "dol-title",
-						text: "成就列表 (Achievement List)",
-					}),
-				])
-			);
-
-			body.appendChild(el("br"));
-
-			const listSection = el("div", { className: "dol-section" });
-			body.appendChild(listSection);
-
-			/* ===============================
-			 * 搜尋框
-			 * =============================== */
-			const searchInput = el("input", {
-				attrs: {
-					type: "text",
-					placeholder: "搜索成就标题 / 描述 / 提示...",
-				},
-				style: {
-					flex: "1",
-					minWidth: "180px",
-					padding: "4px",
-				},
-				on: {
-					input() {
-						state.search = this.value;
-						state.page = 1;
-						render();
-					},
-				},
-			});
-
-			searchInput.value = state.search;
-
-			/* ===============================
-			 * 篩選選單
-			 * =============================== */
-			const filterSelect = el("select", {
-				style: { padding: "4px" },
-				on: {
-					change() {
-						state.filter = this.value;
-						state.page = 1;
-						render();
-					},
-				},
-			});
-
-			[
-				["all", "全部"],
-				["unlocked", "已解锁"],
-				["locked", "未解锁"],
-			].forEach(([value, text]) => {
-				const option = el("option", {
-					text,
-					attrs: { value },
-				});
-
-				if (state.filter === value) {
-					option.selected = true;
-				}
-
-				filterSelect.appendChild(option);
-			});
-
-			/* 搜尋 + 篩選列 */
-			listSection.appendChild(
-				el("div", {
-					style: {
-						display: "flex",
-						gap: "8px",
-						flexWrap: "wrap",
-						alignItems: "center",
-						marginBottom: "10px",
-					},
-				}, [
-					searchInput,
-					filterSelect,
-				])
-			);
-
-			/* ===============================
 			 * 沒有搜尋結果時顯示提示
 			 * =============================== */
 			if (pageItems.length === 0) {
-				listSection.appendChild(
+				resultsContainer.appendChild(
 					el("div", {
 						className: "dol-desc",
 						text: "没有符合条件的成就。",
@@ -697,8 +784,9 @@ Macro.add("CE_FeatUnlockerPanel", {
 					style: { whiteSpace: "nowrap" },
 				}, [
 					button(feat.unlocked ? "上锁 (Lock)" : "解锁 (Unlock)", () => {
+						flushPendingSearch();
 						toggleFeat(feat.key, !feat.unlocked);
-						render();
+						renderResults();
 					}, sandboxLocked),
 				]);
 
@@ -716,13 +804,13 @@ Macro.add("CE_FeatUnlockerPanel", {
 					])
 				);
 
-				listSection.appendChild(card);
+				resultsContainer.appendChild(card);
 			}
 
 			/* ===============================
 			 * 分頁按鈕
 			 * =============================== */
-			listSection.appendChild(
+			resultsContainer.appendChild(
 				el("div", {
 					style: {
 						display: "flex",
@@ -733,8 +821,9 @@ Macro.add("CE_FeatUnlockerPanel", {
 					},
 				}, [
 					button("上一页", () => {
+						flushPendingSearch();
 						state.page--;
-						render();
+						renderResults();
 					}, state.page <= 1),
 
 					el("span", {
@@ -743,15 +832,16 @@ Macro.add("CE_FeatUnlockerPanel", {
 					}),
 
 					button("下一页", () => {
+						flushPendingSearch();
 						state.page++;
-						render();
+						renderResults();
 					}, state.page >= totalPages),
 				])
 			);
 		};
 
 		/* 初次渲染 */
-		render();
+		renderResults();
 	},
 });
 }

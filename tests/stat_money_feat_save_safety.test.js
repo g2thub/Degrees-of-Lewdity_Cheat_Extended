@@ -816,3 +816,126 @@ test('CE_featUnlocker: blocks all feat and dolFeats writes while CEStorySandbox 
   assert.equal(updated, 1);
   assert.equal(displayCalls, 1);
 });
+
+test('CE_featUnlocker (#57 AC1): keeps search input persistently mounted outside results container and handles Chinese IME composition and debounce', t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+
+  const storage = new Map();
+  const macros = new Map();
+  const doc = createMinimalDocument();
+  const findAll = (node, pred) => {
+    if (!node) return [];
+    const out = pred(node) ? [node] : [];
+    for (const child of node.children || []) out.push(...findAll(child, pred));
+    return out;
+  };
+  const dispatch = (node, eventName, eventObj = {}) => {
+    for (const fn of [...(node.listeners[eventName] || [])]) {
+      fn.call(node, { type: eventName, ...eventObj });
+    }
+  };
+
+  const V = {
+    feats: {
+      locked: false,
+      currentSave: {},
+      allSaves: { points: 0, specialClothes: [], seeds: [] },
+    },
+  };
+
+  const ctx = runScript('scripts/CE_featUnlocker.js', {
+    console: { log() {}, warn() {}, error() {} },
+    document: doc,
+    setTimeout: (fn, ms) => setTimeout(fn, ms),
+    clearTimeout: id => clearTimeout(id),
+    V,
+    State: { variables: V },
+    setup: {
+      feats: {
+        points: 0,
+        specialClothes: [],
+        seeds: [],
+        featA: { title: '成就甲', desc: '测试成就一', hint: '' },
+        featB: { title: 'Bravo', desc: 'Second feat', hint: '' },
+        featC: { title: 'Charlie', desc: 'Third feat', hint: '' },
+      },
+      specialClothesSets: {},
+    },
+    updateFeats: () => {},
+    displayFeat: () => {},
+    localStorage: {
+      getItem: k => storage.get(k) ?? null,
+      setItem: (k, v) => storage.set(k, v),
+    },
+    Macro: {
+      add(name, def) {
+        macros.set(name, def);
+      },
+    },
+  });
+
+  const output = new doc.MiniNode('div');
+  macros.get('CE_FeatUnlockerPanel').handler.call({ output });
+
+  const initialInputs = findAll(output, n => n.tagName === 'INPUT');
+  assert.equal(initialInputs.length, 1);
+  const searchInput = initialInputs[0];
+  const resultsEl = findAll(output, n => String(n.className || '').split(/\s+/).includes('CE-feat-results'))[0];
+  assert.ok(resultsEl, 'CE-feat-results dynamic container must exist');
+  assert.equal(findAll(resultsEl, n => n === searchInput).length, 0, 'search input must stay outside CE-feat-results');
+
+  // 1) IME composition skips premature renders on intermediate pinyin inputs
+  dispatch(searchInput, 'compositionstart');
+  searchInput.value = 'cheng';
+  dispatch(searchInput, 'input', { isComposing: true });
+  searchInput.value = 'chengjiu';
+  dispatch(searchInput, 'input', { isComposing: true });
+  t.mock.timers.tick(500);
+  assert.equal(ctx.CE_FeatUnlockerState.search, '');
+  assert.equal(output.collectText().join('\n').includes('共 3 项'), true);
+  assert.equal(findAll(output, n => n.tagName === 'INPUT')[0], searchInput);
+
+  // Composition end commits Chinese query immediately without recreating input
+  searchInput.value = '成就甲';
+  dispatch(searchInput, 'compositionend');
+  assert.equal(ctx.CE_FeatUnlockerState.search, '成就甲');
+  assert.equal(output.collectText().join('\n').includes('共 1 项'), true);
+  assert.equal(output.collectText().join('\n').includes('成就甲'), true);
+  assert.equal(findAll(output, n => n.tagName === 'INPUT')[0], searchInput);
+
+  // 2) Debounce coalesces rapid English keystrokes and preserves input across unlock & filter updates
+  searchInput.value = '';
+  dispatch(searchInput, 'input');
+  t.mock.timers.tick(300);
+  assert.equal(output.collectText().join('\n').includes('共 3 项'), true);
+
+  searchInput.value = 'B';
+  dispatch(searchInput, 'input');
+  t.mock.timers.tick(40);
+  assert.equal(ctx.CE_FeatUnlockerState.search, '');
+
+  searchInput.value = 'Br';
+  dispatch(searchInput, 'input');
+  t.mock.timers.tick(40);
+  assert.equal(ctx.CE_FeatUnlockerState.search, '');
+
+  searchInput.value = 'Bravo';
+  dispatch(searchInput, 'input');
+  t.mock.timers.tick(300);
+  assert.equal(ctx.CE_FeatUnlockerState.search, 'Bravo');
+  assert.equal(output.collectText().join('\n').includes('共 1 项'), true);
+  assert.equal(findAll(output, n => n.tagName === 'INPUT')[0], searchInput);
+
+  // Clicking unlock button & changing filter keep exact same searchInput DOM node
+  const unlockBtn = output.findButtons().find(b => b.textContent.includes('解锁 (Unlock)'));
+  assert.ok(unlockBtn);
+  dispatch(unlockBtn, 'click');
+  assert.equal(findAll(output, n => n.tagName === 'INPUT')[0], searchInput);
+  assert.equal(Boolean(V.feats.currentSave.featB), true);
+
+  const filterSelect = findAll(output, n => n.tagName === 'SELECT')[0];
+  filterSelect.value = 'unlocked';
+  dispatch(filterSelect, 'change');
+  assert.equal(findAll(output, n => n.tagName === 'INPUT')[0], searchInput);
+  assert.equal(output.collectText().join('\n').includes('Bravo'), true);
+});
