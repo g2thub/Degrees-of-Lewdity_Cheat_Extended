@@ -1,6 +1,6 @@
 /**
  * Generated Schema v2 Launch Recipe catalog by tools/build_story_catalog.py.
- * Source SHA-256: 7a77850c7c11afaa8a179dacf10d63279a0019d9f7fccab24669c3583ecade95
+ * Source SHA-256: a13538b7f514358b8305480532116b0733c07b6eab95bc06d76ef6744b32476a
  * Do not edit event definitions in this file.
  */
 (function (root, factory) {
