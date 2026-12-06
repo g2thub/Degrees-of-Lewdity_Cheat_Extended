@@ -403,7 +403,7 @@ export function isBlockingConsoleError(text, url = "") {
   );
 }
 
-async function startHarnessServer({ hostHtml, maplebirchZip, ceRoot }) {
+export async function startHarnessServer({ hostHtml, maplebirchZip, ceRoot }) {
   const harnessPath = path.resolve(ceRoot, "tools", "runtime_baseline_harness.py");
   const child = spawn(
     "python3",

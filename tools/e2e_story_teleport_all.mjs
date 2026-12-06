@@ -1,0 +1,1240 @@
+#!/usr/bin/env node
+/** Sharded real-browser E2E verifier covering every Story Event, Full Map Teleport, and UI launch. */
+
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import {
+  TINY_PNG,
+  TINY_SVG,
+  installNetworkIsolation,
+  isAllowedNetworkUrl,
+  isBlockingConsoleError,
+  isIgnorableAssetConsoleError,
+  isIgnorableAssetUrl,
+  startHarnessServer,
+} from "./e2e_browser_smoke.mjs";
+
+const require = createRequire(import.meta.url);
+const REBOOT_EVERY_RUNS = 150;
+const RAW_ERROR_TEXT_RE = /Error:\s*<<|Error:\s*cannot execute macro|An error has occurred|\[object Object\]/i;
+
+/**
+ * Partition an array deterministically across shards using modulo distribution.
+ */
+export function selectShardItems(items, shardIndex = 0, shardCount = 1) {
+  if (!Array.isArray(items)) {
+    throw new TypeError("items must be an array");
+  }
+  if (!Number.isInteger(shardCount) || shardCount < 1) {
+    throw new RangeError(`shardCount must be an integer >= 1, got ${shardCount}`);
+  }
+  if (!Number.isInteger(shardIndex) || shardIndex < 0 || shardIndex >= shardCount) {
+    throw new RangeError(`shardIndex must be within [0, ${shardCount - 1}], got ${shardIndex}`);
+  }
+  if (shardCount === 1) return [...items];
+  return items.filter((_, idx) => idx % shardCount === shardIndex);
+}
+
+/**
+ * Extract an exact <<widget "name">>...<</widget>> block from a widget passage's Twee text.
+ */
+export function extractWidgetBlockFromPassageText(passageText, widgetName) {
+  if (typeof passageText !== "string" || typeof widgetName !== "string" || !widgetName.trim()) {
+    return null;
+  }
+  const escaped = widgetName.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const openRe = new RegExp(`<<widget\\s+(?:"${escaped}"|'${escaped}'|${escaped})(?:\\s+[^>]*)?>>`, "m");
+  const openMatch = openRe.exec(passageText);
+  if (!openMatch) return null;
+  const closeIdx = passageText.indexOf("<</widget>>", openMatch.index + openMatch[0].length);
+  if (closeIdx < 0) return passageText.slice(openMatch.index);
+  return passageText.slice(openMatch.index, closeIdx + "<</widget>>".length);
+}
+
+/**
+ * Strictly evaluate a browser teleport probe result and return `{ ok, reasons }`.
+ */
+export function evaluateTeleportProbe(probe = {}, options = {}) {
+  const reasons = [];
+  const mode = options.mode || probe.mode || "live";
+  const expectedChainPassages = Array.isArray(options.expectedChainPassages)
+    ? options.expectedChainPassages
+    : null;
+
+  if (probe.launchOk !== true) {
+    const detail = probe.detailReason
+      || probe.launchReason
+      || probe.diagnostics?.[0]?.code
+      || "unknown";
+    reasons.push(`launch-failed:${detail}`);
+  }
+  if (Array.isArray(probe.pageErrors) && probe.pageErrors.length > 0) {
+    reasons.push("pageerror");
+  }
+  if (Array.isArray(probe.blockingConsoleErrors) && probe.blockingConsoleErrors.length > 0) {
+    reasons.push("blocking-console-error");
+  }
+  if (Array.isArray(probe.httpErrors) && probe.httpErrors.length > 0) {
+    reasons.push("http-error");
+  }
+  if (Array.isArray(probe.requestFailures) && probe.requestFailures.length > 0) {
+    reasons.push("request-failed");
+  }
+  if (Array.isArray(probe.domErrors) && probe.domErrors.length > 0) {
+    reasons.push("dom-error");
+  }
+  if (Array.isArray(probe.dolErrorsLog) && probe.dolErrorsLog.length > 0) {
+    reasons.push("dol-errors-log");
+  }
+  if (probe.endEventError) {
+    reasons.push("endeventerror");
+  }
+  if (probe.hasRawErrorText) {
+    reasons.push("raw-error-text");
+  }
+  if (probe.passageEmpty) {
+    reasons.push("empty-passage");
+  }
+  if (!(Number(probe.linkCount) > 0)) {
+    reasons.push("zero-links");
+  }
+  if (probe.pendingRuntimeAfter) {
+    reasons.push("pending-runtime-not-settled");
+  }
+
+  if (probe.triggerKind === "chain") {
+    if (!probe.currentPassage || probe.currentPassage === "Bedroom") {
+      reasons.push("chain-stayed-in-bedroom");
+    } else if (expectedChainPassages && expectedChainPassages.length > 0 && !expectedChainPassages.includes(probe.currentPassage)) {
+      reasons.push(`chain-unexpected-passage:${probe.currentPassage}`);
+    }
+  }
+
+  if (
+    probe.expectedMovedFrom
+    && probe.expectedDest
+    && probe.expectedDest !== probe.expectedMovedFrom
+    && probe.currentPassage === probe.expectedMovedFrom
+  ) {
+    reasons.push("teleport-did-not-move");
+  }
+
+  if (probe.requireOverlayClosed && probe.overlayVisibleAfter) {
+    reasons.push("overlay-remained-open");
+  }
+  if (probe.uiButtonDisabled) {
+    reasons.push("ui-launch-button-disabled");
+  }
+  if (Array.isArray(probe.uiLaunchErrors) && probe.uiLaunchErrors.length > 0) {
+    reasons.push("ui-launch-error-banner");
+  }
+
+  if (mode === "sandbox") {
+    if (probe.sandboxActiveDuring !== true) {
+      reasons.push("sandbox-not-active-during");
+    } else {
+      if (probe.exitOk !== true) {
+        reasons.push("sandbox-exit-failed");
+      }
+      if (probe.sandboxActiveAfterExit !== false) {
+        reasons.push("sandbox-active-after-exit");
+      }
+      if (probe.restoredPassage !== "Bedroom") {
+        reasons.push(`sandbox-restored-passage-mismatch:${probe.restoredPassage || "none"}`);
+      }
+      if (Array.isArray(probe.exitDomErrors) && probe.exitDomErrors.length > 0) {
+        reasons.push("sandbox-exit-dom-error");
+      }
+      if (Array.isArray(probe.exitDolErrorsLog) && probe.exitDolErrorsLog.length > 0) {
+        reasons.push("sandbox-exit-dol-errors-log");
+      }
+      if (Array.isArray(probe.exitPageErrors) && probe.exitPageErrors.length > 0) {
+        reasons.push("sandbox-exit-pageerror");
+      }
+      if (Array.isArray(probe.exitBlockingConsoleErrors) && probe.exitBlockingConsoleErrors.length > 0) {
+        reasons.push("sandbox-exit-blocking-console-error");
+      }
+    }
+  }
+
+  return {
+    ok: reasons.length === 0,
+    reasons,
+  };
+}
+
+function parseBoolFlag(rawValue, defaultValue) {
+  if (rawValue === undefined) return defaultValue;
+  const normalized = String(rawValue).trim().toLowerCase();
+  if (normalized === "true" || normalized === "1" || normalized === "yes") return true;
+  if (normalized === "false" || normalized === "0" || normalized === "no") return false;
+  throw new Error(`Invalid boolean flag value: ${rawValue}`);
+}
+
+function parseArgs(argv) {
+  const args = {};
+  for (let i = 0; i < argv.length; i += 1) {
+    const token = argv[i];
+    if (!token.startsWith("--")) {
+      throw new Error(`Unexpected positional argument: ${token}`);
+    }
+    const key = token.slice(2);
+    const value = argv[i + 1];
+    if (!value || value.startsWith("--")) {
+      throw new Error(`Missing value for --${key}`);
+    }
+    args[key] = value;
+    i += 1;
+  }
+  for (const required of ["host-html", "maplebirch-zip", "ce-root", "output-dir"]) {
+    if (!args[required]) {
+      throw new Error(`Missing required argument --${required}`);
+    }
+  }
+  const shardIndex = args["shard-index"] !== undefined ? Number.parseInt(args["shard-index"], 10) : 0;
+  const shardCount = args["shard-count"] !== undefined ? Number.parseInt(args["shard-count"], 10) : 1;
+  if (!Number.isInteger(shardCount) || shardCount < 1) {
+    throw new Error(`Invalid --shard-count: ${args["shard-count"]}`);
+  }
+  if (!Number.isInteger(shardIndex) || shardIndex < 0 || shardIndex >= shardCount) {
+    throw new Error(`Invalid --shard-index: ${args["shard-index"]} (shardCount=${shardCount})`);
+  }
+  return {
+    hostHtml: args["host-html"],
+    maplebirchZip: args["maplebirch-zip"],
+    ceRoot: args["ce-root"],
+    outputDir: args["output-dir"],
+    summaryFile: args["summary-file"] || null,
+    shardIndex,
+    shardCount,
+    includeMapTeleport: parseBoolFlag(args["include-map-teleport"], shardIndex === 0),
+    includeUiLaunch: parseBoolFlag(args["include-ui-launch"], shardIndex === 0),
+  };
+}
+
+function createCollectors() {
+  return {
+    pageErrors: [],
+    consoleErrorEntries: [],
+    httpErrors: [],
+    requestFailures: [],
+    dialogs: [],
+  };
+}
+
+function resetCollectors(collectors) {
+  collectors.pageErrors.length = 0;
+  collectors.consoleErrorEntries.length = 0;
+  collectors.httpErrors.length = 0;
+  collectors.requestFailures.length = 0;
+  collectors.dialogs.length = 0;
+}
+
+function snapshotCollectorErrors(collectors) {
+  const nonAssetErrors = collectors.consoleErrorEntries.filter(
+    item => !isIgnorableAssetConsoleError(item.text, item.url),
+  );
+  const blockingConsoleErrors = nonAssetErrors
+    .filter(item => isBlockingConsoleError(item.text, item.url))
+    .map(item => item.entry);
+  return {
+    pageErrors: [...collectors.pageErrors],
+    blockingConsoleErrors,
+    httpErrors: [...collectors.httpErrors],
+    requestFailures: [...collectors.requestFailures],
+    dialogs: [...collectors.dialogs],
+  };
+}
+
+async function waitForEngineIdle(page, timeout = 5000) {
+  await page.waitForFunction(
+    () => {
+      const eng = window.SugarCube?.Engine || window.Engine;
+      return typeof eng?.isIdle !== "function" || eng.isIdle();
+    },
+    null,
+    { polling: "raf", timeout },
+  );
+}
+
+async function waitTwoRafs(page) {
+  await page.evaluate(() => new Promise(resolve => {
+    requestAnimationFrame(() => requestAnimationFrame(resolve));
+  }));
+}
+
+async function bootFreshSession(browser, readyUrl, blockedRequests) {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await context.addInitScript(() => {
+    try {
+      window.localStorage.setItem("verifiedAge", "true");
+    } catch {
+      // Ignore storage restrictions before origin load.
+    }
+  });
+  const page = await context.newPage();
+  const originUrl = new URL(readyUrl).origin;
+  await installNetworkIsolation(context, {
+    originUrl,
+    tinyPng: TINY_PNG,
+    tinySvg: TINY_SVG,
+    blockedRequests,
+  });
+
+  const collectors = createCollectors();
+  page.on("console", msg => {
+    if (msg.type() !== "error") return;
+    const locUrl = typeof msg.location === "function" ? msg.location()?.url || "" : "";
+    const text = msg.text();
+    const entry = locUrl ? `[error] ${text} (${locUrl})` : `[error] ${text}`;
+    collectors.consoleErrorEntries.push({ text, url: locUrl, entry });
+  });
+  page.on("response", response => {
+    const status = response.status();
+    const url = response.url();
+    if (status >= 400 && !isIgnorableAssetUrl(url)) {
+      collectors.httpErrors.push({ status, url });
+    }
+  });
+  page.on("requestfailed", req => {
+    const url = req.url();
+    if (isAllowedNetworkUrl(url) && !isIgnorableAssetUrl(url)) {
+      collectors.requestFailures.push({ url, errorText: req.failure()?.errorText || "failed" });
+    }
+  });
+  page.on("pageerror", err => {
+    collectors.pageErrors.push(err.stack || err.message || String(err));
+  });
+  page.on("dialog", async dialog => {
+    collectors.dialogs.push({ type: dialog.type(), message: dialog.message() });
+    await dialog.accept();
+  });
+
+  await page.goto(readyUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.waitForFunction(() => Boolean(window.CE_RUNTIME_BASELINE_RESULT), null, { timeout: 90000 });
+
+  await page.evaluate(() => {
+    const dialog = document.getElementById("ui-dialog-body");
+    if (dialog && (dialog.textContent || "").toLowerCase().includes("maplebirch")) {
+      const cb = dialog.querySelector('input[type="checkbox"]');
+      if (cb && !cb.checked) cb.click();
+      const btn = Array.from(dialog.querySelectorAll("button"))
+        .find(b => (b.textContent || "").toLowerCase().includes("understand"));
+      if (btn) btn.click();
+    }
+  });
+  await waitForEngineIdle(page, 10000);
+
+  await page.evaluate(() => {
+    const sc = window.SugarCube || {};
+    const state = sc.State || window.State;
+    const engine = sc.Engine || window.Engine;
+    const story = sc.Story || window.Story;
+    if (state.passage === "Start" && story.has("Start2")) {
+      engine.play("Start2");
+    }
+  });
+  await page.waitForFunction(
+    () => {
+      const v = (window.SugarCube?.State || window.State)?.variables;
+      return Boolean(v?.player && v?.worn && v?.NPCName);
+    },
+    null,
+    { polling: "raf", timeout: 15000 },
+  );
+  await waitForEngineIdle(page, 10000);
+
+  await page.evaluate(() => {
+    const sc = window.SugarCube || {};
+    const engine = sc.Engine || window.Engine;
+    const story = sc.Story || window.Story;
+    if (story.has("Bedroom")) engine.play("Bedroom");
+  });
+  await page.waitForFunction(
+    () => (window.SugarCube?.State || window.State)?.passage === "Bedroom",
+    null,
+    { polling: "raf", timeout: 15000 },
+  );
+  await waitForEngineIdle(page, 10000);
+  await waitTwoRafs(page);
+
+  const bootResult = await page.evaluate(() => {
+    const result = window.CE_RUNTIME_BASELINE_RESULT;
+    window.__ceMasterSnap = window.setup.CEStorySandbox.helpers.captureStateSnapshot(window, {
+      includeStorage: true,
+    });
+    const mods = Array.isArray(result?.mods) ? result.mods : [];
+    const ceMod = mods.find(m => m.name === "cheat extended");
+    const mbMod = mods.find(m => m.name === "maplebirch");
+    return {
+      status: result?.status || null,
+      gameVersion: result?.gameVersion || null,
+      modLoaderVersion: result?.modLoaderVersion || null,
+      modCount: mods.length,
+      ceVersion: ceMod?.version || null,
+      maplebirchVersion: mbMod?.version || null,
+    };
+  });
+
+  return {
+    context,
+    page,
+    collectors,
+    bootResult,
+    runsOnPage: 0,
+  };
+}
+
+async function restoreCleanBedroom(session, browser, readyUrl, blockedRequests, forceReboot = false) {
+  if (!forceReboot && session.runsOnPage < REBOOT_EVERY_RUNS) {
+    try {
+      const resetRes = await session.page.evaluate(() => {
+        const sc = window.SugarCube || {};
+        const state = sc.State || window.State;
+        const sandbox = window.setup?.CEStorySandbox;
+        const runtime = window.setup?.CEStoryRuntime;
+        if (typeof sandbox?.isActive === "function" && sandbox.isActive()) {
+          sandbox.exit({ navigate: false });
+        }
+        if (typeof runtime?.getPending === "function" && runtime.getPending() && typeof runtime.cancel === "function") {
+          runtime.cancel("e2e-reset");
+        }
+        if (typeof window.closeOverlay === "function") {
+          try { window.closeOverlay(); } catch {}
+        }
+        const overlay = document.getElementById("customOverlay");
+        if (overlay && !overlay.classList.contains("hidden")) {
+          overlay.classList.add("hidden");
+        }
+        if (!window.__ceMasterSnap) {
+          return { ok: false, reason: "missing-master-snap" };
+        }
+        const restored = sandbox.helpers.restoreStateSnapshot(window, window.__ceMasterSnap, {
+          restoreStorage: true,
+          navigate: true,
+        });
+        if (Array.isArray(window.Errors?.log)) {
+          window.Errors.log.length = 0;
+        }
+        if (state?.variables) {
+          delete state.variables.endeventerror;
+        }
+        return {
+          ok: Boolean(restored?.ok),
+          passage: state?.passage || null,
+          sandboxActive: Boolean(sandbox?.isActive?.()),
+          errorsLen: Array.isArray(window.Errors?.log) ? window.Errors.log.length : 0,
+        };
+      });
+      await waitForEngineIdle(session.page, 5000);
+      await waitTwoRafs(session.page);
+      const settled = await session.page.evaluate(() => {
+        const sc = window.SugarCube || {};
+        const state = sc.State || window.State;
+        const sandbox = window.setup?.CEStorySandbox;
+        return {
+          passage: state?.passage || null,
+          sandboxActive: Boolean(sandbox?.isActive?.()),
+        };
+      });
+      if (resetRes.ok && settled.passage === "Bedroom" && !settled.sandboxActive) {
+        return session;
+      }
+    } catch {
+      // Fall through to fresh session reboot when reset fails.
+    }
+  }
+
+  try {
+    await session.context.close();
+  } catch {
+    // Ignore already closed contexts.
+  }
+  return bootFreshSession(browser, readyUrl, blockedRequests);
+}
+
+async function readDomRuntimeProbe(page) {
+  const raw = await page.evaluate(() => {
+    const sc = window.SugarCube || {};
+    const state = sc.State || window.State;
+    const vars = state?.variables || window.V || {};
+    const sandbox = window.setup?.CEStorySandbox;
+    const runtime = window.setup?.CEStoryRuntime;
+    const errNodes = Array.from(
+      document.querySelectorAll("#passages .error, #passages .error-view, #passages .error-source, #error-reporter .error-view"),
+    );
+    const domErrors = errNodes
+      .map(el => String(el.textContent || "").trim())
+      .filter(Boolean);
+    const dolErrorsLog = Array.isArray(window.Errors?.log)
+      ? window.Errors.log.map(item => {
+          if (typeof item === "string") return item;
+          if (item && typeof item === "object") {
+            return String(item.message || item.error || JSON.stringify(item));
+          }
+          return String(item);
+        })
+      : [];
+    const passageContainer = document.querySelector("#passages .passage") || document.querySelector("#passages");
+    const passageText = String(passageContainer?.innerText ?? passageContainer?.textContent ?? "").trim();
+    const links = document.querySelectorAll(
+      '#passages a.link-internal, #passages a.macro-link, #passages a[data-passage], #passages button.macro-button, #passages .link-internal, #passages a, #passages button, #passages input[type="button"], #passages input[type="submit"]',
+    );
+    const overlay = document.getElementById("customOverlay");
+    const overlayVisible = Boolean(
+      overlay
+      && !overlay.classList.contains("hidden")
+      && !overlay.parentElement?.classList?.contains("hidden")
+      && window.getComputedStyle(overlay).display !== "none"
+      && window.getComputedStyle(overlay).visibility !== "hidden"
+      && (!overlay.parentElement || (
+        window.getComputedStyle(overlay.parentElement).display !== "none"
+        && window.getComputedStyle(overlay.parentElement).visibility !== "hidden"
+      )),
+    );
+    return {
+      currentPassage: state?.passage || null,
+      sandboxActive: Boolean(sandbox?.isActive?.()),
+      pendingRuntime: Boolean(runtime?.getPending?.()),
+      domErrors,
+      dolErrorsLog,
+      endEventError: vars.endeventerror ?? null,
+      passageText,
+      linkCount: links.length,
+      overlayVisible,
+    };
+  });
+
+  return {
+    ...raw,
+    passageEmpty: raw.passageText.length === 0,
+    hasRawErrorText: RAW_ERROR_TEXT_RE.test(raw.passageText),
+    passageSnippet: raw.passageText.slice(0, 350),
+  };
+}
+
+function poolContainerLabel(recipe) {
+  const trigger = recipe?.trigger || {};
+  if (trigger.kind !== "pool-pin") return null;
+  return trigger.poolPassage || trigger.poolWidget || trigger.pool || trigger.poolName || trigger.entryPassage || null;
+}
+
+function poolPinIdLabel(recipe) {
+  const trigger = recipe?.trigger || {};
+  if (trigger.kind !== "pool-pin") return null;
+  return trigger.pinId || trigger.poolEventId || trigger.event || trigger.target || trigger.eventId || null;
+}
+
+async function runSingleStoryEvent(sessionState, browser, readyUrl, blockedRequests, recipe, mode) {
+  let session = await restoreCleanBedroom(sessionState, browser, readyUrl, blockedRequests, false);
+  session.runsOnPage += 1;
+  resetCollectors(session.collectors);
+
+  await session.page.evaluate(() => {
+    const sc = window.SugarCube || {};
+    const state = sc.State || window.State;
+    if (Array.isArray(window.Errors?.log)) window.Errors.log.length = 0;
+    if (state?.variables) delete state.variables.endeventerror;
+  });
+
+  const launchRes = await session.page.evaluate(({ recipeObj, runMode }) => {
+    const runner = window.setup.CEStoryRecipeRunner;
+    const res = runner.launch(
+      recipeObj,
+      runMode === "sandbox"
+        ? { mode: "sandbox" }
+        : { mode: "live", confirmRisk: () => true, confirmChastityEquip: () => true },
+    );
+    return {
+      ok: Boolean(res?.ok),
+      reason: res?.reason || null,
+      detailReason: res?.detailReason || null,
+      error: res?.error || null,
+      diagnostics: Array.isArray(res?.diagnostics)
+        ? res.diagnostics
+        : (res?.diagnostic ? [res.diagnostic] : []),
+    };
+  }, { recipeObj: recipe, runMode: mode });
+
+  await waitForEngineIdle(session.page, 5000);
+  if (recipe.trigger?.kind === "chain" && launchRes.ok) {
+    try {
+      await session.page.waitForFunction(
+        () => {
+          const eng = window.SugarCube?.Engine || window.Engine;
+          const rt = window.setup?.CEStoryRuntime;
+          const idle = typeof eng?.isIdle !== "function" || eng.isIdle();
+          const noPending = typeof rt?.getPending !== "function" || rt.getPending() == null;
+          return idle && noPending;
+        },
+        null,
+        { polling: "raf", timeout: 5000 },
+      );
+    } catch {
+      // Handled via pendingRuntimeAfter check below.
+    }
+  }
+  await waitTwoRafs(session.page);
+
+  const launchErrors = snapshotCollectorErrors(session.collectors);
+  const domProbe = await readDomRuntimeProbe(session.page);
+
+  let exitProbe = {
+    exitOk: null,
+    sandboxActiveAfterExit: null,
+    restoredPassage: null,
+    exitDomErrors: [],
+    exitDolErrorsLog: [],
+    exitPageErrors: [],
+    exitBlockingConsoleErrors: [],
+  };
+
+  if (mode === "sandbox" && domProbe.sandboxActive) {
+    resetCollectors(session.collectors);
+    await session.page.evaluate(() => {
+      if (Array.isArray(window.Errors?.log)) window.Errors.log.length = 0;
+    });
+    const exitResult = await session.page.evaluate(() => {
+      const res = window.setup.CEStorySandbox.exit();
+      return { ok: Boolean(res?.ok) };
+    });
+    await waitForEngineIdle(session.page, 5000);
+    await waitTwoRafs(session.page);
+    const afterExitProbe = await readDomRuntimeProbe(session.page);
+    const exitNet = snapshotCollectorErrors(session.collectors);
+    exitProbe = {
+      exitOk: exitResult.ok,
+      sandboxActiveAfterExit: afterExitProbe.sandboxActive,
+      restoredPassage: afterExitProbe.currentPassage,
+      exitDomErrors: afterExitProbe.domErrors,
+      exitDolErrorsLog: afterExitProbe.dolErrorsLog,
+      exitPageErrors: exitNet.pageErrors,
+      exitBlockingConsoleErrors: exitNet.blockingConsoleErrors,
+    };
+  }
+
+  const probe = {
+    mode,
+    triggerKind: recipe.trigger?.kind || "unknown",
+    launchOk: launchRes.ok,
+    launchReason: launchRes.reason,
+    detailReason: launchRes.detailReason,
+    launchError: launchRes.error,
+    diagnostics: launchRes.diagnostics,
+    sandboxActiveDuring: domProbe.sandboxActive,
+    currentPassage: domProbe.currentPassage,
+    domErrors: domProbe.domErrors,
+    dolErrorsLog: domProbe.dolErrorsLog,
+    endEventError: domProbe.endEventError,
+    hasRawErrorText: domProbe.hasRawErrorText,
+    passageEmpty: domProbe.passageEmpty,
+    linkCount: domProbe.linkCount,
+    pendingRuntimeAfter: domProbe.pendingRuntime,
+    passageSnippet: domProbe.passageSnippet,
+    ...launchErrors,
+    ...exitProbe,
+  };
+
+  const verdict = evaluateTeleportProbe(probe, { mode });
+  const needsReboot =
+    launchErrors.pageErrors.length > 0
+    || exitProbe.exitPageErrors.length > 0
+    || (mode === "sandbox" && domProbe.sandboxActive && (
+      !exitProbe.exitOk || exitProbe.sandboxActiveAfterExit || exitProbe.restoredPassage !== "Bedroom"
+    ));
+
+  if (needsReboot || mode === "live") {
+    session = await restoreCleanBedroom(session, browser, readyUrl, blockedRequests, needsReboot);
+  }
+
+  return {
+    session,
+    result: {
+      ok: verdict.ok,
+      reasons: verdict.reasons,
+      ...probe,
+    },
+  };
+}
+
+async function runFullMapTeleportSuite(sessionState, browser, readyUrl, blockedRequests) {
+  let session = await restoreCleanBedroom(sessionState, browser, readyUrl, blockedRequests, false);
+  const destinations = await session.page.evaluate(() => {
+    const cat = window.setup.CEFullMapTeleport.getCatalog() || {};
+    const ordered = [];
+    const seen = new Set();
+    const pushDest = name => {
+      const key = typeof name === "string" ? name.trim() : "";
+      if (!key || seen.has(key)) return;
+      seen.add(key);
+      ordered.push(key);
+    };
+    for (const p of cat.majorAreas || []) pushDest(p);
+    for (const row of cat.cheatsTeleport || []) pushDest(row?.passage);
+    for (const p of cat.debugDestinations || []) pushDest(p);
+    return ordered;
+  });
+
+  const destResults = [];
+  for (const dest of destinations) {
+    session = await restoreCleanBedroom(session, browser, readyUrl, blockedRequests, false);
+    session.runsOnPage += 1;
+    resetCollectors(session.collectors);
+
+    const teleRes = await session.page.evaluate(async target => {
+      if (Array.isArray(window.Errors?.log)) window.Errors.log.length = 0;
+      const state = window.SugarCube?.State || window.State;
+      if (state?.variables) delete state.variables.endeventerror;
+      return window.setup.CEFullMapTeleport.teleportTo(target, { skipConfirmation: true });
+    }, dest);
+
+    await waitForEngineIdle(session.page, 5000);
+    await waitTwoRafs(session.page);
+    const collectorsSnap = snapshotCollectorErrors(session.collectors);
+    const domProbe = await readDomRuntimeProbe(session.page);
+
+    const probe = {
+      mode: "live",
+      triggerKind: "map-teleport",
+      dest,
+      expectedMovedFrom: "Bedroom",
+      expectedDest: dest,
+      launchOk: Boolean(teleRes?.ok),
+      launchReason: teleRes?.reason || null,
+      detailReason: teleRes?.decision?.reason || null,
+      currentPassage: domProbe.currentPassage,
+      domErrors: domProbe.domErrors,
+      dolErrorsLog: domProbe.dolErrorsLog,
+      endEventError: domProbe.endEventError,
+      hasRawErrorText: domProbe.hasRawErrorText,
+      passageEmpty: domProbe.passageEmpty,
+      linkCount: domProbe.linkCount,
+      pendingRuntimeAfter: domProbe.pendingRuntime,
+      passageSnippet: domProbe.passageSnippet,
+      ...collectorsSnap,
+    };
+    const verdict = evaluateTeleportProbe(probe, { mode: "live" });
+    destResults.push({ ok: verdict.ok, reasons: verdict.reasons, ...probe });
+
+    const needsReboot = collectorsSnap.pageErrors.length > 0;
+    session = await restoreCleanBedroom(session, browser, readyUrl, blockedRequests, needsReboot);
+  }
+
+  const specialHomeSpecs = [
+    { home: "ivoryPrison", expectedPassage: "Lake Ruin Prison" },
+    { home: "tentaclePlains", expectedPassage: "Tentacle Plains" },
+  ];
+  const specialHomeResults = [];
+  for (const spec of specialHomeSpecs) {
+    session = await restoreCleanBedroom(session, browser, readyUrl, blockedRequests, false);
+    session.runsOnPage += 1;
+    resetCollectors(session.collectors);
+
+    const homeRes = await session.page.evaluate(async homeKey => {
+      if (Array.isArray(window.Errors?.log)) window.Errors.log.length = 0;
+      const state = window.SugarCube?.State || window.State;
+      if (state?.variables) delete state.variables.endeventerror;
+      return window.setup.CEFullMapTeleport.teleportHome(homeKey, { skipConfirmation: true });
+    }, spec.home);
+
+    await waitForEngineIdle(session.page, 5000);
+    await waitTwoRafs(session.page);
+    const collectorsSnap = snapshotCollectorErrors(session.collectors);
+    const domProbe = await readDomRuntimeProbe(session.page);
+
+    const probe = {
+      mode: "live",
+      triggerKind: "special-home",
+      home: spec.home,
+      expectedMovedFrom: "Bedroom",
+      expectedDest: spec.expectedPassage,
+      launchOk: Boolean(homeRes?.ok),
+      launchReason: homeRes?.reason || null,
+      detailReason: homeRes?.decision?.reason || null,
+      currentPassage: domProbe.currentPassage,
+      domErrors: domProbe.domErrors,
+      dolErrorsLog: domProbe.dolErrorsLog,
+      endEventError: domProbe.endEventError,
+      hasRawErrorText: domProbe.hasRawErrorText,
+      passageEmpty: domProbe.passageEmpty,
+      linkCount: domProbe.linkCount,
+      pendingRuntimeAfter: domProbe.pendingRuntime,
+      passageSnippet: domProbe.passageSnippet,
+      ...collectorsSnap,
+    };
+    const verdict = evaluateTeleportProbe(probe, { mode: "live" });
+    if (verdict.ok && domProbe.currentPassage !== spec.expectedPassage) {
+      verdict.ok = false;
+      verdict.reasons.push(`special-home-passage-mismatch:${domProbe.currentPassage}`);
+    }
+    specialHomeResults.push({ ok: verdict.ok, reasons: verdict.reasons, ...probe });
+
+    const needsReboot = collectorsSnap.pageErrors.length > 0;
+    session = await restoreCleanBedroom(session, browser, readyUrl, blockedRequests, needsReboot);
+  }
+
+  return {
+    session,
+    destinations: destResults,
+    specialHomes: specialHomeResults,
+  };
+}
+
+async function runUiClickThroughSuite(sessionState, browser, readyUrl, blockedRequests) {
+  let session = await restoreCleanBedroom(sessionState, browser, readyUrl, blockedRequests, false);
+  const selectedCases = await session.page.evaluate(() => {
+    const events = window.setup.CEStoryCatalog.EVENTS || [];
+    const pick = (label, pred) => {
+      const found = events.find(pred);
+      return found ? { label, eventId: found.eventId, triggerKind: found.trigger?.kind, defaultMode: found.defaultMode } : null;
+    };
+    return [
+      pick("ui-passage", e => e.eventId === "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal-gold-3")
+        || pick("ui-passage", e => e.trigger?.kind === "passage" && e.playabilityTier === "L2"),
+      pick("ui-pool-pin-passage", e => e.groupId === "occupation:fishing" && e.trigger?.kind === "pool-pin" && e.playabilityTier === "L2"),
+      pick("ui-pool-pin-widget", e => e.trigger?.kind === "pool-pin" && (e.trigger?.pool === "eventsstreet" || e.trigger?.poolWidget === "eventsstreet")),
+      pick("ui-widget", e => e.trigger?.kind === "widget" && e.playabilityTier === "L2"),
+      pick("ui-chain", e => e.eventId === "dol-0.5.10.12:dance-studio:dancing-lesson")
+        || pick("ui-chain", e => e.trigger?.kind === "chain"),
+    ].filter(Boolean);
+  });
+
+  const cases = [];
+  for (const item of selectedCases) {
+    session = await restoreCleanBedroom(session, browser, readyUrl, blockedRequests, false);
+    session.runsOnPage += 1;
+    resetCollectors(session.collectors);
+
+    await session.page.evaluate(() => {
+      if (Array.isArray(window.Errors?.log)) window.Errors.log.length = 0;
+      const state = window.SugarCube?.State || window.State;
+      if (state?.variables) delete state.variables.endeventerror;
+      window.CEiconClicked();
+    });
+    await session.page.waitForSelector('#cheat_extended_options button[data-tab-id="storyEvents"]', { timeout: 10000 });
+    await session.page.waitForFunction(
+      () => Boolean(document.querySelector("#cheat_extended_options button.CEtabSelected")),
+      null,
+      { timeout: 10000 },
+    );
+    await session.page.click('#cheat_extended_options button[data-tab-id="storyEvents"]');
+    await session.page.waitForSelector(".CE-story-events .CE-story-search", { timeout: 10000 });
+
+    const searchInput = session.page.locator(".CE-story-events .CE-story-search");
+    await searchInput.fill(item.eventId);
+    await searchInput.dispatchEvent("change");
+
+    const launchBtnSelector = `.CE-story-event[data-event-id="${item.eventId}"] .CE-story-launch`;
+    await session.page.waitForSelector(launchBtnSelector, { timeout: 10000 });
+
+    const preClickState = await session.page.evaluate(selector => {
+      const btn = document.querySelector(selector);
+      const card = btn?.closest(".CE-story-event");
+      const diagNodes = card ? Array.from(card.querySelectorAll(".CE-story-diagnostics li")) : [];
+      return {
+        disabled: Boolean(btn?.disabled),
+        diagnosticsText: diagNodes.map(n => n.textContent.trim()).filter(Boolean),
+      };
+    }, launchBtnSelector);
+
+    let uiLaunchErrors = [];
+    if (!preClickState.disabled) {
+      await session.page.click(launchBtnSelector);
+      await waitForEngineIdle(session.page, 5000);
+      if (item.triggerKind === "chain") {
+        try {
+          await session.page.waitForFunction(
+            () => {
+              const eng = window.SugarCube?.Engine || window.Engine;
+              const rt = window.setup?.CEStoryRuntime;
+              return (typeof eng?.isIdle !== "function" || eng.isIdle())
+                && (typeof rt?.getPending !== "function" || rt.getPending() == null);
+            },
+            null,
+            { polling: "raf", timeout: 5000 },
+          );
+        } catch {
+          // Evaluated below via pendingRuntimeAfter.
+        }
+      }
+      await waitTwoRafs(session.page);
+      uiLaunchErrors = await session.page.evaluate(eventId => {
+        const cardErrs = Array.from(
+          document.querySelectorAll(`.CE-story-event[data-event-id="${eventId}"] .CE-story-launch-error`),
+        ).map(el => el.textContent.trim()).filter(Boolean);
+        const bannerErrs = Array.from(
+          document.querySelectorAll(".CE-story-launch-status"),
+        ).map(el => el.textContent.trim()).filter(Boolean);
+        return [...cardErrs, ...bannerErrs];
+      }, item.eventId);
+    }
+
+    const collectorsSnap = snapshotCollectorErrors(session.collectors);
+    const domProbe = await readDomRuntimeProbe(session.page);
+
+    let exitProbe = {
+      exitOk: null,
+      sandboxActiveAfterExit: null,
+      restoredPassage: null,
+      exitDomErrors: [],
+      exitDolErrorsLog: [],
+      exitPageErrors: [],
+      exitBlockingConsoleErrors: [],
+    };
+    if (item.defaultMode === "sandbox" && domProbe.sandboxActive) {
+      resetCollectors(session.collectors);
+      const exitRes = await session.page.evaluate(() => {
+        const res = window.setup.CEStorySandbox.exit();
+        return { ok: Boolean(res?.ok) };
+      });
+      await waitForEngineIdle(session.page, 5000);
+      await waitTwoRafs(session.page);
+      const afterExit = await readDomRuntimeProbe(session.page);
+      const exitNet = snapshotCollectorErrors(session.collectors);
+      exitProbe = {
+        exitOk: exitRes.ok,
+        sandboxActiveAfterExit: afterExit.sandboxActive,
+        restoredPassage: afterExit.currentPassage,
+        exitDomErrors: afterExit.domErrors,
+        exitDolErrorsLog: afterExit.dolErrorsLog,
+        exitPageErrors: exitNet.pageErrors,
+        exitBlockingConsoleErrors: exitNet.blockingConsoleErrors,
+      };
+    }
+
+    const probe = {
+      label: item.label,
+      eventId: item.eventId,
+      mode: item.defaultMode,
+      triggerKind: item.triggerKind,
+      launchOk: !preClickState.disabled && uiLaunchErrors.length === 0,
+      uiButtonDisabled: preClickState.disabled,
+      uiDiagnostics: preClickState.diagnosticsText,
+      uiLaunchErrors,
+      requireOverlayClosed: true,
+      overlayVisibleAfter: domProbe.overlayVisible,
+      sandboxActiveDuring: domProbe.sandboxActive,
+      currentPassage: domProbe.currentPassage,
+      domErrors: domProbe.domErrors,
+      dolErrorsLog: domProbe.dolErrorsLog,
+      endEventError: domProbe.endEventError,
+      hasRawErrorText: domProbe.hasRawErrorText,
+      passageEmpty: domProbe.passageEmpty,
+      linkCount: domProbe.linkCount,
+      pendingRuntimeAfter: domProbe.pendingRuntime,
+      passageSnippet: domProbe.passageSnippet,
+      ...collectorsSnap,
+      ...exitProbe,
+    };
+    const verdict = evaluateTeleportProbe(probe, { mode: item.defaultMode });
+    cases.push({ ok: verdict.ok, reasons: verdict.reasons, ...probe });
+
+    session = await restoreCleanBedroom(
+      session,
+      browser,
+      readyUrl,
+      blockedRequests,
+      collectorsSnap.pageErrors.length > 0,
+    );
+  }
+
+  return { session, cases };
+}
+
+function collectFailingTargetNames(storyEventResults, mapTeleportResults, specialHomeResults, uiCases, recipeMap) {
+  const targets = new Set();
+  const add = val => {
+    if (typeof val === "string" && val.trim()) targets.add(val.trim());
+  };
+
+  for (const row of storyEventResults) {
+    const anyFailed = Object.values(row.runs || {}).some(run => !run.ok);
+    if (!anyFailed) continue;
+    const recipe = recipeMap.get(row.eventId);
+    const t = recipe?.trigger || {};
+    add(t.passage);
+    add(t.target);
+    add(t.poolPassage);
+    add(t.poolWidget);
+    add(t.pool);
+    add(t.poolName);
+    add(t.widget);
+    add(t.widgetName);
+    add(t.containerPassage);
+    add(t.followPassage);
+    add(t.entryPassage);
+    add(t.storyStart);
+    add(recipe?.entryPassage);
+    add(recipe?.storyStart);
+  }
+  for (const row of mapTeleportResults) {
+    if (!row.ok) add(row.dest);
+  }
+  for (const row of specialHomeResults) {
+    if (!row.ok) add(row.expectedDest);
+  }
+  for (const row of uiCases) {
+    if (row.ok) continue;
+    const recipe = recipeMap.get(row.eventId);
+    const t = recipe?.trigger || {};
+    add(t.passage);
+    add(t.poolPassage);
+    add(t.poolWidget);
+    add(t.pool);
+    add(t.widget);
+    add(t.containerPassage);
+    add(t.entryPassage);
+    add(t.storyStart);
+  }
+  return [...targets].sort();
+}
+
+async function dumpFailingSources(page, targetNames) {
+  if (!targetNames.length) return {};
+  const rawLookup = await page.evaluate(names => {
+    const story = window.SugarCube?.Story || window.Story;
+    const widgetPassages = typeof story?.lookupWith === "function"
+      ? story.lookupWith(p => Array.isArray(p?.tags) && p.tags.includes("widget"))
+          .map(p => ({ title: p.title || p.name || "", text: String(p.text || "") }))
+      : [];
+    const passages = {};
+    for (const name of names) {
+      if (typeof story?.has === "function" && story.has(name)) {
+        passages[name] = String(story.get(name)?.text || "");
+      }
+    }
+    return { passages, widgetPassages };
+  }, targetNames);
+
+  const out = {};
+  for (const name of targetNames) {
+    if (Object.prototype.hasOwnProperty.call(rawLookup.passages, name)) {
+      out[name] = {
+        kind: "passage",
+        passageTitle: name,
+        source: rawLookup.passages[name],
+      };
+      continue;
+    }
+    let foundWidget = null;
+    for (const wp of rawLookup.widgetPassages) {
+      const block = extractWidgetBlockFromPassageText(wp.text, name);
+      if (block) {
+        foundWidget = { kind: "widget", passageTitle: wp.title, source: block };
+        break;
+      }
+    }
+    out[name] = foundWidget || { kind: "missing", passageTitle: null, source: null };
+  }
+  return out;
+}
+
+function formatShardMarkdown(report) {
+  const c = report.counts;
+  const lines = [
+    `## Story Teleport Exhaustive E2E — Shard ${report.shardIndex}/${report.shardCount}`,
+    "",
+    `- **Passed**: ${report.passed ? "PASSED" : "FAILED"} (totalFailures=${c.totalFailures}, blockedOutbound=${report.blockedRequests.length})`,
+    `- **Sandbox (all shard events)**: ${c.sandboxPassed}/${c.sandboxTotal} passed (${c.sandboxFailed} failed)`,
+    `- **Live (defaultMode=live events)**: ${c.livePassed}/${c.liveTotal} passed (${c.liveFailed} failed)`,
+  ];
+  if (report.mapTeleport.included) {
+    lines.push(
+      `- **Full Map Teleport**: ${c.mapTeleportPassed}/${c.mapTeleportTotal} passed (${c.mapTeleportFailed} failed)`,
+      `- **Special Homes**: ${c.specialHomesPassed}/${c.specialHomesTotal} passed (${c.specialHomesFailed} failed)`,
+    );
+  }
+  if (report.uiLaunch.included) {
+    lines.push(`- **UI Click-Through**: ${c.uiLaunchPassed}/${c.uiLaunchTotal} passed (${c.uiLaunchFailed} failed)`);
+  }
+  return lines.join("\n") + "\n";
+}
+
+async function run() {
+  const args = parseArgs(process.argv.slice(2));
+  const outputDir = path.resolve(args.outputDir);
+  fs.mkdirSync(outputDir, { recursive: true });
+
+  const nodePathDirs = (process.env.NODE_PATH || "")
+    .split(path.delimiter)
+    .filter(Boolean);
+  const { chromium } = require(
+    require.resolve("playwright", { paths: [process.cwd(), ...nodePathDirs] }),
+  );
+
+  const { ready, stop } = await startHarnessServer({
+    hostHtml: args.hostHtml,
+    maplebirchZip: args.maplebirchZip,
+    ceRoot: args.ceRoot,
+  });
+
+  const blockedRequests = [];
+  let browser;
+  let report;
+  let failingSources = {};
+
+  try {
+    browser = await chromium.launch({ headless: true });
+    let session = await bootFreshSession(browser, ready.url, blockedRequests);
+
+    const allEvents = await session.page.evaluate(() => {
+      return window.setup.CEStoryCatalog.EVENTS || [];
+    });
+    const shardEvents = selectShardItems(allEvents, args.shardIndex, args.shardCount);
+    const recipeMap = new Map(shardEvents.map(ev => [ev.eventId, ev]));
+
+    const storyEventResults = [];
+    for (let idx = 0; idx < shardEvents.length; idx += 1) {
+      const recipe = shardEvents[idx];
+      const entryRecord = {
+        eventId: recipe.eventId,
+        playabilityTier: recipe.playabilityTier,
+        triggerKind: recipe.trigger?.kind || "unknown",
+        interactionForm: recipe.interactionForm,
+        groupId: recipe.groupId,
+        defaultMode: recipe.defaultMode,
+        riskLevel: recipe.riskLevel,
+        poolContainer: poolContainerLabel(recipe),
+        pinId: poolPinIdLabel(recipe),
+        runs: {},
+      };
+
+      const sbRun = await runSingleStoryEvent(
+        session, browser, ready.url, blockedRequests, recipe, "sandbox",
+      );
+      session = sbRun.session;
+      entryRecord.runs.sandbox = sbRun.result;
+
+      if (recipe.defaultMode === "live") {
+        const liveRun = await runSingleStoryEvent(
+          session, browser, ready.url, blockedRequests, recipe, "live",
+        );
+        session = liveRun.session;
+        entryRecord.runs.live = liveRun.result;
+      }
+
+      storyEventResults.push(entryRecord);
+    }
+
+    let mapTeleportOut = { included: args.includeMapTeleport, destinations: [], specialHomes: [] };
+    if (args.includeMapTeleport) {
+      const mt = await runFullMapTeleportSuite(session, browser, ready.url, blockedRequests);
+      session = mt.session;
+      mapTeleportOut = {
+        included: true,
+        destinations: mt.destinations,
+        specialHomes: mt.specialHomes,
+      };
+    }
+
+    let uiLaunchOut = { included: args.includeUiLaunch, cases: [] };
+    if (args.includeUiLaunch) {
+      const ui = await runUiClickThroughSuite(session, browser, ready.url, blockedRequests);
+      session = ui.session;
+      uiLaunchOut = {
+        included: true,
+        cases: ui.cases,
+      };
+    }
+
+    const failingTargets = collectFailingTargetNames(
+      storyEventResults,
+      mapTeleportOut.destinations,
+      mapTeleportOut.specialHomes,
+      uiLaunchOut.cases,
+      recipeMap,
+    );
+    failingSources = await dumpFailingSources(session.page, failingTargets);
+
+    const sandboxRuns = storyEventResults.map(r => r.runs.sandbox);
+    const liveRuns = storyEventResults.map(r => r.runs.live).filter(Boolean);
+    const sandboxPassed = sandboxRuns.filter(r => r.ok).length;
+    const livePassed = liveRuns.filter(r => r.ok).length;
+    const mapTeleportPassed = mapTeleportOut.destinations.filter(r => r.ok).length;
+    const specialHomesPassed = mapTeleportOut.specialHomes.filter(r => r.ok).length;
+    const uiLaunchPassed = uiLaunchOut.cases.filter(r => r.ok).length;
+
+    const counts = {
+      sandboxTotal: sandboxRuns.length,
+      sandboxPassed,
+      sandboxFailed: sandboxRuns.length - sandboxPassed,
+      liveTotal: liveRuns.length,
+      livePassed,
+      liveFailed: liveRuns.length - livePassed,
+      mapTeleportTotal: mapTeleportOut.destinations.length,
+      mapTeleportPassed,
+      mapTeleportFailed: mapTeleportOut.destinations.length - mapTeleportPassed,
+      specialHomesTotal: mapTeleportOut.specialHomes.length,
+      specialHomesPassed,
+      specialHomesFailed: mapTeleportOut.specialHomes.length - specialHomesPassed,
+      uiLaunchTotal: uiLaunchOut.cases.length,
+      uiLaunchPassed,
+      uiLaunchFailed: uiLaunchOut.cases.length - uiLaunchPassed,
+    };
+    counts.totalFailures =
+      counts.sandboxFailed
+      + counts.liveFailed
+      + counts.mapTeleportFailed
+      + counts.specialHomesFailed
+      + counts.uiLaunchFailed;
+
+    report = {
+      schemaVersion: 1,
+      shardIndex: args.shardIndex,
+      shardCount: args.shardCount,
+      catalogTotal: allEvents.length,
+      shardEventsCount: shardEvents.length,
+      boot: session.bootResult,
+      storyEvents: storyEventResults,
+      mapTeleport: mapTeleportOut,
+      uiLaunch: uiLaunchOut,
+      blockedRequests,
+      counts,
+      passed: counts.totalFailures === 0 && blockedRequests.length === 0,
+    };
+
+    try {
+      await session.context.close();
+    } catch {
+      // Ignore close error on cleanup.
+    }
+  } finally {
+    if (browser) await browser.close();
+    await stop();
+  }
+
+  const reportPath = path.join(outputDir, `story-e2e-shard-${args.shardIndex}.json`);
+  const sourcesPath = path.join(outputDir, `failing-sources-shard-${args.shardIndex}.json`);
+  fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + "\n", "utf8");
+  fs.writeFileSync(sourcesPath, JSON.stringify(failingSources, null, 2) + "\n", "utf8");
+
+  const summaryMd = formatShardMarkdown(report);
+  process.stdout.write(summaryMd);
+  if (args.summaryFile) {
+    fs.appendFileSync(args.summaryFile, summaryMd, "utf8");
+  }
+
+  return report.passed ? 0 : 1;
+}
+
+function isDirectExecution() {
+  if (!process.argv[1]) return false;
+  const selfPath = fileURLToPath(import.meta.url);
+  try {
+    return fs.realpathSync(process.argv[1]) === fs.realpathSync(selfPath);
+  } catch {
+    return path.resolve(process.argv[1]) === path.resolve(selfPath);
+  }
+}
+
+if (isDirectExecution()) {
+  run()
+    .then(code => process.exit(code))
+    .catch(err => {
+      console.error(err?.stack || err);
+      process.exit(1);
+    });
+}
