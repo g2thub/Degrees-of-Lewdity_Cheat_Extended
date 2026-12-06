@@ -446,9 +446,37 @@
         }, namespace);
     }
 
+    function readPreservedStoryEventsUI(host, apis) {
+        const candidates = [apis?.variables, host?.V];
+        for (const rootObj of candidates) {
+            if (rootObj && typeof rootObj === "object"
+                && Object.prototype.hasOwnProperty.call(rootObj, "CE_storyEventsUI")
+                && rootObj.CE_storyEventsUI
+                && typeof rootObj.CE_storyEventsUI === "object") {
+                return cloneValue(rootObj.CE_storyEventsUI, new Map(), host);
+            }
+        }
+        return undefined;
+    }
+
+    function writePreservedStoryEventsUI(host, apis, preserved) {
+        if (preserved === undefined) return;
+        const targets = [apis?.variables, host?.V, apis?.state?.active?.variables];
+        const written = new Set();
+        for (const target of targets) {
+            if (target && typeof target === "object" && !written.has(target)) {
+                written.add(target);
+                target.CE_storyEventsUI = cloneValue(preserved, new Map(), host);
+            }
+        }
+    }
+
     function restoreStateSnapshot(host, snap, options = {}) {
         if (!snap) return { ok: false, navigated: false };
         let apis = resolveHostApis(host);
+        const preservedStoryEventsUI = options.preserveStoryEventsUI === true
+            ? readPreservedStoryEventsUI(host, apis)
+            : undefined;
 
         if (Array.isArray(apis.state?.history) && Array.isArray(snap.history)) {
             apis.state.history.splice(0, apis.state.history.length, ...cloneValue(snap.history, new Map(), host));
@@ -506,6 +534,7 @@
         if (host?.T && typeof host.T === "object" && host.T !== apis.temporary && snap.temporary) {
             restoreObjectInPlace(host.T, snap.temporary, host);
         }
+        writePreservedStoryEventsUI(host, apis, preservedStoryEventsUI);
 
         if (options.restoreStorage && apis.storage) {
             const rawSetItem = apis.storage.setItem?._ceSandboxOriginal || apis.storage.setItem;
@@ -1036,6 +1065,7 @@
             const restored = restoreStateSnapshot(host, currentSnapshot, {
                 restoreStorage: true,
                 navigate: options.navigate !== false,
+                preserveStoryEventsUI: options.preserveStoryEventsUI !== false,
             });
 
             active = false;
