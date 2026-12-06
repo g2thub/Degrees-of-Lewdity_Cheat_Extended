@@ -9,15 +9,24 @@
     function register(target, pluginApi) {
         let installed = false;
         const mount = () => {
-            if (installed) return true;
-            const setup = target.setup;
-            if (!setup || (typeof setup !== "object" && typeof setup !== "function")) return false;
-            if (!Object.isExtensible(setup)) return false;
-            setup.CEStoryWidgetTrigger = pluginApi;
-            installed = true;
+            if (!installed) {
+                const setup = target.setup;
+                if (!setup || (typeof setup !== "object" && typeof setup !== "function")) return false;
+                if (!Object.isExtensible(setup)) return false;
+                setup.CEStoryWidgetTrigger = pluginApi;
+                installed = true;
+            }
+            pluginApi.installNpcClothesCompatGuard?.(target);
             return true;
         };
-        if (mount() || !target.document || typeof target.jQuery !== "function") return installed;
+        if (mount() || !target.document || typeof target.jQuery !== "function") {
+            if (target.document && typeof target.jQuery === "function") {
+                target.jQuery(target.document).one(":storyready.CEStoryWidgetTriggerNpcClothes", () => {
+                    pluginApi.installNpcClothesCompatGuard?.(target);
+                });
+            }
+            return installed;
+        }
         const namespace = ".CEStoryWidgetTriggerRegister";
         const retry = () => {
             if (!mount()) return;
@@ -169,10 +178,60 @@
     function applyWeather(host, vars, weatherName) {
         if (!vars || typeof weatherName !== "string" || !weatherName.trim()) return;
         vars.weather = weatherName;
-        if (typeof host?.setWeather === "function") {
-            try { host.setWeather(weatherName, true); } catch (_) {}
-        } else if (typeof host?.Weather?.WeatherGeneration?.setWeather === "function") {
-            try { host.Weather.WeatherGeneration.setWeather(weatherName, true); } catch (_) {}
+        const weatherTypes = host?.Weather?.genSettings?.weatherTypes;
+        const lower = weatherName.trim().toLowerCase();
+        let effectiveName = weatherName;
+        if (Array.isArray(weatherTypes) && !weatherTypes.some(wt => typeof wt?.name === "string" && wt.name.toLowerCase() === lower)) {
+            if (lower === "rain" || lower === "snow") {
+                effectiveName = "lightPrecipitation";
+            } else if (lower === "overcast") {
+                effectiveName = "heavyClouds";
+            }
+        }
+        const setWeatherFn = typeof host?.setWeather === "function"
+            ? (name, instant) => host.setWeather(name, instant)
+            : (typeof host?.Weather?.WeatherGeneration?.setWeather === "function"
+                ? (name, instant) => host.Weather.WeatherGeneration.setWeather(name, instant)
+                : null);
+        if (setWeatherFn) {
+            if (Array.isArray(vars.weatherObj?.keypointsArr)
+                && vars.weatherObj.keypointsArr.length < 1
+                && typeof host?.Weather?.WeatherGeneration?.updateWeather === "function") {
+                try { host.Weather.WeatherGeneration.updateWeather(); } catch (_) {}
+            }
+            try { setWeatherFn(effectiveName, true); } catch (_) {}
+            if (typeof host?.Weather?.Temperature?.set === "function") {
+                const applyTemperature = targetTemp => {
+                    try {
+                        host.Weather.Temperature.updateTemperature?.();
+                        host.Weather.Temperature.set(targetTemp);
+                        if (typeof host?.DateTime === "function" && Number.isFinite(host?.Time?.date?.timeStamp)) {
+                            const nextDay = new host.DateTime(host.Time.date.timeStamp + 86400);
+                            if (nextDay.month === host.Time.date.month) {
+                                host.Weather.Temperature.set(targetTemp, nextDay);
+                            } else if (Array.isArray(vars.weatherObj?.monthlyTemperatures)
+                                && Array.isArray(vars.weatherObj.monthlyTemperatures[1]?.t)) {
+                                vars.weatherObj.monthlyTemperatures[1].t[0] = targetTemp;
+                            }
+                        }
+                        host.Weather.Temperature.updateTemperature?.();
+                    } catch (_) {}
+                };
+                if (lower === "snow") {
+                    applyTemperature(-10);
+                    if (isPlainObject(vars.weatherObj)) {
+                        vars.weatherObj.snow = Math.max(Number(vars.weatherObj.snow) || 0, 200);
+                    }
+                } else if (lower === "rain") {
+                    applyTemperature(20);
+                } else if (lower === "lightprecipitation" || lower === "heavyprecipitation") {
+                    if ([1, 2, 12].includes(host?.Time?.month) || (Number(vars.weatherObj?.snow) || 0) > 0) {
+                        applyTemperature(-10);
+                    } else {
+                        applyTemperature(20);
+                    }
+                }
+            }
         }
     }
 
@@ -193,6 +252,10 @@
         if (!vars || locationSpec == null) return writes;
         if (typeof locationSpec === "string" && locationSpec.trim()) {
             vars.location = locationSpec;
+            if (locationSpec === "avery_skyscraper" && !isPlainObject(vars.avery_tower)) {
+                vars.avery_tower = { progress: 80 };
+                writes.push({ path: "V.avery_tower", value: vars.avery_tower });
+            }
             writes.push({ path: "V.location", value: locationSpec });
             return writes;
         }
@@ -203,6 +266,10 @@
                 vars[field] = locationSpec[field];
                 writes.push({ path: `V.${field}`, value: locationSpec[field] });
             }
+        }
+        if (vars.location === "avery_skyscraper" && !isPlainObject(vars.avery_tower)) {
+            vars.avery_tower = { progress: 80 };
+            writes.push({ path: "V.avery_tower", value: vars.avery_tower });
         }
         for (const flagField of ["outside", "inwater"]) {
             if (locationSpec[flagField] !== undefined) {
@@ -220,10 +287,91 @@
         return writes;
     }
 
+    function installNpcClothesCompatGuard(host) {
+        if (!host) return;
+        if (typeof host.npcClothes === "function" && !host.npcClothes._ceCaseGuardWrapped) {
+            const origNpcClothes = host.npcClothes;
+            const wrapped = function ceGuardedNpcClothes(npc, type, ...rest) {
+                let resolvedType = type;
+                const sets = host?.setup?.npcClothesSets;
+                if (typeof resolvedType === "string" && resolvedType && Array.isArray(sets)) {
+                    const hasExact = sets.some(set => set && set.type === resolvedType);
+                    if (!hasExact) {
+                        const lower = resolvedType.toLowerCase();
+                        const ciMatch = sets.find(set => set && typeof set.type === "string" && set.type.toLowerCase() === lower);
+                        if (ciMatch) resolvedType = ciMatch.type;
+                    }
+                }
+                const res = origNpcClothes.call(this, npc, resolvedType, ...rest);
+                if (npc && !npc.clothes && resolvedType !== undefined) {
+                    return origNpcClothes.call(this, npc, undefined, ...rest);
+                }
+                return res;
+            };
+            wrapped._ceCaseGuardWrapped = true;
+            host.npcClothes = wrapped;
+        }
+        const macroApi = host.Macro || host.SugarCube?.Macro;
+        const initMacro = macroApi && typeof macroApi.get === "function" ? macroApi.get("initnpc") : null;
+        if (initMacro && typeof initMacro.handler === "function" && !initMacro.handler._ceSpeakerGuarded) {
+            const origInit = initMacro.handler;
+            const guardedInit = function ceGuardedInitNpc(...args) {
+                const vars = host.V || host.State?.variables;
+                const npcArg = typeof this?.args?.[0] === "string" ? this.args[0] : "NPC";
+                const restoreSlot = ensureTemporarySpeakerSlotForInit(vars, npcArg, host);
+                try {
+                    return origInit.apply(this, args);
+                } finally {
+                    restoreSlot?.();
+                }
+            };
+            guardedInit._ceSpeakerGuarded = true;
+            initMacro.handler = guardedInit;
+        }
+    }
+
+    function ensureTemporarySpeakerSlotForInit(vars, npcName, host) {
+        if (!vars) return null;
+        const hadIndex = Object.prototype.hasOwnProperty.call(vars, "index");
+        const prevIndex = vars.index;
+        if (!Array.isArray(vars.NPCList)) vars.NPCList = [];
+        const prevLen = vars.NPCList.length;
+        const targetIdx = Number.isInteger(prevIndex) && prevIndex >= 0 ? prevIndex : 0;
+        const hadSlot = Object.prototype.hasOwnProperty.call(vars.NPCList, targetIdx);
+        const prevSlot = vars.NPCList[targetIdx];
+        const slotMissing = !isPlainObject(prevSlot) || prevSlot.intro === undefined;
+        if (!hadIndex || !Number.isInteger(prevIndex) || prevIndex < 0) {
+            vars.index = targetIdx;
+        }
+        if (slotMissing) {
+            const base = isPlainObject(host?.setup?.baseNPC) ? { ...host.setup.baseNPC } : {};
+            vars.NPCList[targetIdx] = {
+                ...base,
+                intro: 0,
+                pronoun: "m",
+                gender: "m",
+                type: "human",
+                description: npcName,
+                fullDescription: npcName,
+            };
+        }
+        return () => {
+            if (slotMissing) {
+                if (hadSlot) vars.NPCList[targetIdx] = prevSlot;
+                else delete vars.NPCList[targetIdx];
+                if (vars.NPCList.length > prevLen) vars.NPCList.length = prevLen;
+            }
+            if (!hadIndex) delete vars.index;
+            else vars.index = prevIndex;
+        };
+    }
+
     function patchNamedNpc(host, vars, npcName, rawPatch, cloneFn) {
         if (!isSafeKey(npcName)) return;
+        installNpcClothesCompatGuard(host);
         const patch = isPlainObject(rawPatch) ? rawPatch : {};
-        const nameList = host?.setup?.NPCNameList || vars?.NPCNameList || null;
+        const nameList = resolveNameList(host, vars);
+        const shared = getShared(host);
         let npcNameEntry = null;
 
         if (Array.isArray(vars?.NPCName)) {
@@ -234,9 +382,30 @@
             if (idx >= 0) {
                 if (!isPlainObject(vars.NPCName[idx])) {
                     const base = isPlainObject(host?.setup?.baseNNPC) ? cloneFn(host.setup.baseNNPC) : {};
-                    vars.NPCName[idx] = { ...base, nam: npcName, description: npcName };
+                    vars.NPCName[idx] = { ...base, nam: npcName, description: npcName, init: 0 };
                 }
                 npcNameEntry = vars.NPCName[idx];
+
+                if (patch.init !== 0 && shared?.hasWikifier?.(host) && shared.widgetExists(host, "initnpc") === true) {
+                    const needsFullInit = npcNameEntry.init !== 1 || !npcNameEntry.clothes || !npcNameEntry.gender;
+                    if (needsFullInit) {
+                        npcNameEntry.init = 0;
+                        const restoreTempSlot = ensureTemporarySpeakerSlotForInit(vars, npcName, host);
+                        const sinkEl = host?.document?.createElement ? host.document.createElement("div") : null;
+                        try {
+                            shared.wikifyText(host, shared.formatWidgetCall("initnpc", [npcName]), sinkEl);
+                        } finally {
+                            restoreTempSlot?.();
+                        }
+                        if (Object.prototype.hasOwnProperty.call(vars, "endeventerror")) {
+                            delete vars.endeventerror;
+                        }
+                        npcNameEntry = vars.NPCName[idx];
+                    } else if (!npcNameEntry.outfits && shared.widgetExists(host, "initNNPCClothes") === true) {
+                        const sinkEl = host?.document?.createElement ? host.document.createElement("div") : null;
+                        shared.wikifyText(host, shared.formatWidgetCall("initNNPCClothes", [npcName]), sinkEl);
+                    }
+                }
             } else {
                 const base = isPlainObject(host?.setup?.baseNNPC) ? cloneFn(host.setup.baseNNPC) : {};
                 npcNameEntry = { ...base, nam: npcName, description: npcName };
@@ -276,9 +445,25 @@
         "variable",
         "set",
         "modder",
+        "word",
+        "plural",
         "outfitPrimary",
         "outfitSecondary",
     ]);
+
+    const DOL_CLOTHING_ALIASES = Object.freeze({
+        under_upper: Object.freeze({
+            "swimsuit top": ["bikini top", "school swimsuit", "swimsuit"],
+            "swimsuittop": ["bikini top", "school swimsuit", "swimsuit"],
+        }),
+        under_lower: Object.freeze({
+            "swimsuit bottom": ["swimsuit bottom", "bikini bottoms", "school swimsuit bottom"],
+            "swimsuitbottom": ["swimsuit bottom", "bikini bottoms", "school swimsuit bottom"],
+        }),
+        lower: Object.freeze({
+            "shorts": ["school shorts", "booty jorts", "jeans"],
+        }),
+    });
 
     function resolveNameList(host, vars) {
         return Array.isArray(host?.setup?.NPCNameList)
@@ -315,6 +500,7 @@
     function collectNpcOperations(npcsSpec) {
         const slotEntries = [];
         const namedOps = [];
+        const savedOps = [];
 
         if (Array.isArray(npcsSpec)) {
             for (const entry of npcsSpec) {
@@ -345,13 +531,29 @@
                     }
                 }
             }
-            return { slotEntries, namedOps };
+            return { slotEntries, namedOps, savedOps };
         }
 
-        if (!isPlainObject(npcsSpec)) return { slotEntries, namedOps };
+        if (!isPlainObject(npcsSpec)) return { slotEntries, namedOps, savedOps };
         for (const [key, patch] of Object.entries(npcsSpec)) {
             if (!isSafeKey(key)) continue;
-            if (key === "NPCList" && (Array.isArray(patch) || isPlainObject(patch))) {
+            if (key === "saved") {
+                if (Array.isArray(patch)) {
+                    for (const savedKey of patch) {
+                        if (typeof savedKey === "string" && savedKey.trim() && isSafeKey(savedKey.trim())) {
+                            savedOps.push({ key: savedKey.trim(), patch: {} });
+                        }
+                    }
+                } else if (isPlainObject(patch)) {
+                    for (const [savedKey, savedPatch] of Object.entries(patch)) {
+                        if (!isSafeKey(savedKey)) continue;
+                        savedOps.push({
+                            key: savedKey,
+                            patch: isPlainObject(savedPatch) ? sanitizeValue(savedPatch, v => v) : {},
+                        });
+                    }
+                }
+            } else if (key === "NPCList" && (Array.isArray(patch) || isPlainObject(patch))) {
                 const safeList = sanitizeValue(patch, v => v);
                 const listPairs = Array.isArray(safeList)
                     ? safeList.map((item, index) => [index, item])
@@ -370,7 +572,7 @@
                 namedOps.push({ name: key, patch: safePatch, writePath: `V.NPCName[${key}]`, writeValue: safePatch });
             }
         }
-        return { slotEntries, namedOps };
+        return { slotEntries, namedOps, savedOps };
     }
 
     function syncActiveSlotSpeaker(host, vars, sortedSlots) {
@@ -424,22 +626,87 @@
         vars.npcnum = triples.map(entry => entry.num);
     }
 
+    function maybeInitDoLSavedNpcs(host, vars, savedOps, shared, cloneFn) {
+        if (!savedOps.length || !vars) return [];
+        installNpcClothesCompatGuard(host);
+        if (!isPlainObject(vars.per_npc)) vars.per_npc = {};
+        const nameList = resolveNameList(host, vars);
+        const canWikifySave = Boolean(
+            shared?.hasWikifier?.(host)
+            && shared.widgetExists(host, "clearnpc") === true
+            && shared.widgetExists(host, "saveNPC") === true
+            && shared.widgetExists(host, "generate1") === true
+        );
+        const writes = [];
+        const sinkEl = host?.document?.createElement ? host.document.createElement("div") : null;
+
+        for (const { key, patch } of savedOps) {
+            if (!isPlainObject(vars.per_npc[key])) {
+                if (canWikifySave) {
+                    shared.wikifyText(host, "<<clearnpc>>", sinkEl);
+                    if (typeof patch?.beast === "string" && shared.widgetExists(host, "beastNEWinit") === true) {
+                        shared.wikifyText(host, shared.formatWidgetCall("beastNEWinit", [1, patch.beast]), sinkEl);
+                    } else if (typeof patch?.name === "string" && Array.isArray(nameList) && nameList.includes(patch.name) && shared.widgetExists(host, "npc") === true) {
+                        shared.wikifyText(host, shared.formatWidgetCall("npc", [patch.name, 1]), sinkEl);
+                    } else if ((patch?.gender === "f" || patch?.pronoun === "f") && shared.widgetExists(host, "generatef1") === true) {
+                        shared.wikifyText(host, "<<generatef1>>", sinkEl);
+                    } else if ((patch?.gender === "m" || patch?.pronoun === "m") && shared.widgetExists(host, "generatem1") === true) {
+                        shared.wikifyText(host, "<<generatem1>>", sinkEl);
+                    } else {
+                        shared.wikifyText(host, "<<generate1>>", sinkEl);
+                    }
+                    if (Array.isArray(vars.NPCList) && isPlainObject(vars.NPCList[0]) && isPlainObject(patch) && Object.keys(patch).length > 0) {
+                        mergePlainObjects(vars.NPCList[0], patch, cloneFn);
+                    }
+                    shared.wikifyText(host, shared.formatWidgetCall("saveNPC", [0, key]), sinkEl);
+                    shared.wikifyText(host, "<<clearnpc>>", sinkEl);
+                    if (Object.prototype.hasOwnProperty.call(vars, "endeventerror")) {
+                        delete vars.endeventerror;
+                    }
+                } else {
+                    const base = isPlainObject(host?.setup?.baseNPC) ? cloneFn(host.setup.baseNPC) : {};
+                    vars.per_npc[key] = {
+                        ...base,
+                        pronoun: "m",
+                        gender: "m",
+                        type: "human",
+                        description: key,
+                        fullDescription: key,
+                        intro: 0,
+                        ...cloneFn(patch),
+                    };
+                }
+            } else if (isPlainObject(patch) && Object.keys(patch).length > 0) {
+                mergePlainObjects(vars.per_npc[key], patch, cloneFn);
+            }
+            writes.push({ path: `V.per_npc.${key}`, value: vars.per_npc[key] });
+        }
+        return writes;
+    }
+
     function maybeInitDoLSlotNpcs(host, vars, sortedSlots, shared) {
         if (!sortedSlots.length) return;
+        installNpcClothesCompatGuard(host);
         if (!shared?.hasWikifier?.(host)) return;
         if (
-            shared.widgetExists(host, "npc") !== true ||
             shared.widgetExists(host, "clearnpc") !== true ||
             shared.widgetExists(host, "personselect") !== true
         ) {
             return;
         }
+        const slotsToInit = sortedSlots.filter(([idx]) => idx <= 5);
+        if (!slotsToInit.length) return;
+
         const nameList = resolveNameList(host, vars);
-        if (!Array.isArray(nameList)) return;
-        const namedSlots = sortedSlots.filter(([idx, patch]) => (
-            idx <= 5 && typeof patch?.name === "string" && nameList.includes(patch.name)
+        const beastEntry = slotsToInit.find(([, patch]) => typeof patch?.beast === "string" && patch.beast.trim());
+        const hasNamedWidget = shared.widgetExists(host, "npc") === true;
+        const hasGenericWidget = shared.widgetExists(host, "generate1") === true;
+        const hasNamedSlots = Array.isArray(nameList) && hasNamedWidget && slotsToInit.some(([, patch]) => (
+            typeof patch?.name === "string" && nameList.includes(patch.name)
         ));
-        if (!namedSlots.length) return;
+        const hasBeastInit = Boolean(beastEntry && shared.widgetExists(host, "beastNEWinit") === true);
+
+        if (!hasBeastInit && !hasNamedSlots && !hasGenericWidget) return;
 
         if (!Array.isArray(vars.NPCList)) vars.NPCList = [];
         if (!Array.isArray(vars.npc)) vars.npc = [];
@@ -447,10 +714,37 @@
         if (!Array.isArray(vars.npcrow)) vars.npcrow = [];
         const sinkEl = host?.document?.createElement ? host.document.createElement("div") : null;
         shared.wikifyText(host, "<<clearnpc>>", sinkEl);
-        for (const [idx, patch] of namedSlots) {
-            shared.wikifyText(host, shared.formatWidgetCall("npc", [patch.name, idx + 1]), sinkEl);
+
+        if (hasBeastInit) {
+            const [, beastPatch] = beastEntry;
+            const beastCount = Math.max(1, Math.min(6, Number(beastPatch.count || slotsToInit.length || 1)));
+            const beastArgs = [beastCount, beastPatch.beast.trim()];
+            if (typeof beastPatch.gender === "string" && beastPatch.gender) beastArgs.push(beastPatch.gender);
+            shared.wikifyText(host, shared.formatWidgetCall("beastNEWinit", beastArgs), sinkEl);
+        } else {
+            for (const [idx, patch] of slotsToInit) {
+                if (typeof patch?.name === "string" && Array.isArray(nameList) && nameList.includes(patch.name) && hasNamedWidget) {
+                    shared.wikifyText(host, shared.formatWidgetCall("npc", [patch.name, idx + 1]), sinkEl);
+                } else if (typeof patch?.role === "string" && patch.role && patch.role !== "normal" && shared.widgetExists(host, "generateRole") === true) {
+                    shared.wikifyText(host, shared.formatWidgetCall("generateRole", [idx, patch.description || 0, patch.role]), sinkEl);
+                } else if (hasGenericWidget) {
+                    const num = idx + 1;
+                    const wantGender = patch?.gender === "f" || patch?.pronoun === "f"
+                        ? "f"
+                        : ((patch?.gender === "m" || patch?.pronoun === "m") ? "m" : "");
+                    const genderedWidget = wantGender ? `generate${wantGender}${num}` : "";
+                    const plainWidget = `generate${num}`;
+                    if (genderedWidget && shared.widgetExists(host, genderedWidget) === true) {
+                        shared.wikifyText(host, shared.formatWidgetCall(genderedWidget, []), sinkEl);
+                    } else if (shared.widgetExists(host, plainWidget) === true) {
+                        shared.wikifyText(host, shared.formatWidgetCall(plainWidget, []), sinkEl);
+                    } else if (shared.widgetExists(host, "generateNPC") === true) {
+                        shared.wikifyText(host, shared.formatWidgetCall("generateNPC", [num]), sinkEl);
+                    }
+                }
+            }
         }
-        shared.wikifyText(host, shared.formatWidgetCall("personselect", [sortedSlots[0][0]]), sinkEl);
+        shared.wikifyText(host, shared.formatWidgetCall("personselect", [slotsToInit[0][0]]), sinkEl);
         if (Object.prototype.hasOwnProperty.call(vars, "endeventerror")) {
             delete vars.endeventerror;
         }
@@ -464,10 +758,20 @@
         const writes = [];
         if (!vars || npcsSpec == null) return writes;
 
-        const { slotEntries, namedOps } = collectNpcOperations(npcsSpec);
+        const { slotEntries, namedOps, savedOps } = collectNpcOperations(npcsSpec);
+        if (savedOps.length > 0) {
+            writes.push(...maybeInitDoLSavedNpcs(host, vars, savedOps, shared, cloneFn));
+        }
+        let sortedSlots = [];
         if (slotEntries.length > 0) {
-            const sortedSlots = [...slotEntries].sort((a, b) => a[0] - b[0]);
+            sortedSlots = [...slotEntries].sort((a, b) => a[0] - b[0]);
             maybeInitDoLSlotNpcs(host, vars, sortedSlots, shared);
+        }
+        for (const op of namedOps) {
+            patchNamedNpc(host, vars, op.name, op.patch, cloneFn);
+            writes.push({ path: op.writePath, value: op.writeValue });
+        }
+        if (sortedSlots.length > 0) {
             const listMap = Object.fromEntries(sortedSlots.map(([idx, patch]) => [idx, patch]));
             applyNpcListEntries(vars, listMap, cloneFn, host);
             syncActiveSlotSpeaker(host, vars, sortedSlots);
@@ -483,12 +787,57 @@
                 writes.push(slotEntries._rawNpcListWrite);
             }
         }
-
-        for (const op of namedOps) {
-            patchNamedNpc(host, vars, op.name, op.patch, cloneFn);
-            writes.push({ path: op.writePath, value: op.writeValue });
-        }
         return writes;
+    }
+
+    function findClothingMatchInList(list, slot, specName, reqTypes) {
+        if (!Array.isArray(list) || list.length === 0) return null;
+        if (typeof specName === "string" && specName) {
+            const exact = list.find(item => item && (item.name === specName || item.variable === specName));
+            if (exact) return exact;
+
+            const lower = specName.trim().toLowerCase();
+            const ciExact = list.find(item => item && (
+                String(item.name || "").toLowerCase() === lower || String(item.variable || "").toLowerCase() === lower
+            ));
+            if (ciExact) return ciExact;
+
+            const slotAliases = Object.prototype.hasOwnProperty.call(DOL_CLOTHING_ALIASES, slot)
+                ? DOL_CLOTHING_ALIASES[slot]
+                : null;
+            const aliasList = slotAliases && Object.prototype.hasOwnProperty.call(slotAliases, lower)
+                ? slotAliases[lower]
+                : null;
+            if (Array.isArray(aliasList)) {
+                for (const alias of aliasList) {
+                    const aliasMatch = list.find(item => item && (item.name === alias || item.variable === alias));
+                    if (aliasMatch) return aliasMatch;
+                }
+            }
+        }
+        const types = Array.isArray(reqTypes) ? reqTypes.filter(t => t && t !== "naked") : [];
+        if (types.length > 0) {
+            const byType = list.find(item => item && item.index > 0 && item.name !== "naked"
+                && Array.isArray(item.type) && types.some(t => item.type.includes(t)));
+            if (byType) return byType;
+        }
+        if (typeof specName === "string" && specName !== "naked") {
+            const nonNaked = list.find(item => item && item.index > 0 && item.name !== "naked");
+            if (nonNaked) return nonNaked;
+        }
+        return null;
+    }
+
+    function mergeClothingFromCanonical(found, safeSpec, cloneFn) {
+        const merged = {};
+        mergePlainObjects(merged, found, cloneFn);
+        mergePlainObjects(merged, safeSpec, cloneFn);
+        for (const key of CANONICAL_CLOTHING_KEYS) {
+            if (Object.prototype.hasOwnProperty.call(found, key)) {
+                merged[key] = sanitizeValue(found[key], cloneFn);
+            }
+        }
+        return merged;
     }
 
     function lookupClothingItem(host, slot, spec, fallbackFactory, cloneFn) {
@@ -497,29 +846,45 @@
             ? host.setup.clothes[slot]
             : null;
         if (typeof spec === "string") {
-            const found = Array.isArray(list)
-                ? list.find(item => item && (item.name === spec || item.variable === spec))
-                : null;
+            const found = findClothingMatchInList(list, slot, spec, null);
             if (found) return sanitizeValue(found, cloneFn);
             return fallbackFactory ? fallbackFactory(spec) : { name: spec, variable: spec.replace(/\s+/g, ""), type: ["normal"], integrity: 150, exposed: 0 };
         }
         if (isPlainObject(spec)) {
             const safeSpec = sanitizeValue(spec, cloneFn);
-            const found = safeSpec.name && Array.isArray(list)
-                ? list.find(item => item && (item.name === safeSpec.name || item.variable === safeSpec.name))
-                : null;
+            const found = findClothingMatchInList(list, slot, safeSpec.name || safeSpec.variable, safeSpec.type);
             if (!found) return safeSpec;
-            const merged = {};
-            mergePlainObjects(merged, found, cloneFn);
-            mergePlainObjects(merged, safeSpec, cloneFn);
-            for (const key of CANONICAL_CLOTHING_KEYS) {
-                if (Object.prototype.hasOwnProperty.call(found, key)) {
-                    merged[key] = sanitizeValue(found[key], cloneFn);
-                }
-            }
-            return merged;
+            return mergeClothingFromCanonical(found, safeSpec, cloneFn);
         }
         return null;
+    }
+
+    function normalizeStoreClothing(host, vars, cloneFn = v => v) {
+        if (!vars || typeof vars !== "object") return;
+        if (isPlainObject(vars.store)) {
+            for (const [slot, items] of Object.entries(vars.store)) {
+                if (!isSafeKey(slot) || !Array.isArray(items)) continue;
+                for (let i = 0; i < items.length; i += 1) {
+                    const entry = items[i];
+                    if (!entry || (typeof entry !== "object" && typeof entry !== "string")) continue;
+                    const resolved = lookupClothingItem(host, slot, entry, null, cloneFn);
+                    if (resolved) {
+                        if (isPlainObject(entry) && entry.location !== undefined) resolved.location = entry.location;
+                        items[i] = resolved;
+                    }
+                }
+            }
+        }
+        if (isPlainObject(vars.worn)) {
+            for (const [slot, item] of Object.entries(vars.worn)) {
+                if (!isSafeKey(slot) || !isPlainObject(item)) continue;
+                if (item.variable !== undefined && Number.isInteger(item.index)) continue;
+                const resolved = lookupClothingItem(host, slot, item, null, cloneFn);
+                if (resolved) {
+                    vars.worn[slot] = resolved;
+                }
+            }
+        }
     }
 
     function applyItemsPreset(itemsSpec, ctx) {
@@ -691,6 +1056,11 @@
             exposureFn.call(host);
             return;
         }
+        const shared = getShared(host);
+        if (shared?.hasWikifier?.(host) && shared.widgetExists(host, "exposure") === true) {
+            shared.wikifyText(host, "<<exposure>>", null);
+            return;
+        }
         if (!isPlainObject(vars.worn)) return;
         const upperSlots = ["over_upper", "upper", "under_upper"];
         const lowerSlots = ["over_lower", "lower", "under_lower"];
@@ -735,6 +1105,18 @@
                 if (resolved) {
                     vars.worn[slot] = resolved;
                     writes.push({ path: `V.worn.${slot}`, value: resolved });
+                    if (isPlainObject(resolved.outfitPrimary)) {
+                        for (const [secSlot, secName] of Object.entries(resolved.outfitPrimary)) {
+                            if (!isSafeKey(secSlot) || !secName || secName === "broken" || secName === "split") continue;
+                            if (Object.prototype.hasOwnProperty.call(clothingSpec.worn, secSlot)) continue;
+                            if (vars.worn[secSlot]?.cursed === 1) continue;
+                            const secResolved = lookupClothingItem(host, secSlot, secName, null, cloneFn);
+                            if (secResolved) {
+                                vars.worn[secSlot] = secResolved;
+                                writes.push({ path: `V.worn.${secSlot}`, value: secResolved });
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -1083,19 +1465,17 @@
                 }
 
                 try {
+                    let renderEl = null;
+                    let navTracker = null;
                     if (calls.length > 0) {
-                        const renderEl = host?.document?.createElement ? host.document.createElement("div") : null;
-                        const navTracker = typeof shared.trackSelfNavigation === "function"
+                        renderEl = host?.document?.createElement ? host.document.createElement("div") : null;
+                        navTracker = typeof shared.trackSelfNavigation === "function"
                             ? shared.trackSelfNavigation(host, apis)
                             : null;
                         try {
                             shared.wikifyText(host, calls.join(""), renderEl);
                         } finally {
                             if (navTracker) navTracker.restore();
-                        }
-                        if (!navTracker || !navTracker.didNavigate()) {
-                            const mountTarget = options.container || shared.findPassageMountNode(host?.document);
-                            if (mountTarget && renderEl) shared.mountRenderedChildren(mountTarget, renderEl);
                         }
                     }
 
@@ -1107,6 +1487,23 @@
                             ])
                             : ""
                     );
+
+                    if (calls.length > 0 && renderEl && (!navTracker || !navTracker.didNavigate())) {
+                        if (!followTarget) {
+                            const hasText = String(renderEl.textContent || "").trim().length > 0;
+                            const linkNodes = typeof renderEl.querySelectorAll === "function" ? renderEl.querySelectorAll("a") : null;
+                            if (hasText && linkNodes && linkNodes.length === 0 && typeof apis.story?.has === "function") {
+                                const continuePassage = (spec.containerPassage && apis.story.has(spec.containerPassage))
+                                    ? spec.containerPassage
+                                    : (apis.story.has("Bedroom") ? "Bedroom" : null);
+                                if (continuePassage) {
+                                    shared.wikifyText(host, `<br><br><<link "继续" ${JSON.stringify(continuePassage)}>><</link>>`, renderEl);
+                                }
+                            }
+                        }
+                        const mountTarget = options.container || shared.findPassageMountNode(host?.document);
+                        if (mountTarget) shared.mountRenderedChildren(mountTarget, renderEl);
+                    }
 
                     if (followTarget) {
                         if (typeof apis.engine?.play !== "function") {
@@ -1166,6 +1563,8 @@
         applyNpcsPreset,
         applyItemsPreset,
         applyClothingPreset,
+        normalizeStoreClothing,
+        installNpcClothesCompatGuard,
         applyFlagsPreset,
         resolveWidgetTrigger,
         createHandler,

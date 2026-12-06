@@ -10,7 +10,7 @@ class FakeElement {
     this.tagName = tagName.toUpperCase();
     this.id = '';
     this.className = '';
-    this.textContent = '';
+    this._text = '';
     this.type = '';
     this.disabled = false;
     this.onclick = null;
@@ -60,8 +60,30 @@ class FakeElement {
     return null;
   }
 
+  querySelectorAll(selector) {
+    if (selector.startsWith('.')) {
+      const cls = selector.slice(1);
+      return findAll(this, node => hasClass(node, cls));
+    }
+    if (selector.startsWith('#')) {
+      const targetId = selector.slice(1);
+      return findAll(this, node => node.id === targetId);
+    }
+    const tag = String(selector || '').toUpperCase();
+    return findAll(this, node => node.tagName === tag);
+  }
+
+  get textContent() {
+    return this._text + this.children.map(child => child.textContent).join('');
+  }
+
+  set textContent(value) {
+    this._text = value == null ? '' : String(value);
+  }
+
   set innerHTML(value) {
     assert.equal(value, '');
+    this._text = '';
     for (const child of this.children) child.parentNode = null;
     this.children = [];
   }
@@ -2203,4 +2225,180 @@ test('Slice 4 (#58): applyClothingPreset syncs exposure state and applyNpcsPrese
     skewedHost.V.NPCNameList.indexOf('Robin'),
     skewedHost.V.NPCNameList.indexOf('Whitney'),
   ]);
+});
+
+test('Phase 2A: nested pinPath, RNG pool probe, saved NPCs, store/worn normalization, npcClothes guard, and widget continue link', () => {
+  const poolPin = require('../scripts/CE_StoryPoolPin.js');
+  const widgetTrigger = require('../scripts/CE_StoryWidgetTrigger.js');
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+
+  // 1) 3-level nested pool-pin via trigger.pinPath + RNG-gated outer/inner pool
+  const host = createSugarCubeMockHost({
+    passages: ['Bedroom', { title: 'Nested Courtyard', text: '<<nestedCourtyardPool>>' }],
+    widgets: {
+      nestedCourtyardPool() {
+        const rng = host.Macro.get('rng');
+        rng?.handler?.call({ args: [100] });
+        host.Macro.get('cleareventpool').handler.call(this);
+        host.Macro.get('addinlineevent').handler.call(this, 'outer_other', 5, 'Outer Other');
+        if (Math.random() > 0.7) {
+          host.Macro.get('addinlineevent').handler.call(this, 'courtyard_minor_events', 1, '<<nestedLevel2>>');
+        }
+        host.Macro.get('runeventpool').handler.call(this);
+      },
+      nestedLevel2() {
+        host.Macro.get('cleareventpool').handler.call(this);
+        host.Macro.get('addinlineevent').handler.call(this, 'courtyard_bullying', 1, '<<nestedLevel3>>');
+        host.Macro.get('runeventpool').handler.call(this);
+      },
+      nestedLevel3() {
+        host.Macro.get('cleareventpool').handler.call(this);
+        host.Macro.get('addinlineevent').handler.call(this, 'courtyard_bullying_bra', 1, 'Pinned 3-level content');
+        host.Macro.get('runeventpool').handler.call(this);
+      },
+    },
+  });
+  const runner = runnerMod.createRunner(host);
+  const nestedRes = runner.launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:pool:test:nested-3-level',
+    title: 'Nested 3-level Pool',
+    interactionForm: 'random-encounter',
+    groupId: 'school:courtyard',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: {
+      kind: 'pool-pin',
+      poolPassage: 'Nested Courtyard',
+      pinId: 'courtyard_bullying_bra',
+      pinPath: ['courtyard_minor_events', 'courtyard_bullying', 'courtyard_bullying_bra'],
+    },
+    setup: {},
+    allowCommit: true,
+  });
+  assert.equal(nestedRes.ok, true);
+  assert.deepEqual(host.executedEvents.slice(-3), ['courtyard_minor_events', 'courtyard_bullying', 'courtyard_bullying_bra']);
+
+  // 2) setup.npcs.saved initializes V.per_npc cleanly in fallback & wikifier modes
+  const savedHost = createSugarCubeMockHost({ passages: ['Bedroom'] });
+  widgetTrigger.applyNpcsPreset({ saved: { bait_shop_owner: { name: 'Shopkeeper' } } }, { host: savedHost, vars: savedHost.V });
+  assert.equal(savedHost.V.per_npc.bait_shop_owner.name, 'Shopkeeper');
+
+  // 3) normalizeStoreClothing populates canonical index/variable on store.* AND incomplete worn.*
+  const clothHost = createSugarCubeMockHost({ passages: ['Bedroom'] });
+  clothHost.setup.clothes = {
+    upper: [{ index: 1, slot: 'upper', name: 't-shirt', name_cap: 'T-shirt', variable: 'tshirt', word: 'a', plural: 0, type: ['normal'], integrity: 200 }],
+    neck: [{ index: 0, slot: 'neck', name: 'naked', name_cap: 'Naked', variable: 'naked', word: 'a', plural: 0, type: ['naked'], integrity: 10 }],
+  };
+  clothHost.V.store = { upper: [{ name: 't-shirt', location: 'gwylanChastity' }] };
+  clothHost.V.worn = { neck: { name: 'naked', type: ['naked'], cursed: 0 } };
+  widgetTrigger.normalizeStoreClothing(clothHost, clothHost.V);
+  assert.equal(clothHost.V.store.upper[0].index, 1);
+  assert.equal(clothHost.V.store.upper[0].variable, 'tshirt');
+  assert.equal(clothHost.V.store.upper[0].location, 'gwylanChastity');
+  assert.equal(clothHost.V.worn.neck.variable, 'naked');
+  assert.equal(clothHost.V.worn.neck.index, 0);
+
+  // 4) installNpcClothesCompatGuard fixes case-mismatched npcClothesSets & initnpc speaker slot
+  let initSawIntro = null;
+  let nnpcHost = null;
+  const initNpcMacro = {
+    handler() {
+      initSawIntro = nnpcHost.V.NPCList[nnpcHost.V.index]?.intro;
+    },
+  };
+  nnpcHost = {
+    V: { NPCList: [], index: undefined },
+    setup: { npcClothesSets: [{ type: 'Zephyr', upper: 'coat' }] },
+    npcClothes(npc, type) {
+      const hit = this.setup.npcClothesSets.find(s => s.type === type);
+      if (hit) npc.clothes = { set: hit.type };
+    },
+    Macro: {
+      get: name => name === 'initnpc' ? initNpcMacro : null,
+    },
+  };
+  widgetTrigger.installNpcClothesCompatGuard(nnpcHost);
+  const npcObj = {};
+  nnpcHost.npcClothes(npcObj, 'zephyr');
+  assert.equal(npcObj.clothes.set, 'Zephyr');
+  nnpcHost.Macro.get('initnpc').handler.call({ args: ['Zephyr'] });
+  assert.equal(initSawIntro, 0);
+  assert.equal(nnpcHost.V.NPCList.length, 0);
+
+  // 5) Zero-link non-empty inline widget gets safe return link appended
+  const widgetHost = createSugarCubeMockHost({
+    passages: ['Bedroom'],
+    widgets: {
+      proseOnlyWidget() {
+        const el = this.output;
+        if (el) {
+          const p = widgetHost.document.createElement('p');
+          p.textContent = 'Slime glow.';
+          el.appendChild(p);
+        }
+      },
+      link(label) {
+        const el = this.output;
+        if (el) {
+          const a = widgetHost.document.createElement('a');
+          a.textContent = String(label || '');
+          el.appendChild(a);
+        }
+      },
+    },
+  });
+  const widgetRunner = runnerMod.createRunner(widgetHost);
+  const wRes = widgetRunner.launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:widget:prose-only-test',
+    title: 'Prose Only Widget',
+    interactionForm: 'physiology-supernatural',
+    groupId: 'widget:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'widget', widget: 'proseOnlyWidget', containerPassage: 'Bedroom' },
+    setup: {},
+    allowCommit: true,
+  });
+  assert.equal(wRes.ok, true);
+  assert.ok(findAll(widgetHost.document.getElementById('passages'), n => n.tagName === 'A').length >= 1);
+  assert.equal(typeof poolPin.helpers.withDeterministicRng, 'function');
+
+  // 6) applyWeather maps legacy "rain"/"snow" aliases to DoL weatherTypes while keeping V.weather intact & setting temperature
+  const weatherCalls = [];
+  const tempCalls = [];
+  const wHost = {
+    V: { weather: 'clear', weatherObj: { snow: 0, keypointsArr: [{ timestamp: 0, value: 0 }], monthlyTemperatures: [{ m: 1, t: [0, 0] }] } },
+    Time: { date: { month: 1, day: 1, timeStamp: 0 }, month: 1 },
+    DateTime: function FakeDateTime(ts) { return { month: 1, day: Math.floor(ts / 86400) + 1, timeStamp: ts }; },
+    setWeather(name, instant) { weatherCalls.push([name, instant]); },
+    Weather: {
+      genSettings: { weatherTypes: [{ name: 'clear' }, { name: 'lightPrecipitation' }, { name: 'heavyClouds' }] },
+      Temperature: {
+        updateCalled: 0,
+        updateTemperature() { this.updateCalled += 1; },
+        set(temp, dt) { tempCalls.push([temp, dt?.day ?? null]); },
+      },
+    },
+  };
+  widgetTrigger.applyWeather(wHost, wHost.V, 'rain');
+  assert.equal(wHost.V.weather, 'rain');
+  assert.deepEqual(weatherCalls.at(-1), ['lightPrecipitation', true]);
+  assert.equal(tempCalls[0][0], 20);
+  assert.equal(tempCalls.at(-1)[0], 20);
+
+  tempCalls.length = 0;
+  widgetTrigger.applyWeather(wHost, wHost.V, 'snow');
+  assert.equal(wHost.V.weather, 'snow');
+  assert.deepEqual(weatherCalls.at(-1), ['lightPrecipitation', true]);
+  assert.equal(tempCalls[0][0], -10);
+  assert.equal(tempCalls.at(-1)[0], -10);
+  assert.ok(wHost.V.weatherObj.snow >= 200);
 });

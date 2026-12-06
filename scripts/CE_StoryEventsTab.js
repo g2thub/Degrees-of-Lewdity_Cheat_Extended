@@ -811,6 +811,10 @@
                 out.push(...extractNpcSearchTokens(value, visited));
                 continue;
             }
+            if (key === "saved") {
+                out.push(key, ...extractNpcSearchTokens(value, visited));
+                continue;
+            }
             if (key && !/^\d+$/.test(key)) out.push(key);
             if (typeof value === "string" && value.trim()) {
                 out.push(value);

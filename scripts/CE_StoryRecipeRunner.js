@@ -149,7 +149,8 @@
         }
         if (!isPlainObject(npcsSpec)) return;
         for (const [key, patch] of Object.entries(npcsSpec)) {
-            if (key === "NPCList") writes.push({ path: "V.NPCList", value: cloneFn(patch) });
+            if (key === "saved") writes.push({ path: "V.per_npc", value: cloneFn(patch) });
+            else if (key === "NPCList") writes.push({ path: "V.NPCList", value: cloneFn(patch) });
             else if (/^\d+$/.test(key)) writes.push({ path: `V.NPCList.${key}`, value: cloneFn(patch) });
             else writes.push({ path: `V.NPCName[${key}]`, value: cloneFn(patch) });
         }
@@ -349,13 +350,23 @@
             }
         }
         if (isPlainObject(setup.variables)) {
+            let touchedStoreClothing = false;
             for (const [key, value] of Object.entries(setup.variables)) {
                 if (key.startsWith("T.")) {
                     tempWrites.push([key, value]);
                 } else {
+                    if (
+                        key === "store" || key === "V.store" || key.startsWith("store.") || key.startsWith("V.store.")
+                        || key === "worn" || key === "V.worn" || key.startsWith("worn.") || key.startsWith("V.worn.")
+                    ) {
+                        touchedStoreClothing = true;
+                    }
                     if (vars) helpers.setByDotPath(vars, key, value, cloneFn);
                     appliedWrites.push({ path: key.startsWith("V.") ? key : `V.${key}`, value });
                 }
+            }
+            if (touchedStoreClothing && vars && typeof options.normalizeStoreClothing === "function") {
+                options.normalizeStoreClothing(host, vars, cloneFn);
             }
         }
         if (isPlainObject(setup.temporary)) {
@@ -473,6 +484,19 @@
             };
         }
 
+        function hasBridgingChainSetup(setup) {
+            if (!isPlainObject(setup)) return false;
+            for (const key of ["items", "inventory", "clothing", "wardrobe", "variables", "flags", "stage", "time"]) {
+                if (setup[key] !== undefined && setup[key] !== null) return true;
+            }
+            if (isPlainObject(setup.npcs)) {
+                for (const patch of Object.values(setup.npcs)) {
+                    if (isPlainObject(patch) && Object.keys(patch).some(k => k !== "init")) return true;
+                }
+            }
+            return false;
+        }
+
         function chainHandler() {
             return {
                 inspect(recipe, context = {}) {
@@ -484,7 +508,26 @@
                             diagnostics: [{ code: "adapter-unavailable", adapterKey: recipe.trigger.adapterKey || recipe.adapterKey }],
                         };
                     }
-                    const plan = adapter.inspect({ mode: context?.mode, recipe, host: context?.host || host });
+                    const inspectHost = context?.host || host;
+                    let plan = adapter.inspect({ mode: context?.mode, recipe, host: inspectHost });
+                    const allowLiveBridge = context?.mode !== "live" || recipe?.defaultMode === "live";
+                    if (
+                        plan?.ok !== true
+                        && allowLiveBridge
+                        && hasBridgingChainSetup(recipe?.setup)
+                        && inspectHost === host
+                        && typeof deps.helpers?.captureStateSnapshot === "function"
+                        && typeof deps.helpers?.restoreStateSnapshot === "function"
+                        && hostApis().variables
+                    ) {
+                        const snap = deps.helpers.captureStateSnapshot(host, { includeStorage: false });
+                        try {
+                            applySetup(recipe, context?.options || {});
+                            plan = adapter.inspect({ mode: context?.mode, recipe, host: inspectHost });
+                        } finally {
+                            deps.helpers.restoreStateSnapshot(host, snap, { restoreStorage: false, navigate: false });
+                        }
+                    }
                     return {
                         ok: plan?.ok === true,
                         targetPassage: recipe.trigger.storyStart || recipe.trigger.entryPassage || null,
@@ -663,6 +706,7 @@
                 hasTimeApplier: setupAppliers.has("time"),
                 applyTime: deps.widgetTrigger?.applyTimePreset,
                 applyWeather: deps.widgetTrigger?.applyWeather,
+                normalizeStoreClothing: deps.widgetTrigger?.normalizeStoreClothing,
             });
             appliedWrites.push(...baseResult.appliedWrites);
             tempWrites.push(...baseResult.tempWrites);
@@ -681,6 +725,8 @@
         }
 
         function launch(rawRecipe, launchOptions = {}) {
+            deps.widgetTrigger?.installNpcClothesCompatGuard?.(host);
+            deps.helpers?.installHostWeatherGuards?.(host);
             const inspected = inspect(rawRecipe, launchOptions);
             if (!inspected.ok) {
                 return Object.freeze({

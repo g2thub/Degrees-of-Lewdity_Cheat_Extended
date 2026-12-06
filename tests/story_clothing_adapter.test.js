@@ -186,3 +186,40 @@ test('Slice 3 (#58): browserHost fails closed at inspect time when Wikifier or e
   assert.equal(noExpTx.diagnostics[0].code, 'native-exposure-api-unavailable');
   assert.equal(noExpTx.diagnostics[0].operation, 'recalculateExposure');
 });
+
+test('Phase 2A: browserHost uses <<exposure>> macro fallback for recalculateExposure and restoreSnapshot when window.exposure is absent', () => {
+  const macroCalls = [];
+  const baseV = {
+    worn: {
+      over_upper: naked(), upper: naked(), under_upper: naked(),
+      over_lower: naked(), lower: naked(), under_lower: naked(), feet: naked(),
+    },
+    wardrobe: {
+      over_upper: [], upper: [], under_upper: [],
+      over_lower: [], lower: [], under_lower: [], feet: [garment('high heel ankle boots')],
+    },
+    exposed: 2,
+    exposedRaw: 2,
+  };
+  const macroHost = clothing.browserHost({
+    V: baseV,
+    Macro: { has: name => name === 'exposure' },
+    Wikifier: {
+      wikifyEval(code) {
+        macroCalls.push(code);
+        if (code === '<<exposure>>') {
+          baseV.exposed = 0;
+          baseV.exposedRaw = 0;
+        }
+      },
+    },
+  });
+  assert.equal(typeof macroHost.recalculateExposure, 'function');
+  const snap = macroHost.readSnapshot();
+  macroHost.recalculateExposure();
+  assert.equal(macroCalls.includes('<<exposure>>'), true);
+  assert.equal(baseV.exposed, 0);
+  macroCalls.length = 0;
+  assert.equal(macroHost.restoreSnapshot(snap), true);
+  assert.deepEqual(macroCalls, ['<<exposure>>']);
+});

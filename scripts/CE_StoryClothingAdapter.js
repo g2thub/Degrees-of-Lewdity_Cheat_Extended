@@ -267,7 +267,8 @@
                 else delete V[key];
             });
             // Derived exposure fields are intentionally never restored by direct writes.
-            if (typeof root.exposure === "function") root.exposure();
+            if (typeof root?.exposure === "function") root.exposure();
+            else if (typeof recalculateExposure === "function") recalculateExposure();
             return true;
         };
         const selectedWardrobe = () => {
@@ -286,9 +287,14 @@
                 return wikifier.wikifyEval(`<<generalWearFromWardrobe ${JSON.stringify(slot)} ${Number(index)}>>`);
             }
             : null;
+        const hasExposureMacro = Boolean(
+            wikifier
+            && typeof wikifier.wikifyEval === "function"
+            && (root?.Macro?.has?.("exposure") || root?.SugarCube?.Macro?.has?.("exposure")),
+        );
         const recalculateExposure = typeof root?.exposure === "function"
             ? () => root.exposure()
-            : null;
+            : (hasExposureMacro ? () => wikifier.wikifyEval("<<exposure>>") : null);
         return {
             readSnapshot,
             restoreSnapshot,

@@ -187,13 +187,19 @@
         const resolved = typeof schema?.resolveTriggerTarget === "function"
             ? schema.resolveTriggerTarget(recipe)
             : null;
-        const pinId = resolved?.pinId || firstNonEmptyString([
-            trigger.pinId,
-            trigger.poolEventId,
-            trigger.event,
-            trigger.target,
-            trigger.eventId,
-        ]);
+        const rawPinPath = Array.isArray(trigger.pinPath)
+            ? trigger.pinPath.map(item => (typeof item === "string" ? item.trim() : "")).filter(Boolean)
+            : (Array.isArray(resolved?.pinPath) ? resolved.pinPath : []);
+        const pinId = rawPinPath.length > 0
+            ? rawPinPath[rawPinPath.length - 1]
+            : (resolved?.pinId || firstNonEmptyString([
+                trigger.pinId,
+                trigger.poolEventId,
+                trigger.event,
+                trigger.target,
+                trigger.eventId,
+            ]));
+        const pinPath = rawPinPath.length > 0 ? rawPinPath : (pinId ? [pinId] : []);
         const { story } = resolveHelpers(host).resolveHostApis(host);
         const explicitPassage = resolved?.poolPassage || firstNonEmptyString([trigger.poolPassage]);
         const rawExplicitWidget = firstRawNonEmptyString([trigger.poolWidget]);
@@ -219,6 +225,7 @@
         const containerLabel = poolPassage || poolWidget || genericPool || entryPassage;
         return {
             pinId,
+            pinPath,
             poolPassage,
             poolWidget,
             genericPool,
@@ -524,6 +531,128 @@
         }, namespace);
     }
 
+    const RNG_PROBE_PROFILES = Object.freeze([null, 0.02, 0.15, 0.35, 0.55, 0.78, 0.96]);
+
+    function patchPropertyTemporarily(target, key, replacement, restores) {
+        if (!target || (typeof target !== "object" && typeof target !== "function")) return;
+        const desc = Object.getOwnPropertyDescriptor(target, key);
+        if (desc && (desc.get || desc.set)) return;
+        if (desc && desc.writable === false && desc.configurable === false) return;
+        if (typeof target[key] !== "function") return;
+        const orig = target[key];
+        const hadOwn = Boolean(desc);
+        try {
+            if (desc && desc.writable === false && desc.configurable) {
+                Object.defineProperty(target, key, { value: replacement, writable: true, configurable: true, enumerable: desc.enumerable });
+                restores.push(() => { Object.defineProperty(target, key, desc); });
+            } else {
+                target[key] = replacement;
+                restores.push(() => {
+                    if (hadOwn) target[key] = orig;
+                    else delete target[key];
+                });
+            }
+        } catch (_err) {
+            // Skip non-writable host RNG handles cleanly.
+        }
+    }
+
+    function wrapRngObserver(target, key, onCall, restores) {
+        if (!target || (typeof target !== "object" && typeof target !== "function")) return;
+        if (typeof target[key] !== "function") return;
+        const orig = target[key];
+        patchPropertyTemporarily(target, key, function ceObservedRng(...args) {
+            onCall();
+            return orig.apply(this, args);
+        }, restores);
+    }
+
+    function collectRngHosts(host) {
+        return {
+            mathHolder: globalThis.Math,
+            stateObjs: [...new Set([host?.State, host?.SugarCube?.State].filter(Boolean))],
+            globalTargets: [...new Set([host, host?.SugarCube].filter(Boolean))],
+            macroApis: [...new Set([host?.Macro, host?.SugarCube?.Macro].filter(Boolean))],
+        };
+    }
+
+    function withDeterministicRng(host, fixedRoll, fn, onRngCall) {
+        const useFixed = fixedRoll !== null && fixedRoll !== undefined;
+        if (!useFixed && typeof onRngCall !== "function") return fn();
+        const notify = typeof onRngCall === "function" ? onRngCall : () => {};
+        const clamped = useFixed ? Math.max(0, Math.min(0.9999999, Number(fixedRoll))) : 0;
+        const restores = [];
+        const fixedRandom = () => {
+            notify();
+            return clamped;
+        };
+        const fixedIntRandom = (min, max) => {
+            notify();
+            let lo = 0;
+            let hi = Number(min);
+            if (max !== undefined) {
+                lo = Number(min);
+                hi = Number(max);
+            }
+            if (!Number.isFinite(lo) || !Number.isFinite(hi)) return 0;
+            if (lo > hi) [lo, hi] = [hi, lo];
+            const val = lo + Math.floor(clamped * (hi - lo + 1));
+            return Math.max(lo, Math.min(hi, val));
+        };
+        const fixedFloatRandom = (min, max) => {
+            notify();
+            if (max === undefined) return clamped * Number(min || 1);
+            const lo = Number(min);
+            const hi = Number(max);
+            return lo + (clamped * (hi - lo));
+        };
+
+        const { mathHolder, stateObjs, globalTargets, macroApis } = collectRngHosts(host);
+        if (useFixed) {
+            if (mathHolder && typeof mathHolder.random === "function") {
+                patchPropertyTemporarily(mathHolder, "random", fixedRandom, restores);
+            }
+            if (host?.Math && host.Math !== mathHolder && typeof host.Math.random === "function") {
+                patchPropertyTemporarily(host.Math, "random", fixedRandom, restores);
+            }
+            for (const stateObj of stateObjs) {
+                patchPropertyTemporarily(stateObj, "random", fixedRandom, restores);
+                if (stateObj.prng) patchPropertyTemporarily(stateObj.prng, "random", fixedRandom, restores);
+            }
+            for (const targetObj of globalTargets) {
+                patchPropertyTemporarily(targetObj, "random", fixedIntRandom, restores);
+                patchPropertyTemporarily(targetObj, "randomFloat", fixedFloatRandom, restores);
+            }
+        } else {
+            if (mathHolder && typeof mathHolder.random === "function") {
+                wrapRngObserver(mathHolder, "random", notify, restores);
+            }
+            if (host?.Math && host.Math !== mathHolder && typeof host.Math.random === "function") {
+                wrapRngObserver(host.Math, "random", notify, restores);
+            }
+            for (const stateObj of stateObjs) {
+                wrapRngObserver(stateObj, "random", notify, restores);
+                if (stateObj.prng) wrapRngObserver(stateObj.prng, "random", notify, restores);
+            }
+            for (const targetObj of globalTargets) {
+                wrapRngObserver(targetObj, "random", notify, restores);
+                wrapRngObserver(targetObj, "randomFloat", notify, restores);
+            }
+        }
+        for (const macroApi of macroApis) {
+            const rngDef = typeof macroApi.get === "function" ? macroApi.get("rng") : null;
+            if (rngDef && typeof rngDef.handler === "function") {
+                wrapRngObserver(rngDef, "handler", notify, restores);
+            }
+        }
+
+        try {
+            return fn();
+        } finally {
+            while (restores.length > 0) restores.pop()();
+        }
+    }
+
     function installFailClosedGuards(host) {
         if (!host._cePoolPinState) {
             host._cePoolPinState = { activeSession: null };
@@ -545,17 +674,35 @@
                     const pool = Array.isArray(apis.temporary?.eventpool) ? apis.temporary.eventpool : [];
                     session.seenRuneventpool = true;
                     session.availablePoolIds = collectAvailablePoolIds(pool);
-                    const match = pool.find(entry => entry && entry.name === session.pinId);
+                    const pathList = Array.isArray(session.pinPath) && session.pinPath.length > 0
+                        ? session.pinPath
+                        : (session.pinId ? [session.pinId] : []);
+                    const stepIndex = Number.isInteger(session.pinIndex) ? session.pinIndex : 0;
+                    const expectedPin = pathList[stepIndex] || session.pinId;
+                    const isFinalStep = stepIndex >= Math.max(0, pathList.length - 1);
+                    const match = pool.find(entry => entry && entry.name === expectedPin);
 
-                    if (session.probeOnly) {
-                        session.matched = Boolean(match);
+                    if (!match) {
+                        session.matched = false;
+                        if (!session.probeOnly) session.aborted = true;
                         if (apis.variables) delete apis.variables.eventPoolOverride;
                         return undefined;
                     }
 
-                    if (!match) {
-                        session.matched = false;
-                        session.aborted = true;
+                    if (!isFinalStep) {
+                        session.pinIndex = stepIndex + 1;
+                        if (apis.variables) apis.variables.eventPoolOverride = expectedPin;
+                        try {
+                            return originalHandler.apply(this, args);
+                        } finally {
+                            if (apis.variables && apis.variables.eventPoolOverride === expectedPin) {
+                                delete apis.variables.eventPoolOverride;
+                            }
+                        }
+                    }
+
+                    if (session.probeOnly) {
+                        session.matched = true;
                         if (apis.variables) delete apis.variables.eventPoolOverride;
                         return undefined;
                     }
@@ -563,11 +710,11 @@
                     session.matched = true;
                     session.active = false;
                     if (pinState.activeSession === session) pinState.activeSession = null;
-                    if (apis.variables) apis.variables.eventPoolOverride = session.pinId;
+                    if (apis.variables) apis.variables.eventPoolOverride = expectedPin;
                     try {
                         return originalHandler.apply(this, args);
                     } finally {
-                        if (apis.variables && apis.variables.eventPoolOverride === session.pinId) {
+                        if (apis.variables && apis.variables.eventPoolOverride === expectedPin) {
                             delete apis.variables.eventPoolOverride;
                         }
                     }
@@ -670,6 +817,8 @@
                     hasRuneventpoolMacro: pinState.hasRuneventpoolMacro === true,
                     inRuneventpoolDepth: 0,
                     pinId: spec.pinId,
+                    pinPath: spec.pinPath,
+                    pinIndex: 0,
                     containerLabel: spec.containerLabel,
                     seenRuneventpool: false,
                     matched: false,
@@ -681,96 +830,216 @@
                 const isPassageMode = Boolean(spec.poolPassage)
                     || (!spec.poolWidget && typeof apis.story?.has === "function" && apis.story.has(spec.containerLabel));
 
+                function probeProfilesForPin(probeText, contextPassage, profiles) {
+                    let matchedProfile;
+                    let found = false;
+                    let nullFallback = false;
+                    let bestAvailablePoolIds = [];
+                    let lastRedirectedTo = null;
+                    for (const profile of profiles) {
+                        const preflightSnap = helpers.captureStateSnapshot(host, { includeStorage: false });
+                        let probePool = null;
+                        let rngUsed = false;
+                        const cleanupProbeGuards = installPreflightProbeGuards(host, apis, session);
+                        try {
+                            session.active = true;
+                            session.probeOnly = true;
+                            session.pinIndex = 0;
+                            session.seenRuneventpool = false;
+                            session.matched = false;
+                            session.aborted = false;
+                            session.availablePoolIds = [];
+                            session.probeRedirected = null;
+                            bindPassageContext(apis, contextPassage, helpers);
+                            if (apis.variables) apis.variables.eventPoolOverride = session.pinPath[0] || spec.pinId;
+                            resetTemporaryState(host, tempWrites, helpers);
+                            const probeEl = host?.document?.createElement ? host.document.createElement("div") : null;
+                            withDeterministicRng(host, profile, () => {
+                                wikifyText(host, probeText, probeEl);
+                            }, () => { rngUsed = true; });
+                            const currentApis = helpers.resolveHostApis(host);
+                            probePool = Array.isArray(currentApis.temporary?.eventpool)
+                                ? helpers.cloneValue(currentApis.temporary.eventpool)
+                                : null;
+                        } finally {
+                            session.probeOnly = false;
+                            cleanupProbeGuards();
+                            if (preflightSnap) {
+                                helpers.restoreStateSnapshot(host, preflightSnap, { restoreStorage: false, navigate: false });
+                            }
+                        }
+
+                        const matchedInProbe = !session.probeRedirected && (session.matched || (
+                            !session.seenRuneventpool
+                            && Array.isArray(probePool)
+                            && probePool.some(entry => entry && entry.name === spec.pinId)
+                        ));
+                        if (matchedInProbe) {
+                            if (profile === null && rngUsed) {
+                                nullFallback = true;
+                            } else {
+                                matchedProfile = profile;
+                                found = true;
+                                break;
+                            }
+                        }
+                        const avail = session.seenRuneventpool
+                            ? session.availablePoolIds
+                            : collectAvailablePoolIds(probePool);
+                        if (avail.length > bestAvailablePoolIds.length) {
+                            bestAvailablePoolIds = avail;
+                        }
+                        if (session.probeRedirected) {
+                            lastRedirectedTo = session.probeRedirected;
+                        }
+                        if (profile === null && !rngUsed) {
+                            break;
+                        }
+                    }
+                    if (!found && nullFallback) {
+                        found = true;
+                        matchedProfile = null;
+                    }
+                    return { found, matchedProfile, bestAvailablePoolIds, lastRedirectedTo };
+                }
+
+                function resetSessionForExecution() {
+                    session.active = true;
+                    session.probeOnly = false;
+                    session.pinIndex = 0;
+                    session.seenRuneventpool = false;
+                    session.matched = false;
+                    session.aborted = false;
+                    session.availablePoolIds = [];
+                    session.probeRedirected = null;
+                    pinState.activeSession = session;
+                }
+
+                function appendContinueLinkIfMissing(renderEl) {
+                    if (!renderEl || typeof apis.story?.has !== "function" || typeof renderEl.querySelectorAll !== "function") return;
+                    const hasText = String(renderEl.textContent || "").trim().length > 0;
+                    if (hasText && renderEl.querySelectorAll("a").length === 0) {
+                        const continuePassage = (spec.entryPassage && apis.story.has(spec.entryPassage))
+                            ? spec.entryPassage
+                            : (apis.story.has("Bedroom") ? "Bedroom" : null);
+                        if (continuePassage) {
+                            wikifyText(host, `<br><br><<link "继续" ${JSON.stringify(continuePassage)}>><</link>>`, renderEl);
+                        }
+                    }
+                }
+
+                function buildAbsentDiagnostic(availablePoolIds, redirectedTo) {
+                    const diagnostic = {
+                        code: "pool-pin-target-absent",
+                        pinId: spec.pinId,
+                        poolPassage: spec.containerLabel,
+                        availablePoolIds,
+                    };
+                    if (redirectedTo) diagnostic.redirectedTo = redirectedTo;
+                    return {
+                        ok: false,
+                        reason: "pool-pin-target-absent",
+                        diagnostic,
+                        diagnostics: [diagnostic],
+                    };
+                }
+
                 let cleanupTempHook = null;
+                let selectedRngProfile = null;
                 try {
                     if (isPassageMode) {
                         const targetPassage = spec.poolPassage || spec.containerLabel;
                         const passageObj = typeof apis.story?.get === "function" ? apis.story.get(targetPassage) : null;
-                        const hasPassageText = isNonEmptyString(passageObj?.text);
+                        const probeText = isNonEmptyString(passageObj?.text) ? passageObj.text : "";
+                        const canPreflightProbe = Boolean(
+                            probeText
+                            && hasWikifier(host)
+                            && typeof helpers.captureStateSnapshot === "function"
+                        );
 
-                        if (hasPassageText && hasWikifier(host) && typeof helpers.captureStateSnapshot === "function") {
-                            const preflightSnap = helpers.captureStateSnapshot(host, { includeStorage: false });
-                            let probePool = null;
-                            const cleanupProbeGuards = installPreflightProbeGuards(host, apis, session);
-                            try {
-                                session.probeOnly = true;
-                                session.probeRedirected = null;
-                                bindPassageContext(apis, targetPassage, helpers);
-                                if (apis.variables) apis.variables.eventPoolOverride = spec.pinId;
-                                resetTemporaryState(host, tempWrites, helpers);
-                                const probeEl = host?.document?.createElement ? host.document.createElement("div") : null;
-                                wikifyText(host, passageObj.text, probeEl);
-                                const currentApis = helpers.resolveHostApis(host);
-                                probePool = Array.isArray(currentApis.temporary?.eventpool)
-                                    ? helpers.cloneValue(currentApis.temporary.eventpool)
-                                    : null;
-                            } finally {
-                                session.probeOnly = false;
-                                cleanupProbeGuards();
-                                if (preflightSnap) {
-                                    helpers.restoreStateSnapshot(host, preflightSnap, { restoreStorage: false, navigate: false });
-                                }
+                        if (canPreflightProbe) {
+                            const probeRes = probeProfilesForPin(probeText, targetPassage, RNG_PROBE_PROFILES);
+                            if (!probeRes.found) {
+                                const finalApis = helpers.resolveHostApis(host);
+                                if (finalApis.variables) delete finalApis.variables.eventPoolOverride;
+                                return buildAbsentDiagnostic(probeRes.bestAvailablePoolIds, probeRes.lastRedirectedTo);
                             }
-
-                            const matchedInProbe = !session.probeRedirected && (session.matched || (
-                                !session.seenRuneventpool
-                                && Array.isArray(probePool)
-                                && probePool.some(entry => entry && entry.name === spec.pinId)
-                            ));
-                            if (!matchedInProbe) {
-                                const availablePoolIds = session.seenRuneventpool
-                                    ? session.availablePoolIds
-                                    : collectAvailablePoolIds(probePool);
-                                if (apis.variables) delete apis.variables.eventPoolOverride;
-                                const diagnostic = {
-                                    code: "pool-pin-target-absent",
-                                    pinId: spec.pinId,
-                                    poolPassage: spec.containerLabel,
-                                    availablePoolIds,
-                                };
-                                if (session.probeRedirected) {
-                                    diagnostic.redirectedTo = session.probeRedirected;
-                                }
-                                return {
-                                    ok: false,
-                                    reason: "pool-pin-target-absent",
-                                    diagnostic,
-                                    diagnostics: [diagnostic],
-                                };
-                            }
-                            session.seenRuneventpool = false;
-                            session.matched = false;
-                            session.aborted = false;
-                            session.probeRedirected = null;
+                            selectedRngProfile = probeRes.matchedProfile;
+                            resetSessionForExecution();
                         }
 
                         cleanupTempHook = installTempHook(host, targetPassage, tempWrites, helpers, "CEStoryPoolPinTemp");
                         resetTemporaryState(host, tempWrites, helpers);
 
-                        if (apis.variables) apis.variables.eventPoolOverride = spec.pinId;
-                        const playRes = apis.engine.play(targetPassage);
+                        if (apis.variables) apis.variables.eventPoolOverride = session.pinPath[0] || spec.pinId;
+                        const playRes = withDeterministicRng(host, selectedRngProfile, () => apis.engine.play(targetPassage));
                         if (playRes === false || (playRes && typeof playRes === "object" && playRes.ok === false)) {
                             return { ok: false, reason: "navigation-rejected", targetPassage };
                         }
                     } else {
                         const invocation = formatWidgetCall(spec.poolWidget, spec.widgetArgs);
-                        bindPassageContext(apis, spec.entryPassage, helpers);
-                        resetTemporaryState(host, tempWrites, helpers);
-                        if (apis.variables) apis.variables.eventPoolOverride = spec.pinId;
-                        const renderEl = host?.document?.createElement ? host.document.createElement("div") : null;
-                        const navTracker = trackSelfNavigation(host, apis);
-                        try {
-                            wikifyText(host, invocation, renderEl);
-                        } finally {
-                            navTracker.restore();
+                        const canRestoreWidgetSnap = typeof helpers.captureStateSnapshot === "function";
+                        const widgetSnap = canRestoreWidgetSnap
+                            ? helpers.captureStateSnapshot(host, { includeStorage: false })
+                            : null;
+
+                        const runWidgetOnce = rngProfile => {
+                            resetSessionForExecution();
+                            bindPassageContext(apis, spec.entryPassage, helpers);
+                            resetTemporaryState(host, tempWrites, helpers);
+                            if (apis.variables) apis.variables.eventPoolOverride = session.pinPath[0] || spec.pinId;
+                            const renderEl = host?.document?.createElement ? host.document.createElement("div") : null;
+                            const navTracker = trackSelfNavigation(host, apis);
+                            let rngUsed = false;
+                            try {
+                                withDeterministicRng(host, rngProfile, () => {
+                                    wikifyText(host, invocation, renderEl);
+                                }, () => { rngUsed = true; });
+                            } finally {
+                                navTracker.restore();
+                            }
+                            const currentPool = apis.temporary?.eventpool;
+                            const fallbackMatch = !session.seenRuneventpool
+                                && Array.isArray(currentPool)
+                                && currentPool.some(entry => entry && entry.name === spec.pinId);
+                            const succeeded = !session.aborted && (session.matched || fallbackMatch);
+                            const availablePoolIds = session.seenRuneventpool
+                                ? session.availablePoolIds
+                                : collectAvailablePoolIds(currentPool);
+                            return { renderEl, navTracker, rngUsed, succeeded, availablePoolIds };
+                        };
+
+                        let attempt = runWidgetOnce(null);
+                        if (!attempt.succeeded && widgetSnap) {
+                            helpers.restoreStateSnapshot(host, widgetSnap, { restoreStorage: false, navigate: false });
+                            if (attempt.rngUsed && hasWikifier(host)) {
+                                const probeRes = probeProfilesForPin(
+                                    invocation,
+                                    spec.entryPassage,
+                                    RNG_PROBE_PROFILES.filter(p => p !== null)
+                                );
+                                if (probeRes.found) {
+                                    selectedRngProfile = probeRes.matchedProfile;
+                                    attempt = runWidgetOnce(selectedRngProfile);
+                                } else {
+                                    const finalApis = helpers.resolveHostApis(host);
+                                    if (finalApis.variables) delete finalApis.variables.eventPoolOverride;
+                                    const bestIds = probeRes.bestAvailablePoolIds.length > attempt.availablePoolIds.length
+                                        ? probeRes.bestAvailablePoolIds
+                                        : attempt.availablePoolIds;
+                                    return buildAbsentDiagnostic(bestIds, probeRes.lastRedirectedTo);
+                                }
+                            } else {
+                                const finalApis = helpers.resolveHostApis(host);
+                                if (finalApis.variables) delete finalApis.variables.eventPoolOverride;
+                                return buildAbsentDiagnostic(attempt.availablePoolIds, null);
+                            }
                         }
 
-                        const currentPool = apis.temporary?.eventpool;
-                        const presentInPool = Array.isArray(currentPool)
-                            && currentPool.some(entry => entry && entry.name === spec.pinId);
-                        if (!navTracker.didNavigate() && !session.aborted && (session.matched || (!session.seenRuneventpool && presentInPool))) {
+                        if (attempt.succeeded && !attempt.navTracker.didNavigate()) {
+                            appendContinueLinkIfMissing(attempt.renderEl);
                             const mountTarget = options.container || findPassageMountNode(host?.document);
-                            if (mountTarget && renderEl) mountRenderedChildren(mountTarget, renderEl);
+                            if (mountTarget && attempt.renderEl) mountRenderedChildren(mountTarget, attempt.renderEl);
                         }
                     }
 
@@ -783,18 +1052,7 @@
                         const availablePoolIds = session.seenRuneventpool
                             ? session.availablePoolIds
                             : collectAvailablePoolIds(finalPool);
-                        const diagnostic = {
-                            code: "pool-pin-target-absent",
-                            pinId: spec.pinId,
-                            poolPassage: spec.containerLabel,
-                            availablePoolIds,
-                        };
-                        return {
-                            ok: false,
-                            reason: "pool-pin-target-absent",
-                            diagnostic,
-                            diagnostics: [diagnostic],
-                        };
+                        return buildAbsentDiagnostic(availablePoolIds, null);
                     }
 
                     return {
@@ -841,6 +1099,7 @@
             resetTemporaryState,
             trackSelfNavigation,
             installTempHook,
+            withDeterministicRng,
             UNSAFE_WIDGET_CHARS,
             WIDGET_NAME_PATTERN,
             FORBIDDEN_WIDGET_MACROS,
