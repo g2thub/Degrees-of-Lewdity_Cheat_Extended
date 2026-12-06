@@ -938,3 +938,442 @@ test('Slice 5: CEStoryEventsTab maps pool-pin-target-absent, fixes glossary drif
   assert.equal(acceptedBait.ok, true);
   assert.equal(findAll(container, n => hasClass(n, 'CE-story-launch-error')).length, 0);
 });
+
+test('Code review fix: CEStoryRecipeRunner exports formatLiveRiskConfirmMessage and CEStoryEventsTab delegates with safe VM fallback', () => {
+  const vm = require('node:vm');
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+  const schema = require('../scripts/CE_StoryRecipeSchema.js');
+  const policy = require('../scripts/CE_StoryVersionPolicy.js');
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+  const tab = require('../scripts/CE_StoryEventsTab.js');
+
+  assert.equal(typeof runnerMod.formatLiveRiskConfirmMessage, 'function');
+
+  const r2Recipe = {
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:risk-prompt',
+    title: 'Risk Prompt Test',
+    titleZhCN: '高风险提示测试',
+    interactionForm: 'storyline',
+    groupId: 'story:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'live',
+    riskLevel: 'R2',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'passage', passage: 'Town' },
+    setup: { location: 'manor', variables: { money: 777 } },
+    allowCommit: true,
+  };
+
+  assert.equal(
+    runnerMod.formatLiveRiskConfirmMessage(r2Recipe, ''),
+    '高风险提示测试 为 R2 高风险事件入口，就地触发会直接修改当前存档。确认继续？',
+  );
+  assert.equal(
+    runnerMod.formatLiveRiskConfirmMessage(r2Recipe, '- V.location -> "manor"'),
+    '高风险提示测试 为 R2 高风险事件入口，就地触发会直接修改当前存档。确认继续？\n\n准备修改：\n- V.location -> "manor"',
+  );
+  assert.equal(
+    runnerMod.formatLiveRiskConfirmMessage({ eventId: 'id-only', riskLevel: 'R3' }, { writes: [{ path: 'V.hp', value: 0 }] }),
+    'id-only 为 R3 高风险事件入口，就地触发会直接修改当前存档。确认继续？\n\n准备修改：\n- V.hp -> 0',
+  );
+
+  // Real runner + CEStoryEventsTab facade produce identical prompt text
+  const runnerPrompts = [];
+  const state = {
+    active: { title: 'Town' },
+    get passage() { return state.active.title; },
+    variables: { location: 'town', money: 100 },
+    temporary: {},
+    history: [{ title: 'Town', variables: { location: 'town', money: 100 } }],
+  };
+  const host = {
+    StartConfig: { version: '0.5.13.8' },
+    Story: { has: () => true, get: () => ({ title: 'Town', text: '' }) },
+    Engine: { play: () => true },
+    State: state,
+    V: state.variables,
+    T: state.temporary,
+    confirm: msg => {
+      runnerPrompts.push(msg);
+      return false;
+    },
+    setup: {
+      CEStoryVersionPolicy: policy,
+      CEStoryRecipeSchema: schema,
+      CEStoryCatalog: { EVENTS: [r2Recipe] },
+    },
+  };
+  const sandbox = sandboxMod.createSandbox(host);
+  const runner = runnerMod.createRunner(host, { sandbox });
+  assert.equal(typeof runner.formatLiveRiskConfirmMessage, 'function');
+  host.setup.CEStorySandbox = sandbox;
+  host.setup.CEStoryRecipeRunner = runner;
+
+  assert.equal(runner.launch(r2Recipe, { mode: 'live' }).reason, 'confirmation-required');
+  const facade = tab.createBrowserFacade(host);
+  assert.equal(facade.launch(r2Recipe.eventId, { mode: 'live' }).reason, 'confirmation-required');
+  assert.equal(runnerPrompts.length, 2);
+  assert.equal(runnerPrompts[1], runnerPrompts[0]);
+
+  // Custom runner formatter is delegated to when present
+  const delegatedCalls = [];
+  const delegatedHost = {
+    ...host,
+    setup: {
+      CEStoryVersionPolicy: policy,
+      CEStoryRecipeSchema: schema,
+      CEStoryCatalog: { EVENTS: [r2Recipe] },
+      CEStoryRecipeRunner: {
+        inspect: (r, opts) => runner.inspect(r, opts),
+        launch: (r, opts) => {
+          opts.confirmRisk(r, { writes: [{ path: 'V.money', value: 777 }] });
+          return { ok: false, reason: 'confirmation-required' };
+        },
+        formatLiveRiskConfirmMessage: (def, summary) => {
+          delegatedCalls.push({ id: def.eventId, summary });
+          return 'DELEGATED_RISK_PROMPT';
+        },
+      },
+    },
+    confirm: msg => {
+      delegatedCalls.push({ msg });
+      return false;
+    },
+  };
+  assert.equal(tab.createBrowserFacade(delegatedHost).launch(r2Recipe.eventId, { mode: 'live' }).reason, 'confirmation-required');
+  assert.equal(delegatedCalls.length, 2);
+  assert.equal(delegatedCalls[0].id, r2Recipe.eventId);
+  assert.match(delegatedCalls[0].summary, /V\.money/);
+  assert.equal(delegatedCalls[1].msg, 'DELEGATED_RISK_PROMPT');
+
+  // VM fallback without require or CEStoryRecipeRunner.formatLiveRiskConfirmMessage still formats cleanly
+  const vmPrompts = [];
+  const vmRoot = {
+    StartConfig: { version: '0.5.13.8' },
+    confirm: msg => {
+      vmPrompts.push(msg);
+      return false;
+    },
+    setup: {
+      CEStoryVersionPolicy: policy,
+      CEStoryRecipeSchema: schema,
+      CEStoryCatalog: { EVENTS: [{ ...r2Recipe, adapterKey: 'LegacyR2' }] },
+      LegacyR2: {
+        inspect: () => ({ ok: true, diagnostics: [], writes: [{ path: 'V.location', value: 'manor' }, { path: 'V.money', value: 777 }] }),
+        launch: () => ({ ok: true }),
+      },
+    },
+    Object,
+    Array,
+    Map,
+    Set,
+    WeakMap,
+    Error,
+    JSON,
+    Math,
+    Number,
+    String,
+    Boolean,
+  };
+  vmRoot.window = vmRoot;
+  vmRoot.globalThis = vmRoot;
+  const tabSrc = fs.readFileSync(path.join(ROOT, 'scripts', 'CE_StoryEventsTab.js'), 'utf8');
+  new vm.Script(tabSrc, { filename: 'scripts/CE_StoryEventsTab.js' }).runInContext(vm.createContext(vmRoot));
+  const vmFacade = vmRoot.setup.CEStoryEvents;
+  assert.equal(vmFacade.launch(r2Recipe.eventId, { mode: 'live' }).reason, 'confirmation-required');
+  assert.equal(vmPrompts.length, 1);
+  assert.equal(vmPrompts[0], runnerPrompts[0]);
+});
+
+test('Code review fix: CEStoryChastityOverride exports formatChastityConfirmMessage and CEStoryEventsTab delegates with safe VM fallback', () => {
+  const vm = require('node:vm');
+  const chastityMod = require('../scripts/CE_StoryChastityOverride.js');
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+  const schema = require('../scripts/CE_StoryRecipeSchema.js');
+  const policy = require('../scripts/CE_StoryVersionPolicy.js');
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+  const tab = require('../scripts/CE_StoryEventsTab.js');
+
+  assert.equal(typeof chastityMod.formatChastityConfirmMessage, 'function');
+  assert.equal(
+    chastityMod.formatChastityConfirmMessage({ title: '金质贞操带', itemName: 'gold chastity belt', origin: 'temple' }),
+    '事件入口「金质贞操带」受贞操带优先覆盖规则约束，在就地触发前需为当前存档临时佩戴匹配贞操装备（gold chastity belt，来源：temple），这会改动当前穿戴与衣柜中的对应装备。确认继续？',
+  );
+  assert.equal(
+    chastityMod.formatChastityConfirmMessage({ eventId: 'chastity-fallback' }),
+    '事件入口「chastity-fallback」受贞操带优先覆盖规则约束，在就地触发前需为当前存档临时佩戴匹配贞操装备（贞操带），这会改动当前穿戴与衣柜中的对应装备。确认继续？',
+  );
+
+  const chastityRecipe = {
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:chastity:prompt-parity',
+    title: 'Museum Golden Chastity Belt',
+    titleZhCN: '博物馆黄金贞操带',
+    interactionForm: 'storyline',
+    groupId: 'story:museum',
+    tags: ['chastity'],
+    playabilityTier: 'L1',
+    defaultMode: 'live',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'passage', passage: 'Town' },
+    setup: { chastity: { required: true, variant: 'gold chastity belt', origin: 'Underwater Temple' } },
+    allowCommit: true,
+  };
+
+  const directPrompts = [];
+  const state = {
+    active: { title: 'Town' },
+    get passage() { return state.active.title; },
+    variables: {
+      location: 'town',
+      player: { penisExist: false, vaginaExist: true },
+      worn: { genitals: { name: 'naked', type: ['naked'] } },
+      wardrobe: { genitals: [] },
+    },
+    temporary: {},
+    history: [{ title: 'Town', variables: { location: 'town' } }],
+  };
+  const host = {
+    StartConfig: { version: '0.5.13.8' },
+    Story: { has: () => true, get: () => ({ title: 'Town', text: '' }) },
+    Engine: { play: () => true },
+    State: state,
+    V: state.variables,
+    T: state.temporary,
+    confirm: msg => {
+      directPrompts.push(msg);
+      return false;
+    },
+    setup: {
+      CEStoryVersionPolicy: policy,
+      CEStoryRecipeSchema: schema,
+      CEStoryChastityOverride: chastityMod,
+      CEStoryCatalog: { EVENTS: [chastityRecipe] },
+    },
+  };
+  const sandbox = sandboxMod.createSandbox(host);
+  const runner = runnerMod.createRunner(host, { sandbox });
+  host.setup.CEStorySandbox = sandbox;
+  host.setup.CEStoryRecipeRunner = runner;
+
+  assert.equal(runner.launch(chastityRecipe, { mode: 'live' }).reason, 'chastity-confirmation-required');
+  assert.equal(tab.createBrowserFacade(host).launch(chastityRecipe.eventId, { mode: 'live' }).reason, 'chastity-confirmation-required');
+  assert.equal(directPrompts.length, 2);
+  assert.equal(directPrompts[1], directPrompts[0]);
+
+  // Custom chastityOverride formatter is delegated to when present
+  const delegatedCalls = [];
+  const delegatedHost = {
+    ...host,
+    setup: {
+      CEStoryVersionPolicy: policy,
+      CEStoryRecipeSchema: schema,
+      CEStoryCatalog: { EVENTS: [chastityRecipe] },
+      CEStoryChastityOverride: {
+        formatChastityConfirmMessage: info => {
+          delegatedCalls.push(info.itemName);
+          return 'DELEGATED_CHASTITY_PROMPT';
+        },
+      },
+      CEStoryRecipeRunner: {
+        inspect: (r, opts) => runner.inspect(r, opts),
+        launch: (_r, opts) => {
+          opts.confirmChastityEquip({ eventId: chastityRecipe.eventId, title: chastityRecipe.titleZhCN, itemName: 'gold chastity belt', origin: 'Underwater Temple' });
+          return { ok: false, reason: 'chastity-confirmation-required' };
+        },
+      },
+    },
+    confirm: msg => {
+      delegatedCalls.push(msg);
+      return false;
+    },
+  };
+  assert.equal(tab.createBrowserFacade(delegatedHost).launch(chastityRecipe.eventId, { mode: 'live' }).reason, 'chastity-confirmation-required');
+  assert.deepEqual(delegatedCalls, ['gold chastity belt', 'DELEGATED_CHASTITY_PROMPT']);
+
+  // VM fallback without require or CEStoryChastityOverride still formats identically
+  const vmPrompts = [];
+  const vmRoot = {
+    StartConfig: { version: '0.5.13.8' },
+    confirm: msg => {
+      vmPrompts.push(msg);
+      return false;
+    },
+    setup: {
+      CEStoryVersionPolicy: policy,
+      CEStoryRecipeSchema: schema,
+      CEStoryCatalog: { EVENTS: [chastityRecipe] },
+      CEStoryRecipeRunner: {
+        inspect: (r, opts) => runner.inspect(r, opts),
+        launch: (_r, opts) => {
+          opts.confirmChastityEquip({ eventId: chastityRecipe.eventId, title: chastityRecipe.titleZhCN, itemName: 'gold chastity belt', origin: 'Underwater Temple' });
+          return { ok: false, reason: 'chastity-confirmation-required' };
+        },
+      },
+    },
+    Object,
+    Array,
+    Map,
+    Set,
+    WeakMap,
+    Error,
+    JSON,
+    Math,
+    Number,
+    String,
+    Boolean,
+  };
+  vmRoot.window = vmRoot;
+  vmRoot.globalThis = vmRoot;
+  const tabSrc = fs.readFileSync(path.join(ROOT, 'scripts', 'CE_StoryEventsTab.js'), 'utf8');
+  new vm.Script(tabSrc, { filename: 'scripts/CE_StoryEventsTab.js' }).runInContext(vm.createContext(vmRoot));
+  assert.equal(vmRoot.setup.CEStoryEvents.launch(chastityRecipe.eventId, { mode: 'live' }).reason, 'chastity-confirmation-required');
+  assert.equal(vmPrompts.length, 1);
+  assert.equal(vmPrompts[0], directPrompts[0]);
+});
+
+test('Code review fix: CEStoryEventsTab.render preserves mounted DOM shell, re-render updates, group/form toggles, slice load-more, and failure banners', () => {
+  const tab = require('../scripts/CE_StoryEventsTab.js');
+
+  class FakeElement {
+    constructor(tagName) {
+      this.tagName = tagName.toUpperCase();
+      this.id = '';
+      this.className = '';
+      this.textContent = '';
+      this.type = '';
+      this.value = '';
+      this.placeholder = '';
+      this.selected = false;
+      this.disabled = false;
+      this.open = false;
+      this.onclick = null;
+      this.onchange = null;
+      this.oninput = null;
+      this.attributes = {};
+      this.children = [];
+      this.parentNode = null;
+    }
+    setAttribute(name, value) { this.attributes[name] = String(value); }
+    getAttribute(name) { return Object.prototype.hasOwnProperty.call(this.attributes, name) ? this.attributes[name] : null; }
+    appendChild(child) {
+      if (!child) return child;
+      if (child.parentNode) child.parentNode.removeChild(child);
+      child.parentNode = this;
+      this.children.push(child);
+      return child;
+    }
+    removeChild(child) {
+      const idx = this.children.indexOf(child);
+      if (idx !== -1) { this.children.splice(idx, 1); child.parentNode = null; }
+      return child;
+    }
+    contains(node) {
+      if (node === this) return true;
+      return this.children.some(c => c.contains(node));
+    }
+    set innerHTML(value) {
+      assert.equal(value, '');
+      for (const child of this.children) child.parentNode = null;
+      this.children = [];
+    }
+  }
+  const findAll = (node, pred) => {
+    if (!node) return [];
+    const out = pred(node) ? [node] : [];
+    for (const c of node.children || []) out.push(...findAll(c, pred));
+    return out;
+  };
+  const hasClass = (node, cls) => String(node?.className || '').split(/\s+/).includes(cls);
+  const collectText = node => findAll(node, () => true).map(n => n.textContent).filter(Boolean).join('\n');
+
+  const doc = { createElement: tag => new FakeElement(tag) };
+  assert.equal(tab.render(null, new FakeElement('div')), false);
+  assert.equal(tab.render(doc, null), false);
+
+  const sampleEvents = Array.from({ length: 5 }, (_, idx) => ({
+    schemaVersion: 2,
+    eventId: `dol-0.5.13.8:story:render-${idx}`,
+    title: `Render Entry ${idx}`,
+    titleZhCN: `渲染入口 ${idx}`,
+    interactionForm: idx === 4 ? 'named-npc' : 'storyline',
+    groupId: idx === 4 ? 'npc:robin' : 'story:alpha',
+    groupTitleZhCN: idx === 4 ? 'Robin' : '主线测试组',
+    tags: idx === 0 ? ['chastity'] : [],
+    playabilityTier: idx === 0 ? 'L2' : 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'passage', passage: `Passage ${idx}` },
+    setup: {},
+    allowCommit: true,
+  }));
+
+  let savedState = null;
+  let launchMode = 'fail';
+  const deps = {
+    events: sampleEvents,
+    gameVersion: '0.5.13.8',
+    recipeRunner: {
+      inspect: recipe => ({ ok: true, recipe, mode: recipe.defaultMode, diagnostics: [], writes: [] }),
+      launch: recipe => (launchMode === 'ok'
+        ? { ok: true, mode: recipe.defaultMode }
+        : { ok: false, reason: 'launch-failed', detailReason: 'pool-pin-miss', rolledBack: true }),
+    },
+    saveUiState: next => { savedState = next; },
+  };
+
+  const target = new FakeElement('div');
+  const initialState = {
+    interactionForm: 'storyline',
+    expandedGroups: ['story:alpha'],
+    sliceLimit: 2,
+  };
+  assert.equal(tab.render(doc, target, deps, initialState), true);
+
+  const initialRoot = findAll(target, n => hasClass(n, 'CE-story-events'))[0];
+  assert.ok(initialRoot);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-series')).length, 0);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-group')).length, 1);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-event')).length, 2);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-load-more')).length, 1);
+
+  // Clicking load more expands sliceLimit and renders remaining entries in group
+  findAll(target, n => hasClass(n, 'CE-story-load-more'))[0].onclick();
+  assert.equal(savedState.sliceLimit, 52);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-event')).length, 4);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-load-more')).length, 0);
+  assert.strictEqual(findAll(target, n => hasClass(n, 'CE-story-events'))[0], initialRoot);
+
+  // Clicking launch failure shows both banner and inline card failure notice
+  findAll(target, n => hasClass(n, 'CE-story-launch'))[0].onclick();
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-launch-status')).length, 1);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-launch-error')).length, 1);
+
+  // Re-render on same target reuses root shell and updates transientFailure / empty state
+  assert.equal(
+    tab.render(doc, target, deps, { ...savedState, query: 'no-such-match' }, {
+      eventId: sampleEvents[0].eventId,
+      title: sampleEvents[0].titleZhCN,
+      messages: ['外部失败提示'],
+      rolledBack: true,
+    }),
+    true,
+  );
+  assert.strictEqual(findAll(target, n => hasClass(n, 'CE-story-events'))[0], initialRoot);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-empty')).length, 1);
+  assert.match(collectText(findAll(target, n => hasClass(n, 'CE-story-launch-status'))[0]), /外部失败提示/);
+
+  // Detaching root from target triggers clean remount on next render
+  target.innerHTML = '';
+  launchMode = 'ok';
+  assert.equal(tab.render(doc, target, deps, { interactionForm: 'named-npc', expandedGroups: ['npc:robin'] }), true);
+  const remountedRoot = findAll(target, n => hasClass(n, 'CE-story-events'))[0];
+  assert.notStrictEqual(remountedRoot, initialRoot);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-event')).length, 1);
+  findAll(target, n => hasClass(n, 'CE-story-launch'))[0].onclick();
+  assert.deepEqual(savedState.recent, ['dol-0.5.13.8:story:render-4']);
+});

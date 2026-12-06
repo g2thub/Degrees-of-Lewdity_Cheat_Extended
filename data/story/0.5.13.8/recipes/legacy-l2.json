@@ -491,7 +491,7 @@
       "gameVersion": "0.5.10.12",
       "entryPassage": "Mine Return",
       "storyStart": "Mine",
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "adapterKey": "CEStoryMineAdapter",
       "requiresConfirmation": true,
       "directEntry": true,

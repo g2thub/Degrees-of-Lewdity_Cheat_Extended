@@ -53,6 +53,25 @@
         return typeof value === "boolean" ? (value ? 1 : 0) : value;
     }
 
+    function resolveConfirmWriteSummary(summaryOrContext, schema = nodeSchema) {
+        if (typeof summaryOrContext === "string") return summaryOrContext;
+        if (summaryOrContext && typeof summaryOrContext === "object") {
+            if (typeof summaryOrContext.summary === "string") return summaryOrContext.summary;
+            if (Array.isArray(summaryOrContext.writes) && typeof schema?.formatWriteSummary === "function") {
+                return schema.formatWriteSummary(summaryOrContext.writes);
+            }
+        }
+        return "";
+    }
+
+    function formatLiveRiskConfirmMessage(definition = {}, summaryOrContext = "") {
+        const title = definition?.titleZhCN || definition?.title || definition?.eventId || "当前事件入口";
+        const riskLevel = definition?.riskLevel || "R2";
+        const summary = resolveConfirmWriteSummary(summaryOrContext, nodeSchema);
+        const writesBlock = summary ? `\n\n准备修改：\n${summary}` : "";
+        return `${title} 为 ${riskLevel} 高风险事件入口，就地触发会直接修改当前存档。确认继续？${writesBlock}`;
+    }
+
     function recordWrite(writes, path, value) {
         const existing = writes.find(w => w.path === path);
         if (existing) existing.value = value;
@@ -610,9 +629,7 @@
             if (typeof options.confirmRisk === "function") return options.confirmRisk(recipe, context) === true;
             if (typeof host?.confirmRisk === "function") return host.confirmRisk(recipe, context) === true;
             if (typeof host?.confirm === "function") {
-                const title = recipe.titleZhCN || recipe.title || recipe.eventId;
-                const writesBlock = summary ? `\n\n准备修改：\n${summary}` : "";
-                return host.confirm(`${title} 为 ${recipe.riskLevel} 高风险事件入口，就地触发会直接修改当前存档。确认继续？${writesBlock}`) === true;
+                return host.confirm(formatLiveRiskConfirmMessage(recipe, summary)) === true;
             }
             return false;
         }
@@ -860,10 +877,17 @@
             registerPreLaunchHook,
             registerSetupApplier,
             getSandbox: () => deps.sandbox,
+            formatLiveRiskConfirmMessage: (definition, summaryOrContext) => formatLiveRiskConfirmMessage(
+                definition,
+                typeof summaryOrContext === "string" || typeof summaryOrContext?.summary === "string"
+                    ? summaryOrContext
+                    : resolveConfirmWriteSummary(summaryOrContext, deps.schema || nodeSchema)
+            ),
         });
     }
 
     return {
         createRunner,
+        formatLiveRiskConfirmMessage,
     };
 });

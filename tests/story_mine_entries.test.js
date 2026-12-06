@@ -95,8 +95,12 @@ test('Slice 1 (#58): legacy mine L2 recipes align Mine Return entryPassage, init
   assert.equal(regularCatalog.entryPassage, 'Mine Return');
   assert.equal(regularCatalog.trigger.entryPassage, 'Mine Return');
   assert.equal(regularCatalog.storyStart, 'Mine');
+  assert.equal(regularCatalog.adaptationStatus, 'source-adapted');
   assert.equal(regularRegistry.entryPassage, 'Mine Return');
   assert.equal(regularRegistry.trigger.entryPassage, 'Mine Return');
+  assert.equal(regularRegistry.adaptationStatus, 'source-adapted');
+  assert.equal(catalog.EVENTS.some(e => e.adaptationStatus === 'candidate'), false);
+  assert.equal(registry.events.some(e => e.adaptationStatus === 'candidate'), false);
 
   // 2) Direct adapter inspect fails closed when Engine.play is unavailable
   const noEngineHost = host();

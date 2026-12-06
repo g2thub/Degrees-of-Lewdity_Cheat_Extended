@@ -284,6 +284,8 @@ test('Slice 1: renders 3-level taxonomy across all 7 interaction forms with cano
 
   const groupsAfterFormSelect = findAll(target, n => hasClass(n, 'CE-story-group'));
   assert.equal(groupsAfterFormSelect.length, 1);
+  assert.equal(hasClass(groupsAfterFormSelect[0], 'CE-story-series'), false);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-series')).length, 0);
   assert.equal(groupsAfterFormSelect[0].open, false);
   assert.equal(findAll(target, n => hasClass(n, 'CE-story-event')).length, 0);
 
@@ -1356,6 +1358,7 @@ test('Slice 10 (#58 Objective 5): glossary alignment drops deprecated v1 filter/
   assert.equal(catalog.seriesProgress, undefined);
   assert.equal(tab.seriesProgress, undefined);
   assert.equal(tab.enabledItems, undefined);
+  assert.equal(tab.groupBySeries, undefined);
 
   const normalized = tab.normalizeUiState({ status: 'verified', importance: 'major', candidate: true });
   assert.equal('status' in normalized, false);
