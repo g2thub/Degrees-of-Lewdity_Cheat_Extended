@@ -66,7 +66,9 @@ test('story registry is valid release data declared by the manifest', () => {
 
   assert.equal(boot.scriptFileList.includes('scripts/CE_StoryEventsTab.js'), true);
   assert.equal(boot.scriptFileList.includes('scripts/CE_StoryCatalog.js'), true);
-  assert.equal(boot.additionFile.includes('story-events.json'), true);
+  assert.equal(boot.additionFile.includes('story-events.json'), false);
+  assert.equal(boot.additionFile.includes('data/story/0.5.13.8/release-profile.json'), false);
+  assert.equal(boot.additionFile.includes('data/story/0.5.10.12/mvp-release-profile.json'), false);
   assert.equal(registry.schemaVersion, 2);
   assert.equal(registry.gameVersion, '0.5.13.8');
   assert.equal(catalog.SCHEMA_VERSION, registry.schemaVersion);

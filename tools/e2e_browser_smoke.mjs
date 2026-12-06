@@ -338,7 +338,6 @@ async function run() {
         "CEStoryChastityOverride",
         "CEStoryRecipeRunner",
         "CEStoryEvents",
-        "CEStoryDirectEntry",
         "CEStoryRuntime",
       ];
       const mountedApis = expectedApis.filter(name => Boolean(setup[name]));

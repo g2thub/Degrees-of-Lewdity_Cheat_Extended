@@ -8,6 +8,7 @@ import zipfile
 from contextlib import redirect_stdout
 from pathlib import Path
 
+from build_story_catalog import render as render_story_catalog
 from story_delivery_gate import (
     ADAPTER_FAMILIES,
     FAILURE_PATHS,
@@ -152,7 +153,10 @@ class StoryDeliveryGateTest(unittest.TestCase):
             catalog.write_text(json.dumps(events), encoding="utf-8")
             with zipfile.ZipFile(artifact, "w") as package:
                 package.writestr("boot.json", json.dumps({"version": "1.23.0"}))
-                package.writestr("story-events.json", catalog.read_text(encoding="utf-8"))
+                package.writestr(
+                    "scripts/CE_StoryCatalog.js",
+                    render_story_catalog(events, catalog.read_bytes()),
+                )
                 package.writestr("CHANGELOG.md", "# 1.23.0\n")
             series = {
                 "gameVersion": "0.5.10.12",
@@ -298,6 +302,58 @@ class StoryDeliveryGateTest(unittest.TestCase):
                 "release ZIP SHA-256 does not match the artifact",
                 report["gates"]["G6"]["errors"],
             )
+
+    def test_g6_validates_compact_runtime_catalog_and_rejects_redundant_offline_json(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            catalog = root / "story-events.json"
+            events = {"schemaVersion": 2, "events": [{"eventId": "event-1"}]}
+            catalog.write_text(json.dumps(events), encoding="utf-8")
+            catalog_bytes = catalog.read_bytes()
+            runtime_js = render_story_catalog(events, catalog_bytes)
+
+            def run_zip_case(files):
+                artifact = root / "release.zip"
+                with zipfile.ZipFile(artifact, "w") as package:
+                    for name, data in files.items():
+                        package.writestr(name, data)
+                return evaluate(
+                    {"gameVersion": "0.5.13.8", "series": []},
+                    {"nodes": []},
+                    events,
+                    {
+                        "release": {
+                            "artifact": {"path": "release.zip", "sha256": sha256(artifact)},
+                            "catalogSha256": sha256(catalog),
+                            "version": "1.23.0",
+                            "tag": "v1.23.0",
+                            "supportKeySha256": "c" * 64,
+                            "checks": [{"id": name, "passed": True} for name in RELEASE_CHECKS],
+                        }
+                    },
+                    root=root,
+                )["gates"]["G6"]["errors"]
+
+            missing_runtime = run_zip_case({
+                "boot.json": json.dumps({"version": "1.23.0"}),
+                "CHANGELOG.md": "# 1.23.0\n",
+            })
+            self.assertTrue(any("scripts/CE_StoryCatalog.js" in err for err in missing_runtime), missing_runtime)
+
+            redundant_offline = run_zip_case({
+                "boot.json": json.dumps({"version": "1.23.0"}),
+                "scripts/CE_StoryCatalog.js": runtime_js,
+                "story-events.json": catalog_bytes,
+                "CHANGELOG.md": "# 1.23.0\n",
+            })
+            self.assertTrue(any("story-events.json" in err for err in redundant_offline), redundant_offline)
+
+            tampered_runtime = run_zip_case({
+                "boot.json": json.dumps({"version": "1.23.0"}),
+                "scripts/CE_StoryCatalog.js": runtime_js.replace("event-1", "event-2"),
+                "CHANGELOG.md": "# 1.23.0\n",
+            })
+            self.assertTrue(any("CE_StoryCatalog.js" in err or "SHA-256" in err for err in tampered_runtime), tampered_runtime)
 
     def test_cli_is_nonzero_and_json_is_machine_readable(self):
         output = io.StringIO()

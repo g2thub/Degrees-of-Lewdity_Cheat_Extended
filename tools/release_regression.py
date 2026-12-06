@@ -16,8 +16,12 @@ import zipfile
 from pathlib import Path
 from typing import Any, Callable
 
-from build_release import build_release
-from build_story_catalog import render as render_story_catalog, validate_v2_events
+from build_release import FORBIDDEN_RELEASE_FILES, build_release
+from build_story_catalog import (
+    extract_runtime_catalog_metadata,
+    render as render_story_catalog,
+    validate_v2_events,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,13 +35,31 @@ EXPECTED_MVP_EVENT_IDS = [
     "dol-0.5.10.12:soup-kitchen:maths-help",
     "dol-0.5.10.12:market:stall-rent",
 ]
+KEPT_LEGACY_L2_SCRIPTS = (
+    "scripts/CE_StoryTimeAdapter.js",
+    "scripts/CE_StoryClothingAdapter.js",
+    "scripts/CE_StoryInventoryAdapter.js",
+    "scripts/CE_StoryRuntime.js",
+    "scripts/CE_StoryPlanner.js",
+    "scripts/CE_StoryPlanner_D1_HeelLesson.js",
+    "scripts/CE_StoryPlanner_B2_YogaClass.js",
+    "scripts/CE_StoryPlanner_C1_SoupKitchenMaths.js",
+    "scripts/CE_StoryPlanner_D2_StallRent.js",
+    "scripts/CE_StoryPlanner_W2MathsProject.js",
+    "scripts/CE_StoryAdapter_B1_DancingLesson.js",
+    "scripts/CE_StoryAdapter_D1_HeelLesson.js",
+    "scripts/CE_StoryAdapter_B2_YogaClass.js",
+    "scripts/CE_StoryAdapter_C1_SoupKitchenMaths.js",
+    "scripts/CE_StoryAdapter_D2_StallRent.js",
+    "scripts/CE_StoryAdapter_W2MathsProject.js",
+    "scripts/CE_StoryMineAdapter.js",
+)
 REQUIRED_PACKAGE_FILES = {
     "boot.json",
     "CHANGELOG.md",
-    "story-events.json",
-    RELEASE_PROFILE_PATH,
-    MVP_PROFILE_PATH,
     RUNTIME_CATALOG_PATH,
+    "scripts/CE_StoryRecipeRunner.js",
+    *KEPT_LEGACY_L2_SCRIPTS,
 }
 REQUIRED_MVP_PACKAGE_FILES = REQUIRED_PACKAGE_FILES
 
@@ -113,23 +135,34 @@ def check_uninstall(archive: Path, temp: Path) -> dict[str, Any]:
     return {"id": "uninstall", "passed": passed, "remainingFiles": sorted(_tree_files(install))}
 
 
-def check_packaged_contract(archive: Path, temp: Path) -> dict[str, Any]:
+def check_packaged_contract(archive: Path, temp: Path, *, ce_root: Path = ROOT) -> dict[str, Any]:
     del temp
     catalog: dict[str, Any] = {}
+    events: list[dict[str, Any]] = []
     legacy_l2_ids: list[str] = []
     required_legacy_ids: list[str] = []
     missing_files: list[str] = []
+    forbidden_files: list[str] = []
     schema_errors: list[str] = []
     runtime_catalog_matches = False
+    compact_runtime_catalog = False
     try:
         files = _archive_files(archive)
         missing_files = sorted(REQUIRED_PACKAGE_FILES - files.keys())
+        forbidden_files = sorted(FORBIDDEN_RELEASE_FILES & files.keys())
         boot = json.loads(files["boot.json"])
-        catalog_payload = files["story-events.json"]
+        runtime_js_bytes = files[RUNTIME_CATALOG_PATH]
+        runtime_js_text = runtime_js_bytes.decode("utf-8")
+        runtime_meta = extract_runtime_catalog_metadata(runtime_js_text)
+        compact_runtime_catalog = (
+            not runtime_meta["hasDeepFreeze"]
+            and "Object.freeze(JSON.parse(" in runtime_js_text
+        )
+        events = runtime_meta["events"]
+        catalog_payload = (ce_root / "story-events.json").read_bytes()
         catalog = json.loads(catalog_payload)
-        profile = json.loads(files[RELEASE_PROFILE_PATH])
-        mvp_profile = json.loads(files[MVP_PROFILE_PATH])
-        events = catalog.get("events") if isinstance(catalog, dict) else None
+        profile = json.loads((ce_root / RELEASE_PROFILE_PATH).read_text(encoding="utf-8"))
+        mvp_profile = json.loads((ce_root / MVP_PROFILE_PATH).read_text(encoding="utf-8"))
         required_legacy_ids = profile.get("legacyL2EventIds") if isinstance(profile, dict) else None
         mvp_five_ids = profile.get("mvpFiveEventIds") if isinstance(profile, dict) else None
         required_forms = profile.get("requiredInteractionForms") if isinstance(profile, dict) else None
@@ -157,14 +190,21 @@ def check_packaged_contract(archive: Path, temp: Path) -> dict[str, Any]:
         schema_errors = validate_v2_events(events) if isinstance(events, list) else ["events is not a list"]
         addition_files = boot.get("additionFile") if isinstance(boot, dict) else None
         script_files = boot.get("scriptFileList") if isinstance(boot, dict) else None
-        runtime_catalog_matches = files[RUNTIME_CATALOG_PATH] == render_story_catalog(
-            catalog, catalog_payload
-        ).encode("utf-8")
+        twee_files = boot.get("tweeFileList") if isinstance(boot, dict) else None
+        all_manifest = set((addition_files or []) + (script_files or []) + (twee_files or []))
+        runtime_catalog_matches = (
+            runtime_js_bytes == render_story_catalog(catalog, catalog_payload).encode("utf-8")
+            and events == catalog.get("events")
+        )
         min_events = scope.get("minCuratedEvents") if isinstance(scope, dict) else None
         max_events = scope.get("maxCuratedEvents") if isinstance(scope, dict) else None
         valid = (
             not missing_files
+            and not forbidden_files
+            and not (FORBIDDEN_RELEASE_FILES & all_manifest)
             and not schema_errors
+            and compact_runtime_catalog
+            and runtime_meta["schemaVersion"] == 2
             and isinstance(boot, dict)
             and isinstance(catalog, dict)
             and catalog.get("schemaVersion") == 2
@@ -191,26 +231,27 @@ def check_packaged_contract(archive: Path, temp: Path) -> dict[str, Any]:
             and isinstance(mvp_profile, dict)
             and mvp_profile.get("enabledEventIds") == EXPECTED_MVP_EVENT_IDS
             and isinstance(addition_files, list)
-            and all(item in addition_files for item in ["CHANGELOG.md", "story-events.json", RELEASE_PROFILE_PATH, MVP_PROFILE_PATH])
+            and "CHANGELOG.md" in addition_files
             and isinstance(script_files, list)
             and RUNTIME_CATALOG_PATH in script_files
             and "scripts/CE_StoryRecipeRunner.js" in script_files
-            and "scripts/CE_StoryDirectEntryAdapter.js" in script_files
+            and all(item in script_files for item in KEPT_LEGACY_L2_SCRIPTS)
             and runtime_catalog_matches
         )
-        no_browser_gate = "e2e" not in json.dumps(catalog, ensure_ascii=False).lower()
-    except (AttributeError, KeyError, TypeError, ValueError, json.JSONDecodeError, zipfile.BadZipFile):
+        no_browser_gate = "e2e" not in json.dumps(events, ensure_ascii=False).lower()
+    except (AttributeError, KeyError, OSError, TypeError, UnicodeDecodeError, ValueError, json.JSONDecodeError, zipfile.BadZipFile):
         valid = False
         no_browser_gate = False
-    catalog_events = catalog.get("events") if isinstance(catalog, dict) else []
     return {
         "id": "packaged-contract-regression",
         "passed": valid and no_browser_gate,
-        "catalogEvents": len(catalog_events) if isinstance(catalog_events, list) else 0,
+        "catalogEvents": len(events) if isinstance(events, list) else 0,
         "legacyL2EventIds": legacy_l2_ids,
         "requiredLegacyIds": required_legacy_ids or [],
         "runtimeCatalogMatches": runtime_catalog_matches,
+        "compactRuntimeCatalog": compact_runtime_catalog,
         "missingFiles": missing_files,
+        "forbiddenFiles": forbidden_files,
         "schemaErrors": schema_errors[:5],
         "e2ePolicy": "cancelled",
     }
@@ -232,7 +273,12 @@ def run(ce_root: Path = ROOT) -> dict[str, Any]:
         archive = Path(build["archive"])
         checks = []
         for check in CHECKS:
-            checks.append(check(ce_root, temp) if check is check_reproducible else check(archive, temp))
+            if check is check_reproducible:
+                checks.append(check(ce_root, temp))
+            elif check is check_packaged_contract:
+                checks.append(check(archive, temp, ce_root=ce_root))
+            else:
+                checks.append(check(archive, temp))
     return {"schemaVersion": 1, "e2ePolicy": "cancelled", "checks": checks, "passed": all(item["passed"] for item in checks), "artifact": {"sha256": build["sha256"], "resourceCount": build["resourceCount"]}}
 
 

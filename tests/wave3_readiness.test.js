@@ -65,10 +65,14 @@ test('Wave 3 readiness keeps manifest, formal catalog, and deferred-family bound
   assert.equal(wave3a.contracts.every(row => row.promotion.verified === false), true);
   assert.deepEqual(wave3cd.summary.byDisposition, { 'contract-work-admitted': 24, 'hard-hold': 305 });
   assert.equal(wave3cd.decisions.every(row => row.promotionAllowed === false), true);
-  assert.equal(boot.scriptFileList.indexOf('scripts/CE_StoryWave3AContracts.js')
-    < boot.scriptFileList.indexOf('scripts/CE_StoryAdapter_Wave3A.js'), true);
-  assert.equal(boot.scriptFileList.indexOf('scripts/CE_StoryLowRiskBulkContracts.js')
-    < boot.scriptFileList.indexOf('scripts/CE_StoryAdapter_LowRiskBulk.js'), true);
+  for (const retired of [
+    'scripts/CE_StoryWave3AContracts.js',
+    'scripts/CE_StoryAdapter_Wave3A.js',
+    'scripts/CE_StoryLowRiskBulkContracts.js',
+    'scripts/CE_StoryAdapter_LowRiskBulk.js',
+  ]) {
+    assert.equal(boot.scriptFileList.includes(retired), false, retired);
+  }
   assert.equal(registry.schemaVersion, 2);
   assert.equal(registry.gameVersion, '0.5.13.8');
   assert.ok(registry.events.length >= 1000 && registry.events.length <= 2000);

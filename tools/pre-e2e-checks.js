@@ -7,9 +7,32 @@ const PROJECT_ROOT = path.join(__dirname, "..");
 const SCRIPTS_DIR = path.join(PROJECT_ROOT, "scripts");
 const CATALOG_FILE = path.join(SCRIPTS_DIR, "CE_StoryCatalog.js");
 const SCHEMA_FILE = path.join(SCRIPTS_DIR, "CE_StoryRecipeSchema.js");
-const NODE_FILES = ["CE_StoryAdapter_B1_DancingLesson.js", "CE_StoryAdapter_D1_HeelLesson.js", "CE_StoryAdapter_B2_YogaClass.js", "CE_StoryAdapter_C1_SoupKitchenMaths.js", "CE_StoryAdapter_D2_StallRent.js"];
-const PLANNER_FILES = ["CE_StoryPlanner_D1_HeelLesson.js", "CE_StoryPlanner_B2_YogaClass.js", "CE_StoryPlanner_C1_SoupKitchenMaths.js", "CE_StoryPlanner_C2_RobinHugCuddle.js", "CE_StoryPlanner_D2_StallRent.js"];
-const CORE_FILES = ["CE_StoryRecipeSchema.js", "CE_StoryRuntime.js", "CE_StorySandbox.js", "CE_StoryPoolPin.js", "CE_StoryWidgetTrigger.js", "CE_StoryChastityOverride.js", "CE_StoryRecipeRunner.js", "CE_StoryEventsTab.js", "CE_StoryCatalog.js", "CE_StoryDirectEntryAdapter.js", "CE_StoryPlanner.js", "CE_StoryTimeAdapter.js", "CE_StoryClothingAdapter.js", "CE_StoryInventoryAdapter.js"];
+const NODE_FILES = ["CE_StoryAdapter_B1_DancingLesson.js", "CE_StoryAdapter_D1_HeelLesson.js", "CE_StoryAdapter_B2_YogaClass.js", "CE_StoryAdapter_C1_SoupKitchenMaths.js", "CE_StoryAdapter_D2_StallRent.js", "CE_StoryAdapter_W2MathsProject.js", "CE_StoryMineAdapter.js"];
+const PLANNER_FILES = ["CE_StoryPlanner_D1_HeelLesson.js", "CE_StoryPlanner_B2_YogaClass.js", "CE_StoryPlanner_C1_SoupKitchenMaths.js", "CE_StoryPlanner_D2_StallRent.js", "CE_StoryPlanner_W2MathsProject.js"];
+const CORE_FILES = ["CE_StoryVersionPolicy.js", "CE_StoryRecipeSchema.js", "CE_StoryRuntime.js", "CE_StorySandbox.js", "CE_StoryPoolPin.js", "CE_StoryWidgetTrigger.js", "CE_StoryChastityOverride.js", "CE_StoryRecipeRunner.js", "CE_StoryEventsTab.js", "CE_StoryCatalog.js", "CE_StoryPlanner.js", "CE_StoryTimeAdapter.js", "CE_StoryClothingAdapter.js", "CE_StoryInventoryAdapter.js"];
+const FORBIDDEN_MANIFEST_ENTRIES = [
+    "story-events.json",
+    "data/story/0.5.13.8/release-profile.json",
+    "data/story/0.5.10.12/mvp-release-profile.json",
+    "scripts/CE_getTargetWarmth2.js",
+    "game/CE_test_widget.twee",
+    "game/CE_featUnlocker.twee",
+    "scripts/CE_StoryPlanner_C2_RobinHugCuddle.js",
+    "scripts/CE_StoryPlanner_E1_Tenyclus.js",
+    "scripts/CE_StoryAdapter_C2_RobinHugCuddle.js",
+    "scripts/CE_StoryAdapter_E1_Tenyclus.js",
+    "scripts/CE_StoryAdapter_Wave2_CombatCaptivity.js",
+    "scripts/CE_StoryCombatAdapter.js",
+    "scripts/CE_StoryHighRiskAdapter.js",
+    "scripts/CE_StoryWave3AContracts.js",
+    "scripts/CE_StoryAdapter_Wave3A.js",
+    "scripts/CE_StoryLowRiskBulkContracts.js",
+    "scripts/CE_StoryAdapter_LowRiskBulk.js",
+    "scripts/CE_StoryWave3CContracts.js",
+    "scripts/CE_StoryAdapter_Wave3C.js",
+    "scripts/CE_StoryNativeLinkRegistry.js",
+    "scripts/CE_StoryDirectEntryAdapter.js",
+];
 const ALL_FILES = [...new Set([...NODE_FILES, ...PLANNER_FILES, ...CORE_FILES])];
 const EXPECTED_L2_EVENT_IDS = [
     "dol-0.5.10.12:dance-studio:dancing-lesson",
@@ -100,10 +123,36 @@ function checkFacade(issues, events) {
         if (event && !content.includes(`EVENT_ID = "${event.eventId}"`)) addIssue(issues, "MAJOR", filename, `EVENT_ID 与 Catalog 不一致: ${event.eventId}`);
     }
 }
+function checkManifestAndCompactCatalog(issues) {
+    const bootPath = path.join(PROJECT_ROOT, "boot.json");
+    if (!fs.existsSync(bootPath)) {
+        addIssue(issues, "CRITICAL", "boot.json", "boot.json 不存在");
+    } else {
+        const boot = JSON.parse(fs.readFileSync(bootPath, "utf8"));
+        const allManifest = new Set([
+            ...(boot.styleFileList || []),
+            ...(boot.scriptFileList || []),
+            ...(boot.tweeFileList || []),
+            ...(boot.imgFileList || []),
+            ...(boot.scriptFileList_inject_early || []),
+            ...(boot.additionFile || []),
+        ]);
+        for (const filename of ALL_FILES) {
+            const rel = `scripts/${filename}`;
+            if (!boot.scriptFileList?.includes(rel)) addIssue(issues, "CRITICAL", "boot.json", `boot.json 缺少活跃脚本 ${rel}`);
+        }
+        for (const forbidden of FORBIDDEN_MANIFEST_ENTRIES) {
+            if (allManifest.has(forbidden)) addIssue(issues, "CRITICAL", "boot.json", `boot.json 仍包含已清理条目 ${forbidden}`);
+        }
+    }
+    const catalogSrc = readFile("CE_StoryCatalog.js");
+    if (catalogSrc && catalogSrc.includes("deepFreeze")) addIssue(issues, "CRITICAL", "CE_StoryCatalog.js", "运行时目录不得包含启动全量 deepFreeze");
+    if (catalogSrc && !catalogSrc.includes("Object.freeze(JSON.parse(")) addIssue(issues, "CRITICAL", "CE_StoryCatalog.js", "运行时目录必须采用紧凑 JSON.parse 格式");
+}
 function checkPlaceholders(issues) { for (const filename of [...NODE_FILES, ...PLANNER_FILES]) { const content = readFile(filename); if (content && /TODO|FIXME|XXX|placeholder/i.test(content)) addIssue(issues, "MAJOR", filename, "源码包含待完成占位标记"); } }
 function runAllChecks({ quiet = false } = {}) {
     const issues = []; if (!quiet) console.log("=== Story Launcher Pre-E2E 静态检查 ===\n");
-    checkFiles(issues); checkSyntax(issues); const catalog = loadCatalog(issues); checkCatalog(issues, catalog); checkFacade(issues, catalog.EVENTS); checkPlaceholders(issues);
+    checkFiles(issues); checkSyntax(issues); checkManifestAndCompactCatalog(issues); const catalog = loadCatalog(issues); checkCatalog(issues, catalog); checkFacade(issues, catalog.EVENTS); checkPlaceholders(issues);
     const counts = Object.fromEntries(["CRITICAL", "MAJOR", "MINOR"].map(level => [level, issues.filter(item => item.severity === level).length]));
     if (!quiet) { console.log(`CRITICAL: ${counts.CRITICAL}`); console.log(`MAJOR: ${counts.MAJOR}`); console.log(`MINOR: ${counts.MINOR}`); for (const issue of issues) console.log(`  [${issue.severity}] [${issue.file}] ${issue.message}`); console.log(counts.CRITICAL ? "\n❌ 存在阻断问题，暂不进入真实 E2E。" : "\n✅ 静态检查通过，可进入真实 E2E。"); }
     return { ok: counts.CRITICAL === 0, issues, counts };

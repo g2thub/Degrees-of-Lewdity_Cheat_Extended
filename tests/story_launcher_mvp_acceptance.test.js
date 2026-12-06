@@ -97,7 +97,7 @@ test('MVP node contracts and boot adapters cover exactly the enabled IDs', () =>
   ];
   assert.equal(new Set(profile.enabledEventIds).size, profile.enabledNodeCount);
   for (const file of requiredAdapters) assert.equal(boot.scriptFileList.includes(file), true, file);
-  assert.equal(boot.scriptFileList.includes('scripts/CE_StoryNativeLinkRegistry.js'), true);
+  assert.equal(boot.scriptFileList.includes('scripts/CE_StoryNativeLinkRegistry.js'), false);
   for (const eventId of EXPECTED_IDS) {
     const contract = contracts.get(eventId);
     assert.ok(contract, `missing node contract evidence: ${eventId}`);

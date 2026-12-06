@@ -320,7 +320,6 @@ test('normalizeRecipe lifts v1 fixtures into Schema v2 and shipped story-events.
 
 test('CEStoryVersionPolicy supports both 0.5.10.12 and 0.5.13.8 catalog versions with host-version-ignored capability-first policy', () => {
   const policy = require('../scripts/CE_StoryVersionPolicy.js');
-  const directEntry = require('../scripts/CE_StoryDirectEntryAdapter.js');
 
   assert.equal(policy.BASELINE_VERSION, '0.5.10.12');
   assert.equal(policy.PHASE1_BASELINE_VERSION, '0.5.13.8');
@@ -343,23 +342,6 @@ test('CEStoryVersionPolicy supports both 0.5.10.12 and 0.5.13.8 catalog versions
   assert.equal(patch05139.status, 'ignored');
   assert.equal(patch05139.expected, '0.5.13.8');
   assert.equal(policy.isHostVersionSupported('0.5.14.0', '0.5.13.8'), true);
-
-  // Direct-entry inspect and runtime begin must accept 0.5.13.8 catalog entries.
-  const mockRoot = {
-    StartConfig: { version: '0.5.13.8' },
-    setup: { CEStoryVersionPolicy: policy },
-    SugarCube: {
-      Story: { has: name => name === 'Park Pumpkin Practice' },
-      Engine: { play() {} },
-    },
-  };
-  const inspected = directEntry.inspect(mockRoot, {
-    eventId: 'dol-0.5.13.8:halloween:park-pumpkin',
-    gameVersion: '0.5.13.8',
-    storyStart: 'Park Pumpkin Practice',
-  });
-  assert.equal(inspected.ok, true);
-  assert.deepEqual(inspected.diagnostics, []);
 
   const runtimeMod = require('../scripts/CE_StoryRuntime.js');
   const runtime = runtimeMod.createRuntime({
