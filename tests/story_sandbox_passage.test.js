@@ -1749,3 +1749,36 @@ test('Slice 5 (#52): resolveTimeSpec Time.set fallback aligns with DoL 7am UTC e
   assert.equal(ctxEarly.vars.timeStamp, -3600);
   assert.equal(setCalls.length, 4);
 });
+
+test('Slice 14 (#57 AC4): sandbox exit preserves V.CE_storyEventsUI favorites and recent across snapshot restore while atomically restoring other variables', () => {
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+  const host = createMockHost({
+    passages: ['Bedroom', 'Sandbox Scene'],
+    V: {
+      passage: 'Bedroom',
+      money: 500,
+      location: 'home',
+      CE_storyEventsUI: {
+        uiVersion: 2,
+        favorites: ['evt-existing'],
+        recent: ['evt-old'],
+      },
+    },
+  });
+
+  const sandbox = sandboxMod.createSandbox(host);
+  assert.equal(sandbox.begin({ eventId: 'evt-new', title: 'New Scene' }).ok, true);
+
+  host.V.money = 9999;
+  host.V.location = 'prison';
+  host.V.tempFlag = 'sandbox-only';
+  host.V.CE_storyEventsUI.favorites.unshift('evt-new');
+  host.V.CE_storyEventsUI.recent.unshift('evt-new');
+
+  assert.equal(sandbox.exit().ok, true);
+  assert.equal(host.V.money, 500);
+  assert.equal(host.V.location, 'home');
+  assert.equal(host.V.tempFlag, undefined);
+  assert.deepEqual(host.V.CE_storyEventsUI.favorites, ['evt-new', 'evt-existing']);
+  assert.deepEqual(host.V.CE_storyEventsUI.recent, ['evt-new', 'evt-old']);
+});
