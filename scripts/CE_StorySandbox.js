@@ -426,6 +426,18 @@
                 if (vars) vars.timeStamp = targetTs;
                 if (typeof timeApi?.set === "function") timeApi.set(targetTs);
             }
+            if (Number.isFinite(timeSpec.weekDay) && timeSpec.monthDay == null && timeSpec.day == null) {
+                const currentWeekDay = Number.isFinite(timeApi?.weekDay)
+                    ? timeApi.weekDay
+                    : (deriveUtcClock(vars?.timeStamp)?.weekDay ?? 1);
+                const deltaDays = (timeSpec.weekDay - currentWeekDay + 7) % 7;
+                if (deltaDays > 0) {
+                    const currentTs = Number.isFinite(vars?.timeStamp) ? vars.timeStamp : 0;
+                    const shifted = currentTs + (deltaDays * 86400);
+                    if (vars) vars.timeStamp = shifted;
+                    if (typeof timeApi?.set === "function") timeApi.set(shifted);
+                }
+            }
             writes.push({ path: "V.timeStamp", value: vars?.timeStamp });
         } else {
             if (Number.isFinite(timeSpec.weekDay)) {

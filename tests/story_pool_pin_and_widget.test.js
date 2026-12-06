@@ -2679,3 +2679,141 @@ test('Phase 2B: CE_StoryRecipeRunner passageHandler injects empty-passage contin
   }).ok, true);
   assert.equal(findAll(h4.document.getElementById('passages'), n => hasClass(n, 'ce-empty-passage-continue')).length, 0);
 });
+
+test('Phase 2C: probeProfilesForPin ignores unexecuted runeventpool passages until PRNG pull matches, and post-exec fallback reads fresh State.temporary', () => {
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+
+  // Part A: passage populates T.eventpool on every roll, but only executes <<runeventpool>> when State.random() < 0.09
+  let currentPull = 10;
+  const seq = Array.from({ length: 160 }, (_, idx) => (idx === 55 ? 0.04 : 0.85));
+  const prng = {
+    isEnabled: () => true,
+    random() {
+      const val = seq[currentPull % seq.length];
+      currentPull += 1;
+      return val;
+    },
+    peek(depth = 120) {
+      return Array.from({ length: depth }, (_, k) => seq[(currentPull + k) % seq.length]);
+    },
+  };
+  Object.defineProperty(prng, 'pull', {
+    enumerable: true,
+    get() { return currentPull; },
+    set(val) { currentPull = val; },
+  });
+  Object.freeze(prng);
+
+  const hostA = createSugarCubeMockHost({
+    passages: [
+      'Bedroom',
+      { title: 'Conditional Pool Passage', text: '<<fill_and_maybe_run>><<runeventpool>>' },
+    ],
+    onWiki(outputEl, text, h) {
+      if (!String(text || '').includes('<<fill_and_maybe_run>>')) return false;
+      h.Macro.get('cleareventpool').handler.call({ output: outputEl });
+      h.Macro.get('addinlineevent').handler.call({ output: outputEl }, 'target_evt', 1, 'Pinned Conditional RunEventPool!');
+      h.Macro.get('addinlineevent').handler.call({ output: outputEl }, 'other_evt', 1, 'Other Event');
+      if (h.State.random() < 0.09) {
+        h.Macro.get('runeventpool').handler.call({ output: outputEl });
+      }
+      return true;
+    },
+  });
+  Object.defineProperty(hostA.State, 'prng', { value: prng, enumerable: true });
+  Object.defineProperty(hostA.State, 'random', { value: () => prng.random(), enumerable: true });
+  Object.freeze(hostA.State);
+
+  currentPull = 10;
+  const resA = runnerMod.createRunner(hostA).launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:conditional-runeventpool',
+    title: 'Conditional RunEventPool',
+    interactionForm: 'random-encounter',
+    groupId: 'encounter:park',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'pool-pin', pool: 'Conditional Pool Passage', poolEventId: 'target_evt' },
+    setup: {},
+    allowCommit: true,
+  });
+  assert.equal(resA.ok, true);
+  assert.deepEqual(hostA.executedEvents, ['target_evt']);
+  assert.match(findAll(hostA.document.getElementById('passages'), () => true).map(n => n.textContent).join(' '), /Pinned Conditional RunEventPool!/);
+
+  // Part B: post-navigation fallback reads fresh State.temporary after Engine.play replaces State.temporary reference
+  let liveTemp = { stale: true };
+  let playedCount = 0;
+  const stateVars = { passage: 'Bedroom', location: 'home' };
+  const stateObj = {
+    active: { title: 'Bedroom' },
+    get passage() { return this.active.title; },
+    variables: stateVars,
+    get temporary() { return liveTemp; },
+    set temporary(val) { liveTemp = val; },
+  };
+  const macrosB = new Map();
+  const listenersB = new Map();
+  const passagesB = new Map([
+    ['Bedroom', { title: 'Bedroom', text: '' }],
+    ['Fresh Temp Subpool', { title: 'Fresh Temp Subpool', text: '<<fill_no_run>>' }],
+  ]);
+  const docEl = { tagName: 'DIV', className: 'passage', textContent: '', children: [], appendChild(c) { this.children.push(c); return c; }, querySelector: () => null, querySelectorAll: () => [] };
+  const hostB = {
+    StartConfig: { version: '0.5.13.8' },
+    setup: {},
+    document: {
+      body: docEl,
+      createElement: t => ({ tagName: t.toUpperCase(), className: '', textContent: '', children: [], style: {}, attributes: {}, setAttribute(k, v) { this.attributes[k] = v; }, appendChild(c) { this.children.push(c); return c; } }),
+      getElementById: () => docEl,
+      querySelector: () => docEl,
+      querySelectorAll: () => [docEl],
+    },
+    jQuery: () => ({
+      on(ev, fn) { const arr = listenersB.get(ev) || []; arr.push(fn); listenersB.set(ev, arr); return this; },
+      one(ev, fn) { const arr = listenersB.get(ev) || []; arr.push(fn); listenersB.set(ev, arr); return this; },
+      off(ev) { for (const k of [...listenersB.keys()]) if (k === ev || k.endsWith(ev)) listenersB.delete(k); return this; },
+    }),
+    Story: { has: t => passagesB.has(t), get: t => passagesB.get(t) },
+    Macro: { has: n => macrosB.has(n), get: n => macrosB.get(n) || null },
+    Engine: {
+      play(t) {
+        playedCount += 1;
+        stateObj.active.title = t;
+        // SugarCube replaces State.temporary with a brand new {} object on navigation
+        liveTemp = {};
+        if (t === 'Fresh Temp Subpool') {
+          liveTemp.eventpool = [{ name: 'sub_evt', weight: 1, content: 'Sub' }];
+        }
+        return undefined;
+      },
+    },
+    State: stateObj,
+    V: stateVars,
+    get T() { return liveTemp; },
+  };
+  macrosB.set('cleareventpool', { name: 'cleareventpool', handler() { liveTemp.eventpool = []; } });
+  macrosB.set('runeventpool', { name: 'runeventpool', handler() {} });
+  hostB.SugarCube = { Story: hostB.Story, Engine: hostB.Engine, State: stateObj, Macro: hostB.Macro };
+
+  const resB = runnerMod.createRunner(hostB).launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:fresh-temp-fallback',
+    title: 'Fresh Temp Fallback',
+    interactionForm: 'random-encounter',
+    groupId: 'encounter:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'live',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'pool-pin', pool: 'Fresh Temp Subpool', poolEventId: 'sub_evt' },
+    setup: {},
+    allowCommit: true,
+  });
+  assert.equal(resB.ok, true);
+  assert.equal(playedCount, 1);
+});

@@ -961,6 +961,7 @@
                     || (!spec.poolWidget && typeof apis.story?.has === "function" && apis.story.has(spec.containerLabel));
 
                 function probeProfilesForPin(probeText, contextPassage, profiles) {
+                    const textHasRunEventPool = /<<\s*runeventpool\b/i.test(String(probeText || ""));
                     let matchedProfile;
                     let found = false;
                     let nullFallback = false;
@@ -1001,7 +1002,8 @@
                         }
 
                         const matchedInProbe = !session.probeRedirected && (session.matched || (
-                            !session.seenRuneventpool
+                            !textHasRunEventPool
+                            && !session.seenRuneventpool
                             && Array.isArray(probePool)
                             && probePool.some(entry => entry && entry.name === spec.pinId)
                         ));
@@ -1203,7 +1205,8 @@
                         }
                     }
 
-                    const finalPool = apis.temporary?.eventpool;
+                    const postExecApis = helpers.resolveHostApis(host);
+                    const finalPool = postExecApis.temporary?.eventpool;
                     const fallbackMatch = !session.seenRuneventpool
                         && Array.isArray(finalPool)
                         && finalPool.some(entry => entry && entry.name === spec.pinId);

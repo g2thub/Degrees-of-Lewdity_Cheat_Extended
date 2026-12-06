@@ -174,3 +174,58 @@ test('Slice 3 (#58): browserHost fails closed at inspect time when maplebirch ti
   assert.equal(received[0].owner, 'state-owner');
   assert.equal(received[0].payload.hour, 7);
 });
+
+test('Phase 2C: CE_StorySandbox.resolveTimeSpec honors weekDay when month is specified without monthDay', () => {
+  const sandbox = require('../scripts/CE_StorySandbox.js');
+
+  function makeDateTime(year, month, day, hour = 0, minute = 0, second = 0) {
+    if (typeof year === 'number' && month === undefined) {
+      const d = new Date(year * 1000);
+      return {
+        timeStamp: year,
+        year: d.getUTCFullYear(),
+        month: d.getUTCMonth() + 1,
+        day: d.getUTCDate(),
+        hour: d.getUTCHours(),
+        minute: d.getUTCMinutes(),
+        weekDay: (d.getUTCDay() % 7) + 1,
+      };
+    }
+    const ts = Math.floor(Date.UTC(year, month - 1, day, hour, minute, second) / 1000);
+    const d = new Date(ts * 1000);
+    return {
+      timeStamp: ts,
+      year: d.getUTCFullYear(),
+      month: d.getUTCMonth() + 1,
+      day: d.getUTCDate(),
+      hour: d.getUTCHours(),
+      minute: d.getUTCMinutes(),
+      weekDay: (d.getUTCDay() % 7) + 1,
+    };
+  }
+
+  let current = makeDateTime(2022, 9, 4, 7, 0, 0);
+  const vars = { startDate: 0, timeStamp: current.timeStamp, daystate: 'day' };
+  const host = {
+    DateTime: makeDateTime,
+    Time: {
+      get date() { return current; },
+      get year() { return current.year; },
+      get month() { return current.month; },
+      get monthDay() { return current.day; },
+      get hour() { return current.hour; },
+      get minute() { return current.minute; },
+      get weekDay() { return current.weekDay; },
+      get dayState() { return current.hour >= 6 && current.hour < 18 ? 'day' : 'night'; },
+      setDate(dt) { current = dt; vars.timeStamp = dt.timeStamp; },
+      set(ts = vars.timeStamp) { current = makeDateTime(ts); vars.timeStamp = current.timeStamp; },
+      setTime(h, m = 0) { this.setDate(makeDateTime(current.year, current.month, current.day, h, m, 0)); },
+    },
+  };
+
+  // Without weekDay handling, 2022-05-04 is Wednesday (weekDay === 4); with weekDay: 7 it must shift to Saturday (weekDay === 7)
+  sandbox.resolveTimeSpec({ month: 5, weekDay: 7, hour: 12 }, { host, vars });
+  assert.equal(host.Time.month, 5);
+  assert.equal(host.Time.weekDay, 7);
+  assert.equal(host.Time.hour, 12);
+});

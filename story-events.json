@@ -3934,7 +3934,7 @@
         ],
         "bus": "wolfcave",
         "variables": {
-          "wolfstate": "none",
+          "wolfstate": "cave",
           "pregnancies": [
             {
               "pregnancyId": 0,
@@ -4190,8 +4190,10 @@
           "recentBirthId": 0,
           "settings.humanPregnancyMonths": 9,
           "settings.wolfPregnancyWeeks": 12,
-          "pound.progress": 6,
-          "wolfpackharmony": 50,
+          "pound": {
+            "progress": 6
+          },
+          "wolfpackharmony": 100,
           "wolfpackferocity": 0
         }
       },
@@ -4280,7 +4282,7 @@
         ],
         "bus": "wolfcave",
         "variables": {
-          "wolfstate": "none",
+          "wolfstate": "cave",
           "pregnancies": [
             {
               "pregnancyId": 0,
@@ -4536,8 +4538,9 @@
           "recentBirthId": 0,
           "settings.humanPregnancyMonths": 9,
           "settings.wolfPregnancyWeeks": 12,
-          "wolfpackferocity": 50,
-          "wolfpackharmony": 0
+          "wolfpackferocity": 100,
+          "wolfpackharmony": 0,
+          "wolfpackleader": 1
         }
       },
       "allowCommit": true,
@@ -4637,7 +4640,7 @@
           "wolfstate": "cave"
         },
         "variables": {
-          "wolfstate": "none",
+          "wolfstate": "cave",
           "pregnancies": [
             {
               "pregnancyId": 0,
@@ -4893,7 +4896,7 @@
           "recentBirthId": 0,
           "settings.humanPregnancyMonths": 9,
           "settings.wolfPregnancyWeeks": 12,
-          "wolfpackharmony": 50,
+          "wolfpackharmony": 100,
           "wolfpackferocity": 0
         }
       },
@@ -4927,7 +4930,7 @@
         "location": "wolf_cave",
         "bus": "wolfcave",
         "variables": {
-          "wolfstate": "none",
+          "wolfstate": "cave",
           "pregnancies": [
             {
               "pregnancyId": 0,
@@ -5185,7 +5188,7 @@
           "settings.wolfPregnancyWeeks": 12,
           "huntstate": "failure",
           "syndromewolves": 1,
-          "wolfpackharmony": 50,
+          "wolfpackharmony": 100,
           "wolfpackferocity": 0
         }
       },
@@ -6175,7 +6178,7 @@
         "location": "wolf_cave",
         "bus": "wolfcave",
         "variables": {
-          "wolfstate": "none",
+          "wolfstate": "cave",
           "pregnancies": [
             {
               "pregnancyId": 0,
@@ -6431,7 +6434,7 @@
           "recentBirthId": 0,
           "settings.humanPregnancyMonths": 9,
           "settings.wolfPregnancyWeeks": 12,
-          "wolfpackharmony": 50,
+          "wolfpackharmony": 100,
           "wolfpackferocity": 0
         }
       },
@@ -23195,6 +23198,13 @@
             "player_count_win": 0,
             "player_count_lost": 0
           }
+        },
+        "npcs": {
+          "0": {
+            "pronoun": "m",
+            "gender": "m",
+            "intro": 0
+          }
         }
       },
       "allowCommit": true,
@@ -26280,7 +26290,13 @@
           "wraith.hunt": 0,
           "fox": 6,
           "weekly.gwylanNoLure": 0,
-          "gwylan.ritualMissed": true
+          "gwylan.ritualMissed": true,
+          "gwylanSeen": [
+            "talk_intro"
+          ],
+          "daily.gwylan": {},
+          "weekly.gwylanNoHunt": 0,
+          "gwylan.hunting": 1
         },
         "time": {
           "weekDay": 2,
@@ -26999,7 +27015,13 @@
           "wraith.hunt": 0,
           "fox": 6,
           "weekly.gwylanNoLure": 0,
-          "gwylan.ritualMissed": true
+          "gwylan.ritualMissed": true,
+          "gwylanSeen": [
+            "talk_intro"
+          ],
+          "daily.gwylan": {},
+          "weekly.gwylanNoHunt": 0,
+          "gwylan.hunting": 1
         },
         "time": {
           "weekDay": 2,
@@ -27050,7 +27072,13 @@
           "foresthunt": 5,
           "wraith.hunt": 0,
           "daily.gwylan.spy": 0,
-          "gwylan.ritualMissed": true
+          "gwylan.ritualMissed": true,
+          "gwylanSeen": [
+            "talk_intro"
+          ],
+          "daily.gwylan": {},
+          "weekly.gwylanNoHunt": 0,
+          "gwylan.hunting": 1
         },
         "time": {
           "weekDay": 2,
@@ -27089,7 +27117,13 @@
           "foresthunt": 0,
           "wraith.hunt": 0,
           "weekly.forestLullaby": 0,
-          "gwylan.ritualMissed": true
+          "gwylan.ritualMissed": true,
+          "gwylanSeen": [
+            "talk_intro"
+          ],
+          "daily.gwylan": {},
+          "weekly.gwylanNoHunt": 0,
+          "gwylan.hunting": 1
         },
         "time": {
           "weekDay": 2,
@@ -28255,7 +28289,11 @@
         "poolEventId": "Danube Attic Pre-Intro"
       },
       "setup": {
-        "location": "danube"
+        "location": "danube",
+        "variables": {
+          "rng": 50,
+          "unlocked": false
+        }
       },
       "allowCommit": true,
       "adapterKey": "CEStoryDirectEntry",
@@ -28291,6 +28329,8 @@
           }
         },
         "variables": {
+          "rng": 50,
+          "unlocked": false,
           "settings.breastFeedingEnabled": 1,
           "malechance": 50
         }
@@ -28322,7 +28362,11 @@
         "poolEventId": "Danube Catperson Pre-Intro"
       },
       "setup": {
-        "location": "danube"
+        "location": "danube",
+        "variables": {
+          "rng": 50,
+          "unlocked": false
+        }
       },
       "allowCommit": true,
       "adapterKey": "CEStoryDirectEntry",
@@ -28356,6 +28400,10 @@
             "pronoun": "m",
             "gender": "m"
           }
+        },
+        "variables": {
+          "rng": 50,
+          "unlocked": false
         }
       },
       "allowCommit": true,
@@ -28390,6 +28438,10 @@
             "pronoun": "m",
             "gender": "m"
           }
+        },
+        "variables": {
+          "rng": 50,
+          "unlocked": false
         }
       },
       "allowCommit": true,
@@ -28417,7 +28469,11 @@
         "poolEventId": "Danube Party Pre-Intro"
       },
       "setup": {
-        "location": "danube"
+        "location": "danube",
+        "variables": {
+          "rng": 50,
+          "unlocked": false
+        }
       },
       "allowCommit": true,
       "adapterKey": "CEStoryDirectEntry",
@@ -28451,6 +28507,10 @@
             "pronoun": "m",
             "gender": "m"
           }
+        },
+        "variables": {
+          "rng": 50,
+          "unlocked": false
         }
       },
       "allowCommit": true,
@@ -28485,6 +28545,10 @@
             "pronoun": "m",
             "gender": "m"
           }
+        },
+        "variables": {
+          "rng": 50,
+          "unlocked": false
         }
       },
       "allowCommit": true,
@@ -32376,9 +32440,9 @@
         },
         "weather": "rain",
         "time": {
-          "month": 5,
           "weekDay": 7,
-          "hour": 12
+          "hour": 12,
+          "minute": 0
         },
         "npcs": {
           "Whitney": {
@@ -42570,6 +42634,8 @@
             "state": "lucid",
             "punishmentsMissed": 0
           },
+          "prisonerEvents": [],
+          "prisonerBrands": [],
           "hc": {
             "intro": false,
             "hour": 10,
@@ -42577,7 +42643,8 @@
             "daysPassed": 5,
             "daily": {},
             "suspicion": 0,
-            "disposalDarkCount": 3,
+            "disposalDarkCount": 0,
+            "forestPassage": true,
             "shortcutCount": 1,
             "vanishedItems": []
           },
@@ -42629,6 +42696,8 @@
             "state": "lucid",
             "punishmentsMissed": 0
           },
+          "prisonerEvents": [],
+          "prisonerBrands": [],
           "hc": {
             "intro": false,
             "hour": 10,
@@ -42636,7 +42705,8 @@
             "daysPassed": 5,
             "daily": {},
             "suspicion": 0,
-            "disposalDarkCount": 3,
+            "disposalDarkCount": 0,
+            "forestPassage": true,
             "shortcutCount": 1,
             "vanishedItems": []
           },
@@ -42687,6 +42757,8 @@
             "state": "lucid",
             "punishmentsMissed": 0
           },
+          "prisonerEvents": [],
+          "prisonerBrands": [],
           "hc": {
             "intro": false,
             "hour": 10,
@@ -42694,7 +42766,8 @@
             "daysPassed": 5,
             "daily": {},
             "suspicion": 0,
-            "disposalDarkCount": 3,
+            "disposalDarkCount": 0,
+            "forestPassage": true,
             "shortcutCount": 1,
             "vanishedItems": []
           },
@@ -53972,7 +54045,7 @@
             "npc": {
               "seen": 0,
               "start": 0,
-              "end": 999999999
+              "end": 99999999999
             }
           }
         }
@@ -56294,7 +56367,8 @@
         },
         "time": {
           "weekDay": 2,
-          "hour": 14
+          "hour": 14,
+          "minute": 3
         },
         "npcs": {
           "Whitney": {
@@ -56303,14 +56377,19 @@
         },
         "variables": {
           "changingroomstate": "girls",
-          "schoolrep.crossdress": 0,
+          "schoolrep.crossdress": 5,
           "daily.school.changingRoomGirlEvent": 0,
-          "daily.school.changingRoomGirlNotAllowed": 1,
+          "daily.school.changingRoomGirlNotAllowed": true,
           "player.gender_appearance": "m",
+          "player.gender": "m",
           "player.sex": "m",
           "schoolrep.herm": 0,
           "malechance": 50,
-          "exposed": 0
+          "exposed": 0,
+          "daily.school.changingRoomGirlAllowed": 0,
+          "daily.school.changingRoomPregnancyFame": 9999,
+          "fame.pregnancy": 0,
+          "whitneyCrossdressSwimwear": 0
         },
         "clothing": "school"
       },
@@ -56347,7 +56426,8 @@
         },
         "time": {
           "weekDay": 2,
-          "hour": 14
+          "hour": 14,
+          "minute": 3
         },
         "npcs": {
           "Whitney": {
@@ -56356,13 +56436,19 @@
         },
         "variables": {
           "changingroomstate": "girls",
-          "schoolrep.crossdress": 0,
+          "schoolrep.crossdress": 5,
           "daily.school.changingRoomGirlEvent": 0,
           "player.gender_appearance": "m",
+          "player.gender": "m",
           "player.sex": "m",
           "schoolrep.herm": 0,
           "malechance": 50,
-          "exposed": 0
+          "exposed": 0,
+          "daily.school.changingRoomGirlAllowed": 0,
+          "daily.school.changingRoomPregnancyFame": 9999,
+          "fame.pregnancy": 0,
+          "whitneyCrossdressSwimwear": 0,
+          "daily.school.changingRoomGirlNotAllowed": 0
         },
         "clothing": "school"
       },
@@ -56461,7 +56547,7 @@
             "test": {
               "seen": 0,
               "start": 0,
-              "end": 999999999
+              "end": 99999999999
             }
           },
           "skulduggerydifficulty": 0,
@@ -60548,7 +60634,7 @@
         },
         "time": {
           "weekDay": 1,
-          "hour": 12
+          "hour": 14
         },
         "variables": {
           "weekly.wraithConfess": true,
@@ -60559,6 +60645,7 @@
           "sydneySeen": [
             "punishment"
           ],
+          "daily.sydney.punish": 0,
           "daily.sydney.sex": 0
         }
       },
@@ -60607,13 +60694,14 @@
         },
         "time": {
           "weekDay": 1,
-          "hour": 12
+          "hour": 14
         },
         "variables": {
           "weekly.wraithConfess": true,
           "confessionsTaken": 5,
           "sydney_templeWork": "pray",
           "daily.sydneyConfession": 0,
+          "daily.sydney.punish": 0,
           "daily.sydney.sex": 0
         }
       },
@@ -60662,7 +60750,7 @@
         },
         "time": {
           "weekDay": 1,
-          "hour": 12
+          "hour": 14
         },
         "variables": {
           "weekly.wraithConfess": true,
@@ -60670,6 +60758,9 @@
           "sydney_templeWork": "pray",
           "daily.sydneyConfession": 0,
           "sydneyromance": 0,
+          "daily.sydney.punish": 0,
+          "templePromised": "",
+          "sydney.sexTotal": 0,
           "daily.sydney.sex": 0
         }
       },
@@ -60718,7 +60809,7 @@
         },
         "time": {
           "weekDay": 1,
-          "hour": 12
+          "hour": 14
         },
         "variables": {
           "weekly.wraithConfess": true,
@@ -60726,7 +60817,8 @@
           "sydney_templeWork": "pray",
           "daily.sydneyConfession": 0,
           "templePromised": "Sydney",
-          "daily.sydney.sex": 1
+          "daily.sydney.sex": 1,
+          "daily.sydney.punish": 0
         }
       },
       "allowCommit": true,
@@ -60774,7 +60866,7 @@
         },
         "time": {
           "weekDay": 1,
-          "hour": 12
+          "hour": 14
         },
         "variables": {
           "weekly.wraithConfess": true,
@@ -60783,6 +60875,7 @@
           "daily.sydneyConfession": 0,
           "templePromised": "Sydney",
           "sydney.sexTotal": 3,
+          "daily.sydney.punish": 0,
           "daily.sydney.sex": 0
         }
       },
@@ -61451,11 +61544,6 @@
         "npcs": {
           "Sirris": {
             "init": 1
-          },
-          "0": {
-            "name": "Sirris",
-            "pronoun": "m",
-            "gender": "m"
           }
         },
         "variables": {
@@ -72310,6 +72398,11 @@
         "variables": {
           "photo": {
             "desk": false
+          },
+          "pubfame": {
+            "niki": {
+              "hair": "red"
+            }
           }
         }
       },
@@ -79611,7 +79704,10 @@
           "daily.robin.passout": 0,
           "robinlocationoverride": {
             "during": [
-              12
+              11,
+              12,
+              13,
+              14
             ],
             "location": "park"
           }
@@ -91124,16 +91220,28 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 22,
+          "hour": 12,
           "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
-            "gender": "m",
-            "pronoun": "m",
+            "gender": "f",
+            "pronoun": "f",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -91143,21 +91251,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
-          "pillory.tenant.person.breastdesc": "normal",
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -91195,16 +91312,28 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 22,
+          "hour": 12,
           "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
-            "gender": "m",
-            "pronoun": "m",
+            "gender": "f",
+            "pronoun": "f",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -91214,21 +91343,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
-          "pillory.tenant.person.breastdesc": "normal",
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -91266,16 +91404,28 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 22,
+          "hour": 12,
           "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
-            "gender": "m",
-            "pronoun": "m",
+            "gender": "f",
+            "pronoun": "f",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -91285,21 +91435,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
-          "pillory.tenant.person.breastdesc": "normal",
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -91333,16 +91492,28 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 22,
+          "hour": 12,
           "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -91352,20 +91523,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -91399,16 +91580,28 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 22,
+          "hour": 12,
           "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -91418,21 +91611,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
-          "pillory.tenant.person.breastdesc": "normal",
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -91474,9 +91676,21 @@
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -91486,17 +91700,31 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
-          "settings.analEnabled": true,
-          "settings.beesEnabled": 1
+          "settings.analEnabled": 1,
+          "settings.pregnancySpeechEnabled": 1,
+          "settings.beesEnabled": 1,
+          "settings.straponChance": 100,
+          "settings.maleNPCVaginaChance": 50,
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -91530,16 +91758,28 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 22,
+          "hour": 12,
           "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -91549,21 +91789,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
-          "pillory.tenant.person.breastdesc": "normal",
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -91597,16 +91846,28 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 22,
+          "hour": 12,
           "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -91616,20 +91877,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -91663,16 +91934,28 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 22,
+          "hour": 12,
           "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -91682,20 +91965,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -91729,16 +92022,28 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 22,
+          "hour": 12,
           "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -91748,21 +92053,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
-          "pillory.tenant.lowerexposed": 1,
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -91796,16 +92110,28 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 22,
+          "hour": 12,
           "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -91815,20 +92141,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -91862,16 +92198,28 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 22,
+          "hour": 12,
           "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -91881,20 +92229,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -91928,16 +92286,28 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 22,
+          "hour": 12,
           "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -91947,20 +92317,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -91994,16 +92374,28 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 22,
+          "hour": 12,
           "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -92013,20 +92405,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -92060,16 +92462,28 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 22,
+          "hour": 12,
           "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -92079,21 +92493,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
-          "pillory.tenant.upperexposed": 2,
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -92134,9 +92557,21 @@
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
-            "gender": "m",
-            "pronoun": "m",
+            "gender": "f",
+            "pronoun": "f",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -92146,17 +92581,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
-          "settings.analEnabled": true,
-          "pillory.tenant.person.gender": "f"
+          "settings.analEnabled": 1,
+          "settings.pregnancySpeechEnabled": 1,
+          "settings.straponChance": 100,
+          "settings.maleNPCVaginaChance": 50,
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -92194,15 +92642,28 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 22,
+          "hour": 12,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -92212,17 +92673,27 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
-          "pillory.tenant.special.name": "",
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
           "settings.femaleNPCPenisChance": 50
@@ -92263,15 +92734,28 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 22,
+          "hour": 12,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -92281,17 +92765,27 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
-          "pillory.tenant.special.name": "",
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
           "settings.femaleNPCPenisChance": 50
@@ -92329,14 +92823,27 @@
         "time": {
           "weekDay": 2,
           "hour": 22,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -92346,17 +92853,27 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
-          "pillory.tenant.special.name": "",
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
           "settings.femaleNPCPenisChance": 50
@@ -92395,14 +92912,27 @@
         "time": {
           "weekDay": 2,
           "hour": 22,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -92412,17 +92942,27 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
-          "pillory.tenant.special.name": "",
+          "settings.pregnancySpeechEnabled": 1,
           "settings.maleNPCVaginaChance": 50,
           "settings.straponChance": 100,
           "settings.femaleNPCPenisChance": 50
@@ -92460,14 +93000,27 @@
         "time": {
           "weekDay": 2,
           "hour": 22,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -92477,20 +93030,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -92525,14 +93088,27 @@
         "time": {
           "weekDay": 2,
           "hour": 22,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
-            "gender": "m",
-            "pronoun": "m",
+            "gender": "f",
+            "pronoun": "f",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -92542,21 +93118,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": "",
-          "pillory.tenant.person.gender": "f"
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -92591,14 +93176,27 @@
         "time": {
           "weekDay": 2,
           "hour": 22,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
-            "gender": "m",
-            "pronoun": "m",
+            "gender": "f",
+            "pronoun": "f",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -92608,21 +93206,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": "",
-          "pillory.tenant.person.gender": "f"
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -92657,14 +93264,27 @@
         "time": {
           "weekDay": 2,
           "hour": 22,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -92674,20 +93294,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -92722,14 +93352,27 @@
         "time": {
           "weekDay": 2,
           "hour": 22,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -92739,20 +93382,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -92787,14 +93440,27 @@
         "time": {
           "weekDay": 2,
           "hour": 22,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -92804,21 +93470,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
-          "pillory.tenant.lowerexposed": 1,
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -92854,14 +93529,27 @@
         "time": {
           "weekDay": 2,
           "hour": 22,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -92871,20 +93559,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -92919,14 +93617,27 @@
         "time": {
           "weekDay": 2,
           "hour": 22,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -92936,20 +93647,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -92984,14 +93705,27 @@
         "time": {
           "weekDay": 2,
           "hour": 22,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -93001,20 +93735,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -93049,14 +93793,27 @@
         "time": {
           "weekDay": 2,
           "hour": 22,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
-            "gender": "m",
-            "pronoun": "m",
+            "gender": "f",
+            "pronoun": "f",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -93066,21 +93823,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
-          "pillory.tenant.special.name": "",
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.person.gender": "f"
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -93115,14 +93881,27 @@
         "time": {
           "weekDay": 2,
           "hour": 22,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
-            "gender": "m",
-            "pronoun": "m",
+            "gender": "f",
+            "pronoun": "f",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -93132,21 +93911,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
-          "pillory.tenant.special.name": "",
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.person.gender": "f"
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -93185,14 +93973,27 @@
         "time": {
           "weekDay": 2,
           "hour": 22,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -93202,20 +94003,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -93250,14 +94061,27 @@
         "time": {
           "weekDay": 2,
           "hour": 22,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -93267,21 +94091,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
-          "pillory.tenant.upperexposed": 2,
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -93316,14 +94149,27 @@
         "time": {
           "weekDay": 2,
           "hour": 22,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
-            "gender": "m",
-            "pronoun": "m",
+            "gender": "f",
+            "pronoun": "f",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -93333,21 +94179,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
-          "pillory.tenant.special.name": "",
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.person.gender": "f"
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -93385,15 +94240,28 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 22,
+          "hour": 12,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -93403,17 +94271,27 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
-          "pillory.tenant.special.name": "",
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
           "settings.femaleNPCPenisChance": 50
@@ -93455,14 +94333,27 @@
         "time": {
           "weekDay": 2,
           "hour": 22,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -93472,17 +94363,27 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
-          "pillory.tenant.special.name": "",
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
           "settings.femaleNPCPenisChance": 50
@@ -93524,14 +94425,27 @@
         "time": {
           "weekDay": 2,
           "hour": 22,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -93541,17 +94455,27 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
-          "pillory.tenant.special.name": "",
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
           "settings.femaleNPCPenisChance": 50
@@ -93593,16 +94517,28 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 22,
+          "hour": 12,
           "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
-            "gender": "m",
-            "pronoun": "m",
+            "gender": "f",
+            "pronoun": "f",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -93612,21 +94548,30 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
-          "pillory.tenant.person.breastdesc": "normal",
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50,
-          "pillory.tenant.special.name": ""
+          "settings.femaleNPCPenisChance": 50
         }
       },
       "allowCommit": false,
@@ -93664,15 +94609,28 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 22,
+          "hour": 12,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -93682,17 +94640,27 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
-          "pillory.tenant.special.name": "",
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
           "settings.femaleNPCPenisChance": 50
@@ -93733,15 +94701,28 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 22,
+          "hour": 12,
+          "minute": 0,
           "monthDay": 15
         },
         "variables": {
           "pillory.tenant.exists": 1,
           "pillory.tenant.lastViewed": 0,
+          "pillory.tenant.crowd": 10,
+          "pillory.tenant.fruit": 0,
+          "pillory.tenant.spank": 0,
+          "pillory.tenant.upperexposed": 0,
+          "pillory.tenant.lowerexposed": 0,
           "pillory.tenant.person": {
             "gender": "m",
             "pronoun": "m",
+            "pronouns": {
+              "boy": "girl",
+              "girl": "girl",
+              "he": "she",
+              "his": "her",
+              "him": "her"
+            },
             "description": "man",
             "fullDescription": "man",
             "type": "human",
@@ -93751,17 +94732,27 @@
               "penile": true,
               "vaginal": true
             },
-            "breastdesc": 0,
+            "breastdesc": "breast",
+            "breastsdesc": "breasts",
             "breastsizedesc": 0,
             "chest": 0,
             "penis": "clothed",
-            "vagina": "none"
+            "penisdesc": "penis",
+            "vagina": "none",
+            "clothes": {
+              "upper": {
+                "name": "shirt"
+              },
+              "lower": {
+                "name": "trousers"
+              }
+            }
           },
           "pillory.tenant.special": {
             "name": ""
           },
           "settings.analEnabled": 1,
-          "pillory.tenant.special.name": "",
+          "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
           "settings.femaleNPCPenisChance": 50
