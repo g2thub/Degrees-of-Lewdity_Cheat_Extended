@@ -19402,7 +19402,10 @@
           "gwylan.robin": 5,
           "robinlocationoverride": {
             "during": [
-              8
+              7,
+              8,
+              9,
+              10
             ],
             "location": "park"
           }
@@ -19436,7 +19439,10 @@
           "robinmissing": 0,
           "robinlocationoverride": {
             "during": [
-              12
+              11,
+              12,
+              13,
+              14
             ],
             "location": "park"
           }
@@ -19549,7 +19555,10 @@
           "weatherObj.snow": 50,
           "robinlocationoverride": {
             "during": [
-              12
+              11,
+              12,
+              13,
+              14
             ],
             "location": "park"
           }
@@ -19795,7 +19804,10 @@
           "robin.timer.hurt": 0,
           "robinlocationoverride": {
             "during": [
-              12
+              11,
+              12,
+              13,
+              14
             ],
             "location": "beach"
           }

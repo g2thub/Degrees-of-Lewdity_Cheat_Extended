@@ -333,7 +333,9 @@
           "foodstuff.apple": {
             "amount": 5
           },
-          "money": 2000
+          "money": 2000,
+          "eventskip": 1,
+          "daily.fruitSell": true
         }
       },
       "allowCommit": true,
