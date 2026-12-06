@@ -4,7 +4,7 @@
 
 面向《Degrees of Lewdity》的开源综合辅助扩展 Mod，基于上游 [chris81605/Degrees-of-Lewdity_Cheat_Extended][upstream] 持续维护与扩展。
 
-- **当前版本**：`v1.22.8`（[GitHub Releases](https://github.com/g2thub/Degrees-of-Lewdity_Cheat_Extended/releases) · [更新日志](CHANGELOG.md)）
+- **当前版本**：`v1.22.9`（[GitHub Releases](https://github.com/g2thub/Degrees-of-Lewdity_Cheat_Extended/releases) · [更新日志](CHANGELOG.md)）
 - **验证基线**：Degrees of Lewdity `0.5.13.8` · MapleBirchFramework `>=5.6.3` · ModLoader `>=2.17.0`
 - **开源协议**：[CC BY-NC-SA 4.0](LICENSE.txt)
 
@@ -66,9 +66,9 @@
 
 | 功能 | 说明 |
 | --- | --- |
-| 剧情事件目录 | 按 7 大**交互形态**（具名 NPC、随机与异种遭遇、故事线、职业活动、生理心理与超自然、时间天气与节日、囚禁与结局）三级懒加载收录 1,979 条**事件入口**（含 652 条**体验等级** `L2` 完整闭环与 1,327 条 `L1` 基础可启动），支持搜索、收藏与最近记录。 |
-| 沙盒试玩与就地触发 | 每条**事件入口**绑定声明式**启动配方**：提供隔离原档、退出完整还原且不写成就的**沙盒试玩**，以及在真实存档上最小补齐前置条件并确认写入的**就地触发**；高危与结局入口默认受保护。 |
-| 池内点播与贞操带优先覆盖 | 面向随机事件池提供确定性**池内点播**与 fail-closed 诊断；内置**贞操带优先覆盖**专题，涵盖 70 条独立 `L2` 入口、一般场景关联标注、一键筛选及**沙盒试玩**临时佩戴与退出还原。 |
+| 剧情事件目录 | 按 7 大**交互形态**（具名 NPC、随机与异种遭遇、故事线、职业活动、生理心理与超自然、时间天气与节日、囚禁与结局）三级懒加载收录 1,979 条**事件入口**（含 652 条**体验等级** `L2` 完整闭环与 1,327 条 `L1` 基础可启动），打包采用紧凑目录 `scripts/CE_StoryCatalog.js` 与精简发包清单，支持中文搜索、分组折叠、收藏保留与最近记录。 |
+| 沙盒试玩与就地触发 | 每条**事件入口**绑定声明式**启动配方**：**沙盒试玩**适配 SugarCube 2.36.1 冻结 `Save` / `Config.saves` API 的存取器防护与历史/成就/杂项变量隔离，支持多条件 `outside` 前置补齐、退出完整还原；**就地触发**提供最小写入摘要确认，高危与结局入口默认受保护。 |
+| 池内点播与贞操带优先覆盖 | 面向随机事件池提供确定性**池内点播**（含嵌套池处理）与 fail-closed 诊断；内置**贞操带优先覆盖**专题，涵盖 70 条独立 `L2` 入口、一般场景关联标注、一键筛选及**沙盒试玩**临时佩戴与退出还原。 |
 
 ### 3. 角色状态、属性与生理
 
@@ -96,7 +96,7 @@
 
 | 功能 | 说明 |
 | --- | --- |
-| 随身换装 | 随时弹窗打开衣柜直接单件穿脱或换装（适配 `Dynamic` 渲染时序）；处于战斗或非安全受限地点时均弹出确认（含结束战斗提示），支持验证 `$safePassage` 后传回安全屋或原地开启，束缚状态下显示非阻断提示且受诅咒装备仍受原版保护；支持标题栏 `✖` 直接关闭与底部按钮返回 CE 菜单，并在跨弹窗切换或段落跳转时自动清理状态。 |
+| 随身换装 | 随时弹窗打开衣柜直接单件穿脱或换装（适配 `Dynamic` 渲染时序）；位于服装店 / 森林商店时自动拦截开启且不泄漏 `$wardrobe_location` 状态，处于战斗或非安全受限地点时均弹出确认（含结束战斗提示），支持验证 `$safePassage` 后传回安全屋或原地开启，束缚状态下显示非阻断提示且受诅咒装备仍受原版保护；支持标题栏 `✖` 直接关闭与底部按钮返回 CE 菜单，并在跨弹窗切换或段落跳转时自动清理状态。 |
 | 大容量衣柜 | 突破原版衣柜容量上限，可调节至最多 10,000 件并支持衣柜分页显示。 |
 | PC 缝衣中 | 每日按比例自动修复服装耐久度，并支持按部位开关耐久锁定。 |
 | 一键添加所有服装+ | 支持按部位一键全添加、指定添加与多关键词筛选添加各类服装（部分特殊约束服装需谨慎穿脱）。 |
@@ -123,7 +123,7 @@
 | 时间流速控制 | 支持暂停时间（`0`）或按 `0–10` 倍速调节时间流逝速度。 |
 | 时空穿越 | 支持今天/昨天/明天与整点快捷跳转、精确日期时间跳转及相对时间增减。 |
 | 言灵集与快速言灵 | 管理多条自定义言灵并在左侧状态栏实时显示，可调用游戏内 `widget` 与 `JS`；「快速言灵」内置衣物、状态、道具与转化常用快捷条目。 |
-| 虚空创造 | 按物品类型与数量（`1 / 10 / 100 / 500 / 1000`）向背包直接添加游戏内植物与材料物品。 |
+| 虚空创造 | 浏览 DoL `setup.foodstuff` 全量食物/植物/材料并按分类（`_productType`）与数量（`_amount`：`1 / 10 / 100 / 500 / 1000`）向背包直接添加物品。 |
 | DEBUG MODE | 切换原版除错模式，并提供「卸载 `cheatExtended`」变量清理与旧版（`1.3.2` 及更早）升级爆红修复按钮。 |
 | 标签页管理与通用选项 | 调整功能标签顺序、隐藏或收藏置顶；选项页另提供强制显示作弊按钮、侧边栏图标入口、禁用左侧状态栏操作区与隐藏画布辅助图标开关。 |
 
@@ -138,16 +138,17 @@
 ## 开发与构建
 
 ```bash
-# 1. 运行 JS 单元测试与 Python 工具测试
+# 1. 运行 JS 单元测试与 Python 全量工具测试（需要 jsonschema 时使用含该依赖的 Python 解释器）
 node --test tests/*.test.js
-PYTHONPATH=tools python3 -m unittest tools/test_prepare_dol_0_5_13_8_host.py tools/test_build_story_catalog.py tools/test_build_release.py tools/test_release_regression.py
+/usr/bin/python3 -m unittest discover -s tools -p 'test_*.py'
 
-# 2. 校验剧情目录与发布回归门禁
+# 2. 校验剧情目录、静态门禁与发布回归门禁
 node tools/pre-e2e-checks.js
+node tools/test_capture_runtime_story_fingerprint.js
 python3 tools/build_story_catalog.py --check
 python3 tools/release_regression.py
 
-# 3. 生成确定性发布压缩包与校验文件（dist/cheat-extended.mod.zip）
+# 3. 生成确定性精简发布压缩包与校验文件（dist/cheat-extended.mod.zip）
 python3 tools/build_release.py --ce-root .
 ```
 

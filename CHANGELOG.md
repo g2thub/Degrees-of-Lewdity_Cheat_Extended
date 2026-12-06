@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.22.9] - 2026-12-06
+
+## Fixed
+- 完成全仓代码审查三阶段修复与回归加固（PR #61，闭环 Spec `#40` 及 `#41`–`#60`）：
+  - **核心运行时、战斗与养成模块**：清理残留全局变量与冗余日志噪音；修复战斗技能崩溃、触手战软锁、多目标索引对齐及 `CE_EnemyState` / `CE_NPCHealthBars` / `CE_TentacleState` 动画与边界竞态；加固纯洁、寄生、寻欢洞、花蜜、金钱作弊与成就解锁器的存档安全边界；消除自定义肤色/眼色/服装特质管理中的 XSS / 宏注入风险、Spectrum 取色器泄漏与多存档污染；统一按规范命名与整理工作区资源。
+  - **剧情事件启动器与沙盒隔离 (`CEStorySandbox` / `CEStoryRecipeRunner`)**：适配 SugarCube 2.36.1 冻结 `Save` / `Save.autosave` / `Config.saves` 存取器属性（可写 `autosave` 与 `isAllowed` 阻断存档与自动存档并在退出/提交时完整还原）；修复启动配方 `outside` 顶层与嵌套条件补齐及失败回滚、池内点播 (`pool-pin`) 嵌套池与 fail-closed 诊断、`allowCommit` 高危/结局防保留保护、贞操带优先覆盖穿脱还原与遗留 `L2` 入口诊断汉化；改进事件与成就搜索的中文输入法 (`compositionstart/end`)、分组折叠与沙盒收藏保留。
+  - **界面面板与随身系统**：修复 `CE_combatRestraint` 18 部位复选框绑定与 `Simulate` JSON 输出（含非战斗态返回）；修复 `CE_inventory_helper`（虚空创造）`setup.foodstuff` 物品列表与 `_productType` / `_amount` 初始化；修复 `CE_autoRepairClothes` 耐久表格与多项次级面板（学习、农场、怀孕、传送、时间穿越、纹身、添衣、产奶等）；加固 `CE_portableWardrobe` 在 `Clothing Shop` / `Forest Shop` 等商店场景下的开启拦截与状态隔离；保障 `#CE-cheatExtended-version` 版本徽章在任意段落切换下保持单例。
+  - **发包瘦身、CI 与云端真机 E2E 基建**：精简 `boot.json` 与 `tools/build_release.py` 发布清单并采用紧凑版 `scripts/CE_StoryCatalog.js`，移除零调用遗留脚本与冗余发包文件；锁定 Cloud Browser E2E 供应链校验与离线外联网络隔离，补强 Playwright 实机断言（18 部位束缚、170 项 `setup.foodstuff` 物品、6 行修衣耐久表、`outside` 配方、`Clothing Shop` 防护、版本号单例与冻结 `Save` 沙盒隔离）。
+
+## Changed
+- 打包体积与目录结构瘦身：通过 `tools/build_story_catalog.py` 生成紧凑版 `scripts/CE_StoryCatalog.js`，清理未引用旧适配器/测试段落与测试辅助文件出发布包，统一 `.gitattributes` 行尾规范与 `docs/archive/` 归档目录。
+- `readme.md` 同步更新 `v1.22.9` 版本说明、核心功能表描述与 CI 对齐的本地验证/构包命令。
+
+## Testing
+- PR #61 GitHub Actions 验证全绿通过：
+  - `CI`（Static validation）：[Run #47603299431](https://github.com/g2thub/Degrees-of-Lewdity_Cheat_Extended/actions/runs/47603299431)
+  - `Cloud Browser E2E`（DoL `0.5.13.8` + ModLoader `2.101.1` + MapleBirch `v5.6.3` Playwright Chromium）：[Run #47603299406](https://github.com/g2thub/Degrees-of-Lewdity_Cheat_Extended/actions/runs/47603299406)（13/13 checks PASS，1,979/1,979 目标存在且 `missing=0`，`pageErrors=0`，`blockingConsoleErrors=0`，`blockedOutbound=0`）
+- `main` 发布前本地全量验证：`node --test tests/*.test.js`（484/484）、`/usr/bin/python3 -m unittest discover -s tools -p 'test_*.py'`（140/140）、`node tools/pre-e2e-checks.js`（`CRITICAL: 0, MAJOR: 0, MINOR: 0`）、`node tools/test_capture_runtime_story_fingerprint.js`、`tools/*.js|mjs` 语法检查、`python3 -m compileall -q tools`、`audit_story_review_pipeline.py`、`validate_story_ledger.py`、`python3 tools/story_state_fixtures.py check`、`python3 tools/build_story_catalog.py --check`、`python3 tools/release_regression.py` 全部通过。
+
+## Rollback
+- 回退到 `v1.22.8` 可恢复上一稳定版本。
+
 ## [1.22.8] - 2026-12-05
 
 ## Fixed
