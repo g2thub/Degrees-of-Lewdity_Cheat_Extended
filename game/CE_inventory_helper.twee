@@ -34,6 +34,8 @@
                     虛空創造 - PC想要的物品+起來！
                 </div>
 
+                <<if _productType is undefined and _allTypes.length gt 0>><<set _productType to _allTypes[0]>><</if>>
+                <<if _amount is undefined>><<set _amount to _select_amount[0]>><</if>>
                 <!-- 物品類型 -->
                 <div style="display: flex; flex-direction: column;">
                     <label style="font-weight: bold;">物品類型：</label>

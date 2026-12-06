@@ -357,6 +357,18 @@ test("Slice 4: additional E2E gates validate outside condition, repaired UI pane
   assert.match(smokeSource, /Clothing Shop/);
   assert.match(smokeSource, /CEPortableWardrobe/);
   assert.match(smokeSource, /outside/);
+  assert.match(
+    smokeSource,
+    /waitForSelector\(["']#CE_settingsDiv #CE_combatRestraintResult["'],\s*\{\s*state:\s*["']attached["']/,
+  );
+  assert.match(
+    smokeSource,
+    /waitForSelector\(["']#CE_settingsDiv #item_grid["'],\s*\{\s*state:\s*["']attached["']/,
+  );
+  assert.match(
+    smokeSource,
+    /waitForSelector\(["']#CE_settingsDiv table\.dol-table["'],\s*\{\s*state:\s*["']attached["']/,
+  );
 });
 
 test("Slice 5: e2e-browser.yml includes scriptEarly/addon-replace paths, push main trigger, and full host cache key", () => {

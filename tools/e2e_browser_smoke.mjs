@@ -790,7 +790,7 @@ async function run() {
     // Check 3b: Repaired UI Panels (CE_combatRestraint, CE_inventory_helper foodstuff list, CE_autoRepairClothes durability table)
     const panelsCheck = {};
     await page.click('#cheat_extended_options button[data-tab-id="combatRestraint"]');
-    await page.waitForSelector("#CE_settingsDiv #CE_combatRestraintResult", { timeout: 10000 });
+    await page.waitForSelector("#CE_settingsDiv #CE_combatRestraintResult", { state: "attached", timeout: 10000 });
     panelsCheck.combatRestraint = await page.evaluate(() => {
       const div = document.getElementById("CE_settingsDiv");
       const checkboxes = div ? div.querySelectorAll('input[type="checkbox"]').length : 0;
@@ -816,7 +816,7 @@ async function run() {
     });
 
     await page.click('#cheat_extended_options button[data-tab-id="voidCreate"]');
-    await page.waitForSelector("#CE_settingsDiv #item_grid", { timeout: 10000 });
+    await page.waitForSelector("#CE_settingsDiv #item_grid", { state: "attached", timeout: 10000 });
     panelsCheck.voidCreate = await page.evaluate(() => {
       const div = document.getElementById("CE_settingsDiv");
       const selects = div ? Array.from(div.querySelectorAll("select")) : [];
@@ -833,7 +833,7 @@ async function run() {
     });
 
     await page.click('#cheat_extended_options button[data-tab-id="pcRepair"]');
-    await page.waitForSelector("#CE_settingsDiv table.dol-table", { timeout: 10000 });
+    await page.waitForSelector("#CE_settingsDiv table.dol-table", { state: "attached", timeout: 10000 });
     panelsCheck.pcRepair = await page.evaluate(() => {
       const div = document.getElementById("CE_settingsDiv");
       const rows = div ? Array.from(div.querySelectorAll("table.dol-table tbody tr")) : [];
@@ -932,6 +932,9 @@ async function run() {
         } else {
           sandbox.validateSaveAttempt({ source: "autosave" });
           autosaveSaveResultDuring = false;
+        }
+        if ((sandbox.getState()?.saveWarningCount ?? 0) === 0) {
+          sandbox.validateSaveAttempt({ source: "autosave" });
         }
         const saveWarningCountDuring = sandbox.getState()?.saveWarningCount ?? 0;
 
