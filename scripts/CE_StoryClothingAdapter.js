@@ -283,7 +283,7 @@
                 if (!allSlots.includes(slot) || !Number.isInteger(index) || index < 0) {
                     throw transactionError("invalid-native-wear-request", "Invalid native wardrobe wear request.");
                 }
-                return wikifier.wikifyEval(`<<generalWearFromWardrobe ${JSON.stringify(slot)} ${index}>>`);
+                return wikifier.wikifyEval(`<<generalWearFromWardrobe ${JSON.stringify(slot)} ${Number(index)}>>`);
             }
             : null;
         const recalculateExposure = typeof root?.exposure === "function"

@@ -30,7 +30,12 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Iterable
 from urllib.parse import unquote, urlsplit
 
-from extract_host_mod_inventory import extract_inventory
+from extract_host_mod_inventory import (
+    MAX_MOD_BOOT_BYTES,
+    MAX_MOD_ZIP_TOTAL_BYTES,
+    extract_inventory,
+    safe_read_zip_member,
+)
 
 
 CAPTURE_RESULT_ID = "ce-runtime-baseline-result"
@@ -328,8 +333,14 @@ def git_head(path: Path) -> str | None:
 def read_mod_boot(path: Path) -> dict[str, Any]:
     try:
         with zipfile.ZipFile(path) as archive:
-            value = json.loads(archive.read("boot.json"))
-    except (OSError, KeyError, json.JSONDecodeError, zipfile.BadZipFile) as exc:
+            raw = safe_read_zip_member(
+                archive,
+                "boot.json",
+                max_member_bytes=MAX_MOD_BOOT_BYTES,
+                max_total_bytes=MAX_MOD_ZIP_TOTAL_BYTES,
+            )
+            value = json.loads(raw)
+    except (OSError, KeyError, ValueError, json.JSONDecodeError, zipfile.BadZipFile) as exc:
         raise ValueError(f"cannot read Mod boot.json from {path}: {exc}") from exc
     if not isinstance(value, dict) or not isinstance(value.get("name"), str) or not isinstance(
         value.get("version"), str

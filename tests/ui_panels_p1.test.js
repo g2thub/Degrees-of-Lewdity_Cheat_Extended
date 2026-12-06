@@ -1720,7 +1720,7 @@ test('CE_Toggle initializes undefined $CE_Toggle to 0 and opens #CE_UiLists on t
 });
 
 // =========================================================================
-// Slice 6: game/Ce_tattoo_widget.twee (P1 tags, 100x pence, repeated clicks)
+// Slice 6: game/CE_tattoo_widget.twee (P1 tags, 100x pence, repeated clicks)
 // =========================================================================
 test('CE_tattoo closes HTML tags cleanly, converts pounds to pence (*100), and stays stable on repeated clicks', () => {
   const printMoneyCalls = [];
@@ -1749,7 +1749,7 @@ test('CE_tattoo closes HTML tags cleanly, converts pounds to pence (*100), and s
       },
     },
   });
-  h.loadTwee('game/Ce_tattoo_widget.twee');
+  h.loadTwee('game/CE_tattoo_widget.twee');
 
   const panel = h.renderWidget('CE_tattoo', [], 'CE_settingsDiv');
   panel.querySelectorAll('a').find(a => a.textContent === '更新索引').click();
@@ -2191,10 +2191,10 @@ test('P1 UI panel static invariants hold across all 11 twee files', () => {
   assert.equal(menu.includes('$CE_Toggle is "undefined"'), false);
   assert.equal(menu.includes('$CE_Toggle is undefined'), true);
 
-  const tattoo = readText('game/Ce_tattoo_widget.twee');
+  const tattoo = readText('game/CE_tattoo_widget.twee');
   const tattooNoComments = tattoo.replace(/<!--[\s\S]*?-->/g, '');
-  assert.equal((tattooNoComments.match(/<div\b/gi) || []).length, (tattooNoComments.match(/<\/div>/gi) || []).length, 'Ce_tattoo_widget.twee div tags must balance');
-  assert.equal((tattooNoComments.match(/<span\b/gi) || []).length, (tattooNoComments.match(/<\/span>/gi) || []).length, 'Ce_tattoo_widget.twee span tags must balance');
+  assert.equal((tattooNoComments.match(/<div\b/gi) || []).length, (tattooNoComments.match(/<\/div>/gi) || []).length, 'CE_tattoo_widget.twee div tags must balance');
+  assert.equal((tattooNoComments.match(/<span\b/gi) || []).length, (tattooNoComments.match(/<\/span>/gi) || []).length, 'CE_tattoo_widget.twee span tags must balance');
   assert.equal(/_degree\s*\*=\s*1000/.test(tattoo), false);
   assert.equal(/_degree\s+to\s+\$degree/.test(tattoo), false);
   assert.equal(tattoo.includes('* 100'), true);

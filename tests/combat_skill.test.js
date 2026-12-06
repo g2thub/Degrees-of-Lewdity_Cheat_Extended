@@ -1215,6 +1215,46 @@ test('catPurrTentacle tooltip and message prompt align with actual stat delta di
   assert.equal(msgText.includes('燥熱') || msgText.includes('性奮'), true, `message should align with arousal increase: ${msgText}`);
 });
 
+test('combat skill messages escape malicious NPC/tentacle descriptions and neutralize raw macro tags before Wikifier', () => {
+  const host = createCombatSkillHost({
+    V: {
+      combat: 1,
+      angelbuild: 100,
+      vaginastate: 'entrance',
+      vaginaaction: 'angelBarrier',
+      vaginatarget: 0,
+      NPCList: [
+        { fullDescription: '<<run pwned()>><img src=x onerror=alert(1)>', health: 100, healthmax: 100, penis: 'vaginaentrance' },
+      ],
+    },
+  });
+  const passageContent = host.context.document.createElement('div');
+  passageContent.id = 'passage-content';
+  passageContent.appendChild(host.context.document.createElement('div'));
+  host.context.document.getElementById = id => (id === 'passage-content' ? passageContent : null);
+
+  host.trigger(':passagestart');
+  host.trigger(':passagedisplay');
+  assert.equal(host.wikifierCalls.length, 1);
+  const rendered = host.wikifierCalls[0].text;
+  assert.equal(rendered.includes('<<run'), false, `raw macro leaked into Wikifier: ${rendered}`);
+  assert.equal(rendered.includes('<img'), false, `raw HTML tag leaked into Wikifier: ${rendered}`);
+  assert.equal(rendered.includes('&lt;&lt;run'), true, `expected escaped macro text: ${rendered}`);
+
+  // Also neutralize raw <<...>> pushed directly into messageQueue on next passage while keeping benign <span> markup
+  const passageContent2 = host.context.document.createElement('div');
+  passageContent2.id = 'passage-content';
+  passageContent2.appendChild(host.context.document.createElement('div'));
+  host.context.document.getElementById = id => (id === 'passage-content' ? passageContent2 : null);
+  host.context.setup.myModCombatSkill.messageQueue.push('<span class="yellow">OK</span><<run evil()>><script>alert(1)</script>');
+  host.trigger(':passagedisplay');
+  assert.equal(host.wikifierCalls.length, 2);
+  const rendered2 = host.wikifierCalls[1].text;
+  assert.equal(rendered2.includes('<span class="yellow">OK</span>'), true);
+  assert.equal(rendered2.includes('<<run'), false);
+  assert.equal(rendered2.includes('<script'), false);
+});
+
 
 
 

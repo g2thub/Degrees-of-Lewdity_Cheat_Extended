@@ -257,7 +257,7 @@ test('CE_tattoo uses maplebirch.tool.patch.bodywriting.add under MapleBirch 5.6.
   assert.equal(added[0][1].featSkip, true);
   assert.equal(applied, 1);
 
-  const tattooWidget = readText('game/Ce_tattoo_widget.twee');
+  const tattooWidget = readText('game/CE_tattoo_widget.twee');
   assert.equal(tattooWidget.includes('setup.bodywriting.tattoo_CE0.index'), true);
   assert.equal(tattooWidget.includes('$skin[_bodyPartSelected].writing to _CE_tattoo_text'), true);
   assert.equal(tattooWidget.includes('startsWith("tattoo_CE")'), true);

@@ -1,4 +1,4 @@
-:: CE_EnemyState[widget]
+:: CE_EnemyState [widget]
 
 <<widget "swich_HP_AP_display">>
 

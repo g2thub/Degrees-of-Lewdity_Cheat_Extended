@@ -277,8 +277,12 @@
                     return env.V.worn?.butt_plug?.name === candidate || env.V.player.inventory.sextoys[candidate]?.[index]?.worn === true;
                 }
                 const slot = category === "chastity" ? "genitals" : category;
-                if (!Array.isArray(env.setup.clothes?.[slot]) || !env.setup.clothes[slot].some(item => item.name === candidate)) return false;
-                env.wikify(`<<${slotMacro[category]} "${candidate}">>`);
+                const macroName = slotMacro[category];
+                if (!macroName || !Array.isArray(env.setup.clothes?.[slot]) || !env.setup.clothes[slot].some(item => item.name === candidate)) return false;
+                if (macroName === "facewear") env.wikify(`<<facewear ${JSON.stringify(candidate)}>>`);
+                else if (macroName === "feetwear") env.wikify(`<<feetwear ${JSON.stringify(candidate)}>>`);
+                else if (macroName === "genitalswear") env.wikify(`<<genitalswear ${JSON.stringify(candidate)}>>`);
+                else return false;
                 return env.V.worn?.[slot]?.name === candidate;
             }
         };

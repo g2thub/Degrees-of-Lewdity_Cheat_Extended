@@ -1345,7 +1345,7 @@ test('yanling_move binds @value and @max on index inputs and reorders entries cl
 });
 
 // =========================================================================
-// Slice 5: game/Ce_tattoo_widget.twee (P0 text/macro injection isolation)
+// Slice 5: game/CE_tattoo_widget.twee (P0 text/macro injection isolation)
 // =========================================================================
 test('CE_tattoo #result isolates _CE_tattoo_text from SugarCube wikification and XSS', () => {
   const payload = '<<run globalThis.__tattooPwned = true>><img src="x" onerror="globalThis.__tattooXss = true"><<if true>><div class="injected">hi';
@@ -1371,7 +1371,7 @@ test('CE_tattoo #result isolates _CE_tattoo_text from SugarCube wikification and
       printmoney: () => {},
     },
   });
-  h.loadTwee('game/Ce_tattoo_widget.twee');
+  h.loadTwee('game/CE_tattoo_widget.twee');
 
   const panel = h.renderWidget('CE_tattoo', [], 'CE_settingsDiv');
   const updateLink = panel.querySelectorAll('a').find(a => a.textContent === '更新索引');
@@ -1419,7 +1419,7 @@ test('CE_tattoo_color isolates _ce_bw_text, guards missing bodypart, and enforce
         },
       },
     });
-    h.loadTwee('game/Ce_tattoo_widget.twee');
+    h.loadTwee('game/CE_tattoo_widget.twee');
     const out = h.renderWidget('CE_tattoo_color', [], 'bw-host');
     assert.equal(h.vmCtx.__bwPwned, undefined);
     assert.equal(h.vmCtx.__bwXss, undefined);
@@ -1443,7 +1443,7 @@ test('CE_tattoo_color isolates _ce_bw_text, guards missing bodypart, and enforce
         },
       },
     });
-    h.loadTwee('game/Ce_tattoo_widget.twee');
+    h.loadTwee('game/CE_tattoo_widget.twee');
     const out = h.renderWidget('CE_tattoo_color', [], 'bw-host');
     const span = out.querySelector('span');
     assert.ok(span);
@@ -1463,7 +1463,7 @@ test('CE_tattoo_color isolates _ce_bw_text, guards missing bodypart, and enforce
         },
       },
     });
-    h.loadTwee('game/Ce_tattoo_widget.twee');
+    h.loadTwee('game/CE_tattoo_widget.twee');
     const out = h.renderWidget('CE_tattoo_color', [], 'bw-host');
     const span = out.querySelector('span');
     assert.ok(span);
@@ -1478,7 +1478,7 @@ test('CE_tattoo_color isolates _ce_bw_text, guards missing bodypart, and enforce
       T: { active_bodypart: 'forehead' },
       V: { skin: {} },
     });
-    h.loadTwee('game/Ce_tattoo_widget.twee');
+    h.loadTwee('game/CE_tattoo_widget.twee');
     assert.doesNotThrow(() => h.renderWidget('CE_tattoo_color', [], 'bw-host'));
   }
 });
@@ -1515,7 +1515,7 @@ test('P0 UI panel static invariants hold across all 5 twee files', () => {
   assert.equal(/value="<<=|max="<<=/.test(yanling), false, 'CE_yanling.twee must use @value/@max instead of <<= inside attributes');
   assert.equal(yanling.includes('$cccheat_name is undefined or not Array.isArray($cccheat_name) or $cccheat_name.length isnot $cccheat.length'), true);
 
-  const tattoo = readText('game/Ce_tattoo_widget.twee');
+  const tattoo = readText('game/CE_tattoo_widget.twee');
   assert.equal(/<span class="blue">_CE_tattoo_text<\/span>/.test(tattoo), false, 'CE_tattoo #result must not bare-wikify _CE_tattoo_text');
   assert.equal(/<<print _ce_bw_text>>/.test(tattoo), false, 'CE_tattoo_color must not wikify _ce_bw_text via <<print>>');
   assert.equal(tattoo.includes('createTextNode'), true);

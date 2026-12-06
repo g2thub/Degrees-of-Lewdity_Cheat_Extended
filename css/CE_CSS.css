@@ -30,19 +30,19 @@
 
 /* 按鈕樣式 */
 .CEbuttonBar button {
-    flex: 0 0 auto;          
-    width: 100px;             
-    height: 36px;             
-    padding: 0 8px;           
+    flex: 0 0 auto;
+    width: 100px;
+    height: 36px;
+    padding: 0 8px;
     font-size: clamp(12px, 1.5vw, 16px);
-    white-space: nowrap;      
-    text-overflow: ellipsis;  
-    overflow: hidden;         
-    border: 1px solid var(--gold); 
-    border-radius: 5px;       
-    background-color: var(--button-bg, #222); 
-    color: var(--button-color, #fff); 
-    cursor: pointer;          
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    background-color: var(--button-bg, #222);
+    color: var(--button-color, #fff);
+    cursor: pointer;
     transition: all 0.2s ease;
 
     display: flex;            /* 讓按鈕內部變成彈性容器 */
@@ -52,7 +52,7 @@
 }
 
 /* 選中按鈕樣式，套在按鈕本身 */
-.CEbuttonBar button.CEbuttonBarSelected {    
+.CEbuttonBar button.CEbuttonBarSelected {
     width: 100px;             /* 按鈕寬度，可視需求調整 */
     padding: 0 8px;           /* 內距縮小，避免過大間距 */
     font-size: clamp(12px, 1.5vw, 16px);
@@ -121,9 +121,9 @@ button.active.ce-tab-favorite {
 
 /*用於顯示彈窗式ui上方按鈕*/
 .CEtab {
-    border: 1px solid rgba(204,204,204,1);    
+    border: 1px solid rgba(204,204,204,1);
     border-radius: 5px;      /* 和按鈕圓角一致 */
-    background: rgba(68,68,68,0.8); 
+    background: rgba(68,68,68,0.8);
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -296,8 +296,8 @@ margin: 0;                /* 消除額外 margin */
   display: inline-flex;
   width: auto;
   min-width: unset;
-  white-space: nowrap;        
-}    
+  white-space: nowrap;
+}
 
 .dol-btn:hover {
   transform: translateY(-1px);    /* 懸停上移效果 */

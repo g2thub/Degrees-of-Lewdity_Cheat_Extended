@@ -172,7 +172,7 @@
                 const isLocked = vars.CE_autoRepairClothesLockSlots?.[slot];
                 if (!isLocked && vars.worn[slot]) {
                     Wikifier.wikifyEval(
-                        `<<CE_autoRepairClothes ${ratio} ${formatSlotArg(slot)}>>`
+                        `<<CE_autoRepairClothes ${Number(ratio)} ${formatSlotArg(slot)}>>`
                     );
                 }
             });
@@ -223,7 +223,7 @@
                     if (isLocked && vars.worn[slot]) {
                         console.log(`[cheat Extended] ${slot}服裝鎖定耐久度`);
                         Wikifier.wikifyEval(
-                            `<<CE_autoRepairClothes ${ratio} ${formatSlotArg(slot)}>>`
+                            `<<CE_autoRepairClothes ${Number(ratio)} ${formatSlotArg(slot)}>>`
                         );
                     }
                 });

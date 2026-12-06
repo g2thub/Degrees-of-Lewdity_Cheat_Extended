@@ -13,9 +13,9 @@
 		        <<set _j to _i + 1>>
 		        (_j) $quick_swich[_i]<br>
 		    <</for>>
-		<</if>>    
+		<</if>>
 	<</if>>
-<</widget>>			
+<</widget>>
 
 <<widget "swich">>
 
@@ -67,7 +67,7 @@
             <</if>>
         </div>
         <div class="dol-section">
-            <<quick_swich>>   
+            <<quick_swich>>
         </div>
 
     </div> <!-- end dol-body -->
@@ -91,7 +91,7 @@
             一次賣出更多的商品，敲詐更多錢。
         </div>
         <br>
-        
+
         <!-- 初始化變數 -->
         <<if $black_storeswich is undefined>>
             <<set $black_storeswich = 0>>
@@ -245,10 +245,10 @@
 
             <<if $dancetip_FIX is undefined>>
                 <<set $dancetip_FIX = 1>>
-            <</if>>           
+            <</if>>
             <<numberslider "$dancetip_FIX" $dancetip_FIX 1 200 1>>
-        
-            
+
+
             <div class="dol-link">
                 <<link "確定">>
                     <<if $dance_reward_swich isnot 1>>
@@ -403,8 +403,8 @@
 
     <!-- 主體描述 -->
     <div class="dol-body">
-        DEBUG MODE ，限除錯用，請謹慎使用。            
-   
+        DEBUG MODE ，限除錯用，請謹慎使用。
+
     <div style="display:flex; gap:0.5em; flex-wrap:wrap; margin-top:0.5em;">
         <<button "上帝模式開關">>
             <<set $debug = $debug == 0 ? 1 : 0>>
@@ -413,7 +413,7 @@
                 <<if $debug is 0>>
                     <span style="color:red;">關</span>
                 <<elseif $debug is 1>>
-                    <span style="color:green;">開</span>   
+                    <span style="color:green;">開</span>
                 <</if>>
             <</replace>>
             <<if $("#CE_settingsDiv").length>>
@@ -440,14 +440,14 @@
             修復由舊版作弊拓展(1.3.2含更早版本)直接升級引發的功能爆紅問題。
             如果使用後仍無法修復，請至 github 提出 issues。
         </div>
-        <<link [[修復作弊拓展功能爆紅|$passage]]>> 
+        <<link [[修復作弊拓展功能爆紅|$passage]]>>
             <<set $milk_releasedFIX_MIN to 0>>
             <<set $milk_releasedFIX_MAX to 0>>
             <<set $milk_volume to 0>>
             <<set $milk_max to 3000>>
             <<set $milk_amount to 0>>
             <<set $cccheat to []>>
-            <<set $cccheat_name to []>>		
+            <<set $cccheat_name to []>>
             <<set $cccheat_display to "">>
             <<set $cccheat_name_display to "">>
             <<set $bigest_wardrobe_fix to 20>>
@@ -463,7 +463,7 @@
         <<if $debug is 0>>
             <span style="color:red;">關</span>
         <<elseif $debug is 1>>
-            <span style="color:green;">開</span>   
+            <span style="color:green;">開</span>
         <</if>>
     </div>
 
@@ -523,7 +523,7 @@
 
         <div class="dol-section">
             在此設定異次元空間衣櫃容量，當前設定容量為 $wardrobe.space
-       
+
             <<numberslider "$bigest_wardrobe_fix" $bigest_wardrobe_fix 20 10000 10>>
             <span class="dol-link">
                 <<link "確定">>
@@ -559,7 +559,7 @@
     <div class="dol-header">
         <span class="dol-title gold">快速言靈/其他</span>
     </div>
-    
+
     <!-- 主體 -->
     <div class="dol-body">
         <div class="dol-title gold">其他功能：</div>
@@ -572,12 +572,12 @@
             </label>
             <mouse class="tooltip linkBlue">(?)
                 <span>
-                   需先獲得植物愛好者特質，否則功能無效，可從原版作弊選單快速獲得         
+                   需先獲得植物愛好者特質，否則功能無效，可從原版作弊選單快速獲得
                 </span>
             </mouse>
         </div>
-        <hr>        
-        
+        <hr>
+
         <div class="settingsToggleItem">
             <div class="small-description">
                 每日自動恢復額外狀態（疼痛、疲勞、壓力、自控等）
@@ -593,7 +593,7 @@
             </mouse>
         </div>
         <hr>
-        
+
         <div class="settingsToggleItem">
             <div class="small-description">
                 啟用後，系統會統一管理以下狀態變數的變化：疼痛、興奮、疲勞、壓力、創傷以及自控。
@@ -601,27 +601,27 @@
             </div>
             <label>
                 <<checkbox "$CE_VarHook_enable" false true autocheck>>
-                ⚠️狀態變數hook                    
-            </label>                    
+                ⚠️狀態變數hook
+            </label>
             <mouse class="tooltip linkBlue">(?)<span>
-               實驗性功能，可能存在非預期的作用。<br>              
+               實驗性功能，可能存在非預期的作用。<br>
             </span></mouse><br>
             <hr>
-            
+
             <div class="small-description">
                 天使化Pc放逐觸手次數不再減少，<br>
                 需啟用狀態變數hook。
-            </div>            
-            <label>    
+            </div>
+            <label>
                 <<checkbox "$CE_noAngelBanishLoss" false true autocheck>>
-                天使無限放逐                     
+                天使無限放逐
             </label>
             <mouse class="tooltip linkBlue">(?)<span>
-                實驗性功能，可能存在非預期的作用。  
+                實驗性功能，可能存在非預期的作用。
             </span></mouse><br>
             <hr>
-            
-            <div class="small-description">                
+
+            <div class="small-description">
                 戰鬥場景&水下場景氧氣值將鎖定在最大值。<br>
                 需啟用狀態變數hook。
             </div>
@@ -630,13 +630,13 @@
             </label>
             <mouse class="tooltip linkBlue">(?)
                 <span>
-                    戰鬥（敵人嘗試掐Pc脖子）及潛水場景不再消耗氧氣       
+                    戰鬥（敵人嘗試掐Pc脖子）及潛水場景不再消耗氧氣
                 </span>
             </mouse><br>
-            
+
         </div>
         <hr>
-        
+
         <div class="dol-title gold">一鍵執行各種言靈：</div>
         <br>
 
@@ -728,7 +728,7 @@
             </span>
             <br>
             <span class="dol-link">
-                [[增加🥛量+50000|$passage][$milk_volume to 50000]] 
+                [[增加🥛量+50000|$passage][$milk_volume to 50000]]
             </span>
             <br>
             <span class="dol-link">

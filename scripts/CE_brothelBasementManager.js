@@ -202,7 +202,7 @@
                             當前尋歡洞基礎值：
                             <span class="gold"><<printmoney $brothel_basement_price_base>></span><br>
                             當前倍率：
-                            <span class="blue">${safeMult}</span> 倍<br>
+                            <span class="blue">${Number(safeMult)}</span> 倍<br>
                             當前報酬：
                             <span class="gold"><<printmoney $brothel_basement_price>></span>
                         <</replace>>

@@ -146,6 +146,8 @@ def check_packaged_contract(archive: Path, temp: Path, *, ce_root: Path = ROOT) 
     schema_errors: list[str] = []
     runtime_catalog_matches = False
     compact_runtime_catalog = False
+    expected_events: Any = None
+    e2e_policy: Any = None
     try:
         files = _archive_files(archive)
         missing_files = sorted(REQUIRED_PACKAGE_FILES - files.keys())
@@ -198,6 +200,8 @@ def check_packaged_contract(archive: Path, temp: Path, *, ce_root: Path = ROOT) 
         )
         min_events = scope.get("minCuratedEvents") if isinstance(scope, dict) else None
         max_events = scope.get("maxCuratedEvents") if isinstance(scope, dict) else None
+        expected_events = scope.get("expectedCatalogEvents") if isinstance(scope, dict) else None
+        e2e_policy = profile.get("e2ePolicy") if isinstance(profile, dict) else None
         valid = (
             not missing_files
             and not forbidden_files
@@ -213,11 +217,14 @@ def check_packaged_contract(archive: Path, temp: Path, *, ce_root: Path = ROOT) 
             and isinstance(min_events, int)
             and isinstance(max_events, int)
             and min_events <= len(events) <= max_events
+            and isinstance(expected_events, int)
+            and len(events) == expected_events
             and isinstance(profile, dict)
             and profile.get("schemaVersion") == 2
             and profile.get("profileId") == "story-launcher-0.5.13.8-v2"
             and profile.get("gameVersion") == "0.5.13.8"
             and profile.get("ceVersion") == boot.get("version")
+            and e2e_policy == "enabled"
             and isinstance(required_legacy_ids, list)
             and len(required_legacy_ids) == len(set(required_legacy_ids))
             and set(required_legacy_ids) <= set(legacy_l2_ids)
@@ -253,7 +260,8 @@ def check_packaged_contract(archive: Path, temp: Path, *, ce_root: Path = ROOT) 
         "missingFiles": missing_files,
         "forbiddenFiles": forbidden_files,
         "schemaErrors": schema_errors[:5],
-        "e2ePolicy": "cancelled",
+        "expectedCatalogEvents": expected_events,
+        "e2ePolicy": e2e_policy if isinstance(e2e_policy, str) else "unknown",
     }
 
 
@@ -279,7 +287,9 @@ def run(ce_root: Path = ROOT) -> dict[str, Any]:
                 checks.append(check(archive, temp, ce_root=ce_root))
             else:
                 checks.append(check(archive, temp))
-    return {"schemaVersion": 1, "e2ePolicy": "cancelled", "checks": checks, "passed": all(item["passed"] for item in checks), "artifact": {"sha256": build["sha256"], "resourceCount": build["resourceCount"]}}
+    packaged = next((item for item in checks if item.get("id") == "packaged-contract-regression"), {})
+    e2e_policy = packaged.get("e2ePolicy") if isinstance(packaged.get("e2ePolicy"), str) else "unknown"
+    return {"schemaVersion": 1, "e2ePolicy": e2e_policy, "checks": checks, "passed": all(item["passed"] for item in checks), "artifact": {"sha256": build["sha256"], "resourceCount": build["resourceCount"]}}
 
 
 def main() -> int:

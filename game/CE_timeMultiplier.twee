@@ -1,4 +1,4 @@
-:: CE_timeMultiplier[widget]
+:: CE_timeMultiplier [widget]
 
 <<widget "CE_timeMultiplier">>
 <div class="dol-settings dol-shadow">

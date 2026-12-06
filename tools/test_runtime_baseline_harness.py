@@ -188,5 +188,16 @@ class RuntimeBaselineHarnessTest(unittest.TestCase):
                 thread.join(timeout=2)
 
 
+    def test_read_mod_boot_rejects_zip_bomb(self) -> None:
+        from extract_host_mod_inventory import MAX_MOD_BOOT_BYTES
+
+        with tempfile.TemporaryDirectory() as tmp:
+            bomb_zip = Path(tmp) / "bomb.mod.zip"
+            with zipfile.ZipFile(bomb_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=1) as archive:
+                archive.writestr("boot.json", b" " * (MAX_MOD_BOOT_BYTES + 1024))
+            with self.assertRaisesRegex(ValueError, "exceeds"):
+                harness.read_mod_boot(bomb_zip)
+
+
 if __name__ == "__main__":
     unittest.main()

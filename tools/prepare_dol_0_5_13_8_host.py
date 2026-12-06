@@ -13,7 +13,17 @@ import zipfile
 from pathlib import Path
 from typing import Iterable
 
-from extract_host_mod_inventory import ARRAY_PREFIX, extract_inventory
+from extract_host_mod_inventory import (
+    ARRAY_PREFIX,
+    MAX_MOD_BOOT_BYTES,
+    MAX_MOD_ZIP_TOTAL_BYTES,
+    extract_inventory,
+    safe_read_zip_member,
+)
+
+MAX_EMBEDDED_BOOT_BYTES = MAX_MOD_BOOT_BYTES
+MAX_DONOR_HTML_BYTES = 256 * 1024 * 1024
+MAX_DONOR_ZIP_TOTAL_BYTES = 512 * 1024 * 1024
 
 
 CSP_FIND = """content="default-src 'self' 'unsafe-eval' 'unsafe-inline'"""
@@ -101,7 +111,13 @@ def _read_embedded_mod_name(zip_bytes: bytes) -> str:
         ]
         if len(boot_paths) != 1:
             raise ValueError(f"expected single boot.json inside embedded mod zip, found {len(boot_paths)}")
-        boot = json.loads(archive.read(boot_paths[0]))
+        raw = safe_read_zip_member(
+            archive,
+            boot_paths[0],
+            max_member_bytes=MAX_EMBEDDED_BOOT_BYTES,
+            max_total_bytes=MAX_MOD_ZIP_TOTAL_BYTES,
+        )
+        boot = json.loads(raw)
         return str(boot.get("name") or "")
 
 
@@ -167,7 +183,13 @@ def read_donor_html_from_zip(zip_path: Path) -> str:
         if not html_candidates:
             raise ValueError(f"no .html file found inside donor zip: {zip_path}")
         chosen = sorted(html_candidates, key=len)[0]
-        return archive.read(chosen).decode("utf-8")
+        raw = safe_read_zip_member(
+            archive,
+            chosen,
+            max_member_bytes=MAX_DONOR_HTML_BYTES,
+            max_total_bytes=MAX_DONOR_ZIP_TOTAL_BYTES,
+        )
+        return raw.decode("utf-8")
 
 
 def build_parser() -> argparse.ArgumentParser:
