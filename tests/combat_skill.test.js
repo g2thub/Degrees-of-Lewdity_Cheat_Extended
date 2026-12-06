@@ -1254,7 +1254,3 @@ test('combat skill messages escape malicious NPC/tentacle descriptions and neutr
   assert.equal(rendered2.includes('<<run'), false);
   assert.equal(rendered2.includes('<script'), false);
 });
-
-
-
-

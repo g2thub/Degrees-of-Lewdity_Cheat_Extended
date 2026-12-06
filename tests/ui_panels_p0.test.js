@@ -1521,8 +1521,3 @@ test('P0 UI panel static invariants hold across all 5 twee files', () => {
   assert.equal(tattoo.includes('createTextNode'), true);
   assert.equal(tattoo.includes('span.textContent'), true);
 });
-
-
-
-
-

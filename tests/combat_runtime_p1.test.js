@@ -757,8 +757,3 @@ test('CE_combatRestraint createHostAdapter safely JSON-stringifies candidate nam
   assert.equal(adapter.apply('face', candidate), true);
   assert.deepEqual(wikified, [`<<facewear ${JSON.stringify(candidate)}>>`]);
 });
-
-
-
-
-

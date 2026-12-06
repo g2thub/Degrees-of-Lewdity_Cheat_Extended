@@ -616,7 +616,3 @@ test('Slice 5: CE_addAllClothes lazily resolves colors with safe defaults, exclu
   // 7. Re-evaluating script must not throw on defineProperty
   assert.doesNotThrow(() => host.runScript('scripts/CE_addAllClothes.js'));
 });
-
-
-
-

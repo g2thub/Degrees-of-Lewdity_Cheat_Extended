@@ -618,9 +618,3 @@ test('CE_nectarKeeper exits with zero side effects when disabled and guards miss
   const bareHost = createFakeHost({ V: undefined, State: undefined });
   assert.doesNotThrow(() => bareHost.runScript('scripts/CE_nectarKeeper.js'));
 });
-
-
-
-
-
-

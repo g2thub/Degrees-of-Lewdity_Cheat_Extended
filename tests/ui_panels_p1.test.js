@@ -2230,14 +2230,3 @@ test('P1 UI panel static invariants hold across all 11 twee files', () => {
   assert.equal(/\bif\s*\(\s*T\.buttons\.activeTab/.test(overlay), false);
   assert.equal(overlay.includes('T.buttons && T.buttons.activeTab'), true);
 });
-
-
-
-
-
-
-
-
-
-
-
