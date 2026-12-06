@@ -510,6 +510,10 @@
         const expired = Array.isArray(apis.state?.expired) ? cloneValue(apis.state.expired, new Map(), host) : null;
         const activeIdx = readStateActiveIndex(apis.state);
         const turns = Number.isFinite(apis.state?.turns) ? apis.state.turns : null;
+        const prng = apis.state?.prng;
+        const prngPull = (prng && (typeof prng.isEnabled !== "function" || prng.isEnabled()) && Number.isInteger(prng.pull))
+            ? prng.pull
+            : null;
         let marshaledState = null;
         if (typeof apis.state?.marshalForSave === "function" && typeof apis.state?.unmarshalForSave === "function") {
             try {
@@ -527,6 +531,7 @@
             expired,
             activeIdx,
             turns,
+            prngPull,
             marshaledState,
             dolFeatsExists: dolFeatsRaw !== null && dolFeatsRaw !== undefined,
             dolFeatsRaw: dolFeatsRaw ?? null,
@@ -616,6 +621,19 @@
             if ("activeIndex" in apis.state) assignWritableProperty(apis.state, "activeIndex", snap.activeIdx);
         }
 
+        const restorePrngPull = () => {
+            if (!Number.isInteger(snap.prngPull)) return;
+            const prng = apis.state?.prng;
+            if (prng && (typeof prng.isEnabled !== "function" || prng.isEnabled())) {
+                try {
+                    prng.pull = snap.prngPull;
+                } catch (_) {
+                    // Skip read-only PRNG pull implementations safely.
+                }
+            }
+        };
+        restorePrngPull();
+
         const needsStateSync = Boolean(
             apis.state && (
                 (snap.activeIdx != null && readStateActiveIndex(apis.state) !== snap.activeIdx)
@@ -641,6 +659,7 @@
                 }
                 apis = resolveHostApis(host);
             }
+            restorePrngPull();
         }
 
         if (apis.variables && snap.variables) {
@@ -673,6 +692,7 @@
         if (apis.state && snap.returnPassage != null) {
             assignWritableProperty(apis.state, "passage", snap.returnPassage);
         }
+        restorePrngPull();
 
         installHostWeatherGuards(host);
         if (typeof host?.Time?.set === "function") {

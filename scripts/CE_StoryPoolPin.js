@@ -531,7 +531,95 @@
         }, namespace);
     }
 
+    function installPrngPullHook(host, targetPassage, prngPull, helpers, namespace) {
+        if (!Number.isInteger(prngPull)) return null;
+        const hookInstaller = helpers?.installOneShotPassageInitHook || nodeSandbox?.installOneShotPassageInitHook;
+        if (typeof hookInstaller !== "function") return null;
+        return hookInstaller(host, targetPassage, () => {
+            setPrngPull(host, prngPull);
+        }, namespace);
+    }
+
     const RNG_PROBE_PROFILES = Object.freeze([null, 0.02, 0.15, 0.35, 0.55, 0.78, 0.96]);
+    const PRNG_PEEK_BUCKETS = Object.freeze([
+        [0, 0.04],
+        [0.04, 0.085],
+        [0.085, 0.18],
+        [0.18, 0.24],
+        [0.24, 0.40],
+        [0.40, 0.60],
+        [0.60, 0.76],
+        [0.76, 0.91],
+        [0.91, 0.96],
+        [0.96, 1.0],
+    ]);
+
+    function resolveActivePrng(host) {
+        const candidates = [host?.State?.prng, host?.SugarCube?.State?.prng];
+        for (const prng of candidates) {
+            if (!prng || typeof prng !== "object") continue;
+            const enabled = typeof prng.isEnabled !== "function" || prng.isEnabled() === true;
+            if (enabled && Number.isInteger(prng.pull)) return prng;
+        }
+        return null;
+    }
+
+    function setPrngPull(host, pullVal) {
+        if (!Number.isInteger(pullVal)) return false;
+        const prng = resolveActivePrng(host);
+        if (!prng) return false;
+        try {
+            prng.pull = pullVal;
+            return true;
+        } catch (_err) {
+            return false;
+        }
+    }
+
+    function buildPrngPullProfiles(host, includeBasePull = false) {
+        const prng = resolveActivePrng(host);
+        if (!prng) return [];
+        const basePull = prng.pull;
+        const pulls = [];
+        const seen = new Set();
+        const addPull = value => {
+            if (!Number.isInteger(value) || value < 0 || seen.has(value)) return;
+            seen.add(value);
+            pulls.push({ prngPull: value });
+        };
+        if (includeBasePull) addPull(basePull);
+        if (typeof prng.peek === "function") {
+            try {
+                const ahead = prng.peek(120);
+                if (Array.isArray(ahead)) {
+                    for (const [lo, hi] of PRNG_PEEK_BUCKETS) {
+                        const idx = ahead.findIndex(v => typeof v === "number" && v >= lo && v < hi);
+                        if (idx >= 0) {
+                            addPull(basePull + idx);
+                            addPull(basePull + idx - 1);
+                        }
+                    }
+                    // Include a few joint two-call threshold candidates (e.g. <0.25 followed by >=0.75 or <0.25).
+                    const pairIdxHigh = ahead.findIndex((v, i) => i < ahead.length - 1 && v < 0.25 && ahead[i + 1] >= 0.75);
+                    if (pairIdxHigh >= 0) {
+                        addPull(basePull + pairIdxHigh);
+                        addPull(basePull + pairIdxHigh - 1);
+                    }
+                    const pairIdxLow = ahead.findIndex((v, i) => i < ahead.length - 1 && v < 0.25 && ahead[i + 1] < 0.25);
+                    if (pairIdxLow >= 0) {
+                        addPull(basePull + pairIdxLow);
+                        addPull(basePull + pairIdxLow - 1);
+                    }
+                }
+            } catch (_err) {
+                // Fall back to sequential pulls when peek() throws.
+            }
+        }
+        for (let offset = 1; offset <= 32; offset += 1) {
+            addPull(basePull + offset);
+        }
+        return pulls.slice(0, 48);
+    }
 
     function patchPropertyTemporarily(target, key, replacement, restores) {
         if (!target || (typeof target !== "object" && typeof target !== "function")) return;
@@ -577,8 +665,10 @@
     }
 
     function withDeterministicRng(host, fixedRoll, fn, onRngCall) {
-        const useFixed = fixedRoll !== null && fixedRoll !== undefined;
-        if (!useFixed && typeof onRngCall !== "function") return fn();
+        const isPullProfile = Boolean(fixedRoll && typeof fixedRoll === "object" && Number.isInteger(fixedRoll.prngPull));
+        const useFixed = !isPullProfile && fixedRoll !== null && fixedRoll !== undefined;
+        const activePrng = resolveActivePrng(host);
+        if (!useFixed && !isPullProfile && typeof onRngCall !== "function") return fn();
         const notify = typeof onRngCall === "function" ? onRngCall : () => {};
         const clamped = useFixed ? Math.max(0, Math.min(0.9999999, Number(fixedRoll))) : 0;
         const restores = [];
@@ -639,16 +729,56 @@
                 wrapRngObserver(targetObj, "randomFloat", notify, restores);
             }
         }
+        const seenRngDefs = new Set();
         for (const macroApi of macroApis) {
             const rngDef = typeof macroApi.get === "function" ? macroApi.get("rng") : null;
-            if (rngDef && typeof rngDef.handler === "function") {
+            if (!rngDef || typeof rngDef.handler !== "function" || seenRngDefs.has(rngDef)) continue;
+            seenRngDefs.add(rngDef);
+            if (useFixed) {
+                const origHandler = rngDef.handler;
+                patchPropertyTemporarily(rngDef, "handler", function ceFixedRngMacro(...args) {
+                    const apis = resolveHelpers(host).resolveHostApis(host);
+                    const vars = apis.variables || host?.V;
+                    if (vars && typeof vars.rngOverride === "number" && vars.debug) {
+                        notify();
+                        vars.rng = vars.rngOverride;
+                        return vars.rngOverride;
+                    }
+                    const macroArgs = Array.isArray(this?.args) ? this.args : args;
+                    let min = 1;
+                    let max = 100;
+                    if (macroArgs.length === 2) {
+                        [min, max] = macroArgs;
+                    } else if (macroArgs.length === 1) {
+                        max = macroArgs[0];
+                    }
+                    if (typeof min === "number" && typeof max === "number") {
+                        const rolled = fixedIntRandom(min, max);
+                        if (vars) vars.rng = rolled;
+                        return rolled;
+                    }
+                    notify();
+                    return origHandler.apply(this, args);
+                }, restores);
+            } else {
                 wrapRngObserver(rngDef, "handler", notify, restores);
             }
+        }
+
+        const expectedStartPull = isPullProfile
+            ? fixedRoll.prngPull
+            : (activePrng ? activePrng.pull : null);
+        if (isPullProfile) {
+            setPrngPull(host, fixedRoll.prngPull);
         }
 
         try {
             return fn();
         } finally {
+            const afterPrng = resolveActivePrng(host);
+            if (expectedStartPull !== null && afterPrng && afterPrng.pull !== expectedStartPull) {
+                notify();
+            }
             while (restores.length > 0) restores.pop()();
         }
     }
@@ -834,9 +964,10 @@
                     let matchedProfile;
                     let found = false;
                     let nullFallback = false;
+                    let anyRngUsed = false;
                     let bestAvailablePoolIds = [];
                     let lastRedirectedTo = null;
-                    for (const profile of profiles) {
+                    const runCandidateProbe = profile => {
                         const preflightSnap = helpers.captureStateSnapshot(host, { includeStorage: false });
                         let probePool = null;
                         let rngUsed = false;
@@ -874,15 +1005,6 @@
                             && Array.isArray(probePool)
                             && probePool.some(entry => entry && entry.name === spec.pinId)
                         ));
-                        if (matchedInProbe) {
-                            if (profile === null && rngUsed) {
-                                nullFallback = true;
-                            } else {
-                                matchedProfile = profile;
-                                found = true;
-                                break;
-                            }
-                        }
                         const avail = session.seenRuneventpool
                             ? session.availablePoolIds
                             : collectAvailablePoolIds(probePool);
@@ -892,10 +1014,38 @@
                         if (session.probeRedirected) {
                             lastRedirectedTo = session.probeRedirected;
                         }
+                        return { matchedInProbe, rngUsed };
+                    };
+
+                    for (const profile of profiles) {
+                        const { matchedInProbe, rngUsed } = runCandidateProbe(profile);
+                        if (rngUsed) anyRngUsed = true;
+                        if (matchedInProbe) {
+                            if (profile === null && rngUsed) {
+                                nullFallback = true;
+                            } else {
+                                matchedProfile = profile;
+                                found = true;
+                                break;
+                            }
+                        }
                         if (profile === null && !rngUsed) {
                             break;
                         }
                     }
+
+                    if (!found && anyRngUsed && resolveActivePrng(host)) {
+                        const pullProfiles = buildPrngPullProfiles(host, nullFallback);
+                        for (const pullProfile of pullProfiles) {
+                            const { matchedInProbe } = runCandidateProbe(pullProfile);
+                            if (matchedInProbe) {
+                                matchedProfile = pullProfile;
+                                found = true;
+                                break;
+                            }
+                        }
+                    }
+
                     if (!found && nullFallback) {
                         found = true;
                         matchedProfile = null;
@@ -945,6 +1095,7 @@
                 }
 
                 let cleanupTempHook = null;
+                let cleanupPrngHook = null;
                 let selectedRngProfile = null;
                 try {
                     if (isPassageMode) {
@@ -969,6 +1120,15 @@
                         }
 
                         cleanupTempHook = installTempHook(host, targetPassage, tempWrites, helpers, "CEStoryPoolPinTemp");
+                        if (selectedRngProfile && typeof selectedRngProfile === "object" && Number.isInteger(selectedRngProfile.prngPull)) {
+                            cleanupPrngHook = installPrngPullHook(
+                                host,
+                                targetPassage,
+                                selectedRngProfile.prngPull,
+                                helpers,
+                                "CEStoryPoolPinPrng"
+                            );
+                        }
                         resetTemporaryState(host, tempWrites, helpers);
 
                         if (apis.variables) apis.variables.eventPoolOverride = session.pinPath[0] || spec.pinId;
@@ -1066,6 +1226,7 @@
                 } finally {
                     session.active = false;
                     if (pinState.activeSession === session) pinState.activeSession = null;
+                    if (cleanupPrngHook) cleanupPrngHook();
                     if (cleanupTempHook) cleanupTempHook();
                     const finalApis = helpers.resolveHostApis(host);
                     if (finalApis.variables && Object.prototype.hasOwnProperty.call(finalApis.variables, "eventPoolOverride")) {
@@ -1100,6 +1261,8 @@
             trackSelfNavigation,
             installTempHook,
             withDeterministicRng,
+            resolveActivePrng,
+            buildPrngPullProfiles,
             UNSAFE_WIDGET_CHARS,
             WIDGET_NAME_PATTERN,
             FORBIDDEN_WIDGET_MACROS,

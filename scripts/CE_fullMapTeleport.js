@@ -500,17 +500,39 @@
                 } catch (_) { /* ignore */ }
             }
         }
-        if (dest === "CanvasModel Example" && setupObj?.CanvasModels?.sexdemo && typeof setupObj.CanvasModels.sexdemo.defaultOptions === "function") {
-            const origDefaultOptions = setupObj.CanvasModels.sexdemo.defaultOptions;
-            if (!origDefaultOptions._ceGuarded) {
+        if (dest === "CanvasModel Example") {
+            const sexdemo = win?.Renderer?.CanvasModels?.sexdemo || setupObj?.CanvasModels?.sexdemo;
+            const ensureWornUnderLower = (opts) => {
+                if (!opts || typeof opts !== "object") return opts;
+                if (!opts.worn || typeof opts.worn !== "object") opts.worn = {};
+                if (!opts.worn.under_lower || typeof opts.worn.under_lower !== "object") {
+                    opts.worn.under_lower = { index: 0, state: "waist", colour: "white" };
+                } else {
+                    if (opts.worn.under_lower.index == null) opts.worn.under_lower.index = 0;
+                    if (!opts.worn.under_lower.state) opts.worn.under_lower.state = "waist";
+                    if (!opts.worn.under_lower.colour) opts.worn.under_lower.colour = "white";
+                }
+                return opts;
+            };
+            if (sexdemo && typeof sexdemo.defaultOptions === "function" && !sexdemo.defaultOptions._ceGuarded) {
+                const origDefaultOptions = sexdemo.defaultOptions;
                 const guardedDefaultOptions = function ceSexdemoDefaultOptions(...args) {
                     const opts = origDefaultOptions.apply(this, args) || {};
-                    if (!opts.worn || typeof opts.worn !== "object") opts.worn = {};
-                    if (!opts.worn.under_lower || typeof opts.worn.under_lower !== "object") opts.worn.under_lower = {};
-                    return opts;
+                    return ensureWornUnderLower(opts);
                 };
                 guardedDefaultOptions._ceGuarded = true;
-                setupObj.CanvasModels.sexdemo.defaultOptions = guardedDefaultOptions;
+                sexdemo.defaultOptions = guardedDefaultOptions;
+            }
+            if (sexdemo && typeof sexdemo.preprocess === "function" && !sexdemo.preprocess._ceGuarded) {
+                const origPreprocess = sexdemo.preprocess;
+                const guardedPreprocess = function ceSexdemoPreprocess(options, ...rest) {
+                    if (options && typeof options === "object") {
+                        ensureWornUnderLower(options);
+                    }
+                    return origPreprocess.call(this, options, ...rest);
+                };
+                guardedPreprocess._ceGuarded = true;
+                sexdemo.preprocess = guardedPreprocess;
             }
         }
         if (dest === "TimeTest") {

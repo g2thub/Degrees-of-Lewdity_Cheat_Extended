@@ -770,7 +770,6 @@ test('Slice 2: Group 2 (Transformations, Pregnancy/Birth & Harpy Eggs, Nightmare
   registerWidget('childrenEvents', (loc, pass) => {
     assert.equal(loc, 'wolf_cave');
     assert.equal(pass, 'Wolf Cave');
-    host.Macro.get('cleareventpool').handler();
     host.T.eventpool.push({
       name: 'wolfCaveSingles 0',
       weight: 1,
@@ -779,6 +778,10 @@ test('Slice 2: Group 2 (Transformations, Pregnancy/Birth & Harpy Eggs, Nightmare
         host.V.wolfMultipleRan = true;
       },
     });
+  });
+  registerWidget('wolfcaveevent', () => {
+    host.Macro.get('cleareventpool').handler();
+    host.Macro.get('childrenEvents').handler('wolf_cave', host.V.passage || 'Wolf Cave');
     host.Macro.get('runeventpool').handler();
   });
   registerWidget('earSlimePregnancy', (kind, plural) => {

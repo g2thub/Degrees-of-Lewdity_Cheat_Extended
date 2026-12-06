@@ -2402,3 +2402,280 @@ test('Phase 2A: nested pinPath, RNG pool probe, saved NPCs, store/worn normaliza
   assert.equal(tempCalls.at(-1)[0], -10);
   assert.ok(wHost.V.weatherObj.snow >= 200);
 });
+
+test('Phase 2B: frozen State/PRNG uses prngPull probing, rng macro override, and sandbox prng.pull snapshot restore', () => {
+  const poolPin = require('../scripts/CE_StoryPoolPin.js');
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+
+  let currentPull = 10;
+  const seq = Array.from({ length: 160 }, (_, idx) => (idx === 55 ? 0.04 : 0.85));
+  const prng = {
+    isEnabled: () => true,
+    random() {
+      const val = seq[currentPull % seq.length];
+      currentPull += 1;
+      return val;
+    },
+    peek(depth = 120) {
+      return Array.from({ length: depth }, (_, k) => seq[(currentPull + k) % seq.length]);
+    },
+  };
+  Object.defineProperty(prng, 'pull', {
+    enumerable: true,
+    get() { return currentPull; },
+    set(val) { currentPull = val; },
+  });
+  Object.freeze(prng);
+
+  const host = createSugarCubeMockHost({
+    passages: [
+      'Bedroom',
+      { title: 'Frozen Prng Pool', text: '<<frozen_prng_gate>>' },
+    ],
+    widgets: {
+      rng(min, max) {
+        host.V.rng = 99;
+      },
+      frozen_prng_gate() {
+        const roll = host.State.random();
+        host.Macro.get('cleareventpool').handler.call(this);
+        if (roll < 0.09) {
+          host.Macro.get('addinlineevent').handler.call(this, 'frozen_pin_evt', 1, 'Pinned Frozen PRNG Event!');
+        } else {
+          host.Macro.get('addinlineevent').handler.call(this, 'miss_evt', 1, 'Missed Gate');
+        }
+        host.Macro.get('runeventpool').handler.call(this);
+      },
+    },
+  });
+  Object.defineProperty(host.State, 'prng', { value: prng, enumerable: true });
+  Object.defineProperty(host.State, 'random', { value: () => prng.random(), enumerable: true });
+  Object.freeze(host.State);
+
+  // 1) Macro.get('rng').handler override under numeric rolls & V.debug + V.rngOverride
+  poolPin.helpers.withDeterministicRng(host, 0.0, () => {
+    host.Macro.get('rng').handler.call({ args: [1, 10] });
+    assert.equal(host.V.rng, 1);
+  });
+  poolPin.helpers.withDeterministicRng(host, 0.99, () => {
+    host.Macro.get('rng').handler.call({ args: [1, 10] });
+    assert.equal(host.V.rng, 10);
+  });
+  host.V.debug = 1;
+  host.V.rngOverride = 7;
+  poolPin.helpers.withDeterministicRng(host, 0.0, () => {
+    host.Macro.get('rng').handler.call({ args: [1, 10] });
+    assert.equal(host.V.rng, 7);
+  });
+  delete host.V.debug;
+  delete host.V.rngOverride;
+  host.Macro.get('rng').handler.call({ args: [1, 10] });
+  assert.equal(host.V.rng, 99);
+
+  // 2) buildPrngPullProfiles discovers index 55 via peek(120) and launch in sandbox pins + restores pull
+  assert.equal(Boolean(poolPin.helpers.resolveActivePrng(host)), true);
+  assert.equal(poolPin.helpers.buildPrngPullProfiles(host, false).some(p => p.prngPull === 55), true);
+
+  currentPull = 12;
+  const runner = runnerMod.createRunner(host);
+  const res = runner.launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:frozen-prng-pin',
+    title: 'Frozen PRNG Pin',
+    interactionForm: 'random-encounter',
+    groupId: 'encounter:frozen',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'pool-pin', poolPassage: 'Frozen Prng Pool', pinId: 'frozen_pin_evt' },
+    setup: {},
+    allowCommit: true,
+  });
+  assert.equal(res.ok, true);
+  assert.deepEqual(host.executedEvents, ['frozen_pin_evt']);
+  assert.match(findAll(host.document.getElementById('passages'), () => true).map(n => n.textContent).join(' '), /Pinned Frozen PRNG Event!/);
+
+  // Sandbox mutated prng.pull while playing; exiting sandbox must restore pull back to 12
+  assert.notEqual(host.State.prng.pull, 12);
+  const exitRes = runner.getSandbox().exit();
+  assert.equal(exitRes.ok, true);
+  assert.equal(host.State.prng.pull, 12);
+
+  // Also test captureStateSnapshot / restoreStateSnapshot directly with frozen State.prng
+  currentPull = 23;
+  const snap = sandboxMod.captureStateSnapshot(host);
+  assert.equal(snap.prngPull, 23);
+  currentPull = 99;
+  sandboxMod.restoreStateSnapshot(host, snap);
+  assert.equal(host.State.prng.pull, 23);
+});
+
+test('Phase 2B: CE_StoryRecipeRunner passageHandler injects empty-passage continue link only when zero links and zero errors exist', () => {
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+
+  function makeFallbackTestHost(passageTitle, passageMode) {
+    const host = createSugarCubeMockHost({
+      passages: [
+        'Bedroom',
+        'Follow Dest',
+        { title: passageTitle, text: '<<render_mode>>' },
+      ],
+      widgets: {
+        link(label, dest) {
+          const a = host.document.createElement('a');
+          a.textContent = String(label || '');
+          a.setAttribute('data-passage', String(dest || ''));
+          this.output?.appendChild?.(a);
+        },
+        render_mode() {
+          const el = this.output;
+          if (!el) return;
+          if (passageMode === 'prose-only') {
+            const p = host.document.createElement('p');
+            p.textContent = 'Empty prose passage.';
+            el.appendChild(p);
+          } else if (passageMode === 'with-link') {
+            const a = host.document.createElement('a');
+            a.textContent = 'Continue';
+            el.appendChild(a);
+          } else if (passageMode === 'with-error') {
+            const err = host.document.createElement('div');
+            err.className = 'error-view';
+            err.textContent = 'Error: macro failed';
+            el.appendChild(err);
+          }
+        },
+      },
+    });
+
+    const matchesToken = (node, token) => {
+      if (token.startsWith('.')) return hasClass(node, token.slice(1));
+      if (token.startsWith('#')) return node.id === token.slice(1);
+      if (token === 'input[type="button"]') return node.tagName === 'INPUT' && node.attributes?.type === 'button';
+      if (token === 'input[type="submit"]') return node.tagName === 'INPUT' && node.attributes?.type === 'submit';
+      return node.tagName === token.toUpperCase();
+    };
+    const queryNodeAll = (root, selector) => {
+      const s = String(selector || '').trim();
+      if (s === '#passages .passage:last-child') {
+        const passages = host.document.getElementById('passages');
+        const list = findAll(passages, n => hasClass(n, 'passage'));
+        return list.length ? [list[list.length - 1]] : [];
+      }
+      if (s === '#passages .passage') {
+        return findAll(host.document.getElementById('passages'), n => hasClass(n, 'passage'));
+      }
+      const parts = s.split(',').map(x => x.trim()).filter(Boolean);
+      const out = [];
+      for (const part of parts) {
+        for (const match of findAll(root, n => matchesToken(n, part))) {
+          if (!out.includes(match)) out.push(match);
+        }
+      }
+      return out;
+    };
+    const attachElQueries = node => {
+      node.querySelector = sel => queryNodeAll(node, sel)[0] || null;
+      node.querySelectorAll = sel => queryNodeAll(node, sel);
+    };
+    for (const existing of findAll(host.document.body, () => true)) {
+      attachElQueries(existing);
+    }
+    const origCreate = host.document.createElement;
+    host.document.createElement = tag => {
+      const el = origCreate(tag);
+      attachElQueries(el);
+      return el;
+    };
+    host.document.querySelector = sel => queryNodeAll(host.document.body, sel)[0] || null;
+    host.document.querySelectorAll = sel => queryNodeAll(host.document.body, sel);
+    return host;
+  }
+
+  // 1) Prose-only passage with followPassage -> appends .ce-empty-passage-continue link to Follow Dest
+  const h1 = makeFallbackTestHost('Empty With Follow', 'prose-only');
+  const r1 = runnerMod.createRunner(h1);
+  assert.equal(r1.launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:empty-follow',
+    title: 'Empty Follow',
+    interactionForm: 'named-npc',
+    groupId: 'npc:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'live',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'passage', passage: 'Empty With Follow', followPassage: 'Follow Dest' },
+    setup: {},
+    allowCommit: true,
+  }).ok, true);
+  const wraps1 = findAll(h1.document.getElementById('passages'), n => hasClass(n, 'ce-empty-passage-continue'));
+  assert.equal(wraps1.length, 1);
+  const links1 = findAll(wraps1[0], n => n.tagName === 'A');
+  assert.equal(links1.length, 1);
+  assert.equal(links1[0].attributes['data-passage'], 'Follow Dest');
+
+  // 2) Prose-only passage without followPassage -> falls back to Bedroom
+  const h2 = makeFallbackTestHost('Empty No Follow', 'prose-only');
+  const r2 = runnerMod.createRunner(h2);
+  assert.equal(r2.launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:empty-bedroom',
+    title: 'Empty Bedroom',
+    interactionForm: 'named-npc',
+    groupId: 'npc:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'live',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'passage', passage: 'Empty No Follow' },
+    setup: {},
+    allowCommit: true,
+  }).ok, true);
+  const wraps2 = findAll(h2.document.getElementById('passages'), n => hasClass(n, 'ce-empty-passage-continue'));
+  assert.equal(wraps2.length, 1);
+  assert.equal(findAll(wraps2[0], n => n.tagName === 'A')[0].attributes['data-passage'], 'Bedroom');
+
+  // 3) Passage with existing link -> untouched (no .ce-empty-passage-continue)
+  const h3 = makeFallbackTestHost('Has Existing Link', 'with-link');
+  assert.equal(runnerMod.createRunner(h3).launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:has-link',
+    title: 'Has Link',
+    interactionForm: 'named-npc',
+    groupId: 'npc:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'live',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'passage', passage: 'Has Existing Link', followPassage: 'Follow Dest' },
+    setup: {},
+    allowCommit: true,
+  }).ok, true);
+  assert.equal(findAll(h3.document.getElementById('passages'), n => hasClass(n, 'ce-empty-passage-continue')).length, 0);
+
+  // 4) Passage with error node -> untouched (never mask errors)
+  const h4 = makeFallbackTestHost('Has Error View', 'with-error');
+  assert.equal(runnerMod.createRunner(h4).launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:has-error',
+    title: 'Has Error',
+    interactionForm: 'named-npc',
+    groupId: 'npc:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'live',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'passage', passage: 'Has Error View', followPassage: 'Follow Dest' },
+    setup: {},
+    allowCommit: true,
+  }).ok, true);
+  assert.equal(findAll(h4.document.getElementById('passages'), n => hasClass(n, 'ce-empty-passage-continue')).length, 0);
+});

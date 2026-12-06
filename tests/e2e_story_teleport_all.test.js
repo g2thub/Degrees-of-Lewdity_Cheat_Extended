@@ -202,3 +202,78 @@ test("mergeShardReports validates shard completeness and aggregates failures", a
   assert.equal(merged.report.groupedPoolContainers[0].failedRuns, 2);
   assert.equal(Boolean(merged.mergedSources.eventsstreet), true);
 });
+
+test("evaluateTeleportProbe enforces fail-closed rollback contract when sourceCommentedOut is true", async () => {
+  const { evaluateTeleportProbe } = await import(RUNNER_URL);
+
+  const baseRollbackProbe = {
+    mode: "sandbox",
+    triggerKind: "pool-pin",
+    launchOk: false,
+    detailReason: "pool-pin-target-absent",
+    diag: "pool-pin-target-absent",
+    sandboxActiveDuring: false,
+    exitOk: true,
+    sandboxActiveAfterExit: false,
+    restoredPassage: "Bedroom",
+    currentPassage: "Bedroom",
+    genitalsName: "naked",
+    domErrors: [],
+    dolErrorsLog: [],
+    endEventError: null,
+    hasRawErrorText: false,
+    passageEmpty: false,
+    linkCount: 0,
+    pendingRuntimeAfter: false,
+    pageErrors: [],
+    blockingConsoleErrors: [],
+    httpErrors: [],
+    requestFailures: [],
+    exitDomErrors: [],
+    exitDolErrorsLog: [],
+    exitPageErrors: [],
+    exitBlockingConsoleErrors: [],
+  };
+
+  assert.deepEqual(evaluateTeleportProbe(baseRollbackProbe, { mode: "sandbox", sourceCommentedOut: true }), {
+    ok: true,
+    reasons: [],
+  });
+
+  const unexpectedLaunch = evaluateTeleportProbe(
+    { ...baseRollbackProbe, launchOk: true },
+    { mode: "sandbox", sourceCommentedOut: true },
+  );
+  assert.equal(unexpectedLaunch.ok, false);
+
+  const wrongReason = evaluateTeleportProbe(
+    { ...baseRollbackProbe, detailReason: "passage-missing", diag: "passage-missing" },
+    { mode: "sandbox", sourceCommentedOut: true },
+  );
+  assert.equal(wrongReason.ok, false);
+
+  const leakedSandbox = evaluateTeleportProbe(
+    { ...baseRollbackProbe, sandboxActiveDuring: true },
+    { mode: "sandbox", sourceCommentedOut: true },
+  );
+  assert.equal(leakedSandbox.ok, false);
+
+  const wrongPassage = evaluateTeleportProbe(
+    { ...baseRollbackProbe, currentPassage: "School Pool Entrance" },
+    { mode: "sandbox", sourceCommentedOut: true },
+  );
+  assert.equal(wrongPassage.ok, false);
+
+  const leakedChastity = evaluateTeleportProbe(
+    { ...baseRollbackProbe, genitalsName: "chastity belt" },
+    { mode: "sandbox", sourceCommentedOut: true },
+  );
+  assert.equal(leakedChastity.ok, false);
+
+  const withDomError = evaluateTeleportProbe(
+    { ...baseRollbackProbe, domErrors: ["Error: broken"] },
+    { mode: "sandbox", sourceCommentedOut: true },
+  );
+  assert.equal(withDomError.ok, false);
+  assert.equal(withDomError.reasons.includes("dom-error"), true);
+});

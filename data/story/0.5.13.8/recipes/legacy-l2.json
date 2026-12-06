@@ -411,16 +411,16 @@
         "location": "school",
         "time": {
           "weekDay": 2,
-          "hour": 10
+          "hour": 12
         },
         "variables": {
           "mathsproject": "ongoing",
           "mathschance": 50,
           "mathsstim": 50,
-          "mathsinfo": 50,
+          "mathsinfo": 0,
           "mathslibraryknown": 0,
           "mathslibrarystudent": 0,
-          "schoolstate": "morning",
+          "schoolstate": "lunch",
           "exposed": 0
         }
       },

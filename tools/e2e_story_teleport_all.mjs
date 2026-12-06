@@ -64,13 +64,6 @@ export function evaluateTeleportProbe(probe = {}, options = {}) {
     ? options.expectedChainPassages
     : null;
 
-  if (probe.launchOk !== true) {
-    const detail = probe.detailReason
-      || probe.launchReason
-      || probe.diagnostics?.[0]?.code
-      || "unknown";
-    reasons.push(`launch-failed:${detail}`);
-  }
   if (Array.isArray(probe.pageErrors) && probe.pageErrors.length > 0) {
     reasons.push("pageerror");
   }
@@ -95,14 +88,45 @@ export function evaluateTeleportProbe(probe = {}, options = {}) {
   if (probe.hasRawErrorText) {
     reasons.push("raw-error-text");
   }
+  if (probe.pendingRuntimeAfter) {
+    reasons.push("pending-runtime-not-settled");
+  }
+
+  if (options.sourceCommentedOut === true) {
+    if (probe.launchOk !== false) {
+      reasons.push("commented-out-unexpected-launch-ok");
+    }
+    const code = probe.detailReason || probe.diagnostics?.[0]?.code || "unknown";
+    if (code !== "pool-pin-target-absent") {
+      reasons.push(`commented-out-unexpected-reason:${code}`);
+    }
+    if (probe.sandboxActiveDuring !== false) {
+      reasons.push("commented-out-sandbox-not-rolled-back");
+    }
+    if (probe.currentPassage !== "Bedroom") {
+      reasons.push(`commented-out-passage-drifted:${probe.currentPassage || "none"}`);
+    }
+    if (probe.genitalsName != null && probe.genitalsName !== "naked") {
+      reasons.push("commented-out-chastity-not-rolled-back");
+    }
+    return {
+      ok: reasons.length === 0,
+      reasons,
+    };
+  }
+
+  if (probe.launchOk !== true) {
+    const detail = probe.detailReason
+      || probe.launchReason
+      || probe.diagnostics?.[0]?.code
+      || "unknown";
+    reasons.push(`launch-failed:${detail}`);
+  }
   if (probe.passageEmpty) {
     reasons.push("empty-passage");
   }
   if (!(Number(probe.linkCount) > 0)) {
     reasons.push("zero-links");
-  }
-  if (probe.pendingRuntimeAfter) {
-    reasons.push("pending-runtime-not-settled");
   }
 
   if (probe.triggerKind === "chain") {
@@ -497,6 +521,7 @@ async function readDomRuntimeProbe(page) {
     );
     return {
       currentPassage: state?.passage || null,
+      genitalsName: vars?.worn?.genitals?.name ?? null,
       sandboxActive: Boolean(sandbox?.isActive?.()),
       pendingRuntime: Boolean(runtime?.getPending?.()),
       domErrors,
@@ -662,6 +687,7 @@ async function runSingleStoryEvent(sessionState, browser, readyUrl, blockedReque
     diagnostics: launchRes.diagnostics,
     sandboxActiveDuring: domProbe.sandboxActive,
     currentPassage: domProbe.currentPassage,
+    genitalsName: domProbe.genitalsName ?? null,
     domErrors: domProbe.domErrors,
     dolErrorsLog: domProbe.dolErrorsLog,
     endEventError: domProbe.endEventError,
@@ -674,7 +700,10 @@ async function runSingleStoryEvent(sessionState, browser, readyUrl, blockedReque
     ...exitProbe,
   };
 
-  const verdict = evaluateTeleportProbe(probe, { mode });
+  const verdict = evaluateTeleportProbe(probe, {
+    mode,
+    sourceCommentedOut: Boolean(recipe.sourceCommentedOut),
+  });
   const needsReboot =
     launchRes.reason === "eval-throw"
     || launchErrors.pageErrors.length > 0

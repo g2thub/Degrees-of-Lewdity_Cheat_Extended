@@ -2288,9 +2288,13 @@ test('Phase 2A: CE_StorySandbox weather canvas guards and CE_fullMapTeleport.pre
 
   // 2) prepareDestination replays debugMenu widgets, seeds missing subsystem objects, and installs CanvasModels guard
   const wikified = [];
-  const canvasOpts = { defaultOptions: () => ({ show_face: true }) };
+  const canvasOpts = {
+    defaultOptions: () => ({ show_face: true }),
+    preprocess: opts => opts,
+  };
   const fakeWin = {
     Macro: { has: () => true },
+    Renderer: { CanvasModels: {} },
     setup: {
       debugMenu: {
         eventList: {
@@ -2316,5 +2320,32 @@ test('Phase 2A: CE_StorySandbox weather canvas guards and CE_fullMapTeleport.pre
   assert.equal(V2.undergroundbrothel.water, 0);
 
   fullMap.prepareDestination(V2, 'CanvasModel Example', fakeAdapter, {}, fakeWin.setup);
-  assert.deepEqual(canvasOpts.defaultOptions().worn, { under_lower: {} });
+  assert.deepEqual(canvasOpts.defaultOptions().worn, {
+    under_lower: { index: 0, state: 'waist', colour: 'white' },
+  });
+  assert.deepEqual(canvasOpts.preprocess({}).worn, {
+    under_lower: { index: 0, state: 'waist', colour: 'white' },
+  });
+  assert.deepEqual(canvasOpts.preprocess({ worn: { under_lower: { name: 'briefs' } } }).worn, {
+    under_lower: { name: 'briefs', index: 0, state: 'waist', colour: 'white' },
+  });
+  assert.deepEqual(
+    canvasOpts.preprocess({ worn: { under_lower: { name: 'briefs', index: 2, state: 'thighs', colour: 'black' } } }).worn,
+    { under_lower: { name: 'briefs', index: 2, state: 'thighs', colour: 'black' } },
+  );
+
+  // Also verify lookup via win.Renderer.CanvasModels.sexdemo (preferential branch)
+  const rendererSexdemo = {
+    defaultOptions: () => ({}),
+    preprocess: opts => opts,
+  };
+  fakeWin.Renderer.CanvasModels.sexdemo = rendererSexdemo;
+  fullMap.prepareDestination(V2, 'CanvasModel Example', fakeAdapter, {}, fakeWin.setup);
+  fullMap.prepareDestination(V2, 'CanvasModel Example', fakeAdapter, {}, fakeWin.setup);
+  assert.deepEqual(rendererSexdemo.defaultOptions().worn, {
+    under_lower: { index: 0, state: 'waist', colour: 'white' },
+  });
+  assert.deepEqual(rendererSexdemo.preprocess({ worn: {} }).worn, {
+    under_lower: { index: 0, state: 'waist', colour: 'white' },
+  });
 });

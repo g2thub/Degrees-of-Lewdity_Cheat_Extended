@@ -437,6 +437,47 @@
                 || recipe.trigger.entryPassage;
         }
 
+        function installEmptyPassageFallbackHook(targetPassage, followPassage) {
+            if (!targetPassage || !host?.document || typeof host?.jQuery !== "function") return;
+            const jq = host.jQuery;
+            const $doc = jq(host.document);
+            if (!$doc || typeof $doc.on !== "function") return;
+            const ns = ".CEStoryRecipeRunnerEmptyFallback";
+            if (typeof $doc.off === "function") $doc.off(ns);
+            const onDisplay = ev => {
+                if (typeof $doc.off === "function") $doc.off(ns, onDisplay);
+                const { story, state } = hostApis();
+                const title = ev?.passage?.title || ev?.passage?.name || ev?.title || state?.active?.title || state?.passage || host?.V?.passage;
+                if (title !== targetPassage) return;
+                const doc = host.document;
+                const container = doc.querySelector?.("#passages .passage:last-child")
+                    || doc.querySelector?.("#passages .passage")
+                    || doc.getElementById?.("passages");
+                if (!container || typeof container.querySelector !== "function") return;
+                if (container.querySelector(".error, .error-view, .error-source")) return;
+                if (container.querySelector('a, button, input[type="button"], input[type="submit"]')) return;
+                const dest = (isNonEmptyString(followPassage) && (typeof story?.has !== "function" || story.has(followPassage)))
+                    ? followPassage.trim()
+                    : (typeof story?.has !== "function" || story.has("Bedroom") ? "Bedroom" : null);
+                if (!dest) return;
+                const wrap = doc.createElement("div");
+                wrap.className = "ce-empty-passage-continue";
+                const WikifierCtor = host?.SugarCube?.Wikifier || host?.Wikifier;
+                if (typeof WikifierCtor === "function") {
+                    new WikifierCtor(wrap, `<br><br><<link "继续" ${JSON.stringify(dest)}>><</link>>`);
+                } else {
+                    const a = doc.createElement("a");
+                    if (typeof a.setAttribute === "function") a.setAttribute("data-passage", dest);
+                    a.href = "#";
+                    a.textContent = "继续";
+                    wrap.appendChild(a);
+                }
+                if (typeof container.appendChild === "function") container.appendChild(wrap);
+            };
+            if (typeof $doc.one === "function") $doc.one(`:passagedisplay${ns}`, onDisplay);
+            else $doc.on(`:passagedisplay${ns}`, onDisplay);
+        }
+
         function passageHandler() {
             return {
                 inspect(recipe) {
@@ -470,6 +511,7 @@
                             }
                         }, "CEStoryRecipeRunnerTemp")
                         : null;
+                    installEmptyPassageFallbackHook(targetPassage, recipe?.trigger?.followPassage);
 
                     try {
                         const result = engine.play(targetPassage);
