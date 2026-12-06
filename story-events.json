@@ -2489,24 +2489,57 @@
           }
         },
         "variables": {
+          "averySeen": [],
+          "avery_tower": {
+            "progress": 80,
+            "stage": 2,
+            "intro": 1,
+            "effects": []
+          },
           "avery_mansion": {
             "version": 5,
+            "pool": 0,
+            "kitchen": 0,
+            "lounge": 0,
+            "display": 0,
+            "bedroom": 0,
+            "bathroom": 0,
+            "dining": 0,
+            "garden": 0,
+            "study": 0,
+            "garage": 0,
+            "jobs": [],
             "schedule": "home",
             "state": "normal",
+            "days": 0,
+            "days_absent": 0,
+            "walk_cycle": 0,
+            "display_antiques": 0,
+            "food": "hamburger",
+            "food_last": "none",
+            "date_ready": false,
+            "date_seen": false,
+            "party_state": "waiting",
+            "guest": "Bailey",
+            "landry": 0,
+            "vault_progress": 0,
+            "kitchen_made": 0,
+            "recipe": [],
+            "attend": {},
             "fox": {
-              "known": 0,
+              "known": false,
+              "progress": 0,
               "end": 0
             },
             "rage": {
               "apologetic": false,
               "assess": 10,
-              "work": false
-            },
-            "jobs": []
-          },
-          "avery_tower": {
-            "progress": 80,
-            "effects": []
+              "work": false,
+              "dinner_missed": 0,
+              "dinner_done": 0,
+              "dinner_wrong": false,
+              "timer": 0
+            }
           }
         }
       },
@@ -7020,6 +7053,11 @@
             "dom": 95,
             "trust": 40,
             "rage": 30
+          },
+          "0": {
+            "name": "Eden",
+            "pronoun": "m",
+            "gender": "m"
           }
         },
         "time": {
@@ -13366,9 +13404,16 @@
       },
       "setup": {
         "location": "forest_shop",
-        "npcs": [
-          "Gwylan"
-        ]
+        "npcs": {
+          "Gwylan": {
+            "init": 1
+          },
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
       },
       "allowCommit": true,
       "entryPassage": "Gwylan Talk Clothes Halloween 2",
@@ -17822,7 +17867,17 @@
         "entryPassage": "Garden"
       },
       "setup": {
-        "location": "orphanage"
+        "location": "orphanage",
+        "npcs": {
+          "Robin": {
+            "init": 1
+          },
+          "0": {
+            "name": "Robin",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
       },
       "allowCommit": false,
       "entryPassage": "Garden",
@@ -18970,15 +19025,34 @@
       },
       "setup": {
         "location": "park",
-        "npcs": [
-          "Doren",
-          "Gwylan",
-          "Mason",
-          "River",
-          "Robin",
-          "Sam",
-          "Winter"
-        ]
+        "npcs": {
+          "Sam": {
+            "init": 1
+          },
+          "0": {
+            "name": "Sam",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Doren": {
+            "init": 1
+          },
+          "Gwylan": {
+            "init": 1
+          },
+          "Mason": {
+            "init": 1
+          },
+          "River": {
+            "init": 1
+          },
+          "Robin": {
+            "init": 1
+          },
+          "Winter": {
+            "init": 1
+          }
+        }
       },
       "allowCommit": true,
       "storyStart": "Sam Park Talk 2",
@@ -25414,7 +25488,14 @@
         "entryPassage": "Widgets Forest"
       },
       "setup": {
-        "location": "forest"
+        "location": "forest",
+        "npcs": {
+          "0": {
+            "beast": "boar",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
       },
       "allowCommit": false,
       "entryPassage": "Widgets Forest",
@@ -33668,7 +33749,13 @@
         "entryPassage": "Widgets Street"
       },
       "setup": {
-        "location": "town"
+        "location": "town",
+        "npcs": {
+          "0": {
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
       },
       "allowCommit": false,
       "entryPassage": "Widgets Street",
@@ -34191,7 +34278,17 @@
         "passage": "Thug Trap Car Fumbled"
       },
       "setup": {
-        "location": "town"
+        "location": "town",
+        "npcs": {
+          "0": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "1": {
+            "pronoun": "f",
+            "gender": "f"
+          }
+        }
       },
       "allowCommit": true,
       "storyStart": "Thug Trap Car Fumbled",
@@ -34307,6 +34404,12 @@
             "anger": 2,
             "angerCountdown": 0,
             "traps": []
+          }
+        },
+        "npcs": {
+          "0": {
+            "pronoun": "m",
+            "gender": "m"
           }
         }
       },
@@ -46103,18 +46206,48 @@
           },
           "avery_mansion": {
             "version": 5,
+            "pool": 0,
+            "kitchen": 0,
+            "lounge": 0,
+            "display": 0,
+            "bedroom": 0,
+            "bathroom": 0,
+            "dining": 0,
+            "garden": 0,
+            "study": 0,
+            "garage": 0,
+            "jobs": [],
             "schedule": "home",
             "state": "normal",
+            "days": 0,
+            "days_absent": 0,
+            "walk_cycle": 0,
+            "display_antiques": 0,
+            "food": "hamburger",
+            "food_last": "none",
+            "date_ready": false,
+            "date_seen": false,
+            "party_state": "waiting",
+            "guest": "Bailey",
+            "landry": 0,
+            "vault_progress": 0,
+            "kitchen_made": 0,
+            "recipe": [],
+            "attend": {},
             "fox": {
-              "known": 0,
+              "known": false,
+              "progress": 0,
               "end": 0
             },
             "rage": {
               "apologetic": false,
               "assess": 10,
-              "work": false
-            },
-            "jobs": []
+              "work": false,
+              "dinner_missed": 0,
+              "dinner_done": 0,
+              "dinner_wrong": false,
+              "timer": 0
+            }
           },
           "avery_mansion.attend": {
             "english_play": true
@@ -72372,6 +72505,11 @@
           "Niki": {
             "init": 1,
             "state": "active"
+          },
+          "0": {
+            "name": "Niki",
+            "pronoun": "m",
+            "gender": "m"
           }
         },
         "variables": {
@@ -83241,6 +83379,16 @@
               "unlocked": true
             }
           }
+        },
+        "npcs": {
+          "Harper": {
+            "init": 1
+          },
+          "0": {
+            "name": "Harper",
+            "pronoun": "m",
+            "gender": "m"
+          }
         }
       },
       "allowCommit": false,
@@ -83342,6 +83490,16 @@
             "asylum": {
               "unlocked": true
             }
+          }
+        },
+        "npcs": {
+          "Harper": {
+            "init": 1
+          },
+          "0": {
+            "name": "Harper",
+            "pronoun": "m",
+            "gender": "m"
           }
         }
       },
@@ -84544,6 +84702,19 @@
             "tide": 0,
             "tide_distance": 5,
             "raft": 100
+          }
+        },
+        "npcs": {
+          "0": {
+            "beast": "cat",
+            "count": 2,
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "1": {
+            "beast": "cat",
+            "pronoun": "m",
+            "gender": "m"
           }
         }
       },

@@ -410,6 +410,20 @@
         }
       }
     },
+    "dol-0.5.13.8:passage:asylum-masturbation": {
+      "setup": {
+        "npcs": {
+          "Harper": {
+            "init": 1
+          },
+          "0": {
+            "name": "Harper",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:passage:asylum-pill-sit": {
       "setup": {
         "npcs": {
@@ -420,6 +434,20 @@
           "1": {
             "pronoun": "f",
             "gender": "f"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:asylum-shower": {
+      "setup": {
+        "npcs": {
+          "Harper": {
+            "init": 1
+          },
+          "0": {
+            "name": "Harper",
+            "pronoun": "m",
+            "gender": "m"
           }
         }
       }
@@ -1627,6 +1655,24 @@
         }
       }
     },
+    "dol-0.5.13.8:passage:eden-caged": {
+      "setup": {
+        "npcs": {
+          "Eden": {
+            "init": 1,
+            "love": 90,
+            "dom": 95,
+            "trust": 40,
+            "rage": 30
+          },
+          "0": {
+            "name": "Eden",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:passage:eden-caged-intro": {
       "setup": {
         "npcs": {
@@ -1727,18 +1773,48 @@
           },
           "avery_mansion": {
             "version": 5,
+            "pool": 0,
+            "kitchen": 0,
+            "lounge": 0,
+            "display": 0,
+            "bedroom": 0,
+            "bathroom": 0,
+            "dining": 0,
+            "garden": 0,
+            "study": 0,
+            "garage": 0,
+            "jobs": [],
             "schedule": "home",
             "state": "normal",
+            "days": 0,
+            "days_absent": 0,
+            "walk_cycle": 0,
+            "display_antiques": 0,
+            "food": "hamburger",
+            "food_last": "none",
+            "date_ready": false,
+            "date_seen": false,
+            "party_state": "waiting",
+            "guest": "Bailey",
+            "landry": 0,
+            "vault_progress": 0,
+            "kitchen_made": 0,
+            "recipe": [],
+            "attend": {},
             "fox": {
-              "known": 0,
+              "known": false,
+              "progress": 0,
               "end": 0
             },
             "rage": {
               "apologetic": false,
               "assess": 10,
-              "work": false
-            },
-            "jobs": []
+              "work": false,
+              "dinner_missed": 0,
+              "dinner_done": 0,
+              "dinner_wrong": false,
+              "timer": 0
+            }
           },
           "avery_mansion.attend": {
             "english_play": true
@@ -2237,6 +2313,17 @@
             "gender": "f"
           },
           "2": {
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:forest-boar-brace": {
+      "setup": {
+        "npcs": {
+          "0": {
+            "beast": "boar",
             "pronoun": "m",
             "gender": "m"
           }
@@ -3006,6 +3093,20 @@
         }
       }
     },
+    "dol-0.5.13.8:passage:gwylan-talk-clothes-halloween": {
+      "setup": {
+        "npcs": {
+          "Gwylan": {
+            "init": 1
+          },
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:passage:gwylan-talk-clothes-valentines": {
       "setup": {
         "variables": {
@@ -3344,6 +3445,23 @@
         }
       }
     },
+    "dol-0.5.13.8:passage:island-cats-run": {
+      "setup": {
+        "npcs": {
+          "0": {
+            "beast": "cat",
+            "count": 2,
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "1": {
+            "beast": "cat",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:passage:island-defeat": {
       "setup": {
         "npcs": {
@@ -3669,24 +3787,57 @@
           }
         },
         "variables": {
+          "averySeen": [],
+          "avery_tower": {
+            "progress": 80,
+            "stage": 2,
+            "intro": 1,
+            "effects": []
+          },
           "avery_mansion": {
             "version": 5,
+            "pool": 0,
+            "kitchen": 0,
+            "lounge": 0,
+            "display": 0,
+            "bedroom": 0,
+            "bathroom": 0,
+            "dining": 0,
+            "garden": 0,
+            "study": 0,
+            "garage": 0,
+            "jobs": [],
             "schedule": "home",
             "state": "normal",
+            "days": 0,
+            "days_absent": 0,
+            "walk_cycle": 0,
+            "display_antiques": 0,
+            "food": "hamburger",
+            "food_last": "none",
+            "date_ready": false,
+            "date_seen": false,
+            "party_state": "waiting",
+            "guest": "Bailey",
+            "landry": 0,
+            "vault_progress": 0,
+            "kitchen_made": 0,
+            "recipe": [],
+            "attend": {},
             "fox": {
-              "known": 0,
+              "known": false,
+              "progress": 0,
               "end": 0
             },
             "rage": {
               "apologetic": false,
               "assess": 10,
-              "work": false
-            },
-            "jobs": []
-          },
-          "avery_tower": {
-            "progress": 80,
-            "effects": []
+              "work": false,
+              "dinner_missed": 0,
+              "dinner_done": 0,
+              "dinner_wrong": false,
+              "timer": 0
+            }
           }
         }
       }
@@ -4022,6 +4173,21 @@
             "passout_danube_dog": {
               "beast": "dog"
             }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:photo-ask": {
+      "setup": {
+        "npcs": {
+          "Niki": {
+            "init": 1,
+            "state": "active"
+          },
+          "0": {
+            "name": "Niki",
+            "pronoun": "m",
+            "gender": "m"
           }
         }
       }
@@ -4750,6 +4916,20 @@
         }
       }
     },
+    "dol-0.5.13.8:passage:robin-bird-visit": {
+      "setup": {
+        "npcs": {
+          "Robin": {
+            "init": 1
+          },
+          "0": {
+            "name": "Robin",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:passage:robin-cd-socialise": {
       "setup": {
         "npcs": {
@@ -4936,6 +5116,38 @@
             "name": "Robin",
             "pronoun": "m",
             "gender": "m"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:sam-park-talk-2": {
+      "setup": {
+        "npcs": {
+          "Sam": {
+            "init": 1
+          },
+          "0": {
+            "name": "Sam",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "Doren": {
+            "init": 1
+          },
+          "Gwylan": {
+            "init": 1
+          },
+          "Mason": {
+            "init": 1
+          },
+          "River": {
+            "init": 1
+          },
+          "Robin": {
+            "init": 1
+          },
+          "Winter": {
+            "init": 1
           }
         }
       }
@@ -5350,6 +5562,16 @@
       }
     },
     "dol-0.5.13.8:passage:street-van-help": {
+      "setup": {
+        "npcs": {
+          "0": {
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:streetex1": {
       "setup": {
         "npcs": {
           "0": {
@@ -5869,6 +6091,20 @@
         }
       }
     },
+    "dol-0.5.13.8:passage:thug-trap-car-fumbled": {
+      "setup": {
+        "npcs": {
+          "0": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "1": {
+            "pronoun": "f",
+            "gender": "f"
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:passage:thug-trap-car-resolve": {
       "setup": {
         "npcs": {
@@ -5907,6 +6143,12 @@
             "anger": 2,
             "angerCountdown": 0,
             "traps": []
+          }
+        },
+        "npcs": {
+          "0": {
+            "pronoun": "m",
+            "gender": "m"
           }
         }
       }
