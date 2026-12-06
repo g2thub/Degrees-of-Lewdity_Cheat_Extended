@@ -416,6 +416,33 @@
         });
     }
 
+    function restoreSettingsSnapshot(settingsObj, saved) {
+        if (!settingsObj || typeof settingsObj !== "object" || !saved) return;
+        for (const key of Object.keys(saved)) {
+            const entry = saved[key];
+            if (entry.hadOwn) settingsObj[key] = entry.value;
+            else delete settingsObj[key];
+        }
+    }
+
+    function installOneShotDpTestGenderRestore(win, adapter, origSettings, saved) {
+        const jq = win?.jQuery || win?.$;
+        if (!win?.document || typeof jq !== "function") return;
+        const ns = ".CEFullMapDpTestRestore";
+        const $doc = jq(win.document);
+        $doc.off(ns);
+        $doc.one(":passagedisplay" + ns, () => {
+            const liveV = typeof adapter?.getV === "function" ? adapter.getV() : null;
+            const liveSettings = liveV?.settings || win?.SugarCube?.State?.variables?.settings || win?.State?.variables?.settings || win?.V?.settings;
+            if (liveSettings && typeof liveSettings === "object") {
+                restoreSettingsSnapshot(liveSettings, saved);
+            }
+            if (origSettings && origSettings !== liveSettings && typeof origSettings === "object") {
+                restoreSettingsSnapshot(origSettings, saved);
+            }
+        });
+    }
+
     function prepareDestination(V, dest, adapter, catalog, hostSetup) {
         if (!V || typeof V !== "object" || !dest) return;
         const win = typeof adapter?.getWindow === "function"
@@ -548,6 +575,20 @@
         }
         if (dest === "Avery Skyscraper" || dest === "avery_skyscraper") {
             if (!V.avery_tower || typeof V.avery_tower !== "object") V.avery_tower = { progress: 80 };
+        }
+        if (dest === "DP Test") {
+            if (!V.settings || typeof V.settings !== "object") V.settings = {};
+            const saved = {};
+            for (const key of ["maleChanceSplit", "maleChance", "maleNPCVaginaChance"]) {
+                saved[key] = {
+                    hadOwn: Object.prototype.hasOwnProperty.call(V.settings, key),
+                    value: V.settings[key],
+                };
+            }
+            V.settings.maleChanceSplit = false;
+            V.settings.maleChance = 100;
+            V.settings.maleNPCVaginaChance = 0;
+            installOneShotDpTestGenderRestore(win, adapter, V.settings, saved);
         }
         if (ZERO_LINK_DEBUG_DESTS.has(dest)) {
             installOneShotDebugLinkHook(win, dest);

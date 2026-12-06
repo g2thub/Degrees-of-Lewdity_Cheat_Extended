@@ -7793,6 +7793,46 @@
               "distanceEast": 1
             }
           }
+        },
+        "variables": {
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
+            "tarp": 0,
+            "telescope": 0,
+            "shelter": 1,
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
+          },
+          "bird.hunts.loot": {},
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.weight": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.goal": "lurkers",
+          "bird.hunts.direction": "north"
         }
       },
       "allowCommit": true,
@@ -7846,6 +7886,48 @@
               "duo": true
             }
           }
+        },
+        "variables": {
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
+            "tarp": 0,
+            "telescope": 0,
+            "shelter": 1,
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
+          },
+          "bird.hunts.loot": {},
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.weight": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.goal": "lurkers",
+          "bird.hunts.direction": "north",
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -7928,7 +8010,47 @@
             "monster": false,
             "gender": "m",
             "gender_plural": "m"
-          }
+          },
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
+            "tarp": 0,
+            "telescope": 0,
+            "shelter": 1,
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
+          },
+          "bird.hunts.loot": {},
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.weight": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.goal": "lurkers",
+          "bird.hunts.direction": "north",
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -8003,6 +8125,48 @@
               "duo": true
             }
           }
+        },
+        "variables": {
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
+            "tarp": 0,
+            "telescope": 0,
+            "shelter": 1,
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
+          },
+          "bird.hunts.loot": {},
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.weight": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.goal": "lurkers",
+          "bird.hunts.direction": "north",
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -8066,7 +8230,47 @@
           "birdSilverHunt": {
             "suspicion": 0,
             "failed": 0
-          }
+          },
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
+            "tarp": 0,
+            "telescope": 0,
+            "shelter": 1,
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
+          },
+          "bird.hunts.loot": {},
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.weight": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.goal": "lurkers",
+          "bird.hunts.direction": "north",
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -8132,6 +8336,45 @@
               "distanceEast": 0
             }
           }
+        },
+        "variables": {
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
+            "tarp": 0,
+            "telescope": 0,
+            "shelter": 1,
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
+          },
+          "bird.hunts.loot": {},
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.goal": "lurkers",
+          "bird.hunts.direction": "north"
         }
       },
       "allowCommit": true,
@@ -8225,6 +8468,48 @@
               "wardrobe": 1
             }
           }
+        },
+        "variables": {
+          "bird.materials": {
+            "wood": 2,
+            "fabric": 1,
+            "sticks": 4,
+            "leaves": 4,
+            "junk": 0,
+            "lurkers": 1,
+            "leather": 1,
+            "feathers": 4,
+            "valuables": {}
+          },
+          "bird.upgrades": {
+            "mirror": 1,
+            "tools": 1,
+            "tarp": 1,
+            "telescope": 1,
+            "shelter": 2,
+            "nest": 2,
+            "firepit": 1,
+            "pot": 1,
+            "rack": 1,
+            "snare": 1,
+            "decor": 2,
+            "wardrobe": 1
+          },
+          "bird.hunts.loot": {},
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.weight": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.goal": "lurkers",
+          "bird.hunts.direction": "north",
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -8296,6 +8581,48 @@
               "tools": 1
             }
           }
+        },
+        "variables": {
+          "bird.materials": {
+            "wood": 3,
+            "fabric": 2,
+            "sticks": 6,
+            "leaves": 6,
+            "junk": 0,
+            "lurkers": 1,
+            "leather": 2,
+            "feathers": 4,
+            "valuables": {}
+          },
+          "bird.upgrades": {
+            "mirror": 0,
+            "tools": 1,
+            "tarp": 0,
+            "telescope": 0,
+            "shelter": 1,
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 2,
+            "wardrobe": 0
+          },
+          "bird.hunts.loot": {},
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.weight": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.goal": "lurkers",
+          "bird.hunts.direction": "north",
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": false,
@@ -8362,12 +8689,49 @@
           }
         },
         "variables": {
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.hunts.duo": false,
           "bird.state": "home",
-          "bird.activity": "sing"
+          "bird.activity": "sing",
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
+            "tarp": 0,
+            "telescope": 0,
+            "shelter": 0,
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
+          },
+          "bird.hunts.loot": {},
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.weight": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.goal": "lurkers",
+          "bird.hunts.direction": "north",
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": false,
@@ -8454,12 +8818,49 @@
             "gender": "m",
             "gender_plural": "m"
           },
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.hunts.duo": false,
           "bird.state": "home",
-          "bird.activity": "sing"
+          "bird.activity": "sing",
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
+            "tarp": 0,
+            "telescope": 0,
+            "shelter": 0,
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
+          },
+          "bird.hunts.loot": {},
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.weight": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.goal": "lurkers",
+          "bird.hunts.direction": "north",
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -8545,12 +8946,49 @@
             "gender": "m",
             "gender_plural": "m"
           },
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.hunts.duo": false,
           "bird.state": "home",
-          "bird.activity": "sing"
+          "bird.activity": "sing",
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
+            "tarp": 0,
+            "telescope": 0,
+            "shelter": 0,
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
+          },
+          "bird.hunts.loot": {},
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.weight": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.goal": "lurkers",
+          "bird.hunts.direction": "north",
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": false,
@@ -8665,7 +9103,45 @@
         "variables": {
           "bird.hunts.duo": false,
           "bird.hunts.goal": "food",
-          "bird.hunts.direction": "north"
+          "bird.hunts.direction": "north",
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
+            "tarp": 0,
+            "telescope": 0,
+            "shelter": 1,
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
+          },
+          "bird.hunts.loot": {},
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.weight": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -8708,7 +9184,45 @@
         "variables": {
           "bird.hunts.duo": false,
           "bird.hunts.goal": "food",
-          "bird.hunts.direction": "north"
+          "bird.hunts.direction": "north",
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
+            "tarp": 0,
+            "telescope": 0,
+            "shelter": 1,
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
+          },
+          "bird.hunts.loot": {},
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.weight": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -8749,7 +9263,45 @@
         "variables": {
           "bird.hunts.duo": false,
           "bird.hunts.goal": "food",
-          "bird.hunts.direction": "north"
+          "bird.hunts.direction": "north",
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
+            "tarp": 0,
+            "telescope": 0,
+            "shelter": 1,
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
+          },
+          "bird.hunts.loot": {},
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.weight": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -8813,15 +9365,43 @@
           "bird.hunts.duo": false,
           "bird.hunts.goal": "food",
           "bird.hunts.direction": "north",
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
             "tarp": 0,
+            "telescope": 0,
             "shelter": 0,
-            "pot": 0
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
           },
-          "bird.hunts.loot": {}
+          "bird.hunts.loot": {
+            "lurkers": 0
+          },
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.timer": 0
         }
       },
       "allowCommit": true,
@@ -8862,18 +9442,46 @@
           "bird.hunts.goal": "food",
           "bird.hunts.direction": "north",
           "bird.hunts.weight": 1,
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.state": "home",
           "bird.activity": "sing",
           "bird.injured": 0,
           "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
             "tarp": 0,
+            "telescope": 0,
             "shelter": 0,
-            "pot": 0
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
           },
-          "bird.hunts.loot": {}
+          "bird.hunts.loot": {},
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -8913,20 +9521,46 @@
           "bird.hunts.goal": "food",
           "bird.hunts.direction": "north",
           "bird.hunts.weight": 1,
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.state": "home",
           "bird.activity": "sing",
           "bird.injured": 0,
           "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
             "tarp": 0,
+            "telescope": 0,
             "shelter": 0,
-            "pot": 0
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
           },
           "bird.hunts.loot": {},
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.timer": 0
         },
         "time": {
           "month": 10,
@@ -8995,15 +9629,43 @@
           "bird.hunts.duo": false,
           "bird.hunts.goal": "food",
           "bird.hunts.direction": "north",
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
             "tarp": 0,
+            "telescope": 0,
             "shelter": 0,
-            "pot": 0
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
           },
-          "bird.hunts.loot": {}
+          "bird.hunts.loot": {
+            "lurkers": 0
+          },
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.timer": 0
         }
       },
       "allowCommit": true,
@@ -9044,18 +9706,46 @@
           "bird.hunts.goal": "food",
           "bird.hunts.direction": "north",
           "bird.hunts.weight": 1,
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.state": "home",
           "bird.activity": "sing",
           "bird.injured": 0,
           "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
             "tarp": 0,
+            "telescope": 0,
             "shelter": 0,
-            "pot": 0
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
           },
-          "bird.hunts.loot": {}
+          "bird.hunts.loot": {},
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -9095,18 +9785,46 @@
           "bird.hunts.goal": "food",
           "bird.hunts.direction": "north",
           "bird.hunts.weight": 1,
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.state": "home",
           "bird.activity": "sing",
           "bird.injured": 0,
           "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
             "tarp": 0,
+            "telescope": 0,
             "shelter": 0,
-            "pot": 0
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
           },
-          "bird.hunts.loot": {}
+          "bird.hunts.loot": {},
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -9146,18 +9864,46 @@
           "bird.hunts.goal": "food",
           "bird.hunts.direction": "north",
           "bird.hunts.weight": 1,
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.state": "home",
           "bird.activity": "sing",
           "bird.injured": 0,
           "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
             "tarp": 0,
+            "telescope": 0,
             "shelter": 0,
-            "pot": 0
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
           },
-          "bird.hunts.loot": {}
+          "bird.hunts.loot": {},
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -9225,18 +9971,46 @@
           "bird.hunts.goal": "food",
           "bird.hunts.direction": "north",
           "bird.hunts.weight": 1,
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.state": "home",
           "bird.activity": "sing",
           "bird.injured": 0,
           "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
             "tarp": 0,
+            "telescope": 0,
             "shelter": 0,
-            "pot": 0
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
           },
-          "bird.hunts.loot": {}
+          "bird.hunts.loot": {
+            "lurkers": 0
+          },
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.timer": 0
         }
       },
       "allowCommit": true,
@@ -9279,18 +10053,46 @@
           "bird.hunts.goal": "food",
           "bird.hunts.direction": "north",
           "bird.hunts.weight": 1,
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.state": "home",
           "bird.activity": "sing",
           "bird.injured": 0,
           "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
             "tarp": 0,
+            "telescope": 0,
             "shelter": 0,
-            "pot": 0
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
           },
-          "bird.hunts.loot": {}
+          "bird.hunts.loot": {},
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -9330,18 +10132,46 @@
           "bird.hunts.goal": "food",
           "bird.hunts.direction": "north",
           "bird.hunts.weight": 1,
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.state": "home",
           "bird.activity": "sing",
           "bird.injured": 0,
           "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
             "tarp": 0,
+            "telescope": 0,
             "shelter": 0,
-            "pot": 0
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
           },
-          "bird.hunts.loot": {}
+          "bird.hunts.loot": {},
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -9381,16 +10211,22 @@
           "bird.hunts.goal": "food",
           "bird.hunts.direction": "north",
           "bird.hunts.weight": 1,
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.state": "home",
           "bird.activity": "sing",
           "bird.injured": 0,
           "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
             "tarp": 0,
+            "telescope": 0,
             "shelter": 0,
-            "pot": 0
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
           },
           "bird.hunts.loot": {},
           "bird.hunts.distanceNorth": 4,
@@ -9649,7 +10485,27 @@
           },
           "recentBirthId": 0,
           "settings.humanPregnancyMonths": 9,
-          "settings.wolfPregnancyWeeks": 12
+          "settings.wolfPregnancyWeeks": 12,
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.timer": 0
         }
       },
       "allowCommit": true,
@@ -9689,18 +10545,46 @@
           "bird.hunts.goal": "food",
           "bird.hunts.direction": "north",
           "bird.hunts.weight": 1,
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.state": "home",
           "bird.activity": "sing",
           "bird.injured": 0,
           "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
             "tarp": 0,
+            "telescope": 0,
             "shelter": 0,
-            "pot": 0
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
           },
-          "bird.hunts.loot": {}
+          "bird.hunts.loot": {},
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -9740,19 +10624,47 @@
           "bird.hunts.goal": "food",
           "bird.hunts.direction": "north",
           "bird.hunts.weight": 1,
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.state": "home",
           "bird.activity": "sing",
           "bird.injured": 0,
           "daily.birdPlaneChase": 0,
           "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
             "tarp": 0,
+            "telescope": 0,
             "shelter": 0,
-            "pot": 0
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
           },
-          "bird.hunts.loot": {}
+          "bird.hunts.loot": {},
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -9817,15 +10729,43 @@
           "bird.hunts.duo": false,
           "bird.hunts.goal": "food",
           "bird.hunts.direction": "north",
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
             "tarp": 0,
+            "telescope": 0,
             "shelter": 0,
-            "pot": 0
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
           },
-          "bird.hunts.loot": {}
+          "bird.hunts.loot": {
+            "lurkers": 0
+          },
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.timer": 0
         }
       },
       "allowCommit": true,
@@ -9866,18 +10806,46 @@
           "bird.hunts.goal": "food",
           "bird.hunts.direction": "north",
           "bird.hunts.weight": 1,
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.state": "home",
           "bird.activity": "sing",
           "bird.injured": 0,
           "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
             "tarp": 0,
+            "telescope": 0,
             "shelter": 0,
-            "pot": 0
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
           },
-          "bird.hunts.loot": {}
+          "bird.hunts.loot": {},
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -9917,18 +10885,46 @@
           "bird.hunts.goal": "food",
           "bird.hunts.direction": "north",
           "bird.hunts.weight": 1,
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.state": "home",
           "bird.activity": "sing",
           "bird.injured": 0,
           "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
             "tarp": 0,
+            "telescope": 0,
             "shelter": 0,
-            "pot": 0
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
           },
-          "bird.hunts.loot": {}
+          "bird.hunts.loot": {},
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -9968,19 +10964,48 @@
           "bird.hunts.goal": "food",
           "bird.hunts.direction": "north",
           "bird.hunts.weight": 1,
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.state": "home",
           "bird.activity": "sing",
           "bird.injured": 0,
-          "bird.hunts.loot.tarp": 0,
           "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
             "tarp": 0,
+            "telescope": 0,
             "shelter": 0,
-            "pot": 0
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
           },
-          "bird.hunts.loot": {}
+          "bird.hunts.loot": {
+            "tarp": 0
+          },
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -10020,9 +11045,6 @@
           "bird.hunts.goal": "food",
           "bird.hunts.direction": "north",
           "bird.hunts.weight": 1,
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.state": "home",
           "bird.activity": "sing",
           "bird.injured": 0,
@@ -10030,11 +11052,41 @@
           "dateCount.GreatHawkHunts": 20,
           "bird.hunts.timer": 45,
           "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
             "tarp": 0,
+            "telescope": 0,
             "shelter": 0,
-            "pot": 0
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
           },
-          "bird.hunts.loot": {}
+          "bird.hunts.loot": {},
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -10074,18 +11126,46 @@
           "bird.hunts.goal": "food",
           "bird.hunts.direction": "north",
           "bird.hunts.weight": 1,
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.state": "home",
           "bird.activity": "sing",
           "bird.injured": 0,
           "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
             "tarp": 0,
+            "telescope": 0,
             "shelter": 0,
-            "pot": 0
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
           },
-          "bird.hunts.loot": {}
+          "bird.hunts.loot": {},
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -10133,6 +11213,48 @@
               "telescope": 1
             }
           }
+        },
+        "variables": {
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
+            "tarp": 0,
+            "telescope": 1,
+            "shelter": 1,
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
+          },
+          "bird.hunts.loot": {},
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.weight": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.goal": "lurkers",
+          "bird.hunts.direction": "north",
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -10163,12 +11285,49 @@
       "setup": {
         "location": "bird_tower",
         "variables": {
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.hunts.duo": false,
           "bird.state": "home",
-          "bird.activity": "sing"
+          "bird.activity": "sing",
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
+            "tarp": 0,
+            "telescope": 0,
+            "shelter": 0,
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
+          },
+          "bird.hunts.loot": {},
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.weight": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.goal": "lurkers",
+          "bird.hunts.direction": "north",
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": false,
@@ -17637,6 +18796,12 @@
             "ubDouble"
           ],
           "molestationstart": 1
+        },
+        "variables": {
+          "undergroundbrothel.robinTopics": {},
+          "undergroundbrothel.water": 0,
+          "undergroundbrothel.time": 0,
+          "undergroundbrothel.timepass": true
         }
       },
       "requirements": [],
@@ -65752,7 +66917,13 @@
       "setup": {
         "location": "riding_school",
         "variables": {
-          "pubfame.remy.attempts": 0
+          "pubfame.remy.attempts": 0,
+          "pubfame.task": "remy",
+          "pubfame.remy.password": [
+            "field",
+            "at",
+            "sunset"
+          ]
         },
         "npcs": {
           "0": {
@@ -77639,12 +78810,49 @@
             "gender": "m",
             "gender_plural": "m"
           },
-          "bird.upgrades.tarp": 0,
-          "bird.upgrades.shelter": 0,
-          "bird.upgrades.pot": 0,
           "bird.hunts.duo": false,
           "bird.state": "home",
-          "bird.activity": "sing"
+          "bird.activity": "sing",
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
+            "tarp": 0,
+            "telescope": 0,
+            "shelter": 0,
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
+          },
+          "bird.hunts.loot": {},
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.weight": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.goal": "lurkers",
+          "bird.hunts.direction": "north",
+          "bird.hunts.distanceNorth": 0,
+          "bird.hunts.distanceEast": 0
         }
       },
       "allowCommit": true,
@@ -77973,7 +79181,8 @@
           "settings.wolfPregnancyWeeks": 12,
           "childActivityEvent": {
             "childid": 0,
-            "event": "stroke"
+            "event": "stroke",
+            "otherChildrenIds": []
           }
         }
       },
@@ -85122,6 +86331,9 @@
             "tide_distance": 5,
             "raft": 100
           }
+        },
+        "variables": {
+          "island.explore_locations": []
         }
       },
       "allowCommit": false,
@@ -85214,6 +86426,9 @@
             "tide_distance": 5,
             "raft": 100
           }
+        },
+        "variables": {
+          "island.explore_locations": []
         }
       },
       "allowCommit": false,
@@ -85257,6 +86472,9 @@
             "tide_distance": 5,
             "raft": 100
           }
+        },
+        "variables": {
+          "island.explore_locations": []
         }
       },
       "allowCommit": false,
@@ -97827,6 +99045,12 @@
           "undergroundbrothel": {
             "active": true
           }
+        },
+        "variables": {
+          "undergroundbrothel.robinTopics": {},
+          "undergroundbrothel.water": 0,
+          "undergroundbrothel.time": 0,
+          "undergroundbrothel.timepass": true
         }
       },
       "allowCommit": false,
@@ -97867,6 +99091,12 @@
           "undergroundbrothel": {
             "active": true
           }
+        },
+        "variables": {
+          "undergroundbrothel.robinTopics": {},
+          "undergroundbrothel.water": 0,
+          "undergroundbrothel.time": 0,
+          "undergroundbrothel.timepass": true
         }
       },
       "allowCommit": false,
@@ -97921,7 +99151,11 @@
             "timepass": true,
             "robin": true,
             "robinTopics": {}
-          }
+          },
+          "undergroundbrothel.robinTopics": {},
+          "undergroundbrothel.water": 0,
+          "undergroundbrothel.time": 0,
+          "undergroundbrothel.timepass": true
         }
       },
       "allowCommit": false,
@@ -97967,6 +99201,12 @@
           "undergroundbrothel": {
             "active": true
           }
+        },
+        "variables": {
+          "undergroundbrothel.robinTopics": {},
+          "undergroundbrothel.water": 0,
+          "undergroundbrothel.time": 0,
+          "undergroundbrothel.timepass": true
         }
       },
       "allowCommit": false,
@@ -98006,6 +99246,12 @@
           "undergroundbrothel": {
             "active": true
           }
+        },
+        "variables": {
+          "undergroundbrothel.robinTopics": {},
+          "undergroundbrothel.water": 0,
+          "undergroundbrothel.time": 0,
+          "undergroundbrothel.timepass": true
         }
       },
       "allowCommit": false,
@@ -98064,6 +99310,12 @@
           "undergroundbrothel": {
             "active": true
           }
+        },
+        "variables": {
+          "undergroundbrothel.robinTopics": {},
+          "undergroundbrothel.water": 0,
+          "undergroundbrothel.time": 0,
+          "undergroundbrothel.timepass": true
         }
       },
       "allowCommit": false,
@@ -98103,6 +99355,12 @@
           "undergroundbrothel": {
             "active": true
           }
+        },
+        "variables": {
+          "undergroundbrothel.robinTopics": {},
+          "undergroundbrothel.water": 0,
+          "undergroundbrothel.time": 0,
+          "undergroundbrothel.timepass": true
         }
       },
       "allowCommit": false,
@@ -98151,7 +99409,11 @@
           }
         },
         "variables": {
-          "robinSeen": []
+          "robinSeen": [],
+          "undergroundbrothel.robinTopics": {},
+          "undergroundbrothel.water": 0,
+          "undergroundbrothel.time": 0,
+          "undergroundbrothel.timepass": true
         }
       },
       "allowCommit": false,
@@ -98201,6 +99463,12 @@
           "undergroundbrothel": {
             "active": true
           }
+        },
+        "variables": {
+          "undergroundbrothel.robinTopics": {},
+          "undergroundbrothel.water": 0,
+          "undergroundbrothel.time": 0,
+          "undergroundbrothel.timepass": true
         }
       },
       "allowCommit": false,
@@ -98239,7 +99507,11 @@
           }
         },
         "variables": {
-          "molestationstart": 1
+          "molestationstart": 1,
+          "undergroundbrothel.robinTopics": {},
+          "undergroundbrothel.water": 0,
+          "undergroundbrothel.time": 0,
+          "undergroundbrothel.timepass": true
         },
         "npcs": {
           "0": {
@@ -98307,6 +99579,12 @@
           "undergroundbrothel": {
             "active": true
           }
+        },
+        "variables": {
+          "undergroundbrothel.robinTopics": {},
+          "undergroundbrothel.water": 0,
+          "undergroundbrothel.time": 0,
+          "undergroundbrothel.timepass": true
         }
       },
       "allowCommit": false,
@@ -98344,6 +99622,12 @@
           "undergroundbrothel": {
             "active": true
           }
+        },
+        "variables": {
+          "undergroundbrothel.robinTopics": {},
+          "undergroundbrothel.water": 0,
+          "undergroundbrothel.time": 0,
+          "undergroundbrothel.timepass": true
         }
       },
       "allowCommit": false,
@@ -98384,6 +99668,12 @@
           "undergroundbrothel": {
             "active": true
           }
+        },
+        "variables": {
+          "undergroundbrothel.robinTopics": {},
+          "undergroundbrothel.water": 0,
+          "undergroundbrothel.time": 0,
+          "undergroundbrothel.timepass": true
         }
       },
       "allowCommit": false,
@@ -98429,6 +99719,12 @@
           "undergroundbrothel": {
             "active": true
           }
+        },
+        "variables": {
+          "undergroundbrothel.robinTopics": {},
+          "undergroundbrothel.water": 0,
+          "undergroundbrothel.time": 0,
+          "undergroundbrothel.timepass": true
         }
       },
       "allowCommit": false,
@@ -98474,6 +99770,12 @@
           "undergroundbrothel": {
             "active": true
           }
+        },
+        "variables": {
+          "undergroundbrothel.robinTopics": {},
+          "undergroundbrothel.water": 0,
+          "undergroundbrothel.time": 0,
+          "undergroundbrothel.timepass": true
         }
       },
       "allowCommit": false,
@@ -98514,6 +99816,12 @@
           "undergroundbrothel": {
             "active": true
           }
+        },
+        "variables": {
+          "undergroundbrothel.robinTopics": {},
+          "undergroundbrothel.water": 0,
+          "undergroundbrothel.time": 0,
+          "undergroundbrothel.timepass": true
         }
       },
       "allowCommit": false,
@@ -98565,7 +99873,11 @@
           }
         },
         "variables": {
-          "robinSeen": []
+          "robinSeen": [],
+          "undergroundbrothel.robinTopics": {},
+          "undergroundbrothel.water": 0,
+          "undergroundbrothel.time": 0,
+          "undergroundbrothel.timepass": true
         }
       },
       "allowCommit": false,
@@ -98605,6 +99917,12 @@
           "undergroundbrothel": {
             "active": true
           }
+        },
+        "variables": {
+          "undergroundbrothel.robinTopics": {},
+          "undergroundbrothel.water": 0,
+          "undergroundbrothel.time": 0,
+          "undergroundbrothel.timepass": true
         }
       },
       "allowCommit": false,
