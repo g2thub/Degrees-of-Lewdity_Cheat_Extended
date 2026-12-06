@@ -287,6 +287,81 @@ test("Slice 3: sandbox isolation evaluator requires restoredPassage, history/bac
   });
   assert.equal(badAutosave.passed, false);
   assert.ok(badAutosave.reasons.some(r => r.includes("autosave")));
+
+  // Passes on SugarCube 2.36.1 frozen Save/Save.autosave when Config.saves gates block autosave
+  const frozenPassing = smoke.evaluateSandboxIsolation({
+    ...passingEvidence,
+    saveApiFrozen: true,
+    saveAutosaveFrozen: true,
+    saveOkDuring: true,
+    saveAutosaveOkDuring: true,
+    beforeConfigIsAllowed: true,
+    afterConfigIsAllowed: true,
+    configAutosaveDuring: false,
+    configIsAllowedAutosaveDuring: false,
+    autosaveSaveResultDuring: false,
+    saveWarningCountDuring: 1,
+  });
+  assert.equal(frozenPassing.passed, true, JSON.stringify(frozenPassing));
+
+  // Fails on frozen Save API when isAllowed, autosave.save(), or restoration regresses
+  const frozenMissingIsAllowed = smoke.evaluateSandboxIsolation({
+    ...passingEvidence,
+    saveApiFrozen: true,
+    saveAutosaveFrozen: true,
+    saveOkDuring: true,
+    saveAutosaveOkDuring: true,
+    configIsAllowedAutosaveDuring: undefined,
+  });
+  assert.equal(frozenMissingIsAllowed.passed, false);
+
+  const frozenIsAllowedTrue = smoke.evaluateSandboxIsolation({
+    ...passingEvidence,
+    saveApiFrozen: true,
+    saveAutosaveFrozen: true,
+    saveOkDuring: true,
+    saveAutosaveOkDuring: true,
+    configIsAllowedAutosaveDuring: true,
+  });
+  assert.equal(frozenIsAllowedTrue.passed, false);
+
+  const frozenSaveNotFalse = smoke.evaluateSandboxIsolation({
+    ...passingEvidence,
+    saveApiFrozen: true,
+    saveAutosaveFrozen: true,
+    saveOkDuring: true,
+    saveAutosaveOkDuring: true,
+    autosaveSaveResultDuring: undefined,
+  });
+  assert.equal(frozenSaveNotFalse.passed, false);
+
+  const frozenIsAllowedNotRestored = smoke.evaluateSandboxIsolation({
+    ...passingEvidence,
+    saveApiFrozen: true,
+    saveAutosaveFrozen: true,
+    saveOkDuring: true,
+    saveAutosaveOkDuring: true,
+    beforeConfigIsAllowed: true,
+    afterConfigIsAllowed: false,
+  });
+  assert.equal(frozenIsAllowedNotRestored.passed, false);
+
+  // Non-frozen Save API still fails when Save.ok() or Save.autosave.ok() returns true
+  const nonFrozenSaveOkTrue = smoke.evaluateSandboxIsolation({
+    ...passingEvidence,
+    saveApiFrozen: false,
+    saveOkDuring: true,
+  });
+  assert.equal(nonFrozenSaveOkTrue.passed, false);
+  assert.ok(nonFrozenSaveOkTrue.reasons.some(r => r.includes("Save.ok()")));
+
+  const nonFrozenAutosaveOkTrue = smoke.evaluateSandboxIsolation({
+    ...passingEvidence,
+    saveAutosaveFrozen: false,
+    saveAutosaveOkDuring: true,
+  });
+  assert.equal(nonFrozenAutosaveOkTrue.passed, false);
+  assert.ok(nonFrozenAutosaveOkTrue.reasons.some(r => r.includes("Save.autosave.ok()")));
 });
 
 test("Slice 4: additional E2E gates validate outside condition, repaired UI panels, singleton version badge, Clothing Shop wardrobe block, and #55 manifest compatibility", async () => {

@@ -230,10 +230,21 @@ export function evaluateSandboxIsolation(evidence = {}) {
   if (evidence.configIsAllowedAutosaveDuring !== undefined && evidence.configIsAllowedAutosaveDuring !== false) {
     reasons.push("Config.saves.isAllowed('autosave') returned true during sandbox");
   }
-  if (evidence.saveOkDuring !== undefined && evidence.saveOkDuring !== false) {
+  if (evidence.saveApiFrozen) {
+    if (evidence.configIsAllowedAutosaveDuring !== false) {
+      reasons.push("frozen Save API requires Config.saves.isAllowed('autosave') === false during sandbox");
+    }
+    if (evidence.autosaveSaveResultDuring !== false) {
+      reasons.push(`frozen Save API requires Save.autosave.save() === false during sandbox: ${evidence.autosaveSaveResultDuring}`);
+    }
+  } else if (evidence.saveOkDuring !== undefined && evidence.saveOkDuring !== false) {
     reasons.push("Save.ok() returned true during sandbox");
   }
-  if (evidence.saveAutosaveOkDuring !== undefined && evidence.saveAutosaveOkDuring !== false) {
+  if (evidence.saveAutosaveFrozen) {
+    if (evidence.configAutosaveDuring !== false || evidence.configIsAllowedAutosaveDuring !== false) {
+      reasons.push("frozen Save.autosave requires Config.saves.autosave === false and Config.saves.isAllowed('autosave') === false during sandbox");
+    }
+  } else if (evidence.saveAutosaveOkDuring !== undefined && evidence.saveAutosaveOkDuring !== false) {
     reasons.push("Save.autosave.ok() returned true during sandbox");
   }
   if (evidence.autosaveSaveResultDuring !== undefined && evidence.autosaveSaveResultDuring !== false) {
@@ -244,6 +255,7 @@ export function evaluateSandboxIsolation(evidence = {}) {
   }
   if (
     !sameValue(evidence.beforeConfigAutosave, evidence.afterConfigAutosave) ||
+    evidence.beforeConfigIsAllowed !== evidence.afterConfigIsAllowed ||
     evidence.beforeAutosaveOk !== evidence.afterAutosaveOk ||
     evidence.beforeSaveOk !== evidence.afterSaveOk
   ) {
@@ -904,6 +916,11 @@ async function run() {
         const beforeTurns = Number.isFinite(state.turns) ? state.turns : null;
         const beforeExpiredLength = Array.isArray(state.expired) ? state.expired.length : null;
         const beforeConfigAutosave = config?.saves ? config.saves.autosave : undefined;
+        const beforeConfigIsAllowed = typeof config?.saves?.isAllowed === "function"
+          ? config.saves.isAllowed("autosave")
+          : undefined;
+        const saveApiFrozen = Boolean(save && Object.isFrozen(save));
+        const saveAutosaveFrozen = Boolean(save?.autosave && Object.isFrozen(save.autosave));
         const beforeAutosaveOk = typeof save?.autosave?.ok === "function" ? save.autosave.ok() : undefined;
         const beforeSaveOk = typeof save?.ok === "function" ? save.ok() : undefined;
 
@@ -960,6 +977,9 @@ async function run() {
           beforeTurns,
           beforeExpiredLength,
           beforeConfigAutosave,
+          beforeConfigIsAllowed,
+          saveApiFrozen,
+          saveAutosaveFrozen,
           beforeAutosaveOk,
           beforeSaveOk,
           configAutosaveDuring,
@@ -994,6 +1014,9 @@ async function run() {
           afterTurns: Number.isFinite(state.turns) ? state.turns : null,
           afterExpiredLength: Array.isArray(state.expired) ? state.expired.length : null,
           afterConfigAutosave: config?.saves ? config.saves.autosave : undefined,
+          afterConfigIsAllowed: typeof config?.saves?.isAllowed === "function"
+            ? config.saves.isAllowed("autosave")
+            : undefined,
           afterAutosaveOk: typeof save?.autosave?.ok === "function" ? save.autosave.ok() : undefined,
           afterSaveOk: typeof save?.ok === "function" ? save.ok() : undefined,
           forwardBlockedAfter: typeof engine?.forward === "function" ? engine.forward() === false : true,
