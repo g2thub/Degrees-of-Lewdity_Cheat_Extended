@@ -44,6 +44,14 @@ test("Slice 1: tightened 404 filter tolerates only known static assets and rejec
       "Error during effect 'drawImage' CanvasRenderingContext2D invalid state",
       "",
     ],
+    [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "http://127.0.0.1:45678/style.css",
+    ],
+    [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "http://127.0.0.1:45678/usettings.js",
+    ],
   ];
 
   for (const [text, url] of allowedAssetCases) {
@@ -71,6 +79,18 @@ test("Slice 1: tightened 404 filter tolerates only known static assets and rejec
     [
       "Failed to load resource: the server responded with a status of 404 (File not found)",
       "http://127.0.0.1:45678/scripts/CE_StoryCatalog.js",
+    ],
+    [
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "http://127.0.0.1:45678/css/CE_CSS.css",
+    ],
+    [
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "http://127.0.0.1:45678/app.js",
+    ],
+    [
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "http://127.0.0.1:45678/boot.json",
     ],
     [
       "Failed to load resource: the server responded with a status of 404 (File not found)",

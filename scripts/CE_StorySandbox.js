@@ -627,10 +627,15 @@
         }
 
         function saveAndSetConfigProp(target, prop, replacementFactory) {
-            if (!target || typeof target !== "object" || Object.isFrozen(target)) return false;
+            if (!target || typeof target !== "object") return false;
             const desc = Object.getOwnPropertyDescriptor(target, prop);
-            if (desc && (desc.writable === false || desc.get || desc.set)) return false;
-            if (!desc && !Object.isExtensible(target)) return false;
+            const isWritableAccessor = Boolean(desc && typeof desc.set === "function");
+            const isWritableData = Boolean(desc && !desc.get && !desc.set && desc.writable !== false);
+            if (desc) {
+                if (!isWritableAccessor && !isWritableData) return false;
+            } else if (Object.isFrozen(target) || !Object.isExtensible(target)) {
+                return false;
+            }
             let current;
             try {
                 current = target[prop];
@@ -642,6 +647,7 @@
                     target,
                     prop,
                     hadOwn: Boolean(desc),
+                    isAccessor: isWritableAccessor,
                     descriptor: desc || null,
                     value: current,
                 });
@@ -665,6 +671,8 @@
                         } else {
                             assignWritableProperty(entry.target, entry.prop, undefined);
                         }
+                    } else if (entry.isAccessor || !entry.descriptor?.configurable) {
+                        entry.target[entry.prop] = entry.value;
                     } else if (entry.descriptor && entry.descriptor.configurable) {
                         Object.defineProperty(entry.target, entry.prop, entry.descriptor);
                     } else {
@@ -805,8 +813,14 @@
                 });
                 saveAndSetConfigProp(configSaves, "autosave", () => false);
                 const maxAutoDesc = Object.getOwnPropertyDescriptor(configSaves, "maxAutoSaves");
-                if (maxAutoDesc && !maxAutoDesc.get && !maxAutoDesc.set && typeof configSaves.maxAutoSaves === "number") {
-                    saveAndSetConfigProp(configSaves, "maxAutoSaves", () => 0);
+                if (maxAutoDesc && (typeof maxAutoDesc.set === "function" || (!maxAutoDesc.get && !maxAutoDesc.set))) {
+                    try {
+                        if (typeof configSaves.maxAutoSaves === "number") {
+                            saveAndSetConfigProp(configSaves, "maxAutoSaves", () => 0);
+                        }
+                    } catch {
+                        // Ignore throwing accessors on SugarCube config objects.
+                    }
                 }
 
                 const desc = Object.getOwnPropertyDescriptor(configSaves, "onSave");

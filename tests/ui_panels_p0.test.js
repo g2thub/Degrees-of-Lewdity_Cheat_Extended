@@ -1016,6 +1016,23 @@ test('CE_combatRestraintPanel preserves all checkboxes, locale listbox, and all 
     numInputs.map(el => el.getAttribute('value')),
     expectedNumbers.map(String),
   );
+
+  // 4) Simulate button outputs valid JSON outside combat as well as in combat
+  const simBtn = panel.querySelectorAll('button').find(b => b.textContent.includes('Simulate'));
+  assert.ok(simBtn);
+  simBtn.click();
+  const preOutside = panel.querySelector('#CE_combatRestraintResult')?.querySelector('pre');
+  assert.ok(preOutside);
+  const parsedOutside = JSON.parse(preOutside.textContent);
+  assert.equal(parsedOutside.status, 'outside-combat');
+
+  h.V.combat = 1;
+  h.V.enemytype = 'man';
+  simBtn.click();
+  const preCombat = panel.querySelector('#CE_combatRestraintResult')?.querySelector('pre');
+  assert.ok(preCombat);
+  const parsedCombat = JSON.parse(preCombat.textContent);
+  assert.equal(parsedCombat.active, true);
 });
 
 // =========================================================================

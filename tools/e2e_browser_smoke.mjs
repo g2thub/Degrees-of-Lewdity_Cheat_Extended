@@ -337,11 +337,12 @@ function parseArgs(argv) {
   return args;
 }
 
+const IGNORABLE_HOST_OPTIONAL_RE = /^\/?(?:style\.css|usettings\.js)$/i;
 const IGNORABLE_ASSET_DIR_RE = /^\/?(?:img|images|audio|sfx|music|sound|sounds)\//i;
 const IGNORABLE_ASSET_EXT_RE = /\.(?:png|svg|gif|jpe?g|webp|ico|bmp|avif|mp3|ogg|wav|m4a|flac|opus|aac|webm)$/i;
 const NON_ASSET_EXT_RE = /\.(?:js|mjs|cjs|json|css|html?|twee|zip|txt|md)$/i;
 
-/** Allow 404 exemptions strictly for intentionally unserved static image/audio/icon assets. */
+/** Allow 404 exemptions strictly for intentionally unserved static image/audio/icon assets and DoL optional user overrides. */
 export function isIgnorableAssetUrl(rawUrl) {
   if (typeof rawUrl !== "string" || !rawUrl.trim()) return false;
   let pathname = rawUrl.trim();
@@ -350,7 +351,9 @@ export function isIgnorableAssetUrl(rawUrl) {
   } catch {
     pathname = pathname.split(/[?#]/)[0];
   }
-  if (!pathname || NON_ASSET_EXT_RE.test(pathname)) return false;
+  if (!pathname) return false;
+  if (IGNORABLE_HOST_OPTIONAL_RE.test(pathname)) return true;
+  if (NON_ASSET_EXT_RE.test(pathname)) return false;
   if (/(?:^|\/)favicon\.ico$/i.test(pathname)) return true;
   if (IGNORABLE_ASSET_EXT_RE.test(pathname)) return true;
   return IGNORABLE_ASSET_DIR_RE.test(pathname);
@@ -881,17 +884,16 @@ async function run() {
         const state = sc.State || window.State;
         const save = sc.Save || window.Save;
         const config = sc.Config || window.Config;
-        const recipe = catalog.find(e => {
-          if (selector.kind === "chastity") {
-            return e.eventId === "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal-gold-3"
-              || (e.eventId.startsWith("dol-0.5.13.8:chastity:passage:") && e.playabilityTier === "L2");
-          }
-          if (selector.kind === "captivity") {
-            return (e.interactionForm === "captivity-ending" && e.playabilityTier === "L2" && e.trigger?.passage?.includes("Hopeless Cycle"))
-              || (e.interactionForm === "captivity-ending" && e.playabilityTier === "L2");
-          }
-          return false;
-        });
+        const recipe =
+          selector.kind === "chastity"
+            ? catalog.find(e => e.eventId === "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal-gold-3") ||
+              catalog.find(e => e.eventId.startsWith("dol-0.5.13.8:chastity:passage:") && e.playabilityTier === "L2")
+            : selector.kind === "captivity"
+              ? catalog.find(
+                  e => e.interactionForm === "captivity-ending" && e.playabilityTier === "L2" && e.trigger?.passage?.includes("Hopeless Cycle"),
+                ) ||
+                catalog.find(e => e.interactionForm === "captivity-ending" && e.playabilityTier === "L2")
+              : null;
 
         const beforePassage = state.passage;
         const beforeGenitals = JSON.parse(JSON.stringify(state.variables.worn.genitals));
@@ -1219,7 +1221,8 @@ async function run() {
         const inspectHasOutside = Boolean(inspectRes?.writes?.some(w => w.path === "V.outside" && w.value === 1));
         const launchRes = runner.launch(recipe, { mode: "sandbox" });
         const duringOutside = state.variables.outside;
-        const appliedHasOutside = Boolean(launchRes?.appliedWrites?.some(w => w.path === "V.outside" && w.value === 1));
+        const appliedWrites = Array.isArray(launchRes?.writes) ? launchRes.writes : launchRes?.appliedWrites;
+        const appliedHasOutside = Boolean(appliedWrites?.some(w => w.path === "V.outside" && w.value === 1));
         const domErrors = Array.from(document.querySelectorAll("#passages .error, #passages .error-view")).map(el => el.textContent);
         const exitRes = sandbox.isActive() ? sandbox.exit() : { ok: false };
         const afterPassage = state.passage;

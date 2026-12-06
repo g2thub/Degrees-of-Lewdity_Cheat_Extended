@@ -1782,3 +1782,86 @@ test('Slice 14 (#57 AC4): sandbox exit preserves V.CE_storyEventsUI favorites an
   assert.deepEqual(host.V.CE_storyEventsUI.favorites, ['evt-new', 'evt-existing']);
   assert.deepEqual(host.V.CE_storyEventsUI.recent, ['evt-new', 'evt-old']);
 });
+
+test('Slice 15 (real-browser SugarCube 2.36.1 frozen Config.saves & Save): sandbox blocks autosave via writable accessors and restores original array on exit', () => {
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+  const host = createMockHost({ passages: ['Bedroom', 'Scene'] });
+
+  let internalAutosave = ['autosave'];
+  let internalIsAllowed = type => (type === 'autosave' ? internalAutosave !== false : true);
+  const autosaveWrites = [];
+  const slotWrites = [];
+  const onSaveHandlers = [];
+
+  const configSaves = {};
+  Object.defineProperties(configSaves, {
+    autosave: {
+      enumerable: true,
+      get() { return internalAutosave; },
+      set(val) { internalAutosave = val; },
+    },
+    isAllowed: {
+      enumerable: true,
+      get() { return internalIsAllowed; },
+      set(val) { internalIsAllowed = val; },
+    },
+    onSave: {
+      enumerable: true,
+      get() {
+        throw new Error('Config.saves.onSave has been deprecated, use the Save.onSave API instead');
+      },
+    },
+  });
+  Object.freeze(configSaves);
+  host.Config = Object.freeze({ saves: configSaves });
+  host.SugarCube.Config = host.Config;
+
+  const saveSlots = Object.freeze({
+    ok: () => (typeof configSaves.isAllowed === 'function' ? Boolean(configSaves.isAllowed('slot')) : true),
+    save: (slot, title) => {
+      if (!saveSlots.ok()) return false;
+      onSaveHandlers.forEach(fn => fn({}, { type: 'slot', title }));
+      slotWrites.push({ slot, title });
+      return true;
+    },
+  });
+  const saveAutosave = Object.freeze({
+    ok: () => Boolean(configSaves.autosave) && (typeof configSaves.isAllowed === 'function' ? Boolean(configSaves.isAllowed('autosave')) : true),
+    save: () => {
+      if (typeof configSaves.isAllowed === 'function' && !configSaves.isAllowed('autosave')) return false;
+      onSaveHandlers.forEach(fn => fn({}, { type: 'autosave' }));
+      autosaveWrites.push('auto');
+      return true;
+    },
+  });
+  host.Save = Object.freeze({
+    ok: () => (typeof configSaves.isAllowed === 'function' ? Boolean(configSaves.isAllowed()) : true),
+    slots: saveSlots,
+    autosave: saveAutosave,
+    onSave: Object.freeze({
+      add: fn => onSaveHandlers.push(fn),
+    }),
+  });
+  host.SugarCube.Save = host.Save;
+
+  const sandbox = sandboxMod.createSandbox(host);
+  assert.equal(sandbox.begin({ eventId: 'test:frozen-config', title: 'Frozen Config' }).ok, true);
+
+  assert.equal(host.Config.saves.autosave, false);
+  assert.equal(host.Config.saves.isAllowed('autosave'), false);
+  assert.equal(host.Save.ok(), false);
+  assert.equal(host.Save.slots.ok(), false);
+  assert.equal(host.Save.autosave.ok(), false);
+  assert.equal(host.Save.autosave.save(), false);
+  assert.equal(host.Save.slots.save(1, 'Blocked'), false);
+  assert.deepEqual(autosaveWrites, []);
+  assert.deepEqual(slotWrites, []);
+
+  assert.equal(sandbox.exit({ navigate: false }).ok, true);
+  assert.deepEqual(host.Config.saves.autosave, ['autosave']);
+  assert.equal(host.Config.saves.isAllowed('autosave'), true);
+  assert.equal(host.Save.ok(), true);
+  assert.equal(host.Save.autosave.ok(), true);
+  assert.equal(host.Save.autosave.save(), true);
+  assert.deepEqual(autosaveWrites, ['auto']);
+});

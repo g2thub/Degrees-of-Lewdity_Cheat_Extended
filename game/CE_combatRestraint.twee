@@ -73,7 +73,7 @@
 	<label><<checkbox '$CE_combatRestraintConfig.whitelist.chastity["gold chastity belt"]' false true autocheck>> gold chastity belt</label>
 	</div>
 	<hr>
-	<<button "模拟 / Simulate">><<set _result to setup.CECombatRestraint.simulate(State.variables)>><<replace #CE_combatRestraintResult>><pre><<print JSON.stringify(_result.state, null, 2)>></pre><</replace>><</button>>
+	<<button "模拟 / Simulate">><<set _result to setup.CECombatRestraint.simulate(State.variables)>><<replace #CE_combatRestraintResult>><pre><<print JSON.stringify(_result && _result.state !== undefined ? _result.state : _result, null, 2)>></pre><</replace>><</button>>
 	<<button "确认施加 / Confirm apply">><<if confirm("确认在当前战斗真实施加？ / Apply in current combat?")>><<run setup.CECombatRestraint.forceApply(State.variables, setup.CECombatRestraint.createHostAdapter(setup.CECombatRestraint.browserEnvironment(window)), true)>><</if>><</button>>
 	<div id="CE_combatRestraintResult"></div>
 <</widget>>
