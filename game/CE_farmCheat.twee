@@ -1,5 +1,53 @@
 :: CE_farmCheatPanel [widget]
 
+<<widget "CE_farmCheatEnsureState">><<silently>><<script>>
+    const V = State.variables;
+    if (!V.farm || typeof V.farm !== "object") {
+        V.farm = {};
+    }
+    const farmDefaults = {
+        wall: 0,
+        tower: 0,
+        woodland: 0,
+        kennel: 0,
+        barn: 0,
+        stable: 0,
+        coop: 0,
+        parasitebarn: 0,
+        irrigation: 0,
+        build: 0,
+        build_timer: 0,
+        clearing: 100,
+        aggro: 0,
+    };
+    for (const [key, defVal] of Object.entries(farmDefaults)) {
+        if (V.farm[key] === undefined) V.farm[key] = defVal;
+    }
+    if (!V.farm.beasts || typeof V.farm.beasts !== "object") {
+        V.farm.beasts = { pigs: 0, horses: 0, cattle: 0, dogs: 0 };
+    }
+    for (const beast of ["pigs", "horses", "cattle", "dogs"]) {
+        if (V.farm.beasts[beast] === undefined) V.farm.beasts[beast] = 0;
+    }
+    if (!V.farm.milking || typeof V.farm.milking !== "object") {
+        V.farm.milking = {
+            caught: false,
+            alexNightEvent: false,
+            catchChance: 0,
+            dayMilking: false,
+        };
+    }
+    if (!Array.isArray(V.farm.build_finished)) {
+        V.farm.build_finished = [];
+    }
+    if (!V.farm_work || typeof V.farm_work !== "object") {
+        V.farm_work = { fence_damage: 0 };
+    }
+    if (V.farm_work.fence_damage === undefined) V.farm_work.fence_damage = 0;
+    if (V.farm_stage === undefined) V.farm_stage = 0;
+    if (V.alex_greenhouse === undefined) V.alex_greenhouse = 0;
+<</script>><</silently>><</widget>>
+
 <<widget "CE_farmCheatPanel">>
 <div class="dol-settings dol-shadow">
 
@@ -13,63 +61,31 @@
         </div>
         <br>
 
-        <!-- 初始化所有农场变量，防止新存档由于变量未定义而报错 -->
-        <<if $farm is undefined>>
-            <<set $farm to {
-                wall: 0,
-                tower: 0,
-                woodland: 0,
-                kennel: 0,
-                barn: 0,
-                stable: 0,
-                coop: 0,
-                parasitebarn: 0,
-                irrigation: 0,
-                build: 0,
-                build_timer: 0,
-                clearing: 100,
-                aggro: 0,
-                beasts: {
-                    pigs: 0,
-                    horses: 0,
-                    cattle: 0,
-                    dogs: 0
-                },
-                milking: {
-                    caught: false,
-                    alexNightEvent: false,
-                    catchChance: 0,
-                    dayMilking: false
-                },
-                build_finished: []
-            }>>
-        <</if>>
-        <<if $farm.wall is undefined>><<set $farm.wall to 0>><</if>>
-        <<if $farm.tower is undefined>><<set $farm.tower to 0>><</if>>
-        <<if $farm.woodland is undefined>><<set $farm.woodland to 0>><</if>>
-        <<if $farm.kennel is undefined>><<set $farm.kennel to 0>><</if>>
-        <<if $farm.barn is undefined>><<set $farm.barn to 0>><</if>>
-        <<if $farm.stable is undefined>><<set $farm.stable to 0>><</if>>
-        <<if $farm.coop is undefined>><<set $farm.coop to 0>><</if>>
-        <<if $farm.parasitebarn is undefined>><<set $farm.parasitebarn to 0>><</if>>
-        <<if $farm.irrigation is undefined>><<set $farm.irrigation to 0>><</if>>
-        <<if $farm.aggro is undefined>><<set $farm.aggro to 0>><</if>>
-        <<if $farm.build is undefined>><<set $farm.build to 0>><</if>>
-        <<if $farm.build_timer is undefined>><<set $farm.build_timer to 0>><</if>>
-        <<if $farm.beasts is undefined>><<set $farm.beasts to { pigs: 0, horses: 0, cattle: 0, dogs: 0 }>><</if>>
-        <<if $farm.beasts.pigs is undefined>><<set $farm.beasts.pigs to 0>><</if>>
-        <<if $farm.beasts.horses is undefined>><<set $farm.beasts.horses to 0>><</if>>
-        <<if $farm.beasts.cattle is undefined>><<set $farm.beasts.cattle to 0>><</if>>
-        <<if $farm.beasts.dogs is undefined>><<set $farm.beasts.dogs to 0>><</if>>
-
-        <<if $farm_work is undefined>>
-            <<set $farm_work to {
-                fence_damage: 0
-            }>>
-        <</if>>
-        <<if $farm_work.fence_damage is undefined>><<set $farm_work.fence_damage to 0>><</if>>
-        <<if $farm_stage is undefined>><<set $farm_stage to 0>><</if>>
-        <<if $alex_greenhouse is undefined>><<set $alex_greenhouse to 0>><</if>>
+        <!-- 非破坏性读取当前农场状态至临时变量，绝不在仅浏览时改写原版存档变量 -->
+        <<silently>><<script>>
+            const V = State.variables;
+            const T = State.temporary;
+            const farm = V.farm || {};
+            const beasts = farm.beasts || {};
+            const work = V.farm_work || {};
+            T.ce_farm_stage = V.farm_stage ?? 0;
+            T.ce_farm_wall = farm.wall ?? 0;
+            T.ce_farm_tower = farm.tower ?? 0;
+            T.ce_farm_woodland = farm.woodland ?? 0;
+            T.ce_farm_kennel = farm.kennel ?? 0;
+            T.ce_farm_barn = farm.barn ?? 0;
+            T.ce_farm_stable = farm.stable ?? 0;
+            T.ce_farm_coop = farm.coop ?? 0;
+            T.ce_farm_parasitebarn = farm.parasitebarn ?? 0;
+            T.ce_farm_irrigation = farm.irrigation ?? 0;
+            T.ce_farm_aggro = farm.aggro ?? 0;
+            T.ce_farm_fence_damage = work.fence_damage ?? 0;
+            T.ce_alex_greenhouse = V.alex_greenhouse ?? 0;
+            T.ce_farm_pigs = beasts.pigs ?? 0;
+            T.ce_farm_horses = beasts.horses ?? 0;
+            T.ce_farm_cattle = beasts.cattle ?? 0;
+            T.ce_farm_dogs = beasts.dogs ?? 0;
+        <</script>><</silently>>
 
         <!-- ================= 一键快捷操作 ================= -->
         <div class="dol-header">
@@ -78,6 +94,7 @@
         <br>
         <div class="dol-btn">
             <<button "一键完美升级农场">>
+                <<CE_farmCheatEnsureState>>
                 <<set $farm_stage to 12>>
                 <<set $farm.wall to 4>>
                 <<set $farm.tower to 2>>
@@ -99,35 +116,66 @@
                 <<set $alex_greenhouse to 3>>
                 <<set $alex_greenhouse_timer to 0>>
                 <<set $cottage_nursery_prep to undefined>>
-                <<set C.npc.Alex.pregnancy.nursery to true>>
-                <<if $wardrobes.alexFarm is undefined>><<set $wardrobes.alexFarm to {}>><</if>>
-                <<set $wardrobes.alexFarm.unlocked to true>>
-                
-                <!-- 重新配置并开垦全部 9 块大型优质农田 -->
-                <<set $plots.farm to []>>
-                <<for _i to 0; _i lt 9; _i++>>
-                    <<set $plots.farm[_i] to {
-                        plant: "none",
-                        stage: 0,
-                        days: 0,
-                        water: 1,
-                        till: 1,
-                        bed: "earth",
-                        quality: 4,
-                        size: "large"
-                    }>>
-                <</for>>
+                <<if typeof C isnot "undefined" and C?.npc?.Alex>>
+                    <<if C.npc.Alex.pregnancy is undefined>><<set C.npc.Alex.pregnancy to {}>><</if>>
+                    <<set C.npc.Alex.pregnancy.nursery to true>>
+                <</if>>
+                <<script>>
+                    const V = State.variables;
+                    if (!V.wardrobes || typeof V.wardrobes !== "object") V.wardrobes = {};
+                    if (!V.wardrobes.alexFarm || typeof V.wardrobes.alexFarm !== "object") V.wardrobes.alexFarm = {};
+                    const baseSlots = [
+                        "upper", "lower", "under_upper", "under_lower", "head", "face", "neck",
+                        "hands", "legs", "feet", "over_upper", "over_lower", "over_head", "handheld", "genitals"
+                    ];
+                    const hostSlots = Array.isArray(setup?.clothingLayer?.all) ? setup.clothingLayer.all : [];
+                    for (const slot of new Set([...baseSlots, ...hostSlots])) {
+                        if (!Array.isArray(V.wardrobes.alexFarm[slot])) {
+                            V.wardrobes.alexFarm[slot] = [];
+                        }
+                    }
+                    if (typeof V.wardrobes.alexFarm.space !== "number") {
+                        V.wardrobes.alexFarm.space = 20;
+                    }
+                    V.wardrobes.alexFarm.unlocked = true;
+
+                    /* 升级全部 9 块农田至大型特级自动灌溉，同时保留已有作物进度 */
+                    if (!V.plots || typeof V.plots !== "object") V.plots = {};
+                    if (!Array.isArray(V.plots.farm)) V.plots.farm = [];
+                    for (let i = 0; i < 9; i++) {
+                        const existing = V.plots.farm[i];
+                        if (existing && typeof existing === "object" && existing.plant && existing.plant !== "none") {
+                            existing.water = 1;
+                            existing.till = 1;
+                            existing.bed = "earth";
+                            existing.quality = 4;
+                            existing.size = "large";
+                        } else {
+                            V.plots.farm[i] = {
+                                plant: "none",
+                                stage: 0,
+                                days: 0,
+                                water: 1,
+                                till: 1,
+                                bed: "earth",
+                                quality: 4,
+                                size: "large"
+                            };
+                        }
+                    }
+                <</script>>
                 <<replace #CE_settingsDiv>><<CE_farmCheatPanel>><</replace>>
             <</button>>
         </div>
         <div class="dol-desc" style="font-size: 0.85em; color: gray; margin-top: 4px;">
-            ※ 将故事线拉到第 12 阶段，所有建筑升至满级，解锁农场育儿室与更衣室，拥有 9 块已松土的特级大型自动灌溉农田，并将所有牲畜补满到 30 只上限。
+            ※ 将故事线拉到第 12 阶段，所有建筑升至满级，解锁农场育儿室与更衣室，拥有 9 块已松土的特级大型自动灌溉农田（保留已有作物），并将所有牲畜补满到 30 只上限。
         </div>
         <br>
 
         <div class="dol-btn">
             <<button "立刻完成当前建造项目">>
-                <<if $farm.build isnot 0 and $farm.build isnot undefined>>
+                <<if $farm and $farm.build isnot 0 and $farm.build isnot undefined>>
+                    <<CE_farmCheatEnsureState>>
                     <<switch $farm.build>>
                         <<case "wall 1">><<set $farm.wall to 1>>
                         <<case "wall 2">><<set $farm.wall to 2>>
@@ -148,6 +196,7 @@
                         <<case "parasites 2">>
                             <<set $farm.parasitebarn to 2>>
                             <<if $container and $container.farm>>
+                                <<if $container.farm.upgrades is undefined>><<set $container.farm.upgrades to {}>><</if>>
                                 <<set $container.farm.upgrades.capacity to 1>>
                                 <<set $container.farm.maxCount to 7>>
                                 <<set $container.farm.upgrades.foodStorage to 1>>
@@ -161,13 +210,20 @@
                                 <<set $farm.irrigation++>>
                             <</if>>
                         <<case "nursery">>
-                            <<set C.npc.Alex.pregnancy.nursery to true>>
+                            <<if typeof C isnot "undefined" and C?.npc?.Alex>>
+                                <<if C.npc.Alex.pregnancy is undefined>><<set C.npc.Alex.pregnancy to {}>><</if>>
+                                <<set C.npc.Alex.pregnancy.nursery to true>>
+                            <</if>>
                             <<unset $cottage_nursery_prep>>
                     <</switch>>
-                    <<if $farm.build_finished is undefined or $farm.build_finished is 0>>
+                    <<if not Array.isArray($farm.build_finished)>>
                         <<set $farm.build_finished to []>>
                     <</if>>
-                    <<run $farm.build_finished.pushUnique($farm.build)>>
+                    <<if typeof $farm.build_finished.pushUnique is "function">>
+                        <<run $farm.build_finished.pushUnique($farm.build)>>
+                    <<elseif not $farm.build_finished.includes($farm.build)>>
+                        <<run $farm.build_finished.push($farm.build)>>
+                    <</if>>
                     <<set $farm.build to 0>>
                     <<set $farm.build_timer to 0>>
                 <</if>>
@@ -175,7 +231,7 @@
             <</button>>
         </div>
         <div class="dol-desc" style="font-size: 0.85em; color: gray; margin-top: 4px;">
-            <<if $farm.build isnot 0 and $farm.build isnot undefined>>
+            <<if $farm and $farm.build isnot 0 and $farm.build isnot undefined>>
                 当前正在建造: <span class="gold"><<print $farm.build>></span> (剩余天数: <<print $farm.build_timer>> 天)
             <<else>>
                 当前没有正在进行的建造项目。
@@ -185,7 +241,9 @@
 
         <div class="dol-btn">
             <<button "农作物瞬间成熟">>
-                <<run tendingInstaGrow("farm")>>
+                <<if typeof tendingInstaGrow is "function">>
+                    <<run tendingInstaGrow("farm")>>
+                <</if>>
                 <<replace #CE_settingsDiv>><<CE_farmCheatPanel>><</replace>>
             <</button>>
         </div>
@@ -201,43 +259,43 @@
         <br>
         <div class="dol-section">
             <div class="dol-desc">农场主线阶段 (0 - 12):</div>
-            <<numberslider "$farm_stage" $farm_stage 0 12 1>><br>
+            <<numberslider "_ce_farm_stage" _ce_farm_stage 0 12 1>><br>
 
             <div class="dol-desc">石墙/围栏等级 (0 - 4):</div>
-            <<numberslider "$farm.wall" $farm.wall 0 4 1>><br>
+            <<numberslider "_ce_farm_wall" _ce_farm_wall 0 4 1>><br>
 
             <div class="dol-desc">瞭望塔等级 (0 - 2):</div>
-            <<numberslider "$farm.tower" $farm.tower 0 2 1>><br>
+            <<numberslider "_ce_farm_tower" _ce_farm_tower 0 2 1>><br>
 
             <div class="dol-desc">林地吞并等级 (0 - 3):</div>
-            <<numberslider "$farm.woodland" $farm.woodland 0 3 1>><br>
+            <<numberslider "_ce_farm_woodland" _ce_farm_woodland 0 3 1>><br>
 
             <div class="dol-desc">猎犬舍防卫训练 (0 - 1):</div>
-            <<numberslider "$farm.kennel" $farm.kennel 0 1 1>><br>
+            <<numberslider "_ce_farm_kennel" _ce_farm_kennel 0 1 1>><br>
 
             <div class="dol-desc">谷仓与自动挤奶等级 (0 - 2):</div>
-            <<numberslider "$farm.barn" $farm.barn 0 2 1>><br>
+            <<numberslider "_ce_farm_barn" _ce_farm_barn 0 2 1>><br>
 
             <div class="dol-desc">马厩扩建等级 (0 - 1):</div>
-            <<numberslider "$farm.stable" $farm.stable 0 1 1>><br>
+            <<numberslider "_ce_farm_stable" _ce_farm_stable 0 1 1>><br>
 
             <div class="dol-desc">鸡舍扩建等级 (0 - 2):</div>
-            <<numberslider "$farm.coop" $farm.coop 0 2 1>><br>
+            <<numberslider "_ce_farm_coop" _ce_farm_coop 0 2 1>><br>
 
             <div class="dol-desc">寄生虫谷仓等级 (0 - 2):</div>
-            <<numberslider "$farm.parasitebarn" $farm.parasitebarn 0 2 1>><br>
+            <<numberslider "_ce_farm_parasitebarn" _ce_farm_parasitebarn 0 2 1>><br>
 
             <div class="dol-desc">已安装灌溉的土地数 (0 - 9):</div>
-            <<numberslider "$farm.irrigation" $farm.irrigation 0 9 1>><br>
+            <<numberslider "_ce_farm_irrigation" _ce_farm_irrigation 0 9 1>><br>
 
             <div class="dol-desc">Remy 敌对骚扰值 (0 - 100):</div>
-            <<numberslider "$farm.aggro" $farm.aggro 0 100 5>><br>
+            <<numberslider "_ce_farm_aggro" _ce_farm_aggro 0 100 5>><br>
 
             <div class="dol-desc">围栏受损程度 (0 - 100):</div>
-            <<numberslider "$farm_work.fence_damage" $farm_work.fence_damage 0 100 5>><br>
+            <<numberslider "_ce_farm_fence_damage" _ce_farm_fence_damage 0 100 5>><br>
 
             <div class="dol-desc">孤儿院 Alex 温室等级 (0 - 3):</div>
-            <<numberslider "$alex_greenhouse" $alex_greenhouse 0 3 1>><br>
+            <<numberslider "_ce_alex_greenhouse" _ce_alex_greenhouse 0 3 1>><br>
         </div>
         <br>
 
@@ -248,31 +306,34 @@
         <br>
         <div class="dol-section">
             <div class="dol-desc">猪只数量 (0 - 30):</div>
-            <<numberslider "$farm.beasts.pigs" $farm.beasts.pigs 0 30 1>><br>
+            <<numberslider "_ce_farm_pigs" _ce_farm_pigs 0 30 1>><br>
 
             <div class="dol-desc">马匹数量 (0 - 30):</div>
-            <<numberslider "$farm.beasts.horses" $farm.beasts.horses 0 30 1>><br>
+            <<numberslider "_ce_farm_horses" _ce_farm_horses 0 30 1>><br>
 
             <div class="dol-desc">牛只数量 (0 - 30):</div>
-            <<numberslider "$farm.beasts.cattle" $farm.beasts.cattle 0 30 1>><br>
+            <<numberslider "_ce_farm_cattle" _ce_farm_cattle 0 30 1>><br>
 
             <div class="dol-desc">牧羊犬数量 (0 - 30):</div>
-            <<numberslider "$farm.beasts.dogs" $farm.beasts.dogs 0 30 1>><br>
+            <<numberslider "_ce_farm_dogs" _ce_farm_dogs 0 30 1>><br>
             
             <div class="dol-desc">农场小屋育儿室解锁状态:</div>
             <div class="dol-btn">
                 <<button "切换育儿室解锁状态">>
-                    <<if C.npc.Alex.pregnancy.nursery is true>>
-                        <<set C.npc.Alex.pregnancy.nursery to false>>
-                    <<else>>
-                        <<set C.npc.Alex.pregnancy.nursery to true>>
+                    <<if typeof C isnot "undefined" and C?.npc?.Alex>>
+                        <<if C.npc.Alex.pregnancy is undefined>><<set C.npc.Alex.pregnancy to {}>><</if>>
+                        <<if C.npc.Alex.pregnancy.nursery is true>>
+                            <<set C.npc.Alex.pregnancy.nursery to false>>
+                        <<else>>
+                            <<set C.npc.Alex.pregnancy.nursery to true>>
+                        <</if>>
                     <</if>>
                     <<replace #CE_settingsDiv>><<CE_farmCheatPanel>><</replace>>
                 <</button>>
             </div>
             <div class="dol-desc" style="font-size: 0.85em; color: gray; margin-top: 4px;">
                 当前状态: 
-                <<if C.npc.Alex.pregnancy.nursery is true>>
+                <<if typeof C isnot "undefined" and C?.npc?.Alex?.pregnancy?.nursery is true>>
                     <span class="dol-green">已解锁 (Unlocked)</span>
                 <<else>>
                     <span class="dol-red">未解锁 (Locked)</span>
@@ -283,6 +344,24 @@
 
         <div class="dol-btn">
             <<button "保存并刷新面板">>
+                <<CE_farmCheatEnsureState>>
+                <<set $farm_stage to _ce_farm_stage>>
+                <<set $farm.wall to _ce_farm_wall>>
+                <<set $farm.tower to _ce_farm_tower>>
+                <<set $farm.woodland to _ce_farm_woodland>>
+                <<set $farm.kennel to _ce_farm_kennel>>
+                <<set $farm.barn to _ce_farm_barn>>
+                <<set $farm.stable to _ce_farm_stable>>
+                <<set $farm.coop to _ce_farm_coop>>
+                <<set $farm.parasitebarn to _ce_farm_parasitebarn>>
+                <<set $farm.irrigation to _ce_farm_irrigation>>
+                <<set $farm.aggro to _ce_farm_aggro>>
+                <<set $farm_work.fence_damage to _ce_farm_fence_damage>>
+                <<set $alex_greenhouse to _ce_alex_greenhouse>>
+                <<set $farm.beasts.pigs to _ce_farm_pigs>>
+                <<set $farm.beasts.horses to _ce_farm_horses>>
+                <<set $farm.beasts.cattle to _ce_farm_cattle>>
+                <<set $farm.beasts.dogs to _ce_farm_dogs>>
                 <<replace #CE_settingsDiv>><<CE_farmCheatPanel>><</replace>>
             <</button>>
         </div>
