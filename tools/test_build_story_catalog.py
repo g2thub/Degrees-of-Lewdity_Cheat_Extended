@@ -100,6 +100,7 @@ process.stdout.write(JSON.stringify({{
   schemaVersion: cat.SCHEMA_VERSION,
   events: cat.EVENTS,
   counts: cat.counts(),
+  hasSeriesProgress: typeof cat.seriesProgress !== 'undefined',
   enabledIds: cat.enabledEvents().map(e => e.eventId),
   formProgress: cat.interactionFormProgress(),
   groupProgress: cat.groupProgress(),
@@ -112,6 +113,11 @@ process.stdout.write(JSON.stringify({{
             result = json.loads(subprocess.check_output(["node", "-e", probe], text=True))
             self.assertEqual(result["schemaVersion"], 2)
             self.assertEqual(result["events"], v2_registry["events"])
+            self.assertEqual(
+                set(result["counts"].keys()),
+                {"total", "L1", "L2", "sandbox", "live", "chastity"},
+            )
+            self.assertFalse(result["hasSeriesProgress"])
             self.assertEqual(result["counts"]["total"], 2)
             self.assertEqual(result["counts"]["L1"], 1)
             self.assertEqual(result["counts"]["L2"], 1)

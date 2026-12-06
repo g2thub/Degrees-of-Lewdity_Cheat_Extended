@@ -72,7 +72,7 @@
         { eventId: "dol-0.5.10.12:market:stall-rent", adapterKey: "CEStoryD2StallRent", entryPassage: "Connudatus Street", storyStart: "Stall Rent" },
         { eventId: "dol-0.5.10.12:school-project:maths", adapterKey: "CEStoryW2MathsProject", entryPassage: "School Library", storyStart: "Maths Project" },
         { eventId: "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines-intro", adapterKey: "CEStoryMineAdapter", entryPassage: "Mine Intro", storyStart: "Mine Intro" },
-        { eventId: "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines", adapterKey: "CEStoryMineAdapter", entryPassage: "Mine", storyStart: "Mine" },
+        { eventId: "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines", adapterKey: "CEStoryMineAdapter", entryPassage: "Mine Return", storyStart: "Mine" },
         { eventId: "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines-escape", adapterKey: "CEStoryMineAdapter", entryPassage: "Mine Escape", storyStart: "Mine Escape" },
     ];
     const LEGACY_L2_ADAPTERS = Object.freeze(

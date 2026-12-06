@@ -383,21 +383,45 @@
         } else if (vars.pronoun == null || vars.pronoun === 0) {
             vars.pronoun = primary?.gender === "f" ? "f" : "m";
         }
-        if (!Array.isArray(vars.npcrow)) vars.npcrow = [];
-        if (!Array.isArray(vars.npc)) vars.npc = [];
-        if (!Array.isArray(vars.npcnum)) vars.npcnum = [];
+        const prevRows = Array.isArray(vars.npcrow) ? vars.npcrow : [];
+        const prevNames = Array.isArray(vars.npc) ? vars.npc : [];
+        const prevNums = Array.isArray(vars.npcnum) ? vars.npcnum : [];
         const nameList = resolveNameList(host, vars);
+        if (!Array.isArray(nameList)) {
+            vars.npcrow = [...prevRows];
+            vars.npc = [...prevNames];
+            vars.npcnum = [...prevNums];
+            return;
+        }
+
+        const triples = [];
+        const alignedLen = Math.min(prevRows.length, prevNames.length);
+        for (let i = 0; i < alignedLen; i += 1) {
+            const row = prevRows[i];
+            const name = prevNames[i];
+            if (!Number.isInteger(row) || typeof name !== "string") continue;
+            const num = Number.isInteger(prevNums[i]) ? prevNums[i] : nameList.indexOf(name);
+            if (num >= 0) triples.push({ row, name, num });
+        }
+
+        const sortedSlotIds = new Set(sortedSlots.map(([idx]) => idx));
         for (const [idx, patch] of sortedSlots) {
             const slotName = patch?.name || vars.NPCList?.[idx]?.fullDescription;
-            if (typeof slotName === "string" && Array.isArray(nameList)) {
-                const nameIdx = nameList.indexOf(slotName);
-                if (nameIdx >= 0 && !vars.npcrow.includes(idx)) {
-                    vars.npcrow.push(idx);
-                    if (!vars.npc.includes(slotName)) vars.npc.push(slotName);
-                    if (!vars.npcnum.includes(nameIdx)) vars.npcnum.push(nameIdx);
-                }
+            if (typeof slotName !== "string") continue;
+            const nameIdx = nameList.indexOf(slotName);
+            if (nameIdx < 0) continue;
+            let matchPos = triples.findIndex(entry => entry.row === idx);
+            if (matchPos < 0) {
+                matchPos = triples.findIndex(entry => entry.name === slotName && !sortedSlotIds.has(entry.row));
             }
+            const nextEntry = { row: idx, name: slotName, num: nameIdx };
+            if (matchPos >= 0) triples[matchPos] = nextEntry;
+            else triples.push(nextEntry);
         }
+
+        vars.npcrow = triples.map(entry => entry.row);
+        vars.npc = triples.map(entry => entry.name);
+        vars.npcnum = triples.map(entry => entry.num);
     }
 
     function maybeInitDoLSlotNpcs(host, vars, sortedSlots, shared) {
@@ -651,6 +675,39 @@
         }
     }
 
+    function isClothingSlotCovered(item) {
+        if (!isPlainObject(item)) return false;
+        const types = Array.isArray(item.type) ? item.type : (typeof item.type === "string" ? [item.type] : []);
+        if (item.name === "naked" || types.includes("naked")) return false;
+        return item.exposed === 0 || item.exposed === undefined;
+    }
+
+    function syncClothingExposure(host, vars, writes) {
+        if (!vars || !writes.some(w => w.path.startsWith("V.worn."))) return;
+        const exposureFn = typeof host?.exposure === "function"
+            ? host.exposure
+            : (typeof host?.SugarCube?.exposure === "function" ? host.SugarCube.exposure : null);
+        if (exposureFn) {
+            exposureFn.call(host);
+            return;
+        }
+        if (!isPlainObject(vars.worn)) return;
+        const upperSlots = ["over_upper", "upper", "under_upper"];
+        const lowerSlots = ["over_lower", "lower", "under_lower"];
+        const upperCovered = upperSlots.some(slot => isClothingSlotCovered(vars.worn[slot]));
+        const lowerCovered = lowerSlots.some(slot => isClothingSlotCovered(vars.worn[slot]));
+        if (upperCovered && lowerCovered) {
+            vars.exposed = 0;
+            vars.exposedRaw = 0;
+            return;
+        }
+        const upperExposed = upperCovered ? 0 : (Number.isFinite(Number(vars.worn.upper?.exposed)) ? Number(vars.worn.upper.exposed) : 2);
+        const lowerExposed = lowerCovered ? 0 : (Number.isFinite(Number(vars.worn.lower?.exposed)) ? Number(vars.worn.lower.exposed) : 2);
+        const level = Math.max(1, Math.min(2, Math.max(upperExposed, lowerExposed)));
+        vars.exposed = level;
+        vars.exposedRaw = level;
+    }
+
     function applyClothingPreset(clothingSpec, ctx) {
         const { host, vars } = ctx;
         const helpers = getShared(host).resolveHelpers(host);
@@ -660,6 +717,7 @@
 
         if (typeof clothingSpec === "string" && clothingSpec.trim()) {
             applyOutfitPresetByName(host, vars, clothingSpec.trim(), cloneFn, writes);
+            syncClothingExposure(host, vars, writes);
             return writes;
         }
         if (!isPlainObject(clothingSpec)) return writes;
@@ -704,6 +762,7 @@
             writes.push({ path: "V.outfit", value: vars.outfit });
         }
 
+        syncClothingExposure(host, vars, writes);
         return writes;
     }
 
@@ -769,7 +828,15 @@
                 setter(vars, key, safeValue, cloneFn);
                 writes.push({ path: key.startsWith("V.") ? key : `V.${key}`, value: safeValue });
             } else if (key === "mine" && value === true) {
-                if (!isPlainObject(vars.mine)) vars.mine = cloneFn(DEFAULT_MINE_STATE);
+                if (!isPlainObject(vars.mine)) {
+                    vars.mine = cloneFn(DEFAULT_MINE_STATE);
+                } else {
+                    for (const [mineKey, mineDefault] of Object.entries(DEFAULT_MINE_STATE)) {
+                        if (vars.mine[mineKey] === undefined) {
+                            vars.mine[mineKey] = cloneFn(mineDefault);
+                        }
+                    }
+                }
                 writes.push({ path: "V.mine", value: vars.mine });
             } else if (key === "fishing" && value === true) {
                 if (!isPlainObject(vars.fishing)) vars.fishing = cloneFn(DEFAULT_FISHING_STATE);
@@ -893,8 +960,13 @@
                     diagnostics.push({ code: "widget-target-missing" });
                 } else if (!validWidgetNameFn(spec.widgetName)) {
                     diagnostics.push({ code: "invalid-widget-name", widget: spec.widgetName });
-                } else if (shared.widgetExists(host, spec.widgetName) === false) {
-                    diagnostics.push({ code: "widget-unavailable", widget: spec.widgetName });
+                } else {
+                    const widgetKnown = shared.widgetExists(host, spec.widgetName);
+                    if (widgetKnown === null) {
+                        diagnostics.push({ code: "macro-api-unavailable", widget: spec.widgetName });
+                    } else if (widgetKnown === false) {
+                        diagnostics.push({ code: "widget-unavailable", widget: spec.widgetName });
+                    }
                 }
                 if (spec.widgetName && !validWidgetArgsFn(spec.widgetArgs)) {
                     diagnostics.push({ code: "invalid-widget-args", widget: spec.widgetName });
@@ -915,8 +987,13 @@
                         diagnostics.push({ code: "widget-unavailable", widget: "<unknown>" });
                     } else if (!validWidgetNameFn(preName)) {
                         diagnostics.push({ code: "invalid-widget-name", widget: preName });
-                    } else if (shared.widgetExists(host, preName) === false) {
-                        diagnostics.push({ code: "widget-unavailable", widget: preName });
+                    } else {
+                        const preKnown = shared.widgetExists(host, preName);
+                        if (preKnown === null) {
+                            diagnostics.push({ code: "macro-api-unavailable", widget: preName });
+                        } else if (preKnown === false) {
+                            diagnostics.push({ code: "widget-unavailable", widget: preName });
+                        }
                     }
                     if (isObj && !validWidgetArgsFn(preArgs)) {
                         diagnostics.push({ code: "invalid-widget-args", widget: preName || "<unknown>" });
@@ -935,12 +1012,16 @@
                     }
                 }
 
-                if (spec.navigateContainer && typeof engine?.play !== "function") {
+                if ((spec.navigateContainer || spec.followPassage || spec.followOverride) && typeof engine?.play !== "function") {
                     diagnostics.push({ code: "native-navigation-unavailable" });
                 }
 
-                if (spec.followPassage && typeof story?.has === "function" && !story.has(spec.followPassage)) {
-                    diagnostics.push({ code: "follow-passage-unavailable", passage: spec.followPassage });
+                if (spec.followPassage) {
+                    if (typeof story?.has !== "function") {
+                        diagnostics.push({ code: "passage-api-unavailable" });
+                    } else if (!story.has(spec.followPassage)) {
+                        diagnostics.push({ code: "follow-passage-unavailable", passage: spec.followPassage });
+                    }
                 }
 
                 return {

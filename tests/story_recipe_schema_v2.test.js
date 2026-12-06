@@ -422,7 +422,12 @@ test('assessHostCapabilities inspects SugarCube/DoL runtime APIs, optional event
       CEStoryRecipeSchema: schema,
       CEStoryCatalog: { EVENTS: [] },
       CEStoryRuntime: { begin() {} },
-      CEStoryDirectEntry: { createEventAdapter() {} },
+      CEStorySandbox: { begin() {} },
+      CEStoryPoolPin: { createHandler() {} },
+      CEStoryWidgetTrigger: { createHandler() {} },
+      CEStoryChastityOverride: { installOnRunner() {} },
+      CEStoryRecipeRunner: { inspect() {}, launch() {} },
+      CEStoryEvents: { list() {}, launch() {} },
     },
   };
   const fullResult = policy.assessHostCapabilities(fullHost);
@@ -432,4 +437,5 @@ test('assessHostCapabilities inspects SugarCube/DoL runtime APIs, optional event
   assert.equal(fullResult.facadeReady, true);
   assert.equal(fullResult.ready, true);
   assert.deepEqual(fullResult.facadeMissing, []);
+  assert.equal(Object.hasOwn(fullResult.capabilities.facade, 'directEntry'), false);
 });

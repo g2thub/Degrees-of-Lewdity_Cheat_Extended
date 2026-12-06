@@ -159,12 +159,6 @@ SUFFIX_V2 = ''');
             sandbox: 0,
             live: 0,
             chastity: 0,
-            candidate: 0,
-            cataloged: 0,
-            "condition-planned": 0,
-            "direct-safe": 0,
-            "source-adapted": 0,
-            verified: 0,
         };
         for (const event of events) {
             if (event.playabilityTier === "L1") result.L1 += 1;
@@ -172,17 +166,12 @@ SUFFIX_V2 = ''');
             if (event.defaultMode === "sandbox") result.sandbox += 1;
             else if (event.defaultMode === "live") result.live += 1;
             if (hasChastityTag(event)) result.chastity += 1;
-            if (Object.prototype.hasOwnProperty.call(result, event.adaptationStatus)) {
-                result[event.adaptationStatus] += 1;
-            }
         }
         return Object.freeze(result);
     }
 
     function enabledEvents(events = EVENTS) {
-        return events.filter(event =>
-            event.playabilityTier === "L1" || event.playabilityTier === "L2" || event.adaptationStatus === "verified"
-        );
+        return events.filter(event => event.playabilityTier === "L1" || event.playabilityTier === "L2");
     }
 
     function tierCounts(events = EVENTS) {
@@ -247,30 +236,6 @@ SUFFIX_V2 = ''');
         return [...groups.values()].map(Object.freeze);
     }
 
-    function seriesProgress(events = EVENTS) {
-        const groups = new Map();
-        for (const event of events) {
-            const seriesId = event.seriesId || event.groupId;
-            const current = groups.get(seriesId) || {
-                seriesId,
-                title: event.seriesTitle || event.groupTitle || seriesId,
-                titleZhCN: event.seriesTitleZhCN || event.groupTitleZhCN || seriesId,
-                total: 0,
-                verified: 0,
-                adapted: 0,
-                L1: 0,
-                L2: 0,
-            };
-            current.total += 1;
-            if (event.adaptationStatus === "verified") current.verified += 1;
-            if (["source-adapted", "verified"].includes(event.adaptationStatus)) current.adapted += 1;
-            if (event.playabilityTier === "L1") current.L1 += 1;
-            else if (event.playabilityTier === "L2") current.L2 += 1;
-            groups.set(seriesId, current);
-        }
-        return [...groups.values()].map(Object.freeze);
-    }
-
     function byInteractionForm(interactionForm, events = EVENTS) {
         return events.filter(event => event.interactionForm === interactionForm);
     }
@@ -331,7 +296,6 @@ SUFFIX_V2 = ''');
         tierCounts,
         interactionFormProgress,
         groupProgress,
-        seriesProgress,
         byInteractionForm,
         byTag,
         validate,
@@ -393,7 +357,7 @@ LEGACY_L2_ADAPTERS = {
     },
     "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines": {
         "adapterKey": "CEStoryMineAdapter",
-        "entryPassage": "Mine",
+        "entryPassage": "Mine Return",
         "storyStart": "Mine",
     },
     "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines-escape": {

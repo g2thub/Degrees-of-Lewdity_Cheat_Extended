@@ -717,7 +717,7 @@
         if (typeof host?.confirmChastityEquip === "function") {
             return host.confirmChastityEquip(payload) === true;
         }
-        const message = `「${title}」在就地触发前需要为当前存档临时佩戴贞操装备（${targetItem.name}${targetItem.origin ? `，来源：${targetItem.origin}` : ""}），这会修改当前穿戴与衣柜中的生殖器装备。确认继续？`;
+        const message = `事件入口「${title}」受贞操带优先覆盖规则约束，在就地触发前需为当前存档临时佩戴匹配贞操装备（${targetItem.name}${targetItem.origin ? `，来源：${targetItem.origin}` : ""}），这会改动当前穿戴与衣柜中的对应装备。确认继续？`;
         if (typeof options?.confirm === "function") return options.confirm(message) === true;
         if (typeof host?.confirm === "function") return host.confirm(message) === true;
         return false;

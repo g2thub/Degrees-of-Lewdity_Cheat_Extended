@@ -149,3 +149,40 @@ test('missing bridge operations return a typed availability diagnostic', () => {
   assert.equal(result.diagnostics[0].code, 'native-clothing-api-unavailable');
   assert.equal(result.diagnostics[0].operation, 'readSnapshot');
 });
+
+test('Slice 3 (#58): browserHost fails closed at inspect time when Wikifier or exposure() is missing', () => {
+  const baseV = {
+    worn: {
+      over_upper: naked(), upper: naked(), under_upper: naked(),
+      over_lower: naked(), lower: naked(), under_lower: naked(), feet: naked(),
+    },
+    wardrobe: {
+      over_upper: [garment('coat')], upper: [], under_upper: [],
+      over_lower: [garment('trousers')], lower: [], under_lower: [], feet: [],
+    },
+    exposed: 1,
+    exposedRaw: 1,
+  };
+
+  // Missing Wikifier.wikifyEval -> wearFromWardrobe is null & createTransaction fails closed
+  const noWikiHost = clothing.browserHost({
+    V: clothing.cloneValue(baseV),
+    exposure: () => {},
+  });
+  assert.equal(noWikiHost.wearFromWardrobe, null);
+  const noWikiTx = clothing.createTransaction(noWikiHost);
+  assert.equal(noWikiTx.ok, false);
+  assert.equal(noWikiTx.diagnostics[0].code, 'native-clothing-api-unavailable');
+  assert.equal(noWikiTx.diagnostics[0].operation, 'wearFromWardrobe');
+
+  // Missing exposure() -> recalculateExposure is null & createTransaction fails closed with native-exposure-api-unavailable
+  const noExposureHost = clothing.browserHost({
+    V: clothing.cloneValue(baseV),
+    Wikifier: { wikifyEval: () => {} },
+  });
+  assert.equal(noExposureHost.recalculateExposure, null);
+  const noExpTx = clothing.createTransaction(noExposureHost);
+  assert.equal(noExpTx.ok, false);
+  assert.equal(noExpTx.diagnostics[0].code, 'native-exposure-api-unavailable');
+  assert.equal(noExpTx.diagnostics[0].operation, 'recalculateExposure');
+});
