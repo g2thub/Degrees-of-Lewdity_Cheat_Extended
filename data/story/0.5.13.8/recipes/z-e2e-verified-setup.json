@@ -2475,7 +2475,53 @@
           },
           "shopHunt": {
             "timer": 0,
-            "item": "shirt"
+            "locations": {},
+            "borders": {
+              "x": [
+                0,
+                0
+              ],
+              "y": [
+                0,
+                0
+              ]
+            },
+            "shop": {
+              "door": {
+                "position": [
+                  0,
+                  0
+                ],
+                "side": "",
+                "open": false
+              },
+              "shuffle": {
+                "count": 0,
+                "max": 1,
+                "history": []
+              },
+              "state": "",
+              "mannequins": 6,
+              "footsteps": false
+            },
+            "item": {},
+            "player": {
+              "hide": 0,
+              "points": 0,
+              "action": "",
+              "state": "active",
+              "position": [
+                0,
+                0
+              ],
+              "seen": [],
+              "history": []
+            },
+            "commands": [],
+            "actors": [],
+            "actorsArchive": [],
+            "context": "game",
+            "turns": 0
           },
           "forest_shop_hunt": {
             "timer": 0
@@ -2488,7 +2534,53 @@
         "variables": {
           "shopHunt": {
             "timer": 0,
-            "item": "shirt"
+            "locations": {},
+            "borders": {
+              "x": [
+                0,
+                0
+              ],
+              "y": [
+                0,
+                0
+              ]
+            },
+            "shop": {
+              "door": {
+                "position": [
+                  0,
+                  0
+                ],
+                "side": "",
+                "open": false
+              },
+              "shuffle": {
+                "count": 0,
+                "max": 1,
+                "history": []
+              },
+              "state": "",
+              "mannequins": 6,
+              "footsteps": false
+            },
+            "item": {},
+            "player": {
+              "hide": 0,
+              "points": 0,
+              "action": "",
+              "state": "active",
+              "position": [
+                0,
+                0
+              ],
+              "seen": [],
+              "history": []
+            },
+            "commands": [],
+            "actors": [],
+            "actorsArchive": [],
+            "context": "game",
+            "turns": 0
           },
           "forest_shop_hunt": {
             "timer": 0
@@ -2746,7 +2838,24 @@
         "variables": {
           "molestationstart": 1,
           "sexRitual": {
-            "tentacles": 4
+            "virginity": [],
+            "penetrated": false,
+            "purge": 0,
+            "arousal": 0,
+            "gwylanOrgasms": 0,
+            "gwylanOrgasmsBlocked": 0,
+            "playerOrgasms": 0,
+            "orgasmTarget": 4,
+            "playerOrgasmsFailed": 0,
+            "playerOrgasmsResisted": 0,
+            "tentacles": 4,
+            "hypnosis": "",
+            "wolfbrew": false,
+            "willContest": "none",
+            "timerToforceEnd": 100,
+            "bondageTattooSeen": false,
+            "bondage": false,
+            "fluid": 0
           }
         },
         "npcs": {
@@ -2788,10 +2897,24 @@
           "molestationstart": 1,
           "chasestart": 1,
           "huntGame": {
+            "turn": 1,
+            "end": "ambushSuccess",
+            "hunter": "other",
+            "hunterKnown": false,
+            "adversary": "Gwylan",
+            "adversaryText": "Gwylan",
+            "adversaryKnown": true,
+            "otherTracked": false,
+            "otherAction": "",
+            "playerHealth": 3,
+            "playerTracked": false,
+            "playerTrackedKnown": false,
+            "playerAction": "",
+            "consensual": 1,
+            "event": "",
             "chaseDistance": 2,
             "distance": 2,
             "otherHealth": 3,
-            "adversaryText": "Gwylan",
             "skills": {
               "athleticsMin": 200,
               "athleticsMax": 400,
@@ -2820,8 +2943,23 @@
         "variables": {
           "gwylanTalked": [],
           "sexRitual": {
-            "bondage": 0,
-            "hypnosis": 0,
+            "virginity": [],
+            "penetrated": false,
+            "purge": 0,
+            "arousal": 0,
+            "gwylanOrgasms": 0,
+            "gwylanOrgasmsBlocked": 0,
+            "playerOrgasms": 0,
+            "orgasmTarget": 4,
+            "playerOrgasmsFailed": 0,
+            "playerOrgasmsResisted": 0,
+            "tentacles": 0,
+            "hypnosis": "",
+            "wolfbrew": false,
+            "willContest": "none",
+            "timerToforceEnd": 100,
+            "bondageTattooSeen": false,
+            "bondage": false,
             "fluid": 0
           }
         },
@@ -2842,8 +2980,23 @@
         "variables": {
           "gwylanSeen": [],
           "sexRitual": {
-            "bondage": 0,
-            "hypnosis": 0,
+            "virginity": [],
+            "penetrated": false,
+            "purge": 0,
+            "arousal": 0,
+            "gwylanOrgasms": 0,
+            "gwylanOrgasmsBlocked": 0,
+            "playerOrgasms": 0,
+            "orgasmTarget": 4,
+            "playerOrgasmsFailed": 0,
+            "playerOrgasmsResisted": 0,
+            "tentacles": 0,
+            "hypnosis": "",
+            "wolfbrew": false,
+            "willContest": "none",
+            "timerToforceEnd": 100,
+            "bondageTattooSeen": false,
+            "bondage": false,
             "fluid": 0
           }
         },
@@ -2891,14 +3044,50 @@
             "turn": 1,
             "end": "ambushSuccess",
             "otherHealth": 1,
-            "adversaryText": "Gwylan"
+            "hunter": "other",
+            "hunterKnown": false,
+            "adversary": "Gwylan",
+            "adversaryText": "Gwylan",
+            "adversaryKnown": true,
+            "otherTracked": false,
+            "otherAction": "",
+            "playerHealth": 3,
+            "playerTracked": false,
+            "playerTrackedKnown": false,
+            "playerAction": "",
+            "consensual": 1,
+            "event": "",
+            "distance": 5,
+            "skills": {
+              "danceMin": 400,
+              "danceMax": 700,
+              "athleticsMin": 400,
+              "athleticsMax": 700,
+              "skulduggeryMin": 400,
+              "skulduggeryMax": 800
+            }
           },
           "beastRitual": {
             "lure": 0
           },
           "sexRitual": {
-            "bondage": 0,
-            "hypnosis": 0,
+            "virginity": [],
+            "penetrated": false,
+            "purge": 0,
+            "arousal": 0,
+            "gwylanOrgasms": 0,
+            "gwylanOrgasmsBlocked": 0,
+            "playerOrgasms": 0,
+            "orgasmTarget": 4,
+            "playerOrgasmsFailed": 0,
+            "playerOrgasmsResisted": 0,
+            "tentacles": 0,
+            "hypnosis": "",
+            "wolfbrew": false,
+            "willContest": "none",
+            "timerToforceEnd": 100,
+            "bondageTattooSeen": false,
+            "bondage": false,
             "fluid": 0
           }
         }
@@ -2923,8 +3112,23 @@
         "variables": {
           "gwylanSeen": [],
           "sexRitual": {
-            "bondage": 0,
-            "hypnosis": 0,
+            "virginity": [],
+            "penetrated": false,
+            "purge": 0,
+            "arousal": 0,
+            "gwylanOrgasms": 0,
+            "gwylanOrgasmsBlocked": 0,
+            "playerOrgasms": 0,
+            "orgasmTarget": 4,
+            "playerOrgasmsFailed": 0,
+            "playerOrgasmsResisted": 0,
+            "tentacles": 0,
+            "hypnosis": "",
+            "wolfbrew": false,
+            "willContest": "none",
+            "timerToforceEnd": 100,
+            "bondageTattooSeen": false,
+            "bondage": false,
             "fluid": 0
           },
           "worship": {
@@ -2990,8 +3194,23 @@
         "variables": {
           "gwylanSeen": [],
           "sexRitual": {
-            "bondage": 0,
-            "hypnosis": 0,
+            "virginity": [],
+            "penetrated": false,
+            "purge": 0,
+            "arousal": 0,
+            "gwylanOrgasms": 0,
+            "gwylanOrgasmsBlocked": 0,
+            "playerOrgasms": 0,
+            "orgasmTarget": 4,
+            "playerOrgasmsFailed": 0,
+            "playerOrgasmsResisted": 0,
+            "tentacles": 0,
+            "hypnosis": "",
+            "wolfbrew": false,
+            "willContest": "none",
+            "timerToforceEnd": 100,
+            "bondageTattooSeen": false,
+            "bondage": false,
             "fluid": 0
           }
         },
@@ -3040,8 +3259,23 @@
         "variables": {
           "gwylanSeen": [],
           "sexRitual": {
-            "bondage": 0,
-            "hypnosis": 0,
+            "virginity": [],
+            "penetrated": false,
+            "purge": 0,
+            "arousal": 0,
+            "gwylanOrgasms": 0,
+            "gwylanOrgasmsBlocked": 0,
+            "playerOrgasms": 0,
+            "orgasmTarget": 4,
+            "playerOrgasmsFailed": 0,
+            "playerOrgasmsResisted": 0,
+            "tentacles": 0,
+            "hypnosis": "",
+            "wolfbrew": false,
+            "willContest": "none",
+            "timerToforceEnd": 100,
+            "bondageTattooSeen": false,
+            "bondage": false,
             "fluid": 0
           }
         },
@@ -3062,8 +3296,23 @@
         "variables": {
           "gwylanSeen": [],
           "sexRitual": {
-            "bondage": 0,
-            "hypnosis": 0,
+            "virginity": [],
+            "penetrated": false,
+            "purge": 0,
+            "arousal": 0,
+            "gwylanOrgasms": 0,
+            "gwylanOrgasmsBlocked": 0,
+            "playerOrgasms": 0,
+            "orgasmTarget": 4,
+            "playerOrgasmsFailed": 0,
+            "playerOrgasmsResisted": 0,
+            "tentacles": 0,
+            "hypnosis": "",
+            "wolfbrew": false,
+            "willContest": "none",
+            "timerToforceEnd": 100,
+            "bondageTattooSeen": false,
+            "bondage": false,
             "fluid": 0
           }
         },
@@ -16598,7 +16847,30 @@
           "mine": {
             "time": 0,
             "depth": 1,
-            "sus": 0
+            "sus": 0,
+            "hope": 10,
+            "bomb": {
+              "parts": 0,
+              "progress": 0
+            },
+            "job": {
+              "list": [],
+              "mining": {
+                "shackle": 8
+              },
+              "cleaning": {}
+            },
+            "favor": {
+              "job": {}
+            },
+            "distraction": {},
+            "setup": {},
+            "gemPool": [],
+            "tunnel": {
+              "collapse": 0,
+              "diamond": 0,
+              "intro": 0
+            }
           },
           "allure": 10000,
           "settings.slimesEnabled": true,
@@ -16619,7 +16891,30 @@
           "mine": {
             "time": 0,
             "depth": 1,
-            "sus": 0
+            "sus": 0,
+            "hope": 10,
+            "bomb": {
+              "parts": 0,
+              "progress": 0
+            },
+            "job": {
+              "list": [],
+              "mining": {
+                "shackle": 8
+              },
+              "cleaning": {}
+            },
+            "favor": {
+              "job": {}
+            },
+            "distraction": {},
+            "setup": {},
+            "gemPool": [],
+            "tunnel": {
+              "collapse": 0,
+              "diamond": 0,
+              "intro": 0
+            }
           },
           "allure": 10000,
           "settings.tentaclesEnabled": true,

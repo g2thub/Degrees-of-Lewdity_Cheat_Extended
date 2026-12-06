@@ -533,10 +533,18 @@ async function readDomRuntimeProbe(page) {
     };
   });
 
+  const rawErrMatch = RAW_ERROR_TEXT_RE.exec(raw.passageText);
+  const rawErrorTextMatch = rawErrMatch
+    ? raw.passageText.slice(
+        Math.max(0, rawErrMatch.index - 80),
+        Math.min(raw.passageText.length, rawErrMatch.index + rawErrMatch[0].length + 120),
+      )
+    : null;
   return {
     ...raw,
     passageEmpty: raw.passageText.length === 0,
-    hasRawErrorText: RAW_ERROR_TEXT_RE.test(raw.passageText),
+    hasRawErrorText: Boolean(rawErrMatch),
+    rawErrorTextMatch,
     passageSnippet: raw.passageText.slice(0, 350),
   };
 }
@@ -692,6 +700,7 @@ async function runSingleStoryEvent(sessionState, browser, readyUrl, blockedReque
     dolErrorsLog: domProbe.dolErrorsLog,
     endEventError: domProbe.endEventError,
     hasRawErrorText: domProbe.hasRawErrorText,
+    rawErrorTextMatch: domProbe.rawErrorTextMatch,
     passageEmpty: domProbe.passageEmpty,
     linkCount: domProbe.linkCount,
     pendingRuntimeAfter: domProbe.pendingRuntime,
@@ -792,6 +801,7 @@ async function runFullMapTeleportSuite(sessionState, browser, readyUrl, blockedR
       dolErrorsLog: domProbe.dolErrorsLog,
       endEventError: domProbe.endEventError,
       hasRawErrorText: domProbe.hasRawErrorText,
+      rawErrorTextMatch: domProbe.rawErrorTextMatch,
       passageEmpty: domProbe.passageEmpty,
       linkCount: domProbe.linkCount,
       pendingRuntimeAfter: domProbe.pendingRuntime,
@@ -857,6 +867,7 @@ async function runFullMapTeleportSuite(sessionState, browser, readyUrl, blockedR
       dolErrorsLog: domProbe.dolErrorsLog,
       endEventError: domProbe.endEventError,
       hasRawErrorText: domProbe.hasRawErrorText,
+      rawErrorTextMatch: domProbe.rawErrorTextMatch,
       passageEmpty: domProbe.passageEmpty,
       linkCount: domProbe.linkCount,
       pendingRuntimeAfter: domProbe.pendingRuntime,
@@ -1032,6 +1043,7 @@ async function runUiClickThroughSuite(sessionState, browser, readyUrl, blockedRe
       dolErrorsLog: domProbe.dolErrorsLog,
       endEventError: domProbe.endEventError,
       hasRawErrorText: domProbe.hasRawErrorText,
+      rawErrorTextMatch: domProbe.rawErrorTextMatch,
       passageEmpty: domProbe.passageEmpty,
       linkCount: domProbe.linkCount,
       pendingRuntimeAfter: domProbe.pendingRuntime,
