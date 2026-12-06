@@ -11,6 +11,7 @@
             if (installed) return true;
             const setup = target.setup;
             if (!setup || (typeof setup !== "object" && typeof setup !== "function")) return false;
+            if (!Object.isExtensible(setup)) return false;
             setup.CECombatRestraint = pluginApi;
             installed = true;
             if (target.document && target.jQuery) pluginApi.installRuntime(pluginApi.browserEnvironment(target));
@@ -106,6 +107,13 @@
         return config;
     }
 
+    function isActiveNpc(npc) {
+        if (!npc || typeof npc !== "object") return false;
+        if (npc.active === 0 || npc.active === false) return false;
+        if (npc.stance === "defeated") return false;
+        return npc.active === "active" || npc.health != null || Boolean(npc.type || npc.enemytype);
+    }
+
     function classifyCombat(V) {
         const type = String(V.enemytype || "").toLowerCase();
         if (type === "machine") return "machine";
@@ -113,7 +121,7 @@
         if (["beast", "animal"].includes(type)) return "animal";
         if (type.includes("tentacle")) return "tentacle";
         if (["man", "human", "npc"].includes(type)) return "human";
-        const activeTypes = Array.isArray(V.NPCList) ? V.NPCList.filter(npc => npc && npc.active !== 0).map(npc => String(npc.type || npc.enemytype || "").toLowerCase()) : [];
+        const activeTypes = Array.isArray(V.NPCList) ? V.NPCList.filter(isActiveNpc).map(npc => String(npc.type || npc.enemytype || "").toLowerCase()) : [];
         if (activeTypes.some(value => ["wolf", "dog", "beast", "animal", "boar", "horse", "dolphin", "bird"].some(kind => value.includes(kind)))) return "animal";
         if (activeTypes.some(value => ["man", "woman", "human", "boy", "girl", "npc"].some(kind => value.includes(kind)))) return "human";
         return "other";
@@ -200,7 +208,7 @@
 
     function chooseActor(V, rng = Math.random) {
         const active = Array.isArray(V.NPCList)
-            ? V.NPCList.map((npc, index) => ({ npc, index })).filter(entry => entry.npc && entry.npc.active !== 0)
+            ? V.NPCList.map((npc, index) => ({ npc, index })).filter(entry => isActiveNpc(entry.npc))
             : [];
         if (!active.length) return null;
         return active[Math.floor(Math.max(0, Math.min(0.999999999, rng())) * active.length)].index;
@@ -219,7 +227,12 @@
                 const node = document.createElement("div");
                 node.id = id;
                 node.hidden = true;
-                node.style = node.style || {};
+                if (!node.style) {
+                    node.style = {};
+                }
+                if (typeof node.style === "object") {
+                    node.style.display = "none";
+                }
                 if (id === alreadyOwnedId && typeof node.setAttribute === "function") {
                     node.setAttribute("data-category", inventoryCategory);
                     node.setAttribute("data-index", index);
@@ -327,7 +340,7 @@
                 : undefined,
             NPCList: Array.isArray(V.NPCList)
                 ? V.NPCList.map(npc => (npc && typeof npc === "object"
-                    ? { active: npc.active, type: npc.type, enemytype: npc.enemytype }
+                    ? { active: npc.active, stance: npc.stance, health: npc.health, type: npc.type, enemytype: npc.enemytype }
                     : npc))
                 : undefined,
             CE_combatRestraintConfig: cloneConfigForSimulation(V.CE_combatRestraintConfig)

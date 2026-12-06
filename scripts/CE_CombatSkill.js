@@ -364,6 +364,7 @@ setup.myModCombatSkill.hasNpcState = function (states) {
 
     return V.NPCList.some(npc =>
         npc &&
+        npc.stance !== 'defeated' &&
         states.includes(npc.penis)
     );
 };
@@ -517,23 +518,25 @@ setup.myModCombatSkill.flushDefeatedNPCs = function () {
 
     let defeatedAny = false;
 
-    // 依序執行擊敗流程
-    queue.forEach(index => {
+    try {
+        // 依序執行擊敗流程
+        queue.forEach(index => {
 
-        if (setup.myModCombatSkill.defeatNpc(index)) {
-            defeatedAny = true;
+            if (setup.myModCombatSkill.defeatNpc(index)) {
+                defeatedAny = true;
+            }
+
+        });
+
+        // 若原版設定了新目標
+        // 同步更新所有 target 變數
+        if (defeatedAny && V.newtarget !== undefined) {
+            new Wikifier(null, '<<setnewtarget>>');
         }
-
-    });
-
-    // 清空本次結算資料
-    setup.myModCombatSkill.defeatQueue = [];
-    setup.myModCombatSkill.defeatDamageMap = {};
-
-    // 若原版設定了新目標
-    // 同步更新所有 target 變數
-    if (defeatedAny && V.newtarget !== undefined) {
-        new Wikifier(null, '<<setnewtarget>>');
+    } finally {
+        // 清空本次結算資料
+        setup.myModCombatSkill.defeatQueue = [];
+        setup.myModCombatSkill.defeatDamageMap = {};
     }
 
 };
@@ -577,7 +580,7 @@ setup.myModCombatSkill.mulPlayerStat = function (
 
 // 對單一 NPC 造成傷害，並同步扣除 V.enemyhealth
 setup.myModCombatSkill.damageTarget = function (target, damage) {
-    if (!target || target.health == null) return 0;
+    if (!target || target.health == null || target.stance === 'defeated') return 0;
 
     const oldHealth = Math.max(0, Number(target.health));
     const newHealth = Math.max(0, oldHealth - Number(damage || 0));
@@ -700,7 +703,8 @@ setup.myModCombatSkill.modEnemyStat = function (
         return Boolean(
             npc &&
             npc.health !== undefined &&
-            npc.health !== null
+            npc.health !== null &&
+            npc.stance !== 'defeated'
         );
     };
 
@@ -961,11 +965,12 @@ setup.myModCombatSkill.modEnemyStat = function (
                 }
                                 
                 if (skill.message) {
-                    setup.myModCombatSkill.messageQueue.push(
-                        typeof skill.message === 'function'
-                            ? skill.message(ctx)
-                            : skill.message
-                    );
+                    const message = typeof skill.message === 'function'
+                        ? skill.message(ctx)
+                        : skill.message;
+                    if (typeof message === 'string' && message.trim() !== '') {
+                        setup.myModCombatSkill.messageQueue.push(message);
+                    }
                 }
                 
                 // 處理擊敗事件
@@ -976,6 +981,8 @@ setup.myModCombatSkill.modEnemyStat = function (
             } catch (e) {
                 error('技能執行失敗', skill.id, e);
             } finally {
+                setup.myModCombatSkill.defeatQueue = [];
+                setup.myModCombatSkill.defeatDamageMap = {};
                 setup.myModCombatSkill.clearSelectedAction(ctx);
             }
         });
@@ -990,20 +997,28 @@ setup.myModCombatSkill.modEnemyStat = function (
     function displayMessages() {
         const queue = setup.myModCombatSkill.messageQueue;
 
-        if (!Array.isArray(queue) || queue.length === 0) return;
+        if (!Array.isArray(queue) || queue.length === 0) {
+            setup.myModCombatSkill.messageQueue = [];
+            return;
+        }
 
-        const slot = insertMessageAtFirstDiv('myModCombatSkillMessageSlot');
+        try {
+            const slot = insertMessageAtFirstDiv('myModCombatSkillMessageSlot');
 
-        if (!slot) return;
+            if (!slot) return;
 
-        queue.forEach(message => {
-            new Wikifier(
-                slot,
-                `<div class="my-mod-combat-skill-message">${message}</div>`
-            );
-        });
-
-        setup.myModCombatSkill.messageQueue = [];
+            queue.forEach(message => {
+                if (typeof message !== 'string' || message.trim() === '') return;
+                new Wikifier(
+                    slot,
+                    `<div class="my-mod-combat-skill-message">${message}</div>`
+                );
+            });
+        } catch (e) {
+            error('技能訊息顯示失敗', e);
+        } finally {
+            setup.myModCombatSkill.messageQueue = [];
+        }
     }
 
     $(document).on(':passagestart', function () {        
@@ -2460,7 +2475,7 @@ setup.myModCombatSkill.effects.demonTentacleTransfer = function (ctx) {
 
             tentacle.myModDemonTentacleMarked = true;
             
-            tentacle.myModOriginalFullDesc ??= tentacle.fullDesc;
+            tentacle.myModOriginalFullDesc ??= (tentacle.fullDesc ?? '觸手');
             tentacle.fullDesc =
             `被惡魔標記的${tentacle.myModOriginalFullDesc}`;
 
@@ -2574,7 +2589,7 @@ setup.myModCombatSkill.effects.tightenCrush = function (ctx) {
     );
 
     ctx.crushedTargets = crushedNPCs.map(
-        npc => npc.fullDescription
+        npc => npc.fullDescription ?? '對方'
     );
 
     crushedNPCs.forEach(npc => {
@@ -2617,6 +2632,11 @@ setup.myModCombatSkill.effects.tightenCrush = function (ctx) {
  * ========================================================================== */
 
 // 工具：
+const formatNpcPenisTargets = targets =>
+    (Array.isArray(targets) ? targets : [])
+        .filter(Boolean)
+        .map(target => `${target.fullDescription ?? '敵人'}的${target.penisdesc ?? '性器'}`);
+
 const handFreeCond = {
     leftaction: () => V.leftarm == 0,
     rightaction: () => V.rightarm == 0,
@@ -3042,8 +3062,9 @@ setup.myModCombatSkill.reg({
         const names = targets
             .filter(Boolean)
             .map(t => t.fullDescription ?? '敵人');
+        const targetText = names.length > 0 ? names.join('與') : '敵人';
 
-        return `你以惡魔的力量侵蝕${names.join('與')}的意志，使其逐漸沉溺於慾望之中。`;
+        return `你以惡魔的力量侵蝕${targetText}的意志，使其逐漸沉溺於慾望之中。`;
     }
 });
 
@@ -3069,8 +3090,9 @@ setup.myModCombatSkill.reg({
         const names = targets
             .filter(Boolean)
             .map(t => t.fullDescription ?? '敵人');
+        const targetText = names.length > 0 ? names.join('與') : '敵人';
 
-        return `你將惡魔的力量注入${names.join('與')}體內，將其慾望轉化為痛苦。`;
+        return `你將惡魔的力量注入${targetText}體內，將其慾望轉化為痛苦。`;
     }
 });
 
@@ -3123,13 +3145,11 @@ setup.myModCombatSkill.reg({
     effect: setup.myModCombatSkill.effects.demonCorrupt,
 
     message: ({ targets }) => {
-        const targetText = targets
-            .filter(Boolean)
-            .map(target =>
-                `${target.fullDescription}的${target.penisdesc}`
-            );
+        const targetText = formatNpcPenisTargets(targets);
 
-        if (targetText.length === 0) return;
+        if (targetText.length === 0) {
+            return '你主動迎合對方帶來的刺激，將自身的純潔逐漸轉化為魅魔的力量。';
+        }
 
         return `你主動迎合${targetText.join('與')}帶來的刺激，將自身的純潔逐漸轉化為魅魔的力量。`;
     }
@@ -3154,13 +3174,11 @@ setup.myModCombatSkill.reg({
     effect: setup.myModCombatSkill.effects.demonCorrupt,
 
     message: ({ targets }) => {
-        const targetText = targets
-            .filter(Boolean)
-            .map(target =>
-                `${target.fullDescription}的${target.penisdesc}`
-            );
+        const targetText = formatNpcPenisTargets(targets);
 
-        if (targetText.length === 0) return;
+        if (targetText.length === 0) {
+            return '你放棄了最後的矜持，主動迎合對方帶來的刺激，讓魅魔的力量在體內愈發強盛。';
+        }
 
         return `你放棄了最後的矜持，主動迎合${targetText.join('與')}帶來的刺激，讓魅魔的力量在體內愈發強盛。`;
     }
@@ -3440,13 +3458,11 @@ setup.myModCombatSkill.reg({
     effect: setup.myModCombatSkill.effects.catLick,
 
     message: ({ targets }) => {
-        const targetText = targets
-            .filter(Boolean)
-            .map(target =>
-                `${target.fullDescription}的${target.penisdesc}`
-            );
+        const targetText = formatNpcPenisTargets(targets);
 
-        if (targetText.length === 0) return;
+        if (targetText.length === 0) {
+            return '你像貓一樣用帶著倒刺的舌頭舔舐對方，讓對方變得更加性奮。';
+        }
 
         return `你像貓一樣用帶著倒刺的舌頭舔舐${targetText.join('與')}，讓對方變得更加性奮。`;
     }
@@ -3494,13 +3510,11 @@ setup.myModCombatSkill.reg({
     effect: setup.myModCombatSkill.effects.catHeat,
 
     message: ({ targets }) => {
-        const targetText = targets
-            .filter(Boolean)
-            .map(target =>
-                `${target.fullDescription}的${target.penisdesc}`
-            );
+        const targetText = formatNpcPenisTargets(targets);
 
-        if (targetText.length === 0) return;
+        if (targetText.length === 0) {
+            return '貓科的本能在你體內甦醒，你正忘我的壓榨對方以滿足本能。';
+        }
 
         return `貓科的本能在你體內甦醒，你正忘我的壓榨${targetText.join('與')}以滿足本能。`;
     }
@@ -3589,7 +3603,7 @@ setup.myModCombatSkill.reg({
     color: () => 'pink',
 
     difficulty: () =>
-        '發出安撫性的呼嚕聲，降低自身壓力、疼痛與性奮，並對所有觸手造成微量干擾。',
+        '發出安撫性的呼嚕聲，降低自身壓力與疼痛、略微提升性奮，並對所有觸手造成微量干擾。',
 
     order: -32,
 
@@ -3604,10 +3618,10 @@ setup.myModCombatSkill.reg({
         }
         
         if (list.length === 0) {
-            return `你發出低沉的<span class="pink">呼嚕聲</span>，讓自己稍微冷靜下來。`;
+            return `你發出低沉的<span class="pink">呼嚕聲</span>，壓力與疼痛稍稍緩解，身體卻也悄然泛起一陣燥熱。`;
         }
         
-        return `你發出低沉而規律的<span class="pink">呼嚕聲</span>。震動讓你稍微冷靜下來，也使${list.join('、')}的動作變得遲緩。`;
+        return `你發出低沉而規律的<span class="pink">呼嚕聲</span>，在舒緩壓力與疼痛的同時喚起些許燥熱，也讓${list.join('、')}的動作變得遲緩。`;
     }
 });
 
@@ -3707,8 +3721,9 @@ setup.myModCombatSkill.reg({
     effect: setup.myModCombatSkill.effects.tightenCrush,
 
     message: (ctx) => {
-        const names = ctx.crushedTargets ?? [];
-        return `你猛然收緊肌肉，劇烈的反抗讓${names.join('、')}發出痛苦的哀嚎，被迫退出了你的身體。`;
+        const names = (ctx.crushedTargets ?? []).filter(Boolean);
+        const targetText = names.length > 0 ? names.join('、') : '對方';
+        return `你猛然收緊肌肉，劇烈的反抗讓${targetText}發出痛苦的哀嚎，被迫退出了你的身體。`;
     }
 });
 

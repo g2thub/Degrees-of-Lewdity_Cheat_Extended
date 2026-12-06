@@ -24,7 +24,10 @@ function createCombatSkillHost(options = {}) {
   }
 
   const document = {
-    getElementById() {
+    getElementById(id) {
+      if (id === 'passage-content' && options.passageContent) {
+        return options.passageContent;
+      }
       return null;
     },
     createElement(tag) {
@@ -45,10 +48,25 @@ function createCombatSkillHost(options = {}) {
           this.firstChild = child;
           return child;
         },
-        querySelector() {
+        querySelector(sel) {
+          if (sel && sel.startsWith('#')) {
+            const targetId = sel.slice(1);
+            const walk = node => {
+              for (const child of node.children || []) {
+                if (child.id === targetId) return child;
+                const nested = walk(child);
+                if (nested) return nested;
+              }
+              return null;
+            };
+            return walk(this);
+          }
           return null;
         },
-        querySelectorAll() {
+        querySelectorAll(sel) {
+          if (sel === ':scope > div') {
+            return this.children.filter(c => c.tagName === 'DIV');
+          }
           return [];
         },
       };
@@ -947,6 +965,254 @@ test('demonTentacleTransfer initializes missing tentaclehealthstart and tentacle
   assert.equal(Number.isFinite(freeNoHealth.tentaclehealthstart), true);
   assert.equal(freeNoHealth.tentaclehealth, 10);
   assert.equal(freeNoHealth.tentaclehealthstart, 25);
+});
+
+test('combat skill messages never emit literal undefined from empty targets, missing metadata, or queue noise', () => {
+  const host = createCombatSkillHost({
+    V: {
+      combat: 1,
+      demonbuild: 60,
+      catbuild: 60,
+      purity: 500,
+      arousal: 1000,
+      enemyarousal: 0,
+      enemyarousalmax: 1000,
+      vaginaaction: 'demonCorrupt',
+      vaginatarget: 99, // missing target -> empty targets
+      mouthaction: 'demonCorruptMouth',
+      mouthtarget: 99,
+      NPCList: [
+        { health: 100, healthmax: 100, penis: 'vagina' }, // missing fullDescription & penisdesc
+      ],
+      tentacles: {
+        max: 2,
+        active: 2,
+        0: { id: 0, head: 'vagina', shaft: 'waist', tentaclehealth: 20, tentaclehealthstart: 20 },
+        1: { id: 1, head: 0, shaft: 0, tentaclehealth: 15, tentaclehealthstart: 15 }, // missing fullDesc
+      },
+    },
+  });
+
+  const { V, setup } = host.context;
+
+  // 1. Empty targets on demonCorrupt & demonCorruptMouth must queue non-empty strings without "undefined"
+  host.trigger(':passagestart');
+  assert.equal(setup.myModCombatSkill.messageQueue.length, 2);
+  for (const msg of setup.myModCombatSkill.messageQueue) {
+    assert.equal(typeof msg, 'string');
+    assert.equal(msg.includes('undefined'), false, `unexpected undefined in message: ${msg}`);
+  }
+
+  // 2. Missing fullDescription / penisdesc on targets in catLick & catHeat must use fallbacks
+  setup.myModCombatSkill.messageQueue = [];
+  V.mouthaction = 'catLick';
+  V.mouthtarget = 0;
+  V.anusaction = 'catHeat';
+  V.anustarget = 0;
+  host.trigger(':passagestart');
+  assert.equal(setup.myModCombatSkill.messageQueue.length, 2);
+  for (const msg of setup.myModCombatSkill.messageQueue) {
+    assert.equal(msg.includes('undefined'), false, `unexpected undefined in target message: ${msg}`);
+  }
+
+  // 3. Empty targets on catLick & catHeat must not produce undefined
+  setup.myModCombatSkill.messageQueue = [];
+  V.mouthaction = 'catLick';
+  V.mouthtarget = 99;
+  V.anusaction = 'catHeat';
+  V.anustarget = 99;
+  host.trigger(':passagestart');
+  assert.equal(setup.myModCombatSkill.messageQueue.length, 2);
+  for (const msg of setup.myModCombatSkill.messageQueue) {
+    assert.equal(typeof msg, 'string');
+    assert.equal(msg.includes('undefined'), false);
+  }
+
+  // 4. demonTentacleTransfer with missing tentacle.fullDesc must not set "被惡魔標記的undefined"
+  setup.myModCombatSkill.messageQueue = [];
+  V.vaginaaction = 'demonTentacleTransfer';
+  host.trigger(':passagestart');
+  assert.equal(V.tentacles[1].fullDesc.includes('undefined'), false, `got ${V.tentacles[1].fullDesc}`);
+  assert.equal(setup.myModCombatSkill.messageQueue.every(m => typeof m === 'string' && !m.includes('undefined')), true);
+
+  // 5. Custom skill returning undefined or null/undefined entries in messageQueue must never wikify "undefined"
+  const passageContent = host.context.document.createElement('div');
+  passageContent.id = 'passage-content';
+  passageContent.appendChild(host.context.document.createElement('div'));
+  const renderHost = createCombatSkillHost({
+    passageContent,
+    V: { combat: 1, leftaction: 'testUndefMsg' },
+  });
+  renderHost.context.setup.myModCombatSkill.reg({
+    id: 'test.undefMsg',
+    actionType: ['leftaction'],
+    value: 'testUndefMsg',
+    effect() {},
+    message() { return undefined; },
+  });
+  renderHost.trigger(':passagestart');
+  renderHost.context.setup.myModCombatSkill.messageQueue.push(undefined, null, '   ', 'ok');
+  renderHost.trigger(':passagedisplay');
+  assert.equal(renderHost.wikifierCalls.length, 1);
+  assert.equal(renderHost.wikifierCalls[0].text.includes('ok'), true);
+  assert.equal(renderHost.wikifierCalls[0].text.includes('undefined'), false);
+});
+
+test('combat skill flushes and clears defeatQueue and messageQueue in finally even on insertion failure or Wikifier throw', () => {
+  // 1. Missing #passage-content (!slot) still clears messageQueue so stale messages do not replay
+  const noSlotHost = createCombatSkillHost({
+    V: { combat: 1 },
+  });
+  noSlotHost.context.setup.myModCombatSkill.messageQueue.push('stale message');
+  noSlotHost.trigger(':passagedisplay');
+  assert.equal(noSlotHost.context.setup.myModCombatSkill.messageQueue.length, 0);
+
+  // 2. Throwing Wikifier during displayMessages still clears messageQueue in finally
+  const passageContent = noSlotHost.context.document.createElement('div');
+  passageContent.id = 'passage-content';
+  passageContent.appendChild(noSlotHost.context.document.createElement('div'));
+  const throwRenderHost = createCombatSkillHost({
+    passageContent,
+    V: { combat: 1 },
+    onWikify() {
+      throw new Error('wikify failed');
+    },
+  });
+  throwRenderHost.context.setup.myModCombatSkill.messageQueue.push('boom message');
+  assert.doesNotThrow(() => throwRenderHost.trigger(':passagedisplay'));
+  assert.equal(throwRenderHost.context.setup.myModCombatSkill.messageQueue.length, 0);
+  assert.equal(throwRenderHost.consoleErrors.length > 0, true);
+
+  // 3. Throwing mid-effect after queueDefeatNPC and throwing inside flushDefeatedNPCs clear defeatQueue/defeatDamageMap
+  const npc = { fullDescription: 'Target', health: 10, healthmax: 100 };
+  const defeatThrowHost = createCombatSkillHost({
+    V: {
+      combat: 1,
+      leftaction: 'testQueueAndThrow',
+      lefttarget: 0,
+      NPCList: [npc],
+    },
+    onWikify(output, text) {
+      if (text.includes('<<defeatnpc')) {
+        throw new Error('defeatnpc failed');
+      }
+    },
+  });
+  defeatThrowHost.context.setup.myModCombatSkill.reg({
+    id: 'test.queueAndThrow',
+    actionType: ['leftaction'],
+    value: 'testQueueAndThrow',
+    effect(ctx) {
+      ctx.skill;
+      defeatThrowHost.context.setup.myModCombatSkill.damageTarget(npc, 10);
+      throw new Error('effect failed after queuing defeat');
+    },
+  });
+  defeatThrowHost.trigger(':passagestart');
+  assert.deepEqual(Array.from(defeatThrowHost.context.setup.myModCombatSkill.defeatQueue), []);
+  assert.deepEqual(JSON.parse(JSON.stringify(defeatThrowHost.context.setup.myModCombatSkill.defeatDamageMap)), {});
+
+  // Direct flushDefeatedNPCs throw also clears queues in finally
+  defeatThrowHost.context.setup.myModCombatSkill.queueDefeatNPC(npc, 10);
+  assert.throws(() => defeatThrowHost.context.setup.myModCombatSkill.flushDefeatedNPCs(), /defeatnpc failed/);
+  assert.deepEqual(Array.from(defeatThrowHost.context.setup.myModCombatSkill.defeatQueue), []);
+  assert.deepEqual(JSON.parse(JSON.stringify(defeatThrowHost.context.setup.myModCombatSkill.defeatDamageMap)), {});
+});
+
+test('isValidNPC and combat skills exclude already defeated NPCs from targeting, damaging, and healing', () => {
+  const defeatedNpc = {
+    fullDescription: 'DefeatedThug',
+    stance: 'defeated',
+    active: 'active',
+    health: 20,
+    healthmax: 100,
+    penis: 'mouth',
+  };
+  const activeNpc = {
+    fullDescription: 'ActiveThug',
+    stance: 0,
+    active: 'active',
+    health: 50,
+    healthmax: 100,
+    penis: 0,
+  };
+
+  const host = createCombatSkillHost({
+    V: {
+      combat: 1,
+      angelbuild: 60,
+      angelBanish: 3,
+      angelBanishMax: 3,
+      catbuild: 60,
+      enemyhealth: 50,
+      enemyhealthmax: 200,
+      enemyarousal: 100,
+      enemyanger: 0,
+      enemyangermax: 100,
+      enemytrust: 50,
+      NPCList: [defeatedNpc, activeNpc],
+    },
+  });
+
+  const { V, setup } = host.context;
+
+  assert.equal(setup.myModCombatSkill.isValidNPC(defeatedNpc), false);
+  assert.equal(setup.myModCombatSkill.isValidNPC(activeNpc), true);
+  assert.equal(setup.myModCombatSkill.getValidNPCByIndex(0), undefined);
+  assert.equal(setup.myModCombatSkill.getValidNPCByIndex(1), activeNpc);
+  assert.equal(setup.myModCombatSkill.hasMouthInsertion(), false);
+  assert.equal(setup.myModCombatSkill.damageTarget(defeatedNpc, 10), 0);
+  assert.equal(defeatedNpc.health, 20);
+
+  // angelPray must NOT heal defeatedNpc or add defeatedNpc's heal to V.enemyhealth
+  V.leftaction = 'angelPray';
+  host.trigger(':passagestart');
+  assert.equal(defeatedNpc.health, 20);
+  assert.equal(activeNpc.health, 55); // +5% of 100
+  assert.equal(V.enemyhealth, 55); // only activeNpc's +5, not +10
+
+  // holyLight must NOT damage defeatedNpc (even if only defeated NPC is targeted directly or in group)
+  V.leftaction = 'myModAngelHolyLight';
+  host.trigger(':passagestart');
+  assert.equal(defeatedNpc.health, 20);
+  assert.equal(activeNpc.health < 55, true);
+});
+
+test('catPurrTentacle tooltip and message prompt align with actual stat delta direction', () => {
+  const host = createCombatSkillHost({
+    V: {
+      combat: 1,
+      catbuild: 60,
+      stress: 2000,
+      pain: 50,
+      arousal: 1000,
+      mouthuse: 0,
+      mouthaction: 'catPurrTentacle',
+      tentacles: {
+        max: 1,
+        active: 1,
+        0: { id: 0, fullDesc: 'TentacleA', head: 0, shaft: 0, tentaclehealth: 20, tentaclehealthstart: 20 },
+      },
+    },
+  });
+
+  const action = host.registeredActions.find(a => a.id === 'catTransform.tentacle.purr.mouthaction');
+  assert.ok(action);
+  const diffText = action.difficulty();
+
+  host.trigger(':passagestart');
+  const { V, setup } = host.context;
+  const msgText = setup.myModCombatSkill.messageQueue[0] || '';
+
+  // Actual deltas: stress decreases, pain decreases, arousal increases (+200)
+  assert.equal(V.stress < 2000, true);
+  assert.equal(V.pain < 50, true);
+  assert.equal(V.arousal > 1000, true);
+
+  // Prompt must NOT falsely claim arousal is reduced, and must indicate arousal increase alongside stress/pain reduction
+  assert.equal(diffText.includes('疼痛與性奮'), false, `tooltip falsely claims reducing arousal: ${diffText}`);
+  assert.equal(diffText.includes('提升性奮') || diffText.includes('增加性奮'), true, `tooltip must state arousal increase: ${diffText}`);
+  assert.equal(msgText.includes('燥熱') || msgText.includes('性奮'), true, `message should align with arousal increase: ${msgText}`);
 });
 
 

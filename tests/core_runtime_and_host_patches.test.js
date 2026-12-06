@@ -65,6 +65,40 @@ test('clearCEVars exits cleanly when State or State.variables is unavailable', (
   assert.doesNotThrow(() => emptyStateHost.context.clearCEVars());
 });
 
+test('clearCEVars includes remaining active CE variables (CE_noAngelBanishLoss, CE_menuSortEnable, CE_specialHomesEnabled, CE_storyEventsUI, quick_swich)', () => {
+  const remainingActiveVars = [
+    'CE_noAngelBanishLoss',
+    'CE_menuSortEnable',
+    'CE_specialHomesEnabled',
+    'CE_storyEventsUI',
+    'quick_swich',
+    'CE_stallCostBase',
+    'CE_stallCostApplied',
+  ];
+  const V = {
+    money: 1000,
+    CE_noAngelBanishLoss: true,
+    CE_menuSortEnable: true,
+    CE_specialHomesEnabled: 1,
+    CE_storyEventsUI: { favorites: ['ev1'] },
+    quick_swich: ['shortcut1'],
+    CE_stallCostBase: 100,
+    CE_stallCostApplied: 300,
+  };
+  const host = createFakeHost({ V });
+  host.runScript('scripts/clearCEVars.js');
+
+  for (const name of remainingActiveVars) {
+    assert.equal(host.context.clearCEVarsList.includes(name), true, `clearCEVarsList missing ${name}`);
+  }
+
+  host.context.clearCEVars();
+  assert.equal(V.money, 1000);
+  for (const name of remainingActiveVars) {
+    assert.equal(Object.prototype.hasOwnProperty.call(V, name), false, `expected ${name} to be deleted`);
+  }
+});
+
 function transpileTwineScript(expr, T, V) {
   // Replace SugarCube temporary/story variables outside quotes carefully for test evaluation.
   let out = '';

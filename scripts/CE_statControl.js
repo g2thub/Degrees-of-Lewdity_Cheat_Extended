@@ -56,6 +56,13 @@ Cheat Extended - VarHook 變數監聽框架
         return value !== undefined && value !== null && value !== "" && typeof value !== "boolean" && typeof value !== "object" && Number.isFinite(Number(value));
     }
 
+    // Debug 開關（預設關閉，僅在 V.debug == 1 時輸出除錯日誌）
+    const DEBUG = false;
+
+    function isDebugEnabled(){
+        return DEBUG || getVars()?.debug == 1;
+    }
+
 (function () {
 
     /* =====================================================
@@ -80,15 +87,12 @@ Cheat Extended - VarHook 變數監聽框架
     // macro操作旗標
     // 當 macro 修改變數時跳過 hook
     const initSetup = getSetup();
-    if (initSetup && typeof initSetup.CE_macroLock !== "boolean"){
+    if (initSetup && initSetup.CE_macroLock == null){
         initSetup.CE_macroLock = false;
     }
 
     // 防止 setter 自己寫回變數造成無限遞迴
     let lock = false;
-
-    // Debug 開關
-    const DEBUG = true;
 
 
     /* =====================================================
@@ -96,7 +100,7 @@ Cheat Extended - VarHook 變數監聽框架
     ===================================================== */
 
     function log(...msg){
-        if (DEBUG) console.log("[Cheat Extended][VarHook]", ...msg);
+        if (isDebugEnabled()) console.log("[Cheat Extended][VarHook]", ...msg);
     }
 
     function warn(...msg){
@@ -364,14 +368,14 @@ Cheat Extended - VarHook 變數監聽框架
             const resolved = getParentAndKey(path);
 
             if (!resolved){
-                warn("path not found:", path);
+                log("path not found:", path);
                 return;
             }
 
             const { obj, key } = resolved;
 
             if (!Object.prototype.hasOwnProperty.call(obj, key)){
-                warn("variable not found:", path);
+                log("variable not found:", path);
                 return;
             }
 
@@ -759,13 +763,14 @@ if (typeof $ === "function" && typeof document !== "undefined"){
             ? Macro.get(macroName)
             : null;
         if (!macro) {
-            console.warn(`[Cheat Extended][macroHook] ⚠️ 找不到宏: ${macroName}`);
+            if (isDebugEnabled()) {
+                console.warn(`[Cheat Extended][macroHook] ⚠️ 找不到宏: ${macroName}`);
+            }
             return;
         }
         
         if (macro._CE_hooked) {
-            console.warn(`[Cheat Extended][macroHook] ⚠️ ${macroName}已hook。`);
-            return; // 已經hook過
+            return; // 已經hook過，靜默跳過
         }    
         
         macro._CE_hooked = true;
@@ -794,7 +799,7 @@ if (typeof $ === "function" && typeof document !== "undefined"){
                 for (let i = 0; i < args.length; i++) this.args[i] = args[i];
             }
 
-            if (logFunc) logFunc(macroName, oldArgs, args);
+            if (logFunc && isDebugEnabled()) logFunc(macroName, oldArgs, args);
 
             const s = getSetup();
             macroLockDepth += 1;
@@ -804,11 +809,15 @@ if (typeof $ === "function" && typeof document !== "undefined"){
             }
             finally {
                 macroLockDepth = Math.max(0, macroLockDepth - 1);
-                if (s) s.CE_macroLock = macroLockDepth > 0;
+                const endSetup = getSetup();
+                if (endSetup) endSetup.CE_macroLock = macroLockDepth > 0;
+                if (s && s !== endSetup) s.CE_macroLock = macroLockDepth > 0;
             }
         };
 
-        console.log(`[Cheat Extended][macroHook] ✅ 宏 ${macroName} 已 Hook`);
+        if (isDebugEnabled()) {
+            console.log(`[Cheat Extended][macroHook] ✅ 宏 ${macroName} 已 Hook`);
+        }
     }
     
     const setupObj = getSetup();
