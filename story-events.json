@@ -7828,6 +7828,16 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.weight": 0,
           "bird.hunts.timer": 0,
@@ -7921,13 +7931,23 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.weight": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -8044,13 +8064,23 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.weight": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -8160,13 +8190,23 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.weight": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -8264,13 +8304,23 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.weight": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -8370,6 +8420,16 @@
             "valuables": 0,
             "food": 0,
             "clothes": 0
+          },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
           },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
@@ -8503,13 +8563,23 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.weight": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -8616,13 +8686,23 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.weight": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": false,
@@ -8725,13 +8805,23 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.weight": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": false,
@@ -8854,13 +8944,23 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.weight": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -8982,13 +9082,23 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.weight": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": false,
@@ -9137,11 +9247,21 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.weight": 0,
           "bird.hunts.timer": 0,
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -9218,11 +9338,21 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.weight": 0,
           "bird.hunts.timer": 0,
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -9297,11 +9427,21 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.weight": 0,
           "bird.hunts.timer": 0,
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -9400,6 +9540,16 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0
         }
@@ -9478,10 +9628,20 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -9558,6 +9718,16 @@
             "valuables": 0,
             "food": 0,
             "clothes": 0
+          },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
           },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0
@@ -9664,6 +9834,16 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0
         }
@@ -9742,10 +9922,20 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -9821,10 +10011,20 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -9900,10 +10100,20 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -10009,6 +10219,16 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0
         }
@@ -10089,10 +10309,20 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -10168,10 +10398,20 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -10504,6 +10744,16 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0
         }
@@ -10581,10 +10831,20 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -10661,10 +10921,20 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -10764,6 +11034,16 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0
         }
@@ -10842,10 +11122,20 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -10921,10 +11211,20 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -11002,10 +11302,20 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -11084,9 +11394,19 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -11162,10 +11482,20 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -11248,13 +11578,23 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.weight": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
@@ -11321,13 +11661,23 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.weight": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": false,
@@ -78846,13 +79196,23 @@
             "food": 0,
             "clothes": 0
           },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.weight": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
-          "bird.hunts.distanceNorth": 0,
-          "bird.hunts.distanceEast": 0
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1
         }
       },
       "allowCommit": true,
