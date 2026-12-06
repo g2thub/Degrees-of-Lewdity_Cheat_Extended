@@ -2,20 +2,35 @@
 // boot.json本腳本需放置於CE_Time_Event.js下放避免錯誤
 // 功能：蜜飲者特質鎖定，不用天天找花蜜喝了
 
-registerCE_genericTimeEvent('onDay', 'CE_蜜飲者特質鎖定', () => {
-    // 初始化控制變量，避免 undefined
-    if (V.CE_nectarKeeperEnabled === undefined) V.CE_nectarKeeperEnabled = false;
-    
-    // 邏輯=>功能啟用則每日蜜飲者timer+1(剛好與每日-1互相抵消達到鎖定目的)
-    const toggle = V.CE_nectarKeeperEnabled;
-    
-    // 確認特質存在，不存在直接返回
-    if (!V.backgroundTraits.includes("plantlover")) return;
-    // 確認對應變數存在，且是類型正確
-    V.nectar_timer = Number.isFinite(V.nectar_timer) ? V.nectar_timer : 0;    
-   
-    if (toggle) {
-        V.nectar_timer ++;  
-        V.nectar_timer = Math.max(0, V.nectar_timer);      
-    }   
-});
+(function () {
+    "use strict";
+
+    function getStateVariables() {
+        if (typeof State !== "undefined" && State && typeof State.variables === "object" && State.variables !== null) {
+            return State.variables;
+        }
+        if (typeof V === "object" && V !== null) {
+            return V;
+        }
+        return null;
+    }
+
+    if (typeof registerCE_genericTimeEvent !== "function") {
+        return;
+    }
+
+    registerCE_genericTimeEvent("onDay", "CE_蜜飲者特質鎖定", () => {
+        const vars = getStateVariables();
+        // 未啟用時立即退出，不讀取或改寫任何宿主狀態
+        if (!vars || !vars.CE_nectarKeeperEnabled) return;
+
+        // 確認特質陣列存在且包含蜜飲者特質
+        if (!Array.isArray(vars.backgroundTraits) || !vars.backgroundTraits.includes("plantlover")) return;
+
+        // 邏輯=>功能啟用則每日蜜飲者timer+1(剛好與每日-1互相抵消達到鎖定目的)
+        const currentTimer = (typeof vars.nectar_timer === "number" && Number.isFinite(vars.nectar_timer))
+            ? vars.nectar_timer
+            : 0;
+        vars.nectar_timer = Math.max(0, currentTimer + 1);
+    });
+})();

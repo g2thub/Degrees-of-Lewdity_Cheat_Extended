@@ -10,11 +10,19 @@ var pendingEyesSidebarTimer = typeof pendingEyesSidebarTimer !== 'undefined' ? p
 function executeEyesSidebarRefresh(useFullRedraw = false) {
     if (typeof Renderer !== 'undefined' && Renderer?.lastAnimation) {
         if (useFullRedraw) {
-            Renderer.lastAnimation.stop?.();
-            Renderer.animateLayersAgain?.();
+            if (typeof Renderer.lastAnimation.stop === 'function') {
+                Renderer.lastAnimation.stop();
+            }
+            if (typeof Renderer.animateLayersAgain === 'function') {
+                Renderer.animateLayersAgain();
+            }
         } else {
-            Renderer.lastAnimation.invalidateCaches?.();
-            Renderer.lastAnimation.redraw?.();
+            if (typeof Renderer.lastAnimation.invalidateCaches === 'function') {
+                Renderer.lastAnimation.invalidateCaches();
+            }
+            if (typeof Renderer.lastAnimation.redraw === 'function') {
+                Renderer.lastAnimation.redraw();
+            }
         }
     }
     //Renderer.CanvasModelCaches = {};
@@ -41,57 +49,245 @@ function throttledRefreshEyesSidebar(useFullRedraw = false, delay = 80) {
     }, delay);
 }
 
-function pushCustomEyesToSetup(){
-    if(!Array.isArray(V.customEye)) return;
+var FORBIDDEN_EYE_KEYS = typeof FORBIDDEN_EYE_KEYS !== 'undefined'
+    ? FORBIDDEN_EYE_KEYS
+    : new Set(['__proto__', 'constructor', 'prototype']);
+var vanillaEyeVars = typeof vanillaEyeVars !== 'undefined' ? vanillaEyeVars : null;
+var ceManagedEyeVars = typeof ceManagedEyeVars !== 'undefined' ? ceManagedEyeVars : new Set();
+var lastSyncedEyeSignature = typeof lastSyncedEyeSignature !== 'undefined' ? lastSyncedEyeSignature : null;
 
-    // 只新增尚未存在的自訂眼色
-    V.customEye.forEach(e => {
-        const idx = setup.colours.eyes.findIndex(eye => eye.variable === e.variable);
-        if(idx === -1){
-            setup.colours.eyes.push({...e});
-        } else {
-            // 覆蓋原本物件，但保留 reference key（避免重複）
-            setup.colours.eyes[idx] = {...e};
+function getEyeVars() {
+    if (typeof State !== 'undefined' && State && typeof State.variables === 'object' && State.variables !== null) {
+        return State.variables;
+    }
+    if (typeof V === 'object' && V !== null) {
+        return V;
+    }
+    return null;
+}
+
+function isValidCustomEyeVar(variable) {
+    return typeof variable === 'string' && variable.length > 0 && !FORBIDDEN_EYE_KEYS.has(variable);
+}
+
+function ensureVanillaEyeVars() {
+    const eyes = typeof setup === 'object' && setup !== null ? setup?.colours?.eyes : null;
+    if (!Array.isArray(eyes)) return null;
+    if (vanillaEyeVars === null) {
+        vanillaEyeVars = new Set();
+        for (const entry of eyes) {
+            if (entry && typeof entry.variable === 'string' && !ceManagedEyeVars.has(entry.variable)) {
+                vanillaEyeVars.add(entry.variable);
+            }
         }
-    });
-    
-    // 原版顏色定義後會執行這段建立setup.colours.eyes_map，供後續使用
-    setup.colours.eyes_map = {};
-    buildColourMap("eyes");
-    if (Array.isArray(V.custom_eyecolours) && V.custom_eyecolours.length) {
-        buildColourMap("eyes", "custom_eyecolours");
+    }
+    return vanillaEyeVars;
+}
+
+function isVanillaEyeVar(variable) {
+    const vanilla = ensureVanillaEyeVars();
+    return Boolean(vanilla && vanilla.has(variable));
+}
+
+function computeEyeSignature(vars) {
+    if (!vars) return '';
+    const customPart = Array.isArray(vars.customEye)
+        ? vars.customEye
+            .map(e => (e && typeof e === 'object'
+                ? [
+                    String(e.variable ?? ''),
+                    String(e.name ?? ''),
+                    String(e.name_cap ?? ''),
+                    String(e.csstext ?? ''),
+                    e.natural ? '1' : '0',
+                    e.lens ? '1' : '0',
+                    String(e.canvasfilter?.blend ?? ''),
+                    String(e.canvasfilter?.brightness ?? 0)
+                ].join('|')
+                : ''))
+            .join(';')
+        : '';
+    const nativeCustomPart = Array.isArray(vars.custom_eyecolours)
+        ? vars.custom_eyecolours.map(e => String(e?.variable ?? '')).join(',')
+        : '';
+    return `${customPart}##${nativeCustomPart}`;
+}
+
+var eyeNextIdBySave = typeof eyeNextIdBySave !== 'undefined' ? eyeNextIdBySave : new WeakMap();
+var fallbackNextEyeId = typeof fallbackNextEyeId !== 'undefined' ? fallbackNextEyeId : 1;
+
+function generateNextEyeId(vars) {
+    const list = Array.isArray(vars?.customEye) ? vars.customEye : [];
+    const eyes = typeof setup === 'object' && setup !== null && Array.isArray(setup?.colours?.eyes) ? setup.colours.eyes : [];
+    const vanilla = ensureVanillaEyeVars();
+    let maxExisting = 0;
+    for (const e of list) {
+        if (!e) continue;
+        for (const field of [e.variable, e.name]) {
+            if (typeof field === 'string') {
+                const m = field.match(/^(?:eye|自訂眼色)(\d+)$/);
+                if (m) maxExisting = Math.max(maxExisting, Number(m[1]));
+            }
+        }
+    }
+    const savedNext = (vars && typeof vars === 'object') ? (eyeNextIdBySave.get(vars) || 1) : fallbackNextEyeId;
+    let candidateId = Math.max(savedNext, maxExisting + 1);
+    while (true) {
+        const variable = `eye${candidateId}`;
+        const name = `自訂眼色${candidateId}`;
+        const takenInCustom = list.some(e => e && (e.variable === variable || e.name === name));
+        const takenInVanilla = Boolean(vanilla && vanilla.has(variable));
+        const takenInSetup = eyes.some(e => e && e.variable === variable);
+        if (!takenInCustom && !takenInVanilla && !takenInSetup) {
+            if (vars && typeof vars === 'object') {
+                eyeNextIdBySave.set(vars, candidateId + 1);
+            } else {
+                fallbackNextEyeId = candidateId + 1;
+            }
+            return candidateId;
+        }
+        candidateId++;
     }
 }
 
+function pushCustomEyesToSetup(varsOverride){
+    const colours = typeof setup === 'object' && setup !== null ? setup?.colours : null;
+    if (!colours || !Array.isArray(colours.eyes)) return false;
+
+    const vars = varsOverride || getEyeVars();
+    const vanilla = ensureVanillaEyeVars();
+    const customList = Array.isArray(vars?.customEye) ? vars.customEye : [];
+
+    const validEntries = [];
+    const activeVars = new Set();
+    customList.forEach(e => {
+        if (!e || !isValidCustomEyeVar(e.variable)) return;
+        if (vanilla && vanilla.has(e.variable)) return;
+        activeVars.add(e.variable);
+        validEntries.push(e);
+    });
+
+    // 清理上一份存檔遺留的自訂眼色，但保留原版眼色
+    colours.eyes = colours.eyes.filter(eye => {
+        const variable = eye && eye.variable;
+        if (typeof variable !== 'string') return true;
+        if (vanilla && vanilla.has(variable)) return true;
+        if (ceManagedEyeVars.has(variable) && !activeVars.has(variable)) {
+            ceManagedEyeVars.delete(variable);
+            return false;
+        }
+        return true;
+    });
+
+    // 新增或更新當前存檔的自訂眼色
+    validEntries.forEach(e => {
+        const idx = colours.eyes.findIndex(eye => eye && eye.variable === e.variable);
+        if(idx === -1){
+            colours.eyes.push({...e});
+        } else {
+            // 覆蓋原本物件，但保留 reference key（避免重複）
+            colours.eyes[idx] = {...e};
+        }
+        ceManagedEyeVars.add(e.variable);
+    });
+
+    // 原版顏色定義後會執行這段建立setup.colours.eyes_map，供後續使用
+    colours.eyes_map = {};
+    if (typeof buildColourMap === 'function') {
+        buildColourMap("eyes");
+        if (Array.isArray(vars?.custom_eyecolours) && vars.custom_eyecolours.length) {
+            buildColourMap("eyes", "custom_eyecolours");
+        }
+    }
+
+    lastSyncedEyeSignature = computeEyeSignature(vars);
+    return true;
+}
+
+function syncCustomEyesIfNeeded(varsOverride) {
+    const colours = typeof setup === 'object' && setup !== null ? setup?.colours : null;
+    if (!colours || !Array.isArray(colours.eyes)) return false;
+    const vars = varsOverride || getEyeVars();
+    const vanilla = ensureVanillaEyeVars();
+    const sig = computeEyeSignature(vars);
+    const hasCustomEntries = Array.isArray(vars?.customEye) && vars.customEye.some(
+        e => e && isValidCustomEyeVar(e.variable) && !(vanilla && vanilla.has(e.variable))
+    );
+    const needsCleanup = ceManagedEyeVars.size > 0 && !hasCustomEntries;
+    let missingFromSetup = false;
+
+    if (!needsCleanup && lastSyncedEyeSignature === sig && Array.isArray(vars?.customEye)) {
+        for (const e of vars.customEye) {
+            if (e && isValidCustomEyeVar(e.variable) && !(vanilla && vanilla.has(e.variable))) {
+                if (!colours.eyes.some(eye => eye && eye.variable === e.variable)) {
+                    missingFromSetup = true;
+                    break;
+                }
+            }
+        }
+    }
+
+    if (needsCleanup || lastSyncedEyeSignature !== sig || missingFromSetup || (typeof setup === 'object' && setup?.eyeCustomInit)) {
+        const ok = pushCustomEyesToSetup(vars);
+        if (ok && typeof setup === 'object' && setup !== null) {
+            delete setup.eyeCustomInit;
+        }
+        return ok;
+    }
+    return true;
+}
+
 function setPlayerEyeColour(variable, which='both'){
-    if(which==='left' || which==='both') V.leftEyeColour = variable;
-    if(which==='right' || which==='both') V.rightEyeColour = variable;
+    const vars = getEyeVars();
+    if (!vars) return;
+    if(which==='left' || which==='both') vars.leftEyeColour = variable;
+    if(which==='right' || which==='both') vars.rightEyeColour = variable;
     refreshEyesSidebar();
 }
 
-function checkCEC() {    
+function checkCEC(saveObj) {
     console.log(`[cheat extended][eyesCustom] 🧾 正在執行瞳色資料檢查……`);
-    setup.eyeCustomInit = true; 
-} 
+    const loadedVars = saveObj?.state?.history?.[saveObj.state.index]?.variables || getEyeVars();
+    if (typeof setup === 'object' && setup !== null) {
+        setup.eyeCustomInit = true;
+    }
+    syncCustomEyesIfNeeded(loadedVars);
+}
 
-Save.onLoad.add(() => checkCEC());
+if (typeof Save !== 'undefined' && typeof Save?.onLoad?.add === 'function') {
+    Save.onLoad.add(checkCEC);
+}
 
-$(document).one(':passageinit', () => { 
-    if(V.customEye) checkCEC(); 
-});
+if (typeof $ === 'function') {
+    $(document).one(':passageinit', () => {
+        syncCustomEyesIfNeeded();
+    });
 
-$(document).on(':passagedisplay', () => {
-	if(!setup.eyeCustomInit) return;
+    $(document).on(':passageinit', () => {
+        syncCustomEyesIfNeeded();
+    });
 
-	if(Array.isArray(V.customEye)){
-	    console.log('[cheat extended][eyesCustom] 🔹 初始化自訂瞳色...');
-		pushCustomEyesToSetup();
-		delete setup.eyeCustomInit;
-	}
-});
+    $(document).on(':passagedisplay', () => {
+        if (typeof setup === 'object' && setup?.eyeCustomInit) {
+            console.log('[cheat extended][eyesCustom] 🔹 初始化自訂瞳色...');
+            syncCustomEyesIfNeeded();
+        }
+    });
+}
 
 var eyeOutputCleanups = typeof eyeOutputCleanups !== 'undefined' ? eyeOutputCleanups : new WeakMap();
 var activeEyeManagers = typeof activeEyeManagers !== 'undefined' ? activeEyeManagers : new Set();
+
+function appendEyeNodeToOutput(output, node) {
+    if (!output) return;
+    if (typeof output.appendChild === 'function') {
+        output.appendChild(node);
+    } else if (typeof output.append === 'function') {
+        output.append(node);
+    } else if (typeof $ === 'function') {
+        $(output).append(node);
+    }
+}
 
 function destroyEyeSpectrumInputs(inputs) {
     while (inputs.length) {
@@ -106,6 +302,7 @@ function destroyEyeSpectrumInputs(inputs) {
     }
 }
 
+if (typeof Macro !== 'undefined' && typeof Macro?.add === 'function') {
 Macro.add('eyeCustomManager', {
     handler() {
         const prevForOutput = this.output && typeof this.output === 'object'
@@ -179,8 +376,8 @@ Macro.add('eyeCustomManager', {
                 nameInput.value=eye.name;
                 nameInput.style.width='140px';
                 nameInput.onchange = function(){
-                    eye.name=this.value.trim()||`自訂眼色${idx+1}`;
-                    eye.name_cap=eye.name;
+                    eye.name = this.value.trim() || eye.name || eye.variable || `自訂眼色${idx+1}`;
+                    eye.name_cap = eye.name;
                     pushCustomEyesToSetup();
                     render();
                 };
@@ -289,27 +486,41 @@ Macro.add('eyeCustomManager', {
                 delBtn.textContent='刪除';
                 delBtn.onclick = () => {
                     const removed = V.customEye.splice(idx, 1)[0];
+                    const removedVar = removed?.variable;
 
-                    // 更新 setup.colours.eyes
-                    setup.colours.eyes = setup.colours.eyes.filter(e => e.variable !== removed.variable);
+                    // 更新 setup.colours.eyes（禁止刪除原版眼色）
+                    if (removedVar && !isVanillaEyeVar(removedVar)) {
+                        const stillUsed = V.customEye.some(c => c && c.variable === removedVar);
+                        if (!stillUsed) {
+                            setup.colours.eyes = setup.colours.eyes.filter(e => e && e.variable !== removedVar);
+                            ceManagedEyeVars.delete(removedVar);
+                        }
 
-                    // 如果正在使用，切換到 fallback
-                    if (V.leftEyeColour === removed.variable || V.rightEyeColour === removed.variable) {
-                        const fallback = setup.colours.eyes.filter(e => !V.customEye.some(c => c.variable === e.variable));
-                        if (fallback.length > 0) {
-                            const randomEye = fallback[Math.floor(Math.random() * fallback.length)];
-                            if (V.leftEyeColour === removed.variable) V.leftEyeColour = randomEye.variable;
-                            if (V.rightEyeColour === removed.variable) V.rightEyeColour = randomEye.variable;
+                        // 如果正在使用，切換到 fallback
+                        if (V.leftEyeColour === removedVar || V.rightEyeColour === removedVar) {
+                            const vanilla = ensureVanillaEyeVars();
+                            const fallback = setup.colours.eyes.filter(e =>
+                                e && typeof e.variable === 'string' &&
+                                ((vanilla && vanilla.has(e.variable)) || (!ceManagedEyeVars.has(e.variable) && !V.customEye.some(c => c && c.variable === e.variable)))
+                            );
+                            const fallbackVar = fallback.length > 0
+                                ? fallback[Math.floor(Math.random() * fallback.length)].variable
+                                : 'blue';
+                            if (V.leftEyeColour === removedVar) V.leftEyeColour = fallbackVar;
+                            if (V.rightEyeColour === removedVar) V.rightEyeColour = fallbackVar;
                         }
                     }
 
                     // 重新建立 map
                     setup.colours.eyes_map = {};
-                    buildColourMap("eyes");
-                    if (Array.isArray(V.custom_eyecolours) && V.custom_eyecolours.length) {
-                        buildColourMap("eyes", "custom_eyecolours");
+                    if (typeof buildColourMap === 'function') {
+                        buildColourMap("eyes");
+                        if (Array.isArray(V.custom_eyecolours) && V.custom_eyecolours.length) {
+                            buildColourMap("eyes", "custom_eyecolours");
+                        }
                     }
-                    
+
+                    lastSyncedEyeSignature = computeEyeSignature(V);
                     refreshEyesSidebar();
 
                     render();
@@ -326,7 +537,7 @@ Macro.add('eyeCustomManager', {
             addBtn.style.marginTop='6px';
             addBtn.textContent='＋ 新增眼色';
             addBtn.onclick=()=>{
-                const id=V.customEye.length+1;
+                const id = generateNextEyeId(V);
                 V.customEye.push({
                     variable:`eye${id}`,
                     name:`自訂眼色${id}`,
@@ -342,8 +553,10 @@ Macro.add('eyeCustomManager', {
             body.appendChild(addBtn);
             
             /* ==== 顯示原版眼色（摺疊） ==== */
-            const defaultEyes = setup.colours.eyes.filter(e => 
-                !V.customEye.some(c => c.variable === e.variable)
+            const vanillaEyes = ensureVanillaEyeVars();
+            const allEyes = Array.isArray(setup?.colours?.eyes) ? setup.colours.eyes : [];
+            const defaultEyes = allEyes.filter(e =>
+                e && ((vanillaEyes && vanillaEyes.has(e.variable)) || (!ceManagedEyeVars.has(e.variable) && !V.customEye.some(c => c && c.variable === e.variable)))
             );
 
             if (defaultEyes.length) {
@@ -409,16 +622,19 @@ Macro.add('eyeCustomManager', {
         }
 
         render();
-        self.output.append(container);
+        appendEyeNodeToOutput(self.output, container);
     }
 });
+}
 
 /* 註冊 Tab */
+if (typeof CE_TabManager !== 'undefined' && typeof CE_TabManager?.register === 'function') {
 CE_TabManager.register({
     id:'eyeCustomManager',
     title:'眼色自定義',
     onClick:()=>Wikifier.wikifyEval('<<replace #CE_settingsDiv>><<eyeCustomManager>><</replace>>')
 });
+}
 
 /* 自訂眼色文字輸出(hook函數) */
 

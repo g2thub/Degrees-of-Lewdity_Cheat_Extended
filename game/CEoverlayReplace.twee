@@ -4,23 +4,34 @@
 */
 <<widget "CEoverlayReplace">>
 	<<set _key to _args[0]>>
-	<<if !_key>>
+	<<if not _key>>
 		<<exit>>
 	<</if>>
 
 	<<if _currentOverlay is _key>>
-		<<run closeOverlay()>>
+		<<if typeof closeOverlay is "function">>
+			<<run closeOverlay()>>
+		<</if>>
 		<<exit>>
 	<</if>>
 
 	<<script>>
-		if (T.buttons.activeTab != -1) {
-			T.buttons.toggle();
-			updateOptions();
+		if (T.buttons && T.buttons.activeTab != -1) {
+			if (typeof T.buttons.toggle === "function") T.buttons.toggle();
+			if (typeof updateOptions === "function") updateOptions();
 		}
 		T.currentOverlay = T.key;
-		$("#customOverlay").removeClass("hidden").parent().removeClass("hidden");
-		$("#customOverlay").attr("data-overlay", T.currentOverlay);
+		if (typeof $ === "function") {
+			$("#customOverlay").removeClass("hidden").parent().removeClass("hidden");
+			$("#customOverlay").attr("data-overlay", T.currentOverlay);
+		} else if (typeof document !== "undefined" && typeof document.getElementById === "function") {
+			const overlay = document.getElementById("customOverlay");
+			if (overlay) {
+				overlay.classList?.remove("hidden");
+				overlay.parentElement?.classList?.remove("hidden");
+				overlay.setAttribute("data-overlay", String(T.currentOverlay ?? ""));
+			}
+		}
 	<</script>>
 
 	<<switch _key>>

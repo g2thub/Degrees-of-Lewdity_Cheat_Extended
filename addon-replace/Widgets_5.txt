@@ -1,6 +1,10 @@
 		<<set _thedamage to (2 * _defiance * ($physique / 4000))>>
-		<<if !$CE_damageEnabled>>
-			<<set $CE_damageMultiplier to 1>>
+		<<set _ce_damage_mult to 1>>
+		<<if $CE_damageEnabled>>
+			<<set _ce_damage_num to Number($CE_damageMultiplier)>>
+			<<if $CE_damageMultiplier isnot "" and $CE_damageMultiplier isnot null and typeof $CE_damageMultiplier isnot "boolean" and Number.isFinite(_ce_damage_num) and _ce_damage_num gte 0>>
+				<<set _ce_damage_mult to _ce_damage_num>>
+			<</if>>
 		<</if>>
-		<<set _thedamage *= $CE_damageMultiplier>>
+		<<set _thedamage *= _ce_damage_mult>>
 		<<set _ce_npc_health_before to ($enemyno gte 2 and _args[1] isnot undefined and $NPCList[_args[1]]) ? $NPCList[_args[1]].health : undefined>>

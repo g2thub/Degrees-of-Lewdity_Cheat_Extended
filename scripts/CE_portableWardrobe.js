@@ -34,6 +34,27 @@
         overlayObserver: null,
     };
 
+    const CLOTHING_SHOP_FALLBACK = [
+        'Clothing Shop',
+        'Forest Shop',
+        'School Library Shop',
+        'Adult Shop Store',
+    ];
+
+    function isClothingShopPassage(passage) {
+        const current = String(passage || '');
+        if (!current) return false;
+        const fmt = window.setup?.CEFullMapTeleport;
+        if (typeof fmt?.isClothingShop === 'function') {
+            return Boolean(fmt.isClothingShop(current));
+        }
+        const list = fmt?.getCatalog?.()?.clothingShopBlacklist
+            || fmt?.CLOTHING_SHOP_DEFAULT
+            || window.CE_HOST_LOCATION_CATALOG?.clothingShopBlacklist
+            || CLOTHING_SHOP_FALLBACK;
+        return Array.isArray(list) && list.includes(current);
+    }
+
     function getVariables() {
         return window.V || window.State?.variables || window.SugarCube?.State?.variables;
     }
@@ -260,15 +281,41 @@
             return;
         }
 
+        // Block opening or teleporting from clothing shops (consistent with CEFullMapTeleport)
+        // to protect the wardrobe state.
+        const currentPassage = window.State?.passage || window.SugarCube?.State?.passage || variables.passage;
+        const canSwalFire = typeof window.modSweetAlert2Mod?.fire === 'function';
+
+        if (isClothingShopPassage(currentPassage)) {
+            clearRememberedTab(variables);
+            if (canSwalFire) {
+                state.prompting = true;
+                const token = ++state.promptToken;
+                try {
+                    await window.modSweetAlert2Mod.fire({
+                        title: '隨身衣櫃',
+                        icon: 'error',
+                        text: '服裝店內無法開啟隨身衣櫃或傳送，請先離開服裝店。',
+                    });
+                } finally {
+                    if (state.promptToken === token) {
+                        state.prompting = false;
+                    }
+                }
+            } else {
+                console.warn('[Cheat Extended] Portable wardrobe blocked inside clothing shop:', currentPassage);
+            }
+            return;
+        }
+
         // Prompt whenever the player is in combat OR outside any major safe area
         // AND the SweetAlert2 API is available. Otherwise open in place.
-        const currentPassage = window.State?.passage || window.SugarCube?.State?.passage || variables.passage;
         const inCombat = Boolean(variables.combat);
         const isOutsideMajorArea = Array.isArray(window.setup?.majorAreas)
             && !window.setup.majorAreas.includes(currentPassage);
         const isRestricted = inCombat || isOutsideMajorArea;
 
-        if (isRestricted && window.modSweetAlert2Mod) {
+        if (isRestricted && canSwalFire) {
             state.prompting = true;
             const token = ++state.promptToken;
             let result;
@@ -281,7 +328,7 @@
             }
             if (state.promptToken !== token) return;
 
-            if (result.isConfirmed) {
+            if (result?.isConfirmed) {
                 clearRememberedTab(variables);
                 const target = resolveSafePassage(variables);
                 const engine = window.Engine || window.SugarCube?.Engine;
@@ -315,7 +362,7 @@
             // 'cancel' dismiss means the player clicked "留在原地開啟" → fall
             // through to openOverlay below.
             // Any other dismiss reason (ESC / backdrop / ×) → abort entirely.
-            if (result.dismiss !== 'cancel') {
+            if (result?.dismiss !== 'cancel') {
                 clearRememberedTab(variables);
                 return;
             }
