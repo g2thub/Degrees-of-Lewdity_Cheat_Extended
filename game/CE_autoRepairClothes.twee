@@ -104,13 +104,13 @@
 
                 <<if $CE_autoRepairClothesLockSlots is undefined>>
                     <<set $CE_autoRepairClothesLockSlots to {}>>
-                    <<for _slot range Object.keys(V.worn)>>
+                    <<for _slot range Object.keys(V.worn || {})>>
                         <<set $CE_autoRepairClothesLockSlots[_slot] = false>>
                     <</for>>
                 <</if>>
                 
                 <div class="dol-desc" style="display:flex; flex-wrap:wrap; gap:4px;">
-                <<for _slot range Object.keys(V.worn)>>
+                <<for _slot range Object.keys(V.worn || {})>>
                     <<set _locked = $CE_autoRepairClothesLockSlots[_slot]>>
                     <div class="dol-btn tiny" style="flex:0 0 calc(33.33% - 4px)">
                         <<set _btnText = _locked ? "解除" : "鎖定">>
@@ -150,36 +150,36 @@
                 </thead>
                 <tbody>
                     <!-- 遍歷所有部位 -->
-                    <<for _slot range Object.keys(V.worn)>>
+                    <<for _slot range Object.keys(V.worn || {})>>
                         <<set _w = V.worn[_slot]>>
-                        <<set _list = setup.clothes[_slot]>>
+                        <<set _list = setup.clothes?.[_slot]>>
 
                         <!-- 確保有穿的服裝且非赤裸 -->
-                        <<if _w && _list && _w.variable !== "naked">>
+                        <<if _w && _list && _w.variable !== "naked" && _w.name !== "naked">>
                             <!-- 找到對應的原始服裝數據 -->
                             <<set _proto = _list.find(c => c.variable === _w.variable)>>
 
-                            <<if _proto && _proto.integrity is not null>>
+                            <<if _proto && _proto.integrity isnot undefined && _proto.integrity isnot null && _proto.integrity gt 0>>
                                 <!-- 當前耐久 -->
-                                <<set _cur = _w.integrity>>
+                                <<set _cur = Number.isFinite(Number(_w.integrity)) ? Number(_w.integrity) : 0>>
                                 <!-- 最大耐久 -->
-                                <<set _max = _proto.integrity>>
+                                <<set _max = Number(_proto.integrity)>>
                                 <!-- 計算恢復量 -->
-                                <<set _gain = Math.ceil(_max * $CE_autoRepairClothesRatio)>>
+                                <<set _gain = Math.ceil(_max * ($CE_autoRepairClothesRatio ?? 0.5))>>
                                 <!-- 防止超過最大值 -->
-                                <<set _realGain = Math.min(_gain, _max - _cur)>>
+                                <<set _realGain = Math.max(0, Math.min(_gain, _max - _cur))>>
                                 <!-- 計算耐久百分比 -->
                                 <<set _percent = Math.round((_cur / _max) * 100)>>
 
                                 <!-- 根據百分比設定顏色 -->
-                                <<set _color = _percent < 30 ? "dol-red" : (_percent < 70 ? "dol-orange" : "dol-green")>>
+                                <<set _color = _percent < 30 ? "dol-red" : (_percent < 70 ? "dol-gold" : "dol-green")>>
 
                                 <tr>
                                     <td><<print _slot>></td>
                                     <td>
                                         <<print _w.cn_name_cap
                                             ? _w.cn_name_cap
-                                            : (_w.name ? _w.name : "未知")>>
+                                            : (_w.name_cap ? _w.name_cap : (_w.name ? _w.name : "未知"))>>
                                     </td>
                                     <td><<print _cur>></td>
                                     <td><<print _max>></td>
@@ -190,7 +190,7 @@
                                             —
                                         <</if>>
                                     </td>
-                                    <td><span><<print _percent>>%</span></td>
+                                    <td><span @class="_color"><<print _percent>>%</span></td>
                                 </tr>
                             <</if>>
                         <</if>>

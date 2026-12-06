@@ -4,7 +4,39 @@
     // CE StateBar UI Animation
     // ================================
 
+    function toSafeRoundedInt(raw, fallback = 0) {
+        const num = Number(raw);
+        return Number.isFinite(num) ? Math.round(num) : fallback;
+    }
+
+    function toClampedPercent(value, max) {
+        const safeMax = Math.max(1, max);
+        const pct = Math.round((value / safeMax) * 100);
+        return Math.max(0, Math.min(100, Number.isFinite(pct) ? pct : 0));
+    }
+
+    function isActiveCombatNPC(npc) {
+        return Boolean(
+            npc &&
+            npc.health !== undefined &&
+            npc.health !== null &&
+            npc.stance !== 'defeated'
+        );
+    }
+
     const lastPercents = Object.create(null);
+    const pendingTimeouts = new Set();
+    let renderGeneration = 0;
+
+    function cancelPendingAnimations() {
+        renderGeneration += 1;
+        for (const timerId of pendingTimeouts) {
+            if (typeof clearTimeout === 'function') {
+                clearTimeout(timerId);
+            }
+        }
+        pendingTimeouts.clear();
+    }
     
     setup.CE_StateBarInitialized ??= false;
 
@@ -29,6 +61,7 @@
     }
 
     function animateFillLag(barDiv, fillDiv, key, currentPercent, color) {
+        const expectedGeneration = renderGeneration;
         const lastPercent = getLastPercent(key, currentPercent);
         const isOpening = !setup.CE_StateBarInitialized;
 
@@ -46,15 +79,25 @@
             barDiv.appendChild(fillDiv);
 
             requestAnimationFrame(() => {
+                if (expectedGeneration !== renderGeneration) return;
                 requestAnimationFrame(() => {
+                    if (expectedGeneration !== renderGeneration) return;
                     // 背景先開始填，速度由 .ce-enemy-state-fill-lag 控制
                     lagDiv.style.width = currentPercent + '%';
 
                     // 前景晚一點開始填，速度由 .ce-enemy-state-fill 控制
-                    setTimeout(() => {
+                    let completedSync = false;
+                    let timerId;
+                    timerId = setTimeout(() => {
+                        completedSync = true;
+                        if (timerId !== undefined) pendingTimeouts.delete(timerId);
+                        if (expectedGeneration !== renderGeneration) return;
                         fillDiv.style.width = currentPercent + '%';
                         setLastPercent(key, currentPercent);
                     }, 500);
+                    if (!completedSync && timerId !== undefined) {
+                        pendingTimeouts.add(timerId);
+                    }
                 });
             });
 
@@ -73,7 +116,9 @@
         barDiv.appendChild(fillDiv);
 
         requestAnimationFrame(() => {
+            if (expectedGeneration !== renderGeneration) return;
             requestAnimationFrame(() => {
+                if (expectedGeneration !== renderGeneration) return;
                 // 前景永遠平滑移到新值
                 fillDiv.style.width = currentPercent + '%';
 
@@ -123,18 +168,18 @@
 
                 /* --- 數值安全處理 ---
                  *  - 四捨五入
-                 *  - 防止出現負值
+                 *  - 信任保留真實有符號負值，其餘狀態不小於 0
                  */
-                let value = Math.max(Math.round(state.value), 0);
-                let max = Math.round(state.max);
+                const roundedValue = toSafeRoundedInt(state.value, 0);
+                let value = state.key === 'trust'
+                    ? roundedValue
+                    : Math.max(roundedValue, 0);
+                let max = Math.max(toSafeRoundedInt(state.max, 0), 0);
 
                 /* --- 條狀百分比計算 ---
-                 *  - 最大不超過 100%
+                 *  - 安全鉗制在 [0, 100]%
                  */
-                let percent = Math.min(
-                    Math.round((value / max) * 100),
-                    100
-                );
+                let percent = toClampedPercent(value, max);
 
                 /* --- 視覺相關變數 ---
                  * color    ：填充顏色
@@ -190,10 +235,7 @@
                     case 'anger': {
                         const softMax = 200;
 
-                        percent = Math.min(
-                            Math.round((value / softMax) * 100),
-                            100
-                        );
+                        percent = toClampedPercent(value, softMax);
 
                         // 0 = 正常
                         // 1 = 爆怒（閃爍）
@@ -222,10 +264,7 @@
                          */
                         const softMax = 100;
 
-                        percent = Math.min(
-                            Math.round((value / softMax) * 100),
-                            100
-                        );
+                        percent = toClampedPercent(value, softMax);
 
                         // 0 = 正常
                         // 1 = 滿信任（流動高光）
@@ -323,17 +362,13 @@
         handler: function () {
             if (!Array.isArray(V.NPCList)) return;
 
-            // 過濾出有效 NPC（有 health 屬性）
-            const validNPCs = Array.isArray(V.NPCList)
-                ? V.NPCList.filter(npc =>
-                    npc &&
-                    npc.health !== undefined &&
-                    npc.health !== null
-                )
+            // 過濾出有效且未被擊敗的 NPC，並保留原始 NPCList 槽位索引
+            const validEntries = Array.isArray(V.NPCList)
+                ? V.NPCList.map((npc, slotIndex) => ({ npc, slotIndex })).filter(entry => isActiveCombatNPC(entry.npc))
                 : [];
 
             // 如果有效 NPC 不足 2 個，就不顯示
-            if (validNPCs.length <= 1) return;
+            if (validEntries.length <= 1) return;
 
             const container = document.createElement('div');
             container.className = 'ce-npc-healthbars-container';
@@ -361,10 +396,10 @@
             container.appendChild(contentDiv);
 
             // 每個有效 NPC 血條
-            validNPCs.forEach((npc, i) => {
-                const value = Math.max(0, Math.round(npc.health));
-                const max = Math.max(1, Math.round(npc.healthmax || 100));
-                const percent = Math.min(100, Math.round((value / max) * 100));
+            validEntries.forEach(({ npc, slotIndex }, i) => {
+                const value = Math.max(0, toSafeRoundedInt(npc.health, 0));
+                const max = Math.max(1, toSafeRoundedInt(npc.healthmax, 100));
+                const percent = toClampedPercent(value, max);
                 const name = npc.fullDescription || `NPC ${i + 1}`;
 
                 let healthLevel = 0;
@@ -399,7 +434,7 @@
                 animateFillLag(
                     bar,
                     fill,
-                    `npc-${npc.id ?? npc.fullDescription ?? i}`,
+                    `npc-${slotIndex}-${npc.id ?? npc.fullDescription ?? slotIndex}`,
                     percent,
                     color
                 );
@@ -422,38 +457,30 @@
     Macro.add('CE_TentacleState', {
         handler() {
 
-            if (!V.tentacles || !Number(V.tentacles.max || 0)) return;
+            const tentacleMaxCount = Number(V.tentacles?.max);
+            if (!V.tentacles || !Number.isFinite(tentacleMaxCount) || tentacleMaxCount <= 0) return;
 
             const container = document.createElement('div');
             container.className = 'ce-enemy-state ce-tentacle-state';
 
-            for (let i = 0; i < V.tentacles.max; i++) {
+            for (let i = 0; i < tentacleMaxCount; i++) {
                 const tentacle = V.tentacles[i];
 
                 if (!tentacle) continue;
                 if (tentacle.head === 'finished') continue;
                 if (tentacle.shaft === 'finished') continue;
 
-                const value = Math.max(
-                    0,
-                    Math.round(Number(tentacle.tentaclehealth || 0))
-                );
+                const value = Math.max(0, toSafeRoundedInt(tentacle.tentaclehealth, 0));
 
                 const max = Math.max(
                     1,
-                    Math.round(
-                        Number(
-                            tentacle.tentaclehealthstart ??
-                            tentacle.tentaclehealth ??
-                            15
-                        )
+                    toSafeRoundedInt(
+                        tentacle.tentaclehealthstart ?? tentacle.tentaclehealth,
+                        15
                     )
                 );
 
-                const percent = Math.min(
-                    100,
-                    Math.round((value / max) * 100)
-                );
+                const percent = toClampedPercent(value, max);
 
                 const color = percent > 70
                     ? '#2ecc71'
@@ -510,11 +537,7 @@
     function CE_HasAnyCombatBarTarget() {
         const hasHuman =
             Array.isArray(V.NPCList) &&
-            V.NPCList.some(npc =>
-                npc &&
-                npc.health != null &&
-                npc.stance !== 'defeated'
-            );
+            V.NPCList.some(isActiveCombatNPC);
 
         const hasTentacle =
             V.tentacles &&
@@ -527,6 +550,8 @@
     setup.CE_HadCombatBarTarget ??= false;
 
     $(document).on(':passagestart', () => {
+        cancelPendingAnimations();
+        if (typeof V === 'undefined' || !V) return;
         const hasTarget = CE_HasAnyCombatBarTarget();
 
         // 上一輪有目標，這一輪沒有目標 = 戰鬥血條結束
@@ -540,10 +565,6 @@
 
         setup.CE_HadCombatBarTarget = hasTarget;
     });
-
-})();
-
-(function () {
 
     // ================================
     // 在第 3 個 div 開頭插入 CE 容器（支援多個 slot）
@@ -578,17 +599,18 @@
     // passage 顯示後執行
     // ================================
     $(document).on(':passagedisplay', () => {
+        cancelPendingAnimations();
+        if (typeof V === 'undefined' || !V) return;
         if (V.combat !== 1) return;
         if (V.stalk === true) return;
         if (!V.CE_EnemyStateEnable) return;
 
         // 開始堆疊widget，最後插入的會顯示在最上面
 
-        // 第二個 widget（NPC血條，僅在 NPCList.length > 1）
-        const validNPCs = V.NPCList.filter(npc =>
-            npc.health !== undefined &&
-            npc.health !== null
-        );
+        // 第二個 widget（NPC血條，僅在有效未擊敗 NPC > 1）
+        const validNPCs = Array.isArray(V.NPCList)
+            ? V.NPCList.filter(isActiveCombatNPC)
+            : [];
 
         if (validNPCs.length > 1) {
             const slotNPC = insertCEContainerAtThirdDiv('CE_EnemyState_Slot_NPC');
@@ -599,27 +621,24 @@
         }
 
         // 第一個 widget（全局狀態）
-        const slotGlobal =
-            insertCEContainerAtThirdDiv('CE_EnemyState_Slot_Global');
+        const hasHuman = validNPCs.length > 0;
 
-        if (slotGlobal) {
-            const hasHuman =
-                Array.isArray(V.NPCList) &&
-                V.NPCList.some(npc =>
-                    npc &&
-                    npc.health != null
-                );
+        const hasTentacle =
+            V.tentacles &&
+            Number(V.tentacles.active || 0) > 0;
 
-            const hasTentacle =
-                V.tentacles &&
-                Number(V.tentacles.active || 0) > 0;
+        if (hasHuman || hasTentacle) {
+            const slotGlobal =
+                insertCEContainerAtThirdDiv('CE_EnemyState_Slot_Global');
 
-            if (hasHuman) {
-                new Wikifier(slotGlobal, '<<CE_EnemyState>>');
-            }
+            if (slotGlobal) {
+                if (hasHuman) {
+                    new Wikifier(slotGlobal, '<<CE_EnemyState>>');
+                }
 
-            if (hasTentacle) {
-                new Wikifier(slotGlobal, '<<CE_TentacleState>>');
+                if (hasTentacle) {
+                    new Wikifier(slotGlobal, '<<CE_TentacleState>>');
+                }
             }
         }
         

@@ -26,22 +26,23 @@
         <br>
 
         <<if $debug or $CE_forceAttendSchool>>
+            <<set _schoolAttended = V.daily?.school?.attended || {}>>
             <<if $debug>>
-                <div class="dol-desc">V.daily.school.attended:<<print JSON.stringify(V.daily.school.attended, null, 2)>></div><br>
+                <div class="dol-desc">V.daily.school.attended:<<print JSON.stringify(_schoolAttended, null, 2)>></div><br>
             <</if>>
 
             <!-- 基本固定科目 -->
             <<set _attended = {}>>
             <<set _subjects = ["science", "english", "history", "swimming"]>>
             <<for _subject range _subjects>>
-                <<set _attended[_subject] = V.daily.school.attended[_subject] ? 1 : 0>>
+                <<set _attended[_subject] = _schoolAttended[_subject] ? 1 : 0>>
             <</for>>
 
             <!-- 處理 maths / housekeeping 特殊規則 -->
-            <<if [3,5].includes(Time.weekDay)>>
-                <<set _attended.housekeeping = V.daily.school.attended.housekeeping ? 1 : 0>>
+            <<if typeof Time isnot "undefined" and Time and [3,5].includes(Time.weekDay)>>
+                <<set _attended.housekeeping = _schoolAttended.housekeeping ? 1 : 0>>
             <<else>>
-                <<set _attended.maths = V.daily.school.attended.maths ? 1 : 0>>
+                <<set _attended.maths = _schoolAttended.maths ? 1 : 0>>
             <</if>>
 
             <!-- 顯示表格 -->
@@ -78,9 +79,9 @@
                                     ]>>
                                 <</silently>>
                                 <<if _subject is "swimming">>
-                                    <<set _config = { currentValue : $swimmingskill, states : _detailedSkillGrades}>>
+                                    <<set _config = { currentValue : Math.max(0, Number($swimmingskill) || 0), states : _detailedSkillGrades}>>
                                 <<elseif _subject is "housekeeping">>
-                                    <<set _config = { currentValue : $housekeeping, states : _detailedSkillGrades}>>
+                                    <<set _config = { currentValue : Math.max(0, Number($housekeeping) || 0), states : _detailedSkillGrades}>>
                                 <</if>>
                                 <<set _config.currentLevel = 0>>
                                 <<for _i to 0; _i lt _config.states.length; _i++>>

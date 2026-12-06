@@ -11,6 +11,7 @@
             if (installed) return true;
             const setup = target.setup;
             if (!setup || (typeof setup !== "object" && typeof setup !== "function")) return false;
+            if (!Object.isExtensible(setup)) return false;
             setup.CECombatRestraint = pluginApi;
             installed = true;
             if (target.document && target.jQuery) pluginApi.installRuntime(pluginApi.browserEnvironment(target));
@@ -106,6 +107,13 @@
         return config;
     }
 
+    function isActiveNpc(npc) {
+        if (!npc || typeof npc !== "object") return false;
+        if (npc.active === 0 || npc.active === false) return false;
+        if (npc.stance === "defeated") return false;
+        return npc.active === "active" || npc.health != null || Boolean(npc.type || npc.enemytype);
+    }
+
     function classifyCombat(V) {
         const type = String(V.enemytype || "").toLowerCase();
         if (type === "machine") return "machine";
@@ -113,7 +121,7 @@
         if (["beast", "animal"].includes(type)) return "animal";
         if (type.includes("tentacle")) return "tentacle";
         if (["man", "human", "npc"].includes(type)) return "human";
-        const activeTypes = Array.isArray(V.NPCList) ? V.NPCList.filter(npc => npc && npc.active !== 0).map(npc => String(npc.type || npc.enemytype || "").toLowerCase()) : [];
+        const activeTypes = Array.isArray(V.NPCList) ? V.NPCList.filter(isActiveNpc).map(npc => String(npc.type || npc.enemytype || "").toLowerCase()) : [];
         if (activeTypes.some(value => ["wolf", "dog", "beast", "animal", "boar", "horse", "dolphin", "bird"].some(kind => value.includes(kind)))) return "animal";
         if (activeTypes.some(value => ["man", "woman", "human", "boy", "girl", "npc"].some(kind => value.includes(kind)))) return "human";
         return "other";
@@ -200,7 +208,7 @@
 
     function chooseActor(V, rng = Math.random) {
         const active = Array.isArray(V.NPCList)
-            ? V.NPCList.map((npc, index) => ({ npc, index })).filter(entry => entry.npc && entry.npc.active !== 0)
+            ? V.NPCList.map((npc, index) => ({ npc, index })).filter(entry => isActiveNpc(entry.npc))
             : [];
         if (!active.length) return null;
         return active[Math.floor(Math.max(0, Math.min(0.999999999, rng())) * active.length)].index;
@@ -219,7 +227,12 @@
                 const node = document.createElement("div");
                 node.id = id;
                 node.hidden = true;
-                node.style = node.style || {};
+                if (!node.style) {
+                    node.style = {};
+                }
+                if (typeof node.style === "object") {
+                    node.style.display = "none";
+                }
                 if (id === alreadyOwnedId && typeof node.setAttribute === "function") {
                     node.setAttribute("data-category", inventoryCategory);
                     node.setAttribute("data-index", index);
@@ -240,11 +253,21 @@
             apply(category, candidate) {
                 if (category === "hands") { env.wikify("<<bind>>"); return true; }
                 if (category === "toy") {
-                    const setupToy = env.setup.sextoys.find(item => item.name === candidate && item.category === "butt_plug" && item.wearable === 1);
+                    const setupToy = Array.isArray(env.setup?.sextoys)
+                        ? env.setup.sextoys.find(item => item && item.name === candidate && item.category === "butt_plug" && item.wearable === 1)
+                        : null;
                     if (!setupToy) return false;
-                    const list = env.V.player.inventory.sextoys[candidate] || [];
-                    let index = list.findIndex(item => !item.worn);
-                    if (index < 0) { env.buy(setupToy.index, false, undefined, false); index = env.V.player.inventory.sextoys[candidate].length - 1; }
+                    const sextoyInventory = env.V?.player?.inventory?.sextoys;
+                    if (!sextoyInventory || typeof sextoyInventory !== "object") return false;
+                    const list = Array.isArray(sextoyInventory[candidate]) ? sextoyInventory[candidate] : [];
+                    let index = list.findIndex(item => item && !item.worn);
+                    if (index < 0) {
+                        env.buy(setupToy.index, false, undefined, false);
+                        const afterList = env.V?.player?.inventory?.sextoys?.[candidate];
+                        if (!Array.isArray(afterList) || afterList.length === 0) return false;
+                        index = afterList.findIndex(item => item && !item.worn);
+                        if (index < 0) return false;
+                    }
                     try {
                         withToyWearDom(env, candidate, index, () => env.wear(index, candidate));
                     } catch (error) {
@@ -254,8 +277,12 @@
                     return env.V.worn?.butt_plug?.name === candidate || env.V.player.inventory.sextoys[candidate]?.[index]?.worn === true;
                 }
                 const slot = category === "chastity" ? "genitals" : category;
-                if (!Array.isArray(env.setup.clothes?.[slot]) || !env.setup.clothes[slot].some(item => item.name === candidate)) return false;
-                env.wikify(`<<${slotMacro[category]} "${candidate}">>`);
+                const macroName = slotMacro[category];
+                if (!macroName || !Array.isArray(env.setup.clothes?.[slot]) || !env.setup.clothes[slot].some(item => item.name === candidate)) return false;
+                if (macroName === "facewear") env.wikify(`<<facewear ${JSON.stringify(candidate)}>>`);
+                else if (macroName === "feetwear") env.wikify(`<<feetwear ${JSON.stringify(candidate)}>>`);
+                else if (macroName === "genitalswear") env.wikify(`<<genitalswear ${JSON.stringify(candidate)}>>`);
+                else return false;
                 return env.V.worn?.[slot]?.name === candidate;
             }
         };
@@ -275,10 +302,53 @@
         return { status: "applied", state };
     }
 
+    function cloneConfigForSimulation(rawConfig) {
+        const src = rawConfig && typeof rawConfig === "object" ? rawConfig : {};
+        const copy = {
+            enabled: true,
+            debug: src.debug,
+            locale: src.locale
+        };
+        if (src.baseChance && typeof src.baseChance === "object") {
+            copy.baseChance = Object.assign({}, src.baseChance);
+        }
+        if (src.categoryEnabled && typeof src.categoryEnabled === "object") {
+            copy.categoryEnabled = Object.assign({}, src.categoryEnabled);
+        }
+        if (src.overrides && typeof src.overrides === "object") {
+            copy.overrides = {};
+            TYPES.forEach(type => {
+                if (src.overrides[type] && typeof src.overrides[type] === "object") {
+                    copy.overrides[type] = Object.assign({}, src.overrides[type]);
+                }
+            });
+        }
+        if (src.whitelist && typeof src.whitelist === "object") {
+            copy.whitelist = {};
+            CATEGORIES.filter(c => c !== "hands").forEach(category => {
+                if (src.whitelist[category] && typeof src.whitelist[category] === "object") {
+                    copy.whitelist[category] = Object.assign({}, src.whitelist[category]);
+                }
+            });
+        }
+        return copy;
+    }
+
     function simulate(V, rng = Math.random) {
-        const copy = JSON.parse(JSON.stringify(V));
-        copy.CE_combatRestraintConfig = Object.assign({}, copy.CE_combatRestraintConfig, { enabled: true });
-        delete copy.CE_combatRestraintState;
+        if (!V || typeof V !== "object") return decideCombat({}, rng);
+        const copy = {
+            combat: V.combat,
+            enemytype: V.enemytype,
+            tentacles: V.tentacles && typeof V.tentacles === "object"
+                ? { active: V.tentacles.active }
+                : undefined,
+            NPCList: Array.isArray(V.NPCList)
+                ? V.NPCList.map(npc => (npc && typeof npc === "object"
+                    ? { active: npc.active, stance: npc.stance, health: npc.health, type: npc.type, enemytype: npc.enemytype }
+                    : npc))
+                : undefined,
+            CE_combatRestraintConfig: cloneConfigForSimulation(V.CE_combatRestraintConfig)
+        };
         return decideCombat(copy, rng);
     }
 
@@ -300,14 +370,29 @@
 
     function installRuntime(env) {
         if (!env || typeof env.on !== "function" || !env.V) return false;
-        const passageHandler = () => {
+        let pendingNotice = null;
+        const passageInitHandler = () => {
             const V = env.V;
-            if (V.combat !== 1) { decideCombat(V); return; }
+            if (!V || V.combat !== 1) {
+                pendingNotice = null;
+                if (V) decideCombat(V);
+                return;
+            }
             const beforeDecided = V.CE_combatRestraintState?.decided === true;
             const result = processCombat(V, env.adapter, env.rng || Math.random);
-            if (!beforeDecided && result.state?.decided && ensureConfig(V).enabled && typeof env.notify === "function") env.notify(summarize(result.state, ensureConfig(V).locale));
+            if (!beforeDecided && result.state?.decided && ensureConfig(V).enabled) {
+                pendingNotice = summarize(result.state, ensureConfig(V).locale);
+            }
         };
-        env.on(":passageinit", passageHandler);
+        const passageDisplayHandler = () => {
+            const V = env.V;
+            const notice = pendingNotice;
+            pendingNotice = null;
+            if (!notice || !V || V.combat !== 1) return;
+            if (typeof env.notify === "function") env.notify(notice);
+        };
+        env.on(":passageinit", passageInitHandler);
+        env.on(":passagedisplay", passageDisplayHandler);
         return true;
     }
 
@@ -324,14 +409,19 @@
                 root.jQuery(root.document).off(event + namespace).on(event + namespace, handler);
             },
             notify: text => {
-                const passage = root.document.querySelector("#passages .passage:last-child");
+                const passage =
+                    root.document?.querySelector?.("#passages .passage:last-child") ||
+                    root.document?.querySelector?.("#passage-content") ||
+                    root.document?.getElementById?.("passage-content");
                 if (passage) {
                     const notice = root.document.createElement("div");
                     notice.className = "CE-combat-restraint-notice";
                     notice.textContent = text;
                     passage.appendChild(notice);
                 }
-                root.console?.info(`[Cheat Extended] ${text}`);
+                if (typeof root.console?.info === "function") {
+                    root.console.info(`[Cheat Extended] ${text}`);
+                }
             }
         };
         Object.defineProperty(env, "adapter", { get: () => createHostAdapter(env) });

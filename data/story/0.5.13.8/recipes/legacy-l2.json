@@ -453,7 +453,10 @@
         "target": "Mine Intro"
       },
       "setup": {
-        "location": "mines"
+        "location": "mines",
+        "flags": {
+          "mine": true
+        }
       },
       "allowCommit": false,
       "requirements": [
@@ -486,21 +489,24 @@
       "riskLevel": "R2",
       "importance": "minor",
       "gameVersion": "0.5.10.12",
-      "entryPassage": "Mine",
+      "entryPassage": "Mine Return",
       "storyStart": "Mine",
-      "adaptationStatus": "candidate",
+      "adaptationStatus": "source-adapted",
       "adapterKey": "CEStoryMineAdapter",
       "requiresConfirmation": true,
       "directEntry": true,
       "trigger": {
         "kind": "chain",
         "adapterKey": "CEStoryMineAdapter",
-        "entryPassage": "Mine",
+        "entryPassage": "Mine Return",
         "storyStart": "Mine",
         "target": "Mine"
       },
       "setup": {
-        "location": "mines"
+        "location": "mines",
+        "flags": {
+          "mine": true
+        }
       },
       "allowCommit": false,
       "requirements": []
@@ -542,7 +548,18 @@
         "target": "Mine Escape"
       },
       "setup": {
-        "location": "mines"
+        "location": "mines",
+        "flags": {
+          "mine": true
+        },
+        "npcs": [
+          { "slot": 0, "pronouns": { "he": "he", "him": "him", "his": "his" }, "description": "guard 1", "type": "human" },
+          { "slot": 1, "pronouns": { "he": "he", "him": "him", "his": "his" }, "description": "guard 2", "type": "human" },
+          { "slot": 2, "pronouns": { "he": "he", "him": "him", "his": "his" }, "description": "guard 3", "type": "human" },
+          { "slot": 3, "pronouns": { "he": "he", "him": "him", "his": "his" }, "description": "guard 4", "type": "human" },
+          { "slot": 4, "pronouns": { "he": "he", "him": "him", "his": "his" }, "description": "guard 5", "type": "human" },
+          { "slot": 5, "pronouns": { "he": "he", "him": "him", "his": "his" }, "description": "guard 6", "type": "human" }
+        ]
       },
       "allowCommit": false,
       "requirements": [

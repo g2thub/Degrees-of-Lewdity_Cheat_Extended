@@ -32,6 +32,38 @@ Cheat Extended - VarHook 變數監聽框架
 */
 
 (function () {
+    function getVars(){
+        if (typeof State !== "undefined" && State && typeof State.variables === "object" && State.variables !== null){
+            return State.variables;
+        }
+        if (typeof V === "object" && V !== null){
+            return V;
+        }
+        return null;
+    }
+
+    function getSetup(){
+        if (typeof setup === "object" && setup !== null){
+            return setup;
+        }
+        if (typeof window !== "undefined" && window.setup && typeof window.setup === "object"){
+            return window.setup;
+        }
+        return null;
+    }
+
+    function isFiniteNumberValue(value){
+        return value !== undefined && value !== null && value !== "" && typeof value !== "boolean" && typeof value !== "object" && Number.isFinite(Number(value));
+    }
+
+    // Debug 開關（預設關閉，僅在 V.debug == 1 時輸出除錯日誌）
+    const DEBUG = false;
+
+    function isDebugEnabled(){
+        return DEBUG || getVars()?.debug == 1;
+    }
+
+(function () {
 
     /* =====================================================
     狀態
@@ -47,17 +79,20 @@ Cheat Extended - VarHook 變數監聽框架
     const events = {};      
 
     // 是否啟用 VarHook
-    V.CE_VarHook_enable = false;
+    const initVars = getVars();
+    if (initVars && typeof initVars.CE_VarHook_enable !== "boolean"){
+        initVars.CE_VarHook_enable = false;
+    }
 
     // macro操作旗標
     // 當 macro 修改變數時跳過 hook
-    setup.CE_macroLock = false;
+    const initSetup = getSetup();
+    if (initSetup && initSetup.CE_macroLock == null){
+        initSetup.CE_macroLock = false;
+    }
 
     // 防止 setter 自己寫回變數造成無限遞迴
     let lock = false;
-
-    // Debug 開關
-    const DEBUG = true;
 
 
     /* =====================================================
@@ -65,7 +100,7 @@ Cheat Extended - VarHook 變數監聽框架
     ===================================================== */
 
     function log(...msg){
-        if (DEBUG) console.log("[Cheat Extended][VarHook]", ...msg);
+        if (isDebugEnabled()) console.log("[Cheat Extended][VarHook]", ...msg);
     }
 
     function warn(...msg){
@@ -88,15 +123,71 @@ Cheat Extended - VarHook 變數監聽框架
         -> key = stress
     ===================================================== */
 
+    const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
+    function getPositiveBound(raw, fallback){
+        if (!isFiniteNumberValue(raw)) return fallback;
+        const num = Number(raw);
+        return num > 0 ? num : fallback;
+    }
+
+    function getNonNegativeBound(raw, fallback){
+        if (!isFiniteNumberValue(raw)) return fallback;
+        const num = Number(raw);
+        return num >= 0 ? num : fallback;
+    }
+
+    const DEFAULT_STAT_BOUNDS = {
+        pain: { min: 0, max: () => 200 },
+        trauma: { min: 0, max: vars => getPositiveBound(vars?.traumamax, 5000) },
+        control: { min: 0, max: vars => getPositiveBound(vars?.controlmax, 1000) },
+        stress: { min: 0, max: vars => getPositiveBound(vars?.stressmax, 10000) },
+        arousal: { min: 0, max: vars => getPositiveBound(vars?.arousalmax, 10000) },
+        tiredness: { min: 0, max: () => 2000 },
+        angelBanish: { min: 0, max: vars => getNonNegativeBound(vars?.angelBanishMax, Infinity) },
+        oxygen: { min: 0, max: vars => getNonNegativeBound(vars?.oxygenmax, Infinity) }
+    };
+
+    function resolveBounds(path, config, vars){
+        const fallback = Object.prototype.hasOwnProperty.call(DEFAULT_STAT_BOUNDS, path)
+            ? DEFAULT_STAT_BOUNDS[path]
+            : null;
+        const min = Number.isFinite(config?.min)
+            ? config.min
+            : (fallback ? fallback.min : -Infinity);
+        let max = Infinity;
+        if (typeof config?.max === "function"){
+            max = Number(config.max(vars));
+        } else if (Number.isFinite(config?.max)){
+            max = config.max;
+        } else if (fallback){
+            max = Number(fallback.max(vars));
+        }
+        if (Number.isNaN(max)) max = Infinity;
+        return { min, max: Math.max(min, max) };
+    }
+
+    function clampToBounds(value, bounds){
+        if (!bounds) return value;
+        let out = value;
+        if (Number.isFinite(bounds.min)) out = Math.max(bounds.min, out);
+        if (Number.isFinite(bounds.max)) out = Math.min(bounds.max, out);
+        return Object.is(out, -0) ? 0 : out;
+    }
+
     function getParentAndKey(path){
 
+        if (typeof path !== "string" || !path) return null;
         const parts = path.split(".");
+        if (parts.some(part => !part || FORBIDDEN_KEYS.has(part))) return null;
 
-        let obj = State.variables;
+        let obj = getVars();
+        if (!obj) return null;
 
         for (let i=0; i<parts.length-1; i++){
-            obj = obj?.[parts[i]];
-            if (!obj) return null;
+            if (!Object.prototype.hasOwnProperty.call(obj, parts[i])) return null;
+            obj = obj[parts[i]];
+            if (!obj || typeof obj !== "object") return null;
         }
         
         return {
@@ -117,27 +208,34 @@ Cheat Extended - VarHook 變數監聽框架
 
     function resolveMultiplier(mult){
         try{
-            if (typeof mult === "number") return mult;
+            if (typeof mult === "number"){
+                if (!Number.isFinite(mult)) {
+                    warn("Multiplier number is non-finite:", mult, "using default 1");
+                    return 1;
+                }
+                return mult;
+            }
 
             if (typeof mult === "string"){
-                const v = State.variables[mult];
-                const num = Number(v);
+                const vars = getVars();
+                const v = vars ? vars[mult] : undefined;
             
                 if (v === undefined) {
                     warn("Multiplier variable not found:", mult, "using default 1");
                     return 1;
                 }                
-                if (Number.isNaN(num)) {
-                    warn("Multiplier variable is NaN:", mult, v, "using default 1");
+                if (!isFiniteNumberValue(v)) {
+                    warn("Multiplier variable is invalid:", mult, v, "using default 1");
                     return 1;
                 }
-                return num;
+                return Number(v);
             }
 
             if (typeof mult === "function"){
-                const num = Number(mult());
-                if (Number.isNaN(num)) {
-                    warn("Multiplier function returned NaN:", mult, "using default 1");
+                const raw = mult();
+                const num = Number(raw);
+                if (!isFiniteNumberValue(raw) || !Number.isFinite(num)) {
+                    warn("Multiplier function returned invalid number:", mult, raw, "using default 1");
                     return 1;
                 }
                 return num;
@@ -200,12 +298,22 @@ Cheat Extended - VarHook 變數監聽框架
     negMult  = 負向變化乘數
     ===================================================== */
 
-    function register(varPath, posMult, negMult){
+    function register(varPath, posMult, negMult, options){
+        if (typeof varPath !== "string" || !varPath) return;
+        const parts = varPath.split(".");
+        if (parts.some(part => !part || FORBIDDEN_KEYS.has(part))) return;
+
+        const opts = typeof options === "string"
+            ? { toggleVar: options }
+            : (options && typeof options === "object" ? options : {});
 
         registry[varPath] = {
 
             pos: posMult,
-            neg: negMult
+            neg: negMult,
+            toggleVar: typeof opts.toggleVar === "string" && opts.toggleVar ? opts.toggleVar : null,
+            min: Number.isFinite(opts.min) ? opts.min : null,
+            max: opts.max !== undefined ? opts.max : null
         };
 
         log("register:", varPath, posMult, negMult);
@@ -260,14 +368,24 @@ Cheat Extended - VarHook 變數監聽框架
             const resolved = getParentAndKey(path);
 
             if (!resolved){
-                warn("path not found:", path);
+                log("path not found:", path);
                 return;
             }
 
             const { obj, key } = resolved;
 
-            if (!(key in obj)){
-                warn("variable not found:", path);
+            if (!Object.prototype.hasOwnProperty.call(obj, key)){
+                log("variable not found:", path);
+                return;
+            }
+
+            const existingDesc = Object.getOwnPropertyDescriptor(obj, key);
+            if (existingDesc && existingDesc.configurable === false){
+                warn("variable not configurable:", path);
+                return;
+            }
+            if (existingDesc && existingDesc.get && existingDesc.get._CE_varHook){
+                installed[path] = true;
                 return;
             }
 
@@ -275,23 +393,28 @@ Cheat Extended - VarHook 變數監聽框架
 
             log("install hook:", path);
 
+            const getter = function(){
+                return _value;
+            };
+            getter._CE_varHook = true;
+
             Object.defineProperty(obj, key, {
 
                 configurable: true,
+                enumerable: true,
                 
-                get(){
-                    return _value;
-                },
+                get: getter,
 
                 set(newValue){
                     try{
                         const old = _value;
                         _value = newValue;
-                        const macroLock = setup.CE_macroLock;
+                        const vars = getVars();
+                        const macroLock = Boolean(getSetup()?.CE_macroLock);
 
                         // VarHook 未啟用
                         
-                        if (!V?.CE_VarHook_enable){
+                        if (!vars?.CE_VarHook_enable){
                             log("VarHook disable", path);
                             return;
                         }
@@ -309,29 +432,46 @@ Cheat Extended - VarHook 變數監聽框架
                             return;
                         }
 
-                        if (old === newValue){
-                            log("no change:", path);
-                            return;
-                        }
-
                         if (!(path in registry)){
                             warn("no registry:", path);
                             return;
                         }
-                        
-                        const oldNum = Number(old);
-                        const newNum = Number(newValue);
 
-                        if (Number.isNaN(oldNum) || Number.isNaN(newNum)){
-                            warn("non numeric value:", path, old, newValue);
+                        const config = registry[path];
+                        if (config.toggleVar && !vars[config.toggleVar]){
+                            log("stat toggle disabled:", path, config.toggleVar);
                             return;
                         }
 
-                        const safeOld = Math.max(0, oldNum);
-                        const safeNew = Math.max(0, newNum);
+                        if (old === newValue){
+                            log("no change:", path);
+                            return;
+                        }
+                        
+                        const bounds = resolveBounds(path, config, vars);
+
+                        if (!isFiniteNumberValue(newValue)){
+                            warn("non numeric value:", path, old, newValue);
+                            if (isFiniteNumberValue(old)){
+                                _value = old;
+                            }
+                            return;
+                        }
+
+                        const newNum = Number(newValue);
+                        if (!isFiniteNumberValue(old)){
+                            _value = clampToBounds(newNum, bounds);
+                            return;
+                        }
+
+                        const oldNum = Number(old);
+                        const floorMin = Number.isFinite(bounds.min) ? bounds.min : 0;
+                        const safeOld = clampToBounds(Math.max(floorMin, oldNum), bounds);
+                        const safeNew = Math.max(floorMin, newNum);
                         const diff = safeNew - safeOld;
 
                         if (diff === 0){
+                            _value = clampToBounds(safeOld, bounds);
                             log("no effective change:", path);
                             return;
                         }
@@ -348,16 +488,18 @@ Cheat Extended - VarHook 變數監聽框架
 
                         if(!Number.isFinite(adjustedDiff)){
                             warn("invalid diff:", adjustedDiff);
+                            _value = clampToBounds(safeOld, bounds);
                             return;
                         }
                                                
                         log("adjustedDiff:", adjustedDiff);
 
-                        const newValueFinal = old + adjustedDiff;
+                        const newValueFinal = clampToBounds(safeOld + adjustedDiff, bounds);
+                        const appliedDiff = newValueFinal - safeOld;
 
                         log(
                             "change:", path, 
-                            "old:", old,
+                            "old:", safeOld,
                             "→", 
                             "new:", newValueFinal, 
                             "diff:", diff, 
@@ -376,7 +518,7 @@ Cheat Extended - VarHook 變數監聽框架
 
                             for (const cb of events[path]){
                                 try{
-                                    cb(old, newValueFinal, adjustedDiff);
+                                    cb(safeOld, newValueFinal, appliedDiff);
                                 }catch(e){
                                     error("VarHook event error:", path, e);
                                 }
@@ -405,6 +547,10 @@ Cheat Extended - VarHook 變數監聽框架
         log("installAll start");
 
         try{
+            const vars = getVars();
+            if (vars && typeof vars.CE_VarHook_enable !== "boolean"){
+                vars.CE_VarHook_enable = false;
+            }
             for (const v in registry){
                 installVarHook(v);
             }
@@ -423,20 +569,23 @@ Cheat Extended - VarHook 變數監聽框架
     因此需要重新掛載 hook
     ===================================================== */
 
-    $(document).on(":passagestart", () => {
-        log("passage start reinstall");
-        
-        for (const v in installed){
-            installed[v] = false;
-        }
-        installAll();
-    });
+    if (typeof $ === "function" && typeof document !== "undefined"){
+        $(document).on(":passagestart", () => {
+            log("passage start reinstall");
+
+            for (const v in installed){
+                installed[v] = false;
+            }
+            installAll();
+        });
+    }
 
 
     /* =====================================================
     對外 API
     ===================================================== */
-    window.VarHook = {
+    const rootObj = typeof window !== "undefined" ? window : globalThis;
+    rootObj.VarHook = {
         register,
         installAll,
         on
@@ -448,48 +597,55 @@ Cheat Extended - VarHook 變數監聽框架
 初始化註冊
 =========================================================
 */
-$(document).one(':passagestart',()=>{
+if (typeof $ === "function" && typeof document !== "undefined"){
+    $(document).one(':passagestart',()=>{
         
     // ------------------- Pain -------------------
     VarHook.register(
         "pain",
         "CE_painMultiplier",
-        "CE_painNegativeMultiplier"
+        "CE_painNegativeMultiplier",
+        { toggleVar: "CE_painCheat" }
     );
 
     // ------------------- Trauma -------------------
     VarHook.register(
         "trauma",
         "CE_traumaMultiplier",
-        "CE_traumaNegativeMultiplier"
+        "CE_traumaNegativeMultiplier",
+        { toggleVar: "CE_traumaCheat" }
     );
 
     // ------------------- Control -------------------
     VarHook.register(
         "control",
         "CE_controlMultiplier",
-        "CE_controlNegativeMultiplier"
+        "CE_controlNegativeMultiplier",
+        { toggleVar: "CE_controlCheat" }
     );
 
     // ------------------- Stress -------------------
     VarHook.register(
         "stress",
         "CE_stressMultiplier",
-        "CE_stressNegativeMultiplier"
+        "CE_stressNegativeMultiplier",
+        { toggleVar: "CE_stressCheat" }
     );
 
     // ------------------- Arousal -------------------
     VarHook.register(
         "arousal",
         "CE_arousalMultiplier",
-        "CE_arousalNegativeMultiplier"
+        "CE_arousalNegativeMultiplier",
+        { toggleVar: "CE_arousalCheat" }
     );
 
     /// ------------------- Tiredness -------------------
     VarHook.register(
         "tiredness",
         "CE_tiredMultiplier",
-        "CE_tiredNegativeMultiplier"
+        "CE_tiredNegativeMultiplier",
+        { toggleVar: "CE_tiredCheat" }
     );
     
     /// ------------------- angelBanish(觸手放逐) -------------------
@@ -497,7 +653,8 @@ $(document).one(':passagestart',()=>{
     VarHook.register(
         "angelBanish", 
         1, 
-        () => V?.CE_noAngelBanishLoss ? 0 : 1
+        () => getVars()?.CE_noAngelBanishLoss ? 0 : 1,
+        { toggleVar: "CE_noAngelBanishLoss" }
     );
     
     /// ------------------- oxygen(氧氣) -------------------
@@ -505,12 +662,14 @@ $(document).one(':passagestart',()=>{
     VarHook.register(
         "oxygen", 
         1, 
-        () => V?.CE_lockOxygenEnabled ? 0 : 1
+        () => getVars()?.CE_lockOxygenEnabled ? 0 : 1,
+        { toggleVar: "CE_lockOxygenEnabled" }
     );
 
     VarHook.installAll();
 
-});
+    });
+}
 
 /**
  * ========================================================
@@ -563,23 +722,55 @@ $(document).one(':passagestart',()=>{
  */
 
 (function(){
+    let macroLockDepth = 0;
+
+    function getFiniteMultiplier(vars, varName, fallback = 1){
+        if (!vars || !varName) return fallback;
+        const raw = vars[varName];
+        if (!isFiniteNumberValue(raw)) return fallback;
+        const num = Number(raw);
+        return num >= 0 ? num : fallback;
+    }
+
+    function scaleMacroArgs(vars, args, multiplierVar, negativeVar, options = {}){
+        if (!Array.isArray(args) || args.length === 0) return args;
+        if (!isFiniteNumberValue(args[0])) return args;
+
+        const amount = Number(args[0]);
+        if (amount > 0){
+            const posMult = getFiniteMultiplier(vars, multiplierVar, 1);
+            args[0] = amount * posMult;
+        } else if (amount < 0 && !options.positiveOnly){
+            const negMult = getFiniteMultiplier(vars, negativeVar, 1);
+            args[0] = amount * negMult;
+        }
+
+        if (options.defaultSecondArg !== undefined){
+            args[1] = args[1] ?? options.defaultSecondArg;
+        }
+        return args;
+    }
+
     // ------------------- 通用 Hook 函數 -------------------
     function hookMacro(macroName, {
         cheatVar,          // V.CE_xxx 作弊開關
         multiplierVar,     // V.CE_xxxMultiplier 正數倍率
         negativeVar,       // V.CE_xxxNegativeMultiplier 負數倍率（可選）
-        modifyFunc,        // 自訂修改函數 (args) → 回傳新的 args
+        modifyFunc,        // 自訂修改函數 (args, vars) → 回傳新的 args
         logFunc            // 自訂 log 函數 (macroName, oldArgs, newArgs)
     }) {
-        const macro = Macro.get(macroName);
+        const macro = (typeof Macro !== 'undefined' && typeof Macro?.get === 'function')
+            ? Macro.get(macroName)
+            : null;
         if (!macro) {
-            console.warn(`[Cheat Extended][macroHook] ⚠️ 找不到宏: ${macroName}`);
+            if (isDebugEnabled()) {
+                console.warn(`[Cheat Extended][macroHook] ⚠️ 找不到宏: ${macroName}`);
+            }
             return;
         }
         
         if (macro._CE_hooked) {
-            console.warn(`[Cheat Extended][macroHook] ⚠️ ${macroName}已hook。`);
-            return; // 已經hook過
+            return; // 已經hook過，靜默跳過
         }    
         
         macro._CE_hooked = true;
@@ -587,51 +778,60 @@ $(document).one(':passagestart',()=>{
         const originalHandler = macro.handler;
 
         // 初始化作弊變數
-        if (typeof V[cheatVar] !== 'boolean') V[cheatVar] = false;
-        if (typeof V[multiplierVar] !== 'number') V[multiplierVar] = 1;
-        if (negativeVar && typeof V[negativeVar] !== 'number') V[negativeVar] = 1;
+        const initVars = getVars();
+        if (initVars) {
+            if (typeof initVars[cheatVar] !== 'boolean') initVars[cheatVar] = false;
+            if (multiplierVar && !isFiniteNumberValue(initVars[multiplierVar])) initVars[multiplierVar] = 1;
+            if (negativeVar && !isFiniteNumberValue(initVars[negativeVar])) initVars[negativeVar] = 1;
+        }
 
         macro.handler = function(){
-            let args = Array.from(this.args);
+            const vars = getVars();
+            let args = Array.from(this.args || []);
             const oldArgs = [...args];
 
-            if (V[cheatVar] && modifyFunc) {
-                args = modifyFunc(args);
+            if (vars && vars[cheatVar] && modifyFunc) {
+                args = modifyFunc(args, vars);
             }
 
             // 覆寫回 this.args
-            for (let i = 0; i < args.length; i++) this.args[i] = args[i];
+            if (this.args) {
+                for (let i = 0; i < args.length; i++) this.args[i] = args[i];
+            }
 
-            if (logFunc) logFunc(macroName, oldArgs, args);
+            if (logFunc && isDebugEnabled()) logFunc(macroName, oldArgs, args);
 
-            
-            //return originalHandler.call(this);
-            setup.CE_macroLock = true;
+            const s = getSetup();
+            macroLockDepth += 1;
+            if (s) s.CE_macroLock = true;
             try {
                 return originalHandler.call(this);
             }
             finally {
-                setup.CE_macroLock = false;
+                macroLockDepth = Math.max(0, macroLockDepth - 1);
+                const endSetup = getSetup();
+                if (endSetup) endSetup.CE_macroLock = macroLockDepth > 0;
+                if (s && s !== endSetup) s.CE_macroLock = macroLockDepth > 0;
             }
         };
 
-        console.log(`[Cheat Extended][macroHook] ✅ 宏 ${macroName} 已 Hook`);
+        if (isDebugEnabled()) {
+            console.log(`[Cheat Extended][macroHook] ✅ 宏 ${macroName} 已 Hook`);
+        }
     }
     
-    setup.CE_registerMacroHooks = function(){
+    const setupObj = getSetup();
+    if (setupObj) {
+        setupObj.CE_registerMacroHooks = function(){
         // ------------------- Pain / Masopain -------------------
         ['pain','masopain'].forEach(name => {
             hookMacro(name, {
                 cheatVar: 'CE_painCheat',
                 multiplierVar: 'CE_painMultiplier',
                 negativeVar: 'CE_painNegativeMultiplier',
-                modifyFunc: args => {
-                    let amount = Number(args[0] ?? 0);
-                    args[0] = amount > 0 ? amount * V.CE_painMultiplier : amount * V.CE_painNegativeMultiplier;
-                    // Pain 第二參數保留
-                    if (name === 'pain') args[1] = args[1] ?? 4;
-                    return args;
-                },
+                modifyFunc: (args, vars) => scaleMacroArgs(vars, args, 'CE_painMultiplier', 'CE_painNegativeMultiplier', {
+                    defaultSecondArg: name === 'pain' ? 4 : undefined
+                }),
                 logFunc: (name, oldArgs, newArgs) => console.log(`[Cheat Extended][macroHook] 😌 ${name} ${oldArgs[0]} → ${newArgs[0]}`)
             });
         });
@@ -642,11 +842,7 @@ $(document).one(':passagestart',()=>{
                 cheatVar: 'CE_traumaCheat',
                 multiplierVar: 'CE_traumaMultiplier',
                 negativeVar: 'CE_traumaNegativeMultiplier',
-                modifyFunc: args => {
-                    let amount = Number(args[0] ?? 0);
-                    args[0] = amount > 0 ? amount * V.CE_traumaMultiplier : amount * V.CE_traumaNegativeMultiplier;
-                    return args;
-                },
+                modifyFunc: (args, vars) => scaleMacroArgs(vars, args, 'CE_traumaMultiplier', 'CE_traumaNegativeMultiplier'),
                 logFunc: (name, oldArgs, newArgs) => console.log(`[Cheat Extended][macroHook] 💀 ${name} ${oldArgs[0]} → ${newArgs[0]}`)
             });
         });
@@ -657,11 +853,7 @@ $(document).one(':passagestart',()=>{
                 cheatVar: 'CE_controlCheat',
                 multiplierVar: 'CE_controlMultiplier',
                 negativeVar: 'CE_controlNegativeMultiplier',
-                modifyFunc: args => {
-                    let amount = Number(args[0] ?? 0);
-                    args[0] = amount > 0 ? amount * V.CE_controlMultiplier : amount * V.CE_controlNegativeMultiplier;
-                    return args;
-                },
+                modifyFunc: (args, vars) => scaleMacroArgs(vars, args, 'CE_controlMultiplier', 'CE_controlNegativeMultiplier'),
                 logFunc: (name, oldArgs, newArgs) => console.log(`[Cheat Extended][macroHook] 🎮 ${name} ${oldArgs[0]} → ${newArgs[0]}`)
             });
         });
@@ -671,11 +863,7 @@ $(document).one(':passagestart',()=>{
             cheatVar: 'CE_stressCheat',
             multiplierVar: 'CE_stressMultiplier',
             negativeVar: 'CE_stressNegativeMultiplier',
-            modifyFunc: args => {
-                let amount = Number(args[0] ?? 0);
-                args[0] = amount > 0 ? amount * V.CE_stressMultiplier : amount * V.CE_stressNegativeMultiplier;
-                return args;
-            },
+            modifyFunc: (args, vars) => scaleMacroArgs(vars, args, 'CE_stressMultiplier', 'CE_stressNegativeMultiplier'),
             logFunc: (name, oldArgs, newArgs) => console.log(`[Cheat Extended][macroHook] 😰 ${name} ${oldArgs[0]} → ${newArgs[0]}`)
         });
 
@@ -685,11 +873,7 @@ $(document).one(':passagestart',()=>{
                 cheatVar: 'CE_sensCheat',
                 multiplierVar: 'CE_sensMultiplier',
                 negativeVar: 'CE_sensNegativeMultiplier',
-                modifyFunc: args => {
-                    let amount = Number(args[0] ?? 0);
-                    args[0] = amount > 0 ? amount * V.CE_sensMultiplier : amount * V.CE_sensNegativeMultiplier;
-                    return args;
-                },
+                modifyFunc: (args, vars) => scaleMacroArgs(vars, args, 'CE_sensMultiplier', 'CE_sensNegativeMultiplier'),
                 logFunc: (name, oldArgs, newArgs) => console.log(`[Cheat Extended][macroHook] 🥵 ${name} ${oldArgs[0]} → ${newArgs[0]}`)
             });
         });
@@ -700,11 +884,7 @@ $(document).one(':passagestart',()=>{
                 cheatVar: 'CE_arousalCheat',
                 multiplierVar: 'CE_arousalMultiplier',
                 negativeVar: 'CE_arousalNegativeMultiplier',
-                modifyFunc: args => {
-                    let amount = Number(args[0] ?? 0);
-                    args[0] = amount > 0 ? amount * V.CE_arousalMultiplier : amount * V.CE_arousalNegativeMultiplier;
-                    return args;
-                },
+                modifyFunc: (args, vars) => scaleMacroArgs(vars, args, 'CE_arousalMultiplier', 'CE_arousalNegativeMultiplier'),
                 logFunc: (name, oldArgs, newArgs) => console.log(`[Cheat Extended][macroHook] 🔥 ${name} ${oldArgs[0]} → ${newArgs[0]}`)
             });
         });
@@ -714,11 +894,7 @@ $(document).one(':passagestart',()=>{
             cheatVar: 'CE_tiredCheat',
             multiplierVar: 'CE_tiredMultiplier',
             negativeVar: 'CE_tiredNegativeMultiplier',
-            modifyFunc: args => {
-                let amount = Number(args[0] ?? 0);
-                args[0] = amount > 0 ? amount * V.CE_tiredMultiplier : amount * V.CE_tiredNegativeMultiplier;
-                return args;
-            },
+            modifyFunc: (args, vars) => scaleMacroArgs(vars, args, 'CE_tiredMultiplier', 'CE_tiredNegativeMultiplier'),
             logFunc: (name, oldArgs, newArgs) => console.log(`[Cheat Extended][macroHook] 😴 ${name} ${oldArgs[0]} → ${newArgs[0]}`)
         });
 
@@ -731,18 +907,18 @@ $(document).one(':passagestart',()=>{
             hookMacro(name, {
                 cheatVar: 'CE_skillCheat',
                 multiplierVar: 'CE_skillMultiplier',
-                modifyFunc: args => {
-                    let amount = Number(args[0] ?? 0);
-                    if (amount > 0) args[0] = amount * V.CE_skillMultiplier;
-                    return args;
-                },
+                modifyFunc: (args, vars) => scaleMacroArgs(vars, args, 'CE_skillMultiplier', null, { positiveOnly: true }),
                 logFunc: (name, oldArgs, newArgs) => console.log(`[Cheat Extended][macroHook] 💪 ${name} ${oldArgs[0]} → ${newArgs[0]}`)
             });
         });
-    };
+        };
+    }
 
-    $(document).on(':passagedisplay', function () {
-        setup.CE_registerMacroHooks();
-    });
+    if (typeof $ === "function" && typeof document !== "undefined") {
+        $(document).on(':passagedisplay', function () {
+            getSetup()?.CE_registerMacroHooks?.();
+        });
+    }
 
+})();
 })();

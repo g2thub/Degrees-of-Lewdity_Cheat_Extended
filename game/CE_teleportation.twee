@@ -149,21 +149,22 @@
         <<set $tiredness = Math.max(0, ($tiredness || 0) - 20)>>
         <<set $stress = Math.max(0, ($stress || 0) - 10)>>
         <<set $pain = Math.max(0, ($pain || 0) - 5)>>
-        你在自己的特殊住所里休息了一会儿。
+        <<replace ".CE_specialHomes_feedback">>你在自己的特殊住所里休息了一会儿。<</replace>>
     <</button>>
     <<if $passage is "Lake Ruin Prison">>
         <br><br><span class="blue">粉雾会让这里不像普通卧室那样安静。</span><br>
         <<button "让粉雾贴近身体">>
             <<set $arousal = Math.min($arousalmax || 10000, ($arousal || 0) + 500)>>
-            <<set $tiredness = Math.min(100, ($tiredness || 0) + 1)>>
-            粉雾在皮肤上留下短暂的麻痒感。
+            <<set $tiredness = Math.min((typeof C isnot "undefined" and C?.tiredness?.max) || 2000, ($tiredness || 0) + 1)>>
+            <<replace ".CE_specialHomes_feedback">>粉雾在皮肤上留下短暂的麻痒感。<</replace>>
         <</button>>
     <<elseif $passage is "Tentacle Plains">>
         <br><br><span class="blue">豌豆荚会把这里变成一间会呼吸的卧室。</span><br>
         <<button "让豌豆荚包裹你">>
             <<set $arousal = Math.min($arousalmax || 10000, ($arousal || 0) + 700)>>
-            <<set $tiredness = Math.min(100, ($tiredness || 0) + 1)>>
-            柔软的触手把你托在半空，片刻后才松开。
+            <<set $tiredness = Math.min((typeof C isnot "undefined" and C?.tiredness?.max) || 2000, ($tiredness || 0) + 1)>>
+            <<replace ".CE_specialHomes_feedback">>柔软的触手把你托在半空，片刻后才松开。<</replace>>
         <</button>>
     <</if>>
+    <div class="CE_specialHomes_feedback dol-desc" style="margin-top: 4px;"></div>
 <</widget>>

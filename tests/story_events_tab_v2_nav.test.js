@@ -284,6 +284,8 @@ test('Slice 1: renders 3-level taxonomy across all 7 interaction forms with cano
 
   const groupsAfterFormSelect = findAll(target, n => hasClass(n, 'CE-story-group'));
   assert.equal(groupsAfterFormSelect.length, 1);
+  assert.equal(hasClass(groupsAfterFormSelect[0], 'CE-story-series'), false);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-series')).length, 0);
   assert.equal(groupsAfterFormSelect[0].open, false);
   assert.equal(findAll(target, n => hasClass(n, 'CE-story-event')).length, 0);
 
@@ -544,8 +546,8 @@ test('Slice 4: migrates legacy V.CE_storyEventsUI favorites and recent items wit
 
   const migrated = tab.migrateUiState(legacyUi, catalogV2);
   assert.equal(migrated.uiVersion, 2);
-  assert.equal(migrated.status, 'all');
-  assert.equal(migrated.importance, 'all');
+  assert.equal(migrated.status, undefined);
+  assert.equal(migrated.importance, undefined);
   assert.equal(migrated.playabilityTier, 'all');
   assert.deepEqual(migrated.favorites, [
     'dol-0.5.13.8:renamed:robin-cuddle',
@@ -558,10 +560,11 @@ test('Slice 4: migrates legacy V.CE_storyEventsUI favorites and recent items wit
     'dol-0.5.13.8:renamed:robin-cuddle',
   ]);
 
-  // Legacy status:'verified' maps cleanly to playabilityTier:'L2'
-  const verifiedLegacy = tab.migrateUiState({ status: 'verified', favorites: ['dol-0.5.10.12:dance-studio:dancing-lesson'] }, catalogV2);
-  assert.equal(verifiedLegacy.playabilityTier, 'L2');
-  assert.equal(verifiedLegacy.status, 'all');
+  // Legacy deprecated v1 status/importance keys are stripped without preserving stale filters
+  const strippedLegacy = tab.migrateUiState({ status: 'verified', importance: 'minor', favorites: ['dol-0.5.10.12:dance-studio:dancing-lesson'] }, catalogV2);
+  assert.equal(strippedLegacy.playabilityTier, 'all');
+  assert.equal(strippedLegacy.status, undefined);
+  assert.equal(strippedLegacy.importance, undefined);
 
   // Browser facade renders migrated favorites immediately without losing history
   const doc = createFakeDocument();
@@ -607,7 +610,6 @@ test('Slice 5: delegates v2 recipes to CEStoryRecipeRunner with per-entry mode t
   const policy = require('../scripts/CE_StoryVersionPolicy.js');
   const sandboxMod = require('../scripts/CE_StorySandbox.js');
   const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
-  const directEntry = require('../scripts/CE_StoryDirectEntryAdapter.js');
 
   const doc = createFakeDocument();
   const container = new FakeElement('div');
@@ -648,7 +650,6 @@ test('Slice 5: delegates v2 recipes to CEStoryRecipeRunner with per-entry mode t
     setup: {
       CEStoryVersionPolicy: policy,
       CEStoryRecipeSchema: schema,
-      CEStoryDirectEntry: directEntry,
     },
   };
   root.SugarCube = { Story: root.Story, Engine: root.Engine, State: state };
@@ -721,29 +722,15 @@ test('Slice 5: delegates v2 recipes to CEStoryRecipeRunner with per-entry mode t
   assert.equal(sandbox.isActive(), false);
   assert.equal(variables.kylarTapeWatched, 1);
 
-  // Legacy specialized & direct-entry fallback when CEStoryRecipeRunner is absent
+  // Legacy specialized adapter fallback when CEStoryRecipeRunner is absent
   let legacyB1Calls = 0;
   const b1Def = tab.EVENT_DEFINITIONS.find(e => e.eventId === 'dol-0.5.10.12:dance-studio:dancing-lesson');
-  const directV1 = {
-    eventId: 'dol-0.5.10.12:test:legacy-direct-entry',
-    title: 'Legacy Direct Entry',
-    titleZhCN: '旧版直达入口',
-    gameVersion: '0.5.10.12',
-    entryPassage: 'Dance Studio',
-    storyStart: 'Legacy Direct Start',
-    riskLevel: 'R0',
-    adaptationStatus: 'verified',
-    adapterKey: 'CEStoryDirectEntry',
-    directEntry: true,
-    requirements: [],
-  };
   const legacyRoot = {
     StartConfig: { version: '0.5.10.12' },
     Story: { has: title => passages.has(title) },
     Engine: { play: title => { played.push(title); return true; } },
     setup: {
-      CEStoryCatalog: { EVENTS: [b1Def, directV1] },
-      CEStoryDirectEntry: directEntry,
+      CEStoryCatalog: { EVENTS: [b1Def] },
       CEStoryB1DancingLesson: {
         inspect: () => ({ ok: true, diagnostics: [], writes: [] }),
         launch: () => { legacyB1Calls += 1; return { ok: true, source: 'legacy-b1' }; },
@@ -756,9 +743,713 @@ test('Slice 5: delegates v2 recipes to CEStoryRecipeRunner with per-entry mode t
   assert.equal(b1Res.ok, true);
   assert.equal(b1Res.source, 'legacy-b1');
   assert.equal(legacyB1Calls, 1);
+});
 
-  passages.add(directV1.storyStart);
-  const directRes = legacyFacade.launch(directV1.eventId);
-  assert.equal(directRes.ok, true);
-  assert.equal(played.at(-1), directV1.storyStart);
+test('Slice 6 (#52): browser-mode CEStoryCatalog and CEStoryEventsTab defer :storyready / :passagedisplay mounting and read catalog lazily', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const vm = require('node:vm');
+  const ROOT = path.resolve(__dirname, '..');
+  const catalogSource = fs.readFileSync(path.join(ROOT, 'scripts', 'CE_StoryCatalog.js'), 'utf8');
+  const eventsTabSource = fs.readFileSync(path.join(ROOT, 'scripts', 'CE_StoryEventsTab.js'), 'utf8');
+  const policySource = fs.readFileSync(path.join(ROOT, 'scripts', 'CE_StoryVersionPolicy.js'), 'utf8');
+  const schemaSource = fs.readFileSync(path.join(ROOT, 'scripts', 'CE_StoryRecipeSchema.js'), 'utf8');
+  const chastitySource = fs.readFileSync(path.join(ROOT, 'scripts', 'CE_StoryChastityOverride.js'), 'utf8');
+
+  const createDelayedBrowserRoot = () => {
+    const listeners = new Map();
+    const doc = {
+      body: new FakeElement('body'),
+      createElement: tag => new FakeElement(tag),
+      createDocumentFragment: () => new FakeElement('FRAGMENT'),
+      getElementById: () => null,
+    };
+    const jQuery = target => {
+      assert.equal(target, doc);
+      return {
+        off(event, handler) {
+          if (!handler) {
+            for (const key of [...listeners.keys()]) {
+              if (key === event || key.startsWith(event + '.')) listeners.delete(key);
+            }
+          } else {
+            listeners.set(event, (listeners.get(event) || []).filter(fn => fn !== handler));
+          }
+          return this;
+        },
+        on(event, handler) {
+          const list = listeners.get(event) || [];
+          list.push(handler);
+          listeners.set(event, list);
+          return this;
+        },
+      };
+    };
+    const root = {
+      document: doc,
+      jQuery,
+      StartConfig: { version: '0.5.13.8' },
+      State: { variables: {} },
+      Story: { has: () => true },
+      Engine: { play: () => true },
+      Object,
+      Array,
+      Map,
+      Set,
+      WeakMap,
+      Error,
+      JSON,
+      Math,
+      Number,
+      String,
+      Boolean,
+      console,
+      emit(event, payload) {
+        for (const [key, handlers] of [...listeners.entries()]) {
+          if (key === event || key.startsWith(event + '.')) {
+            for (const fn of [...handlers]) fn(payload);
+          }
+        }
+      },
+      listeners,
+    };
+    root.window = root;
+    root.globalThis = root;
+    return root;
+  };
+
+  // Scenario A: setup is undefined at eval, becomes available at :storyready, CE_TabManager becomes available at :passagedisplay
+  const rootA = createDelayedBrowserRoot();
+  const ctxA = vm.createContext(rootA);
+  new vm.Script(policySource, { filename: 'scripts/CE_StoryVersionPolicy.js' }).runInContext(ctxA);
+  new vm.Script(schemaSource, { filename: 'scripts/CE_StoryRecipeSchema.js' }).runInContext(ctxA);
+  new vm.Script(chastitySource, { filename: 'scripts/CE_StoryChastityOverride.js' }).runInContext(ctxA);
+  new vm.Script(catalogSource, { filename: 'scripts/CE_StoryCatalog.js' }).runInContext(ctxA);
+  new vm.Script(eventsTabSource, { filename: 'scripts/CE_StoryEventsTab.js' }).runInContext(ctxA);
+
+  assert.equal(rootA.setup, undefined);
+
+  rootA.setup = {};
+  rootA.setup.CEStoryVersionPolicy = rootA.setup.CEStoryVersionPolicy || require('../scripts/CE_StoryVersionPolicy.js');
+  rootA.emit(':storyready');
+
+  assert.ok(rootA.setup.CEStoryCatalog, 'CEStoryCatalog must mount on :storyready');
+  assert.ok(Array.isArray(rootA.setup.CEStoryCatalog.EVENTS) && rootA.setup.CEStoryCatalog.EVENTS.length > 0);
+  assert.ok(rootA.setup.CEStoryEvents, 'CEStoryEvents must mount on :storyready');
+  assert.equal(rootA.setup.CEStoryEvents.list().length, rootA.setup.CEStoryCatalog.EVENTS.length);
+
+  const container = new FakeElement('div');
+  assert.equal(rootA.setup.CEStoryEvents.render(container), true);
+  assert.ok(findAll(container, n => hasClass(n, 'CE-story-events')).length === 1);
+
+  const tabs = [];
+  rootA.CE_TabManager = {
+    tabs,
+    register(tabDef) {
+      tabs.push(tabDef);
+    },
+  };
+  rootA.emit(':passagedisplay');
+  rootA.emit(':passagedisplay');
+  assert.equal(tabs.filter(t => t.id === 'storyEvents').length, 1, 'CE_TabManager tab must mount lazily and remain idempotent');
+
+  // Scenario B: non-extensible setup initially blocks mounting until replaced with extensible setup before :storyready
+  const rootB = createDelayedBrowserRoot();
+  rootB.setup = Object.preventExtensions({});
+  const ctxB = vm.createContext(rootB);
+  new vm.Script(catalogSource, { filename: 'scripts/CE_StoryCatalog.js' }).runInContext(ctxB);
+  new vm.Script(eventsTabSource, { filename: 'scripts/CE_StoryEventsTab.js' }).runInContext(ctxB);
+  rootB.setup = {};
+  const tabsB = [];
+  rootB.CE_TabManager = { tabs: tabsB, register(t) { tabsB.push(t); } };
+  rootB.emit(':storyready');
+  assert.ok(rootB.setup.CEStoryCatalog);
+  assert.ok(rootB.setup.CEStoryEvents);
+  assert.equal(tabsB.filter(t => t.id === 'storyEvents').length, 1);
+});
+
+test('Slice 7 (#57 AC2): entrySearchHaystack extracts object-form setup.npcs and setup.location tokens across all 313 NPC and 145 location entries without [object Object]', () => {
+  const synthetic = [
+    {
+      schemaVersion: 2,
+      eventId: 'test:obj-npc-secondary',
+      title: 'Farm Birth',
+      interactionForm: 'named-npc',
+      groupId: 'npc:alex',
+      tags: [],
+      playabilityTier: 'L1',
+      defaultMode: 'sandbox',
+      riskLevel: 'R1',
+      gameVersion: '0.5.13.8',
+      trigger: { kind: 'passage', passage: 'Farm Birth' },
+      setup: { npcs: { Alex: { init: 1 }, Bailey: { init: 1 } } },
+    },
+    {
+      schemaVersion: 2,
+      eventId: 'test:obj-npc-slots',
+      title: 'Slot Event',
+      interactionForm: 'time-weather-festival',
+      groupId: 'festival:pumpkin',
+      tags: [],
+      playabilityTier: 'L1',
+      defaultMode: 'live',
+      riskLevel: 'R0',
+      gameVersion: '0.5.13.8',
+      trigger: { kind: 'passage', passage: 'Slot Event' },
+      setup: { npcs: { '0': { name: 'Gwylan', type: 'human' }, '2': { nam: 'Kylar', description: 'pumpkin seller' } } },
+    },
+    {
+      schemaVersion: 2,
+      eventId: 'test:obj-npc-list',
+      title: 'Fisher Event',
+      interactionForm: 'occupation-activity',
+      groupId: 'occupation:fishing',
+      tags: [],
+      playabilityTier: 'L1',
+      defaultMode: 'live',
+      riskLevel: 'R0',
+      gameVersion: '0.5.13.8',
+      trigger: { kind: 'passage', passage: 'Fisher Event' },
+      setup: { npcs: { NPCList: { '0': { name: 'Morgan', fullDescription: 'middle-aged fisher' } } } },
+    },
+    {
+      schemaVersion: 2,
+      eventId: 'test:obj-location',
+      title: 'Hawk Hunt',
+      interactionForm: 'random-encounter',
+      groupId: 'loc:moor',
+      tags: [],
+      playabilityTier: 'L1',
+      defaultMode: 'sandbox',
+      riskLevel: 'R1',
+      gameVersion: '0.5.13.8',
+      trigger: { kind: 'passage', passage: 'Hawk Hunt' },
+      setup: { location: { location: 'moor', bus: 'fishingMoor', outside: 1, weather: 'clear' } },
+    },
+  ].map(def => ({ definition: def }));
+
+  assert.deepEqual(tab.filterItems(synthetic, { query: 'Bailey' }).map(x => x.definition.eventId), ['test:obj-npc-secondary']);
+  assert.deepEqual(tab.filterItems(synthetic, { query: 'Gwylan' }).map(x => x.definition.eventId), ['test:obj-npc-slots']);
+  assert.deepEqual(tab.filterItems(synthetic, { query: 'pumpkin seller' }).map(x => x.definition.eventId), ['test:obj-npc-slots']);
+  assert.deepEqual(tab.filterItems(synthetic, { query: 'Morgan' }).map(x => x.definition.eventId), ['test:obj-npc-list']);
+  assert.deepEqual(tab.filterItems(synthetic, { query: 'middle-aged fisher' }).map(x => x.definition.eventId), ['test:obj-npc-list']);
+  assert.deepEqual(tab.filterItems(synthetic, { query: 'fishingMoor' }).map(x => x.definition.eventId), ['test:obj-location']);
+  assert.deepEqual(tab.filterItems(synthetic, { query: 'clear' }).map(x => x.definition.eventId), ['test:obj-location']);
+  assert.deepEqual(tab.filterItems(synthetic, { query: '[object object]' }), []);
+
+  // Verify against full shipped catalog (313 object NPCs, 145 object locations)
+  const realItems = tab.EVENT_DEFINITIONS.map(def => ({ definition: def }));
+  assert.deepEqual(tab.filterItems(realItems, { query: '[object object]' }), []);
+
+  const objNpcDefs = tab.EVENT_DEFINITIONS.filter(e => e.setup?.npcs && !Array.isArray(e.setup.npcs) && typeof e.setup.npcs === 'object');
+  const objLocDefs = tab.EVENT_DEFINITIONS.filter(e => e.setup?.location && typeof e.setup.location === 'object');
+  assert.equal(objNpcDefs.length, 313);
+  assert.equal(objLocDefs.length, 145);
+
+  const missedLocs = objLocDefs.filter(def => {
+    const locToken = def.setup.location.bus || def.setup.location.location;
+    const hits = tab.filterItems([{ definition: def }], { query: locToken });
+    return hits.length !== 1;
+  });
+  assert.deepEqual(missedLocs.map(d => d.eventId), []);
+
+  const missedNpcs = objNpcDefs.filter(def => {
+    const tokens = [];
+    for (const [k, v] of Object.entries(def.setup.npcs)) {
+      if (k === 'NPCList' && v && typeof v === 'object') {
+        for (const inner of Object.values(v)) {
+          if (inner?.name) tokens.push(inner.name);
+        }
+      } else {
+        if (!/^\d+$/.test(k)) tokens.push(k);
+        if (v?.name) tokens.push(v.name);
+        if (v?.nam) tokens.push(v.nam);
+        if (v?.description) tokens.push(v.description);
+      }
+    }
+    if (!tokens.length) return false;
+    return !tokens.every(tok => tab.filterItems([{ definition: def }], { query: tok }).length === 1);
+  });
+  assert.deepEqual(missedNpcs.map(d => d.eventId), []);
+});
+
+test('Slice 8 (#57 AC3): auto-expanded forms and groups can be manually folded and unfolded via summary clicks', () => {
+  const doc = createFakeDocument();
+  const target = new FakeElement('div');
+  const events = sampleSevenFormCatalog();
+  let inspectCalls = 0;
+  let uiState = tab.normalizeUiState();
+
+  const deps = {
+    events,
+    gameVersion: '0.5.13.8',
+    searchDebounceMs: 0,
+    recipeRunner: {
+      inspect: recipe => {
+        inspectCalls += 1;
+        return { ok: true, recipe, mode: recipe.defaultMode, targetPassage: 'P', diagnostics: [], writes: [] };
+      },
+      launch: () => ({ ok: true }),
+    },
+    get uiState() { return uiState; },
+    saveUiState: next => { uiState = next; },
+  };
+
+  assert.equal(tab.render(doc, target, deps), true);
+
+  // 1) Query auto-expands form + group
+  const search = findAll(target, n => hasClass(n, 'CE-story-search'))[0];
+  search.value = 'Whitney';
+  search.oninput();
+
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-form'))[0].open, true);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-group'))[0].open, true);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-event')).length, 1);
+
+  // Fold group manually
+  inspectCalls = 0;
+  findAll(target, n => hasClass(n, 'CE-story-group-summary'))[0].onclick();
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-form'))[0].open, true);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-group'))[0].open, false);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-event')).length, 0);
+  assert.equal(inspectCalls, 0);
+
+  // Unfold group manually
+  findAll(target, n => hasClass(n, 'CE-story-group-summary'))[0].onclick();
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-group'))[0].open, true);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-event')).length, 1);
+
+  // Fold form manually
+  inspectCalls = 0;
+  findAll(target, n => hasClass(n, 'CE-story-form-summary'))[0].onclick();
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-form'))[0].open, false);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-group')).length, 0);
+  assert.equal(inspectCalls, 0);
+
+  // Unfold form manually
+  findAll(target, n => hasClass(n, 'CE-story-form-summary'))[0].onclick();
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-form'))[0].open, true);
+
+  // Clear search -> returns to collapsed idle view
+  search.value = '';
+  search.oninput();
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-form')).every(n => n.open === false), true);
+
+  // 2) Small-view chastity filter auto-expands, allows manual fold, preserves fold across filter tweaks, resets when exited
+  findAll(target, n => hasClass(n, 'CE-story-chastity-filter'))[0].onclick();
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-form')).every(n => n.open === true), true);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-group')).every(n => n.open === true), true);
+
+  // Fold first form ('named-npc')
+  const namedFormSummary = findAll(target, n => hasClass(n, 'CE-story-form-summary'))[0];
+  namedFormSummary.onclick();
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-form') && n.getAttribute('data-interaction-form') === 'named-npc')[0].open, false);
+
+  // Changing mode filter to 'sandbox' keeps 'named-npc' folded while still in chastity auto-expand mode
+  const modeSelect = findAll(target, n => hasClass(n, 'CE-story-mode-filter'))[0];
+  modeSelect.value = 'sandbox';
+  modeSelect.onchange();
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-form') && n.getAttribute('data-interaction-form') === 'named-npc')[0].open, false);
+
+  // Exit chastity filter -> reset mode -> re-enable chastity filter -> auto-expands freshly
+  findAll(target, n => hasClass(n, 'CE-story-chastity-filter'))[0].onclick();
+  const modeSelectAfter = findAll(target, n => hasClass(n, 'CE-story-mode-filter'))[0];
+  modeSelectAfter.value = 'all';
+  modeSelectAfter.onchange();
+  findAll(target, n => hasClass(n, 'CE-story-chastity-filter'))[0].onclick();
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-form') && n.getAttribute('data-interaction-form') === 'named-npc')[0].open, true);
+
+  // 3) Selecting a specific form tab also allows manual fold & unfold via formSummary
+  findAll(target, n => hasClass(n, 'CE-story-chastity-filter'))[0].onclick();
+  findAll(target, n => hasClass(n, 'CE-story-form-tab') && n.getAttribute('data-interaction-form') === 'named-npc')[0].onclick();
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-form'))[0].open, true);
+  findAll(target, n => hasClass(n, 'CE-story-form-summary'))[0].onclick();
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-form'))[0].open, false);
+  findAll(target, n => hasClass(n, 'CE-story-form-summary'))[0].onclick();
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-form'))[0].open, true);
+});
+
+test('Slice 9 (#57 AC1): search input stays persistently mounted outside results container with IME composition, debounce, and haystack cache', t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+
+  const doc = createFakeDocument();
+  const target = new FakeElement('div');
+  const deepFreeze = val => {
+    if (!val || typeof val !== 'object' || Object.isFrozen(val)) return val;
+    for (const v of Object.values(val)) deepFreeze(v);
+    return Object.freeze(val);
+  };
+  const events = sampleSevenFormCatalog().map(e => deepFreeze(structuredClone(e)));
+
+  let resolveTargetCalls = 0;
+  const spySchema = {
+    ...schema,
+    resolveTriggerTarget(entry) {
+      resolveTargetCalls += 1;
+      return schema.resolveTriggerTarget(entry);
+    },
+  };
+
+  let uiState = tab.normalizeUiState();
+  let saveCount = 0;
+  const deps = {
+    events,
+    gameVersion: '0.5.13.8',
+    recipeSchema: spySchema,
+    recipeRunner: {
+      inspect: recipe => ({ ok: true, recipe, mode: recipe.defaultMode, targetPassage: 'P', diagnostics: [], writes: [] }),
+      launch: () => ({ ok: true }),
+    },
+    get uiState() { return uiState; },
+    saveUiState: next => {
+      saveCount += 1;
+      uiState = next;
+    },
+  };
+
+  assert.equal(tab.render(doc, target, deps), true);
+
+  const searchInput = findAll(target, n => hasClass(n, 'CE-story-search'))[0];
+  const resultsEl = findAll(target, n => hasClass(n, 'CE-story-results'))[0];
+  assert.ok(searchInput, 'CE-story-search must exist');
+  assert.ok(resultsEl, 'CE-story-results dynamic container must exist');
+  assert.equal(findAll(resultsEl, n => n === searchInput).length, 0, 'search input must live outside dynamic results container');
+
+  // 1) IME composition: intermediate pinyin inputs do not trigger search or replace input DOM node
+  searchInput.oncompositionstart({ type: 'compositionstart' });
+  searchInput.value = 'n';
+  searchInput.oninput({ type: 'input', isComposing: true });
+  searchInput.value = 'nan';
+  searchInput.oninput({ type: 'input', isComposing: true });
+  t.mock.timers.tick(500);
+  assert.equal(uiState.query, '');
+  assert.equal(saveCount, 0);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-search'))[0], searchInput);
+
+  // Composition end commits immediately with Chinese text while preserving the exact input node
+  searchInput.value = '南瓜大赛';
+  searchInput.oncompositionend({ type: 'compositionend' });
+  assert.equal(uiState.query, '南瓜大赛');
+  assert.equal(saveCount, 1);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-search'))[0], searchInput);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-event')).length, 1);
+  assert.match(collectText(findAll(target, n => hasClass(n, 'CE-story-event'))[0]), /万圣节南瓜大赛/);
+
+  // 2) Debounce coalesces rapid non-IME keystrokes and preserves input element across results redraw & filter clicks
+  saveCount = 0;
+  searchInput.value = 'Whit';
+  searchInput.oninput({ type: 'input' });
+  t.mock.timers.tick(40);
+  assert.equal(saveCount, 0, 'rapid keystroke must debounce before firing');
+
+  searchInput.value = 'Whitn';
+  searchInput.oninput({ type: 'input' });
+  t.mock.timers.tick(40);
+  assert.equal(saveCount, 0);
+
+  searchInput.value = 'Whitney';
+  searchInput.oninput({ type: 'input' });
+  assert.equal(saveCount, 0);
+
+  t.mock.timers.tick(300);
+  assert.equal(saveCount, 1, 'debounced keystrokes coalesce into one render');
+  assert.equal(uiState.query, 'Whitney');
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-search'))[0], searchInput);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-event')).length, 1);
+  assert.match(collectText(findAll(target, n => hasClass(n, 'CE-story-event'))[0]), /Whitney 码头钓鱼打赌/);
+
+  // Toggling favorite or re-rendering target externally still preserves the mounted searchInput
+  findAll(target, n => hasClass(n, 'CE-story-favorite'))[0].onclick();
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-search'))[0], searchInput);
+  assert.equal(tab.render(doc, target, deps), true);
+  assert.equal(findAll(target, n => hasClass(n, 'CE-story-search'))[0], searchInput);
+
+  // 3) Search haystack cache avoids recomputing haystacks across repeated searches on frozen items
+  const freshFrozen = sampleSevenFormCatalog().map(e => deepFreeze(structuredClone(e)));
+  const wrappedItems = freshFrozen.map(def => ({ definition: def }));
+  resolveTargetCalls = 0;
+  assert.equal(tab.filterItems(wrappedItems, { query: 'whit' }, { recipeSchema: spySchema }).length, 1);
+  const firstSearchCalls = resolveTargetCalls;
+  assert.equal(firstSearchCalls, freshFrozen.length);
+  assert.equal(tab.filterItems(wrappedItems, { query: 'whitn' }, { recipeSchema: spySchema }).length, 1);
+  assert.equal(tab.filterItems(wrappedItems, { query: 'whitney' }, { recipeSchema: spySchema }).length, 1);
+  assert.equal(resolveTargetCalls, firstSearchCalls, 'cached frozen haystacks must not recompute on subsequent queries');
+});
+
+test('Slice 10 (#57 AC4): sandbox exit preserves favorites, recent, and entryModes written during Scene Sandbox while atomically restoring game state', () => {
+  const policy = require('../scripts/CE_StoryVersionPolicy.js');
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+
+  const doc = createFakeDocument();
+  const container = new FakeElement('div');
+  container.id = 'CE_settingsDiv';
+  doc.body.appendChild(container);
+
+  const passages = new Set(['Bedroom', 'Manor Tape', 'Pier Bet']);
+  let history = [
+    { title: 'Town', variables: { passage: 'Town', location: 'town', money: 250 } },
+    {
+      title: 'Bedroom',
+      variables: {
+        passage: 'Bedroom',
+        location: 'home',
+        money: 300,
+        timeStamp: 36000,
+        CE_storyEventsUI: tab.normalizeUiState({
+          favorites: ['dol-0.5.13.8:npc:whitney-pier'],
+          recent: ['dol-0.5.13.8:npc:whitney-pier'],
+        }),
+      },
+    },
+  ];
+  let activeIdx = 1;
+  let variables = sandboxMod.cloneValue(history[activeIdx].variables);
+  const temporary = {};
+  const state = {
+    get active() { return history[activeIdx]; },
+    get passage() { return state.active?.title; },
+    get variables() { return variables; },
+    get temporary() { return temporary; },
+    get history() { return history; },
+    get activeIndex() { return activeIdx; },
+    turns: 2,
+    marshalForSave: () => ({ index: activeIdx, history: sandboxMod.cloneValue(history), expired: [], turns: state.turns }),
+    unmarshalForSave: saved => {
+      history = sandboxMod.cloneValue(saved.history);
+      activeIdx = saved.index;
+      state.turns = saved.turns;
+      variables = sandboxMod.cloneValue(history[activeIdx].variables);
+    },
+  };
+
+  const root = {
+    document: doc,
+    StartConfig: { version: '0.5.13.8' },
+    Story: { has: title => passages.has(title) },
+    Engine: {
+      play(title) {
+        variables.passage = title;
+        history.splice(activeIdx + 1);
+        history.push({ title, variables: sandboxMod.cloneValue(variables) });
+        activeIdx = history.length - 1;
+        state.turns += 1;
+        return true;
+      },
+      show: () => true,
+    },
+    State: state,
+    setup: {
+      CEStoryVersionPolicy: policy,
+      CEStoryRecipeSchema: schema,
+    },
+  };
+  Object.defineProperty(root, 'V', { get: () => state.variables, enumerable: true });
+  Object.defineProperty(root, 'T', { get: () => state.temporary, enumerable: true });
+  root.SugarCube = { Story: root.Story, Engine: root.Engine, State: state };
+
+  const sandbox = sandboxMod.createSandbox(root);
+  const runner = runnerMod.createRunner(root, { sandbox });
+  root.setup.CEStorySandbox = sandbox;
+  root.setup.CEStoryRecipeRunner = runner;
+
+  const events = [
+    {
+      schemaVersion: 2,
+      eventId: 'dol-0.5.13.8:story:kylar-tape',
+      title: 'Manor Tape',
+      titleZhCN: 'Kylar 庄园录像带',
+      interactionForm: 'storyline',
+      groupId: 'story:kylar-manor',
+      groupTitleZhCN: 'Kylar 庄园线',
+      tags: ['kylar'],
+      playabilityTier: 'L1',
+      defaultMode: 'sandbox',
+      riskLevel: 'R2',
+      gameVersion: '0.5.13.8',
+      trigger: { kind: 'passage', passage: 'Manor Tape' },
+      setup: { location: 'manor', variables: { kylarTapeWatched: 1, money: 9999 } },
+      allowCommit: true,
+    },
+    {
+      schemaVersion: 2,
+      eventId: 'dol-0.5.13.8:npc:whitney-pier',
+      title: 'Pier Bet',
+      titleZhCN: 'Whitney 码头打赌',
+      interactionForm: 'named-npc',
+      groupId: 'npc:whitney',
+      groupTitleZhCN: 'Whitney',
+      tags: [],
+      playabilityTier: 'L1',
+      defaultMode: 'sandbox',
+      riskLevel: 'R1',
+      gameVersion: '0.5.13.8',
+      trigger: { kind: 'passage', passage: 'Pier Bet' },
+      setup: { location: 'pier' },
+      allowCommit: true,
+    },
+  ];
+  root.setup.CEStoryCatalog = { EVENTS: events };
+
+  const facade = tab.createBrowserFacade(root);
+  assert.equal(facade.render(container), true);
+
+  // Expand storyline -> kylar-manor and launch in sandbox mode
+  findAll(container, n => hasClass(n, 'CE-story-form-tab') && n.getAttribute('data-interaction-form') === 'storyline')[0].onclick();
+  findAll(container, n => hasClass(n, 'CE-story-group-summary'))[0].onclick();
+  const launchRes = findAll(container, n => hasClass(n, 'CE-story-launch'))[0].onclick();
+  assert.equal(launchRes.ok, true);
+  assert.equal(sandbox.isActive(), true);
+  assert.equal(root.V.location, 'manor');
+  assert.equal(root.V.money, 9999);
+  assert.equal(root.V.kylarTapeWatched, 1);
+
+  // Toggle favorite & entryMode while sandbox is active
+  findAll(container, n => hasClass(n, 'CE-story-favorite'))[0].onclick();
+  findAll(container, n => hasClass(n, 'CE-story-mode-toggle'))[0].onclick();
+  assert.deepEqual(root.V.CE_storyEventsUI.favorites, [
+    'dol-0.5.13.8:story:kylar-tape',
+    'dol-0.5.13.8:npc:whitney-pier',
+  ]);
+  assert.deepEqual(root.V.CE_storyEventsUI.recent, [
+    'dol-0.5.13.8:story:kylar-tape',
+    'dol-0.5.13.8:npc:whitney-pier',
+  ]);
+  assert.equal(root.V.CE_storyEventsUI.entryModes['dol-0.5.13.8:story:kylar-tape'], 'live');
+
+  // Exit via floating sandbox bar button -> restores gameplay variables & history, but preserves recent/favorites/entryModes
+  const floatingExitBtn = doc.getElementById('CE-story-sandbox-bar')
+    ? findAll(doc.getElementById('CE-story-sandbox-bar'), n => hasClass(n, 'CE-story-sandbox-exit'))[0]
+    : null;
+  assert.ok(floatingExitBtn, 'floating sandbox bar exit button must exist');
+  floatingExitBtn.onclick();
+
+  assert.equal(sandbox.isActive(), false);
+  assert.equal(root.V.location, 'home');
+  assert.equal(root.V.money, 300);
+  assert.equal(root.V.kylarTapeWatched, undefined);
+  assert.deepEqual(root.State.history.map(m => m.title), ['Town', 'Bedroom']);
+
+  assert.deepEqual(root.V.CE_storyEventsUI.favorites, [
+    'dol-0.5.13.8:story:kylar-tape',
+    'dol-0.5.13.8:npc:whitney-pier',
+  ]);
+  assert.deepEqual(root.V.CE_storyEventsUI.recent, [
+    'dol-0.5.13.8:story:kylar-tape',
+    'dol-0.5.13.8:npc:whitney-pier',
+  ]);
+  assert.equal(root.V.CE_storyEventsUI.entryModes['dol-0.5.13.8:story:kylar-tape'], 'live');
+
+  // Re-rendering tab shows preserved recent & favorites in UI
+  assert.equal(facade.render(container), true);
+  findAll(container, n => hasClass(n, 'CE-story-view') && n.textContent === '最近')[0].onclick();
+  const recentTitles = findAll(container, n => hasClass(n, 'CE-story-entry-title')).map(n => n.textContent);
+  assert.equal(recentTitles.some(t => t.includes('Kylar 庄园录像带')), true);
+});
+
+test('Slice 10 (#58 Objective 5): glossary alignment drops deprecated v1 filter/progress APIs and aligns confirmation prompts', () => {
+  const catalog = require('../scripts/CE_StoryCatalog.js');
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+  const chastityMod = require('../scripts/CE_StoryChastityOverride.js');
+
+  assert.deepEqual(Object.keys(catalog.counts()).sort(), ['L1', 'L2', 'chastity', 'live', 'sandbox', 'total']);
+  assert.equal('candidate' in catalog.counts(), false);
+  assert.equal('verified' in catalog.counts(), false);
+  assert.equal(catalog.seriesProgress, undefined);
+  assert.equal(tab.seriesProgress, undefined);
+  assert.equal(tab.enabledItems, undefined);
+  assert.equal(tab.groupBySeries, undefined);
+
+  const normalized = tab.normalizeUiState({ status: 'verified', importance: 'major', candidate: true });
+  assert.equal('status' in normalized, false);
+  assert.equal('importance' in normalized, false);
+  assert.equal(normalized.playabilityTier, 'all');
+
+  const prompts = [];
+  const doc = createFakeDocument();
+  const root = {
+    document: doc,
+    StartConfig: { version: '0.5.13.8' },
+    Story: { has: () => true, get: () => ({ text: '' }) },
+    Engine: { play: () => true },
+    State: {
+      passage: 'Town',
+      variables: {
+        location: 'town',
+        worn: { genitals: { name: 'naked', type: ['naked'] } },
+        wardrobe: { genitals: [{ name: 'gold chastity belt', type: ['chastity'], origin: 'temple' }] },
+      },
+      temporary: {},
+      history: [{ title: 'Town', variables: { location: 'town' } }],
+    },
+    confirm(msg) {
+      prompts.push(msg);
+      return false;
+    },
+    setup: {
+      CEStoryCatalog: { EVENTS: [] },
+      CEStoryRecipeSchema: schema,
+      CEStoryVersionPolicy: require('../scripts/CE_StoryVersionPolicy.js'),
+      CEStorySandbox: require('../scripts/CE_StorySandbox.js'),
+      CEStoryPoolPin: require('../scripts/CE_StoryPoolPin.js'),
+      CEStoryWidgetTrigger: require('../scripts/CE_StoryWidgetTrigger.js'),
+      CEStoryChastityOverride: chastityMod,
+      CEStoryEvents: tab,
+    },
+  };
+  const r2Recipe = {
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:confirm-glossary',
+    title: 'Confirm Glossary',
+    titleZhCN: '术语对齐测试入口',
+    interactionForm: 'storyline',
+    groupId: 'story:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'live',
+    riskLevel: 'R2',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'passage', passage: 'Town' },
+    setup: { location: 'manor', variables: { money: 100 } },
+    allowCommit: true,
+  };
+  const chastityRecipe = {
+    ...r2Recipe,
+    eventId: 'dol-0.5.13.8:test:chastity-glossary',
+    riskLevel: 'R1',
+    tags: ['chastity'],
+    setup: { chastity: { required: true, slot: 'genitals', itemType: 'chastity' } },
+  };
+  const runner = runnerMod.createRunner(root);
+  root.setup.CEStoryRecipeRunner = runner;
+  root.setup.CEStoryCatalog = { EVENTS: [r2Recipe, chastityRecipe] };
+
+  const facade = tab.createBrowserFacade(root);
+  assert.equal(facade.launch(r2Recipe.eventId, { mode: 'live' }).reason, 'confirmation-required');
+  assert.equal(facade.launch(chastityRecipe.eventId, { mode: 'live' }).reason, 'chastity-confirmation-required');
+  assert.equal(runner.launch(r2Recipe, { mode: 'live' }).reason, 'confirmation-required');
+
+  const chPrep = chastityMod.createPreLaunchHook({ host: root })(chastityRecipe, { host: root, mode: 'live', options: {} });
+  assert.equal(chPrep.ok, false);
+  assert.equal(chPrep.reason, 'chastity-confirmation-required');
+
+  assert.equal(prompts.length, 4);
+  assert.match(prompts[0], /事件入口/);
+  assert.match(prompts[0], /就地触发/);
+  assert.match(prompts[1], /事件入口/);
+  assert.match(prompts[1], /贞操带优先覆盖/);
+  assert.match(prompts[1], /就地触发/);
+  assert.match(prompts[2], /事件入口/);
+  assert.match(prompts[2], /就地触发/);
+  assert.match(prompts[3], /事件入口/);
+  assert.match(prompts[3], /贞操带优先覆盖/);
+  assert.match(prompts[3], /就地触发/);
+
+  const avoided = ['事件配置', '跳过此前置条件', '剧情大类', '系列分类', '剧情节点', '事件卡片', '适配器脚本', '实档模式', '普通启动', '直接跳转', '预览模式', '回放模式', 'Scene Viewer', '强制随机', '池劫持', '强行抽取', '贞操带白名单', '贞操带补丁', '适配成熟度', 'candidate', 'verified'];
+  for (const prompt of prompts) {
+    assert.equal(prompt.includes('剧情。确认'), false, `unexpected non-canonical phrasing in prompt: ${prompt}`);
+    for (const term of avoided) {
+      assert.equal(prompt.includes(term), false, `avoided glossary term "${term}" in prompt: ${prompt}`);
+    }
+  }
 });

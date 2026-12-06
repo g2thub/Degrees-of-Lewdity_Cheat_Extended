@@ -31,7 +31,23 @@
 
     const nodeSandbox = typeof require === "function" ? require("./CE_StorySandbox.js") : null;
     const nodeSchema = typeof require === "function" ? require("./CE_StoryRecipeSchema.js") : null;
-    const UNSAFE_WIDGET_CHARS = /[<>\r\n]/;
+    const UNSAFE_WIDGET_CHARS = /[\s()<>`"'${}\[\];=\\\r\n\0]/;
+    const WIDGET_NAME_PATTERN = /^[A-Za-z_][A-Za-z0-9_-]*$/;
+    const SAFE_STRING_ARG_LITERAL = /^(?:-?\d+(?:\.\d+)?|true|false|[A-Za-z_][A-Za-z0-9_-]*)$/;
+    const UNSAFE_ARRAY_STRING_ARG = /[\u0000-\u001F\u007F<>`()${}\[\];=\\"]/;
+    const FORBIDDEN_SEGMENTS = new Set(["__proto__", "prototype", "constructor"]);
+    const FORBIDDEN_WIDGET_MACROS = Object.freeze(new Set([
+        "script", "run", "set", "unset", "eval", "print", "silently",
+        "if", "elseif", "else", "switch", "case", "default",
+        "for", "break", "continue", "capture", "include", "goto",
+        "link", "linkappend", "linkprepend", "linkreplace", "button", "actions", "choice",
+        "timed", "repeat", "stop", "replace", "append", "prepend", "remove", "copy",
+        "addclass", "removeclass", "toggleclass", "do", "redo", "done",
+        "type", "textbox", "textarea", "checkbox", "radiobutton", "listbox", "cycle", "numberbox",
+        "widget", "remember", "forget",
+        "cacheaudio", "audio", "masteraudio", "playlist", "createaudiogroup", "createplaylist", "waitforaudio",
+        "back", "return",
+    ]));
     const canonicalSetByDotPath = (
         nodeSandbox?.setByDotPath
         || (typeof window !== "undefined" ? window.setup?.CEStorySandbox?.helpers?.setByDotPath : null)
@@ -48,16 +64,87 @@
         return "";
     }
 
+    function firstRawNonEmptyString(candidates) {
+        for (const value of candidates) {
+            if (isNonEmptyString(value)) return value;
+        }
+        return "";
+    }
+
+    function isValidWidgetName(name) {
+        if (typeof name !== "string" || !WIDGET_NAME_PATTERN.test(name)) return false;
+        return !FORBIDDEN_WIDGET_MACROS.has(name.toLowerCase());
+    }
+
+    function isValidWidgetArgs(widgetArgs) {
+        if (widgetArgs === undefined || widgetArgs === null) return true;
+        if (Array.isArray(widgetArgs)) {
+            return widgetArgs.every(arg => {
+                if (typeof arg === "boolean") return true;
+                if (typeof arg === "number") return Number.isFinite(arg);
+                if (typeof arg === "string") return !UNSAFE_ARRAY_STRING_ARG.test(arg);
+                return false;
+            });
+        }
+        if (typeof widgetArgs === "string") {
+            if (widgetArgs === "") return true;
+            if (widgetArgs === "null" || widgetArgs === "undefined") return false;
+            return SAFE_STRING_ARG_LITERAL.test(widgetArgs);
+        }
+        return false;
+    }
+
     function resolveSchema(host) {
         return host?.setup?.CEStoryRecipeSchema || nodeSchema;
+    }
+
+    function fallbackCloneValue(value, seen = new Map()) {
+        if (value === null || typeof value !== "object") return value;
+        if (seen.has(value)) return seen.get(value);
+        if (value instanceof Date) return new Date(value.getTime());
+        if (value instanceof RegExp) return new RegExp(value.source, value.flags);
+        if (Array.isArray(value)) {
+            const copy = [];
+            seen.set(value, copy);
+            for (const item of value) copy.push(fallbackCloneValue(item, seen));
+            return copy;
+        }
+        const copy = {};
+        seen.set(value, copy);
+        for (const key of Object.keys(value)) {
+            if (FORBIDDEN_SEGMENTS.has(key)) continue;
+            copy[key] = fallbackCloneValue(value[key], seen);
+        }
+        return copy;
+    }
+
+    function fallbackSetByDotPath(rootObj, rawPath, value, cloneFn = fallbackCloneValue) {
+        if (!rootObj || typeof rootObj !== "object") throw new Error("state root is unavailable");
+        if (typeof rawPath !== "string" || !rawPath.trim()) throw new Error("variable path must be a non-empty string");
+        const cleanPath = rawPath.trim().replace(/^(V|T)\./, "");
+        const segments = cleanPath.split(".");
+        if (!segments.length || segments.some(seg => !seg || FORBIDDEN_SEGMENTS.has(seg))) {
+            throw new Error(`unsafe variable path: ${rawPath}`);
+        }
+        let cursor = rootObj;
+        for (let i = 0; i < segments.length - 1; i += 1) {
+            const segment = segments[i];
+            const nextSegment = segments[i + 1];
+            if (!Object.prototype.hasOwnProperty.call(cursor, segment) || cursor[segment] == null || typeof cursor[segment] !== "object") {
+                cursor[segment] = /^\d+$/.test(nextSegment) ? [] : {};
+            }
+            cursor = cursor[segment];
+        }
+        const clone = typeof cloneFn === "function" ? cloneFn : fallbackCloneValue;
+        cursor[segments[segments.length - 1]] = fallbackCloneValue(clone(value));
     }
 
     function resolveHelpers(host) {
         if (host?.setup?.CEStorySandbox?.helpers) return host.setup.CEStorySandbox.helpers;
         if (nodeSandbox) return nodeSandbox;
         return {
-            cloneValue: value => (value && typeof value === "object" ? JSON.parse(JSON.stringify(value)) : value),
-            setByDotPath: canonicalSetByDotPath,
+            cloneValue: fallbackCloneValue,
+            setByDotPath: canonicalSetByDotPath || fallbackSetByDotPath,
             resolveHostApis: target => {
                 const story = target?.SugarCube?.Story || target?.Story || null;
                 const engine = target?.SugarCube?.Engine || target?.Engine || null;
@@ -109,7 +196,9 @@
         ]);
         const { story } = resolveHelpers(host).resolveHostApis(host);
         const explicitPassage = resolved?.poolPassage || firstNonEmptyString([trigger.poolPassage]);
-        const explicitWidget = resolved?.poolWidget || firstNonEmptyString([trigger.poolWidget]);
+        const rawExplicitWidget = firstRawNonEmptyString([trigger.poolWidget]);
+        const explicitWidget = rawExplicitWidget || resolved?.poolWidget || "";
+        const rawGenericPool = firstRawNonEmptyString([trigger.pool, trigger.poolName]);
         const genericPool = firstNonEmptyString([trigger.pool, trigger.poolName]);
         const entryPassage = resolved?.entryPassage || firstNonEmptyString([trigger.entryPassage, explicitPassage]);
 
@@ -119,10 +208,8 @@
             if (genericPool) {
                 if (typeof story?.has === "function" && story.has(genericPool)) {
                     poolPassage = genericPool;
-                } else if (widgetExists(host, genericPool) === true) {
-                    poolWidget = genericPool;
                 } else {
-                    poolWidget = genericPool;
+                    poolWidget = rawGenericPool || genericPool;
                 }
             } else if (entryPassage) {
                 poolPassage = entryPassage;
@@ -156,18 +243,21 @@
     }
 
     function formatWidgetCall(widgetName, widgetArgs) {
-        if (!isNonEmptyString(widgetName) || UNSAFE_WIDGET_CHARS.test(widgetName)) {
+        if (!isValidWidgetName(widgetName)) {
             throw new Error(`invalid pool widget name: ${widgetName}`);
+        }
+        if (!isValidWidgetArgs(widgetArgs)) {
+            throw new Error(`unsafe widget args for ${widgetName}`);
         }
         if (Array.isArray(widgetArgs) && widgetArgs.length > 0) {
             const formatted = widgetArgs.map(arg => JSON.stringify(arg));
             return `<<${widgetName} ${formatted.join(" ")}>>`;
         }
-        if (isNonEmptyString(widgetArgs)) {
-            if (UNSAFE_WIDGET_CHARS.test(widgetArgs)) {
-                throw new Error(`unsafe widget args for ${widgetName}`);
+        if (typeof widgetArgs === "string" && widgetArgs.length > 0) {
+            if (/^(?:-?\d+(?:\.\d+)?|true|false)$/.test(widgetArgs)) {
+                return `<<${widgetName} ${widgetArgs}>>`;
             }
-            return `<<${widgetName} ${widgetArgs.trim()}>>`;
+            return `<<${widgetName} ${JSON.stringify(widgetArgs)}>>`;
         }
         return `<<${widgetName}>>`;
     }
@@ -220,6 +310,208 @@
         return setter(rootObj, rawPath, value, cloneFn);
     }
 
+    function assignWritable(target, key, value, helpers) {
+        if (!target || typeof target !== "object") return false;
+        if (typeof helpers?.assignWritableProperty === "function") {
+            return helpers.assignWritableProperty(target, key, value);
+        }
+        let cursor = target;
+        let desc = null;
+        while (cursor && !desc) {
+            desc = Object.getOwnPropertyDescriptor(cursor, key) || null;
+            cursor = Object.getPrototypeOf(cursor);
+        }
+        if (desc && !desc.set && (!("value" in desc) || !desc.writable)) return false;
+        try {
+            target[key] = value;
+            return true;
+        } catch (_err) {
+            return false;
+        }
+    }
+
+    function bindPassageContext(apis, passageTitle, helpers) {
+        if (!isNonEmptyString(passageTitle)) return;
+        const title = passageTitle.trim();
+        if (apis?.variables) apis.variables.passage = title;
+        assignWritable(apis?.state?.active, "title", title, helpers);
+        assignWritable(apis?.state, "passage", title, helpers);
+    }
+
+    function clearObjectKeys(obj) {
+        if (!obj || typeof obj !== "object") return;
+        for (const key of Object.keys(obj)) {
+            delete obj[key];
+        }
+    }
+
+    function resetTemporaryState(host, tempWrites = [], helpers = resolveHelpers(host)) {
+        const apis = helpers.resolveHostApis(host);
+        if (apis.temporary && typeof apis.temporary === "object") {
+            clearObjectKeys(apis.temporary);
+            for (const [tempPath, val] of tempWrites) {
+                setByDotPathValue(host, apis.temporary, tempPath, val, helpers.cloneValue);
+            }
+        }
+        if (host?.T && typeof host.T === "object" && host.T !== apis.temporary) {
+            clearObjectKeys(host.T);
+            for (const [tempPath, val] of tempWrites) {
+                setByDotPathValue(host, host.T, tempPath, val, helpers.cloneValue);
+            }
+        }
+    }
+
+    function currentPassageTitle(apis) {
+        return apis?.state?.active?.title ?? apis?.state?.passage ?? apis?.variables?.passage ?? null;
+    }
+
+    function trackSelfNavigation(host, apis) {
+        const startTitle = currentPassageTitle(apis);
+        let navigated = false;
+        const restores = [];
+        const engines = new Set([host?.Engine, host?.SugarCube?.Engine, apis?.engine].filter(Boolean));
+        for (const engineObj of engines) {
+            for (const method of ["play", "show", "goto"]) {
+                if (typeof engineObj[method] !== "function") continue;
+                const orig = engineObj[method];
+                try {
+                    engineObj[method] = function ceTrackedEngineNav(...args) {
+                        navigated = true;
+                        return orig.apply(this, args);
+                    };
+                    restores.push(() => { engineObj[method] = orig; });
+                } catch (_err) {
+                    // Skip non-writable engine method cleanly.
+                }
+            }
+        }
+        return {
+            didNavigate() {
+                return navigated || currentPassageTitle(apis) !== startTitle;
+            },
+            restore() {
+                while (restores.length > 0) restores.pop()();
+            },
+        };
+    }
+
+    function wrapTargetMethod(wrappedMap, target, key, wrapperFactory, restores) {
+        if (!target || (typeof target !== "object" && typeof target !== "function")) return;
+        if (typeof target[key] !== "function") return;
+        let seenKeys = wrappedMap.get(target);
+        if (!seenKeys) {
+            seenKeys = new Set();
+            wrappedMap.set(target, seenKeys);
+        }
+        if (seenKeys.has(key)) return;
+        const orig = target[key];
+        const hadOwn = Object.prototype.hasOwnProperty.call(target, key);
+        try {
+            target[key] = wrapperFactory(orig);
+            seenKeys.add(key);
+            restores.push(() => {
+                if (hadOwn) target[key] = orig;
+                else delete target[key];
+            });
+        } catch (_err) {
+            // Skip non-writable host properties safely.
+        }
+    }
+
+    function installPreflightProbeGuards(host, apis, session) {
+        const wrappedMap = new Map();
+        const restores = [];
+
+        const engines = [host?.Engine, host?.SugarCube?.Engine, apis?.engine];
+        for (const engineObj of engines) {
+            for (const method of ["play", "show", "goto"]) {
+                wrapTargetMethod(wrappedMap, engineObj, method, () => function ceProbeRedirectBlock(target) {
+                    if (session.probeOnly) {
+                        session.probeRedirected = isNonEmptyString(target) ? target.trim() : true;
+                        return false;
+                    }
+                    return undefined;
+                }, restores);
+            }
+        }
+
+        const timeObjs = [host?.Time, host?.SugarCube?.Time];
+        for (const timeObj of timeObjs) {
+            for (const method of ["pass", "set", "setDate", "setTime", "addMinutes", "addHours", "addDays"]) {
+                wrapTargetMethod(wrappedMap, timeObj, method, orig => function ceProbeTimeBlock(...args) {
+                    if (session.probeOnly) return undefined;
+                    return orig.apply(this, args);
+                }, restores);
+            }
+        }
+
+        const featTargets = [host, host?.SugarCube, host?.setup];
+        for (const target of featTargets) {
+            for (const method of ["earnFeat", "displayFeat", "updateFeats", "earnHourlyFeats", "unlockAllFeats", "resetAllFeats", "toggleFeat"]) {
+                wrapTargetMethod(wrappedMap, target, method, orig => function ceProbeFeatBlock(...args) {
+                    if (session.probeOnly) return false;
+                    return orig.apply(this, args);
+                }, restores);
+            }
+        }
+
+        if (typeof apis?.macro?.get === "function") {
+            for (const macroName of ["pass", "advancetime", "earnFeat", "feat"]) {
+                const def = apis.macro.get(macroName);
+                wrapTargetMethod(wrappedMap, def, "handler", orig => function ceProbeMacroBlock(...args) {
+                    if (session.probeOnly) return undefined;
+                    return orig.apply(this, args);
+                }, restores);
+            }
+            for (const navMacro of ["goto", "back", "return"]) {
+                const def = apis.macro.get(navMacro);
+                wrapTargetMethod(wrappedMap, def, "handler", orig => function ceProbeMacroRedirect(target, ...rest) {
+                    if (session.probeOnly) {
+                        session.probeRedirected = isNonEmptyString(target) ? target.trim() : true;
+                        return undefined;
+                    }
+                    return orig.call(this, target, ...rest);
+                }, restores);
+            }
+        }
+
+        const storages = [...new Set([apis?.storage, host?.localStorage, host?.SugarCube?.localStorage].filter(Boolean))];
+        for (const storage of storages) {
+            let hadDolFeats = false;
+            let savedDolFeats = null;
+            try {
+                if (typeof storage.getItem === "function") {
+                    savedDolFeats = storage.getItem("dolFeats");
+                    hadDolFeats = savedDolFeats !== null;
+                }
+            } catch (_err) {
+                continue;
+            }
+            wrapTargetMethod(wrappedMap, storage, "setItem", orig => function ceProbeStorageSet(key, val, ...rest) {
+                if (session.probeOnly && key === "dolFeats") return undefined;
+                return orig.call(this, key, val, ...rest);
+            }, restores);
+            wrapTargetMethod(wrappedMap, storage, "removeItem", orig => function ceProbeStorageRemove(key, ...rest) {
+                if (session.probeOnly && key === "dolFeats") return undefined;
+                return orig.call(this, key, ...rest);
+            }, restores);
+            restores.push(() => {
+                try {
+                    if (typeof storage.getItem === "function" && storage.getItem("dolFeats") !== savedDolFeats) {
+                        if (hadDolFeats && typeof storage.setItem === "function") storage.setItem("dolFeats", savedDolFeats);
+                        else if (!hadDolFeats && typeof storage.removeItem === "function") storage.removeItem("dolFeats");
+                    }
+                } catch (_err) {
+                    // Ignore inaccessible storage during cleanup.
+                }
+            });
+        }
+
+        return () => {
+            while (restores.length > 0) restores.pop()();
+        };
+    }
+
     function installTempHook(host, targetPassage, tempWrites, helpers, namespace) {
         if (!tempWrites.length) return null;
         const hookInstaller = helpers?.installOneShotPassageInitHook || nodeSandbox?.installOneShotPassageInitHook;
@@ -239,6 +531,7 @@
         const pinState = host._cePoolPinState;
         const { macro } = resolveHelpers(host).resolveHostApis(host);
         const runMacro = typeof macro?.get === "function" ? macro.get("runeventpool") : null;
+        pinState.hasRuneventpoolMacro = Boolean(runMacro && typeof runMacro.handler === "function");
         if (runMacro && typeof runMacro.handler === "function" && !runMacro.handler._cePoolPinWrapped) {
             const originalHandler = runMacro.handler;
             const wrappedHandler = function cePoolPinRuneventpool(...args) {
@@ -246,30 +539,41 @@
                 if (!session || !session.active) {
                     return originalHandler.apply(this, args);
                 }
-                const apis = resolveHelpers(host).resolveHostApis(host);
-                const pool = Array.isArray(apis.temporary?.eventpool) ? apis.temporary.eventpool : [];
-                session.seenRuneventpool = true;
-                session.availablePoolIds = collectAvailablePoolIds(pool);
-                const match = pool.find(entry => entry && entry.name === session.pinId);
+                session.inRuneventpoolDepth = (session.inRuneventpoolDepth || 0) + 1;
+                try {
+                    const apis = resolveHelpers(host).resolveHostApis(host);
+                    const pool = Array.isArray(apis.temporary?.eventpool) ? apis.temporary.eventpool : [];
+                    session.seenRuneventpool = true;
+                    session.availablePoolIds = collectAvailablePoolIds(pool);
+                    const match = pool.find(entry => entry && entry.name === session.pinId);
 
-                if (session.probeOnly) {
-                    session.matched = Boolean(match);
-                    if (apis.variables) delete apis.variables.eventPoolOverride;
-                    return undefined;
+                    if (session.probeOnly) {
+                        session.matched = Boolean(match);
+                        if (apis.variables) delete apis.variables.eventPoolOverride;
+                        return undefined;
+                    }
+
+                    if (!match) {
+                        session.matched = false;
+                        session.aborted = true;
+                        if (apis.variables) delete apis.variables.eventPoolOverride;
+                        return undefined;
+                    }
+
+                    session.matched = true;
+                    session.active = false;
+                    if (pinState.activeSession === session) pinState.activeSession = null;
+                    if (apis.variables) apis.variables.eventPoolOverride = session.pinId;
+                    try {
+                        return originalHandler.apply(this, args);
+                    } finally {
+                        if (apis.variables && apis.variables.eventPoolOverride === session.pinId) {
+                            delete apis.variables.eventPoolOverride;
+                        }
+                    }
+                } finally {
+                    session.inRuneventpoolDepth = Math.max(0, (session.inRuneventpoolDepth || 1) - 1);
                 }
-
-                if (!match) {
-                    session.matched = false;
-                    session.aborted = true;
-                    if (apis.variables) delete apis.variables.eventPoolOverride;
-                    return undefined;
-                }
-
-                session.matched = true;
-                if (apis.variables) apis.variables.eventPoolOverride = session.pinId;
-                const res = originalHandler.apply(this, args);
-                if (apis.variables) delete apis.variables.eventPoolOverride;
-                return res;
             };
             wrappedHandler._cePoolPinWrapped = true;
             runMacro.handler = wrappedHandler;
@@ -280,11 +584,16 @@
             const wrappedRoll = function cePoolPinRollGuard(items, ...rest) {
                 const session = pinState.activeSession;
                 if (session && session.active && (session.probeOnly || !session.matched)) {
-                    session.aborted = true;
-                    session.availablePoolIds = collectAvailablePoolIds(items);
                     const apis = resolveHelpers(host).resolveHostApis(host);
-                    if (apis.variables) delete apis.variables.eventPoolOverride;
-                    return null;
+                    const inPoolScope = session.hasRuneventpoolMacro
+                        ? session.inRuneventpoolDepth > 0
+                        : (!Array.isArray(apis.temporary?.eventpool) || items === apis.temporary.eventpool);
+                    if (inPoolScope) {
+                        session.aborted = true;
+                        session.availablePoolIds = collectAvailablePoolIds(items);
+                        if (apis.variables) delete apis.variables.eventPoolOverride;
+                        return null;
+                    }
                 }
                 return originalRoll.call(this, items, ...rest);
             };
@@ -314,18 +623,23 @@
                     } else if (!story.has(spec.poolPassage)) {
                         diagnostics.push({ code: "pool-container-unavailable", pool: spec.poolPassage });
                     }
-                    const canPlay = typeof engine?.play === "function";
-                    const canWiki = typeof story?.get === "function" && hasWikifier(host);
-                    if (!canPlay && !canWiki) {
+                    if (typeof engine?.play !== "function") {
                         diagnostics.push({ code: "native-navigation-unavailable" });
                     }
                 } else {
-                    const widgetKnown = widgetExists(host, spec.poolWidget);
-                    const passageKnown = typeof story?.has === "function" && story.has(spec.poolWidget);
-                    if (widgetKnown === false && !passageKnown) {
-                        diagnostics.push({ code: "pool-container-unavailable", pool: spec.poolWidget });
-                    } else if (widgetKnown === null && !passageKnown) {
-                        diagnostics.push({ code: "pool-container-unavailable", pool: spec.poolWidget });
+                    if (!isValidWidgetName(spec.poolWidget)) {
+                        diagnostics.push({ code: "invalid-widget-name", widget: spec.poolWidget });
+                    } else {
+                        const widgetKnown = widgetExists(host, spec.poolWidget);
+                        const passageKnown = typeof story?.has === "function" && story.has(spec.poolWidget);
+                        if (widgetKnown === null) {
+                            diagnostics.push({ code: "macro-api-unavailable", widget: spec.poolWidget });
+                        } else if (widgetKnown === false && !passageKnown) {
+                            diagnostics.push({ code: "pool-container-unavailable", pool: spec.poolWidget });
+                        }
+                    }
+                    if (!isValidWidgetArgs(spec.widgetArgs)) {
+                        diagnostics.push({ code: "invalid-widget-args", widget: spec.poolWidget });
                     }
                     if (!hasWikifier(host)) {
                         diagnostics.push({ code: "wikifier-unavailable" });
@@ -353,6 +667,8 @@
                 const session = {
                     active: true,
                     probeOnly: false,
+                    hasRuneventpoolMacro: pinState.hasRuneventpoolMacro === true,
+                    inRuneventpoolDepth: 0,
                     pinId: spec.pinId,
                     containerLabel: spec.containerLabel,
                     seenRuneventpool: false,
@@ -375,14 +691,13 @@
                         if (hasPassageText && hasWikifier(host) && typeof helpers.captureStateSnapshot === "function") {
                             const preflightSnap = helpers.captureStateSnapshot(host, { includeStorage: false });
                             let probePool = null;
+                            const cleanupProbeGuards = installPreflightProbeGuards(host, apis, session);
                             try {
                                 session.probeOnly = true;
+                                session.probeRedirected = null;
+                                bindPassageContext(apis, targetPassage, helpers);
                                 if (apis.variables) apis.variables.eventPoolOverride = spec.pinId;
-                                if (apis.temporary) {
-                                    for (const [tempPath, val] of tempWrites) {
-                                        setByDotPathValue(host, apis.temporary, tempPath, val, helpers.cloneValue);
-                                    }
-                                }
+                                resetTemporaryState(host, tempWrites, helpers);
                                 const probeEl = host?.document?.createElement ? host.document.createElement("div") : null;
                                 wikifyText(host, passageObj.text, probeEl);
                                 const currentApis = helpers.resolveHostApis(host);
@@ -391,16 +706,17 @@
                                     : null;
                             } finally {
                                 session.probeOnly = false;
+                                cleanupProbeGuards();
                                 if (preflightSnap) {
                                     helpers.restoreStateSnapshot(host, preflightSnap, { restoreStorage: false, navigate: false });
                                 }
                             }
 
-                            const matchedInProbe = session.matched || (
+                            const matchedInProbe = !session.probeRedirected && (session.matched || (
                                 !session.seenRuneventpool
                                 && Array.isArray(probePool)
                                 && probePool.some(entry => entry && entry.name === spec.pinId)
-                            );
+                            ));
                             if (!matchedInProbe) {
                                 const availablePoolIds = session.seenRuneventpool
                                     ? session.availablePoolIds
@@ -412,6 +728,9 @@
                                     poolPassage: spec.containerLabel,
                                     availablePoolIds,
                                 };
+                                if (session.probeRedirected) {
+                                    diagnostic.redirectedTo = session.probeRedirected;
+                                }
                                 return {
                                     ok: false,
                                     reason: "pool-pin-target-absent",
@@ -422,9 +741,11 @@
                             session.seenRuneventpool = false;
                             session.matched = false;
                             session.aborted = false;
+                            session.probeRedirected = null;
                         }
 
                         cleanupTempHook = installTempHook(host, targetPassage, tempWrites, helpers, "CEStoryPoolPinTemp");
+                        resetTemporaryState(host, tempWrites, helpers);
 
                         if (apis.variables) apis.variables.eventPoolOverride = spec.pinId;
                         const playRes = apis.engine.play(targetPassage);
@@ -432,18 +753,22 @@
                             return { ok: false, reason: "navigation-rejected", targetPassage };
                         }
                     } else {
-                        if (spec.entryPassage && apis.variables) {
-                            apis.variables.passage = spec.entryPassage;
-                        }
+                        const invocation = formatWidgetCall(spec.poolWidget, spec.widgetArgs);
+                        bindPassageContext(apis, spec.entryPassage, helpers);
+                        resetTemporaryState(host, tempWrites, helpers);
                         if (apis.variables) apis.variables.eventPoolOverride = spec.pinId;
                         const renderEl = host?.document?.createElement ? host.document.createElement("div") : null;
-                        const invocation = formatWidgetCall(spec.poolWidget, spec.widgetArgs);
-                        wikifyText(host, invocation, renderEl);
+                        const navTracker = trackSelfNavigation(host, apis);
+                        try {
+                            wikifyText(host, invocation, renderEl);
+                        } finally {
+                            navTracker.restore();
+                        }
 
                         const currentPool = apis.temporary?.eventpool;
                         const presentInPool = Array.isArray(currentPool)
                             && currentPool.some(entry => entry && entry.name === spec.pinId);
-                        if (!session.aborted && (session.matched || (!session.seenRuneventpool && presentInPool))) {
+                        if (!navTracker.didNavigate() && !session.aborted && (session.matched || (!session.seenRuneventpool && presentInPool))) {
                             const mountTarget = options.container || findPassageMountNode(host?.document);
                             if (mountTarget && renderEl) mountRenderedChildren(mountTarget, renderEl);
                         }
@@ -500,6 +825,9 @@
         helpers: Object.freeze({
             isNonEmptyString,
             firstNonEmptyString,
+            firstRawNonEmptyString,
+            isValidWidgetName,
+            isValidWidgetArgs,
             resolveHelpers,
             resolveWikifier,
             hasWikifier,
@@ -508,9 +836,14 @@
             wikifyText,
             findPassageMountNode,
             mountRenderedChildren,
-            setByDotPath: canonicalSetByDotPath || ((rootObj, rawPath, value, cloneFn) => setByDotPathValue(null, rootObj, rawPath, value, cloneFn)),
+            setByDotPath: canonicalSetByDotPath || fallbackSetByDotPath,
+            bindPassageContext,
+            resetTemporaryState,
+            trackSelfNavigation,
             installTempHook,
             UNSAFE_WIDGET_CHARS,
+            WIDGET_NAME_PATTERN,
+            FORBIDDEN_WIDGET_MACROS,
         }),
     };
 });

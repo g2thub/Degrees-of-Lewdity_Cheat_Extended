@@ -169,7 +169,14 @@ function createChastityMockHost(overrides = {}) {
     temporary,
   };
   const C = { npc: {} };
-  for (const row of variables.NPCName) C.npc[row.nam] = row;
+  for (let i = 0; i < variables.NPCName.length; i += 1) {
+    const row = variables.NPCName[i];
+    Object.defineProperty(C.npc, row.nam, {
+      enumerable: true,
+      get: () => state.variables.NPCName[i],
+      set: val => { state.variables.NPCName[i] = val; },
+    });
+  }
 
   const doc = {
     body: { children: [], appendChild() {}, getElementById: () => null },
@@ -717,4 +724,170 @@ test('Slice 5: extractor --dol-root works deterministically on isolated syntheti
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test('Slice 4 (#52): isolates C.npc.* writes, supports upperChastity equipping, and strictly verifies damaged integrity', () => {
+  const chastityMod = require('../scripts/CE_StoryChastityOverride.js');
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+
+  // Case A: C.npc.* key writes to C.npc.* without polluting V.C and previews C.npc.* path
+  const npcHost = createChastityMockHost({ passages: ['Bedroom', 'Mason Chastity Pond'] });
+  const npcRunner = runnerMod.createRunner(npcHost);
+  const npcRecipe = {
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:chastity:test-mason-key',
+    title: 'Mason Chastity Key Test',
+    interactionForm: 'named-npc',
+    groupId: 'chastity:test',
+    tags: ['贞操带'],
+    playabilityTier: 'L2',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    chastityOverride: true,
+    trigger: { kind: 'passage', passage: 'Mason Chastity Pond' },
+    setup: {
+      chastity: {
+        required: true,
+        keys: {
+          'C.npc.Mason.chastityKeyCarried': 1,
+          masonTestFlag: 2,
+        },
+      },
+    },
+    allowCommit: true,
+  };
+  const npcInspect = npcRunner.inspect(npcRecipe, { mode: 'sandbox' });
+  assert.equal(npcInspect.ok, true);
+  assert.equal(npcInspect.writes.some(w => w.path === 'C.npc.Mason.chastityKeyCarried' && w.value === 1), true);
+  assert.equal(npcInspect.writes.some(w => w.path.startsWith('V.C.')), false);
+  assert.equal(npcInspect.writes.some(w => w.path === 'V.masonTestFlag' && w.value === 2), true);
+
+  const npcRes = npcRunner.launch(npcRecipe, { mode: 'sandbox' });
+  assert.equal(npcRes.ok, true);
+  assert.equal(npcHost.C.npc.Mason.chastityKeyCarried, 1);
+  assert.equal(npcHost.V.masonTestFlag, 2);
+  assert.equal(Object.hasOwn(npcHost.V, 'C'), false, 'V.C must never be created when writing C.npc.*');
+  assert.equal(npcRunner.getSandbox().exit().ok, true);
+  assert.equal(npcHost.C.npc.Mason.chastityKeyCarried, 0);
+  assert.equal(Object.hasOwn(npcHost.V, 'C'), false);
+
+  // Case B: upperChastity equips V.worn.under_upper chastity bra, backs up wardrobe.under_upper, prompts live, and restores on exit
+  const upperHost = createChastityMockHost({ passages: ['Bedroom'] });
+  upperHost.V.worn.genitals = {
+    name: 'chastity belt',
+    variable: 'chastitybelt',
+    type: ['chastity', 'hidden'],
+    integrity: 2000,
+    integrity_max: 2000,
+    cursed: 1,
+  };
+  upperHost.V.worn.under_upper = {
+    name: 'lace camisole',
+    variable: 'lacecamisole',
+    type: ['normal'],
+    integrity: 100,
+    exposed: 0,
+  };
+  upperHost.V.wardrobe.under_upper = [];
+  const beforeUpperWorn = structuredClone(upperHost.V.worn.under_upper);
+  const beforeUpperWardrobe = structuredClone(upperHost.V.wardrobe.under_upper);
+
+  const upperRecipe = {
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:chastity:test-upper-chastity',
+    title: 'Upper Chastity Test',
+    interactionForm: 'time-weather-festival',
+    groupId: 'chastity:test',
+    tags: ['贞操带'],
+    playabilityTier: 'L2',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    chastityOverride: true,
+    trigger: { kind: 'pool-pin', pool: 'eventAmbient', poolEventId: 'rain_anystreet_1' },
+    setup: {
+      chastity: {
+        required: true,
+        upperChastity: true,
+      },
+    },
+    allowCommit: true,
+  };
+  const upperRunner = runnerMod.createRunner(upperHost);
+  const upperInspect = upperRunner.inspect(upperRecipe, { mode: 'sandbox' });
+  assert.equal(upperInspect.ok, true);
+  assert.equal(upperInspect.writes.some(w => w.path === 'V.worn.under_upper'), true);
+
+  // Live confirmation must still trigger when genitals are already chastity but under_upper is not
+  let upperConfirmCount = 0;
+  const upperDenied = upperRunner.launch(upperRecipe, {
+    mode: 'live',
+    confirmChastityEquip: () => { upperConfirmCount += 1; return false; },
+  });
+  assert.equal(upperDenied.ok, false);
+  assert.equal(upperDenied.reason, 'chastity-confirmation-required');
+  assert.equal(upperConfirmCount, 1);
+
+  // Sandbox equips upper chastity & restores on exit
+  const upperLaunch = upperRunner.launch(upperRecipe, { mode: 'sandbox' });
+  assert.equal(upperLaunch.ok, true);
+  assert.equal(Array.isArray(upperHost.V.worn.under_upper?.type), true);
+  assert.equal(upperHost.V.worn.under_upper.type.includes('chastity'), true);
+  assert.equal(upperHost.V.wardrobe.under_upper.some(item => item?.name === 'lace camisole'), true);
+  assert.equal(upperRunner.getSandbox().exit().ok, true);
+  assert.deepEqual(upperHost.V.worn.under_upper, beforeUpperWorn);
+  assert.deepEqual(upperHost.V.wardrobe.under_upper, beforeUpperWardrobe);
+
+  // Case C: strict "damaged" integrity check
+  const fullGoldBelt = {
+    name: 'gold chastity belt',
+    variable: 'goldchastitybelt',
+    type: ['chastity', 'hidden'],
+    integrity: 2000,
+    integrity_max: 2000,
+    cursed: 1,
+  };
+  const damagedGoldBelt = chastityMod.resolveChastityItem(upperHost, upperHost.V, {
+    variant: 'gold chastity belt',
+    integrity: 'damaged',
+  });
+  const damagedReq = { required: true, variant: 'gold chastity belt', integrity: 'damaged' };
+  assert.equal(chastityMod.hasMatchingChastityEquipped({ worn: { genitals: fullGoldBelt } }, damagedReq), false);
+  assert.equal(chastityMod.hasMatchingChastityEquipped({ worn: { genitals: { ...fullGoldBelt, integrity: 0 } } }, damagedReq), false);
+  assert.equal(chastityMod.hasMatchingChastityEquipped({ worn: { genitals: { ...fullGoldBelt, integrity: undefined } } }, damagedReq), false);
+  assert.equal(chastityMod.hasMatchingChastityEquipped({ worn: { genitals: damagedGoldBelt } }, damagedReq), true);
+
+  const damagedHost = createChastityMockHost({ passages: ['Bedroom', 'Museum Golden Chastity Belt'] });
+  damagedHost.V.worn.genitals = structuredClone(fullGoldBelt);
+  const damagedRunner = runnerMod.createRunner(damagedHost);
+  const damagedRecipe = {
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:chastity:test-damaged-belt',
+    title: 'Damaged Gold Belt Test',
+    interactionForm: 'storyline',
+    groupId: 'chastity:test',
+    tags: ['贞操带'],
+    playabilityTier: 'L2',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    chastityOverride: true,
+    trigger: { kind: 'passage', passage: 'Museum Golden Chastity Belt' },
+    setup: {
+      chastity: {
+        required: true,
+        variant: 'gold chastity belt',
+        integrity: 'damaged',
+      },
+    },
+    allowCommit: true,
+  };
+  const damagedInspect = damagedRunner.inspect(damagedRecipe, { mode: 'sandbox' });
+  assert.equal(damagedInspect.writes.some(w => w.path === 'V.worn.genitals'), true);
+  const damagedLaunch = damagedRunner.launch(damagedRecipe, { mode: 'sandbox' });
+  assert.equal(damagedLaunch.ok, true);
+  assert.equal(damagedHost.V.worn.genitals.integrity < damagedHost.V.worn.genitals.integrity_max, true);
+  assert.equal(damagedRunner.getSandbox().exit().ok, true);
+  assert.equal(damagedHost.V.worn.genitals.integrity, 2000);
 });

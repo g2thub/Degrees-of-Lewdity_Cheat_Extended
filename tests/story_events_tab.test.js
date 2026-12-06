@@ -66,7 +66,9 @@ test('story registry is valid release data declared by the manifest', () => {
 
   assert.equal(boot.scriptFileList.includes('scripts/CE_StoryEventsTab.js'), true);
   assert.equal(boot.scriptFileList.includes('scripts/CE_StoryCatalog.js'), true);
-  assert.equal(boot.additionFile.includes('story-events.json'), true);
+  assert.equal(boot.additionFile.includes('story-events.json'), false);
+  assert.equal(boot.additionFile.includes('data/story/0.5.13.8/release-profile.json'), false);
+  assert.equal(boot.additionFile.includes('data/story/0.5.10.12/mvp-release-profile.json'), false);
   assert.equal(registry.schemaVersion, 2);
   assert.equal(registry.gameVersion, '0.5.13.8');
   assert.equal(catalog.SCHEMA_VERSION, registry.schemaVersion);
@@ -82,18 +84,7 @@ test('story registry is valid release data declared by the manifest', () => {
     sandbox: registry.events.filter(e => e.defaultMode === 'sandbox').length,
     live: registry.events.filter(e => e.defaultMode === 'live').length,
     chastity: registry.events.filter(e => Array.isArray(e.tags) && (e.tags.includes('chastity') || e.tags.includes('贞操带'))).length,
-    candidate: 0,
-    cataloged: 0,
-    'condition-planned': 0,
-    'direct-safe': 0,
-    'source-adapted': 0,
-    verified: 0,
   };
-  for (const event of registry.events) {
-    if (Object.prototype.hasOwnProperty.call(expectedCounts, event.adaptationStatus)) {
-      expectedCounts[event.adaptationStatus] += 1;
-    }
-  }
   assert.deepEqual(catalog.counts(), expectedCounts);
   assert.equal(catalog.tierCounts().L2, expectedCounts.L2);
   assert.ok(catalog.tierCounts().L2 >= 9);
@@ -291,4 +282,118 @@ test('unrecognized host versions do not disable the UI', () => {
   assert.deepEqual(state, before);
   assert.ok(probes.inspections > 0);
   assert.equal(probes.launches, 1);
+});
+
+test('Slice 2 (#58): all 26 legacy diagnostic codes plus planner/runtime/fallback codes map to clear Chinese without leaking raw English codes', () => {
+  const legacy26 = [
+    'task-stage-not-eligible',
+    'task-stage-not-initialized',
+    'event-already-completed',
+    'named-npc-unavailable',
+    'relationship-transaction-required',
+    'source-introduction-required',
+    'source-hours-not-eligible',
+    'native-relationship-adapter-unavailable',
+    'transactional-dawn-adapter-required',
+    'gag-removal-required',
+    'arm-restraint-removal-required',
+    'inventory-adapter-required',
+    'natural-source-preempted',
+    'native-inventory-adapter-unavailable',
+    'native-inventory-api-unavailable',
+    'foodstuff-inventory-unavailable',
+    'foodstuff-catalog-unavailable',
+    'foodstuff-catalog-entry-unavailable',
+    'foodstuff-sample-unavailable',
+    'source-session-already-seen',
+    'source-session-active',
+    'school-hours-not-eligible',
+    'event-not-found',
+    'entry-passage-unavailable',
+    'mine-continuation-unavailable',
+    'mine-context-unavailable',
+  ];
+  const genericAndHostCodes = [
+    'native-exposure-api-unavailable',
+    'macro-api-unavailable',
+    'invalid-widget-args',
+    'invalid-requirement',
+    'remedy-does-not-satisfy',
+    'invalid-operand',
+    'missing-state',
+    'unsupported-condition',
+    'invalid-number',
+    'invalid-set',
+    'invalid-collection',
+    'invalid-boundary',
+    'unsupported-remedy',
+    'path-not-allowlisted',
+    'conflicting-remedy',
+    'conditions-unresolved',
+    'runtime-adapter-unavailable',
+    'native-navigation-error',
+    'wardrobe-item-changed',
+    'exposure-recheck-failed',
+    'clothing-transaction-already-applied',
+    'invalid-native-wear-request',
+    'state-unavailable',
+    'sandbox-not-active',
+    'commit-not-allowed',
+    'commit-confirmation-required',
+    'stale-transaction',
+    'post-apply-validation',
+    'entry-trigger-rejected',
+    'passage-display-trigger-rejected',
+    'entry-display-trigger-rejected',
+    'story-start-validation',
+    'unknown-lifecycle-phase',
+    'lifecycle-error',
+    'launch-timeout',
+    'transaction-pending',
+    'invalid-plan',
+    'pre-navigation-rejected',
+    'transaction-terminated',
+    'navigation-error',
+    'unknown-diagnostic',
+    'already-met',
+  ];
+
+  for (const code of [...legacy26, ...genericAndHostCodes]) {
+    const label = tab.DIAGNOSTIC_LABELS[code];
+    assert.equal(typeof label, 'string', `missing DIAGNOSTIC_LABELS for ${code}`);
+    assert.ok(label.trim().length > 0, `empty label for ${code}`);
+    assert.match(label, /[\u4e00-\u9fff]/, `label for ${code} must be Chinese: ${label}`);
+    assert.equal(label.includes(code), false, `label for ${code} must not expose raw code`);
+
+    const rendered = tab.diagnosticText({ code });
+    assert.match(rendered, /[\u4e00-\u9fff]/, `diagnosticText(${code}) must be Chinese`);
+    assert.equal(rendered.includes(code), false, `diagnosticText(${code}) must not leak raw code`);
+  }
+
+  // Unknown future code without message must NOT leak raw kebab-case code
+  const unknownRendered = tab.diagnosticText({ code: 'unmapped-future-error' });
+  assert.match(unknownRendered, /[\u4e00-\u9fff]/);
+  assert.equal(unknownRendered.includes('unmapped-future-error'), false);
+
+  // Rendered UI card with mine-context-unavailable & entry-passage-unavailable displays Chinese and never exposes raw English codes
+  const target = new FakeElement('main');
+  const mineDeps = dependencies({
+    ok: false,
+    diagnostics: [
+      { code: 'entry-passage-unavailable', passage: 'Mine Return' },
+      { code: 'mine-context-unavailable', required: 'V.mine.setup', alsoRequired: 'V.mine.tunnel' },
+      { code: 'mine-continuation-unavailable', passage: 'Mine Explore' },
+    ],
+  });
+  const mineGroupState = {
+    interactionForm: 'captivity-ending',
+    expandedGroups: ['captivity:mines'],
+  };
+  assert.equal(tab.render(document, target, mineDeps, mineGroupState), true);
+  const visibleText = descendants(target).map(node => node.textContent).filter(Boolean).join('\n');
+  assert.equal(visibleText.includes('entry-passage-unavailable'), false);
+  assert.equal(visibleText.includes('mine-context-unavailable'), false);
+  assert.equal(visibleText.includes('mine-continuation-unavailable'), false);
+  assert.match(visibleText, /Mine Return/);
+  assert.match(visibleText, /Mine Explore/);
 });

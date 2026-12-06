@@ -50,32 +50,148 @@
         ".CE-story-sandbox-commit:disabled { opacity: 0.45; cursor: not-allowed; }",
     ].join("\n");
 
-    function cloneValue(value, seen = new Map()) {
+    function resolveSugarCubeClone(host) {
+        if (typeof host?.SugarCube?.clone === "function") return host.SugarCube.clone;
+        if (typeof host?.clone === "function") return host.clone;
+        if (typeof clone === "function") return clone;
+        return null;
+    }
+
+    function isSafeForSugarCubeClone(value, visited = new Set()) {
+        if (value === null || typeof value !== "object") return true;
+        if (visited.has(value)) return false;
+        if (typeof ArrayBuffer !== "undefined" && (value instanceof ArrayBuffer || ArrayBuffer.isView(value))) {
+            return false;
+        }
+        if (Object.getPrototypeOf(value) === null) return false;
+        if (value instanceof Date || value instanceof RegExp) return true;
+        visited.add(value);
+        try {
+            if (value instanceof Set) {
+                for (const item of value.values()) {
+                    if (!isSafeForSugarCubeClone(item, visited)) return false;
+                }
+                return true;
+            }
+            if (value instanceof Map) {
+                for (const [k, v] of value.entries()) {
+                    if (!isSafeForSugarCubeClone(k, visited) || !isSafeForSugarCubeClone(v, visited)) return false;
+                }
+                return true;
+            }
+            for (const key of Object.keys(value)) {
+                if (!isSafeForSugarCubeClone(value[key], visited)) return false;
+            }
+            return true;
+        } catch {
+            return false;
+        }
+    }
+
+    function tryValidatedClone(cloneFn, target, value, proto) {
+        try {
+            const cloned = cloneFn.call(target, value);
+            if (cloned !== null && typeof cloned === "object" && cloned !== value && Object.getPrototypeOf(cloned) === proto) {
+                return cloned;
+            }
+        } catch {
+            // Fall back to prototype-preserving deep clone.
+        }
+        return null;
+    }
+
+    function copyOwnKeys(source, target, seen, host, skipDigits = false) {
+        for (const key of Object.keys(source)) {
+            if (skipDigits && /^\d+$/.test(key)) continue;
+            target[key] = cloneValue(source[key], seen, host);
+        }
+    }
+
+    function cloneValue(value, seen = new Map(), host = null) {
         if (value === null || typeof value !== "object") return value;
         if (seen.has(value)) return seen.get(value);
-        if (value instanceof Date) return new Date(value.getTime());
-        if (value instanceof RegExp) return new RegExp(value.source, value.flags);
+        if (value instanceof Date) {
+            const copy = new Date(value.getTime());
+            seen.set(value, copy);
+            return copy;
+        }
+        if (value instanceof RegExp) {
+            const copy = new RegExp(value.source, value.flags);
+            copy.lastIndex = value.lastIndex;
+            seen.set(value, copy);
+            return copy;
+        }
+        if (typeof ArrayBuffer !== "undefined" && value instanceof ArrayBuffer) {
+            const copy = value.slice(0);
+            seen.set(value, copy);
+            return copy;
+        }
+        if (typeof ArrayBuffer !== "undefined" && ArrayBuffer.isView(value)) {
+            const proto = Object.getPrototypeOf(value);
+            let copy;
+            if (typeof DataView !== "undefined" && value instanceof DataView) {
+                copy = new DataView(value.buffer.slice(value.byteOffset, value.byteOffset + value.byteLength));
+                if (proto && proto !== DataView.prototype) Object.setPrototypeOf(copy, proto);
+            } else {
+                copy = typeof value.slice === "function" ? value.slice() : new value.constructor(value);
+                if (proto && Object.getPrototypeOf(copy) !== proto) Object.setPrototypeOf(copy, proto);
+            }
+            seen.set(value, copy);
+            copyOwnKeys(value, copy, seen, host, true);
+            return copy;
+        }
         if (value instanceof Set) {
             const copy = new Set();
+            const proto = Object.getPrototypeOf(value);
+            if (proto && proto !== Set.prototype) Object.setPrototypeOf(copy, proto);
             seen.set(value, copy);
-            for (const item of value.values()) copy.add(cloneValue(item, seen));
+            for (const item of value.values()) copy.add(cloneValue(item, seen, host));
+            copyOwnKeys(value, copy, seen, host);
             return copy;
         }
         if (value instanceof Map) {
             const copy = new Map();
+            const proto = Object.getPrototypeOf(value);
+            if (proto && proto !== Map.prototype) Object.setPrototypeOf(copy, proto);
             seen.set(value, copy);
-            for (const [k, v] of value.entries()) copy.set(cloneValue(k, seen), cloneValue(v, seen));
+            for (const [k, v] of value.entries()) copy.set(cloneValue(k, seen, host), cloneValue(v, seen, host));
+            copyOwnKeys(value, copy, seen, host);
             return copy;
         }
-        const copy = Array.isArray(value) ? [] : {};
-        seen.set(value, copy);
-        for (const key of Object.keys(value)) {
-            copy[key] = cloneValue(value[key], seen);
+        if (Array.isArray(value)) {
+            const copy = [];
+            const proto = Object.getPrototypeOf(value);
+            if (proto && proto !== Array.prototype) Object.setPrototypeOf(copy, proto);
+            seen.set(value, copy);
+            copyOwnKeys(value, copy, seen, host);
+            return copy;
         }
+
+        const proto = Object.getPrototypeOf(value);
+        const safeForSc = isSafeForSugarCubeClone(value);
+        if (safeForSc && typeof value.clone === "function") {
+            const cloned = tryValidatedClone(() => value.clone(), value, value, proto);
+            if (cloned) {
+                seen.set(value, cloned);
+                return cloned;
+            }
+        }
+        const scClone = safeForSc ? resolveSugarCubeClone(host) : null;
+        if (typeof scClone === "function") {
+            const cloned = tryValidatedClone(scClone, host, value, proto);
+            if (cloned) {
+                seen.set(value, cloned);
+                return cloned;
+            }
+        }
+
+        const copy = Object.create(proto);
+        seen.set(value, copy);
+        copyOwnKeys(value, copy, seen, host);
         return copy;
     }
 
-    function restoreObjectInPlace(target, snapshot) {
+    function restoreObjectInPlace(target, snapshot, host = null) {
         if (!target || typeof target !== "object" || !snapshot || typeof snapshot !== "object") return;
         for (const key of Object.keys(target)) {
             if (!Object.prototype.hasOwnProperty.call(snapshot, key)) {
@@ -83,7 +199,7 @@
             }
         }
         for (const key of Object.keys(snapshot)) {
-            target[key] = cloneValue(snapshot[key]);
+            target[key] = cloneValue(snapshot[key], new Map(), host);
         }
     }
 
@@ -124,6 +240,21 @@
         return "night";
     }
 
+    const DOL_EPOCH_MS = Date.UTC(2022, 8, 4, 7, 0, 0);
+
+    function deriveUtcClock(timeStamp) {
+        if (!Number.isFinite(timeStamp)) return null;
+        const d = new Date(DOL_EPOCH_MS + (timeStamp * 1000));
+        return {
+            year: d.getUTCFullYear(),
+            month: d.getUTCMonth() + 1,
+            monthDay: d.getUTCDate(),
+            hour: d.getUTCHours(),
+            minute: d.getUTCMinutes(),
+            weekDay: d.getUTCDay() + 1,
+        };
+    }
+
     function resolveTimeSpec(timeSpec, ctx = {}) {
         if (timeSpec == null) return [];
         const { host, vars } = ctx;
@@ -148,37 +279,37 @@
         const dayStateKey = typeof requestedDayState === "string" ? requestedDayState.toLowerCase() : null;
         const hasDateFields = timeSpec.year != null || timeSpec.month != null
             || timeSpec.monthDay != null || timeSpec.day != null;
+        const fallbackClock = deriveUtcClock(vars?.timeStamp);
         const resolvedHour = Number.isFinite(timeSpec.hour)
             ? timeSpec.hour
             : (dayStateKey && Object.prototype.hasOwnProperty.call(DAYSTATE_DEFAULT_HOURS, dayStateKey)
                 ? DAYSTATE_DEFAULT_HOURS[dayStateKey]
-                : (Number.isFinite(timeApi?.hour) ? timeApi.hour : 0));
+                : (Number.isFinite(timeApi?.hour) ? timeApi.hour : (fallbackClock?.hour ?? 0)));
         const resolvedMinute = Number.isFinite(timeSpec.minute)
             ? timeSpec.minute
-            : (Number.isFinite(timeApi?.minute) ? timeApi.minute : 0);
+            : (Number.isFinite(timeApi?.minute) ? timeApi.minute : (fallbackClock?.minute ?? 0));
         const resolvedSecond = Number.isFinite(timeSpec.second) ? timeSpec.second : 0;
 
         if (hasDateFields) {
             const baseDate = timeApi?.date || {};
-            const year = Number.isFinite(timeSpec.year) ? timeSpec.year : (Number.isFinite(baseDate.year) ? baseDate.year : 2022);
-            const month = Number.isFinite(timeSpec.month) ? timeSpec.month : (Number.isFinite(baseDate.month) ? baseDate.month : 9);
+            const year = Number.isFinite(timeSpec.year) ? timeSpec.year : (Number.isFinite(baseDate.year) ? baseDate.year : (fallbackClock?.year ?? 2022));
+            const month = Number.isFinite(timeSpec.month) ? timeSpec.month : (Number.isFinite(baseDate.month) ? baseDate.month : (fallbackClock?.month ?? 9));
             const monthDay = Number.isFinite(timeSpec.monthDay)
                 ? timeSpec.monthDay
-                : (Number.isFinite(timeSpec.day) ? timeSpec.day : (Number.isFinite(baseDate.day) ? baseDate.day : 4));
+                : (Number.isFinite(timeSpec.day) ? timeSpec.day : (Number.isFinite(baseDate.day) ? baseDate.day : (fallbackClock?.monthDay ?? 4)));
 
             if (typeof host?.DateTime === "function" && typeof timeApi?.setDate === "function") {
                 const dt = new host.DateTime(year, month, monthDay, resolvedHour, resolvedMinute, resolvedSecond);
                 timeApi.setDate(dt);
             } else {
-                const baseStart = Date.UTC(2022, 8, 4, 7, 0, 0);
-                const targetTs = Math.floor((Date.UTC(year, month - 1, monthDay, resolvedHour, resolvedMinute, resolvedSecond) - baseStart) / 1000);
+                const targetTs = Math.floor((Date.UTC(year, month - 1, monthDay, resolvedHour, resolvedMinute, resolvedSecond) - DOL_EPOCH_MS) / 1000);
                 if (vars) vars.timeStamp = targetTs;
                 if (typeof timeApi?.set === "function") timeApi.set(targetTs);
             }
             writes.push({ path: "V.timeStamp", value: vars?.timeStamp });
         } else {
             if (Number.isFinite(timeSpec.weekDay)) {
-                const currentWeekDay = Number.isFinite(timeApi?.weekDay) ? timeApi.weekDay : 1;
+                const currentWeekDay = Number.isFinite(timeApi?.weekDay) ? timeApi.weekDay : (fallbackClock?.weekDay ?? 1);
                 const deltaDays = (timeSpec.weekDay - currentWeekDay + 7) % 7;
                 if (deltaDays > 0) {
                     const currentTs = Number.isFinite(vars?.timeStamp) ? vars.timeStamp : 0;
@@ -191,8 +322,9 @@
                 if (typeof timeApi?.setTime === "function") {
                     timeApi.setTime(resolvedHour, resolvedMinute);
                 } else if (typeof timeApi?.set === "function" && Number.isFinite(vars?.timeStamp)) {
-                    const baseDay = Math.floor(vars.timeStamp / 86400) * 86400;
-                    const nextTs = baseDay + (resolvedHour * 3600) + (resolvedMinute * 60);
+                    const clock = deriveUtcClock(vars.timeStamp);
+                    const nextMs = Date.UTC(clock.year, clock.month - 1, clock.monthDay, resolvedHour, resolvedMinute, resolvedSecond);
+                    const nextTs = Math.floor((nextMs - DOL_EPOCH_MS) / 1000);
                     vars.timeStamp = nextTs;
                     timeApi.set(nextTs);
                 } else if (vars) {
@@ -238,15 +370,43 @@
         return { story, engine, state, macro, save, config, variables, temporary, storage };
     }
 
+    function readStateActiveIndex(state) {
+        if (!state || typeof state !== "object") return null;
+        if (Number.isInteger(state.activeIdx)) return state.activeIdx;
+        if (Number.isInteger(state.activeIndex)) return state.activeIndex;
+        return null;
+    }
+
     function captureStateSnapshot(host, options = {}) {
         const apis = resolveHostApis(host);
         if (!apis.variables) return null;
         const returnPassage = apis.state?.active?.title ?? apis.state?.passage ?? apis.variables.passage ?? null;
         const dolFeatsRaw = options.includeStorage && apis.storage ? apis.storage.getItem(DOL_FEATS_KEY) : null;
+        const history = Array.isArray(apis.state?.history) ? cloneValue(apis.state.history, new Map(), host) : null;
+        const engineHistory = (Array.isArray(apis.engine?.history) && apis.engine.history !== apis.state?.history)
+            ? cloneValue(apis.engine.history, new Map(), host)
+            : null;
+        const expired = Array.isArray(apis.state?.expired) ? cloneValue(apis.state.expired, new Map(), host) : null;
+        const activeIdx = readStateActiveIndex(apis.state);
+        const turns = Number.isFinite(apis.state?.turns) ? apis.state.turns : null;
+        let marshaledState = null;
+        if (typeof apis.state?.marshalForSave === "function" && typeof apis.state?.unmarshalForSave === "function") {
+            try {
+                marshaledState = cloneValue(apis.state.marshalForSave(), new Map(), host);
+            } catch {
+                marshaledState = null;
+            }
+        }
         return {
-            variables: cloneValue(apis.variables),
-            temporary: apis.temporary ? cloneValue(apis.temporary) : null,
+            variables: cloneValue(apis.variables, new Map(), host),
+            temporary: apis.temporary ? cloneValue(apis.temporary, new Map(), host) : null,
             returnPassage,
+            history,
+            engineHistory,
+            expired,
+            activeIdx,
+            turns,
+            marshaledState,
             dolFeatsExists: dolFeatsRaw !== null && dolFeatsRaw !== undefined,
             dolFeatsRaw: dolFeatsRaw ?? null,
         };
@@ -279,33 +439,111 @@
     function scheduleTempRestoreOnPassageInit(host, targetPassage, temporarySnapshot, namespace) {
         if (!temporarySnapshot) return null;
         return installOneShotPassageInitHook(host, targetPassage, apis => {
-            if (apis.temporary) restoreObjectInPlace(apis.temporary, temporarySnapshot);
+            if (apis.temporary) restoreObjectInPlace(apis.temporary, temporarySnapshot, host);
             if (host?.T && typeof host.T === "object" && host.T !== apis.temporary) {
-                restoreObjectInPlace(host.T, temporarySnapshot);
+                restoreObjectInPlace(host.T, temporarySnapshot, host);
             }
         }, namespace);
     }
 
+    function readPreservedStoryEventsUI(host, apis) {
+        const candidates = [apis?.variables, host?.V];
+        for (const rootObj of candidates) {
+            if (rootObj && typeof rootObj === "object"
+                && Object.prototype.hasOwnProperty.call(rootObj, "CE_storyEventsUI")
+                && rootObj.CE_storyEventsUI
+                && typeof rootObj.CE_storyEventsUI === "object") {
+                return cloneValue(rootObj.CE_storyEventsUI, new Map(), host);
+            }
+        }
+        return undefined;
+    }
+
+    function writePreservedStoryEventsUI(host, apis, preserved) {
+        if (preserved === undefined) return;
+        const targets = [apis?.variables, host?.V, apis?.state?.active?.variables];
+        const written = new Set();
+        for (const target of targets) {
+            if (target && typeof target === "object" && !written.has(target)) {
+                written.add(target);
+                target.CE_storyEventsUI = cloneValue(preserved, new Map(), host);
+            }
+        }
+    }
+
     function restoreStateSnapshot(host, snap, options = {}) {
         if (!snap) return { ok: false, navigated: false };
-        const apis = resolveHostApis(host);
+        let apis = resolveHostApis(host);
+        const preservedStoryEventsUI = options.preserveStoryEventsUI === true
+            ? readPreservedStoryEventsUI(host, apis)
+            : undefined;
+
+        if (Array.isArray(apis.state?.history) && Array.isArray(snap.history)) {
+            apis.state.history.splice(0, apis.state.history.length, ...cloneValue(snap.history, new Map(), host));
+        }
+        if (Array.isArray(apis.engine?.history) && Array.isArray(snap.engineHistory) && apis.engine.history !== apis.state?.history) {
+            apis.engine.history.splice(0, apis.engine.history.length, ...cloneValue(snap.engineHistory, new Map(), host));
+        }
+        if (Array.isArray(apis.state?.expired) && Array.isArray(snap.expired)) {
+            apis.state.expired.splice(0, apis.state.expired.length, ...cloneValue(snap.expired, new Map(), host));
+        }
+        if (snap.turns != null && apis.state) {
+            assignWritableProperty(apis.state, "turns", snap.turns);
+        }
+        if (snap.activeIdx != null && apis.state) {
+            if ("activeIdx" in apis.state) assignWritableProperty(apis.state, "activeIdx", snap.activeIdx);
+            if ("activeIndex" in apis.state) assignWritableProperty(apis.state, "activeIndex", snap.activeIdx);
+        }
+
+        const needsStateSync = Boolean(
+            apis.state && (
+                (snap.activeIdx != null && readStateActiveIndex(apis.state) !== snap.activeIdx)
+                || (Array.isArray(snap.history) && Array.isArray(apis.state.history) && apis.state.history.length !== snap.history.length)
+                || (snap.turns != null && apis.state.turns !== snap.turns)
+            )
+        );
+        if (needsStateSync) {
+            if (snap.marshaledState && typeof apis.state.unmarshalForSave === "function") {
+                apis.state.unmarshalForSave(cloneValue(snap.marshaledState, new Map(), host));
+                apis = resolveHostApis(host);
+                if (Array.isArray(apis.state?.history) && Array.isArray(snap.history)) {
+                    apis.state.history.splice(0, apis.state.history.length, ...cloneValue(snap.history, new Map(), host));
+                }
+            } else if (snap.activeIdx != null) {
+                const currentIdx = readStateActiveIndex(apis.state);
+                if (typeof apis.state.play === "function") {
+                    apis.state.play(snap.activeIdx);
+                } else if (typeof apis.state.goTo === "function") {
+                    apis.state.goTo(snap.activeIdx);
+                } else if (typeof apis.state.go === "function" && Number.isInteger(currentIdx)) {
+                    apis.state.go(snap.activeIdx - currentIdx);
+                }
+                apis = resolveHostApis(host);
+            }
+        }
 
         if (apis.variables && snap.variables) {
-            restoreObjectInPlace(apis.variables, snap.variables);
+            restoreObjectInPlace(apis.variables, snap.variables, host);
         }
         if (host?.V && typeof host.V === "object" && host.V !== apis.variables && snap.variables) {
-            restoreObjectInPlace(host.V, snap.variables);
+            restoreObjectInPlace(host.V, snap.variables, host);
         }
         if (apis.temporary && snap.temporary) {
-            restoreObjectInPlace(apis.temporary, snap.temporary);
+            restoreObjectInPlace(apis.temporary, snap.temporary, host);
         }
         if (host?.T && typeof host.T === "object" && host.T !== apis.temporary && snap.temporary) {
-            restoreObjectInPlace(host.T, snap.temporary);
+            restoreObjectInPlace(host.T, snap.temporary, host);
         }
+        writePreservedStoryEventsUI(host, apis, preservedStoryEventsUI);
 
         if (options.restoreStorage && apis.storage) {
-            if (snap.dolFeatsExists) apis.storage.setItem(DOL_FEATS_KEY, snap.dolFeatsRaw);
-            else if (typeof apis.storage.removeItem === "function") apis.storage.removeItem(DOL_FEATS_KEY);
+            const rawSetItem = apis.storage.setItem?._ceSandboxOriginal || apis.storage.setItem;
+            const rawRemoveItem = apis.storage.removeItem?._ceSandboxOriginal || apis.storage.removeItem;
+            if (snap.dolFeatsExists) {
+                if (typeof rawSetItem === "function") rawSetItem.call(apis.storage, DOL_FEATS_KEY, snap.dolFeatsRaw);
+            } else if (typeof rawRemoveItem === "function") {
+                rawRemoveItem.call(apis.storage, DOL_FEATS_KEY);
+            }
         }
 
         if (apis.state?.active && typeof apis.state.active === "object" && snap.returnPassage != null) {
@@ -320,10 +558,12 @@
         }
 
         let navigated = false;
+        const canShow = typeof apis.engine?.show === "function";
+        const canPlay = typeof apis.engine?.play === "function";
         const shouldNavigate = options.navigate === true
             && typeof snap.returnPassage === "string"
             && snap.returnPassage.length > 0
-            && typeof apis.engine?.play === "function"
+            && (canShow || canPlay)
             && (!apis.story || typeof apis.story.has !== "function" || apis.story.has(snap.returnPassage));
 
         if (shouldNavigate) {
@@ -334,8 +574,14 @@
                 "CEStorySandboxExitTemp"
             );
             try {
-                apis.engine.play(snap.returnPassage);
-                navigated = true;
+                if (canShow) {
+                    apis.engine.show();
+                    navigated = true;
+                } else if (!Array.isArray(snap.history)) {
+                    apis.engine.play(snap.returnPassage);
+                    navigated = true;
+                }
+                if (cleanup) cleanup();
             } catch (error) {
                 if (cleanup) cleanup();
                 throw error;
@@ -361,21 +607,114 @@
         let barElement = null;
         let lifecycleSynced = false;
         const registeredSaveListeners = new WeakSet();
+        const trackedSaveWrappers = [];
+        const trackedFeatWrappers = [];
+        const trackedMacroWrappers = [];
+        const savedConfigProps = [];
 
-        function wrapFunctionProp(holder, prop, wrapperFactory) {
-            if (!holder || typeof holder[prop] !== "function") return;
-            if (Object.isFrozen(holder)) return;
+        function restoreTrackedWrappers(list) {
+            while (list.length > 0) {
+                const item = list.pop();
+                try {
+                    if (item.holder && item.holder[item.prop] === item.wrapped) {
+                        if (item.hadOwn) item.holder[item.prop] = item.original;
+                        else delete item.holder[item.prop];
+                    }
+                } catch {
+                    // Ignore read-only or non-configurable host targets during cleanup.
+                }
+            }
+        }
+
+        function saveAndSetConfigProp(target, prop, replacementFactory) {
+            if (!target || typeof target !== "object") return false;
+            const desc = Object.getOwnPropertyDescriptor(target, prop);
+            const isWritableAccessor = Boolean(desc && typeof desc.set === "function");
+            const isWritableData = Boolean(desc && !desc.get && !desc.set && desc.writable !== false);
+            if (desc) {
+                if (!isWritableAccessor && !isWritableData) return false;
+            } else if (Object.isFrozen(target) || !Object.isExtensible(target)) {
+                return false;
+            }
+            let current;
+            try {
+                current = target[prop];
+            } catch {
+                return false;
+            }
+            if (!savedConfigProps.some(entry => entry.target === target && entry.prop === prop)) {
+                savedConfigProps.push({
+                    target,
+                    prop,
+                    hadOwn: Boolean(desc),
+                    isAccessor: isWritableAccessor,
+                    descriptor: desc || null,
+                    value: current,
+                });
+            }
+            try {
+                target[prop] = replacementFactory(current);
+                return true;
+            } catch {
+                return false;
+            }
+        }
+
+        function restoreConfigProps() {
+            while (savedConfigProps.length > 0) {
+                const entry = savedConfigProps.pop();
+                try {
+                    if (!entry.hadOwn) {
+                        const curDesc = Object.getOwnPropertyDescriptor(entry.target, entry.prop);
+                        if (!curDesc || curDesc.configurable !== false) {
+                            delete entry.target[entry.prop];
+                        } else {
+                            assignWritableProperty(entry.target, entry.prop, undefined);
+                        }
+                    } else if (entry.isAccessor || !entry.descriptor?.configurable) {
+                        entry.target[entry.prop] = entry.value;
+                    } else if (entry.descriptor && entry.descriptor.configurable) {
+                        Object.defineProperty(entry.target, entry.prop, entry.descriptor);
+                    } else {
+                        assignWritableProperty(entry.target, entry.prop, entry.value);
+                    }
+                } catch {
+                    // Ignore host config restoration errors on sealed/accessor targets.
+                }
+            }
+        }
+
+        function wrapFunctionProp(holder, prop, wrapperFactory, trackedWrappers = null) {
+            if (!holder || (typeof holder !== "object" && typeof holder !== "function")) return false;
+            if (Object.isFrozen(holder)) return false;
             const desc = Object.getOwnPropertyDescriptor(holder, prop);
-            if (desc && (desc.writable === false || (desc.get && !desc.set))) return;
-            const current = holder[prop];
-            if (current._ceSandboxWrapped) return;
+            if (desc && (desc.writable === false || desc.get || desc.set)) return false;
+            let current;
+            try {
+                current = holder[prop];
+            } catch {
+                return false;
+            }
+            if (typeof current !== "function") return false;
+            if (current._ceSandboxWrapped) return true;
+            if (!desc && !Object.isExtensible(holder)) return false;
             const wrapped = wrapperFactory(current);
             wrapped._ceSandboxWrapped = true;
             wrapped._ceSandboxOriginal = current;
             try {
                 holder[prop] = wrapped;
+                if (holder[prop] === wrapped && Array.isArray(trackedWrappers)) {
+                    trackedWrappers.push({
+                        holder,
+                        prop,
+                        wrapped,
+                        original: current,
+                        hadOwn: Boolean(desc),
+                    });
+                }
+                return holder[prop] === wrapped;
             } catch {
-                // Ignore read-only or sealed host objects (e.g., SugarCube idb namespace).
+                return false;
             }
         }
 
@@ -388,6 +727,7 @@
             wrapped._ceSandboxWrapped = true;
             wrapped._ceSandboxOriginal = original;
             macro.handler = wrapped;
+            trackedMacroWrappers.push({ macro, wrapped, original });
         }
 
         function installFeatGuards() {
@@ -406,13 +746,51 @@
                 return original.apply(this, args);
             };
 
-            const { macro } = resolveHostApis(host);
+            const { macro, storage } = resolveHostApis(host);
+            const hostTargets = host?.SugarCube && typeof host.SugarCube === "object" && host.SugarCube !== host
+                ? [host, host.SugarCube]
+                : [host];
             for (const name of ["earnFeat", "displayFeat", "updateFeats"]) {
                 wrapMacro(macro, name, suppressNoop);
-                wrapFunctionProp(host, name, suppressNoop);
+                for (const target of hostTargets) wrapFunctionProp(target, name, suppressNoop, trackedFeatWrappers);
             }
             wrapMacro(macro, "earnHourlyFeats", suppressHourly);
-            wrapFunctionProp(host, "earnHourlyFeats", suppressHourly);
+            for (const target of hostTargets) wrapFunctionProp(target, "earnHourlyFeats", suppressHourly, trackedFeatWrappers);
+            for (const name of ["unlockAllFeats", "resetAllFeats", "toggleFeat"]) {
+                wrapMacro(macro, name, suppressNoop);
+                for (const target of hostTargets) wrapFunctionProp(target, name, suppressNoop, trackedFeatWrappers);
+            }
+
+            if (storage && typeof storage === "object") {
+                const makeStorageGuard = (targetStorage, checkThis) => original => function ceSandboxDolFeatsStorageGuard(key) {
+                    if (active && (!checkThis || this === targetStorage) && String(key) === DOL_FEATS_KEY) {
+                        featSuppressCount += 1;
+                        return undefined;
+                    }
+                    return original.apply(this, arguments);
+                };
+                const setOk = wrapFunctionProp(storage, "setItem", makeStorageGuard(storage, false), trackedFeatWrappers);
+                const removeOk = wrapFunctionProp(storage, "removeItem", makeStorageGuard(storage, false), trackedFeatWrappers);
+                const storageProto = host?.Storage?.prototype || (typeof Storage !== "undefined" ? Storage.prototype : null);
+                if ((!setOk || !removeOk) && storageProto && storageProto !== storage) {
+                    if (!setOk) wrapFunctionProp(storageProto, "setItem", makeStorageGuard(storage, true), trackedFeatWrappers);
+                    if (!removeOk) wrapFunctionProp(storageProto, "removeItem", makeStorageGuard(storage, true), trackedFeatWrappers);
+                }
+            }
+        }
+
+        function restoreFeatGuards() {
+            restoreTrackedWrappers(trackedFeatWrappers);
+            while (trackedMacroWrappers.length > 0) {
+                const item = trackedMacroWrappers.pop();
+                try {
+                    if (item.macro && item.macro.handler === item.wrapped) {
+                        item.macro.handler = item.original;
+                    }
+                } catch {
+                    // Ignore read-only macro objects during cleanup.
+                }
+            }
         }
 
         function installSaveGuards() {
@@ -429,20 +807,47 @@
             // SugarCube 2.36+ deprecates Config.saves.onSave with a throwing accessor in favor of Save.onSave.
             const configSaves = config?.saves || null;
             if (configSaves && typeof configSaves === "object") {
+                saveAndSetConfigProp(configSaves, "isAllowed", originalIsAllowed => function ceSandboxIsAllowed() {
+                    if (active) return false;
+                    return typeof originalIsAllowed === "function" ? originalIsAllowed.apply(this, arguments) : true;
+                });
+                saveAndSetConfigProp(configSaves, "autosave", () => false);
+                const maxAutoDesc = Object.getOwnPropertyDescriptor(configSaves, "maxAutoSaves");
+                if (maxAutoDesc && (typeof maxAutoDesc.set === "function" || (!maxAutoDesc.get && !maxAutoDesc.set))) {
+                    try {
+                        if (typeof configSaves.maxAutoSaves === "number") {
+                            saveAndSetConfigProp(configSaves, "maxAutoSaves", () => 0);
+                        }
+                    } catch {
+                        // Ignore throwing accessors on SugarCube config objects.
+                    }
+                }
+
                 const desc = Object.getOwnPropertyDescriptor(configSaves, "onSave");
                 if (!desc?.get && !desc?.set) {
                     try {
                         if (typeof configSaves.onSave === "function") {
                             wrapFunctionProp(configSaves, "onSave", original => function ceSandboxConfigOnSave(save, details) {
-                                if (active) validateSaveAttempt({ source: "Config.saves.onSave", save, details });
+                                if (active) {
+                                    const source = details?.type === "autosave" ? "autosave" : "Config.saves.onSave";
+                                    validateSaveAttempt({ source, save, details });
+                                    return false;
+                                }
                                 return original.apply(this, arguments);
-                            });
+                            }, trackedSaveWrappers);
                         } else if (configSaves.onSave === undefined) {
-                            const installed = function ceSandboxConfigOnSave(save, details) {
-                                if (active) validateSaveAttempt({ source: "Config.saves.onSave", save, details });
-                            };
-                            installed._ceSandboxWrapped = true;
-                            configSaves.onSave = installed;
+                            saveAndSetConfigProp(configSaves, "onSave", () => {
+                                const installed = function ceSandboxConfigOnSave(save, details) {
+                                    if (active) {
+                                        const source = details?.type === "autosave" ? "autosave" : "Config.saves.onSave";
+                                        validateSaveAttempt({ source, save, details });
+                                        return false;
+                                    }
+                                    return undefined;
+                                };
+                                installed._ceSandboxWrapped = true;
+                                return installed;
+                            });
                         }
                     } catch {
                         // Ignore hosts whose Config.saves.onSave accessor throws.
@@ -450,12 +855,45 @@
                 }
             }
 
-            if (host?.idb && typeof host.idb.saveState === "function") {
-                wrapFunctionProp(host.idb, "saveState", original => function ceSandboxIdbSaveState(slot) {
-                    if (active) validateSaveAttempt({ source: slot === 0 ? "autosave" : "idb.saveState", slot });
-                    return original.apply(this, arguments);
-                });
+            if (saveApi && typeof saveApi === "object") {
+                for (const [holder, prop] of [[saveApi, "ok"], [saveApi.slots, "ok"], [saveApi.autosave, "ok"]]) {
+                    wrapFunctionProp(holder, prop, original => function ceSandboxSaveOk() {
+                        if (active) return false;
+                        return original.apply(this, arguments);
+                    }, trackedSaveWrappers);
+                }
+                const blockedSaveMethods = [
+                    [saveApi.slots, "save", (slot, title) => ({ source: "Save.slots.save", slot, details: { type: "slot", title } }), false],
+                    [saveApi.autosave, "save", () => ({ source: "autosave", details: { type: "autosave" } }), false],
+                    [saveApi, "serialize", () => ({ source: "Save.serialize", details: { type: "serialize" } }), null],
+                    [saveApi, "export", () => ({ source: "Save.export", details: { type: "export" } }), false],
+                    [saveApi.disk, "save", () => ({ source: "Save.disk.save", details: { type: "disk" } }), false],
+                ];
+                for (const [holder, prop, buildContext, blockedReturn] of blockedSaveMethods) {
+                    wrapFunctionProp(holder, prop, original => function ceSandboxBlockedSave(...args) {
+                        if (active) {
+                            validateSaveAttempt(buildContext(...args));
+                            return blockedReturn;
+                        }
+                        return original.apply(this, args);
+                    }, trackedSaveWrappers);
+                }
             }
+
+            if (host?.idb) {
+                wrapFunctionProp(host.idb, "saveState", original => function ceSandboxIdbSaveState(slot) {
+                    if (active) {
+                        validateSaveAttempt({ source: slot === 0 ? "autosave" : "idb.saveState", slot });
+                        return false;
+                    }
+                    return original.apply(this, arguments);
+                }, trackedSaveWrappers);
+            }
+        }
+
+        function restoreSaveGuards() {
+            restoreTrackedWrappers(trackedSaveWrappers);
+            restoreConfigProps();
         }
 
         function ensureLifecycleBarSync() {
@@ -638,14 +1076,17 @@
                 storyRuntime.cancel("sandbox-exited");
             }
 
-            active = false;
-            snapshot = null;
-            unmountBar();
-
             const restored = restoreStateSnapshot(host, currentSnapshot, {
                 restoreStorage: true,
                 navigate: options.navigate !== false,
+                preserveStoryEventsUI: options.preserveStoryEventsUI !== false,
             });
+
+            active = false;
+            snapshot = null;
+            restoreSaveGuards();
+            restoreFeatGuards();
+            unmountBar();
 
             return Object.freeze({
                 ok: true,
@@ -680,6 +1121,8 @@
 
             active = false;
             snapshot = null;
+            restoreSaveGuards();
+            restoreFeatGuards();
             unmountBar();
 
             return Object.freeze({ ok: true, status: "committed", eventId: entry.eventId });

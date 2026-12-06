@@ -114,7 +114,12 @@
             ["recipeSchema", "setup.CEStoryRecipeSchema", Boolean(setup?.CEStoryRecipeSchema || deps?.recipeSchema)],
             ["catalog", "setup.CEStoryCatalog", Boolean(setup?.CEStoryCatalog || deps?.catalog)],
             ["runtime", "setup.CEStoryRuntime", Boolean(setup?.CEStoryRuntime || deps?.runtime)],
-            ["directEntry", "setup.CEStoryDirectEntry", Boolean(setup?.CEStoryDirectEntry || deps?.directEntry)],
+            ["sandbox", "setup.CEStorySandbox", Boolean(setup?.CEStorySandbox || deps?.sandbox)],
+            ["poolPin", "setup.CEStoryPoolPin", Boolean(setup?.CEStoryPoolPin || deps?.poolPin)],
+            ["widgetTrigger", "setup.CEStoryWidgetTrigger", Boolean(setup?.CEStoryWidgetTrigger || deps?.widgetTrigger)],
+            ["chastityOverride", "setup.CEStoryChastityOverride", Boolean(setup?.CEStoryChastityOverride || deps?.chastityOverride)],
+            ["recipeRunner", "setup.CEStoryRecipeRunner", Boolean(setup?.CEStoryRecipeRunner || deps?.recipeRunner)],
+            ["storyEvents", "setup.CEStoryEvents", Boolean(setup?.CEStoryEvents || deps?.storyEvents)],
             ["tabManager", "CE_TabManager.register", typeof host?.CE_TabManager?.register === "function"],
             ["document", "document", Boolean(host?.document)],
         ];

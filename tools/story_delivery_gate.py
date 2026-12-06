@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Machine-verifiable G0-G6 completion gate for the Story Launcher.
+"""Machine-verifiable G0-G6 completion gate for the retired 0.5.10.12 Story Launcher ledger.
 
-The project no longer runs browser/host E2E.  Source adaptation is proven by
+For the retired 0.5.10.12 historical ledger, source adaptation is proven by
 reproducible unit/contract evidence; ``nodeE2E`` is retained only as a legacy
-audit field and never gates promotion.
+0.5.10.12 audit field and never gates promotion.  Active 0.5.13.8 Cloud Browser
+E2E is governed separately by ``data/story/0.5.13.8/release-profile.json`` and
+``.github/workflows/e2e-browser.yml``.
 """
 
 import argparse
@@ -13,6 +15,8 @@ import sys
 import zipfile
 from pathlib import Path
 
+from build_release import FORBIDDEN_RELEASE_FILES
+from build_story_catalog import extract_runtime_catalog_metadata, render as render_story_catalog
 from build_story_series_batches import validate_batches
 
 
@@ -293,8 +297,8 @@ def evaluate(series_catalog, worklist, registry, evidence, *, root=ROOT, queue_s
         item = node_contracts.get(event_id, {})
         missing_checks = NODE_CONTRACT_CHECKS - _passed_names(item.get("checks"))
         # Contract evidence must cover the lifecycle states that can expose
-        # stale writes or failed compensation.  Browser E2E is retired, so
-        # these fixture declarations are the portable regression evidence.
+        # stale writes or failed compensation.  For the retired 0.5.10.12
+        # baseline, fixture declarations serve as portable regression evidence.
         missing_fixtures = FIXTURE_CLASSES - set(item.get("fixtures", []))
         if missing_checks or missing_fixtures:
             g5.append(
@@ -313,28 +317,40 @@ def evaluate(series_catalog, worklist, registry, evidence, *, root=ROOT, queue_s
     artifact_path = Path(artifact.get("path", "")) if _nonempty(artifact.get("path")) else None
     if artifact_path is not None and not artifact_path.is_absolute():
         artifact_path = Path(root) / artifact_path
-    packaged = None
     if artifact_path is None or not artifact_path.is_file():
         g6.append("release ZIP artifact is missing")
     elif not _nonempty(artifact.get("sha256")) or _sha256(artifact_path) != artifact.get("sha256"):
         g6.append("release ZIP SHA-256 does not match the artifact")
     else:
         try:
-            packaged = zipfile.ZipFile(artifact_path)
-            names = set(packaged.namelist())
-            required_files = {"boot.json", "story-events.json", "CHANGELOG.md"}
-            missing_files = required_files - names
-            if missing_files:
-                g6.append("release ZIP missing required files: " + ", ".join(sorted(missing_files)))
-            if "boot.json" in names:
-                boot = json.loads(packaged.read("boot.json"))
-                if not _nonempty(release.get("version")) or boot.get("version") != release.get("version"):
-                    g6.append("packaged boot.json version does not match release.version")
-            if "story-events.json" in names:
-                packaged_catalog_sha = hashlib.sha256(packaged.read("story-events.json")).hexdigest()
-                if not _nonempty(release.get("catalogSha256")) or packaged_catalog_sha != release.get("catalogSha256"):
-                    g6.append("packaged catalog SHA-256 is absent or does not match story-events.json")
-        except (OSError, ValueError, zipfile.BadZipFile, KeyError) as error:
+            with zipfile.ZipFile(artifact_path) as packaged:
+                names = set(packaged.namelist())
+                required_files = {"boot.json", "scripts/CE_StoryCatalog.js", "CHANGELOG.md"}
+                missing_files = required_files - names
+                if missing_files:
+                    g6.append("release ZIP missing required files: " + ", ".join(sorted(missing_files)))
+                forbidden_files = sorted(FORBIDDEN_RELEASE_FILES & names)
+                if forbidden_files:
+                    g6.append("release ZIP contains forbidden redundant or legacy files: " + ", ".join(forbidden_files))
+                if "boot.json" in names:
+                    boot = json.loads(packaged.read("boot.json"))
+                    if not _nonempty(release.get("version")) or boot.get("version") != release.get("version"):
+                        g6.append("packaged boot.json version does not match release.version")
+                if "scripts/CE_StoryCatalog.js" in names:
+                    runtime_js = packaged.read("scripts/CE_StoryCatalog.js").decode("utf-8")
+                    meta = extract_runtime_catalog_metadata(runtime_js)
+                    expected_digest = release.get("catalogSha256")
+                    expected_rendered = render_story_catalog(
+                        {"schemaVersion": meta["schemaVersion"], "events": meta["events"]},
+                        source_digest=expected_digest if _nonempty(expected_digest) else meta["sourceSha256"],
+                    )
+                    if meta["hasDeepFreeze"] or "Object.freeze(JSON.parse(" not in runtime_js:
+                        g6.append("packaged scripts/CE_StoryCatalog.js must use compact JSON.parse format without deepFreeze")
+                    if not _nonempty(expected_digest) or meta["sourceSha256"] != expected_digest:
+                        g6.append("packaged scripts/CE_StoryCatalog.js Source SHA-256 does not match catalogSha256")
+                    if runtime_js != expected_rendered or meta["events"] != events:
+                        g6.append("packaged scripts/CE_StoryCatalog.js does not match expected catalog events")
+        except (OSError, UnicodeDecodeError, ValueError, zipfile.BadZipFile, KeyError) as error:
             g6.append(f"release ZIP cannot be inspected: {error}")
     if not all(_nonempty(release.get(field)) for field in ("version", "tag", "supportKeySha256")):
         g6.append("release version, tag, or support-key SHA-256 is missing")

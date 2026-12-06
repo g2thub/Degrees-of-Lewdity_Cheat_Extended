@@ -41,8 +41,8 @@
     "minCuratedEvents": 1000,
     "maxCuratedEvents": 2000,
     "legacyL2Count": 9,
-    "expectedCatalogEvents": 1946
+    "expectedCatalogEvents": 1979
   },
   "recoveryPolicy": "sandbox-default-for-high-risk",
-  "e2ePolicy": "cancelled-by-product-decision"
+  "e2ePolicy": "enabled"
 }

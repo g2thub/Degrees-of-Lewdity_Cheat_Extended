@@ -100,6 +100,7 @@ process.stdout.write(JSON.stringify({{
   schemaVersion: cat.SCHEMA_VERSION,
   events: cat.EVENTS,
   counts: cat.counts(),
+  hasSeriesProgress: typeof cat.seriesProgress !== 'undefined',
   enabledIds: cat.enabledEvents().map(e => e.eventId),
   formProgress: cat.interactionFormProgress(),
   groupProgress: cat.groupProgress(),
@@ -112,6 +113,11 @@ process.stdout.write(JSON.stringify({{
             result = json.loads(subprocess.check_output(["node", "-e", probe], text=True))
             self.assertEqual(result["schemaVersion"], 2)
             self.assertEqual(result["events"], v2_registry["events"])
+            self.assertEqual(
+                set(result["counts"].keys()),
+                {"total", "L1", "L2", "sandbox", "live", "chastity"},
+            )
+            self.assertFalse(result["hasSeriesProgress"])
             self.assertEqual(result["counts"]["total"], 2)
             self.assertEqual(result["counts"]["L1"], 1)
             self.assertEqual(result["counts"]["L2"], 1)
@@ -442,6 +448,58 @@ process.stdout.write(JSON.stringify({{
         bad_errors = build_story_catalog.validate_v2_events([{**captivity_forced, "allowCommit": True, "verificationMode": "bad"}])
         self.assertTrue(any("allowCommit" in err for err in bad_errors))
         self.assertTrue(any("verificationMode" in err for err in bad_errors))
+
+    def test_rendered_catalog_uses_compact_json_parse_without_deep_freeze(self):
+        tricky_events = [
+            {
+                "eventId": "dol-0.5.13.8:test:tricky",
+                "title": "O'Reilly \"Quote\" \\ <script> & \u2028\u2029",
+                "titleZhCN": "特殊字符测试 ' \\ </script>",
+                "interactionForm": "storyline",
+                "groupId": "story:test",
+                "tags": ["chastity"],
+                "playabilityTier": "L1",
+                "defaultMode": "live",
+                "riskLevel": "R0",
+                "trigger": {"kind": "passage", "passage": "Robin's Room"},
+                "setup": {"variables": {"note": "line1\nline2\t'ok'"}},
+                "allowCommit": False,
+            }
+        ]
+        registry = {"schemaVersion": 2, "gameVersion": "0.5.13.8", "events": tricky_events}
+        payload = build_story_catalog.serialize_registry(registry)
+        rendered = build_story_catalog.render(registry, payload)
+
+        self.assertNotIn("deepFreeze", rendered)
+        self.assertIn("Object.freeze(JSON.parse(", rendered)
+        meta = build_story_catalog.extract_runtime_catalog_metadata(rendered)
+        self.assertEqual(meta["schemaVersion"], 2)
+        self.assertEqual(meta["events"], tricky_events)
+
+        with tempfile.TemporaryDirectory() as directory:
+            out_path = Path(directory) / "CE_StoryCatalog.js"
+            out_path.write_text(rendered, encoding="utf-8")
+            probe = f"""
+const cat = require({json.dumps(str(out_path))});
+process.stdout.write(JSON.stringify({{
+  events: cat.EVENTS,
+  arrayFrozen: Object.isFrozen(cat.EVENTS),
+  entryFrozen: Object.isFrozen(cat.EVENTS[0]),
+}}));
+"""
+            res = json.loads(subprocess.check_output(["node", "-e", probe], text=True))
+            self.assertEqual(res["events"], tricky_events)
+            self.assertTrue(res["arrayFrozen"])
+            self.assertFalse(res["entryFrozen"])
+
+    def test_checked_in_catalog_is_compact_without_deep_freeze(self):
+        catalog_path = ROOT / "scripts/CE_StoryCatalog.js"
+        text = catalog_path.read_text(encoding="utf-8")
+        self.assertLess(len(text.encode("utf-8")), 2_000_000)
+        self.assertNotIn("deepFreeze", text)
+        self.assertIn("Object.freeze(JSON.parse(", text)
+        meta = build_story_catalog.extract_runtime_catalog_metadata(text)
+        self.assertEqual(len(meta["events"]), 1979)
 
 
 if __name__ == "__main__":

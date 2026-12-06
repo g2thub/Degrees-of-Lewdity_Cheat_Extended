@@ -1,4 +1,4 @@
-:: CE_purityControl[widget]
+:: CE_purityControl [widget]
 
 <<widget "CE_purityControl">>
 
@@ -70,11 +70,11 @@
 
         <!-- 提示文字 -->
         <div class="dol-section-block">
-            <ur>
+            <ul>
                 <li>💡 純潔最大值設定為1000時，就算不再是處女也可能成為天使！</li>
                 <li>💡 增加乘數 > 1時恢復純潔速度更快</li>
                 <li>💡 減少乘數 < 1時降低純潔的速度更慢</li>
-            </ur>
+            </ul>
         </div>
 
     </div> <!-- dol-body end -->

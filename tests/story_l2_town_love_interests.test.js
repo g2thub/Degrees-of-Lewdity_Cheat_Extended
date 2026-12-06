@@ -585,7 +585,6 @@ function mountStoryRuntime(host) {
     const poolPinMod = require('../scripts/CE_StoryPoolPin.js');
     const widgetMod = require('../scripts/CE_StoryWidgetTrigger.js');
     const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
-    const directEntryMod = require('../scripts/CE_StoryDirectEntryAdapter.js');
 
     host.setup.CEStoryRecipeSchema = schema;
     host.setup.CEStoryVersionPolicy = policy;
@@ -594,8 +593,6 @@ function mountStoryRuntime(host) {
     sandboxMod.register(host);
     poolPinMod.register(host);
     widgetMod.register(host);
-    directEntryMod.register?.(host);
-    host.setup.CEStoryDirectEntry = host.setup.CEStoryDirectEntry || directEntryMod;
     runnerMod.register(host);
     host.emit(':storyready');
 

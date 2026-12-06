@@ -137,19 +137,23 @@
     }
 
     function browserHost(root) {
-        const travel = root.maplebirch?.dynamic?.timeTravel || root.maplebirch?.state?.timeTravel;
-        const readTime = () => root.Time && ({
+        const dynamicOwner = root?.maplebirch?.dynamic;
+        const stateOwner = root?.maplebirch?.state;
+        const travelOwner = typeof dynamicOwner?.timeTravel === "function"
+            ? dynamicOwner
+            : (typeof stateOwner?.timeTravel === "function" ? stateOwner : null);
+        const travel = travelOwner ? travelOwner.timeTravel : null;
+        const readTime = () => root?.Time && ({
             year: root.Time.year, month: root.Time.month, day: root.Time.monthDay,
             hour: root.Time.hour, minute: root.Time.minute, second: root.Time.second,
             weekDay: root.Time.weekDay,
         });
-        const callAbsolute = target => {
-            if (typeof travel !== "function") throw new Error("native time travel API is unavailable");
-            return travel.call(root.maplebirch?.dynamic?.timeTravel ? root.maplebirch.dynamic : root.maplebirch.state, {
+        const callAbsolute = typeof travel === "function"
+            ? target => travel.call(travelOwner, {
                 year: target.year, month: target.month, day: target.day,
                 hour: target.hour, minute: target.minute, second: target.second,
-            });
-        };
+            })
+            : null;
         return { readTime, travelAbsolute: callAbsolute, restoreAbsolute: callAbsolute };
     }
 

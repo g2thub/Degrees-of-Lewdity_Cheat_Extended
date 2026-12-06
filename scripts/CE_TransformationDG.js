@@ -17,6 +17,13 @@ const CE_TransformationDailyGain = (() => {
         { key: "fox",         label: "狐狸",   group: "beast",  buildVar: "foxbuild" }
     ];
 
+    function safeSliderVar(name) {
+        if (typeof name !== "string" || !/^[A-Za-z0-9_]+$/.test(name)) {
+            throw new Error(`Invalid slider variable name: ${name}`);
+        }
+        return name;
+    }
+
     // =========================
     // 互斥邏輯
     // =========================
@@ -133,7 +140,7 @@ const CE_TransformationDailyGain = (() => {
                 sliderBlock.appendChild(sliderLabel);
                 sliderBlock.appendChild(document.createElement("br"));
                 const sliderSpan = document.createElement("span");
-                new Wikifier(sliderSpan, `<<numberslider "$${amountVar}" $${amountVar} 1 100 1>>`);
+                new Wikifier(sliderSpan, `<<numberslider "$${safeSliderVar(amountVar)}" $${safeSliderVar(amountVar)} 1 100 1>>`);
                 sliderBlock.appendChild(sliderSpan);
                 body.appendChild(sliderBlock);
 

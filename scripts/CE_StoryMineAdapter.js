@@ -44,20 +44,41 @@
         const npcList = variables(root).NPCList;
         return hasMineRuntimeState(root) && npcList && typeof npcList === "object";
     }
-    function inspect(root, eventId) {
+    function hasSandboxMineSetup(recipe, eventId) {
+        const setup = recipe?.setup;
+        if (!setup || typeof setup !== "object") return false;
+        const flagsMine = setup.flags?.mine ?? setup.stage?.mine;
+        const varsMine = setup.variables?.mine;
+        const hasMine = flagsMine === true
+            || (flagsMine && typeof flagsMine === "object" && flagsMine.setup && flagsMine.tunnel)
+            || (varsMine && typeof varsMine === "object" && varsMine.setup && varsMine.tunnel)
+            || (setup.variables?.["mine.setup"] !== undefined && setup.variables?.["mine.tunnel"] !== undefined);
+        if (!hasMine) return false;
+        if (eventId !== IDS.escape) return true;
+        const npcs = setup.npcs;
+        const hasNpcs = Array.isArray(npcs)
+            ? npcs.length > 0
+            : Boolean(npcs && typeof npcs === "object" && Object.keys(npcs).length > 0);
+        return hasNpcs || Boolean(setup.variables?.NPCList && typeof setup.variables.NPCList === "object");
+    }
+    function inspect(root, eventId, options = {}) {
         const definition = DEFINITIONS[eventId];
         if (!definition) return { ok: false, eventId, diagnostics: [{ code: "event-not-found" }], writes: [] };
         const diagnostics = [];
+        const allowSandboxMineInit = options?.mode === "sandbox" && hasSandboxMineSetup(options?.recipe, eventId);
         if (!passageExists(root, definition.storyStart)) {
             diagnostics.push({ code: "story-start-unavailable", passage: definition.storyStart });
         }
         if (!passageExists(root, definition.entryPassage)) {
             diagnostics.push({ code: "entry-passage-unavailable", passage: definition.entryPassage });
         }
+        if (typeof engineApi(root)?.play !== "function") {
+            diagnostics.push({ code: "native-navigation-unavailable" });
+        }
         if (eventId === IDS.intro && !passageExists(root, "Mine Intro 2")) {
             diagnostics.push({ code: "mine-continuation-unavailable", passage: "Mine Intro 2" });
         }
-        if (eventId === IDS.regular && !hasMineRuntimeState(root)) {
+        if (eventId === IDS.regular && !hasMineRuntimeState(root) && !allowSandboxMineInit) {
             diagnostics.push({ code: "mine-context-unavailable", required: "V.mine.setup", alsoRequired: "V.mine.tunnel" });
         }
         if (eventId === IDS.regular && !passageExists(root, "Mine Explore")) {
@@ -66,7 +87,7 @@
         if (eventId === IDS.regular && !passageExists(root, "Barb Street")) {
             diagnostics.push({ code: "mine-continuation-unavailable", passage: "Barb Street" });
         }
-        if (eventId === IDS.escape && !hasMineEscapeState(root)) {
+        if (eventId === IDS.escape && !hasMineEscapeState(root) && !allowSandboxMineInit) {
             diagnostics.push({ code: "mine-context-unavailable", required: "V.mine.setup, V.mine.tunnel, and V.NPCList" });
         }
         if (eventId === IDS.escape && !passageExists(root, "Mine Escape Maze")) {
@@ -84,7 +105,7 @@
     }
     function createEventAdapter(root, eventId) {
         return Object.freeze({
-            inspect: () => inspect(root, eventId),
+            inspect: options => inspect(root, eventId, options),
             launch: () => {
                 const plan = inspect(root, eventId);
                 if (!plan.ok) return { ok: false, reason: "conditions-unresolved", plan };
@@ -103,7 +124,7 @@
         return Object.freeze({
             eventIds: () => Object.keys(DEFINITIONS),
             adapterFor: eventId => DEFINITIONS[eventId] ? createEventAdapter(root, eventId) : null,
-            inspect: eventId => DEFINITIONS[eventId] ? inspect(root, eventId) : null,
+            inspect: (eventId, options) => DEFINITIONS[eventId] ? inspect(root, eventId, options) : null,
             launch: eventId => DEFINITIONS[eventId]
                 ? createEventAdapter(root, eventId).launch()
                 : { ok: false, reason: "event-not-found" },

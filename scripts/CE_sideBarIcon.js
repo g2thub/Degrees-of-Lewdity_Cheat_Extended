@@ -4,16 +4,62 @@ function CEiconClicked() {
 }
 window.CEiconClicked = CEiconClicked;
 
-function CEiconSFdetect(){    
-    const simpleMod = window.modUtils.getAnyModByNameNoAlias('Simple Frameworks'); // ⚡ Simple Frameworks
-    const logger = window.modUtils.getLogger();
-    //logger.warn(`[cheat Extended][CEiconSFdetect] 🧾 simpleMod = ${simpleMod}`);
-    //console.warn(`[cheat Extended][CEiconSFdetect] 🧾 simpleMod = ${simpleMod}`);
-    if (simpleMod) V.CE_SFflag = true;
-    //logger.warn(`[cheat Extended][CEiconSFdetect] 🧾 V.CE_SFflag = ${V.CE_SFflag}`);
-    //console.warn(`[cheat Extended][CEiconSFdetect] 🧾 V.CE_SFflag = ${V.CE_SFflag}`);
+function getSideBarModExact(modUtils, name) {
+    if (!modUtils) return undefined;
+    if (typeof modUtils.getAnyModByNameNoAlias === 'function') {
+        return modUtils.getAnyModByNameNoAlias(name);
+    }
+    if (typeof modUtils.getMod === 'function') {
+        return modUtils.getMod(name);
+    }
+    return undefined;
 }
+
+function getSideBarStateVars() {
+    if (typeof State !== 'undefined' && State && typeof State.variables === 'object' && State.variables !== null) {
+        return State.variables;
+    }
+    if (typeof V === 'object' && V !== null) {
+        return V;
+    }
+    return null;
+}
+
+function CEiconSFdetect(saveObj) {
+    const modUtils = window.modUtils;
+    const maplebirchMod = getSideBarModExact(modUtils, 'maplebirch');
+    const simpleMod = maplebirchMod ? undefined : getSideBarModExact(modUtils, 'Simple Frameworks'); // ⚡ Simple Frameworks
+    const useSF = Boolean(simpleMod && !maplebirchMod);
+
+    const vars = getSideBarStateVars();
+    if (vars) {
+        vars.CE_SFflag = useSF;
+    }
+
+    const history = saveObj?.state?.history;
+    if (Array.isArray(history)) {
+        for (const frame of history) {
+            if (frame && typeof frame.variables === 'object' && frame.variables !== null) {
+                frame.variables.CE_SFflag = useSF;
+            }
+        }
+    }
+    return useSF;
+}
+window.CEiconSFdetect = CEiconSFdetect;
 CEiconSFdetect();
+
+if (typeof Save !== 'undefined' && Save?.onLoad && typeof Save.onLoad.add === 'function') {
+    Save.onLoad.add(saveObj => {
+        CEiconSFdetect(saveObj);
+    });
+}
+
+if (typeof $ === 'function' && typeof document !== 'undefined') {
+    $(document).off('.CEiconSFdetect').on(':passageinit.CEiconSFdetect', () => {
+        CEiconSFdetect();
+    });
+}
 
 function CE_renderSettings(wikiText) {
     const target = document.getElementById('CE_settingsDiv') || window.CE_activeSettingsDiv;
@@ -36,26 +82,36 @@ window.CE_renderSettings = CE_renderSettings;
  * ========================================= */
 Macro.add('CE_CheatExtendedVersion', {
     handler: function() {
-        var version = window.modUtils.getMod('cheat extended').version;
-        var div = document.createElement('div');
-        div.textContent = 'CE v' + version;
-        div.id = 'CE-cheatExtended-version';
-        
-        /* 位置設定：畫面底部置中 */
-        div.style.position = 'fixed';
-        div.style.left = '50%';
-        div.style.bottom = '5px';
-        div.style.transform = 'translateX(-50%)';
-        div.style.zIndex = '9999';
+        if (typeof document === 'undefined' || !document.body || typeof document.createElement !== 'function') return;
+        const modInfo = window.modUtils?.getMod?.('cheat extended')
+            || window.modUtils?.getAnyModByNameNoAlias?.('cheat extended');
+        const version = modInfo && modInfo.version ? String(modInfo.version) : '';
+        let div = typeof document.getElementById === 'function'
+            ? document.getElementById('CE-cheatExtended-version')
+            : null;
+        if (!div) {
+            div = document.createElement('div');
+            div.id = 'CE-cheatExtended-version';
 
-        /* 外觀設定 */
-        div.style.fontSize = '8.8px';
-        div.style.color = 'rgb(119,119,119)';
-        div.style.opacity = '0.8';
-        div.style.whiteSpace = 'nowrap';
-        div.style.pointerEvents = 'none'; // 不擋點擊
+            /* 位置設定：畫面底部置中 */
+            div.style.position = 'fixed';
+            div.style.left = '50%';
+            div.style.bottom = '5px';
+            div.style.transform = 'translateX(-50%)';
+            div.style.zIndex = '9999';
 
-        document.body.appendChild(div);
+            /* 外觀設定 */
+            div.style.fontSize = '8.8px';
+            div.style.color = 'rgb(119,119,119)';
+            div.style.opacity = '0.8';
+            div.style.whiteSpace = 'nowrap';
+            div.style.pointerEvents = 'none'; // 不擋點擊
+
+            document.body.appendChild(div);
+        } else if (!div.parentNode) {
+            document.body.appendChild(div);
+        }
+        div.textContent = version ? 'CE v' + version : 'CE';
     }
 });
 
@@ -228,20 +284,22 @@ Macro.add('CE_CheatExtendedVersion', {
             Dialog.wiki('');
 
             /* === 修復0.5.7.8消失的 Dialog 關閉按鈕 === */
-            setTimeout(() => {
-                const btn = document.getElementById('ui-dialog-close');
-                if (!btn) return;
+            if (typeof setTimeout === 'function') {
+                setTimeout(() => {
+                    const btn = document.getElementById('ui-dialog-close');
+                    if (!btn) return;
 
-                btn.textContent = '✖';
-                btn.style.display = 'inline-flex'; //block 
-                btn.style.alignItems = 'center';
-                btn.style.justifyContent = 'center';
-                btn.style.visibility = 'visible';
-                btn.style.opacity = '1';
-                btn.style.pointerEvents = 'auto';
-                btn.style.fontSize = '1rem';      // 可選
-                btn.style.lineHeight = '1';       // 可選
-            }, 0);
+                    btn.textContent = '✖';
+                    btn.style.display = 'inline-flex'; //block
+                    btn.style.alignItems = 'center';
+                    btn.style.justifyContent = 'center';
+                    btn.style.visibility = 'visible';
+                    btn.style.opacity = '1';
+                    btn.style.pointerEvents = 'auto';
+                    btn.style.fontSize = '1rem';      // 可選
+                    btn.style.lineHeight = '1';       // 可選
+                }, 0);
+            }
             /* === 修復結束 === */
 
             const body = Dialog.body();
@@ -389,7 +447,7 @@ Macro.add('CE_CheatExtendedVersion', {
         { id: 'blackStore', title: '黑心商店', onClick: () => CE_renderSettings('<<black_stores_setting>>') },
         { id: 'money', title: '收支倍率調整', onClick: () => CE_renderSettings('<<CE_moneyCheat>>') },
         { id: 'danceReward', title: '跳舞報酬加倍', onClick: () => CE_renderSettings('<<dance_reward_setting>>') },
-        { id: 'brothelReward', title: '尋歡洞報酬加倍', onClick: () => CE_renderSettings('<<brothel_basement_setting>>') },
+        { id: 'brothelReward', title: '尋歡洞報酬加倍', onClick: () => CE_renderSettings('<<brothelBasementManager>>') },
         { id: 'timeMultiplier', title: '時間流速控制', onClick: () => CE_renderSettings('<<CE_timeMultiplier>>') },
         { id: 'timeTravel', title: '時空穿越', onClick: () => CE_renderSettings('<<CE_TimeTravelPlus>>') },
         { id: 'debugMode', title: 'DEBUG MODE', onClick: () => CE_renderSettings('<<swich_DEBUG_MODE>>') },
@@ -409,7 +467,7 @@ Macro.add('CE_CheatExtendedVersion', {
         { id: 'featUnlocker', title: '成就解锁器', onClick: () => CE_renderSettings(`<<CE_FeatUnlockerPanel>>`) },
 
         // 排序 UI 按鈕，不參與排序，只用於打開排序對話框
-        { id: 'tabSort', title: '⚙️標籤頁管理', condition: () => V.CE_menuSortEnable || V.debug, onClick: () => CE_TabManager.openSortUI() }
+        { id: 'tabSort', title: '⚙️標籤頁管理', rememberTab: false, condition: () => V.CE_menuSortEnable || V.debug, onClick: () => CE_TabManager.openSortUI() }
     ];
 
     // 將每個 tab 註冊到 CE_TabManager

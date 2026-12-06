@@ -10,11 +10,11 @@
 <</widget>>
 
 <<widget "CE_Toggle">>
-    <<if $CE_Toggle is "undefined">>
+    <<if $CE_Toggle is undefined>>
         <<set $CE_Toggle to 0>>
     <</if>>
         <<button "作弊拓展">>
-            <<set $CE_Toggle = $CE_Toggle == 0 ? 1: 0>>
+            <<set $CE_Toggle = $CE_Toggle ? 0 : 1>>
             <<replace #CEstatebox>>
 			    <<CE_UiLists>>
 		    <</replace>>
@@ -25,7 +25,7 @@
     <<if $CE_Toggle>>        
         <div id="CE_UiLists" class="dol-body dol-border">
             
-            <<if !$swich and !$swich_teleportation and !$swich_yanling>>
+            <<if not $swich and not $swich_teleportation and not $swich_yanling>>
                 <div class="small-description">
                     空空的什麼也沒有？
                     <mouse class="tooltip linkBlue">(?)

@@ -254,6 +254,29 @@ setup.myModCombatSkill.list ??= [];
 setup.myModCombatSkill.messageQueue ??= [];
 setup.myModCombatSkill.effects ??= {};
 
+const safeNum = value => {
+    const num = Number(value);
+    return Number.isFinite(num) ? num : 0;
+};
+
+const safeInt = value => {
+    const num = Number(value);
+    return Number.isInteger(num) ? num : Math.trunc(safeNum(num));
+};
+
+const escapeCombatText = value => String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+const sanitizeCombatMessageHtml = html => String(html ?? '')
+    .replace(/<</g, '&lt;&lt;')
+    .replace(/>>/g, '&gt;&gt;')
+    .replace(/<\s*\/?\s*script\b[^>]*>/gi, '')
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+
 // 判斷戰鬥類型(maplebirch 戰鬥類型註冊似乎有問題)
 setup.myModCombatSkill.isHumanCombat = function () {
     return (
@@ -364,6 +387,7 @@ setup.myModCombatSkill.hasNpcState = function (states) {
 
     return V.NPCList.some(npc =>
         npc &&
+        npc.stance !== 'defeated' &&
         states.includes(npc.penis)
     );
 };
@@ -398,24 +422,34 @@ setup.myModCombatSkill.hasAnusInsertion = function () {
 setup.myModCombatSkill.once ??= {};
 
 setup.myModCombatSkill.once.isUsed = function (key) {
+    if (typeof V === 'undefined' || !V) return false;
     V.myModCombatSkillOnceUsed ??= {};
     return V.myModCombatSkillOnceUsed[key] === true;
 };
 
 setup.myModCombatSkill.once.markUsed = function (key) {
+    if (typeof V === 'undefined' || !V) return;
     V.myModCombatSkillOnceUsed ??= {};
     V.myModCombatSkillOnceUsed[key] = true;
 };
 
 setup.myModCombatSkill.once.reset = function () {
+    if (typeof V === 'undefined' || !V) return;
     V.myModCombatSkillOnceUsed = {};
 };
 
-$(document).on(':passagestart', function () {
-    if (T.combatend) {
-        setup.myModCombatSkill.once.reset();
+(function () {
+    function resetOnceIfCombatEnded() {
+        if (typeof V === 'undefined' || !V) return;
+        const combatEnded = typeof T !== 'undefined' && Boolean(T && T.combatend);
+        if (V.combat != 1 || combatEnded) {
+            setup.myModCombatSkill.once.reset();
+        }
     }
-});
+
+    $(document).on(':passagestart', resetOnceIfCombatEnded);
+    $(document).on(':passagedisplay', resetOnceIfCombatEnded);
+})();
 
 // 擊敗處理鏈
 // 記錄本次技能造成擊敗的 NPC index
@@ -482,7 +516,7 @@ setup.myModCombatSkill.defeatNpc = function (index) {
     // 並注入原版使用的 _thedamage
     new Wikifier(
         output,
-        `<<set _thedamage to ${damage}>><<defeatnpc ${index}>>`
+        `<<set _thedamage to ${safeNum(damage)}>><<defeatnpc ${safeInt(index)}>>`
     );
 
     const html = output.innerHTML.trim();
@@ -507,23 +541,25 @@ setup.myModCombatSkill.flushDefeatedNPCs = function () {
 
     let defeatedAny = false;
 
-    // 依序執行擊敗流程
-    queue.forEach(index => {
+    try {
+        // 依序執行擊敗流程
+        queue.forEach(index => {
 
-        if (setup.myModCombatSkill.defeatNpc(index)) {
-            defeatedAny = true;
+            if (setup.myModCombatSkill.defeatNpc(index)) {
+                defeatedAny = true;
+            }
+
+        });
+
+        // 若原版設定了新目標
+        // 同步更新所有 target 變數
+        if (defeatedAny && V.newtarget !== undefined) {
+            new Wikifier(null, '<<setnewtarget>>');
         }
-
-    });
-
-    // 清空本次結算資料
-    setup.myModCombatSkill.defeatQueue = [];
-    setup.myModCombatSkill.defeatDamageMap = {};
-
-    // 若原版設定了新目標
-    // 同步更新所有 target 變數
-    if (defeatedAny && V.newtarget !== undefined) {
-        new Wikifier(null, '<<setnewtarget>>');
+    } finally {
+        // 清空本次結算資料
+        setup.myModCombatSkill.defeatQueue = [];
+        setup.myModCombatSkill.defeatDamageMap = {};
     }
 
 };
@@ -567,7 +603,7 @@ setup.myModCombatSkill.mulPlayerStat = function (
 
 // 對單一 NPC 造成傷害，並同步扣除 V.enemyhealth
 setup.myModCombatSkill.damageTarget = function (target, damage) {
-    if (!target || target.health == null) return 0;
+    if (!target || target.health == null || target.stance === 'defeated') return 0;
 
     const oldHealth = Math.max(0, Number(target.health));
     const newHealth = Math.max(0, oldHealth - Number(damage || 0));
@@ -664,7 +700,7 @@ setup.myModCombatSkill.modEnemyStat = function (
     setup.myModCombatSkill.messageQueue ??= [];
     setup.myModCombatSkill.effects ??= {};
 
-    const DEBUG = () => V.debug == 1;
+    const DEBUG = () => typeof V !== 'undefined' && V?.debug == 1;
 
     function log(...args) {
         if (DEBUG()) console.log('[myModCombatSkill]', ...args);
@@ -672,6 +708,10 @@ setup.myModCombatSkill.modEnemyStat = function (
 
     function warn(...args) {
         if (DEBUG()) console.warn('[myModCombatSkill]', ...args);
+    }
+
+    function error(...args) {
+        console.error('[myModCombatSkill]', ...args);
     }
 
     /**
@@ -682,13 +722,40 @@ setup.myModCombatSkill.modEnemyStat = function (
      * - undefined
      * - 沒有 health 的 NPC
      */
+    setup.myModCombatSkill.isValidNPC = function (npc) {
+        return Boolean(
+            npc &&
+            npc.health !== undefined &&
+            npc.health !== null &&
+            npc.stance !== 'defeated'
+        );
+    };
+
+    setup.myModCombatSkill.getValidNPCByIndex = function (index) {
+        if (typeof V === 'undefined' || !V || !Array.isArray(V.NPCList)) {
+            return undefined;
+        }
+        if (typeof index !== 'number' && typeof index !== 'string') {
+            return undefined;
+        }
+        if (typeof index === 'string' && index.trim() === '') {
+            return undefined;
+        }
+        const numericIndex = Number(index);
+        if (
+            !Number.isInteger(numericIndex) ||
+            numericIndex < 0 ||
+            numericIndex >= V.NPCList.length
+        ) {
+            return undefined;
+        }
+        const npc = V.NPCList[numericIndex];
+        return setup.myModCombatSkill.isValidNPC(npc) ? npc : undefined;
+    };
+
     function getValidNPCs() {
         return Array.isArray(V.NPCList)
-            ? V.NPCList.filter(npc =>
-                npc &&
-                npc.health !== undefined &&
-                npc.health !== null
-            )
+            ? V.NPCList.filter(setup.myModCombatSkill.isValidNPC)
             : [];
     }
 
@@ -824,6 +891,8 @@ setup.myModCombatSkill.modEnemyStat = function (
      *   :passagestart
      */
     function processSkills() {
+        if (typeof V === 'undefined' || !V || V.combat != 1) return;
+
         setup.myModCombatSkill.list.forEach(skill => {
 
             const actionTypeMap = {
@@ -845,6 +914,7 @@ setup.myModCombatSkill.modEnemyStat = function (
 
             if (!selected) return;
 
+            let ctx = null;
             try {
                 const validNPCs = getValidNPCs();
 
@@ -863,17 +933,17 @@ setup.myModCombatSkill.modEnemyStat = function (
                 };
 
                 const targetMap = {
-                    left: validNPCs[V.lefttarget],
-                    right: validNPCs[V.righttarget],
+                    left: setup.myModCombatSkill.getValidNPCByIndex(V.lefttarget),
+                    right: setup.myModCombatSkill.getValidNPCByIndex(V.righttarget),
 
-                    feet: validNPCs[V.feettarget],
-                    mouth: validNPCs[V.mouthtarget],
+                    feet: setup.myModCombatSkill.getValidNPCByIndex(V.feettarget),
+                    mouth: setup.myModCombatSkill.getValidNPCByIndex(V.mouthtarget),
 
-                    chest: validNPCs[V.chesttarget],
-                    thigh: validNPCs[V.thightarget],
+                    chest: setup.myModCombatSkill.getValidNPCByIndex(V.chesttarget),
+                    thigh: setup.myModCombatSkill.getValidNPCByIndex(V.thightarget),
 
-                    vagina: validNPCs[V.vaginatarget],
-                    anus: validNPCs[V.anustarget]
+                    vagina: setup.myModCombatSkill.getValidNPCByIndex(V.vaginatarget),
+                    anus: setup.myModCombatSkill.getValidNPCByIndex(V.anustarget)
                 };
 
                 const targets = [];
@@ -888,7 +958,7 @@ setup.myModCombatSkill.modEnemyStat = function (
                     }
                 });
 
-                const ctx = {
+                ctx = {
                     skill,
 
                     npc: {
@@ -918,11 +988,12 @@ setup.myModCombatSkill.modEnemyStat = function (
                 }
                                 
                 if (skill.message) {
-                    setup.myModCombatSkill.messageQueue.push(
-                        typeof skill.message === 'function'
-                            ? skill.message(ctx)
-                            : skill.message
-                    );
+                    const message = typeof skill.message === 'function'
+                        ? skill.message(ctx)
+                        : skill.message;
+                    if (typeof message === 'string' && message.trim() !== '') {
+                        setup.myModCombatSkill.messageQueue.push(message);
+                    }
                 }
                 
                 // 處理擊敗事件
@@ -931,7 +1002,11 @@ setup.myModCombatSkill.modEnemyStat = function (
                 log('技能已執行', skill.id);
 
             } catch (e) {
-                warn('技能執行失敗', skill.id, e);
+                error('技能執行失敗', skill.id, e);
+            } finally {
+                setup.myModCombatSkill.defeatQueue = [];
+                setup.myModCombatSkill.defeatDamageMap = {};
+                setup.myModCombatSkill.clearSelectedAction(ctx);
             }
         });
     }
@@ -945,20 +1020,28 @@ setup.myModCombatSkill.modEnemyStat = function (
     function displayMessages() {
         const queue = setup.myModCombatSkill.messageQueue;
 
-        if (!Array.isArray(queue) || queue.length === 0) return;
+        if (!Array.isArray(queue) || queue.length === 0) {
+            setup.myModCombatSkill.messageQueue = [];
+            return;
+        }
 
-        const slot = insertMessageAtFirstDiv('myModCombatSkillMessageSlot');
+        try {
+            const slot = insertMessageAtFirstDiv('myModCombatSkillMessageSlot');
 
-        if (!slot) return;
+            if (!slot) return;
 
-        queue.forEach(message => {
-            new Wikifier(
-                slot,
-                `<div class="my-mod-combat-skill-message">${message}</div>`
-            );
-        });
-
-        setup.myModCombatSkill.messageQueue = [];
+            queue.forEach(message => {
+                if (typeof message !== 'string' || message.trim() === '') return;
+                new Wikifier(
+                    slot,
+                    `<div class="my-mod-combat-skill-message">${sanitizeCombatMessageHtml(message)}</div>`
+                );
+            });
+        } catch (e) {
+            error('技能訊息顯示失敗', e);
+        } finally {
+            setup.myModCombatSkill.messageQueue = [];
+        }
     }
 
     $(document).on(':passagestart', function () {        
@@ -989,26 +1072,17 @@ setup.myModCombatSkill.effects.holyLight = function (ctx) {
         if (oldHealth <= 0) return 0;
 
         const damage = Math.max(1, Math.round(oldHealth / 3));
-        const newHealth = Math.max(0, oldHealth - damage);
-        const actualDamage = oldHealth - newHealth;
-
-        target.health = newHealth;
-
-        return actualDamage;
+        return setup.myModCombatSkill.damageTarget(target, damage);
     }
 
-    // 複數 NPC：逐個扣 NPC health，再同步總血量
+    // 複數 NPC：逐個扣 NPC health，並同步總血量與擊敗佇列
     if (validNPCs.length > 1) {
-        const totalDamage = validNPCs.reduce((sum, npc) => {
-            return sum + damageByCurrentHealth(npc);
-        }, 0);
-
-        if (V.enemyhealth !== undefined && V.enemyhealth !== null) {
-            V.enemyhealth = Math.max(0, Number(V.enemyhealth) - totalDamage);
-        }
+        validNPCs.forEach(npc => {
+            damageByCurrentHealth(npc);
+        });
     }
 
-    // 單一敵人：以 enemyhealth 為主
+    // 單一敵人：以 enemyhealth 為主，存在 NPC 時走 damageTarget 統一同步與擊敗結算
     else if (
         V.enemyhealth !== undefined &&
         V.enemyhealth !== null
@@ -1017,17 +1091,18 @@ setup.myModCombatSkill.effects.holyLight = function (ctx) {
 
         if (oldHealth > 0) {
             const damage = Math.max(1, Math.round(oldHealth / 3));
-            const newHealth = Math.max(0, oldHealth - damage);
-            const actualDamage = oldHealth - newHealth;
-
-            V.enemyhealth = newHealth;
-
-            // 如果有 NPC 物件，也同步它
             const npc = validNPCs[0];
+
             if (npc && npc.health !== undefined && npc.health !== null) {
-                npc.health = Math.max(0, Number(npc.health) - actualDamage);
+                setup.myModCombatSkill.damageTarget(npc, damage);
+            } else {
+                V.enemyhealth = Math.max(0, oldHealth - damage);
             }
         }
+    }
+
+    else if (validNPCs[0]) {
+        damageByCurrentHealth(validNPCs[0]);
     }
     
     setup.myModCombatSkill.modEnemyStat('enemyanger', 40, 0, Number(V.enemyangermax || 100));
@@ -1166,7 +1241,7 @@ setup.myModCombatSkill.effects.angelBarrier = function (ctx) {
         }
 
         ctx.angelBarrierTargets.push(
-            npc.fullDescription ?? '對方'
+            escapeCombatText(npc.fullDescription ?? '對方')
         );
     });
 
@@ -1258,31 +1333,27 @@ setup.myModCombatSkill.hasTentacleEntranceThreat = function () {
     return false;
 };
 
+const ACTION_RESET_SLOTS = [
+    ['left', 'leftaction', 'leftactiondefault'],
+    ['right', 'rightaction', 'rightactiondefault'],
+    ['feet', 'feetaction', 'feetactiondefault'],
+    ['mouth', 'mouthaction', 'mouthactiondefault'],
+    ['chest', 'chestaction', 'chestactiondefault'],
+    ['thigh', 'thighaction', 'thighactiondefault'],
+    ['vagina', 'vaginaaction', 'vaginaactiondefault'],
+    ['anus', 'anusaction', 'anusactiondefault'],
+];
+
 // 清理本次選擇的技能，避免失敗後卡住
 setup.myModCombatSkill.clearSelectedAction = function (ctx) {
+    if (!ctx || !ctx.action || !ctx.skill) return;
 
-    if (ctx.action.left === ctx.skill.value) {
-        V.leftaction = 0;
-        V.leftactiondefault = 'rest';
-    }
-
-    if (ctx.action.right === ctx.skill.value) {
-        V.rightaction = 0;
-        V.rightactiondefault = 'rest';
-    }
-
-    if (ctx.action.mouth === ctx.skill.value) {
-        V.mouthaction = 0;
-        V.mouthactiondefault = 'rest';
-    }
-
-    if (ctx.action.vagina === ctx.skill.value) {
-        V.vaginaaction = 'rest';
-    }
-
-    if (ctx.action.anus === ctx.skill.value) {
-        V.anusaction = 'rest';
-    }
+    ACTION_RESET_SLOTS.forEach(([part, actionKey, defaultKey]) => {
+        if (ctx.action[part] === ctx.skill.value) {
+            V[actionKey] = 0;
+            V[defaultKey] = 'rest';
+        }
+    });
 };
 
 // 清理本次被推開部位的殘留 action
@@ -1290,9 +1361,12 @@ setup.myModCombatSkill.clearReleasedTentacleActions = function (releasedParts) {
 
     if (!(releasedParts instanceof Set)) return;
 
-    if (releasedParts.has('vagina')) V.vaginaaction = 'rest';
-    if (releasedParts.has('anus')) V.anusaction = 'rest';
-    if (releasedParts.has('mouth')) V.mouthaction = 'rest';
+    ['vagina', 'anus', 'mouth'].forEach(part => {
+        if (releasedParts.has(part)) {
+            V[`${part}action`] = 0;
+            V[`${part}actiondefault`] = 'rest';
+        }
+    });
 };
 
 // 取得目前使用此技能的手，所指定的觸手與索引
@@ -1308,11 +1382,13 @@ setup.myModCombatSkill.getSelectedTentacleInfoByAction = function (ctx) {
         targetId = V.rightactionTarget;
     }
 
-    if (!targetId || !V.tentacles) return null;
+    if (targetId === null || targetId === undefined || targetId === '' || !V.tentacles) return null;
 
-    for (let i = 0; i < V.tentacles.max; i++) {
+    const max = Number(V.tentacles.max || 0);
+    for (let i = 0; i < max; i++) {
         const tentacle = V.tentacles[i];
         if (!tentacle) continue;
+        if (tentacle.head === 'finished' || tentacle.shaft === 'finished') continue;
 
         if (tentacle.id === targetId) {
             return {
@@ -1373,7 +1449,7 @@ setup.myModCombatSkill.effects.pushAwayTentacle = function (ctx) {
     function pushReleased(tentacle, partName, partKey) {
         released.push({
             part: partName,
-            name: tentacle.fullDesc ?? '觸手',
+            name: escapeCombatText(tentacle.fullDesc ?? '觸手'),
             id: tentacle.id
         });
 
@@ -1440,6 +1516,7 @@ setup.myModCombatSkill.effects.pushAwayTentacle = function (ctx) {
     );
 
     setup.myModCombatSkill.clearReleasedTentacleActions(releasedParts);
+    setup.myModCombatSkill.clearSelectedAction(ctx);
 
     ctx.releasedTentacles = released;
 };
@@ -1461,8 +1538,9 @@ setup.myModCombatSkill.effects.banishTentacle = function (ctx) {
     }
 
     const { index, tentacle } = info;
+    const wasFinished = tentacle.shaft === 'finished' || tentacle.head === 'finished';
 
-    ctx.banishedTentacle = tentacle.fullDesc ?? '觸手';
+    ctx.banishedTentacle = escapeCombatText(tentacle.fullDesc ?? '觸手');
 
     V.angelbuild = Math.max(
         0,
@@ -1471,11 +1549,19 @@ setup.myModCombatSkill.effects.banishTentacle = function (ctx) {
 
     new Wikifier(
         null,
-        `<<tentacleadvdisable $tentacles[${index}]>>`
+        `<<tentacleadvdisable $tentacles[${safeInt(index)}]>>`
     );
 
+    tentacle.tentaclehealth = 0;
     tentacle.shaft = 'finished';
     tentacle.head = 'finished';
+
+    if (!wasFinished && V.tentacles) {
+        V.tentacles.active = Math.max(
+            0,
+            Number(V.tentacles.active || 0) - 1
+        );
+    }
 
     setup.myModCombatSkill.clearSelectedAction(ctx);
 };
@@ -1520,13 +1606,13 @@ setup.myModCombatSkill.effects.holyMarkTentacle = function (ctx) {
 
     new Wikifier(
         null,
-        `<<tentacle_record "banish" ${damage}>>`
+        `<<tentacle_record "banish" ${safeNum(damage)}>>`
     );
 
     const stacks =
         setup.myModCombatSkill.addHolyMarkStacks(tentacle, 1, 3);
 
-    ctx.holyMarkedTentacle = tentacle.fullDesc ?? '觸手';
+    ctx.holyMarkedTentacle = escapeCombatText(tentacle.fullDesc ?? '觸手');
     ctx.holyMarkDamage = damage;
     ctx.holyMarkStacks = stacks;
 
@@ -1551,7 +1637,7 @@ setup.myModCombatSkill.effects.holyJudgementTentacle = function (ctx) {
 
     const { index, tentacle } = info;
 
-    ctx.holyJudgementTentacle = tentacle.fullDesc ?? '觸手';
+    ctx.holyJudgementTentacle = escapeCombatText(tentacle.fullDesc ?? '觸手');
 
     V.angelbuild = Math.max(
         0,
@@ -1589,12 +1675,12 @@ setup.myModCombatSkill.effects.holyJudgementTentacle = function (ctx) {
 
     new Wikifier(
         null,
-        `<<tentacle_record "banish" ${actualDamage}>>`
+        `<<tentacle_record "banish" ${safeNum(actualDamage)}>>`
     );
 
     new Wikifier(
         null,
-        `<<tentacleadvdisable $tentacles[${index}]>>`
+        `<<tentacleadvdisable $tentacles[${safeInt(index)}]>>`
     );
 
     tentacle.head = 0;
@@ -1656,16 +1742,16 @@ setup.myModCombatSkill.effects.holyBurstTentacles = function (ctx) {
             oldHealth - actualDamage
         );
 
-        damaged.push(tentacle.fullDesc ?? '觸手');
+        damaged.push(escapeCombatText(tentacle.fullDesc ?? '觸手'));
 
         new Wikifier(
             null,
-            `<<tentacle_record "banish" ${actualDamage}>>`
+            `<<tentacle_record "banish" ${safeNum(actualDamage)}>>`
         );
 
         new Wikifier(
             null,
-            `<<tentacleadvdisable $tentacles[${i}]>>`
+            `<<tentacleadvdisable $tentacles[${safeInt(i)}]>>`
         );
 
         tentacle.head = 0;
@@ -1674,19 +1760,10 @@ setup.myModCombatSkill.effects.holyBurstTentacles = function (ctx) {
 
     ctx.holyBurstTentacles = damaged;
 
-    V.leftaction = 0;
-    V.rightaction = 0;
-    V.feetaction = 0;
-    V.mouthaction = 0;
-    V.vaginaaction = 0;
-    V.anusaction = 0;
-
-    V.leftactiondefault = 'rest';
-    V.rightactiondefault = 'rest';
-    V.feetactiondefault = 'rest';
-    V.mouthactiondefault = 'rest';
-    V.vaginaactiondefault = 'rest';
-    V.anusactiondefault = 'rest';
+    ACTION_RESET_SLOTS.forEach(([, actionKey, defaultKey]) => {
+        V[actionKey] = 0;
+        V[defaultKey] = 'rest';
+    });
 };
 
 // 祈禱：
@@ -1729,8 +1806,7 @@ setup.myModCombatSkill.effects.angelPrayer = function (ctx) {
         10000
     );
 
-    V.mouthaction = 0;
-    V.mouthactiondefault = 'rest';
+    setup.myModCombatSkill.clearSelectedAction(ctx);
 };
 
 // 惡魔轉化：
@@ -1775,8 +1851,6 @@ setup.myModCombatSkill.effects.demonTouch = function ({ targets }) {
 // 痛苦轉嫁
 setup.myModCombatSkill.effects.demonPainTransfer = function (ctx) {
 
-    setup.myModCombatSkill.once.markUsed('demonPainTransfer');
-
     // 只作用於插入中的有效 NPC
     const insertedTargets = (ctx.npc?.valid ?? []).filter(npc =>
         npc &&
@@ -1797,7 +1871,7 @@ setup.myModCombatSkill.effects.demonPainTransfer = function (ctx) {
     const tirednessRecover = Math.min(Number(V.tiredness || 0), 1800);
 
     // 將恢復量轉換成傷害
-    const totalDamage = Math.max(
+    let totalDamage = Math.max(
         1,
         Math.round(
             painRecover * 1.5 +
@@ -1807,7 +1881,7 @@ setup.myModCombatSkill.effects.demonPainTransfer = function (ctx) {
         )
     );
     // 性奮加乘
-    if (V.arousal >=8000) totalDamage *= 1.25;
+    if (V.arousal >= 8000) totalDamage *= 1.25;
 
     // 多目標時平均分配傷害
     const damagePerTarget = Math.max(
@@ -1834,9 +1908,11 @@ setup.myModCombatSkill.effects.demonPainTransfer = function (ctx) {
     
     setup.myModCombatSkill.modPlayerStat('arousal', 1800, 0, 10000);
 
+    setup.myModCombatSkill.once.markUsed('demonPainTransfer');
+
     // 訊息用
     ctx.demonPainTransferTargets = insertedTargets.map(
-        npc => npc.fullDescription ?? '對方'
+        npc => escapeCombatText(npc.fullDescription ?? '對方')
     );
 };
 
@@ -1999,10 +2075,10 @@ setup.myModCombatSkill.effects.catClawTentacle = function (ctx) {
 
     new Wikifier(
         null,
-        `<<tentacle_record "damage" ${actualDamage}>>`
+        `<<tentacle_record "damage" ${safeNum(actualDamage)}>>`
     );
 
-    ctx.catClawTentacle = tentacle.fullDesc ?? '觸手';
+    ctx.catClawTentacle = escapeCombatText(tentacle.fullDesc ?? '觸手');
     ctx.catClawTentacleDamage = actualDamage;
 
     setup.myModCombatSkill.clearSelectedAction(ctx);
@@ -2012,8 +2088,7 @@ setup.myModCombatSkill.effects.catClawTentacle = function (ctx) {
 setup.myModCombatSkill.effects.catPurrTentacle = function (ctx) {
 
     if (!setup.myModCombatSkill.checkCatTentacleSkill(ctx)) {
-        V.mouthaction = 0;
-        V.mouthactiondefault = 'rest';
+        setup.myModCombatSkill.clearSelectedAction(ctx);
         return;
     }
 
@@ -2062,18 +2137,17 @@ setup.myModCombatSkill.effects.catPurrTentacle = function (ctx) {
 
         new Wikifier(
             null,
-            `<<tentacle_record "soothe" ${actualDamage}>>`
+            `<<tentacle_record "soothe" ${safeNum(actualDamage)}>>`
         );
 
         soothed.push(
-            tentacle.fullDesc ?? '觸手'
+            escapeCombatText(tentacle.fullDesc ?? '觸手')
         );
     }
 
     ctx.catPurrTentacles = soothed;
 
-    V.mouthaction = 0;
-    V.mouthactiondefault = 'rest';
+    setup.myModCombatSkill.clearSelectedAction(ctx);
 };
 
 // 貓之柔韌：扭身閃避，打斷正在接近入口的觸手
@@ -2125,21 +2199,21 @@ setup.myModCombatSkill.effects.catFlexTentacle = function (ctx) {
             case 'vaginaimminent':
                 tentacle.head = 0;
                 resetVagina();
-                avoided.push(tentacle.fullDesc ?? '觸手');
+                avoided.push(escapeCombatText(tentacle.fullDesc ?? '觸手'));
                 break;
 
             case 'anusentrance':
             case 'anusimminent':
                 tentacle.head = 0;
                 resetAnus();
-                avoided.push(tentacle.fullDesc ?? '觸手');
+                avoided.push(escapeCombatText(tentacle.fullDesc ?? '觸手'));
                 break;
 
             case 'mouthentrance':
             case 'mouthimminent':
                 tentacle.head = 0;
                 resetMouth();
-                avoided.push(tentacle.fullDesc ?? '觸手');
+                avoided.push(escapeCombatText(tentacle.fullDesc ?? '觸手'));
                 break;
         }
     }
@@ -2148,9 +2222,7 @@ setup.myModCombatSkill.effects.catFlexTentacle = function (ctx) {
     setup.myModCombatSkill.modPlayerStat('control', 500, 0, 1000);
 
     setup.myModCombatSkill.clearReleasedTentacleActions(releasedParts);
-
-    V.feetaction = 0;
-    V.feetactiondefault = 'rest';
+    setup.myModCombatSkill.clearSelectedAction(ctx);
 
     ctx.catFlexTentacles = avoided;
 };
@@ -2226,14 +2298,12 @@ setup.myModCombatSkill.hasTentacleInsertion = function () {
 
 // 取得觸手最大生命值
 setup.myModCombatSkill.getTentacleMaxHealth = function (tentacle) {
-    return Math.max(
-        1,
-        Number(
-            tentacle?.tentaclehealthstart ??
-            tentacle?.tentaclehealth ??
-            15
-        )
-    );
+    const raw =
+        tentacle?.tentaclehealthstart ??
+        tentacle?.tentaclehealth ??
+        15;
+    const num = Number(raw);
+    return Number.isFinite(num) ? Math.max(1, num) : 15;
 };
 
 // 取得所有可用觸手
@@ -2319,11 +2389,11 @@ setup.myModCombatSkill.effects.demonTentacleDrain = function (ctx) {
         );
 
         totalDrain += actualDamage;
-        names.push(tentacle.fullDesc ?? '觸手');
+        names.push(escapeCombatText(tentacle.fullDesc ?? '觸手'));
 
         new Wikifier(
             null,
-            `<<tentacle_record "damage" ${actualDamage}>>`
+            `<<tentacle_record "damage" ${safeNum(actualDamage)}>>`
         );
     });
 
@@ -2357,19 +2427,21 @@ setup.myModCombatSkill.effects.demonTentacleOffering = function (ctx) {
     inserted.forEach(({ tentacle }) => {
         const max = setup.myModCombatSkill.getTentacleMaxHealth(tentacle);
         const heal = Math.round(max * 1.25);
+        const curHealth = Number(tentacle.tentaclehealth);
+        const baseHealth = Number.isFinite(curHealth) ? Math.max(0, curHealth) : 0;
 
-        tentacle.tentaclehealth += heal;
+        tentacle.tentaclehealth = baseHealth + heal;
 
         // 超過原本上限
         if (tentacle.tentaclehealth > max) {
             tentacle.tentaclehealthstart = tentacle.tentaclehealth;
         }
 
-        names.push(tentacle.fullDesc ?? '觸手');
+        names.push(escapeCombatText(tentacle.fullDesc ?? '觸手'));
 
         new Wikifier(
             null,
-            `<<tentacle_record "soothe" ${heal}>>`
+            `<<tentacle_record "soothe" ${safeNum(heal)}>>`
         );
     });
 
@@ -2402,11 +2474,11 @@ setup.myModCombatSkill.effects.demonTentacleTransfer = function (ctx) {
 
         tentacle.tentaclehealth = 0;
 
-        consumedNames.push(tentacle.fullDesc ?? '觸手');
+        consumedNames.push(escapeCombatText(tentacle.fullDesc ?? '觸手'));
 
         new Wikifier(
             null,
-            `<<tentacle_record "damage" ${max}>>`
+            `<<tentacle_record "damage" ${safeNum(max)}>>`
         );
     });
 
@@ -2417,16 +2489,20 @@ setup.myModCombatSkill.effects.demonTentacleTransfer = function (ctx) {
         );
 
         free.forEach(({ tentacle }) => {
-            tentacle.tentaclehealth += gainPerTentacle;
-            tentacle.tentaclehealthstart += gainPerTentacle;
+            const baseMax = setup.myModCombatSkill.getTentacleMaxHealth(tentacle);
+            const curHealth = Number(tentacle.tentaclehealth);
+            const baseHealth = Number.isFinite(curHealth) ? Math.max(0, curHealth) : 0;
+
+            tentacle.tentaclehealth = baseHealth + gainPerTentacle;
+            tentacle.tentaclehealthstart = baseMax + gainPerTentacle;
 
             tentacle.myModDemonTentacleMarked = true;
             
-            tentacle.myModOriginalFullDesc ??= tentacle.fullDesc;
+            tentacle.myModOriginalFullDesc ??= (tentacle.fullDesc ?? '觸手');
             tentacle.fullDesc =
             `被惡魔標記的${tentacle.myModOriginalFullDesc}`;
 
-            markedNames.push(tentacle.fullDesc ?? '觸手');
+            markedNames.push(escapeCombatText(tentacle.fullDesc ?? '觸手'));
         });
     }
 
@@ -2477,12 +2553,12 @@ setup.myModCombatSkill.effects.demonTentacleHarvest = function (ctx) {
 
         delete tentacle.myModDemonTentacleMarked;
 
-        names.push(tentacle.fullDesc ?? '觸手');
+        names.push(escapeCombatText(tentacle.fullDesc ?? '觸手'));
         totalDamage += actualDamage;
 
         new Wikifier(
             null,
-            `<<tentacle_record "damage" ${actualDamage}>>`
+            `<<tentacle_record "damage" ${safeNum(actualDamage)}>>`
         );
     });
 
@@ -2536,7 +2612,7 @@ setup.myModCombatSkill.effects.tightenCrush = function (ctx) {
     );
 
     ctx.crushedTargets = crushedNPCs.map(
-        npc => npc.fullDescription
+        npc => escapeCombatText(npc.fullDescription ?? '對方')
     );
 
     crushedNPCs.forEach(npc => {
@@ -2579,6 +2655,11 @@ setup.myModCombatSkill.effects.tightenCrush = function (ctx) {
  * ========================================================================== */
 
 // 工具：
+const formatNpcPenisTargets = targets =>
+    (Array.isArray(targets) ? targets : [])
+        .filter(Boolean)
+        .map(target => `${escapeCombatText(target.fullDescription ?? '敵人')}的${escapeCombatText(target.penisdesc ?? '性器')}`);
+
 const handFreeCond = {
     leftaction: () => V.leftarm == 0,
     rightaction: () => V.rightarm == 0,
@@ -3004,8 +3085,9 @@ setup.myModCombatSkill.reg({
         const names = targets
             .filter(Boolean)
             .map(t => t.fullDescription ?? '敵人');
+        const targetText = names.length > 0 ? names.join('與') : '敵人';
 
-        return `你以惡魔的力量侵蝕${names.join('與')}的意志，使其逐漸沉溺於慾望之中。`;
+        return `你以惡魔的力量侵蝕${targetText}的意志，使其逐漸沉溺於慾望之中。`;
     }
 });
 
@@ -3031,8 +3113,9 @@ setup.myModCombatSkill.reg({
         const names = targets
             .filter(Boolean)
             .map(t => t.fullDescription ?? '敵人');
+        const targetText = names.length > 0 ? names.join('與') : '敵人';
 
-        return `你將惡魔的力量注入${names.join('與')}體內，將其慾望轉化為痛苦。`;
+        return `你將惡魔的力量注入${targetText}體內，將其慾望轉化為痛苦。`;
     }
 });
 
@@ -3085,13 +3168,11 @@ setup.myModCombatSkill.reg({
     effect: setup.myModCombatSkill.effects.demonCorrupt,
 
     message: ({ targets }) => {
-        const targetText = targets
-            .filter(Boolean)
-            .map(target =>
-                `${target.fullDescription}的${target.penisdesc}`
-            );
+        const targetText = formatNpcPenisTargets(targets);
 
-        if (targetText.length === 0) return;
+        if (targetText.length === 0) {
+            return '你主動迎合對方帶來的刺激，將自身的純潔逐漸轉化為魅魔的力量。';
+        }
 
         return `你主動迎合${targetText.join('與')}帶來的刺激，將自身的純潔逐漸轉化為魅魔的力量。`;
     }
@@ -3102,7 +3183,7 @@ setup.myModCombatSkill.reg({
     id: 'demonTransform.corruptMouth',
     actionType: ['mouthaction'],
 
-    value: 'demonCorrupt',
+    value: 'demonCorruptMouth',
 
     cond: () =>
         V.demonbuild >= 30 &&
@@ -3116,13 +3197,11 @@ setup.myModCombatSkill.reg({
     effect: setup.myModCombatSkill.effects.demonCorrupt,
 
     message: ({ targets }) => {
-        const targetText = targets
-            .filter(Boolean)
-            .map(target =>
-                `${target.fullDescription}的${target.penisdesc}`
-            );
+        const targetText = formatNpcPenisTargets(targets);
 
-        if (targetText.length === 0) return;
+        if (targetText.length === 0) {
+            return '你放棄了最後的矜持，主動迎合對方帶來的刺激，讓魅魔的力量在體內愈發強盛。';
+        }
 
         return `你放棄了最後的矜持，主動迎合${targetText.join('與')}帶來的刺激，讓魅魔的力量在體內愈發強盛。`;
     }
@@ -3350,7 +3429,7 @@ setup.myModCombatSkill.reg({
     message: ({ targets }) => {
         const names = targets
             .filter(Boolean)
-            .map(target => target.fullDescription ?? '敵人');
+            .map(target => escapeCombatText(target.fullDescription ?? '敵人'));
 
         const targetText = names.length > 0
             ? names.join('與')
@@ -3393,8 +3472,7 @@ setup.myModCombatSkill.reg({
     cond: () =>
         V.catbuild >= 50 &&
         setup.myModCombatSkill.hasMouthInsertion() &&
-        !setup.myModCombatSkill.isActionBlocked() &&
-        V.mouthuse == 0,
+        !setup.myModCombatSkill.isActionBlocked(),
 
     display: () => '舔舐',
     color: () => 'pink',
@@ -3403,13 +3481,11 @@ setup.myModCombatSkill.reg({
     effect: setup.myModCombatSkill.effects.catLick,
 
     message: ({ targets }) => {
-        const targetText = targets
-            .filter(Boolean)
-            .map(target =>
-                `${target.fullDescription}的${target.penisdesc}`
-            );
+        const targetText = formatNpcPenisTargets(targets);
 
-        if (targetText.length === 0) return;
+        if (targetText.length === 0) {
+            return '你像貓一樣用帶著倒刺的舌頭舔舐對方，讓對方變得更加性奮。';
+        }
 
         return `你像貓一樣用帶著倒刺的舌頭舔舐${targetText.join('與')}，讓對方變得更加性奮。`;
     }
@@ -3457,13 +3533,11 @@ setup.myModCombatSkill.reg({
     effect: setup.myModCombatSkill.effects.catHeat,
 
     message: ({ targets }) => {
-        const targetText = targets
-            .filter(Boolean)
-            .map(target =>
-                `${target.fullDescription}的${target.penisdesc}`
-            );
+        const targetText = formatNpcPenisTargets(targets);
 
-        if (targetText.length === 0) return;
+        if (targetText.length === 0) {
+            return '貓科的本能在你體內甦醒，你正忘我的壓榨對方以滿足本能。';
+        }
 
         return `貓科的本能在你體內甦醒，你正忘我的壓榨${targetText.join('與')}以滿足本能。`;
     }
@@ -3552,7 +3626,7 @@ setup.myModCombatSkill.reg({
     color: () => 'pink',
 
     difficulty: () =>
-        '發出安撫性的呼嚕聲，降低自身壓力、疼痛與性奮，並對所有觸手造成微量干擾。',
+        '發出安撫性的呼嚕聲，降低自身壓力與疼痛、略微提升性奮，並對所有觸手造成微量干擾。',
 
     order: -32,
 
@@ -3567,10 +3641,10 @@ setup.myModCombatSkill.reg({
         }
         
         if (list.length === 0) {
-            return `你發出低沉的<span class="pink">呼嚕聲</span>，讓自己稍微冷靜下來。`;
+            return `你發出低沉的<span class="pink">呼嚕聲</span>，壓力與疼痛稍稍緩解，身體卻也悄然泛起一陣燥熱。`;
         }
         
-        return `你發出低沉而規律的<span class="pink">呼嚕聲</span>。震動讓你稍微冷靜下來，也使${list.join('、')}的動作變得遲緩。`;
+        return `你發出低沉而規律的<span class="pink">呼嚕聲</span>，在舒緩壓力與疼痛的同時喚起些許燥熱，也讓${list.join('、')}的動作變得遲緩。`;
     }
 });
 
@@ -3670,8 +3744,9 @@ setup.myModCombatSkill.reg({
     effect: setup.myModCombatSkill.effects.tightenCrush,
 
     message: (ctx) => {
-        const names = ctx.crushedTargets ?? [];
-        return `你猛然收緊肌肉，劇烈的反抗讓${names.join('、')}發出痛苦的哀嚎，被迫退出了你的身體。`;
+        const names = (ctx.crushedTargets ?? []).filter(Boolean);
+        const targetText = names.length > 0 ? names.join('、') : '對方';
+        return `你猛然收緊肌肉，劇烈的反抗讓${targetText}發出痛苦的哀嚎，被迫退出了你的身體。`;
     }
 });
 
@@ -3680,12 +3755,7 @@ setup.myModCombatSkill.reg({
 setup.debugCombatTargets = function () {
 
     const validNPCs = Array.isArray(V.NPCList)
-        ? V.NPCList.filter(
-            npc =>
-                npc &&
-                npc.health !== undefined &&
-                npc.health !== null
-        )
+        ? V.NPCList.filter(setup.myModCombatSkill.isValidNPC)
         : [];
 
     const parts = [
@@ -3731,7 +3801,7 @@ setup.debugCombatTargets = function () {
         parts.map(([part, actionKey, targetKey]) => {
 
             const targetIndex = V[targetKey];
-            const npc = validNPCs[targetIndex];
+            const npc = setup.myModCombatSkill.getValidNPCByIndex(targetIndex);
 
             return {
                 part,

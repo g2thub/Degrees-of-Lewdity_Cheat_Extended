@@ -170,6 +170,41 @@ test('validateRecipe and validateCatalog enforce Schema v2 fields, all 4 trigger
   assert.ok(dupResult.errors.some(err => err.includes(passageRecipe.eventId)));
 });
 
+test('Slice 1 (#52): validateSetup accepts top-level outside/inwater and rejects unknown top-level setup keys unless allowed', () => {
+  const schema = require('../scripts/CE_StoryRecipeSchema.js');
+
+  const base = {
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:setup-keys',
+    title: 'Setup Keys Test',
+    interactionForm: 'storyline',
+    groupId: 'story:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    trigger: { kind: 'passage', passage: 'Town' },
+    setup: { location: 'town', outside: 1, inwater: 0 },
+    allowCommit: false,
+  };
+
+  assert.equal(schema.validateRecipe(base).valid, true);
+  assert.equal(schema.validateRecipe({ ...base, setup: { outside: true, inwater: false } }).valid, true);
+
+  const badUnknown = schema.validateRecipe({ ...base, setup: { location: 'town', unknownTypoKey: 1 } });
+  assert.equal(badUnknown.valid, false);
+  assert.ok(badUnknown.errors.some(err => err.includes('unknownTypoKey')));
+
+  const badCustomWithoutAllow = schema.validateRecipe({ ...base, setup: { customPreset: 'x' } });
+  assert.equal(badCustomWithoutAllow.valid, false);
+
+  const okWithAllowed = schema.validateRecipe(
+    { ...base, setup: { customPreset: 'x' } },
+    { allowedSetupKeys: ['customPreset'] },
+  );
+  assert.equal(okWithAllowed.valid, true);
+});
+
 test('normalizeRecipe lifts v1 fixtures into Schema v2 and shipped story-events.json preserves valid Schema v2 + 9 legacy L2 adapters', () => {
   const schema = require('../scripts/CE_StoryRecipeSchema.js');
   const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'story-events.json'), 'utf8'));
@@ -285,7 +320,6 @@ test('normalizeRecipe lifts v1 fixtures into Schema v2 and shipped story-events.
 
 test('CEStoryVersionPolicy supports both 0.5.10.12 and 0.5.13.8 catalog versions with host-version-ignored capability-first policy', () => {
   const policy = require('../scripts/CE_StoryVersionPolicy.js');
-  const directEntry = require('../scripts/CE_StoryDirectEntryAdapter.js');
 
   assert.equal(policy.BASELINE_VERSION, '0.5.10.12');
   assert.equal(policy.PHASE1_BASELINE_VERSION, '0.5.13.8');
@@ -308,23 +342,6 @@ test('CEStoryVersionPolicy supports both 0.5.10.12 and 0.5.13.8 catalog versions
   assert.equal(patch05139.status, 'ignored');
   assert.equal(patch05139.expected, '0.5.13.8');
   assert.equal(policy.isHostVersionSupported('0.5.14.0', '0.5.13.8'), true);
-
-  // Direct-entry inspect and runtime begin must accept 0.5.13.8 catalog entries.
-  const mockRoot = {
-    StartConfig: { version: '0.5.13.8' },
-    setup: { CEStoryVersionPolicy: policy },
-    SugarCube: {
-      Story: { has: name => name === 'Park Pumpkin Practice' },
-      Engine: { play() {} },
-    },
-  };
-  const inspected = directEntry.inspect(mockRoot, {
-    eventId: 'dol-0.5.13.8:halloween:park-pumpkin',
-    gameVersion: '0.5.13.8',
-    storyStart: 'Park Pumpkin Practice',
-  });
-  assert.equal(inspected.ok, true);
-  assert.deepEqual(inspected.diagnostics, []);
 
   const runtimeMod = require('../scripts/CE_StoryRuntime.js');
   const runtime = runtimeMod.createRuntime({
@@ -405,7 +422,12 @@ test('assessHostCapabilities inspects SugarCube/DoL runtime APIs, optional event
       CEStoryRecipeSchema: schema,
       CEStoryCatalog: { EVENTS: [] },
       CEStoryRuntime: { begin() {} },
-      CEStoryDirectEntry: { createEventAdapter() {} },
+      CEStorySandbox: { begin() {} },
+      CEStoryPoolPin: { createHandler() {} },
+      CEStoryWidgetTrigger: { createHandler() {} },
+      CEStoryChastityOverride: { installOnRunner() {} },
+      CEStoryRecipeRunner: { inspect() {}, launch() {} },
+      CEStoryEvents: { list() {}, launch() {} },
     },
   };
   const fullResult = policy.assessHostCapabilities(fullHost);
@@ -415,4 +437,5 @@ test('assessHostCapabilities inspects SugarCube/DoL runtime APIs, optional event
   assert.equal(fullResult.facadeReady, true);
   assert.equal(fullResult.ready, true);
   assert.deepEqual(fullResult.facadeMissing, []);
+  assert.equal(Object.hasOwn(fullResult.capabilities.facade, 'directEntry'), false);
 });

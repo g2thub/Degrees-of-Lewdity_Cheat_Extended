@@ -1,13 +1,18 @@
 name: Cloud Browser E2E
 
 on:
+  push:
+    branches:
+      - main
   pull_request:
     branches:
       - main
     paths:
       - 'scripts/**'
+      - 'scriptEarly/**'
       - 'game/**'
       - 'css/**'
+      - 'addon-replace/**'
       - 'boot.json'
       - 'story-events.json'
       - 'data/story/0.5.13.8/**'
@@ -47,9 +52,13 @@ env:
   PW_DIR: /tmp/ce-e2e-pw
   ARTIFACT_DIR: /tmp/ce-e2e-artifacts
   DOL_SOURCE_REPO: https://gitgud.io/Vrelnir/degrees-of-lewdity.git
-  DOL_TAG: 0.5.13.8
+  DOL_VERSION: 0.5.13.8
+  DOL_COMMIT: fa81d94d1d2cdb582e957c9ff40ec7c1a5c343ad
   DONOR_MODLOADER_ZIP_URL: https://github.com/Lyoko-Jeremie/DoLModLoaderBuild/releases/download/v2.101.1-dol-0.5.12.13-update-submodule-210d837b351ae70dc58ff2b5393aa5fd0c1a2cf3/DoL-ModLoader-2.101.1-dol-0.5.12.13-update-submodule-210d837b351ae70dc58ff2b5393aa5fd0c1a2cf3.zip
+  DONOR_MODLOADER_ZIP_SHA256: c7c1039c3a380e2608fa3366e431791174e45f064004b9dcb6ec0fdcc6091f72
   DEFAULT_MAPLEBIRCH_ZIP_URL: https://github.com/MaplebirchLeaf/SCML-DOL-maplebirchFramework/releases/download/maplebirch-release-v5.6.3/maplebirch-0.5.13.8-v5.6.3.mod.zip
+  DEFAULT_MAPLEBIRCH_ZIP_SHA256: ee81ca924611598e2288509b514a2a837166d5b01983f1585423385f3be3d9df
+  PLAYWRIGHT_VERSION: 1.65.2
 
 jobs:
   cloud-e2e:
@@ -59,15 +68,15 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
 
@@ -89,10 +98,10 @@ jobs:
       - name: Cache built DoL 0.5.13.8 + ModLoader + MapleBirch host bundle
         if: steps.cache_cfg.outputs.use_cache == 'true'
         id: host_cache
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: /tmp/ce-e2e-host-cache
-          key: dol-0.5.13.8-modloader-2.101.1-mb-5.6.3-${{ hashFiles('tools/prepare_dol_0_5_13_8_host.py') }}-v1
+          key: dol-0.5.13.8-modloader-2.101.1-mb-5.6.3-${{ hashFiles('tools/prepare_dol_0_5_13_8_host.py', 'tools/extract_host_mod_inventory.py', '.github/workflows/e2e-browser.yml') }}-v3
 
       - name: Prepare DoL 0.5.13.8 ModLoader host & MapleBirch ZIP
         if: steps.host_cache.outputs.cache-hit != 'true'
@@ -105,34 +114,46 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$HOST_CACHE_DIR"
+          WORK_TMP="$(mktemp -d /tmp/dol-host-build-XXXXXX)"
+          trap 'rm -rf "$WORK_TMP"' EXIT
+
           MB_URL="${INPUT_MB_URL:-${SECRET_MB_URL:-$DEFAULT_MAPLEBIRCH_ZIP_URL}}"
-          curl -fsSL --retry 3 -o "$HOST_CACHE_DIR/maplebirch-0.5.13.8-v5.6.3.mod.zip" "$MB_URL"
+          curl -fsSL --proto '=https' --proto-redir '=https' --tlsv1.2 --retry 3 -o "$WORK_TMP/maplebirch-0.5.13.8-v5.6.3.mod.zip" "$MB_URL"
+          if [ "$MB_URL" = "$DEFAULT_MAPLEBIRCH_ZIP_URL" ]; then
+            printf '%s  %s\n' "$DEFAULT_MAPLEBIRCH_ZIP_SHA256" "$WORK_TMP/maplebirch-0.5.13.8-v5.6.3.mod.zip" | sha256sum -c -
+          fi
+          mv "$WORK_TMP/maplebirch-0.5.13.8-v5.6.3.mod.zip" "$HOST_CACHE_DIR/maplebirch-0.5.13.8-v5.6.3.mod.zip"
 
           CUSTOM_HOST_URL="${INPUT_HOST_URL:-${SECRET_HOST_URL:-}}"
           if [ -n "$CUSTOM_HOST_URL" ]; then
-            curl -fsSL --retry 3 -o "$HOST_CACHE_DIR/DoL-0.5.13.8-ModLoader.html" "$CUSTOM_HOST_URL"
+            curl -fsSL --proto '=https' --proto-redir '=https' --tlsv1.2 --retry 3 -o "$WORK_TMP/DoL-0.5.13.8-ModLoader.html" "$CUSTOM_HOST_URL"
+            mv "$WORK_TMP/DoL-0.5.13.8-ModLoader.html" "$HOST_CACHE_DIR/DoL-0.5.13.8-ModLoader.html"
           else
-            WORK_TMP="$(mktemp -d /tmp/dol-host-build-XXXXXX)"
-            trap 'rm -rf "$WORK_TMP"' EXIT
-            git clone --depth 1 --branch "$DOL_TAG" "$DOL_SOURCE_REPO" "$WORK_TMP/dol"
+            git init "$WORK_TMP/dol"
+            git -C "$WORK_TMP/dol" remote add origin "$DOL_SOURCE_REPO"
+            git -C "$WORK_TMP/dol" fetch --depth 1 origin "$DOL_COMMIT"
+            git -C "$WORK_TMP/dol" checkout --detach "$DOL_COMMIT"
+            test "$(git -C "$WORK_TMP/dol" rev-parse HEAD)" = "$DOL_COMMIT"
             chmod +x "$WORK_TMP/dol/compile.sh" "$WORK_TMP/dol/devTools/tweego/tweego_linux64"
             (
               cd "$WORK_TMP/dol"
-              FORCE_VERSION="$DOL_TAG" ./compile.sh
+              FORCE_VERSION="$DOL_VERSION" ./compile.sh
             )
-            curl -fsSL --retry 3 -o "$WORK_TMP/donor-modloader.zip" "$DONOR_MODLOADER_ZIP_URL"
+            curl -fsSL --proto '=https' --proto-redir '=https' --tlsv1.2 --retry 3 -o "$WORK_TMP/donor-modloader.zip" "$DONOR_MODLOADER_ZIP_URL"
+            printf '%s  %s\n' "$DONOR_MODLOADER_ZIP_SHA256" "$WORK_TMP/donor-modloader.zip" | sha256sum -c -
             python3 tools/prepare_dol_0_5_13_8_host.py \
-              --vanilla-html "$WORK_TMP/dol/Degrees of Lewdity $DOL_TAG.html" \
+              --vanilla-html "$WORK_TMP/dol/Degrees of Lewdity $DOL_VERSION.html" \
               --donor-zip "$WORK_TMP/donor-modloader.zip" \
               --exclude-embedded-mods "$INPUT_EXCLUDES" \
-              --output "$HOST_CACHE_DIR/DoL-0.5.13.8-ModLoader.html"
+              --output "$WORK_TMP/DoL-0.5.13.8-ModLoader.html"
+            mv "$WORK_TMP/DoL-0.5.13.8-ModLoader.html" "$HOST_CACHE_DIR/DoL-0.5.13.8-ModLoader.html"
           fi
 
       - name: Install Playwright & Chromium in isolated scratch directory
         run: |
           set -euo pipefail
           mkdir -p "$PW_DIR"
-          npm install --prefix "$PW_DIR" --no-save playwright@1
+          npm install --prefix "$PW_DIR" --no-save "playwright@$PLAYWRIGHT_VERSION"
           "$PW_DIR/node_modules/.bin/playwright" install --with-deps chromium
 
       - name: Run real-browser Cloud E2E suite
@@ -147,7 +168,7 @@ jobs:
 
       - name: Upload Cloud E2E report & screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: cloud-e2e-report-${{ github.run_id }}-${{ github.run_attempt }}
           path: /tmp/ce-e2e-artifacts

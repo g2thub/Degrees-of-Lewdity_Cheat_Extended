@@ -464,20 +464,40 @@
             adapter.closeOverlay?.();
         } catch (_) { /* ignore */ }
 
-        adapter.play(dest);
         const display = localizeText(dest, dest);
         pushRecent(V, { label: display, passage: dest });
+        adapter.play(dest);
         return { ok: true, decision };
     }
 
     async function teleportHome(home, options = {}) {
+        const catalog = getCatalog(options.catalog);
         const adapter = options.adapter || createBrowserAdapter(options.window);
         const V = adapter.getV() || {};
-        const target = prepareSpecialHome(V, home);
-        if (!target) {
+        const setup = adapter.getSetup ? adapter.getSetup() : undefined;
+        const rawTarget = SPECIAL_HOME_TARGETS[home];
+        if (!rawTarget) {
             await adapter.alert?.("特殊住所无效。");
             return { ok: false, reason: "invalid-home" };
         }
+        let dest = String(rawTarget).trim();
+        if (adapter.resolvePassageTitle) {
+            dest = String(adapter.resolvePassageTitle(dest) || dest).trim();
+        }
+        if (adapter.storyHas && !adapter.storyHas(dest)) {
+            await adapter.alert?.("目标 passage 不存在: " + dest);
+            return { ok: false, reason: "missing" };
+        }
+        const decision = classifyTeleport(V, dest, catalog, setup);
+        if (decision.action === "block") {
+            await adapter.alert?.(decision.reason);
+            return { ok: false, reason: "block", decision };
+        }
+        if (decision.action === "confirm" && options.skipConfirmation === false) {
+            const ok = await adapter.confirm?.(decision.reason + "\n→ " + dest);
+            if (!ok) return { ok: false, reason: "cancelled", decision };
+        }
+        const target = prepareSpecialHome(V, home);
         return teleportTo(target, Object.assign({}, options, { adapter, skipConfirmation: true }));
     }
 
@@ -529,6 +549,8 @@
         buildDefaultDirectory,
         listDangerPassages,
         searchItems,
+        isClothingShop,
+        CLOTHING_SHOP_DEFAULT: CLOTHING_SHOP_DEFAULT.slice(),
         classifyTeleport,
         SPECIAL_HOME_TARGETS,
         prepareSpecialHome,

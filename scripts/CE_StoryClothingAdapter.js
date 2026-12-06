@@ -187,7 +187,10 @@
         for (const method of ["readSnapshot", "restoreSnapshot", "listWardrobe", "wearFromWardrobe",
             "recalculateExposure", "readExposure", "readWorn"]) {
             if (typeof api[method] !== "function") {
-                return diagnostic("native-clothing-api-unavailable", `Host clothing bridge requires ${method}().`, { operation: method });
+                const code = method === "recalculateExposure"
+                    ? "native-exposure-api-unavailable"
+                    : "native-clothing-api-unavailable";
+                return diagnostic(code, `Host clothing bridge requires ${method}().`, { operation: method });
             }
         }
         const snapshot = assertSync(api.readSnapshot(), "readSnapshot");
@@ -273,28 +276,27 @@
             return !V.wardrobe_location || V.wardrobe_location === "wardrobe" || !V.wardrobes?.[V.wardrobe_location]
                 ? V.wardrobe : V.wardrobes[V.wardrobe_location];
         };
+        const wikifier = root?.Wikifier || root?.SugarCube?.Wikifier;
+        const wearFromWardrobe = wikifier && typeof wikifier.wikifyEval === "function"
+            ? (slot, index) => {
+                const allSlots = root?.setup?.clothingLayer?.all || Object.keys(getV()?.worn || {});
+                if (!allSlots.includes(slot) || !Number.isInteger(index) || index < 0) {
+                    throw transactionError("invalid-native-wear-request", "Invalid native wardrobe wear request.");
+                }
+                return wikifier.wikifyEval(`<<generalWearFromWardrobe ${JSON.stringify(slot)} ${Number(index)}>>`);
+            }
+            : null;
+        const recalculateExposure = typeof root?.exposure === "function"
+            ? () => root.exposure()
+            : null;
         return {
             readSnapshot,
             restoreSnapshot,
             listWardrobe: slot => cloneValue(selectedWardrobe()?.[slot] || []),
             readWorn: () => getV()?.worn,
             readExposure: () => ({ exposed: getV()?.exposed, exposedRaw: getV()?.exposedRaw }),
-            wearFromWardrobe: (slot, index) => {
-                const allSlots = root.setup?.clothingLayer?.all || Object.keys(getV()?.worn || {});
-                if (!allSlots.includes(slot) || !Number.isInteger(index) || index < 0) {
-                    throw transactionError("invalid-native-wear-request", "Invalid native wardrobe wear request.");
-                }
-                if (!root.Wikifier || typeof root.Wikifier.wikifyEval !== "function") {
-                    throw transactionError("native-clothing-api-unavailable", "Wikifier clothing bridge is unavailable.");
-                }
-                return root.Wikifier.wikifyEval(`<<generalWearFromWardrobe ${JSON.stringify(slot)} ${index}>>`);
-            },
-            recalculateExposure: () => {
-                if (typeof root.exposure !== "function") {
-                    throw transactionError("native-exposure-api-unavailable", "Native exposure() is unavailable.");
-                }
-                return root.exposure();
-            },
+            wearFromWardrobe,
+            recalculateExposure,
         };
     }
 

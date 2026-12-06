@@ -291,6 +291,31 @@
         },
     ]);
 
+    const UPPER_CHASTITY_ITEM = freezeDeep({
+        index: 16,
+        slot: "under_upper",
+        name: "chastity bra",
+        name_cap: "Chastity bra",
+        variable: "chastitybra",
+        integrity: 2000,
+        integrity_max: 2000,
+        reveal: 1000,
+        bustresize: 0,
+        state: "midriff",
+        state_base: "midriff",
+        exposed: 0,
+        exposed_base: 0,
+        type: ["chastity", "constricting"],
+        gender: "f",
+        cost: 0,
+        cursed: 1,
+        colour: 0,
+        accessory: 0,
+        accessory_colour: 0,
+        altDamage: "metal",
+        origin: 0,
+    });
+
     function isPlainObject(value) {
         return Boolean(value) && typeof value === "object" && !Array.isArray(value);
     }
@@ -337,7 +362,9 @@
         if (chastity === true) return true;
         if (isPlainObject(chastity)) {
             if (chastity.required === true) return true;
-            if (chastity.required !== false && Boolean(chastity.variant || chastity.item || chastity.name || chastity.index !== undefined)) {
+            if (chastity.required !== false && Boolean(
+                chastity.variant || chastity.item || chastity.name || chastity.index !== undefined || chastity.upperChastity
+            )) {
                 return true;
             }
         }
@@ -376,7 +403,7 @@
         const spec = recipe.setup?.chastity;
         if (spec === false) return null;
         if (isPlainObject(spec)) {
-            if (spec.required === false && !spec.variant && !spec.item && !spec.name && spec.index === undefined) {
+            if (spec.required === false && !spec.variant && !spec.item && !spec.name && spec.index === undefined && !spec.upperChastity) {
                 return null;
             }
             return { required: spec.required !== false, ...spec };
@@ -460,8 +487,37 @@
         return item;
     }
 
-    function hasMatchingChastityEquipped(vars, requirement) {
-        if (!requirement) return true;
+    function resolveUpperChastityItem(host, requirement = {}) {
+        const pool = Array.isArray(host?.setup?.clothes?.under_upper) && host.setup.clothes.under_upper.length
+            ? host.setup.clothes.under_upper
+            : null;
+        let match = null;
+        if (pool) {
+            match = pool.find(item => item && String(item.name || "").toLowerCase() === "chastity bra" && itemTypes(item).includes("chastity"))
+                || pool.find(item => item && itemTypes(item).includes("chastity"))
+                || null;
+        }
+        const item = cloneValue(match || UPPER_CHASTITY_ITEM, host);
+        if (requirement.cursed !== undefined) item.cursed = requirement.cursed;
+        return item;
+    }
+
+    function hasMatchingIntegrity(worn, expectedIntegrity) {
+        if (expectedIntegrity === undefined || expectedIntegrity === null) return true;
+        const current = Number(worn?.integrity);
+        if (!Number.isFinite(current)) return false;
+        if (expectedIntegrity === "damaged") {
+            const max = Number(worn?.integrity_max);
+            return current > 0 && Number.isFinite(max) && max > 0 && current < max;
+        }
+        if (typeof expectedIntegrity === "number" && Number.isFinite(expectedIntegrity)) {
+            return current <= expectedIntegrity;
+        }
+        return true;
+    }
+
+    function hasMatchingGenitalChastityEquipped(vars, requirement) {
+        if (!requirement || requirement.required === false) return true;
         const worn = vars?.worn?.genitals;
         const types = itemTypes(worn);
         if (!worn || !types.includes("chastity") || types.includes("broken") || types.includes("split")) {
@@ -480,7 +536,20 @@
         if (requirement.origin !== undefined && worn.origin !== requirement.origin) return false;
         const analShield = requirement.analShield !== undefined ? requirement.analShield : requirement.anal_shield;
         if (analShield !== undefined && worn.anal_shield !== analShield) return false;
-        if (typeof requirement.integrity === "number" && Number(worn.integrity) > requirement.integrity) return false;
+        if (!hasMatchingIntegrity(worn, requirement.integrity)) return false;
+        return true;
+    }
+
+    function hasMatchingUpperChastityEquipped(vars) {
+        const worn = vars?.worn?.under_upper;
+        const types = itemTypes(worn);
+        return Boolean(worn && types.includes("chastity") && !types.includes("broken") && !types.includes("split"));
+    }
+
+    function hasMatchingChastityEquipped(vars, requirement) {
+        if (!requirement) return true;
+        if (!hasMatchingGenitalChastityEquipped(vars, requirement)) return false;
+        if (requirement.upperChastity && !hasMatchingUpperChastityEquipped(vars)) return false;
         return true;
     }
 
@@ -501,19 +570,19 @@
         return pending;
     }
 
-    function backupExistingGenitals(vars, currentWorn, host, writes) {
+    function backupExistingSlot(vars, slotName, currentWorn, host, writes) {
         const types = itemTypes(currentWorn);
         if (!currentWorn || currentWorn.name === "naked" || types.includes("naked") || types.includes("broken")) {
             return;
         }
         if (!isPlainObject(vars.wardrobe)) vars.wardrobe = {};
-        if (!Array.isArray(vars.wardrobe.genitals)) vars.wardrobe.genitals = [];
-        const duplicate = vars.wardrobe.genitals.some(existing =>
+        if (!Array.isArray(vars.wardrobe[slotName])) vars.wardrobe[slotName] = [];
+        const duplicate = vars.wardrobe[slotName].some(existing =>
             existing && existing.name === currentWorn.name && existing.origin === currentWorn.origin
         );
         if (!duplicate) {
-            vars.wardrobe.genitals.push(cloneValue(currentWorn, host));
-            writes.push({ path: "V.wardrobe.genitals", value: vars.wardrobe.genitals });
+            vars.wardrobe[slotName].push(cloneValue(currentWorn, host));
+            writes.push({ path: `V.wardrobe.${slotName}`, value: vars.wardrobe[slotName] });
         }
     }
 
@@ -558,6 +627,23 @@
         }
     }
 
+    function applyNpcKeyWrite(host, vars, keyPath, value, writes) {
+        if (host?.C?.npc) {
+            writeByDotPath(host, keyPath, value, host);
+            writes.push({ path: keyPath, value });
+            return;
+        }
+        const suffix = keyPath.slice("C.npc.".length);
+        const dotIdx = suffix.indexOf(".");
+        if (dotIdx <= 0 || !Array.isArray(vars?.NPCName)) return;
+        const npcName = suffix.slice(0, dotIdx);
+        const propPath = suffix.slice(dotIdx + 1);
+        const npcIdx = vars.NPCName.findIndex(row => row && (row.nam === npcName || row.description === npcName));
+        if (npcIdx === -1 || !propPath) return;
+        writeByDotPath(vars.NPCName[npcIdx], propPath, value, host);
+        writes.push({ path: `V.NPCName.${npcIdx}.${propPath}`, value });
+    }
+
     function applyChastitySetup(chastitySpec, ctx = {}) {
         const { host, recipe } = ctx;
         const apis = resolveHostApis(host);
@@ -571,15 +657,26 @@
         });
         if (!requirement) return writes;
 
-        if (!hasMatchingChastityEquipped(vars, requirement)) {
+        if (requirement.required !== false && !hasMatchingGenitalChastityEquipped(vars, requirement)) {
             if (!isPlainObject(vars.worn)) vars.worn = {};
             const currentWorn = vars.worn.genitals;
             if (requirement.backupExisting !== false) {
-                backupExistingGenitals(vars, currentWorn, host, writes);
+                backupExistingSlot(vars, "genitals", currentWorn, host, writes);
             }
             const equipped = resolveChastityItem(host, vars, requirement);
             vars.worn.genitals = equipped;
             writes.push({ path: "V.worn.genitals", value: equipped });
+        }
+
+        if (requirement.upperChastity && !hasMatchingUpperChastityEquipped(vars)) {
+            if (!isPlainObject(vars.worn)) vars.worn = {};
+            const currentUpper = vars.worn.under_upper;
+            if (requirement.backupExisting !== false) {
+                backupExistingSlot(vars, "under_upper", currentUpper, host, writes);
+            }
+            const equippedUpper = resolveUpperChastityItem(host, requirement);
+            vars.worn.under_upper = equippedUpper;
+            writes.push({ path: "V.worn.under_upper", value: equippedUpper });
         }
 
         const activeGear = vars.worn?.genitals;
@@ -589,8 +686,9 @@
 
         if (isPlainObject(requirement.keys)) {
             for (const [keyPath, value] of Object.entries(requirement.keys)) {
-                if (keyPath.startsWith("C.npc.") && host?.C?.npc) {
-                    writeByDotPath(host, keyPath, value, host);
+                if (keyPath.startsWith("C.npc.")) {
+                    applyNpcKeyWrite(host, vars, keyPath, value, writes);
+                    continue;
                 }
                 writeByDotPath(vars, keyPath, value, host);
                 writes.push({ path: `V.${keyPath.replace(/^V\./, "")}`, value });
@@ -598,6 +696,13 @@
         }
 
         return writes;
+    }
+
+    function formatChastityConfirmMessage(info = {}) {
+        const label = info?.title || info?.eventId || "当前事件入口";
+        const itemName = info?.itemName || "贞操带";
+        const originSuffix = info?.origin ? `，来源：${info.origin}` : "";
+        return `事件入口「${label}」受贞操带优先覆盖规则约束，在就地触发前需为当前存档临时佩戴匹配贞操装备（${itemName}${originSuffix}），这会改动当前穿戴与衣柜中的对应装备。确认继续？`;
     }
 
     function requestLiveConfirmation(recipe, targetItem, context = {}) {
@@ -619,7 +724,7 @@
         if (typeof host?.confirmChastityEquip === "function") {
             return host.confirmChastityEquip(payload) === true;
         }
-        const message = `「${title}」在就地触发前需要为当前存档临时佩戴贞操装备（${targetItem.name}${targetItem.origin ? `，来源：${targetItem.origin}` : ""}），这会修改当前穿戴与衣柜中的生殖器装备。确认继续？`;
+        const message = formatChastityConfirmMessage(payload);
         if (typeof options?.confirm === "function") return options.confirm(message) === true;
         if (typeof host?.confirm === "function") return host.confirm(message) === true;
         return false;
@@ -633,10 +738,14 @@
             if (!requirement) return { ok: true };
             const host = context.host || hookDefaults.host || {};
             const vars = resolveHostApis(host).variables;
-            if (hasMatchingChastityEquipped(vars, requirement)) {
+            const needsGenitals = requirement.required !== false && !hasMatchingGenitalChastityEquipped(vars, requirement);
+            const needsUpper = Boolean(requirement.upperChastity) && !hasMatchingUpperChastityEquipped(vars);
+            if (!needsGenitals && !needsUpper) {
                 return { ok: true };
             }
-            const targetItem = resolveChastityItem(host, vars, requirement, extractPendingPlayer(recipe));
+            const targetItem = needsGenitals
+                ? resolveChastityItem(host, vars, requirement, extractPendingPlayer(recipe))
+                : resolveUpperChastityItem(host, requirement);
             const confirmed = requestLiveConfirmation(recipe, targetItem, {
                 host,
                 options: context.options,
@@ -662,12 +771,17 @@
 
     return {
         GENITAL_CHASTITY_ITEMS,
+        UPPER_CHASTITY_ITEM,
         isChastityEntry,
         matchesChastityFilter,
         detectRequiredChastity,
+        hasMatchingGenitalChastityEquipped,
+        hasMatchingUpperChastityEquipped,
         hasMatchingChastityEquipped,
+        resolveUpperChastityItem,
         resolveChastityItem,
         applyChastitySetup,
+        formatChastityConfirmMessage,
         createPreLaunchHook,
         installOnRunner,
     };

@@ -6,7 +6,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
+from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,8 +18,16 @@ DEFAULT_REGISTRY = ROOT / "story-events.json"
 DEFAULT_OUTPUT = ROOT / "scripts/CE_StoryCatalog.js"
 
 
-PREFIX = '''/**
- * Generated from story-events.json by tools/build_story_catalog.py.
+def _build_prefix(header_comment: str, schema_version: int) -> str:
+    return (
+        _PREFIX_TEMPLATE
+        .replace("__HEADER_COMMENT__", header_comment)
+        .replace("__SCHEMA_VERSION__", str(schema_version))
+    )
+
+
+_PREFIX_TEMPLATE = '''/**
+ * __HEADER_COMMENT__
  * Source SHA-256: {digest}
  * Do not edit event definitions in this file.
  */
@@ -29,26 +39,35 @@ PREFIX = '''/**
     if (typeof window !== "undefined") api.register(root);
 
     function register(target, catalogApi) {{
-        if (!target.setup || !Object.isExtensible(target.setup)) return false;
-        target.setup.CEStoryCatalog = catalogApi;
-        return true;
+        let installed = false;
+        const mount = () => {{
+            if (installed && target.setup?.CEStoryCatalog === catalogApi) return true;
+            const setup = target.setup;
+            if (!setup || (typeof setup !== "object" && typeof setup !== "function")) return false;
+            if (!Object.isExtensible(setup)) return false;
+            setup.CEStoryCatalog = catalogApi;
+            installed = true;
+            return true;
+        }};
+        if (mount() || !target.document || typeof target.jQuery !== "function") return installed;
+        const namespace = ".CEStoryCatalogRegister";
+        const retry = () => {{
+            if (!mount()) return;
+            target.jQuery(target.document).off(":storyready" + namespace, retry);
+        }};
+        target.jQuery(target.document).off(":storyready" + namespace).on(":storyready" + namespace, retry);
+        return false;
     }}
 }})(typeof window !== "undefined" ? window : globalThis, function () {{
     "use strict";
 
-    const SCHEMA_VERSION = 1;
+    const SCHEMA_VERSION = __SCHEMA_VERSION__;
 
-    function deepFreeze(value) {{
-        if (!value || typeof value !== "object" || Object.isFrozen(value)) return value;
-        for (const child of Object.values(value)) deepFreeze(child);
-        return Object.freeze(value);
-    }}
+    const EVENTS = Object.freeze('''
 
-    const EVENTS = deepFreeze(
-'''
+PREFIX = _build_prefix("Generated from story-events.json by tools/build_story_catalog.py.", 1)
 
-SUFFIX = '''
-    );
+SUFFIX = ''');
 
     function counts(events = EVENTS) {
         const result = { total: events.length, candidate: 0, cataloged: 0, "condition-planned": 0,
@@ -100,39 +119,9 @@ SUFFIX = '''
 });
 '''
 
-PREFIX_V2 = '''/**
- * Generated Schema v2 Launch Recipe catalog by tools/build_story_catalog.py.
- * Source SHA-256: {digest}
- * Do not edit event definitions in this file.
- */
-(function (root, factory) {{
-    "use strict";
-    const api = factory();
-    api.register = target => register(target, api);
-    if (typeof module === "object" && module.exports) module.exports = api;
-    if (typeof window !== "undefined") api.register(root);
+PREFIX_V2 = _build_prefix("Generated Schema v2 Launch Recipe catalog by tools/build_story_catalog.py.", 2)
 
-    function register(target, catalogApi) {{
-        if (!target.setup || !Object.isExtensible(target.setup)) return false;
-        target.setup.CEStoryCatalog = catalogApi;
-        return true;
-    }}
-}})(typeof window !== "undefined" ? window : globalThis, function () {{
-    "use strict";
-
-    const SCHEMA_VERSION = 2;
-
-    function deepFreeze(value) {{
-        if (!value || typeof value !== "object" || Object.isFrozen(value)) return value;
-        for (const child of Object.values(value)) deepFreeze(child);
-        return Object.freeze(value);
-    }}
-
-    const EVENTS = deepFreeze(
-'''
-
-SUFFIX_V2 = '''
-    );
+SUFFIX_V2 = ''');
 
     const INTERACTION_FORM_TITLES = Object.freeze({
         "named-npc": "具名 NPC",
@@ -170,12 +159,6 @@ SUFFIX_V2 = '''
             sandbox: 0,
             live: 0,
             chastity: 0,
-            candidate: 0,
-            cataloged: 0,
-            "condition-planned": 0,
-            "direct-safe": 0,
-            "source-adapted": 0,
-            verified: 0,
         };
         for (const event of events) {
             if (event.playabilityTier === "L1") result.L1 += 1;
@@ -183,17 +166,12 @@ SUFFIX_V2 = '''
             if (event.defaultMode === "sandbox") result.sandbox += 1;
             else if (event.defaultMode === "live") result.live += 1;
             if (hasChastityTag(event)) result.chastity += 1;
-            if (Object.prototype.hasOwnProperty.call(result, event.adaptationStatus)) {
-                result[event.adaptationStatus] += 1;
-            }
         }
         return Object.freeze(result);
     }
 
     function enabledEvents(events = EVENTS) {
-        return events.filter(event =>
-            event.playabilityTier === "L1" || event.playabilityTier === "L2" || event.adaptationStatus === "verified"
-        );
+        return events.filter(event => event.playabilityTier === "L1" || event.playabilityTier === "L2");
     }
 
     function tierCounts(events = EVENTS) {
@@ -258,30 +236,6 @@ SUFFIX_V2 = '''
         return [...groups.values()].map(Object.freeze);
     }
 
-    function seriesProgress(events = EVENTS) {
-        const groups = new Map();
-        for (const event of events) {
-            const seriesId = event.seriesId || event.groupId;
-            const current = groups.get(seriesId) || {
-                seriesId,
-                title: event.seriesTitle || event.groupTitle || seriesId,
-                titleZhCN: event.seriesTitleZhCN || event.groupTitleZhCN || seriesId,
-                total: 0,
-                verified: 0,
-                adapted: 0,
-                L1: 0,
-                L2: 0,
-            };
-            current.total += 1;
-            if (event.adaptationStatus === "verified") current.verified += 1;
-            if (["source-adapted", "verified"].includes(event.adaptationStatus)) current.adapted += 1;
-            if (event.playabilityTier === "L1") current.L1 += 1;
-            else if (event.playabilityTier === "L2") current.L2 += 1;
-            groups.set(seriesId, current);
-        }
-        return [...groups.values()].map(Object.freeze);
-    }
-
     function byInteractionForm(interactionForm, events = EVENTS) {
         return events.filter(event => event.interactionForm === interactionForm);
     }
@@ -342,7 +296,6 @@ SUFFIX_V2 = '''
         tierCounts,
         interactionFormProgress,
         groupProgress,
-        seriesProgress,
         byInteractionForm,
         byTag,
         validate,
@@ -404,7 +357,7 @@ LEGACY_L2_ADAPTERS = {
     },
     "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines": {
         "adapterKey": "CEStoryMineAdapter",
-        "entryPassage": "Mine",
+        "entryPassage": "Mine Return",
         "storyStart": "Mine",
     },
     "dol-0.5.10.12:underground-entry-caves-mines-and-sewers:mines-escape": {
@@ -802,16 +755,66 @@ def load_registry(path: Path) -> tuple[dict, bytes]:
     return registry, payload
 
 
-def render(registry: dict, source_payload: bytes) -> str:
+_CATALOG_EVENTS_RE = re.compile(
+    r"const EVENTS = Object\.freeze\(JSON\.parse\('((?:\\.|[^'\\\r\n])*)'\)\);"
+)
+_SCHEMA_VERSION_RE = re.compile(r"const SCHEMA_VERSION = ([12]);")
+_SOURCE_SHA256_RE = re.compile(r"\* Source SHA-256: ([0-9a-f]{64})")
+
+
+def _encode_events_js_expr(events: list[dict[str, Any]]) -> str:
+    """Encode events as a compact single-quoted JSON.parse(...) JS expression."""
+    compact_json = json.dumps(events, ensure_ascii=False, separators=(",", ":"))
+    escaped = (
+        compact_json
+        .replace("\\", "\\\\")
+        .replace("'", "\\'")
+        .replace("\u2028", "\\\\u2028")
+        .replace("\u2029", "\\\\u2029")
+        .replace("<", "\\\\u003c")
+    )
+    return f"JSON.parse('{escaped}')"
+
+
+def extract_runtime_catalog_metadata(js_text: str) -> dict[str, Any]:
+    """Parse schemaVersion, sourceSha256, and compact JSON.parse events from CE_StoryCatalog.js."""
+    version_match = _SCHEMA_VERSION_RE.search(js_text)
+    digest_match = _SOURCE_SHA256_RE.search(js_text)
+    events_match = _CATALOG_EVENTS_RE.search(js_text)
+    if not version_match or not digest_match or not events_match:
+        raise ValueError("runtime catalog JS is missing compact metadata or JSON.parse payload")
+    raw_js_str = events_match.group(1)
+    json_str = re.sub(r"\\(\\|')", lambda match: match.group(1), raw_js_str)
+    events = json.loads(json_str)
+    if not isinstance(events, list):
+        raise ValueError("runtime catalog EVENTS payload is not a JSON array")
+    return {
+        "schemaVersion": int(version_match.group(1)),
+        "sourceSha256": digest_match.group(1),
+        "hasDeepFreeze": "deepFreeze" in js_text,
+        "events": events,
+    }
+
+
+def render(
+    registry: dict,
+    source_payload: bytes | None = None,
+    *,
+    source_digest: str | None = None,
+) -> str:
     schema_version = registry.get("schemaVersion", 1)
     if schema_version not in (1, 2):
         raise ValueError(f"unsupported schemaVersion: {schema_version!r}")
-    digest = hashlib.sha256(source_payload).hexdigest()
-    events = json.dumps(registry["events"], ensure_ascii=False, indent=4)
-    indented = "\n".join("        " + line for line in events.splitlines())
+    if source_digest is not None:
+        digest = source_digest
+    elif source_payload is not None:
+        digest = hashlib.sha256(source_payload).hexdigest()
+    else:
+        raise ValueError("render requires source_payload or source_digest")
+    events_expr = _encode_events_js_expr(registry["events"])
     if schema_version == 2:
-        return PREFIX_V2.format(digest=digest) + indented + SUFFIX_V2
-    return PREFIX.format(digest=digest) + indented + SUFFIX
+        return PREFIX_V2.format(digest=digest) + events_expr + SUFFIX_V2
+    return PREFIX.format(digest=digest) + events_expr + SUFFIX
 
 
 def main(argv: list[str] | None = None) -> int:

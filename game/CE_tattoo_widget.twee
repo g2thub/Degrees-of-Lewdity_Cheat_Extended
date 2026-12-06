@@ -1,4 +1,4 @@
-:: Ce_tattoo_widget [widget]
+:: CE_tattoo_widget [widget]
 
 <<widget "CE_tattoo_init">>
     <<set _addtattoo to {
@@ -157,7 +157,7 @@
 <<for _i = 0; _i < _tattoolength; _i++>>  <!-- 使用 _temp 暫存變量來讀取 _newtattoo 的每個紋身並修改 index -->
     <<set _key = Object.keys(_newtattoo)[_i]>>
     <<set _temp = _newtattoo[_key]>>
-    <<if !_oldtattoo[_key]>>  <!-- 如果 _oldtattoo 中沒有這個鍵對應的紋身 -->
+    <<if not _oldtattoo[_key]>>  <!-- 如果 _oldtattoo 中沒有這個鍵對應的紋身 -->
         <<set _temp.index = Object.values(_oldtattoo).length>>  <!-- 設置新紋身的索引 -->
         <<set _oldtattoo[_key] = _temp>>  <!-- 將新紋身添加到 _oldtattoo 中 -->
     <</if>>
@@ -176,11 +176,14 @@
 <<if setup.bodywriting and setup.bodywriting.tattoo_CE0 and setup.bodywriting.tattoo_CE12>>
 	<<set $index_min to setup.bodywriting.tattoo_CE0.index>>
 	<<set $index_max to setup.bodywriting.tattoo_CE12.index>>
-<<else>>
+<<elseif setup.bodywriting>>
 	<<set _index = setup.bodywriting>>  <!-- 將 setup.bodywriting 的數組賦值給區域變量 _index -->
 	<<set _tattoolength = Object.keys(_index).length>>  <!-- 生成區域變數 _tattoolength 並獲取 _index 數組的長度 -->
 	<<set $index_max to _tattoolength - 1>> <!--紋身添加至setup.bodywriting最尾端，依此判斷index-->
 	<<set $index_min to _tattoolength - 13>> <!--總共添加了13個紋身，依此推斷index-->
+<<else>>
+	<<set $index_min to 1000>>
+	<<set $index_max to 1012>>
 <</if>>
 
 <</widget>>
@@ -204,7 +207,7 @@
                 <<replace #CE_tattoo_text>>
                     <div class="dol-desc">
                         紋身顏色：
-                        <<listbox "_CE_tattoo_color">>
+                        <<listbox "_CE_tattoo_color" autoselect>>
                             <<option "红色" "red">>
                             <<option "橙色" "orange">>
                             <<option "焦橙色" "burntorange">>
@@ -234,7 +237,7 @@
                             <<replace #CE_tattoo_setting>>
                                 <div class="dol-desc">
                                     方式：
-                                    <<listbox "_penstyle">>
+                                    <<listbox "_penstyle" autoselect>>
                                         <<option "pen" "pen">>
                                         <<option "marker" "marker">>
                                         <<option "lipstick" "lipstick">>
@@ -246,7 +249,7 @@
                                 </div>
                                 <div class="dol-desc">
                                     位置：
-                                    <<listbox "_bodyPartSelected">>
+                                    <<listbox "_bodyPartSelected" autoselect>>
                                         <<option "forehead" "forehead">>
                                         <<option "left_cheek" "left_cheek">>
                                         <<option "right_cheek" "right_cheek">>
@@ -263,7 +266,7 @@
                                 </div>
                                 <div class="dol-desc">
                                     類型：
-                                    <<listbox "_special_tattoo">>
+                                    <<listbox "_special_tattoo" autoselect>>
                                         <<option "通常" "none">>
                                         <<option "淫乱" "sex">>
                                         <<option "卖淫" "prostitution">>
@@ -293,7 +296,7 @@
                                                 <span class="red">否</span>
                                             <<else>>    
                                                 <span class="green">是</span>
-                                                <<listbox "_lover_tattoo">>
+                                                <<listbox "_lover_tattoo" autoselect>>
                                                     <<option "无" "none">>
                                                     <<option "罗宾" "Robin">>
                                                     <<option "悉尼" "Sydney">>
@@ -311,7 +314,7 @@
                                 </div>
                                 <div class="dol-desc">
                                     是否带有指向性器的箭頭：
-                                    <<listbox "_arrow">>
+                                    <<listbox "_arrow" autoselect>>
                                         <<option "否" 0>>
                                         <<option "是" 1>>
                                     <</listbox>>
@@ -319,13 +322,13 @@
                                 <div class="dol-desc">
                                     其他屬性：<br>
                                     性別意味：
-                                    <<listbox "_gender">>
+                                    <<listbox "_gender" autoselect>>
                                         <<option "無" "n">>
                                         <<option "男孩" "m">>
                                         <<option "女孩" "f">>
                                     <</listbox>><br>
                                     是否淫穢：
-                                    <<listbox "_lewd">>
+                                    <<listbox "_lewd" autoselect>>
                                         <<option "0" 0>>
                                         <<option "1" 1>>
                                     <</listbox>><br>
@@ -345,26 +348,27 @@
                                     <<set $skin[_bodyPartSelected].arrow to _arrow>>
                                     <<set $skin[_bodyPartSelected].gender to _gender>>  
                                     <<set $skin[_bodyPartSelected].lewd to _lewd>>
-                                    <<set _degree *= 1000>>
-                                    <<set $skin[_bodyPartSelected].degree to _degree>>
-                                    <<set _degree to $degree>>
+                                    <<set _ce_degree_pounds to Math.max(0, Number(_degree) || 0)>>
+                                    <<set $degree to _ce_degree_pounds>>
+                                    <<set _ce_degree_pence to Math.round(_ce_degree_pounds * 100)>>
+                                    <<set $skin[_bodyPartSelected].degree to _ce_degree_pence>>
                                     <<replace #result>>
                                         <div class="dol-desc">
                                             當前狀態：<span class="green">完成，切換場景後，狀態將更新。</span><br>
-                                            你將 <span class="blue">_CE_tattoo_text</span>
+                                            你將 <span class="blue"><<script>>output.appendChild(document.createTextNode(String(State.temporary.CE_tattoo_text ?? "")));<</script>></span>
                                             用 <<CE_tattoo_result_text _penstyle>> 在 
                                             <span class="blue"><<CE_tattoo_result_text _bodyPartSelected>></span> 上。
                                             屬性為 <span class="blue"><<CE_tattoo_result_text $skin[_bodyPartSelected].special>></span>
                                             <<if _gender isnot "n">>，意味著 <span class="blue"><<CE_tattoo_result_text _gender>></span><</if>>
                                             <<if _lewd is 1>>，是 <span class="blue">淫蕩的</span><</if>>
                                             <<if _arrow is 1>>，<span class="blue">有一個箭頭指向性器</span><</if>>
-                                            <<if _degree gt 0>>，賣淫價格為 <<printmoney _degree>><</if>>。
+                                            <<if _ce_degree_pence gt 0>>，賣淫價格為 <<printmoney _ce_degree_pence>><</if>>。
                                         </div>
                                     <</replace>>
                                 <</button>></div>
                             <</replace>>
-                        <</link>>
-               <!-- </div> -->
+                        <</link>></span>
+                    </div>
                 <</replace>>
             <</link>></span>
         
@@ -378,56 +382,21 @@
 </div>
 <</widget>>
 
-<<widget "CE_tattoo_color">>
-	<<set _ce_bw_text to $skin[_active_bodypart].writ_cn || $skin[_active_bodypart].writing>>
-	<<set _ce_bw_key to setup.bodywriting_namebyindex?.[$skin[_active_bodypart].index] || "">>
-	<<set _ce_is_custom_tattoo to _ce_bw_key.startsWith("tattoo_CE") or ($skin[_active_bodypart].index gte 1000 and $skin[_active_bodypart].index lte 1012)>>
-	<<if _ce_is_custom_tattoo>>
-		<<if $skin[_active_bodypart].color is "red">>
-			"<span class="red"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "orange">>
-			"<span class="orange"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "burntorange">>
-			"<span class="burntorange"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "yellow">>
-			"<span class="yellow"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "tangerine">>
-			"<span class="tangerine"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "ashy">>
-			"<span class="ashy"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "platinum">>
-			"<span class="platinum"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "softblond">>
-			"<span class="softblond"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "strawberry">>
-			"<span class="strawberry"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "gold">>
-			"<span class="gold"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "green">>
-			"<span class="green"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "lime-green">>
-			"<span class="lime-green"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "lblue">>
-			"<span class="lblue"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "blue">>
-			"<span class="blue"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "pink">>
-			"<span class="pink"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "purple">>
-			"<span class="purple"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "black">>
-			"<span class="black"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "white">>
-			"<span class="white"><<print _ce_bw_text>></span>"
-		<<elseif $skin[_active_bodypart].color is "lustful">>
-			"<span class="lustful"><<print _ce_bw_text>></span>"
-		<<else>>
-			"<span class="red"><<print _ce_bw_text>></span>"
-		<</if>>
-	<<else>>
-		"<span class="purple"><<print _ce_bw_text>></span>"
+<<widget "CE_tattoo_color">><<silently>>
+	<<set _ce_part to $skin ? $skin[_active_bodypart] : null>>
+	<<if _ce_part>>
+		<<set _ce_bw_text to _ce_part.writ_cn || _ce_part.writing || "">>
+		<<set _ce_bw_key to setup.bodywriting_namebyindex?.[_ce_part.index] || "">>
+		<<set _ce_is_custom_tattoo to _ce_bw_key.startsWith("tattoo_CE") or (_ce_part.index gte 1000 and _ce_part.index lte 1012)>>
+		<<set _ce_allowed_colors to ["red", "orange", "burntorange", "yellow", "tangerine", "ashy", "platinum", "softblond", "strawberry", "gold", "green", "lime-green", "lblue", "blue", "pink", "purple", "black", "white", "lustful"]>>
+		<<set _ce_color_class to _ce_is_custom_tattoo ? (_ce_allowed_colors.includes(_ce_part.color) ? _ce_part.color : "red") : "purple">>
 	<</if>>
-<</widget>>
+<</silently>><<if _ce_part>>"<<script>>
+	const span = document.createElement("span");
+	span.className = String(State.temporary.ce_color_class || "purple");
+	span.textContent = String(State.temporary.ce_bw_text ?? "");
+	output.appendChild(span);
+<</script>>"<</if>><</widget>>
 
 <<widget "CE_tattoo_result_text">>
 	<<if _args[0] is "pen">>

@@ -14,7 +14,8 @@
             setup.CEAnalPreference = pluginApi;
             return true;
         };
-        if (mount() || !target.document || typeof target.jQuery !== "function") return false;
+        if (mount()) return true;
+        if (!target.document || typeof target.jQuery !== "function") return false;
         const namespace = ".CEAnalPreferenceRegister";
         const retry = () => {
             if (!mount()) return;
@@ -59,7 +60,11 @@
 
     function forceEnemyChoice(V, npcIndex) {
         if (!canForceEnemyAnal(V, npcIndex)) return false;
-        V.rng = FORCED_ACTION_SCORE - Number(V.enemyanger || 0);
+        const rawAnger = Number(V.enemyanger);
+        const anger = V.enemyanger !== "" && V.enemyanger !== null && typeof V.enemyanger !== "boolean" && Number.isFinite(rawAnger)
+            ? rawAnger
+            : 0;
+        V.rng = Math.max(0, Math.min(100, FORCED_ACTION_SCORE - anger));
         return true;
     }
 

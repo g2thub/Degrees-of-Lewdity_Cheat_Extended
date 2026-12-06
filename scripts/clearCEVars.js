@@ -17,7 +17,6 @@
         "black_store_FIX_MIN",
         "black_storeswich",
 
-        "brothel_basement_price",
         "brothel_basement_price_FIX",
         "brothel_basement_swich",
 
@@ -33,8 +32,6 @@
         "toIndex",
         "index_max",
         "index_min",
-
-        "history_exam",
 
         "milk_releasedFIX",
         "milk_releasedFIX_MAX",
@@ -167,6 +164,12 @@
         "CE_combatRestraintState",
         "CE_analPreferenceEnabled",
         "CE_fullMapTeleport",
+        "CE_noAngelBanishLoss",
+        "CE_menuSortEnable",
+        "CE_specialHomesEnabled",
+        "CE_storyEventsUI",
+        "CE_stallCostBase",
+        "CE_stallCostApplied",
 
     ];
 
@@ -185,7 +188,8 @@
 
         "swich_extraStatusRestore",
                 
-        "myModCombatSkillOnceUsed"
+        "myModCombatSkillOnceUsed",
+        "quick_swich"
     ];
 
     const legacyOnlyVars = [
@@ -212,7 +216,10 @@
     ]));
 
     function clearCEVars() {
-        const V = State.variables;
+        const V = typeof State !== "undefined" ? State?.variables : undefined;
+        if (!V || typeof V !== "object") {
+            return 0;
+        }
         let cleared = 0;
 
         varsToClear.forEach(name => {
@@ -223,8 +230,10 @@
         });
 
         console.log(`[Cheat Extended] 🔧已清除 CE 相關變數：${cleared}/${varsToClear.length}`);
+        return cleared;
     }
 
-    window.clearCEVars = clearCEVars;
-    window.clearCEVarsList = varsToClear;
+    const target = typeof window !== "undefined" ? window : globalThis;
+    target.clearCEVars = clearCEVars;
+    target.clearCEVarsList = varsToClear;
 })();

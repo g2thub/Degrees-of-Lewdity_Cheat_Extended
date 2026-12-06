@@ -1,4 +1,4 @@
-:: CE_Pregnancy[widget]
+:: CE_Pregnancy [widget]
 
 /* ---------- CE_Pregnancy (主介面) ---------- */
 <<widget "CE_Pregnancy">>
@@ -13,7 +13,7 @@
 
     <div id="CE_Pregnancy_setting" class="dol-section no-numberify">
       <label class="dol-label">選擇懷孕類型：</label>
-      <<listbox "_CE_Pregnancy_type">>
+      <<listbox "_CE_Pregnancy_type" autoselect>>
         <<option "人類" "human">>
         <<option "非人類" "creature">>
       <</listbox>>
@@ -71,22 +71,36 @@
   <div class="dol-actions mt15">
     <span class="dol-btn">
     <<button "強制受孕">>
+      <<set _ce_pregObj to $sexStats?.[_pregGenital]?.pregnancy>>
+      <<set _ce_beforeCount to Array.isArray(_ce_pregObj?.fetus) ? _ce_pregObj.fetus.length : 0>>
       <<impregnateParasite _pregType true _pregGenital>>
-      <<if _pregGender is "Hermaphrodite">>
-        <<set $pregnancyStats.parasiteDoctorEvents to 2>>
-        <<set $sexStats[_pregGenital].pregnancy.motherStatus to 2>>
-        <<set $sexStats[_pregGenital].pregnancy.fetus.last().stats.lastEgg to Math.floor($sexStats[_pregGenital].pregnancy.fetus.last().stats.growth / 3)>>
-      <<else>>
-        <<if $sexStats[_pregGenital].pregnancy.motherStatus is 0>>
-          <<set $sexStats[_pregGenital].pregnancy.motherStatus to 1>>
+      <<set _ce_pregObj to $sexStats?.[_pregGenital]?.pregnancy>>
+      <<set _ce_fetusList to Array.isArray(_ce_pregObj?.fetus) ? _ce_pregObj.fetus : []>>
+      <<set _ce_lastFetus to _ce_fetusList.length gt _ce_beforeCount ? _ce_fetusList[_ce_fetusList.length - 1] : null>>
+      <<if _ce_lastFetus and _ce_lastFetus.stats>>
+        <<if _pregGender is "Hermaphrodite">>
+          <<if $pregnancyStats is undefined>><<set $pregnancyStats to {}>><</if>>
+          <<set $pregnancyStats.parasiteDoctorEvents to 2>>
+          <<set _ce_pregObj.motherStatus to 2>>
+          <<if typeof _ce_lastFetus.stats.growth is "number">>
+            <<set _ce_lastFetus.stats.lastEgg to Math.floor(_ce_lastFetus.stats.growth / 3)>>
+          <</if>>
+        <<else>>
+          <<if _ce_pregObj.motherStatus is 0>>
+            <<set _ce_pregObj.motherStatus to 1>>
+          <</if>>
         <</if>>
+        <<set _ce_lastFetus.stats.gender to _pregGender>>
+        <<fertiliseParasites _pregGenital>>
+        <<replace #CE_Pregnancy_text>>
+          狀態：<span class="dol-blue"><<script>>output.appendChild(document.createTextNode(String(State.temporary.pregGender ?? "")));<</script>></span> 的 <span class="dol-blue"><<script>>output.appendChild(document.createTextNode(String(State.temporary.pregType ?? "")));<</script>></span>
+          已在 <span class="dol-blue"><<script>>output.appendChild(document.createTextNode(String(State.temporary.pregGenital ?? "")));<</script>></span> 成功受孕！<br>
+        <</replace>>
+      <<else>>
+        <<replace #CE_Pregnancy_text>>
+          狀態：<span class="dol-red">寄生物受孕失敗</span>（該部位可能已達寄生上限、已有其他懷孕狀態或缺少懷孕資料）。<br>
+        <</replace>>
       <</if>>
-      <<set $sexStats[_pregGenital].pregnancy.fetus.last().stats.gender to _pregGender>>
-      <<fertiliseParasites _pregGenital>>
-      <<replace #CE_Pregnancy_text>>
-        狀態：<span class="dol-blue">_pregGender</span> 的 <span class="dol-blue">_pregType</span>
-        已在 <span class="dol-blue">_pregGenital</span> 成功受孕！<br>
-      <</replace>>
     <</button>>
     </span>
   </div>
@@ -98,9 +112,11 @@
 <<set _pregGenitalList to ["anus", "vagina"]>>
 <<set _pregTypeList to ["human", "wolf", "wolfboy", "wolfgirl", "hawk", "harpy"]>>
 <<set _spermSourceList to []>>
-<<for _i to 0; _i lt $NPCName.length; _i++>>
-  <<set _spermSourceList[_spermSourceList.length] to $NPCName[_i].nam>>
-<</for>>
+<<if Array.isArray($NPCName)>>
+  <<for _i to 0; _i lt $NPCName.length; _i++>>
+    <<set _spermSourceList[_spermSourceList.length] to $NPCName[_i].nam>>
+  <</for>>
+<</if>>
 <<set _spermSourceList[_spermSourceList.length] to "pc">>
 
 <div class="dol-section-block">
@@ -122,7 +138,12 @@
       <<set _spermSource to _customSpermSource>>
       
       <<replace #CE_Pregnancy_text>>
-        狀態：成功添加自定義精子來源！名字是 <span class="dol-blue">_spermSourceList[_tempIndex]</span><br>
+        狀態：成功添加自定義精子來源！名字是 <span class="dol-blue"><<script>>
+          const list = State.temporary.spermSourceList;
+          const idx = State.temporary.tempIndex;
+          const name = Array.isArray(list) && idx >= 0 ? list[idx] : "";
+          output.appendChild(document.createTextNode(String(name ?? "")));
+        <</script>></span><br>
         接著按 <span class="dol-gold">受孕</span> 以懷上該來源的孩子！
       <</replace>>
     <</link>>
@@ -130,13 +151,13 @@
   </div>
 
   <label class="dol-label mt12">知道父親是誰？（可能不生效）</label>
-  <<listbox "_fatherKnown">>
+  <<listbox "_fatherKnown" autoselect>>
     <<option "是" true>>
     <<option "否" false>>
   <</listbox>>
 
   <label class="dol-label mt10">察覺懷孕？</label>
-  <<listbox "_pregAware">>
+  <<listbox "_pregAware" autoselect>>
     <<option "是" true>>
     <<option "否" false>>
   <</listbox>>
@@ -149,10 +170,10 @@
         <<elseif Macro.has("recordSperm")>>
             <<recordSperm {target: "pc", spermOwner: _spermSource, spermType: _pregType, genital: _pregGenital}>>
         <</if>>
-        <<set _menstruation to $sexStats.vagina.menstruation>>
+        <<set _menstruation to $sexStats?.vagina?.menstruation>>
 
         <<replace #CE_Pregnancy_text>>
-            狀態：添加精子！來自 <span class="dol-blue">_spermSource</span><br>
+            狀態：添加精子！來自 <span class="dol-blue"><<script>>output.appendChild(document.createTextNode(String(State.temporary.spermSource ?? "")));<</script>></span><br>
             （需搭配實驗性懷孕內容，否則可能無效）<br>
             <span class="dol-link">
             <<link "立刻排卵">>
@@ -173,6 +194,7 @@
   <div class="dol-actions mt12">
     <span class="dol-btn dol-gold-btn">
     <<button "受孕">>
+      <<if $settings is undefined>><<set $settings to {}>><</if>>
       <<set _tempIncomplete to $settings.incompletePregnancyEnabled>>
       <<set _tempHumanPreg to $settings.playerPregnancyHumanEnabled>>
       <<set _tempBeastPreg to $settings.playerPregnancyBeastEnabled>>
@@ -188,7 +210,7 @@
       <<set $settings.playerPregnancyEggLayingEnabled to _tempEggPreg>>
 
       <<replace #CE_Pregnancy_text>>
-        狀態：成功受孕！父親是 <span class="dol-blue">_spermSource</span><br>
+        狀態：成功受孕！父親是 <span class="dol-blue"><<script>>output.appendChild(document.createTextNode(String(State.temporary.spermSource ?? "")));<</script>></span><br>
         <span class="dol-link">
         <<link [[後悔了！清除懷孕！|$passage]]>>
           <<if typeof clearPlayerPregnancies is "function">>
@@ -223,7 +245,10 @@
               <<set _pregnancyClear.awareOfDetails to null>>
               <<set _pregnancyClear.potentialFathers to []>>
             <</if>>
-            <<set $sexStats[($player.vaginaExist ? "vagina" : "anus")].sperm to []>>
+            <<set _ce_clearSlot to ($player and $player.vaginaExist) ? "vagina" : "anus">>
+            <<if $sexStats and $sexStats[_ce_clearSlot]>>
+              <<set $sexStats[_ce_clearSlot].sperm to []>>
+            <</if>>
             <<restartMenstruationCycle>>
           <</if>>
         <</link>>

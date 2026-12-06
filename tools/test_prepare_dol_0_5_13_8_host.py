@@ -16,8 +16,19 @@ TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
+from unittest import mock
+
 from extract_host_mod_inventory import extract_inventory  # noqa: E402
-from prepare_dol_0_5_13_8_host import inject_modloader_into_dol_html, main  # noqa: E402
+from prepare_dol_0_5_13_8_host import (  # noqa: E402
+    MAX_DONOR_HTML_BYTES,
+    MAX_DONOR_ZIP_TOTAL_BYTES,
+    MAX_EMBEDDED_BOOT_BYTES,
+    MAX_MOD_ZIP_TOTAL_BYTES,
+    _read_embedded_mod_name,
+    inject_modloader_into_dol_html,
+    main,
+    read_donor_html_from_zip,
+)
 
 
 def _make_mod_zip_b64(name: str, version: str = "1.0.0") -> str:
@@ -119,6 +130,63 @@ class PrepareDol05138HostTest(unittest.TestCase):
             inject_modloader_into_dol_html("<html><body>no sugarcube</body></html>", donor)
         with self.assertRaises(ValueError):
             inject_modloader_into_dol_html(donor, donor)
+
+    def test_rejects_donor_zip_bomb_single_file_and_total_before_reading(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+
+            # 1. Single-file uncompressed limit exceeded
+            single_bomb = tmp_path / "single-bomb.zip"
+            with zipfile.ZipFile(single_bomb, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=1) as archive:
+                archive.writestr(
+                    "Degrees of Lewdity.html.mod.html",
+                    b"0" * (MAX_DONOR_HTML_BYTES + 1024),
+                )
+            with mock.patch.object(zipfile.ZipFile, "open", side_effect=AssertionError("must check sizes before opening")) as _:
+                with mock.patch.object(zipfile.ZipFile, "read", side_effect=AssertionError("must check sizes before reading")) as _:
+                    with self.assertRaisesRegex(ValueError, "exceeds"):
+                        read_donor_html_from_zip(single_bomb)
+
+            # 2. Total uncompressed archive limit exceeded across entries even when chosen entry is small
+            total_bomb = tmp_path / "total-bomb.zip"
+            chunk = b"0" * (180 * 1024 * 1024)
+            with zipfile.ZipFile(total_bomb, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=1) as archive:
+                archive.writestr("Degrees of Lewdity.html.mod.html", "<html>small</html>")
+                for idx in range(3):
+                    archive.writestr(f"Degrees of Lewdity.html.mod-polyfill-{idx}.html", chunk)
+            self.assertGreater(3 * len(chunk), MAX_DONOR_ZIP_TOTAL_BYTES)
+            with mock.patch.object(zipfile.ZipFile, "open", side_effect=AssertionError("must check total size before opening")) as _:
+                with mock.patch.object(zipfile.ZipFile, "read", side_effect=AssertionError("must check total size before reading")) as _:
+                    with self.assertRaisesRegex(ValueError, "exceeds"):
+                        read_donor_html_from_zip(total_bomb)
+
+            # 3. Spoofed stream exceeding custom member limit stops at bounded read
+            spoof_zip = tmp_path / "small-stream.zip"
+            with zipfile.ZipFile(spoof_zip, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+                archive.writestr("Degrees of Lewdity.html.mod.html", "x" * 10)
+            with zipfile.ZipFile(spoof_zip, "r") as archive:
+                with mock.patch.object(archive, "open", return_value=io.BytesIO(b"x" * 2048)):
+                    with self.assertRaisesRegex(ValueError, "exceeds"):
+                        from extract_host_mod_inventory import safe_read_zip_member
+                        safe_read_zip_member(archive, "Degrees of Lewdity.html.mod.html", max_member_bytes=512, max_total_bytes=1024)
+
+    def test_rejects_embedded_mod_zip_bomb_before_reading_boot_json(self) -> None:
+        # 1. Oversized boot.json
+        boot_buf = io.BytesIO()
+        with zipfile.ZipFile(boot_buf, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=1) as archive:
+            archive.writestr("boot.json", b" " * (MAX_EMBEDDED_BOOT_BYTES + 1024))
+        with mock.patch.object(zipfile.ZipFile, "open", side_effect=AssertionError("must check boot.json size before opening")):
+            with self.assertRaisesRegex(ValueError, "exceeds"):
+                _read_embedded_mod_name(boot_buf.getvalue())
+
+        # 2. Small boot.json but oversized total uncompressed mod zip
+        total_buf = io.BytesIO()
+        with zipfile.ZipFile(total_buf, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=1) as archive:
+            archive.writestr("boot.json", json.dumps({"name": "BombMod", "version": "1.0.0"}))
+            archive.writestr("payload.bin", b"0" * (MAX_MOD_ZIP_TOTAL_BYTES + 1024))
+        with mock.patch.object(zipfile.ZipFile, "open", side_effect=AssertionError("must check total mod zip size before opening")):
+            with self.assertRaisesRegex(ValueError, "exceeds"):
+                _read_embedded_mod_name(total_buf.getvalue())
 
 
 if __name__ == "__main__":

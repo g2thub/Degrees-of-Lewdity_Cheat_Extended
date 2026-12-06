@@ -48,12 +48,34 @@
             return;
         }
         return new Promise((resolve) => {
-            window.modSweetAlert2Mod.fire({
-                ...alertConfig,
-                willClose: () => {
-                    resolve();
+            let settled = false;
+            const settle = () => {
+                if (settled) return;
+                settled = true;
+                resolve();
+            };
+            const userWillClose = typeof alertConfig?.willClose === "function" ? alertConfig.willClose : null;
+            try {
+                const res = window.modSweetAlert2Mod.fire({
+                    ...alertConfig,
+                    willClose: (...args) => {
+                        try {
+                            userWillClose?.(...args);
+                        } finally {
+                            settle();
+                        }
+                    }
+                });
+                if (res && typeof res.then === "function") {
+                    res.then(settle, (err) => {
+                        logger.warn("[Cheat Extended] 框架提示弹窗执行失败:", err);
+                        settle();
+                    });
                 }
-            });
+            } catch (err) {
+                logger.warn("[Cheat Extended] 框架提示弹窗调用异常:", err);
+                settle();
+            }
         });
     }
 

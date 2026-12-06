@@ -30,19 +30,19 @@
 
 /* 按鈕樣式 */
 .CEbuttonBar button {
-    flex: 0 0 auto;          
-    width: 100px;             
-    height: 36px;             
-    padding: 0 8px;           
+    flex: 0 0 auto;
+    width: 100px;
+    height: 36px;
+    padding: 0 8px;
     font-size: clamp(12px, 1.5vw, 16px);
-    white-space: nowrap;      
-    text-overflow: ellipsis;  
-    overflow: hidden;         
-    border: 1px solid var(--gold); 
-    border-radius: 5px;       
-    background-color: var(--button-bg, #222); 
-    color: var(--button-color, #fff); 
-    cursor: pointer;          
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    background-color: var(--button-bg, #222);
+    color: var(--button-color, #fff);
+    cursor: pointer;
     transition: all 0.2s ease;
 
     display: flex;            /* 讓按鈕內部變成彈性容器 */
@@ -52,7 +52,7 @@
 }
 
 /* 選中按鈕樣式，套在按鈕本身 */
-.CEbuttonBar button.CEbuttonBarSelected {    
+.CEbuttonBar button.CEbuttonBarSelected {
     width: 100px;             /* 按鈕寬度，可視需求調整 */
     padding: 0 8px;           /* 內距縮小，避免過大間距 */
     font-size: clamp(12px, 1.5vw, 16px);
@@ -121,9 +121,9 @@ button.active.ce-tab-favorite {
 
 /*用於顯示彈窗式ui上方按鈕*/
 .CEtab {
-    border: 1px solid rgba(204,204,204,1);    
+    border: 1px solid rgba(204,204,204,1);
     border-radius: 5px;      /* 和按鈕圓角一致 */
-    background: rgba(68,68,68,0.8); 
+    background: rgba(68,68,68,0.8);
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -254,10 +254,10 @@ margin: 0;                /* 消除額外 margin */
   font-size: 0.92em;              /* 稍小字型 */
 }
 
-.mt10 { margin-top: 10px; }       /* 外層間距 */
-.mt12 { margin-top: 12px; }
-.mt15 { margin-top: 15px; }
-.mt8 { margin-top: 8px; }
+.dol-settings .mt10, #CE_settingsDiv .mt10 { margin-top: 10px; }       /* 外層間距 */
+.dol-settings .mt12, #CE_settingsDiv .mt12 { margin-top: 12px; }
+.dol-settings .mt15, #CE_settingsDiv .mt15 { margin-top: 15px; }
+.dol-settings .mt8, #CE_settingsDiv .mt8 { margin-top: 8px; }
 
 .dol-actions {
   margin-top: 10px;               /* 上方間距 */
@@ -296,8 +296,8 @@ margin: 0;                /* 消除額外 margin */
   display: inline-flex;
   width: auto;
   min-width: unset;
-  white-space: nowrap;        
-}    
+  white-space: nowrap;
+}
 
 .dol-btn:hover {
   transform: translateY(-1px);    /* 懸停上移效果 */
@@ -332,8 +332,34 @@ margin: 0;                /* 消除額外 margin */
 .dol-green { color: #70d070; font-weight: 700; }  /* 綠色強調文字 */
 .dol-gold { color: #d8b04a; font-weight: 700; }   /* 金色強調文字 */
 
-/* Improve listbox / textbox appearance in SugarCube */
-select, input[type="text"], textarea {
+/* Improve listbox / textbox appearance in Cheat Extended containers only */
+.dol-settings select,
+.dol-settings input[type="text"],
+.dol-settings textarea,
+.CEDISPLAY select,
+.CEDISPLAY input[type="text"],
+.CEDISPLAY textarea,
+#CE_settingsDiv select,
+#CE_settingsDiv input[type="text"],
+#CE_settingsDiv textarea,
+#CEstatebox select,
+#CEstatebox input[type="text"],
+#CEstatebox textarea,
+.CE-story-events select,
+.CE-story-events input[type="text"],
+.CE-story-events textarea,
+.CE-story-tree select,
+.CE-story-tree input[type="text"],
+.CE-story-tree textarea,
+#CE-story-sandbox-bar select,
+#CE-story-sandbox-bar input[type="text"],
+#CE-story-sandbox-bar textarea,
+.CE-tab-sorter select,
+.CE-tab-sorter input[type="text"],
+.CE-tab-sorter textarea,
+#customOverlay[data-overlay="CEcheatMenu"] select,
+#customOverlay[data-overlay="CEcheatMenu"] input[type="text"],
+#customOverlay[data-overlay="CEcheatMenu"] textarea {
   background: rgba(255,255,255,0.02); /* 淡背景 */
   border: 1px solid rgba(255,255,255,0.03); /* 淡邊框 */
   padding: 6px 8px;                  /* 內距 */
@@ -346,7 +372,24 @@ select, input[type="text"], textarea {
 /* make the UI adapt a little on smaller screens */
 @media (max-width: 640px) {
   .dol-body { padding: 10px; }       /* 小螢幕時減少內距 */
-  select, input[type="text"] { min-width: 120px; } /* 小螢幕輸入框調整 */
+  .dol-settings select,
+  .dol-settings input[type="text"],
+  .CEDISPLAY select,
+  .CEDISPLAY input[type="text"],
+  #CE_settingsDiv select,
+  #CE_settingsDiv input[type="text"],
+  #CEstatebox select,
+  #CEstatebox input[type="text"],
+  .CE-story-events select,
+  .CE-story-events input[type="text"],
+  .CE-story-tree select,
+  .CE-story-tree input[type="text"],
+  #CE-story-sandbox-bar select,
+  #CE-story-sandbox-bar input[type="text"],
+  .CE-tab-sorter select,
+  .CE-tab-sorter input[type="text"],
+  #customOverlay[data-overlay="CEcheatMenu"] select,
+  #customOverlay[data-overlay="CEcheatMenu"] input[type="text"] { min-width: 120px; } /* 小螢幕輸入框調整 */
   .dol-actions { flex-direction: column; align-items: stretch; } /* 按鈕改直排 */
 }
 
