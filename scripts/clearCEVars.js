@@ -164,6 +164,12 @@
         "CE_combatRestraintState",
         "CE_analPreferenceEnabled",
         "CE_fullMapTeleport",
+        "CE_noAngelBanishLoss",
+        "CE_menuSortEnable",
+        "CE_specialHomesEnabled",
+        "CE_storyEventsUI",
+        "CE_stallCostBase",
+        "CE_stallCostApplied",
 
     ];
 
@@ -182,7 +188,8 @@
 
         "swich_extraStatusRestore",
                 
-        "myModCombatSkillOnceUsed"
+        "myModCombatSkillOnceUsed",
+        "quick_swich"
     ];
 
     const legacyOnlyVars = [

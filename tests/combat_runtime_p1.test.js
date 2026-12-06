@@ -125,6 +125,7 @@ function createEnemyStateHost(options = {}) {
         return 1;
       },
       clearTimeout: () => {},
+      ...(options.globals || {}),
     },
   });
   hostRef = host;
@@ -293,6 +294,156 @@ test('CE_EnemyState renders signed negative enemytrust text while clamping progr
   const highTrustRow = highCtx.passageContent.querySelector('.ce-enemy-state--trust');
   assert.equal(highTrustRow.querySelector('.ce-enemy-state-debug').textContent, ': 150 / 100');
   assert.equal(highTrustRow.querySelector('.ce-enemy-state-fill').style.width, '100%');
+});
+
+test('CE_EnemyState cancels and guards stale opening animation timers across rapid page transitions', () => {
+  const scheduled = [];
+  const clearedIds = [];
+  let nextTimerId = 1;
+
+  const { host, body, passageContent } = createEnemyStateHost({
+    V: {
+      enemyhealth: 100,
+      enemyhealthmax: 100,
+      enemyarousal: 0,
+      enemyarousalmax: 100,
+      enemyanger: 0,
+      enemyangermax: 100,
+      enemytrust: 0,
+      NPCList: [{ id: 0, fullDescription: 'Tester', health: 100, healthmax: 100 }],
+    },
+    globals: {
+      requestAnimationFrame: fn => fn(),
+      setTimeout: (fn, delay) => {
+        const id = nextTimerId++;
+        scheduled.push({ id, fn, delay, cancelled: false });
+        return id;
+      },
+      clearTimeout: id => {
+        clearedIds.push(id);
+        const item = scheduled.find(t => t.id === id);
+        if (item) item.cancelled = true;
+      },
+    },
+  });
+
+  // Render Passage 1 (opening animation queues 500ms timers for 100% health)
+  host.trigger(':passagedisplay');
+  assert.equal(scheduled.length, 4);
+  const passage1Timers = [...scheduled];
+  const p1HealthRow = passageContent.querySelector('.ce-enemy-state--health');
+  const p1HealthFill = p1HealthRow.querySelector('.ce-enemy-state-fill');
+  assert.equal(p1HealthFill.style.width, '0%');
+
+  // Rapidly transition to Passage 2 (enemy takes damage to 30%) BEFORE 500ms fires
+  host.V.enemyhealth = 30;
+  host.V.NPCList[0].health = 30;
+  passageContent.innerHTML = '';
+  passageContent.appendChild(new CombatElement('div'));
+  passageContent.appendChild(new CombatElement('div'));
+  passageContent.appendChild(new CombatElement('div'));
+
+  host.trigger(':passagestart');
+  host.trigger(':passagedisplay');
+
+  // All Passage 1 timers must have been cancelled via clearTimeout
+  for (const t of passage1Timers) {
+    assert.equal(clearedIds.includes(t.id), true, `timer ${t.id} should be cleared on rapid transition`);
+  }
+
+  // Even if a stale Passage 1 callback still fired (simulating browser timer race),
+  // it must NOT overwrite Passage 2's bar width or lastPercents (30%) with Passage 1's 100%
+  for (const t of passage1Timers) {
+    t.fn();
+  }
+
+  // Render Passage 3 with 30% unchanged: lastPercent must be 30% (not stale 100% from Passage 1!)
+  const rafQueue = [];
+  host.context.requestAnimationFrame = fn => { rafQueue.push(fn); };
+  passageContent.innerHTML = '';
+  passageContent.appendChild(new CombatElement('div'));
+  passageContent.appendChild(new CombatElement('div'));
+  passageContent.appendChild(new CombatElement('div'));
+
+  host.trigger(':passagestart');
+  host.trigger(':passagedisplay');
+
+  const p3HealthRow = body.querySelector('.ce-enemy-state--health');
+  assert.equal(p3HealthRow.querySelector('.ce-enemy-state-fill').style.width, '30%');
+  assert.equal(p3HealthRow.querySelector('.ce-enemy-state-fill-lag').style.width, '30%');
+});
+
+test('CE_NPCHealthBars disambiguates generic same-named NPCs without id and filters defeated NPCs', () => {
+  const rafQueue = [];
+  const { host, passageContent } = createEnemyStateHost({
+    V: {
+      enemyhealth: 100,
+      enemyhealthmax: 200,
+      enemyarousal: 0,
+      enemyarousalmax: 100,
+      enemyanger: 0,
+      enemyangermax: 100,
+      enemytrust: 0,
+      NPCList: [
+        { fullDescription: 'Thug', health: 80, healthmax: 100 },
+        { fullDescription: 'Thug', health: 20, healthmax: 100 },
+      ],
+    },
+    globals: {
+      requestAnimationFrame: fn => { rafQueue.push(fn); },
+      setTimeout: fn => { fn(); return 1; },
+      clearTimeout: () => {},
+    },
+  });
+
+  // Opening turn: flush rAF so both generic 'Thug' NPCs record their distinct percentages (80% vs 20%)
+  host.trigger(':passagedisplay');
+  while (rafQueue.length > 0) rafQueue.shift()();
+
+  // Turn 2: Thug[0] drops from 80% -> 60%, Thug[1] rises/stays 20% -> 20%.
+  // Before rAF commits, fill width reflects lastPercent for EACH NPC independently!
+  host.V.NPCList[0].health = 60;
+  passageContent.innerHTML = '';
+  passageContent.appendChild(new CombatElement('div'));
+  passageContent.appendChild(new CombatElement('div'));
+  passageContent.appendChild(new CombatElement('div'));
+
+  host.trigger(':passagestart');
+  host.trigger(':passagedisplay');
+
+  const npcRows = passageContent.querySelectorAll('.ce-npc-healthbars-content .ce-enemy-state-row');
+  assert.equal(npcRows.length, 2);
+  assert.equal(npcRows[0].querySelector('.ce-enemy-state-fill').style.width, '80%');
+  assert.equal(npcRows[0].querySelector('.ce-enemy-state-fill-lag').style.width, '80%');
+  assert.equal(npcRows[1].querySelector('.ce-enemy-state-fill').style.width, '20%');
+  assert.equal(npcRows[1].querySelector('.ce-enemy-state-fill-lag').style.width, '20%');
+
+  while (rafQueue.length > 0) rafQueue.shift()();
+
+  // Defeat Thug[0]: only 1 active NPC remains -> CE_NPCHealthBars must NOT render defeated NPC or 1-NPC foldout
+  host.V.NPCList[0].stance = 'defeated';
+  host.V.NPCList[0].health = 0;
+  passageContent.innerHTML = '';
+  passageContent.appendChild(new CombatElement('div'));
+  passageContent.appendChild(new CombatElement('div'));
+  passageContent.appendChild(new CombatElement('div'));
+
+  host.trigger(':passagestart');
+  host.trigger(':passagedisplay');
+  assert.equal(passageContent.querySelector('#CE_EnemyState_Slot_NPC'), null);
+  assert.ok(passageContent.querySelector('#CE_EnemyState_Slot_Global').querySelector('.ce-enemy-state'));
+
+  // Defeat Thug[1] too: 0 active NPCs -> CE_EnemyState must NOT render for all-defeated NPCList
+  host.V.NPCList[1].stance = 'defeated';
+  host.V.NPCList[1].health = 0;
+  passageContent.innerHTML = '';
+  passageContent.appendChild(new CombatElement('div'));
+  passageContent.appendChild(new CombatElement('div'));
+  passageContent.appendChild(new CombatElement('div'));
+
+  host.trigger(':passagestart');
+  host.trigger(':passagedisplay');
+  assert.equal(passageContent.querySelector('.ce-enemy-state'), null);
 });
 
 function createCombatRestraintHost(options = {}) {
@@ -490,6 +641,102 @@ test('CE_combatRestraint createHostAdapter safely returns false when auto-buying
   });
   assert.equal(okCase.adapter.apply('toy', 'butt plug'), true);
   assert.deepEqual(okCase.wearCalls, [{ index: 0, name: 'butt plug' }]);
+});
+
+test('CE_combatRestraint guards non-extensible setup, filters empty/defeated NPCs, and avoids invalid node.style reassignment', () => {
+  const restraint = require('../scripts/CE_combatRestraint.js');
+
+  // 1. Non-extensible/frozen setup must return false without throwing
+  const frozenTarget = { setup: Object.freeze({}) };
+  assert.equal(restraint.register(frozenTarget), false);
+  assert.equal('CECombatRestraint' in frozenTarget.setup, false);
+
+  // 2. Empty {} slots and defeated NPCs must be ignored by classifyCombat, chooseActor, and simulate
+  const vWithGhosts = {
+    combat: 1,
+    enemytype: '',
+    NPCList: [
+      {},
+      { active: 0, type: 'wolf', enemytype: 'beast' },
+      { active: 'active', stance: 'defeated', type: 'man', health: 0 },
+      { active: 'active', type: 'wolf', enemytype: 'beast', health: 50 },
+    ],
+    CE_combatRestraintConfig: {
+      enabled: true,
+      baseChance: { animal: 100, human: 100, other: 100 },
+      categoryEnabled: { toy: false, face: false, hands: true, feet: false, chastity: false },
+      overrides: { animal: { hands: 100 } },
+    },
+  };
+  assert.equal(restraint.classifyCombat(vWithGhosts), 'animal');
+  assert.equal(restraint.chooseActor(vWithGhosts, () => 0), 3);
+  const simResult = restraint.simulate(vWithGhosts, () => 0);
+  assert.equal(simResult.state.type, 'animal');
+  assert.equal(simResult.state.actorIndex, 3);
+
+  // Only empty / defeated slots left -> classifyCombat falls back to 'other' and chooseActor returns null
+  const vOnlyDefeated = {
+    combat: 1,
+    enemytype: '',
+    NPCList: [
+      {},
+      { active: 'active', stance: 'defeated', type: 'man', health: 0 },
+    ],
+  };
+  assert.equal(restraint.classifyCombat(vOnlyDefeated), 'other');
+  assert.equal(restraint.chooseActor(vOnlyDefeated, () => 0), null);
+
+  // 3. Real-DOM-like getter-only node.style must not fail with TypeError on node.style = ...
+  const createdNodes = [];
+  const strictBody = new CombatElement('body');
+  const strictDoc = {
+    body: strictBody,
+    getElementById: id => strictBody.querySelector(`#${id}`),
+    createElement(tag) {
+      const el = new CombatElement(tag);
+      const styleObj = { cssText: '', display: '' };
+      Object.defineProperty(el, 'style', {
+        enumerable: true,
+        configurable: true,
+        get() {
+          return styleObj;
+        },
+        set() {
+          throw new TypeError('Cannot assign read-only style property');
+        },
+      });
+      createdNodes.push(el);
+      return el;
+    },
+  };
+  let wore = false;
+  const strictEnv = {
+    document: strictDoc,
+    V: {
+      worn: { butt_plug: { name: 'naked' } },
+      player: {
+        inventory: {
+          sextoys: { 'butt plug': [{ name: 'butt plug', worn: false }] },
+        },
+      },
+    },
+    setup: {
+      clothes: {},
+      sextoys: [{ index: 7, name: 'butt plug', category: 'butt_plug', wearable: 1 }],
+    },
+    wikify() {},
+    buy() {},
+    wear(index, name) {
+      wore = true;
+      strictEnv.V.worn.butt_plug = { name };
+      strictEnv.V.player.inventory.sextoys[name][index].worn = true;
+    },
+  };
+  const strictAdapter = restraint.createHostAdapter(strictEnv);
+  assert.equal(strictAdapter.apply('toy', 'butt plug'), true);
+  assert.equal(wore, true);
+  assert.equal(createdNodes.length > 0, true);
+  assert.equal(createdNodes.every(node => node.style.display === 'none'), true);
 });
 
 

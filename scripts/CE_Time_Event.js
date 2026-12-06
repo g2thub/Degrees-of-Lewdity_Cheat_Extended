@@ -35,20 +35,28 @@ registerCE_genericTimeEvent(
     'onAfter',
     'CE_自動調溫',
     () => {
-        if (V.swich_auto_clothes_Warmth !== 1) return;
+        if (typeof V === "undefined" || !V || V.swich_auto_clothes_Warmth !== 1) return;
+        if (
+            typeof Weather === "undefined" ||
+            !Weather?.BodyTemperature ||
+            typeof Weather.BodyTemperature.get !== "function" ||
+            typeof Weather.BodyTemperature.set !== "function"
+        ) {
+            return;
+        }
 
         const min = 36.5;
         const max = 37.5;
 
         const now = Weather.BodyTemperature.get();
+        if (typeof now !== "number" || !Number.isFinite(now)) return;
+
         let corrected = now;
 
         if (now < min) {
             corrected = min;
-            
         } else if (now > max) {
             corrected = max;
-            
         }
 
         if (corrected !== now) {
@@ -66,50 +74,40 @@ registerCE_genericTimeEvent(
     'onDay',
     'CE_額外狀態恢復',
     () => {
-        if (!V.swich_extraStatusRestore) return; // 開關檢查
+        if (typeof V === "undefined" || !V || !V.swich_extraStatusRestore) return; // 開關檢查
 
-        const restoreTargets = {
-            pain: 0,
-            arousal: 0,
-            tiredness: 0,
-            stress: 0,
-            trauma: 0,
-            control: 1000,
-            drunk: 0,
-            drugged: 0,
-            hallucinogen: 0
+        const restoreConfig = {
+            pain: { target: 0, rate: 50, direction: 'down' },
+            arousal: { target: 0, rate: 30, direction: 'down' },
+            tiredness: { target: 0, rate: 20, direction: 'down' },
+            stress: { target: 0, rate: 15, direction: 'down' },
+            trauma: { target: 0, rate: 10, direction: 'down' },
+            control: { target: 1000, rate: 50, direction: 'up' },
+            drunk: { target: 0, rate: 50, direction: 'down' },
+            drugged: { target: 0, rate: 50, direction: 'down' },
+            hallucinogen: { target: 0, rate: 50, direction: 'down' }
         };
 
-        const restoreRates = {
-            pain: 50,
-            arousal: 30,
-            tiredness: 20,
-            stress: 15,
-            trauma: 10,
-            control: 50,
-            drunk: 50,
-            drugged: 50,
-            hallucinogen: 50
-        };
+        Object.keys(restoreConfig).forEach(key => {
+            const current = V[key];
+            if (typeof current !== "number" || !Number.isFinite(current)) return;
 
-        Object.keys(restoreTargets).forEach(key => {
-            if (typeof V[key] === "number") {
-                const target = restoreTargets[key];
-                const current = V[key];
-                const distance = target - current;
-                const rate = restoreRates[key];
-                const change = distance * 0.01 * rate;
+            const { target, rate, direction } = restoreConfig[key];
+            if (direction === 'up' && current >= target) return;
+            if (direction === 'down' && current <= target) return;
 
-                if (Math.abs(change) < 0.01) {
-                    V[key] = target;
-                } else {
-                    V[key] += change;
-                }
+            const distance = target - current;
+            const change = distance * 0.01 * rate;
 
-                // 輸出控制台
-                if (change !== 0) {
-                    console.log(`[cheat Extended][extraStatusRestore] ${key}: ${current.toFixed(2)} → ${V[key].toFixed(2)}`);
-                }
+            if (Math.abs(change) < 0.01) {
+                V[key] = target;
+            } else {
+                V[key] = current + change;
+            }
+
+            // 輸出控制台
+            if (change !== 0) {
+                console.log(`[cheat Extended][extraStatusRestore] ${key}: ${current.toFixed(2)} → ${V[key].toFixed(2)}`);
             }
         });
     }

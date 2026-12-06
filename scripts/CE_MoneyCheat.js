@@ -52,11 +52,6 @@ function _ceNormalizeIntegerPence(value) {
 
     const originalHandler = macro.handler;
 
-    // 小工具：局部駝峰化
-    const toCamelCaseLocal = str => str
-        .replace(/[_\s]+(.)?/g, (_, c) => c ? c.toUpperCase() : '')
-        .replace(/^(.)/, (_, c) => c.toLowerCase());
-
 
     /*---------------------------------------------------------
      * 初始化 CE 變數（確保 V 存在後才啟動）
@@ -90,13 +85,20 @@ function _ceNormalizeIntegerPence(value) {
         return true;
     }
 
-    if (!initMoneyVars() && typeof setInterval === "function") {
-        const interval = setInterval(() => {
-            if (initMoneyVars() && typeof clearInterval === "function") {
-                clearInterval(interval);
+    function registerMoneyInitHook() {
+        if (initMoneyVars()) return;
+        if (typeof $ !== "function" || typeof document === "undefined") return;
+        const onReady = () => {
+            if (initMoneyVars()) {
+                $(document).off(":storyready", onReady);
+                $(document).off(":passagestart", onReady);
             }
-        }, 50);
+        };
+        $(document).one(":storyready", onReady);
+        $(document).on(":passagestart", onReady);
     }
+
+    registerMoneyInitHook();
 
 
     /*---------------------------------------------------------
@@ -113,12 +115,10 @@ function _ceNormalizeIntegerPence(value) {
             }
 
             let amount = Number(rawAmount);
-            let source = args[1];
+            const source = args[1];
             const optional = (args[2] && typeof args[2] === "object") ? args[2] : {};
 
             optional._CE_macroTriggered = true;
-
-            let modified = false;
 
             // 收支倍率處理
             if (vars?.CE_moneyCheat) {
@@ -132,21 +132,15 @@ function _ceNormalizeIntegerPence(value) {
                 if (amount > 0 && inMult > 1) {
                     console.log(`[Cheat Extended] 💰 收入 ${amount} → ${amount * inMult}`);
                     amount *= inMult;
-                    modified = true;
                 }
 
                 else if (amount < 0 && outMult >= 0 && outMult < 1) {
                     console.log(`[Cheat Extended] 💸 支出 ${amount} → ${amount * outMult}`);
                     amount *= outMult;
-                    modified = true;
                 }
             }
 
             amount = normalizeIntegerPence(amount);
-
-            if (modified && typeof source === "string" && source.length > 0) {
-                source = toCamelCaseLocal(source + "_modifiedByCE");
-            }
 
 
             /*---------------------------------------------------------
@@ -163,15 +157,9 @@ function _ceNormalizeIntegerPence(value) {
                     let callCtx = this;
                     if (Array.isArray(this?.args)) {
                         this.args[0] = amount;
-                        if (modified && typeof source === "string" && source.length > 0) {
-                            this.args[1] = source;
-                        }
                     } else {
                         const nextArgs = Array.from(args);
                         nextArgs[0] = amount;
-                        if (modified && typeof source === "string" && source.length > 0) {
-                            nextArgs[1] = source;
-                        }
                         callCtx = Object.assign(Object.create(Object.getPrototypeOf(this || {})), this, { args: nextArgs });
                     }
                     originalHandler.call(callCtx);
@@ -394,6 +382,13 @@ function registerMoneyWatchEvent() {
         }
 
         if (!_ceIsFiniteNumber(vars.money)) {
+            if (_ceIsFiniteNumber(lastMoney)) {
+                console.warn(`[Cheat Extended] ❌ V.money 異常=>${vars.money}，無法路由非宏變動`);
+                console.warn(`[Cheat Extended] ⚠️ 嘗試恢復：`);
+                vars.money = Number(lastMoney);
+                vars.CE_moneyChangeQueue = [];
+                console.warn(`[Cheat Extended] ⚠️ V.money => ${vars.money}`);
+            }
             return;
         }
 
@@ -415,13 +410,7 @@ function registerMoneyWatchEvent() {
 
             // ⭐ 偵測到非經由宏金錢變動Todo：
 
-            if (!_ceIsFiniteNumber(vars.money)) {
-                console.warn(`[Cheat Extended] ❌ V.money 異常=>${vars.money}，無法路由非宏變動`);
-                console.warn(`[Cheat Extended] ⚠️ 嘗試恢復：`);
-                vars.money = lastMoney;
-                console.warn(`[Cheat Extended] ⚠️ V.money => ${vars.money}`);
-
-            } else if (typeof Wikifier !== "undefined" && typeof Wikifier?.wikifyEval === "function") {
+            if (typeof Wikifier !== "undefined" && typeof Wikifier?.wikifyEval === "function") {
 
                 try {
                     // 嘗試先扣掉 V.money，然後透過 <<money>> 宏路由

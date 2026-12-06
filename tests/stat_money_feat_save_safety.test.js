@@ -249,6 +249,146 @@ test('CE_statControl macro hooks: avoid NaN after clearCEVars or save load and g
   assert.equal(applied[5].args[0], 'not-a-number');
 });
 
+test('CE_statControl disables production DEBUG/duplicate-hook log spam unless V.debug == 1', () => {
+  const bus = createJqBus();
+  const logs = [];
+  const warns = [];
+  const macros = new Map([
+    ['pain', { handler() {} }],
+    ['stress', { handler() {} }],
+  ]);
+
+  const V = {
+    debug: 0,
+    CE_VarHook_enable: false,
+    CE_painCheat: false,
+    pain: 10,
+    stress: 20,
+  };
+
+  const ctx = runScript('scripts/CE_statControl.js', {
+    console: {
+      log: (...args) => logs.push(args.join(' ')),
+      warn: (...args) => warns.push(args.join(' ')),
+      error() {},
+    },
+    document: {},
+    $: bus.$,
+    V,
+    State: { variables: V },
+    setup: {},
+    Macro: { get: name => macros.get(name) || null },
+  });
+
+  // Trigger multiple passage transitions, stat writes, and macro executions with debug disabled
+  bus.trigger(':passagestart');
+  bus.trigger(':passagedisplay');
+  bus.trigger(':passagestart');
+  bus.trigger(':passagedisplay');
+
+  V.pain += 5;
+  V.CE_VarHook_enable = true;
+  V.stress += 10;
+  macros.get('pain').handler.call({ args: [4] });
+  macros.get('stress').handler.call({ args: [5] });
+
+  assert.deepEqual(logs, [], 'expected zero console.log spam when V.debug != 1');
+  assert.deepEqual(warns, [], 'expected zero duplicate-hook/missing-macro console.warn spam when V.debug != 1');
+
+  // Enabling V.debug = 1 turns VarHook/macroHook debug logging back on
+  V.debug = 1;
+  V.CE_painCheat = true;
+  V.CE_painMultiplier = 2;
+  V.pain += 5;
+  macros.get('pain').handler.call({ args: [3] });
+  assert.equal(logs.length > 0, true, 'expected debug logs when V.debug == 1');
+  assert.equal(typeof ctx.VarHook, 'object');
+});
+
+test('CE_statControl macro lock uses re-entrant depth tracking across nested hooked macros', () => {
+  const bus = createJqBus();
+  const macros = new Map();
+  let stressLockInsideOuterAfterInner = null;
+  let stressValAfterOuter = null;
+
+  const V = {
+    debug: 0,
+    CE_VarHook_enable: true,
+    CE_painCheat: true,
+    CE_painMultiplier: 2,
+    CE_stressCheat: true,
+    CE_stressMultiplier: 3,
+    pain: 10,
+    stress: 100,
+  };
+  const setupObj = {};
+
+  macros.set('pain', {
+    handler() {
+      V.pain += Number(this.args[0] || 0);
+      if (this.args[1] === 'throw') {
+        throw new Error('inner macro error');
+      }
+    },
+  });
+
+  macros.set('stress', {
+    handler() {
+      // Nested hooked macro invocation (simulating a macro calling another hooked macro)
+      macros.get('pain').handler.call({ args: [5] });
+      stressLockInsideOuterAfterInner = setupObj.CE_macroLock;
+      // Because outer <<stress>> is still active, VarHook must STILL see CE_macroLock active
+      V.stress += Number(this.args[0] || 0);
+      stressValAfterOuter = V.stress;
+    },
+  });
+
+  runScript('scripts/CE_statControl.js', {
+    console: { log() {}, warn() {}, error() {} },
+    document: {},
+    $: bus.$,
+    V,
+    State: { variables: V },
+    setup: setupObj,
+    Macro: { get: name => macros.get(name) || null },
+  });
+
+  bus.trigger(':passagestart');
+  bus.trigger(':passagedisplay');
+
+  // Outer <<stress 10>> multiplies arg by 3 -> +30 inside handler; VarHook must NOT multiply it again
+  macros.get('stress').handler.call({ args: [10] });
+  assert.equal(Boolean(stressLockInsideOuterAfterInner), true, 'CE_macroLock must stay active after inner macro finishes');
+  assert.equal(stressValAfterOuter, 130, 'VarHook must remain locked during remainder of outer macro');
+  assert.equal(V.pain, 20, 'inner <<pain 5>> scaled once by macroHook (5*2)');
+  assert.equal(Boolean(setupObj.CE_macroLock), false, 'CE_macroLock must clear after outer macro finishes');
+
+  // Even when inner macro throws, outer lock depth remains true until outer macro unwinds
+  let lockDuringCatch = null;
+  macros.set('trauma', {
+    handler() {
+      try {
+        macros.get('pain').handler.call({ args: [2, 'throw'] });
+      } catch (_err) {
+        lockDuringCatch = setupObj.CE_macroLock;
+      }
+      V.trauma = (V.trauma || 0) + 10;
+    },
+  });
+  V.trauma = 0;
+  V.CE_traumaCheat = true;
+  V.CE_traumaMultiplier = 5;
+  bus.trigger(':passagedisplay');
+  macros.get('trauma').handler.call({ args: [1] });
+  assert.equal(Boolean(lockDuringCatch), true, 'CE_macroLock must stay active when inner macro throws inside outer macro');
+  assert.equal(V.trauma, 10, 'VarHook must remain locked during outer macro after inner throw');
+  assert.equal(Boolean(setupObj.CE_macroLock), false);
+
+  // Subsequent direct non-macro stat writes still trigger VarHook normally
+  V.stress += 10;
+  assert.equal(V.stress, 160);
+});
+
 test('CE_MoneyCheat macro hook: outputs finite integer pence, avoids double-hook, and falls back to originalHandler', () => {
   // 1. With global money() absent, falls back to originalHandler and rounds fractional pence
   const V = {
@@ -340,15 +480,17 @@ test('CE_MoneyCheat macro hook: outputs finite integer pence, avoids double-hook
     clearInterval() {},
   });
 
-  // 1 * 0.1 = 0.1 -> rounds to 0, -1 * 0.1 = -0.1 -> rounds to 0 (no -0)
+  // 1 * 0.1 = 0.1 -> rounds to 0, -1 * 0.1 = -0.1 -> rounds to 0 (no -0), source preserved
   macro2.handler.call({ args: [-1, 'fee'] });
   assert.equal(Object.is(moneyCalls[0].amount, 0), true);
+  assert.equal(moneyCalls[0].source, 'fee');
   assert.equal(V2.money, 500);
-  assert.deepEqual(JSON.parse(JSON.stringify(V2.CE_moneyChangeQueue)), [{ delta: 0, source: 'feeModifiedByCE' }]);
+  assert.deepEqual(JSON.parse(JSON.stringify(V2.CE_moneyChangeQueue)), [{ delta: 0, source: 'fee' }]);
 
-  // 7 * 2.5 = 17.5 -> 18
+  // 7 * 2.5 = 17.5 -> 18, original source 'dance_tip' preserved
   macro2.handler.call({ args: [7, 'dance_tip'] });
   assert.equal(moneyCalls[1].amount, 18);
+  assert.equal(moneyCalls[1].source, 'dance_tip');
   assert.equal(V2.money, 518);
 });
 
@@ -496,6 +638,95 @@ test('CE_MoneyCheat watch: snaps float drift, resets baseline on Save.onLoad / u
   onSecAction();
   assert.equal(wikified.length, 1);
   assert.equal(saveB.money, 400);
+});
+
+test('CE_MoneyCheat avoids setInterval polling, preserves fallback source, and handles NaN balances cleanly', () => {
+  // 1. Unready V at boot must NOT start an unbounded setInterval poll; initializes on :storyready once V appears
+  const bus = createJqBus();
+  let setIntervalCalls = 0;
+  const stateObj = { variables: undefined };
+  const origCalls = [];
+  const macro = {
+    handler() {
+      origCalls.push([...this.args]);
+      if (stateObj.variables && Number.isFinite(stateObj.variables.money)) {
+        stateObj.variables.money += Number(this.args[0]);
+      }
+    },
+  };
+  let onSecAction = null;
+  const onLoadCallbacks = [];
+  const wikified = [];
+
+  const ctx = runScript('scripts/CE_MoneyCheat.js', {
+    console: { log() {}, warn() {}, error() {} },
+    document: {},
+    $: bus.$,
+    get V() {
+      return stateObj.variables;
+    },
+    State: stateObj,
+    Save: { onLoad: { add: fn => onLoadCallbacks.push(fn) } },
+    Macro: { get: name => (name === 'money' ? macro : null) },
+    Wikifier: { wikifyEval: code => wikified.push(code) },
+    modUtils: {
+      getLogger: () => ({ log() {}, error() {} }),
+      getAnyModByNameNoAlias: name => (name === 'maplebirch' ? { name: 'maplebirch' } : undefined),
+    },
+    maplebirch: {
+      dynamic: {
+        regTimeEvent(_e, _n, cfg) {
+          onSecAction = cfg.action;
+        },
+      },
+    },
+    setInterval: () => {
+      setIntervalCalls += 1;
+      return 1;
+    },
+    clearInterval() {},
+  });
+
+  assert.equal(setIntervalCalls, 0, 'CE_MoneyCheat must not spawn setInterval polling when V is unready');
+
+  const lateV = { money: 1000 };
+  stateObj.variables = lateV;
+  bus.trigger(':storyready');
+  assert.equal(lateV.CE_moneyCheat, false);
+  assert.equal(lateV.CE_moneyInMultiplier, 2);
+  assert.equal(lateV.CE_moneyOutMultiplier, 0.5);
+  assert.equal(lateV.CE_moneyWatchEnabled, false);
+
+  // Subsequent :passagestart after clearCEVars must NOT resurrect cleared multipliers
+  delete lateV.CE_moneyInMultiplier;
+  bus.trigger(':passagestart');
+  assert.equal('CE_moneyInMultiplier' in lateV, false);
+
+  // 2. Fallback originalHandler preserves original source name instead of mutating it
+  lateV.CE_moneyCheat = true;
+  lateV.CE_moneyInMultiplier = 2;
+  macro.handler.call({ args: [50, 'stall_rent'] });
+  assert.deepEqual(origCalls[0], [100, 'stall_rent']);
+  assert.equal(lateV.money, 1100);
+
+  // 3. NaN / Infinity balances are handled cleanly without poisoning V.money or passing NaN to <<money>>
+  lateV.CE_moneyWatchEnabled = true;
+  assert.equal(ctx.CE_moneyWatch(1100), 0);
+  assert.equal(ctx.CE_moneyWatch(Number.NaN), 0);
+  onSecAction(); // Establishes finite baseline = 1100
+  lateV.money = Number.NaN;
+  assert.equal(ctx.CE_moneyWatch(1100), 0);
+  onSecAction();
+  assert.equal(lateV.money, 1100, 'moneyWatchAction should restore last valid balance when V.money turns NaN');
+  assert.equal(wikified.length, 0);
+
+  // Starting watch on a loaded save where V.money is already NaN (lastMoney === null) must not crash or write null
+  const nanWatchV = { money: Number.NaN, CE_moneyWatchEnabled: true };
+  stateObj.variables = nanWatchV;
+  for (const fn of onLoadCallbacks) fn();
+  onSecAction();
+  assert.equal(Number.isNaN(nanWatchV.money), true);
+  assert.equal(wikified.length, 0);
 });
 
 function createMinimalDocument() {

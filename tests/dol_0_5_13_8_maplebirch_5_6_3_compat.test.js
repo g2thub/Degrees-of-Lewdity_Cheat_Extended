@@ -185,6 +185,44 @@ test('framework_detector accepts MapleBirch 5.6.3 and alerts on older versions',
   assert.equal(oldAlerts[0].html.includes('v5.6.3'), true);
 });
 
+test('framework_detector settles cleanly without hanging when modSweetAlert2Mod.fire rejects, throws, or skips willClose', async () => {
+  async function runWithFire(fireImpl) {
+    let plugin = null;
+    const warns = [];
+    runScript('scriptEarly/framework_detector.js', {
+      console,
+      modSC2DataManager: {
+        getAddonPluginManager: () => ({
+          registerAddonPlugin: (_mod, _addon, p) => { plugin = p; },
+        }),
+      },
+      modUtils: {
+        getLogger: () => ({ log() {}, warn: (...a) => warns.push(a), error() {} }),
+        getAnyModByNameNoAlias: () => undefined,
+        getMod: () => undefined,
+      },
+      modSweetAlert2Mod: { fire: fireImpl },
+    });
+
+    const raceResult = await Promise.race([
+      plugin.afterInjectEarlyLoad().then(() => 'settled'),
+      new Promise(resolve => setTimeout(() => resolve('hung'), 50)),
+    ]);
+    return { raceResult, warns };
+  }
+
+  const rejected = await runWithFire(() => Promise.reject(new Error('swal rejected')));
+  assert.equal(rejected.raceResult, 'settled');
+  assert.equal(rejected.warns.length > 0, true);
+
+  const syncThrow = await runWithFire(() => { throw new Error('swal threw synchronously'); });
+  assert.equal(syncThrow.raceResult, 'settled');
+  assert.equal(syncThrow.warns.length > 0, true);
+
+  const resolvedNoHook = await runWithFire(() => Promise.resolve({ isConfirmed: true }));
+  assert.equal(resolvedNoHook.raceResult, 'settled');
+});
+
 test('CE_tattoo uses maplebirch.tool.patch.bodywriting.add under MapleBirch 5.6.3', () => {
   const added = [];
   let applied = 0;

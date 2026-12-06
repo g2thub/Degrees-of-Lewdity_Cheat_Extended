@@ -995,3 +995,159 @@ test('Slice 7: CE_portableWardrobe aligns clothing shop blocking with CE_fullMap
     assert.equal(molNoFire.host.setup.CEPortableWardrobe.active, true);
   }
 });
+
+test('Widgets Dance Audience and Widgets Market patches respect enable switches, avoid NaN, and stay idempotent across re-renders', () => {
+  const dancePatch = readText('addon-replace/Widgets Dance Audience.txt');
+  const market1Patch = readText('addon-replace/Widgets Market_1.txt');
+  const market2Patch = readText('addon-replace/Widgets Market_2.txt');
+
+  // 1. Dance Audience: disabled switch must not multiply $dancetip or reset $dancetip_FIX
+  const vDanceOff = { dancetip: 100, mathstrait: 4, dance_reward_swich: 0, dancetip_FIX: 5 };
+  evalWidgetLines(dancePatch, vDanceOff, {});
+  assert.equal(vDanceOff.dancetip, 200);
+  assert.equal(vDanceOff.dancetip_FIX, 5);
+
+  // Enabled with undefined / NaN multiplier falls back safely to 1x
+  for (const badFix of [undefined, Number.NaN, 'bad', -2]) {
+    const vDanceBad = { dancetip: 100, mathstrait: 4, dance_reward_swich: 1, dancetip_FIX: badFix };
+    evalWidgetLines(dancePatch, vDanceBad, {});
+    assert.equal(vDanceBad.dancetip, 200);
+  }
+
+  // Enabled with valid multiplier scales once
+  const vDanceOn = { dancetip: 100, mathstrait: 4, dance_reward_swich: 1, dancetip_FIX: 3 };
+  evalWidgetLines(dancePatch, vDanceOn, {});
+  assert.equal(vDanceOn.dancetip, 600);
+
+  // 2. Market_1: disabled switch must not multiply $stall_cost or reset $stall_cost_FIX
+  const vMarketOff = { stall_cost: 120, black_storeswich: 0, stall_cost_FIX: 4 };
+  evalWidgetLines(market1Patch, vMarketOff, {});
+  assert.equal(vMarketOff.stall_cost, 120);
+  assert.equal(vMarketOff.stall_cost_FIX, 4);
+
+  // Enabled: repeated widget re-renders must NOT compound $stall_cost (100 * 3 = 300, not 900/2700!)
+  const vMarketOn = { stall_cost: 100, black_storeswich: 1, stall_cost_FIX: 3 };
+  evalWidgetLines(market1Patch, vMarketOn, {});
+  assert.equal(vMarketOn.stall_cost, 300);
+  evalWidgetLines(market1Patch, vMarketOn, {});
+  evalWidgetLines(market1Patch, vMarketOn, {});
+  assert.equal(vMarketOn.stall_cost, 300);
+
+  // Adjusting $stall_cost_FIX recomputes from base cost without compounding
+  vMarketOn.stall_cost_FIX = 5;
+  evalWidgetLines(market1Patch, vMarketOn, {});
+  assert.equal(vMarketOn.stall_cost, 500);
+
+  // Turning black store switch off restores base cost cleanly
+  vMarketOn.black_storeswich = 0;
+  evalWidgetLines(market1Patch, vMarketOn, {});
+  assert.equal(vMarketOn.stall_cost, 100);
+
+  // New customer sale with new base cost scales cleanly, and invalid $stall_cost_FIX falls back to 1
+  vMarketOn.black_storeswich = 1;
+  vMarketOn.stall_cost_FIX = 3;
+  vMarketOn.stall_cost = 250;
+  evalWidgetLines(market1Patch, vMarketOn, {});
+  assert.equal(vMarketOn.stall_cost, 750);
+
+  const vMarketBad = { stall_cost: 100, black_storeswich: 1, stall_cost_FIX: Number.NaN };
+  evalWidgetLines(market1Patch, vMarketBad, {});
+  assert.equal(vMarketBad.stall_cost, 100);
+
+  // 3. Market_2: falls back to [11, 30] when enabled before UI init ($black_store_FIX_MIN/MAX undefined)
+  const randomCalls = [];
+  const vMarket2 = {
+    black_storeswich: 1,
+    stall_amount: 1,
+    stall_foodstuff: 'apple',
+    foodstuff: { apple: { amount: 5 } },
+  };
+  evalWidgetLines(market2Patch, vMarket2, {}, {
+    random: (min, max) => {
+      randomCalls.push([min, max]);
+      return min;
+    },
+  });
+  assert.deepEqual(randomCalls, [[11, 30]]);
+  assert.equal(vMarket2.stall_amount, 11);
+});
+
+test('CE_Time_Event guards NaN/missing body temperature and never pulls V.control downward above 1000', () => {
+  const registered = new Map();
+  let tempReading = Number.NaN;
+  const setCalls = [];
+  const mbMod = { name: 'maplebirch', version: '5.6.3' };
+
+  const V = {
+    swich_auto_clothes_Warmth: 1,
+    swich_extraStatusRestore: true,
+    pain: 100,
+    arousal: -10,
+    tiredness: Number.NaN,
+    stress: Infinity,
+    trauma: 0,
+    control: 1500,
+    drunk: 50,
+    drugged: 0,
+    hallucinogen: 0,
+  };
+
+  const host = createFakeHost({
+    V,
+    globals: {
+      modUtils: {
+        getLogger: () => ({ log() {}, warn() {}, error() {} }),
+        getAnyModByNameNoAlias: name => (name === 'maplebirch' ? mbMod : undefined),
+      },
+      maplebirch: {
+        dynamic: {
+          regTimeEvent: (_type, name, cfg) => registered.set(name, cfg.action),
+        },
+      },
+      Weather: {
+        BodyTemperature: {
+          get: () => tempReading,
+          set: val => setCalls.push(val),
+        },
+      },
+    },
+  });
+
+  host.runScript('scripts/CE_Time_Event.js');
+  const thermo = registered.get('CE_自動調溫');
+  const restore = registered.get('CE_額外狀態恢復');
+  assert.equal(typeof thermo, 'function');
+  assert.equal(typeof restore, 'function');
+
+  // 1. Auto-thermo ignores NaN / undefined / Infinity and missing Weather without throwing or calling set(NaN)
+  for (const badTemp of [Number.NaN, undefined, null, Infinity, 'bad']) {
+    tempReading = badTemp;
+    assert.doesNotThrow(() => thermo());
+  }
+  assert.deepEqual(setCalls, []);
+
+  tempReading = 35.0;
+  thermo();
+  tempReading = 39.2;
+  thermo();
+  assert.deepEqual(setCalls, [36.5, 37.5]);
+
+  const savedWeather = host.context.Weather;
+  host.context.Weather = undefined;
+  assert.doesNotThrow(() => thermo());
+  host.context.Weather = savedWeather;
+
+  // 2. Extra status restore keeps control >= 1000 untouched, leaves NaN/Infinity untouched, and restores normal stats
+  restore();
+  assert.equal(V.control, 1500, 'control already above 1000 must NOT be pulled downward');
+  assert.equal(V.pain, 50);
+  assert.equal(V.arousal, -10, 'negative arousal must not be pulled upward');
+  assert.equal(Number.isNaN(V.tiredness), true);
+  assert.equal(V.stress, Infinity);
+  assert.equal(V.drunk, 25);
+
+  // Control below 1000 still restores upward toward 1000
+  V.control = 400;
+  restore();
+  assert.equal(V.control, 700);
+});

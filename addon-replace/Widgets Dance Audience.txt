@@ -1,9 +1,7 @@
 				<<set $dancetip *= 1 + ($mathstrait / 4)>>
-				
-				
-				<<if $dancetip_FIX is undefined>>
-					<<set $dancetip_FIX to 1>>
+				<<if $dance_reward_swich is 1>>
+					<<set _ce_dancetip_num to Number($dancetip_FIX)>>
+					<<set _ce_dancetip_mult to ($dancetip_FIX isnot "" and $dancetip_FIX isnot null and typeof $dancetip_FIX isnot "boolean" and Number.isFinite(_ce_dancetip_num) and _ce_dancetip_num gte 0) ? _ce_dancetip_num : 1>>
+					<<set $dancetip to $dancetip * _ce_dancetip_mult>>
 				<</if>>
-				
-				<<set $dancetip to $dancetip * $dancetip_FIX>>
 				<br>

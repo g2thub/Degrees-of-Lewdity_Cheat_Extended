@@ -1,4 +1,13 @@
 	<<if $black_storeswich is 1>>
-		<<set $stall_amount to random($black_store_FIX_MIN, $black_store_FIX_MAX)>>
+		<<set _ce_min_num to Number($black_store_FIX_MIN)>>
+		<<set _ce_max_num to Number($black_store_FIX_MAX)>>
+		<<set _ce_bs_min to ($black_store_FIX_MIN isnot "" and $black_store_FIX_MIN isnot null and typeof $black_store_FIX_MIN isnot "boolean" and Number.isFinite(_ce_min_num) and _ce_min_num gte 0) ? _ce_min_num : 11>>
+		<<set _ce_bs_max to ($black_store_FIX_MAX isnot "" and $black_store_FIX_MAX isnot null and typeof $black_store_FIX_MAX isnot "boolean" and Number.isFinite(_ce_max_num) and _ce_max_num gte 0) ? _ce_max_num : 30>>
+		<<if _ce_bs_min gt _ce_bs_max>>
+			<<set _ce_bs_tmp to _ce_bs_min>>
+			<<set _ce_bs_min to _ce_bs_max>>
+			<<set _ce_bs_max to _ce_bs_tmp>>
+		<</if>>
+		<<set $stall_amount to random(_ce_bs_min, _ce_bs_max)>>
 	<</if>>
 	<<if $stall_amount gte $foodstuff[$stall_foodstuff].amount>>
