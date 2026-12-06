@@ -240,6 +240,21 @@
         return "night";
     }
 
+    const DOL_EPOCH_MS = Date.UTC(2022, 8, 4, 7, 0, 0);
+
+    function deriveUtcClock(timeStamp) {
+        if (!Number.isFinite(timeStamp)) return null;
+        const d = new Date(DOL_EPOCH_MS + (timeStamp * 1000));
+        return {
+            year: d.getUTCFullYear(),
+            month: d.getUTCMonth() + 1,
+            monthDay: d.getUTCDate(),
+            hour: d.getUTCHours(),
+            minute: d.getUTCMinutes(),
+            weekDay: d.getUTCDay() + 1,
+        };
+    }
+
     function resolveTimeSpec(timeSpec, ctx = {}) {
         if (timeSpec == null) return [];
         const { host, vars } = ctx;
@@ -264,37 +279,37 @@
         const dayStateKey = typeof requestedDayState === "string" ? requestedDayState.toLowerCase() : null;
         const hasDateFields = timeSpec.year != null || timeSpec.month != null
             || timeSpec.monthDay != null || timeSpec.day != null;
+        const fallbackClock = deriveUtcClock(vars?.timeStamp);
         const resolvedHour = Number.isFinite(timeSpec.hour)
             ? timeSpec.hour
             : (dayStateKey && Object.prototype.hasOwnProperty.call(DAYSTATE_DEFAULT_HOURS, dayStateKey)
                 ? DAYSTATE_DEFAULT_HOURS[dayStateKey]
-                : (Number.isFinite(timeApi?.hour) ? timeApi.hour : 0));
+                : (Number.isFinite(timeApi?.hour) ? timeApi.hour : (fallbackClock?.hour ?? 0)));
         const resolvedMinute = Number.isFinite(timeSpec.minute)
             ? timeSpec.minute
-            : (Number.isFinite(timeApi?.minute) ? timeApi.minute : 0);
+            : (Number.isFinite(timeApi?.minute) ? timeApi.minute : (fallbackClock?.minute ?? 0));
         const resolvedSecond = Number.isFinite(timeSpec.second) ? timeSpec.second : 0;
 
         if (hasDateFields) {
             const baseDate = timeApi?.date || {};
-            const year = Number.isFinite(timeSpec.year) ? timeSpec.year : (Number.isFinite(baseDate.year) ? baseDate.year : 2022);
-            const month = Number.isFinite(timeSpec.month) ? timeSpec.month : (Number.isFinite(baseDate.month) ? baseDate.month : 9);
+            const year = Number.isFinite(timeSpec.year) ? timeSpec.year : (Number.isFinite(baseDate.year) ? baseDate.year : (fallbackClock?.year ?? 2022));
+            const month = Number.isFinite(timeSpec.month) ? timeSpec.month : (Number.isFinite(baseDate.month) ? baseDate.month : (fallbackClock?.month ?? 9));
             const monthDay = Number.isFinite(timeSpec.monthDay)
                 ? timeSpec.monthDay
-                : (Number.isFinite(timeSpec.day) ? timeSpec.day : (Number.isFinite(baseDate.day) ? baseDate.day : 4));
+                : (Number.isFinite(timeSpec.day) ? timeSpec.day : (Number.isFinite(baseDate.day) ? baseDate.day : (fallbackClock?.monthDay ?? 4)));
 
             if (typeof host?.DateTime === "function" && typeof timeApi?.setDate === "function") {
                 const dt = new host.DateTime(year, month, monthDay, resolvedHour, resolvedMinute, resolvedSecond);
                 timeApi.setDate(dt);
             } else {
-                const baseStart = Date.UTC(2022, 8, 4, 7, 0, 0);
-                const targetTs = Math.floor((Date.UTC(year, month - 1, monthDay, resolvedHour, resolvedMinute, resolvedSecond) - baseStart) / 1000);
+                const targetTs = Math.floor((Date.UTC(year, month - 1, monthDay, resolvedHour, resolvedMinute, resolvedSecond) - DOL_EPOCH_MS) / 1000);
                 if (vars) vars.timeStamp = targetTs;
                 if (typeof timeApi?.set === "function") timeApi.set(targetTs);
             }
             writes.push({ path: "V.timeStamp", value: vars?.timeStamp });
         } else {
             if (Number.isFinite(timeSpec.weekDay)) {
-                const currentWeekDay = Number.isFinite(timeApi?.weekDay) ? timeApi.weekDay : 1;
+                const currentWeekDay = Number.isFinite(timeApi?.weekDay) ? timeApi.weekDay : (fallbackClock?.weekDay ?? 1);
                 const deltaDays = (timeSpec.weekDay - currentWeekDay + 7) % 7;
                 if (deltaDays > 0) {
                     const currentTs = Number.isFinite(vars?.timeStamp) ? vars.timeStamp : 0;
@@ -307,8 +322,9 @@
                 if (typeof timeApi?.setTime === "function") {
                     timeApi.setTime(resolvedHour, resolvedMinute);
                 } else if (typeof timeApi?.set === "function" && Number.isFinite(vars?.timeStamp)) {
-                    const baseDay = Math.floor(vars.timeStamp / 86400) * 86400;
-                    const nextTs = baseDay + (resolvedHour * 3600) + (resolvedMinute * 60);
+                    const clock = deriveUtcClock(vars.timeStamp);
+                    const nextMs = Date.UTC(clock.year, clock.month - 1, clock.monthDay, resolvedHour, resolvedMinute, resolvedSecond);
+                    const nextTs = Math.floor((nextMs - DOL_EPOCH_MS) / 1000);
                     vars.timeStamp = nextTs;
                     timeApi.set(nextTs);
                 } else if (vars) {
@@ -430,9 +446,37 @@
         }, namespace);
     }
 
+    function readPreservedStoryEventsUI(host, apis) {
+        const candidates = [apis?.variables, host?.V];
+        for (const rootObj of candidates) {
+            if (rootObj && typeof rootObj === "object"
+                && Object.prototype.hasOwnProperty.call(rootObj, "CE_storyEventsUI")
+                && rootObj.CE_storyEventsUI
+                && typeof rootObj.CE_storyEventsUI === "object") {
+                return cloneValue(rootObj.CE_storyEventsUI, new Map(), host);
+            }
+        }
+        return undefined;
+    }
+
+    function writePreservedStoryEventsUI(host, apis, preserved) {
+        if (preserved === undefined) return;
+        const targets = [apis?.variables, host?.V, apis?.state?.active?.variables];
+        const written = new Set();
+        for (const target of targets) {
+            if (target && typeof target === "object" && !written.has(target)) {
+                written.add(target);
+                target.CE_storyEventsUI = cloneValue(preserved, new Map(), host);
+            }
+        }
+    }
+
     function restoreStateSnapshot(host, snap, options = {}) {
         if (!snap) return { ok: false, navigated: false };
         let apis = resolveHostApis(host);
+        const preservedStoryEventsUI = options.preserveStoryEventsUI === true
+            ? readPreservedStoryEventsUI(host, apis)
+            : undefined;
 
         if (Array.isArray(apis.state?.history) && Array.isArray(snap.history)) {
             apis.state.history.splice(0, apis.state.history.length, ...cloneValue(snap.history, new Map(), host));
@@ -447,8 +491,8 @@
             assignWritableProperty(apis.state, "turns", snap.turns);
         }
         if (snap.activeIdx != null && apis.state) {
-            assignWritableProperty(apis.state, "activeIdx", snap.activeIdx);
-            assignWritableProperty(apis.state, "activeIndex", snap.activeIdx);
+            if ("activeIdx" in apis.state) assignWritableProperty(apis.state, "activeIdx", snap.activeIdx);
+            if ("activeIndex" in apis.state) assignWritableProperty(apis.state, "activeIndex", snap.activeIdx);
         }
 
         const needsStateSync = Boolean(
@@ -490,6 +534,7 @@
         if (host?.T && typeof host.T === "object" && host.T !== apis.temporary && snap.temporary) {
             restoreObjectInPlace(host.T, snap.temporary, host);
         }
+        writePreservedStoryEventsUI(host, apis, preservedStoryEventsUI);
 
         if (options.restoreStorage && apis.storage) {
             const rawSetItem = apis.storage.setItem?._ceSandboxOriginal || apis.storage.setItem;
@@ -1020,6 +1065,7 @@
             const restored = restoreStateSnapshot(host, currentSnapshot, {
                 restoreStorage: true,
                 navigate: options.navigate !== false,
+                preserveStoryEventsUI: options.preserveStoryEventsUI !== false,
             });
 
             active = false;

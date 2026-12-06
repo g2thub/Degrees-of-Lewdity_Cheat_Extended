@@ -17,7 +17,7 @@
 			</label>
 			&nbsp;
 			<label>
-				<<checkbox "$CE_fullMapTeleport.config.dangerMode" false true>> 危险模式（全段落）
+				<<checkbox "$CE_fullMapTeleport.config.dangerMode" false true autocheck>> 危险模式（全段落）
 			</label>
 			&nbsp;
 			<<button "刷新列表">><<replace #CE_fmt_list>><<CE_fullMapTeleportList>><</replace>><</button>>
@@ -30,7 +30,10 @@
 					V.CE_fullMapTeleport.config.dangerMode = false;
 					await api.enableDangerMode(V, adapter);
 				}
-			})()>><<replace #CE_fmt_list>><<CE_fullMapTeleportList>><</replace>><</button>>
+				const cb = document.getElementById("CE_fullMapTeleportRoot")?.querySelector('input[type="checkbox"]');
+				if (cb) cb.checked = Boolean(V.CE_fullMapTeleport.config.dangerMode);
+				window.CE_fmt_refresh?.();
+			})()>><</button>>
 			<hr>
 			<div id="CE_fmt_list"><<CE_fullMapTeleportList>></div>
 		</div>

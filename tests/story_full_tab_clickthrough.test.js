@@ -8,7 +8,6 @@ const poolPinMod = require('../scripts/CE_StoryPoolPin.js');
 const widgetMod = require('../scripts/CE_StoryWidgetTrigger.js');
 const chastityMod = require('../scripts/CE_StoryChastityOverride.js');
 const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
-const direct = require('../scripts/CE_StoryDirectEntryAdapter.js');
 
 function browser() {
   const played = [];
@@ -49,7 +48,6 @@ function browser() {
     setup: {
       CEStoryVersionPolicy: policy,
       CEStoryRecipeSchema: schema,
-      CEStoryDirectEntry: direct,
       CEStoryPoolPin: poolPinMod,
       CEStoryWidgetTrigger: widgetMod,
       CEStoryChastityOverride: chastityMod,

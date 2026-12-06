@@ -215,18 +215,18 @@ function createMockDoLHost(options = {}) {
       if ([1, 2, 12].includes(m) && outside && hasChastity) {
         h.T.eventpool.push({ name: 'winter_anywhere_2', content: 'winter-chastity-protected' });
       }
-      if ([1, 2, 12].includes(m) && w === 'lightPrecipitation' && loc === 'town' && outside && hasChastity && !hasUpperChastity) {
+      if ([1, 2, 12].includes(m) && w === 'lightPrecipitation' && loc === 'town' && outside && hasChastity && hasUpperChastity) {
         h.T.eventpool.push({ name: 'winter_anystreet_1', content: 'winter-street-chastity-protected' });
       }
       if ([1, 2, 12].includes(m) && (h.V.weatherObj?.snow || 0) > 0 && w === 'lightPrecipitation' && outside && hasChastity) {
-        if (loc === 'alley' && !hasUpperChastity) h.T.eventpool.push({ name: 'snow_anyalley_3', content: 'snow-alley-chastity-protected' });
+        if (loc === 'alley' && hasUpperChastity) h.T.eventpool.push({ name: 'snow_anyalley_3', content: 'snow-alley-chastity-protected' });
         if (loc === 'park') h.T.eventpool.push({ name: 'snow_park_1', content: 'snow-park-chastity-protected' });
         if (loc === 'bog' && h.V.bogwater === 0) h.T.eventpool.push({ name: 'snow_bog_3', content: 'snow-bog-chastity-protected' });
       }
       if ([3, 4, 5, 6, 7, 8, 9, 10, 11].includes(m) && w === 'lightPrecipitation' && outside && hasChastity) {
-        if (loc === 'town' && !hasUpperChastity) h.T.eventpool.push({ name: 'rain_anystreet_1', content: 'rain-street-1-chastity-protected' });
+        if (loc === 'town' && hasUpperChastity) h.T.eventpool.push({ name: 'rain_anystreet_1', content: 'rain-street-1-chastity-protected' });
         if (loc === 'town') h.T.eventpool.push({ name: 'rain_anystreet_2', content: 'rain-street-2-chastity-protected' });
-        if (loc === 'alley' && !hasUpperChastity && h.V.worn?.handheld?.name === 'naked') {
+        if (loc === 'alley' && hasUpperChastity && h.V.worn?.handheld?.name === 'naked') {
           h.T.eventpool.push({ name: 'rain_anyalley_2', content: 'rain-alley-2-chastity-protected' });
         }
         if (loc === 'park') h.T.eventpool.push({ name: 'rain_park_3', content: 'rain-park-3-chastity-protected' });
@@ -235,7 +235,7 @@ function createMockDoLHost(options = {}) {
       if ([9, 10, 11].includes(m) && w === 'clear' && outside && hasChastity) {
         h.T.eventpool.push({ name: 'autumn_anywhere_3', content: 'autumn-3-chastity-protected' });
       }
-      if ([6, 7, 8].includes(m) && loc === 'town' && h.V.bus === 'domus' && outside && hasChastity && !hasUpperChastity) {
+      if ([6, 7, 8].includes(m) && loc === 'town' && h.V.bus === 'domus' && outside && hasChastity && hasUpperChastity) {
         h.T.eventpool.push({ name: 'summer_residentialstreet_1', content: 'summer-1-chastity-protected' });
       }
       invokeRuneventpool();
@@ -724,6 +724,7 @@ test('T7 Slice 3A: all 12 seasonal ambient pool-pin entries trigger under chasti
   });
   host.V.worn.handheld = clone(host.setup.clothes.handheld[1]); // umbrella initially carried
   const preHandheldName = host.V.worn.handheld.name;
+  const preUnderUpper = clone(host.V.worn.under_upper);
   const runner = RecipeRunner.createRunner(host);
 
   const seasonalEvents = Catalog.EVENTS.filter(e => e.eventId.startsWith('dol-0.5.13.8:chastity:seasonal:'));
@@ -736,8 +737,16 @@ test('T7 Slice 3A: all 12 seasonal ambient pool-pin entries trigger under chasti
     assert.equal(host.executedEvents.length, beforeCount + 1);
     assert.equal(host.executedEvents.at(-1).name, event.trigger.poolEventId);
     assert.equal(host.playerChastity(), true, `${event.eventId} must equip chastity`);
+    if (event.setup?.chastity?.upperChastity) {
+      assert.equal(
+        Array.isArray(host.V.worn.under_upper?.type) && host.V.worn.under_upper.type.includes('chastity'),
+        true,
+        `${event.eventId} must equip upper chastity`,
+      );
+    }
     assert.equal(runner.getSandbox().exit().ok, true);
     assert.equal(host.V.worn.genitals.name, 'naked');
+    assert.deepEqual(host.V.worn.under_upper, preUnderUpper);
     assert.equal(host.V.worn.handheld.name, preHandheldName);
   }
 });

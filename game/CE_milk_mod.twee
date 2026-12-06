@@ -16,6 +16,12 @@
         <<if $milk_releasedswich is undefined>>
             <<set $milk_releasedswich to 0>>
         <</if>>
+        <<if $milk_releasedFIX_MIN is undefined>>
+            <<set $milk_releasedFIX_MIN to 0>>
+        <</if>>
+        <<if $milk_releasedFIX_MAX is undefined>>
+            <<set $milk_releasedFIX_MAX to 0>>
+        <</if>>
 
         <div class="dol-btn"><<button "大量擠🥛模式">>
             <<set $milk_releasedswich = $milk_releasedswich == 0 ? 1 : 0>>        
@@ -24,11 +30,9 @@
 
         <<if $milk_releasedswich is 0>>
             <<set $milk_releasedFIX to 0>>
-            <<set $milk_releasedFIX_MIN to 0>>
-            <<set $milk_releasedFIX_MAX to 0>>
         <</if>>
         <<if $milk_releasedswich is 1>>
-            <<set $milk_releasedFIX to random($milk_releasedFIX_MIN, $milk_releasedFIX_MAX) >>
+            <<set $milk_releasedFIX to random(Math.min($milk_releasedFIX_MIN, $milk_releasedFIX_MAX), Math.max($milk_releasedFIX_MIN, $milk_releasedFIX_MAX)) >>
         <</if>>
 
         <br><br>
@@ -50,10 +54,6 @@
             <<numberslider "$milk_releasedFIX_MAX" $milk_releasedFIX_MAX 0 6000 100>><br>
 
             <span class="dol-link"><<link "設定">>
-                <<if $milk_releasedswich is 0>>
-                    <<set $milk_releasedFIX_MIN to 0>>
-                    <<set $milk_releasedFIX_MAX to 0>>
-                <</if>>        
                 <<replace #CE_settingsDiv>><<milk_released_setting>><br><br><</replace>>
             <</link>></span>
 
@@ -64,9 +64,9 @@
             <div class="dol-desc">修改🥛量</div>
            
             <<silently>>
-                <<set $milk_max = Math.clamp($milk_max, 3000, 60000)>>                
-                <<set $milk_volume = Math.clamp($milk_volume, 0, $milk_max)>> 
-                <<set $milk_amount = Math.clamp($milk_amount, 0, $milk_volume)>>               
+                <<set $milk_max = Math.clamp($milk_max ?? 3000, 3000, 60000)>>
+                <<set $milk_volume = Math.clamp($milk_volume ?? 0, 0, $milk_max)>>
+                <<set $milk_amount = Math.clamp($milk_amount ?? 0, 0, $milk_volume)>>
             <</silently>>
             
             <!--
@@ -201,9 +201,9 @@
             <div class="dol-desc">修改🍼量</div>
 
             <<silently>>
-                <<set $semen_max    = Math.clamp($semen_max, 3000, 60000)>>
-                <<set $semen_volume = Math.clamp($semen_volume, 30, $semen_max)>>                
-                <<set $semen_amount = Math.clamp($semen_amount, 0, $semen_volume)>>               
+                <<set $semen_max    = Math.clamp($semen_max ?? 3000, 3000, 60000)>>
+                <<set $semen_volume = Math.clamp($semen_volume ?? 30, 30, $semen_max)>>
+                <<set $semen_amount = Math.clamp($semen_amount ?? 0, 0, $semen_volume)>>
             <</silently>>
 
             <!--
@@ -256,7 +256,7 @@
                 max: $semen_volume
             }>><br>
 
-            <<set _semen_released to calculateSemenReleased()>>
+            <<set _semen_released to typeof calculateSemenReleased is "function" ? calculateSemenReleased() : 0>>
             <hr>
             <div class="dol-desc">當前🐍精量：<span class="dol-blue">_semen_released</span></div>
             🐍精倍數：<<numberslider "$semen_releasedFIX" $semen_releasedFIX 1 100 1>><br>

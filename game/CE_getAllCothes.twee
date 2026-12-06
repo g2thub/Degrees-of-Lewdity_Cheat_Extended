@@ -22,15 +22,20 @@
 	
 	<span class="dol-link">
 	<<link "確認選擇">>
-		<<set _var to setup.clothes[_clothes_type].length - 1>>
+		<<set _var to (setup.clothes?.[_clothes_type]?.length || 0) - 1>>
 		<<set _clothes_name to []>>
+		<<set _ce_legacy_colorConfirmed to false>>
+		<<set _clothes_coloraction to undefined>>
+		<<set _clothes_accessorycolouraction to undefined>>
+		<<set _clothes_coloraction_list to "none">>
+		<<set _clothes_accessorycolouraction_list to "none">>
 		<<set _coloraction to ["black", "blue", "brown", "green", "pink", "purple", "red", "tangerine", "teal"]>>
 		<<set _accessorycolouraction to ["black", "blue", "brown", "green", "pink", "purple", "red", "tangerine", "teal"]>>
 		<<set _j to 1>>
 		<<for _i to 0; _i lte _var; _i++>>
 			<<set _item to setup.clothes[_clothes_type][_i]>>
 			<<if _item and _item.name isnot "naked" and _item.cn_name_cap isnot "赤裸">>
-				<<set _clothes_name[_i] to (_item.cn_name_cap || _item.name_cap || _item.name)>>
+				<<run _clothes_name.push(_item.cn_name_cap || _item.name_cap || _item.name)>>
 			<</if>>	
 		<</for>>
 		<<replace #clothes_type>>
@@ -54,6 +59,7 @@
 				<<else>>
 					<<set _clothes_accessorycolouraction to ["black", "blue", "brown", "green", "pink", "purple", "red", "tangerine", "teal"][random(0, 8)]>>
 				<</if>>	
+				<<set _ce_legacy_colorConfirmed to true>>
 				<<replace #clothes_color>>
 					<div class="dol-desc">主要顏色：<span class="green">_clothes_coloraction</span></div>
 					<div class="dol-desc">次要顏色：<span class="green">_clothes_accessorycolouraction</span></div>
@@ -68,10 +74,16 @@
 			<span class="dol-btn">
 			<<button "指定添加">>
 				<<if _clothes_name_list isnot "none">>
-					<<if _clothes_coloraction_list is "none" or _clothes_coloraction_list is undefined>>
+					<<if _ce_legacy_colorConfirmed and _clothes_coloraction>>
+					<<elseif _clothes_coloraction_list isnot "none" and _clothes_coloraction_list isnot undefined>>
+						<<set _clothes_coloraction to _clothes_coloraction_list>>
+					<<else>>
 						<<set _clothes_coloraction to ["black", "blue", "brown", "green", "pink", "purple", "red", "tangerine", "teal"][random(0, 8)]>>
 					<</if>>	
-					<<if _clothes_accessorycolouraction_list is "none" or _clothes_accessorycolouraction_list is undefined>>
+					<<if _ce_legacy_colorConfirmed and _clothes_accessorycolouraction>>
+					<<elseif _clothes_accessorycolouraction_list isnot "none" and _clothes_accessorycolouraction_list isnot undefined>>
+						<<set _clothes_accessorycolouraction to _clothes_accessorycolouraction_list>>
+					<<else>>
 						<<set _clothes_accessorycolouraction to ["black", "blue", "brown", "green", "pink", "purple", "red", "tangerine", "teal"][random(0, 8)]>>
 					<</if>>	
 					<<for _i to 0; _i lte _var; _i++>>
@@ -85,7 +97,7 @@
 						當前狀態：
 						<span class="green">完成，已添加</span>
 						<span class="blue">_clothes_coloraction / _clothes_accessorycolouraction</span>
-						<span class="blue">的_clothes_name_list</span>
+						<span class="blue">的<<script>>output.appendChild(document.createTextNode(String(State.temporary.clothes_name_list ?? "")));<</script>></span>
 						<span class="green">，請至衣櫃查收</span><br>
 						<span class="red">警告！！！部分服裝可能無法正常穿脫！請謹慎使用，建議先存檔。</span>(通常是遊戲內的特殊服裝)
 						</div>
@@ -148,7 +160,7 @@
 						<<replace #result>>
 							<div class="dol-desc">
 							<span class="green">完成，已穿上</span>
-							<span class="blue">_clothes_name_list</span>
+							<span class="blue"><<script>>output.appendChild(document.createTextNode(String(State.temporary.clothes_name_list ?? "")));<</script>></span>
 							<span class="red">警告！！！隨意穿上genitals可能導致問題。</span>
 							</div>
 						<</replace>>
@@ -197,9 +209,9 @@
 <!--------------------------------------------------------------undress_AL----------------------------------------------------------------------------------------------------------------------------------->
 	<div id="undress_ALL">
 		<span class="dol-link">
-		<<link"一鍵脫光光">>
+		<<link "一鍵脫光光">>
 			<<replace #undress_ALL>>
-				<span class="red">>警告！！！強制脫下即解除項圈、貞操帶、口球、眼罩等物可能導致遊戲Bug，請謹慎使用</span><br>
+				<span class="red">警告！！！強制脫下即解除項圈、貞操帶、口球、眼罩等物可能導致遊戲Bug，請謹慎使用</span><br>
 				<span class="dol-link"><<link [["一鍵脫光光"|$passage]]>>
 					<<set _clothes_type_list to ["face", "feet", "hands", "head", "legs", "lower", "neck", "over_head", "over_lower", "over_upper", "under_lower", "under_upper", "upper"]>>
 					<<for _i to 0; _i lte 12; _i++>>
@@ -276,6 +288,11 @@
 			<<link "確認選擇">>
 
 				<<set _clothes_name to setup.CEaddAllClotehes.getClothesNameList(_clothes_type)>>
+				<<set _ce_colorConfirmed to false>>
+				<<set _mainColor to undefined>>
+				<<set _accColor to undefined>>
+				<<set _clothes_coloraction_list to "none">>
+				<<set _clothes_accessorycolouraction_list to "none">>
 
 				<<replace #clothes_type>>
 					<div class="dol-desc">
@@ -307,6 +324,7 @@
 							? _clothes_accessorycolouraction_list
 							: setup.CEaddAllClotehes.randomColor()
 						>>
+						<<set _ce_colorConfirmed to true>>
 
 						<<replace #clothes_color>>
 							<div class="dol-desc">
@@ -336,14 +354,18 @@
 					<span class="dol-btn">
 					<<button "指定添加">>
 						<<if _clothes_name_list isnot "none">>
-							<<set _mainColor to _clothes_coloraction_list is "none"
-								? setup.CEaddAllClotehes.randomColor()
-								: _clothes_coloraction_list
-							>>
-							<<set _accColor to _clothes_accessorycolouraction_list is "none"
-								? setup.CEaddAllClotehes.randomColor()
-								: _clothes_accessorycolouraction_list
-							>>
+							<<if _ce_colorConfirmed and _mainColor>>
+							<<elseif _clothes_coloraction_list isnot "none" and _clothes_coloraction_list isnot undefined>>
+								<<set _mainColor to _clothes_coloraction_list>>
+							<<else>>
+								<<set _mainColor to setup.CEaddAllClotehes.randomColor()>>
+							<</if>>
+							<<if _ce_colorConfirmed and _accColor>>
+							<<elseif _clothes_accessorycolouraction_list isnot "none" and _clothes_accessorycolouraction_list isnot undefined>>
+								<<set _accColor to _clothes_accessorycolouraction_list>>
+							<<else>>
+								<<set _accColor to setup.CEaddAllClotehes.randomColor()>>
+							<</if>>
 							<<run setup.CEaddAllClotehes.addOneByName(
 								_clothes_type,
 								_clothes_name_list,
@@ -356,7 +378,7 @@
 									當前狀態：
 									<span class="green">完成，已添加</span>
 						            <span class="blue">_mainColor / _accColor</span>
-						            <span class="blue">的_clothes_name_list</span>
+						            <span class="blue">的<<script>>output.appendChild(document.createTextNode(String(State.temporary.clothes_name_list ?? "")));<</script>></span>
 						            <span class="green">，請至衣櫃查收</span><br>
 						            <span class="red">警告！！！部分服裝可能無法正常穿脫！請謹慎使用，建議先存檔。</span>(通常是遊戲內的特殊服裝)
 									
@@ -398,7 +420,7 @@
 							    <<replace #result>>
 							        <div class="dol-desc">
 							            <span class="green">完成，已穿上</span>
-							            <span class="blue">_clothes_name_list</span>
+							            <span class="blue"><<script>>output.appendChild(document.createTextNode(String(State.temporary.clothes_name_list ?? "")));<</script>></span>
 							            <span class="red">警告！！！隨意穿上genitals可能導致問題。</span>
 							        </div>
 						        <</replace>>
@@ -522,7 +544,7 @@
             <<if _added_count gt 0>>
                 <div class="dol-desc">
                     <span class="green">完成，已添加</span> 
-                    <span class="blue">_added_count</span> 件符合 "<span class="gold">_clothes_keyword</span>" 的服裝<br>
+                    <span class="blue">_added_count</span> 件符合 "<span class="gold"><<script>>output.appendChild(document.createTextNode(String(State.temporary.clothes_keyword ?? "")));<</script>></span>" 的服裝<br>
                     顏色：主要 <span class="green">_mainColor</span> / 次要 <span class="green">_accColor</span>
                 </div>
             <<else>>

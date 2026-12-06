@@ -36,15 +36,17 @@ test('Wave 2 evidence names the same four nodes and uses contract promotion poli
   assert.equal(evidence.nodes.every(node => !node.blockers.includes('real-host-E2E-not-run')), true);
 });
 
-test('Wave 2 adapters remain in boot and their nodes are present in the full catalog', () => {
+test('kept Wave 2 L2 adapters remain in boot while zero-call legacy scripts are removed and nodes stay in catalog', () => {
   const boot = load('boot.json');
   for (const file of [
-    'scripts/CE_StoryPlanner_E1_Tenyclus.js',
-    'scripts/CE_StoryAdapter_E1_Tenyclus.js',
     'scripts/CE_StoryPlanner_W2MathsProject.js',
     'scripts/CE_StoryAdapter_W2MathsProject.js',
-    'scripts/CE_StoryAdapter_Wave2_CombatCaptivity.js',
   ]) assert.equal(boot.scriptFileList.includes(file), true, file);
+  for (const removed of [
+    'scripts/CE_StoryPlanner_E1_Tenyclus.js',
+    'scripts/CE_StoryAdapter_E1_Tenyclus.js',
+    'scripts/CE_StoryAdapter_Wave2_CombatCaptivity.js',
+  ]) assert.equal(boot.scriptFileList.includes(removed), false, removed);
   const registry = load('story-events.json');
   assert.equal(
     [...ids].every(eventId => registry.events.some(

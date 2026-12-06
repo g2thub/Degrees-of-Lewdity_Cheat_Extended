@@ -8,20 +8,33 @@
 
     function register(target, pluginApi) {
         let facade = null;
+        let setupMounted = false;
+        let tabInstalled = false;
         const mount = () => {
-            if (!target.setup || !Object.isExtensible(target.setup)) return false;
-            facade ||= pluginApi.createBrowserFacade(target);
-            target.setup.CEStoryEvents = facade;
-            pluginApi.installTab(target, facade);
-            return true;
+            if (!target.setup || (typeof target.setup !== "object" && typeof target.setup !== "function")) return false;
+            if (!Object.isExtensible(target.setup)) return false;
+            if (!setupMounted || target.setup.CEStoryEvents !== facade) {
+                facade ||= pluginApi.createBrowserFacade(target);
+                target.setup.CEStoryEvents = facade;
+                setupMounted = true;
+            }
+            if (!tabInstalled) {
+                tabInstalled = pluginApi.installTab(target, facade) === true;
+            }
+            return setupMounted && tabInstalled;
         };
-        if (mount() || !target.document || typeof target.jQuery !== "function") return;
+        if (mount() || !target.document || typeof target.jQuery !== "function") return setupMounted && tabInstalled;
         const namespace = ".CEStoryEventsRegister";
         const retry = () => {
             if (!mount()) return;
-            target.jQuery(target.document).off(":storyready" + namespace, retry);
+            const jq = target.jQuery(target.document);
+            jq.off(":storyready" + namespace, retry);
+            jq.off(":passagedisplay" + namespace, retry);
         };
-        target.jQuery(target.document).off(":storyready" + namespace).on(":storyready" + namespace, retry);
+        const jq = target.jQuery(target.document);
+        jq.off(":storyready" + namespace).on(":storyready" + namespace, retry);
+        jq.off(":passagedisplay" + namespace).on(":passagedisplay" + namespace, retry);
+        return false;
     }
 })(typeof window !== "undefined" ? window : globalThis, function () {
     "use strict";
@@ -67,7 +80,10 @@
         ? require("./CE_StoryChastityOverride.js")
         : null;
 
+    const DEFAULT_SEARCH_DEBOUNCE_MS = 120;
     const normalizedCache = new WeakMap();
+    const frozenHaystackCache = new WeakMap();
+    const mountedViews = new WeakMap();
 
     function resolveVersionPolicy(dependencies) {
         const supplied = typeof dependencies?.versionPolicy === "function"
@@ -106,13 +122,17 @@
             || null;
     }
 
-    function catalogApi() {
+    function catalogApi(targetRoot) {
+        const win = targetRoot || (typeof window !== "undefined" ? window : null);
+        if (win?.setup?.CEStoryCatalog) return win.setup.CEStoryCatalog;
         if (typeof require === "function") return require("./CE_StoryCatalog.js");
-        if (typeof window !== "undefined" && window.setup?.CEStoryCatalog) return window.setup.CEStoryCatalog;
-        throw new Error("CEStoryCatalog is unavailable");
+        return null;
     }
 
-    const EVENT_DEFINITIONS = catalogApi().EVENTS;
+    function defaultEventDefinitions(targetRoot) {
+        const events = catalogApi(targetRoot)?.EVENTS;
+        return Array.isArray(events) ? events : [];
+    }
 
     const DIAGNOSTIC_LABELS = Object.freeze({
         "transactional-time-adapter-required": "当前时间不满足入口要求，需要可回滚的原生时间调整。",
@@ -292,7 +312,7 @@
             && window.setup.CEStoryCatalog.EVENTS.length > 0) {
             return window.setup.CEStoryCatalog.EVENTS;
         }
-        return EVENT_DEFINITIONS;
+        return defaultEventDefinitions();
     }
 
     function resolveChastityOverride(dependencies) {
@@ -608,6 +628,8 @@
             recent: uniqueStrings(src.recent).slice(0, RECENT_LIMIT),
             expandedForms: uniqueStrings(src.expandedForms).filter(id => formIds.includes(id)),
             expandedGroups: uniqueStrings(src.expandedGroups),
+            collapsedForms: uniqueStrings(src.collapsedForms).filter(id => formIds.includes(id)),
+            collapsedGroups: uniqueStrings(src.collapsedGroups),
             entryModes: normalizeEntryModes(src.entryModes),
             sliceLimit,
         };
@@ -639,7 +661,7 @@
         return aliasMap;
     }
 
-    function migrateUiState(value = {}, definitions = EVENT_DEFINITIONS) {
+    function migrateUiState(value = {}, definitions = defaultEventDefinitions()) {
         const src = isPlainObject(value) ? value : {};
         const normalized = normalizeUiState(src);
         const aliasMap = buildLegacyAliasMap(definitions);
@@ -678,13 +700,69 @@
         return normalizeEntry(def, dependencies);
     }
 
+    function extractNpcSearchTokens(npcs, visited = new Set()) {
+        if (!npcs) return [];
+        if (typeof npcs === "string") return npcs.trim() ? [npcs] : [];
+        if (typeof npcs !== "object") return [];
+        if (visited.has(npcs)) return [];
+        visited.add(npcs);
+        if (Array.isArray(npcs)) {
+            return npcs.flatMap(entry => extractNpcSearchTokens(entry, visited));
+        }
+        const out = [];
+        for (const [key, value] of Object.entries(npcs)) {
+            if (key === "NPCList") {
+                out.push(...extractNpcSearchTokens(value, visited));
+                continue;
+            }
+            if (key && !/^\d+$/.test(key)) out.push(key);
+            if (typeof value === "string" && value.trim()) {
+                out.push(value);
+            } else if (isPlainObject(value)) {
+                for (const field of ["name", "nam", "title", "description", "fullDescription", "type"]) {
+                    if (typeof value[field] === "string" && value[field].trim()) {
+                        out.push(value[field]);
+                    }
+                }
+                if (value.NPCList) out.push(...extractNpcSearchTokens(value.NPCList, visited));
+            }
+        }
+        return out;
+    }
+
+    function extractLocationSearchTokens(location, visited = new Set()) {
+        if (!location) return [];
+        if (typeof location === "string") return location.trim() ? [location] : [];
+        if (typeof location !== "object") return [];
+        if (visited.has(location)) return [];
+        visited.add(location);
+        if (Array.isArray(location)) {
+            return location.flatMap(entry => extractLocationSearchTokens(entry, visited));
+        }
+        const out = [];
+        for (const [key, value] of Object.entries(location)) {
+            if (typeof value === "string" && value.trim()) {
+                out.push(value);
+            } else if ((value === true || value === 1) && key) {
+                out.push(key);
+            } else if (value && typeof value === "object") {
+                out.push(...extractLocationSearchTokens(value, visited));
+            }
+        }
+        return out;
+    }
+
     function entrySearchHaystack(def, recipe, dependencies) {
         const formInfo = interactionFormMap(dependencies).get(recipe.interactionForm);
         const resolved = resolveTrigger(def, recipe, dependencies);
         const npcs = [
-            ...(Array.isArray(recipe.setup?.npcs) ? recipe.setup.npcs : []),
-            ...(Array.isArray(def.npcs) ? def.npcs : []),
-            def.npc,
+            ...extractNpcSearchTokens(recipe.setup?.npcs),
+            ...extractNpcSearchTokens(def.npcs),
+            ...extractNpcSearchTokens(def.npc),
+        ];
+        const locations = [
+            ...extractLocationSearchTokens(recipe.setup?.location),
+            ...extractLocationSearchTokens(def.location),
         ];
         const parts = [
             def.eventId,
@@ -718,13 +796,42 @@
             recipe.trigger?.widgetName,
             recipe.trigger?.entryPassage,
             recipe.trigger?.storyStart,
-            recipe.setup?.location,
-            def.location,
+            ...locations,
             ...npcs,
             ...displayTags(recipe),
             ...(Array.isArray(recipe.tags) ? recipe.tags : []),
         ];
-        return parts.filter(Boolean).join(" ").toLocaleLowerCase();
+        return parts
+            .filter(part => typeof part === "string" || (typeof part === "number" && Number.isFinite(part)))
+            .map(part => String(part))
+            .filter(Boolean)
+            .join(" ")
+            .toLocaleLowerCase();
+    }
+
+    function cachedEntrySearchHaystack(def, recipe, dependencies) {
+        const schema = resolveRecipeSchema(dependencies) || null;
+        const localCache = dependencies?._haystackCache;
+        if (localCache instanceof WeakMap && localCache.has(def)) {
+            const cached = localCache.get(def);
+            if (cached && cached.recipe === recipe && cached.schema === schema) {
+                return cached.haystack;
+            }
+        }
+        if (Object.isFrozen(def)) {
+            const cached = frozenHaystackCache.get(def);
+            if (cached && cached.recipe === recipe && cached.schema === schema) {
+                return cached.haystack;
+            }
+        }
+        const haystack = entrySearchHaystack(def, recipe, dependencies);
+        if (localCache instanceof WeakMap) {
+            localCache.set(def, { recipe, schema, haystack });
+        }
+        if (Object.isFrozen(def)) {
+            frozenHaystackCache.set(def, { recipe, schema, haystack });
+        }
+        return haystack;
     }
 
     function filterItems(items, value = {}, dependencies = {}) {
@@ -755,7 +862,7 @@
                 }
             }
             if (!query) return true;
-            return entrySearchHaystack(def, recipe, dependencies).includes(query);
+            return cachedEntrySearchHaystack(def, recipe, dependencies).includes(query);
         });
 
         if (state.view === "recent") {
@@ -874,6 +981,31 @@
 
     function toggleListId(list, id) {
         return list.includes(id) ? list.filter(item => item !== id) : [...list, id];
+    }
+
+    function hasAutoExpandCondition(state) {
+        return Boolean(
+            state.query.trim().length > 0
+            || state.view !== "all"
+            || state.chastityOnly
+        );
+    }
+
+    function toggleExpandCollapse(expandedList, collapsedList, id, currentlyOpen, canAutoOpen) {
+        if (currentlyOpen) {
+            return {
+                expanded: expandedList.filter(item => item !== id),
+                collapsed: canAutoOpen
+                    ? uniqueStrings([...collapsedList, id])
+                    : collapsedList.filter(item => item !== id),
+            };
+        }
+        return {
+            expanded: !canAutoOpen
+                ? uniqueStrings([...expandedList, id])
+                : expandedList,
+            collapsed: collapsedList.filter(item => item !== id),
+        };
     }
 
     function element(document, tag, className, text) {
@@ -1088,7 +1220,19 @@
         const exitBtn = element(document, "button", "dol-btn dol-gold-btn small CE-story-sandbox-exit-btn", "退出并还原原档");
         exitBtn.type = "button";
         exitBtn.onclick = () => {
+            const beforeExitUi = typeof dependencies.saveUiState === "function" && dependencies.uiState !== undefined
+                ? migrateUiState(dependencies.uiState, rawDefinitions(dependencies))
+                : null;
             if (typeof sandbox.exit === "function") sandbox.exit();
+            if (beforeExitUi && typeof dependencies.saveUiState === "function") {
+                const afterExitUi = migrateUiState(dependencies.uiState, rawDefinitions(dependencies));
+                dependencies.saveUiState({
+                    ...afterExitUi,
+                    favorites: beforeExitUi.favorites,
+                    recent: beforeExitUi.recent,
+                    entryModes: beforeExitUi.entryModes,
+                });
+            }
             rerender();
         };
         actions.appendChild(exitBtn);
@@ -1155,64 +1299,161 @@
         return select;
     }
 
-    function renderControls(document, body, state, update) {
+    function syncSelectValue(select, currentValue) {
+        if (!select) return;
+        select.value = currentValue;
+        for (const child of select.children || []) {
+            child.selected = child.value === currentValue;
+        }
+    }
+
+    function isMountedInTarget(target, root) {
+        if (!target || !root) return false;
+        if (typeof target.contains === "function") {
+            try {
+                if (target.contains(root)) return true;
+            } catch {
+                // Fall through to children check for minimal fake DOM nodes.
+            }
+        }
+        if (Array.isArray(target.children) && target.children.includes(root)) return true;
+        return root.parentNode === target;
+    }
+
+    function createControlsView(document, view) {
         const controls = element(document, "div", "CE-story-controls");
 
         const search = element(document, "input", "CE-story-search");
         search.type = "search";
-        search.value = state.query;
+        search.value = view.state.query;
         search.placeholder = "搜索事件入口、ID、NPC 或地点";
-        search.oninput = () => update({ ...state, query: search.value });
+
+        const scheduleSearch = () => {
+            const rawDelay = view.dependencies?.searchDebounceMs;
+            const delay = (typeof rawDelay === "number" && Number.isFinite(rawDelay) && rawDelay >= 0)
+                ? rawDelay
+                : DEFAULT_SEARCH_DEBOUNCE_MS;
+            if (delay === 0 || typeof setTimeout !== "function") {
+                view.clearSearchTimer();
+                if (search.value !== view.state.query) {
+                    view.update({ ...view.state, query: search.value }, { fromSearch: true });
+                }
+                return;
+            }
+            view.clearSearchTimer();
+            view.hasPendingSearch = true;
+            view.searchTimer = setTimeout(() => {
+                view.searchTimer = null;
+                if (!view.hasPendingSearch || view.isComposing || !isMountedInTarget(view.target, view.root)) return;
+                view.hasPendingSearch = false;
+                if (search.value !== view.state.query) {
+                    view.update({ ...view.state, query: search.value }, { fromSearch: true });
+                }
+            }, delay);
+        };
+
+        const commitSearchNow = () => {
+            view.clearSearchTimer();
+            if (search.value !== view.state.query) {
+                view.update({ ...view.state, query: search.value }, { fromSearch: true });
+            }
+        };
+
+        search.oncompositionstart = () => {
+            view.isComposing = true;
+            view.clearSearchTimer();
+        };
+        search.oncompositionend = () => {
+            view.isComposing = false;
+            commitSearchNow();
+        };
+        search.oninput = event => {
+            if (view.isComposing || event?.isComposing === true) return;
+            scheduleSearch();
+        };
+        search.onchange = () => {
+            if (!view.isComposing) commitSearchNow();
+        };
+        search.onsearch = () => {
+            if (!view.isComposing) commitSearchNow();
+        };
         controls.appendChild(search);
 
-        controls.appendChild(createSelect(
+        const tierSelect = createSelect(
             document,
             "CE-story-tier-filter",
             [["all", "全部体验等级"], ["L2", "L2 完整闭环"], ["L1", "L1 可进入体验"]],
-            state.playabilityTier,
-            playabilityTier => update({ ...state, playabilityTier })
-        ));
-        controls.appendChild(createSelect(
+            view.state.playabilityTier,
+            playabilityTier => view.update({ ...view.state, playabilityTier })
+        );
+        controls.appendChild(tierSelect);
+
+        const modeSelect = createSelect(
             document,
             "CE-story-mode-filter",
             [["all", "全部模式"], ["sandbox", "沙盒试玩"], ["live", "就地触发"]],
-            state.mode,
-            mode => update({ ...state, mode })
-        ));
-        controls.appendChild(createSelect(
+            view.state.mode,
+            mode => view.update({ ...view.state, mode })
+        );
+        controls.appendChild(modeSelect);
+
+        const riskSelect = createSelect(
             document,
             "CE-story-risk-filter",
             RISK_FILTERS.map(value => [value, value === "all" ? "全部风险" : value]),
-            state.risk,
-            risk => update({ ...state, risk })
-        ));
+            view.state.risk,
+            risk => view.update({ ...view.state, risk })
+        );
+        controls.appendChild(riskSelect);
 
         const chastityBtn = element(
             document,
             "button",
-            `dol-btn small CE-story-chastity-filter${state.chastityOnly ? " active" : ""}`,
+            `dol-btn small CE-story-chastity-filter${view.state.chastityOnly ? " active" : ""}`,
             "贞操带"
         );
         chastityBtn.type = "button";
-        chastityBtn.onclick = () => update({
-            ...state,
-            chastityOnly: !state.chastityOnly,
-            tag: !state.chastityOnly ? "贞操带" : "all",
+        chastityBtn.onclick = () => view.update({
+            ...view.state,
+            chastityOnly: !view.state.chastityOnly,
+            tag: !view.state.chastityOnly ? "贞操带" : "all",
         });
         controls.appendChild(chastityBtn);
 
+        const viewButtons = [];
         for (const [value, label] of [["all", "全部"], ["favorites", "收藏"], ["recent", "最近"]]) {
-            const view = element(document, "button", `dol-btn small CE-story-view${state.view === value ? " active" : ""}`, label);
-            view.type = "button";
-            view.onclick = () => update({ ...state, view: value });
-            controls.appendChild(view);
+            const viewBtn = element(
+                document,
+                "button",
+                `dol-btn small CE-story-view${view.state.view === value ? " active" : ""}`,
+                label
+            );
+            viewBtn.type = "button";
+            viewBtn.onclick = () => view.update({ ...view.state, view: value });
+            controls.appendChild(viewBtn);
+            viewButtons.push({ value, node: viewBtn });
         }
 
-        body.appendChild(controls);
+        return {
+            controlsEl: controls,
+            searchInput: search,
+            sync(state) {
+                if (!view.isComposing && search.value !== state.query) {
+                    search.value = state.query;
+                }
+                syncSelectValue(tierSelect, state.playabilityTier);
+                syncSelectValue(modeSelect, state.mode);
+                syncSelectValue(riskSelect, state.risk);
+                chastityBtn.className = `dol-btn small CE-story-chastity-filter${state.chastityOnly ? " active" : ""}`;
+                for (const item of viewButtons) {
+                    item.node.className = `dol-btn small CE-story-view${state.view === item.value ? " active" : ""}`;
+                }
+            },
+        };
     }
 
-    function renderFormNavigation(document, body, allFormBuckets, state, update) {
-        const nav = element(document, "div", "CE-story-form-nav");
+    function renderFormNavigationInto(document, navEl, allFormBuckets, state, update) {
+        navEl.innerHTML = "";
         const totalL2 = allFormBuckets.reduce((sum, bucket) => sum + bucket.l2Count, 0);
         const totalAll = allFormBuckets.reduce((sum, bucket) => sum + bucket.total, 0);
 
@@ -1225,7 +1466,7 @@
         allBtn.type = "button";
         setAttr(allBtn, "data-interaction-form", "all");
         allBtn.onclick = () => update({ ...state, interactionForm: "all" });
-        nav.appendChild(allBtn);
+        navEl.appendChild(allBtn);
 
         for (const form of allFormBuckets) {
             const btn = element(
@@ -1236,186 +1477,288 @@
             );
             btn.type = "button";
             setAttr(btn, "data-interaction-form", form.interactionForm);
-            btn.onclick = () => update({ ...state, interactionForm: form.interactionForm });
-            nav.appendChild(btn);
+            btn.onclick = () => update({
+                ...state,
+                interactionForm: form.interactionForm,
+                collapsedForms: state.collapsedForms.filter(id => id !== form.interactionForm),
+            });
+            navEl.appendChild(btn);
         }
-
-        body.appendChild(nav);
     }
 
     function render(document, target, dependencies = {}, suppliedState, transientFailure = null) {
         if (!document || !target) return false;
         const definitions = rawDefinitions(dependencies);
-        let state = suppliedState !== undefined
+        const resolveState = () => (suppliedState !== undefined
             ? normalizeUiState(suppliedState)
-            : migrateUiState(dependencies.uiState, definitions);
+            : migrateUiState(dependencies.uiState, definitions));
 
-        const rerender = (nextFailure = null) => render(document, target, dependencies, state, nextFailure);
-        const update = next => {
-            state = normalizeUiState(next);
-            if (typeof dependencies.saveUiState === "function") dependencies.saveUiState(state);
-            render(document, target, dependencies, state, null);
-        };
+        let view = mountedViews.get(target);
+        if (!view || view.document !== document || !isMountedInTarget(target, view.root)) {
+            if (view) view.clearSearchTimer();
+            target.innerHTML = "";
 
-        target.innerHTML = "";
-        const root = element(document, "div", "dol-shadow CE-story-events");
-        const header = element(document, "div", "dol-header");
-        header.appendChild(element(document, "span", "dol-title", "剧情事件"));
-        root.appendChild(header);
+            const root = element(document, "div", "dol-shadow CE-story-events");
+            const header = element(document, "div", "dol-header");
+            header.appendChild(element(document, "span", "dol-title", "剧情事件"));
+            root.appendChild(header);
 
-        const body = element(document, "div", "dol-body");
+            const body = element(document, "div", "dol-body");
+            const summaryEl = element(document, "div", "dol-desc CE-story-summary");
+            const bannersEl = element(document, "div", "CE-story-banners");
+            const navEl = element(document, "div", "CE-story-form-nav");
+            const resultsEl = element(document, "div", "CE-story-results");
 
-        const allItems = definitions.map(definition => ({
-            definition,
-            recipe: normalizeEntry(definition, dependencies),
-        }));
-        const allFormBuckets = groupByInteractionForm(allItems, dependencies);
-        const totalL2 = allFormBuckets.reduce((sum, row) => sum + row.l2Count, 0);
-        const totalL1 = allFormBuckets.reduce((sum, row) => sum + row.l1Count, 0);
-        const totalChastity = allItems.filter(item => isChastityEntry(item.recipe, dependencies)).length;
+            view = {
+                document,
+                target,
+                root,
+                summaryEl,
+                bannersEl,
+                navEl,
+                resultsEl,
+                dependencies,
+                state: resolveState(),
+                transientFailure,
+                hasExplicitSuppliedState: suppliedState !== undefined,
+                isComposing: false,
+                hasPendingSearch: false,
+                searchTimer: null,
+                localHaystackCache: new WeakMap(),
+                lastDefinitions: null,
+                lastDefinitionsLen: -1,
+                controls: null,
+                clearSearchTimer() {
+                    if (view.searchTimer != null && typeof clearTimeout === "function") {
+                        clearTimeout(view.searchTimer);
+                    }
+                    view.searchTimer = null;
+                    view.hasPendingSearch = false;
+                },
+                update(next, options = {}) {
+                    let candidate = next;
+                    if (!options.fromSearch && view.hasPendingSearch && !view.isComposing && view.controls?.searchInput) {
+                        view.clearSearchTimer();
+                        candidate = { ...candidate, query: view.controls.searchInput.value };
+                    }
+                    const prevHadAuto = hasAutoExpandCondition(view.state);
+                    view.state = normalizeUiState(candidate);
+                    if (prevHadAuto && !hasAutoExpandCondition(view.state) && view.state.interactionForm === "all") {
+                        view.state.collapsedForms = [];
+                        view.state.collapsedGroups = [];
+                    }
+                    if (typeof view.dependencies.saveUiState === "function") {
+                        view.dependencies.saveUiState(view.state);
+                    }
+                    view.transientFailure = null;
+                    view.controls.sync(view.state);
+                    view.renderDynamic();
+                },
+                rerender(nextFailure = null) {
+                    if (!view.hasExplicitSuppliedState && view.dependencies.uiState !== undefined) {
+                        const defs = rawDefinitions(view.dependencies);
+                        view.state = migrateUiState(view.dependencies.uiState, defs);
+                    }
+                    view.transientFailure = nextFailure;
+                    view.controls.sync(view.state);
+                    view.renderDynamic();
+                },
+                renderDynamic() {
+                    const currentDeps = view.dependencies;
+                    const currentDefs = rawDefinitions(currentDeps);
+                    if (view.lastDefinitions !== currentDefs || view.lastDefinitionsLen !== currentDefs.length) {
+                        view.localHaystackCache = new WeakMap();
+                        view.lastDefinitions = currentDefs;
+                        view.lastDefinitionsLen = currentDefs.length;
+                    }
+                    const filterDeps = { ...currentDeps, _haystackCache: view.localHaystackCache };
+                    const state = view.state;
 
-        body.appendChild(element(
-            document,
-            "div",
-            "dol-desc CE-story-summary",
-            `事件入口：${allItems.length} · 体验等级 L2：${totalL2} · L1：${totalL1} · 贞操带专题：${totalChastity}`
-        ));
+                    const allItems = currentDefs.map(definition => ({
+                        definition,
+                        recipe: normalizeEntry(definition, currentDeps),
+                    }));
+                    const allFormBuckets = groupByInteractionForm(allItems, currentDeps);
+                    const totalL2 = allFormBuckets.reduce((sum, row) => sum + row.l2Count, 0);
+                    const totalL1 = allFormBuckets.reduce((sum, row) => sum + row.l1Count, 0);
+                    const totalChastity = allItems.filter(item => isChastityEntry(item.recipe, currentDeps)).length;
+                    view.summaryEl.textContent = `事件入口：${allItems.length} · 体验等级 L2：${totalL2} · L1：${totalL1} · 贞操带专题：${totalChastity}`;
 
-        renderSandboxBanner(document, body, dependencies, rerender);
-        renderLaunchFailureBanner(document, body, transientFailure);
-        renderControls(document, body, state, update);
-        renderFormNavigation(document, body, allFormBuckets, state, update);
+                    view.bannersEl.innerHTML = "";
+                    renderSandboxBanner(document, view.bannersEl, currentDeps, view.rerender);
+                    renderLaunchFailureBanner(document, view.bannersEl, view.transientFailure);
 
-        const matchedItems = filterItems(allItems, state, dependencies);
-        const filteredForms = groupByInteractionForm(matchedItems, dependencies);
-        body.appendChild(element(
-            document,
-            "div",
-            "dol-desc CE-story-match-count",
-            `匹配 ${matchedItems.length} / ${allItems.length} 个事件入口`
-        ));
+                    renderFormNavigationInto(document, view.navEl, allFormBuckets, state, view.update);
 
-        if (!matchedItems.length) {
-            body.appendChild(element(document, "div", "dol-status CE-story-empty", "没有符合条件的事件入口。"));
+                    const matchedItems = filterItems(allItems, state, filterDeps);
+                    const filteredForms = groupByInteractionForm(matchedItems, currentDeps);
+
+                    view.resultsEl.innerHTML = "";
+                    view.resultsEl.appendChild(element(
+                        document,
+                        "div",
+                        "dol-desc CE-story-match-count",
+                        `匹配 ${matchedItems.length} / ${allItems.length} 个事件入口`
+                    ));
+
+                    if (!matchedItems.length) {
+                        view.resultsEl.appendChild(element(document, "div", "dol-status CE-story-empty", "没有符合条件的事件入口。"));
+                        return;
+                    }
+
+                    const { autoForms, autoGroups, autoTruncated } = computeAutoExpanded(filteredForms, matchedItems.length, state);
+                    const expandedFormsSet = new Set(state.expandedForms);
+                    const expandedGroupsSet = new Set(state.expandedGroups);
+                    const collapsedFormsSet = new Set(state.collapsedForms);
+                    const collapsedGroupsSet = new Set(state.collapsedGroups);
+                    const tree = element(document, "div", "CE-story-tree");
+
+                    let remainingBudget = state.sliceLimit;
+                    let hasTruncated = autoTruncated;
+
+                    for (const form of filteredForms) {
+                        if (state.interactionForm !== "all" && form.interactionForm !== state.interactionForm) continue;
+                        if (!form.total) continue;
+
+                        const canAutoOpenForm = state.interactionForm !== "all" || autoForms.has(form.interactionForm);
+                        const formOpen = !collapsedFormsSet.has(form.interactionForm)
+                            && (canAutoOpenForm || expandedFormsSet.has(form.interactionForm));
+
+                        const formSection = element(document, "details", "CE-story-form");
+                        formSection.open = formOpen;
+                        setAttr(formSection, "data-interaction-form", form.interactionForm);
+
+                        const formSummary = element(
+                            document,
+                            "summary",
+                            "dol-label CE-story-form-summary",
+                            `${form.titleZhCN} · L2 ${form.l2Count} / 总数 ${form.total}`
+                        );
+                        formSummary.onclick = event => {
+                            event?.preventDefault?.();
+                            const toggled = toggleExpandCollapse(
+                                state.expandedForms,
+                                state.collapsedForms,
+                                form.interactionForm,
+                                formOpen,
+                                canAutoOpenForm
+                            );
+                            view.update({
+                                ...state,
+                                expandedForms: toggled.expanded,
+                                collapsedForms: toggled.collapsed,
+                            });
+                        };
+                        formSection.appendChild(formSummary);
+
+                        if (formOpen) {
+                            for (const group of form.groups) {
+                                const canAutoOpenGroup = autoGroups.has(group.groupId);
+                                const groupOpen = !collapsedGroupsSet.has(group.groupId)
+                                    && (canAutoOpenGroup || expandedGroupsSet.has(group.groupId));
+                                const groupSection = element(document, "details", "CE-story-group CE-story-series");
+                                groupSection.open = groupOpen;
+                                setAttr(groupSection, "data-group-id", group.groupId);
+
+                                const groupSummary = element(
+                                    document,
+                                    "summary",
+                                    "dol-label CE-story-group-summary",
+                                    `${group.groupTitleZhCN || group.groupTitle || group.groupId} · L2 ${group.l2Count} / 总数 ${group.total}`
+                                );
+                                groupSummary.onclick = event => {
+                                    event?.preventDefault?.();
+                                    const toggled = toggleExpandCollapse(
+                                        state.expandedGroups,
+                                        state.collapsedGroups,
+                                        group.groupId,
+                                        groupOpen,
+                                        canAutoOpenGroup
+                                    );
+                                    view.update({
+                                        ...state,
+                                        expandedGroups: toggled.expanded,
+                                        collapsedGroups: toggled.collapsed,
+                                    });
+                                };
+                                groupSection.appendChild(groupSummary);
+
+                                if (groupOpen) {
+                                    const visibleCount = Math.min(group.items.length, Math.max(0, remainingBudget));
+                                    for (let idx = 0; idx < visibleCount; idx += 1) {
+                                        const entry = group.items[idx];
+                                        const effectiveMode = state.entryModes[entry.definition.eventId] || entry.recipe.defaultMode;
+                                        const inspected = inspectEvent(entry.definition, currentDeps, { mode: effectiveMode });
+                                        groupSection.appendChild(renderEvent(
+                                            document,
+                                            inspected,
+                                            state,
+                                            (eventId, mode) => {
+                                                const result = launchEvent(eventId, currentDeps, { mode });
+                                                if (result?.ok === true) {
+                                                    view.update(recordRecent(state, eventId));
+                                                } else {
+                                                    view.rerender(buildLaunchFailureNotice(entry.definition, entry.recipe, result));
+                                                }
+                                                return result;
+                                            },
+                                            eventId => view.update(toggleFavorite(state, eventId)),
+                                            (eventId, defaultMode) => view.update(toggleEntryMode(state, eventId, defaultMode)),
+                                            currentDeps,
+                                            view.transientFailure
+                                        ));
+                                    }
+                                    remainingBudget -= visibleCount;
+                                    if (visibleCount < group.items.length) {
+                                        hasTruncated = true;
+                                    }
+                                }
+
+                                formSection.appendChild(groupSection);
+                            }
+                        }
+
+                        tree.appendChild(formSection);
+                    }
+
+                    if (hasTruncated) {
+                        const loadMore = element(
+                            document,
+                            "button",
+                            "dol-btn small CE-story-load-more",
+                            `显示更多事件入口（当前上限 ${state.sliceLimit}）`
+                        );
+                        loadMore.type = "button";
+                        loadMore.onclick = () => view.update({ ...state, sliceLimit: state.sliceLimit + DEFAULT_SLICE_LIMIT });
+                        tree.appendChild(loadMore);
+                    }
+
+                    view.resultsEl.appendChild(tree);
+                },
+            };
+
+            view.controls = createControlsView(document, view);
+            body.appendChild(summaryEl);
+            body.appendChild(bannersEl);
+            body.appendChild(view.controls.controlsEl);
+            body.appendChild(navEl);
+            body.appendChild(resultsEl);
             root.appendChild(body);
             target.appendChild(root);
+            mountedViews.set(target, view);
+            view.renderDynamic();
             return true;
         }
 
-        const { autoForms, autoGroups, autoTruncated } = computeAutoExpanded(filteredForms, matchedItems.length, state);
-        const expandedFormsSet = new Set(state.expandedForms);
-        const expandedGroupsSet = new Set(state.expandedGroups);
-        const tree = element(document, "div", "CE-story-tree");
-
-        let remainingBudget = state.sliceLimit;
-        let hasTruncated = autoTruncated;
-
-        for (const form of filteredForms) {
-            if (state.interactionForm !== "all" && form.interactionForm !== state.interactionForm) continue;
-            if (!form.total) continue;
-
-            const formOpen = state.interactionForm !== "all"
-                || expandedFormsSet.has(form.interactionForm)
-                || autoForms.has(form.interactionForm);
-
-            const formSection = element(document, "details", "CE-story-form");
-            formSection.open = formOpen;
-            setAttr(formSection, "data-interaction-form", form.interactionForm);
-
-            const formSummary = element(
-                document,
-                "summary",
-                "dol-label CE-story-form-summary",
-                `${form.titleZhCN} · L2 ${form.l2Count} / 总数 ${form.total}`
-            );
-            formSummary.onclick = event => {
-                event?.preventDefault?.();
-                if (state.interactionForm !== "all") {
-                    update({ ...state, interactionForm: "all" });
-                    return;
-                }
-                update({
-                    ...state,
-                    expandedForms: toggleListId(state.expandedForms, form.interactionForm),
-                });
-            };
-            formSection.appendChild(formSummary);
-
-            if (formOpen) {
-                for (const group of form.groups) {
-                    const groupOpen = expandedGroupsSet.has(group.groupId) || autoGroups.has(group.groupId);
-                    const groupSection = element(document, "details", "CE-story-group CE-story-series");
-                    groupSection.open = groupOpen;
-                    setAttr(groupSection, "data-group-id", group.groupId);
-
-                    const groupSummary = element(
-                        document,
-                        "summary",
-                        "dol-label CE-story-group-summary",
-                        `${group.groupTitleZhCN || group.groupTitle || group.groupId} · L2 ${group.l2Count} / 总数 ${group.total}`
-                    );
-                    groupSummary.onclick = event => {
-                        event?.preventDefault?.();
-                        update({
-                            ...state,
-                            expandedGroups: toggleListId(state.expandedGroups, group.groupId),
-                        });
-                    };
-                    groupSection.appendChild(groupSummary);
-
-                    if (groupOpen) {
-                        const visibleCount = Math.min(group.items.length, Math.max(0, remainingBudget));
-                        for (let idx = 0; idx < visibleCount; idx += 1) {
-                            const entry = group.items[idx];
-                            const effectiveMode = state.entryModes[entry.definition.eventId] || entry.recipe.defaultMode;
-                            const inspected = inspectEvent(entry.definition, dependencies, { mode: effectiveMode });
-                            groupSection.appendChild(renderEvent(
-                                document,
-                                inspected,
-                                state,
-                                (eventId, mode) => {
-                                    const result = launchEvent(eventId, dependencies, { mode });
-                                    if (result?.ok === true) {
-                                        update(recordRecent(state, eventId));
-                                    } else {
-                                        rerender(buildLaunchFailureNotice(entry.definition, entry.recipe, result));
-                                    }
-                                    return result;
-                                },
-                                eventId => update(toggleFavorite(state, eventId)),
-                                (eventId, defaultMode) => update(toggleEntryMode(state, eventId, defaultMode)),
-                                dependencies,
-                                transientFailure
-                            ));
-                        }
-                        remainingBudget -= visibleCount;
-                        if (visibleCount < group.items.length) {
-                            hasTruncated = true;
-                        }
-                    }
-
-                    formSection.appendChild(groupSection);
-                }
-            }
-
-            tree.appendChild(formSection);
-        }
-
-        if (hasTruncated) {
-            const loadMore = element(
-                document,
-                "button",
-                "dol-btn small CE-story-load-more",
-                `显示更多事件入口（当前上限 ${state.sliceLimit}）`
-            );
-            loadMore.type = "button";
-            loadMore.onclick = () => update({ ...state, sliceLimit: state.sliceLimit + DEFAULT_SLICE_LIMIT });
-            tree.appendChild(loadMore);
-        }
-
-        body.appendChild(tree);
-        root.appendChild(body);
-        target.appendChild(root);
+        view.clearSearchTimer();
+        view.isComposing = false;
+        view.dependencies = dependencies;
+        view.hasExplicitSuppliedState = suppliedState !== undefined;
+        view.state = resolveState();
+        view.transientFailure = transientFailure;
+        view.localHaystackCache = new WeakMap();
+        view.controls.sync(view.state);
+        view.renderDynamic();
         return true;
     }
 
@@ -1425,7 +1768,7 @@
             if (Array.isArray(root?.setup?.CEStoryCatalog?.EVENTS) && root.setup.CEStoryCatalog.EVENTS.length > 0) {
                 return root.setup.CEStoryCatalog.EVENTS;
             }
-            return EVENT_DEFINITIONS;
+            return defaultEventDefinitions(root);
         };
         const loadUiState = () => migrateUiState(stateContainer()?.CE_storyEventsUI, catalogEvents());
         const saveUiState = value => {
@@ -1449,12 +1792,7 @@
                 if (specialized && typeof specialized.inspect === "function" && typeof specialized.launch === "function") {
                     return specialized;
                 }
-                return (definition.directEntry === true && definition.adapterKey === "CEStoryDirectEntry"
-                    && typeof root.setup?.CEStoryDirectEntry?.createEventAdapter === "function"
-                        ? root.setup.CEStoryDirectEntry.createEventAdapter(root, definition)
-                        : null)
-                    || root.setup?.CEStoryNativeLinkRegistry?.adapterFor?.(definition.eventId)
-                    || null;
+                return null;
             },
             confirmRisk: (definition, context = {}) => {
                 if (typeof root.confirm !== "function") return false;
@@ -1508,7 +1846,9 @@
     return {
         TAB_ID,
         RECENT_LIMIT,
-        EVENT_DEFINITIONS,
+        get EVENT_DEFINITIONS() {
+            return defaultEventDefinitions();
+        },
         DIAGNOSTIC_LABELS,
         MODE_LABELS,
         VERIFICATION_MODE_LABELS,

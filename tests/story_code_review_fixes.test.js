@@ -531,6 +531,155 @@ test('Slice 4: live passage launch with jQuery host defers V.* & T.* setup write
   assert.equal(resHeadless.ok, true);
   assert.equal(hostHeadless.trace[0].location, 'temple');
   assert.equal(hostHeadless.trace[0].money, 999);
+
+  // 6) Redirect away from targetPassage during live/sandbox launch unconditionally cleans up one-shot :passageinit hooks
+  const hostRedirect = makeLiveHost();
+  hostRedirect.Engine.play = title => {
+    const actual = title === 'TargetScene' ? 'RedirectedScene' : title;
+    hostRedirect.State.active.title = actual;
+    for (const k of Object.keys(hostRedirect.State.temporary)) delete hostRedirect.State.temporary[k];
+    hostRedirect.emit(':passageinit', { passage: { title: actual } });
+    return true;
+  };
+  const runnerRedirect = runnerMod.createRunner(hostRedirect);
+  const resRedirectLive = runnerRedirect.launch(liveRecipe, { mode: 'live' });
+  assert.equal(resRedirectLive.ok, true);
+  assert.equal(hostRedirect.State.active.title, 'RedirectedScene');
+  assert.equal(hostRedirect.V.money, 500, 'redirected live launch must not apply TargetScene setup to RedirectedScene');
+  assert.equal((hostRedirect.listeners.get(':passageinit.CEStoryRecipeRunnerLiveSetup') || []).length, 0, 'live setup hook must be removed after redirect');
+  assert.equal((hostRedirect.listeners.get(':passageinit.CEStoryRecipeRunnerTemp') || []).length, 0, 'temp hook must be removed after redirect');
+
+  // Later normal visit to TargetScene must NOT trigger stale recipe setup
+  hostRedirect.Engine.play('TargetScene');
+  assert.equal(hostRedirect.V.money, 500);
+  assert.equal(hostRedirect.V.location, 'home');
+  assert.equal(hostRedirect.T.liveTemp, undefined);
+
+  // Also verify sandbox redirect cleans up CEStoryRecipeRunnerTemp
+  const resRedirectSbx = runnerRedirect.launch(liveRecipe, { mode: 'sandbox' });
+  assert.equal(resRedirectSbx.ok, true);
+  assert.equal((hostRedirect.listeners.get(':passageinit.CEStoryRecipeRunnerTemp') || []).length, 0, 'sandbox temp hook must be removed after redirect');
+  runnerRedirect.getSandbox().exit({ navigate: false });
+  hostRedirect.Engine.play('TargetScene');
+  assert.equal(hostRedirect.T.liveTemp, undefined);
+});
+
+test('Slice 2 (#52): post-navigation rollback restores visible scene via Engine.show while pre-navigation failure skips navigation', () => {
+  const schema = require('../scripts/CE_StoryRecipeSchema.js');
+  const policy = require('../scripts/CE_StoryVersionPolicy.js');
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+
+  function makeHistoryShowHost() {
+    const shown = [];
+    const played = [];
+    const listeners = new Map();
+    const history = [
+      { title: 'Town', variables: { passage: 'Town', location: 'town', money: 100 } },
+      { title: 'Bedroom', variables: { passage: 'Bedroom', location: 'home', money: 500 } },
+    ];
+    let activeIdx = 1;
+    let variables = sandboxMod.cloneValue(history[activeIdx].variables);
+    const temporary = {};
+    const state = {
+      get history() { return history; },
+      get activeIndex() { return activeIdx; },
+      get active() { return history[activeIdx]; },
+      get passage() { return state.active?.title; },
+      get variables() { return variables; },
+      get temporary() { return temporary; },
+      marshalForSave: () => ({ index: activeIdx, history: sandboxMod.cloneValue(history), expired: [], turns: history.length }),
+      unmarshalForSave: saved => {
+        history.splice(0, history.length, ...sandboxMod.cloneValue(saved.history));
+        activeIdx = saved.index;
+        variables = sandboxMod.cloneValue(history[activeIdx].variables);
+      },
+    };
+    const emit = (evt, payload) => {
+      for (const [k, list] of [...listeners.entries()]) {
+        if (k === evt || k.startsWith(evt + '.')) {
+          for (const fn of [...list]) fn(payload);
+        }
+      }
+    };
+    const host = {
+      StartConfig: { version: '0.5.13.8' },
+      document: {},
+      jQuery: () => ({
+        off(evt, fn) {
+          if (!fn) {
+            for (const k of [...listeners.keys()]) if (k === evt || k.startsWith(evt + '.')) listeners.delete(k);
+          } else if (listeners.has(evt)) {
+            listeners.set(evt, listeners.get(evt).filter(f => f !== fn));
+          }
+          return this;
+        },
+        on(evt, fn) {
+          if (!listeners.has(evt)) listeners.set(evt, []);
+          listeners.get(evt).push(fn);
+          return this;
+        },
+      }),
+      Story: { has: () => true, get: title => ({ title, text: '' }) },
+      Engine: {
+        play(title) {
+          played.push(title);
+          if (title === 'RejectPreNav') return false;
+          history.splice(activeIdx + 1);
+          variables.passage = title;
+          history.push({ title, variables: sandboxMod.cloneValue(variables) });
+          activeIdx = history.length - 1;
+          for (const k of Object.keys(temporary)) delete temporary[k];
+          emit(':passageinit', { passage: { title } });
+          return true;
+        },
+        show() {
+          shown.push(state.active?.title || null);
+          return true;
+        },
+      },
+      State: state,
+      get V() { return state.variables; },
+      get T() { return state.temporary; },
+      setup: { CEStoryRecipeSchema: schema, CEStoryVersionPolicy: policy },
+      shown,
+      played,
+    };
+    return host;
+  }
+
+  for (const mode of ['sandbox', 'live']) {
+    const host = makeHistoryShowHost();
+    const runner = runnerMod.createRunner(host);
+    const recipe = {
+      schemaVersion: 2,
+      eventId: `dol-0.5.13.8:test:post-nav-rollback-${mode}`,
+      title: 'Post Nav Rollback',
+      interactionForm: 'storyline',
+      groupId: 'story:test',
+      tags: [],
+      playabilityTier: 'L1',
+      defaultMode: mode,
+      riskLevel: 'R1',
+      trigger: { kind: 'passage', passage: 'BrokenScene' },
+      setup: { location: 'alley', variables: { money: 999 } },
+      allowCommit: false,
+    };
+
+    const failVerify = runner.launch(recipe, { mode, verify: () => false });
+    assert.equal(failVerify.ok, false, mode);
+    assert.equal(failVerify.rolledBack, true, mode);
+    assert.equal(host.State.active.title, 'Bedroom', mode);
+    assert.equal(host.V.money, 500, mode);
+    assert.equal(host.V.location, 'home', mode);
+    assert.deepEqual(host.shown, ['Bedroom'], `${mode} post-nav verify failure must restore visible scene via Engine.show`);
+
+    // Pre-navigation rejection must NOT call Engine.show
+    host.shown.length = 0;
+    const preNavFail = runner.launch({ ...recipe, trigger: { kind: 'passage', passage: 'RejectPreNav' } }, { mode });
+    assert.equal(preNavFail.ok, false, mode);
+    assert.deepEqual(host.shown, [], `${mode} pre-nav failure should not navigate`);
+  }
 });
 
 test('Slice 5: CEStoryEventsTab maps pool-pin-target-absent, fixes glossary drift, displays pinId, planned writes, L2 verification badges, confirmRisk write summary, and inline launch failure diagnostics', () => {

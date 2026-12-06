@@ -1729,3 +1729,299 @@ test('Regression (#46): merge and preset helpers filter __proto__, prototype, an
   assert.equal(cloned.safe.ok, 1);
   assert.equal(({}).polluted, undefined);
 });
+
+test('Slice 3 (#52): pool-pin preflight probing binds target passage context and isolates time, feats, stale T.*, and redirects', () => {
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+
+  // Case A: probe context + stale T.* cleared + <<pass>> / Time / earnFeat suppressed during probe
+  let seenProbeContext = null;
+  let seenProbeStale = 'unset';
+  let seenProbeSeed = null;
+  let realRuns = 0;
+  let earnFeatCalls = 0;
+  const storageMap = new Map([['dolFeats', '["InitialFeat"]']]);
+
+  const host = createSugarCubeMockHost({
+    T: { staleVar: 'dirty-before-launch', eventpool: [{ name: 'stale' }] },
+    passages: [
+      'Bedroom',
+      { title: 'Town Pool Passage', text: '<<runTownPool>>' },
+    ],
+    onPlay(title) {
+      host.V.passage = title;
+    },
+    widgets: {
+      pass(minutes) {
+        const mins = Number(minutes) || 0;
+        host.V.timeStamp += mins * 60;
+        host.Time.set(host.V.timeStamp);
+      },
+      runTownPool() {
+        const snapshotCtx = {
+          vPassage: host.V.passage,
+          statePassage: host.State.passage,
+          activeTitle: host.State.active.title,
+        };
+        if (host.T.probeSeed !== undefined) seenProbeSeed = host.T.probeSeed;
+        if (seenProbeContext === null) {
+          seenProbeContext = snapshotCtx;
+          seenProbeStale = host.T.staleVar;
+        } else {
+          realRuns += 1;
+        }
+        host.Macro.get('pass').handler.call(this, '30');
+        host.earnFeat('Pool Achievement');
+        host.Macro.get('cleareventpool').handler.call(this);
+        if (
+          snapshotCtx.vPassage === 'Town Pool Passage'
+          && snapshotCtx.statePassage === 'Town Pool Passage'
+          && snapshotCtx.activeTitle === 'Town Pool Passage'
+        ) {
+          host.Macro.get('addinlineevent').handler.call(this, 'targetPin', 1, 'Pinned pool content');
+        }
+        host.Macro.get('addinlineevent').handler.call(this, 'absentPinCandidate', 1, 'Other content');
+        host.Macro.get('runeventpool').handler.call(this);
+      },
+    },
+  });
+  host.localStorage = {
+    getItem: key => (storageMap.has(key) ? storageMap.get(key) : null),
+    setItem: (key, val) => { storageMap.set(key, String(val)); },
+    removeItem: key => { storageMap.delete(key); },
+  };
+  host.earnFeat = featName => {
+    earnFeatCalls += 1;
+    const list = JSON.parse(host.localStorage.getItem('dolFeats') || '[]');
+    list.push(featName);
+    host.localStorage.setItem('dolFeats', JSON.stringify(list));
+  };
+
+  const runner = runnerMod.createRunner(host);
+  const startTs = host.V.timeStamp;
+
+  // First: absent pin -> probe runs and rejects without advancing time or granting feats
+  const absentRes = runner.launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:pool-pin-probe-absent',
+    title: 'Absent Pin Probe Isolation',
+    interactionForm: 'random-encounter',
+    groupId: 'town:pool',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'live',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: {
+      kind: 'pool-pin',
+      poolPassage: 'Town Pool Passage',
+      pinId: 'missingPin',
+    },
+    setup: {
+      temporary: { probeSeed: 'from-recipe' },
+    },
+    allowCommit: true,
+  });
+  assert.equal(absentRes.ok, false);
+  assert.deepEqual(seenProbeContext, {
+    vPassage: 'Town Pool Passage',
+    statePassage: 'Town Pool Passage',
+    activeTitle: 'Town Pool Passage',
+  });
+  assert.equal(seenProbeStale, undefined);
+  assert.equal(seenProbeSeed, 'from-recipe');
+  assert.equal(earnFeatCalls, 0);
+  assert.equal(host.localStorage.getItem('dolFeats'), '["InitialFeat"]');
+  assert.equal(host.V.timeStamp, startTs);
+  assert.equal(host.V.passage, 'Bedroom');
+  assert.equal(host.State.passage, 'Bedroom');
+  assert.equal(host.played.length, 0);
+
+  // Second: valid pin in live mode -> total time advance + feat grant happen ONCE (real play), not doubled
+  seenProbeContext = null;
+  const okRes = runner.launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:pool-pin-probe-present',
+    title: 'Present Pin Probe Isolation',
+    interactionForm: 'random-encounter',
+    groupId: 'town:pool',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'live',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: {
+      kind: 'pool-pin',
+      poolPassage: 'Town Pool Passage',
+      pinId: 'targetPin',
+    },
+    setup: {
+      temporary: { probeSeed: 'from-recipe' },
+    },
+    allowCommit: true,
+  });
+  assert.equal(okRes.ok, true);
+  assert.equal(realRuns, 1);
+  assert.equal(earnFeatCalls, 1);
+  assert.equal(host.V.timeStamp, startTs + 1800);
+  assert.deepEqual(JSON.parse(host.localStorage.getItem('dolFeats')), ['InitialFeat', 'Pool Achievement']);
+
+  // Case B: unexpected redirect during preflight probe does not navigate host
+  const redirHost = createSugarCubeMockHost({
+    passages: [
+      'Bedroom',
+      { title: 'Redirecting Pool', text: '<<redirPoolWidget>>' },
+      { title: 'RedirectedElsewhere', text: 'Should never probe-navigate here' },
+    ],
+    widgets: {
+      goto(target) {
+        redirHost.Engine.play(target);
+      },
+      redirPoolWidget() {
+        redirHost.Macro.get('cleareventpool').handler.call(this);
+        redirHost.Macro.get('goto').handler.call(this, 'RedirectedElsewhere');
+      },
+    },
+  });
+  const redirRunner = runnerMod.createRunner(redirHost);
+  const redirRes = redirRunner.launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:pool-pin-probe-redirect',
+    title: 'Redirect Probe Isolation',
+    interactionForm: 'random-encounter',
+    groupId: 'town:pool',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'live',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: {
+      kind: 'pool-pin',
+      poolPassage: 'Redirecting Pool',
+      pinId: 'targetPin',
+    },
+    allowCommit: true,
+  });
+  assert.equal(redirRes.ok, false);
+  assert.deepEqual(redirHost.played, []);
+  assert.equal(redirHost.State.passage, 'Bedroom');
+});
+
+test('Slice 3 (#52): widget and widget-mode pool-pin clear stale T.* and skip container overwrite on self-navigation', () => {
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+
+  // Case A: widget-mode pool-pin clears stale T.* and keeps self-navigated DOM
+  let staleInPoolMode = 'unset';
+  let seedInPoolMode = null;
+  const poolHost = createSugarCubeMockHost({
+    T: { staleLeaked: 'dirty-pool', eventpool: [{ name: 'staleEntry' }] },
+    passages: [
+      'Bedroom',
+      { title: 'NextScene', text: 'Arrived in NextScene' },
+    ],
+    onPlay(title) {
+      poolHost.V.passage = title;
+    },
+    widgets: {
+      selfNavPool() {
+        staleInPoolMode = poolHost.T.staleLeaked;
+        seedInPoolMode = poolHost.T.freshArg;
+        poolHost.Macro.get('cleareventpool').handler.call(this);
+        poolHost.Macro.get('addevent').handler.call(this, 'navEvent', 1);
+        poolHost.Macro.get('runeventpool').handler.call(this);
+      },
+      navEvent() {
+        const el = poolHost.document.createElement('p');
+        el.textContent = 'Pre-nav fragment';
+        this.output.appendChild(el);
+        poolHost.Engine.play('NextScene');
+      },
+    },
+  });
+  const poolRunner = runnerMod.createRunner(poolHost);
+  const poolRes = poolRunner.launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:pool-pin-widget-self-nav',
+    title: 'Widget Pool Self-Nav',
+    interactionForm: 'random-encounter',
+    groupId: 'town:pool',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: {
+      kind: 'pool-pin',
+      poolWidget: 'selfNavPool',
+      pinId: 'navEvent',
+      entryPassage: 'TownSquare',
+    },
+    setup: {
+      temporary: { freshArg: 'from-recipe' },
+    },
+    allowCommit: true,
+  });
+  assert.equal(poolRes.ok, true);
+  assert.equal(staleInPoolMode, undefined);
+  assert.equal(seedInPoolMode, 'from-recipe');
+  assert.equal(poolHost.State.passage, 'NextScene');
+  assert.match(
+    findAll(poolHost.document.getElementById('passages'), () => true).map(n => n.textContent).join(' '),
+    /Arrived in NextScene/,
+  );
+
+  // Case B: widget trigger clears stale T.* and keeps self-navigated DOM when navigateContainer is false
+  let staleInWidget = 'unset';
+  let seedInWidget = null;
+  const widgetHost = createSugarCubeMockHost({
+    T: { staleWidgetTemp: 'dirty-widget' },
+    passages: [
+      'Bedroom',
+      'TownSquare',
+      { title: 'WidgetNextScene', text: 'Widget arrived in WidgetNextScene' },
+    ],
+    onPlay(title) {
+      widgetHost.V.passage = title;
+    },
+    widgets: {
+      selfNavWidget() {
+        staleInWidget = widgetHost.T.staleWidgetTemp;
+        seedInWidget = widgetHost.T.seedTemp;
+        const el = widgetHost.document.createElement('p');
+        el.textContent = 'Old widget pre-nav';
+        this.output.appendChild(el);
+        widgetHost.Engine.play('WidgetNextScene');
+      },
+    },
+  });
+  const widgetRunner = runnerMod.createRunner(widgetHost);
+  const widgetRes = widgetRunner.launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:widget-self-nav',
+    title: 'Widget Self-Nav',
+    interactionForm: 'random-encounter',
+    groupId: 'town:widget',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: {
+      kind: 'widget',
+      widgetName: 'selfNavWidget',
+      containerPassage: 'TownSquare',
+      navigateContainer: false,
+    },
+    setup: {
+      temporary: { seedTemp: 'fresh' },
+    },
+    allowCommit: true,
+  });
+  assert.equal(widgetRes.ok, true);
+  assert.equal(staleInWidget, undefined);
+  assert.equal(seedInWidget, 'fresh');
+  assert.equal(widgetHost.State.passage, 'WidgetNextScene');
+  assert.match(
+    findAll(widgetHost.document.getElementById('passages'), () => true).map(n => n.textContent).join(' '),
+    /Widget arrived in WidgetNextScene/,
+  );
+});
