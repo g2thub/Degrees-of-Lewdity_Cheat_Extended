@@ -5688,6 +5688,11 @@
             "monster": false,
             "gender": "m",
             "gender_plural": "m"
+          },
+          "rentThug": {
+            "anger": 2,
+            "angerCountdown": 0,
+            "traps": []
           }
         },
         "npcs": {
@@ -5723,7 +5728,9 @@
         "variables": {
           "tendingSuccess": 1,
           "rentThug": {
-            "anger": 2
+            "anger": 2,
+            "angerCountdown": 0,
+            "traps": []
           },
           "farm_work.pig": {
             "monster": false,
@@ -5883,6 +5890,24 @@
             "pronoun": "f",
             "gender": "f"
           }
+        },
+        "variables": {
+          "rentThug": {
+            "anger": 2,
+            "angerCountdown": 0,
+            "traps": []
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:thug-trap-car-sprint": {
+      "setup": {
+        "variables": {
+          "rentThug": {
+            "anger": 2,
+            "angerCountdown": 0,
+            "traps": []
+          }
         }
       }
     },
@@ -5901,7 +5926,9 @@
         },
         "variables": {
           "rentThug": {
-            "anger": 2
+            "anger": 2,
+            "angerCountdown": 0,
+            "traps": []
           },
           "rng": 10
         }
@@ -5942,7 +5969,9 @@
         },
         "variables": {
           "rentThug": {
-            "anger": 2
+            "anger": 2,
+            "angerCountdown": 0,
+            "traps": []
           }
         }
       }
@@ -16421,7 +16450,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "trigger": {
@@ -16490,7 +16521,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "trigger": {
@@ -16559,7 +16592,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "trigger": {
@@ -16628,7 +16663,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -16691,7 +16728,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -16756,7 +16795,9 @@
           "settings.beesEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -16819,7 +16860,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -16882,7 +16925,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -16945,7 +16990,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -17008,7 +17055,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -17071,7 +17120,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -17134,7 +17185,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -17197,7 +17250,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -17260,7 +17315,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -17323,7 +17380,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -17386,7 +17445,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -17394,7 +17455,7 @@
       "setup": {
         "time": {
           "weekDay": 2,
-          "hour": 12,
+          "hour": 22,
           "minute": 0,
           "monthDay": 15
         },
@@ -17449,7 +17510,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "trigger": {
@@ -17463,7 +17526,7 @@
       "setup": {
         "time": {
           "weekDay": 2,
-          "hour": 12,
+          "hour": 22,
           "minute": 0,
           "monthDay": 15
         },
@@ -17518,7 +17581,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "trigger": {
@@ -17587,7 +17652,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -17650,7 +17717,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.maleNPCVaginaChance": 50,
           "settings.straponChance": 100,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -17713,7 +17782,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -17776,7 +17847,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -17839,7 +17912,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -17902,7 +17977,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -17965,7 +18042,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -18028,7 +18107,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -18091,7 +18172,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -18154,7 +18237,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -18217,7 +18302,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -18280,7 +18367,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -18343,7 +18432,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -18406,7 +18497,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -18469,7 +18562,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -18532,7 +18627,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       }
     },
@@ -18540,7 +18637,7 @@
       "setup": {
         "time": {
           "weekDay": 2,
-          "hour": 12,
+          "hour": 22,
           "minute": 0,
           "monthDay": 15
         },
@@ -18595,7 +18692,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "trigger": {
@@ -18664,7 +18763,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "trigger": {
@@ -18733,7 +18834,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "trigger": {
@@ -18802,7 +18905,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "trigger": {
@@ -18817,7 +18922,7 @@
       "setup": {
         "time": {
           "weekDay": 2,
-          "hour": 12,
+          "hour": 22,
           "minute": 0,
           "monthDay": 15
         },
@@ -18872,7 +18977,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "trigger": {
@@ -18886,7 +18993,7 @@
       "setup": {
         "time": {
           "weekDay": 2,
-          "hour": 12,
+          "hour": 22,
           "minute": 0,
           "monthDay": 15
         },
@@ -18941,7 +19048,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "trigger": {

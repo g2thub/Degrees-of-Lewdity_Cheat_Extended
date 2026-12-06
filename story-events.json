@@ -33836,6 +33836,11 @@
             "monster": false,
             "gender": "m",
             "gender_plural": "m"
+          },
+          "rentThug": {
+            "anger": 2,
+            "angerCountdown": 0,
+            "traps": []
           }
         },
         "npcs": {
@@ -33897,7 +33902,9 @@
         "variables": {
           "tendingSuccess": 1,
           "rentThug": {
-            "anger": 2
+            "anger": 2,
+            "angerCountdown": 0,
+            "traps": []
           },
           "farm_work.pig": {
             "monster": false,
@@ -34255,6 +34262,13 @@
             "pronoun": "f",
             "gender": "f"
           }
+        },
+        "variables": {
+          "rentThug": {
+            "anger": 2,
+            "angerCountdown": 0,
+            "traps": []
+          }
         }
       },
       "allowCommit": true,
@@ -34284,7 +34298,14 @@
         "passage": "Thug Trap Car Sprint"
       },
       "setup": {
-        "location": "town"
+        "location": "town",
+        "variables": {
+          "rentThug": {
+            "anger": 2,
+            "angerCountdown": 0,
+            "traps": []
+          }
+        }
       },
       "allowCommit": true,
       "storyStart": "Thug Trap Car Sprint",
@@ -34326,7 +34347,9 @@
         },
         "variables": {
           "rentThug": {
-            "anger": 2
+            "anger": 2,
+            "angerCountdown": 0,
+            "traps": []
           },
           "rng": 10
         }
@@ -34441,7 +34464,9 @@
         },
         "variables": {
           "rentThug": {
-            "anger": 2
+            "anger": 2,
+            "angerCountdown": 0,
+            "traps": []
           }
         }
       },
@@ -91274,7 +91299,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -91366,7 +91393,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -91458,7 +91487,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -91546,7 +91577,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -91634,7 +91667,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -91724,7 +91759,9 @@
           "settings.beesEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -91812,7 +91849,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -91900,7 +91939,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -91988,7 +92029,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -92076,7 +92119,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -92164,7 +92209,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -92252,7 +92299,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -92340,7 +92389,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -92428,7 +92479,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -92516,7 +92569,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -92604,7 +92659,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -92642,7 +92699,7 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 12,
+          "hour": 22,
           "minute": 0,
           "monthDay": 15
         },
@@ -92696,7 +92753,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -92734,7 +92793,7 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 12,
+          "hour": 22,
           "minute": 0,
           "monthDay": 15
         },
@@ -92788,7 +92847,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -92876,7 +92937,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -92965,7 +93028,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.maleNPCVaginaChance": 50,
           "settings.straponChance": 100,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -93053,7 +93118,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -93141,7 +93208,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -93229,7 +93298,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -93317,7 +93388,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -93405,7 +93478,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -93493,7 +93568,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -93582,7 +93659,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -93670,7 +93749,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -93758,7 +93839,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -93846,7 +93929,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -93934,7 +94019,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -94026,7 +94113,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -94114,7 +94203,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -94202,7 +94293,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -94240,7 +94333,7 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 12,
+          "hour": 22,
           "minute": 0,
           "monthDay": 15
         },
@@ -94294,7 +94387,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -94386,7 +94481,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -94478,7 +94575,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -94571,7 +94670,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -94609,7 +94710,7 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 12,
+          "hour": 22,
           "minute": 0,
           "monthDay": 15
         },
@@ -94663,7 +94764,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
@@ -94701,7 +94804,7 @@
         "location": "town",
         "time": {
           "weekDay": 2,
-          "hour": 12,
+          "hour": 22,
           "minute": 0,
           "monthDay": 15
         },
@@ -94755,7 +94858,9 @@
           "settings.pregnancySpeechEnabled": 1,
           "settings.straponChance": 100,
           "settings.maleNPCVaginaChance": 50,
-          "settings.femaleNPCPenisChance": 50
+          "settings.femaleNPCPenisChance": 50,
+          "settings.maleChanceSplit": false,
+          "settings.maleChance": 50
         }
       },
       "allowCommit": false,
