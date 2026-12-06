@@ -540,44 +540,71 @@ async function runSingleStoryEvent(sessionState, browser, readyUrl, blockedReque
     if (state?.variables) delete state.variables.endeventerror;
   });
 
-  const launchRes = await session.page.evaluate(({ recipeObj, runMode }) => {
-    const runner = window.setup.CEStoryRecipeRunner;
-    const res = runner.launch(
-      recipeObj,
-      runMode === "sandbox"
-        ? { mode: "sandbox" }
-        : { mode: "live", confirmRisk: () => true, confirmChastityEquip: () => true },
-    );
-    return {
-      ok: Boolean(res?.ok),
-      reason: res?.reason || null,
-      detailReason: res?.detailReason || null,
-      error: res?.error || null,
-      diagnostics: Array.isArray(res?.diagnostics)
-        ? res.diagnostics
-        : (res?.diagnostic ? [res.diagnostic] : []),
+  let launchRes;
+  try {
+    launchRes = await session.page.evaluate(({ recipeObj, runMode }) => {
+      const runner = window.setup.CEStoryRecipeRunner;
+      try {
+        const res = runner.launch(
+          recipeObj,
+          runMode === "sandbox"
+            ? { mode: "sandbox" }
+            : { mode: "live", confirmRisk: () => true, confirmChastityEquip: () => true },
+        );
+        return {
+          ok: Boolean(res?.ok),
+          reason: res?.reason || null,
+          detailReason: res?.detailReason || null,
+          error: res?.error || null,
+          diagnostics: Array.isArray(res?.diagnostics)
+            ? res.diagnostics
+            : (res?.diagnostic ? [res.diagnostic] : []),
+        };
+      } catch (err) {
+        return {
+          ok: false,
+          reason: "eval-throw",
+          detailReason: "eval-throw",
+          error: err?.stack || err?.message || String(err),
+          diagnostics: [],
+        };
+      }
+    }, { recipeObj: recipe, runMode: mode });
+  } catch (err) {
+    launchRes = {
+      ok: false,
+      reason: "eval-throw",
+      detailReason: "eval-throw",
+      error: err?.stack || err?.message || String(err),
+      diagnostics: [],
     };
-  }, { recipeObj: recipe, runMode: mode });
-
-  await waitForEngineIdle(session.page, 5000);
-  if (recipe.trigger?.kind === "chain" && launchRes.ok) {
-    try {
-      await session.page.waitForFunction(
-        () => {
-          const eng = window.SugarCube?.Engine || window.Engine;
-          const rt = window.setup?.CEStoryRuntime;
-          const idle = typeof eng?.isIdle !== "function" || eng.isIdle();
-          const noPending = typeof rt?.getPending !== "function" || rt.getPending() == null;
-          return idle && noPending;
-        },
-        null,
-        { polling: "raf", timeout: 5000 },
-      );
-    } catch {
-      // Handled via pendingRuntimeAfter check below.
-    }
   }
-  await waitTwoRafs(session.page);
+
+  if (launchRes.reason !== "eval-throw") {
+    try {
+      await waitForEngineIdle(session.page, 5000);
+    } catch {
+      // Handled via probe checks and reboot below.
+    }
+    if (recipe.trigger?.kind === "chain" && launchRes.ok) {
+      try {
+        await session.page.waitForFunction(
+          () => {
+            const eng = window.SugarCube?.Engine || window.Engine;
+            const rt = window.setup?.CEStoryRuntime;
+            const idle = typeof eng?.isIdle !== "function" || eng.isIdle();
+            const noPending = typeof rt?.getPending !== "function" || rt.getPending() == null;
+            return idle && noPending;
+          },
+          null,
+          { polling: "raf", timeout: 5000 },
+        );
+      } catch {
+        // Handled via pendingRuntimeAfter check below.
+      }
+    }
+    await waitTwoRafs(session.page);
+  }
 
   const launchErrors = snapshotCollectorErrors(session.collectors);
   const domProbe = await readDomRuntimeProbe(session.page);
@@ -597,11 +624,20 @@ async function runSingleStoryEvent(sessionState, browser, readyUrl, blockedReque
     await session.page.evaluate(() => {
       if (Array.isArray(window.Errors?.log)) window.Errors.log.length = 0;
     });
-    const exitResult = await session.page.evaluate(() => {
-      const res = window.setup.CEStorySandbox.exit();
-      return { ok: Boolean(res?.ok) };
-    });
-    await waitForEngineIdle(session.page, 5000);
+    let exitResult;
+    try {
+      exitResult = await session.page.evaluate(() => {
+        try {
+          const res = window.setup.CEStorySandbox.exit();
+          return { ok: Boolean(res?.ok) };
+        } catch (err) {
+          return { ok: false, error: err?.stack || err?.message || String(err) };
+        }
+      });
+      await waitForEngineIdle(session.page, 5000);
+    } catch {
+      exitResult = exitResult || { ok: false };
+    }
     await waitTwoRafs(session.page);
     const afterExitProbe = await readDomRuntimeProbe(session.page);
     const exitNet = snapshotCollectorErrors(session.collectors);
@@ -640,7 +676,8 @@ async function runSingleStoryEvent(sessionState, browser, readyUrl, blockedReque
 
   const verdict = evaluateTeleportProbe(probe, { mode });
   const needsReboot =
-    launchErrors.pageErrors.length > 0
+    launchRes.reason === "eval-throw"
+    || launchErrors.pageErrors.length > 0
     || exitProbe.exitPageErrors.length > 0
     || (mode === "sandbox" && domProbe.sandboxActive && (
       !exitProbe.exitOk || exitProbe.sandboxActiveAfterExit || exitProbe.restoredPassage !== "Bedroom"
@@ -684,15 +721,30 @@ async function runFullMapTeleportSuite(sessionState, browser, readyUrl, blockedR
     session.runsOnPage += 1;
     resetCollectors(session.collectors);
 
-    const teleRes = await session.page.evaluate(async target => {
-      if (Array.isArray(window.Errors?.log)) window.Errors.log.length = 0;
-      const state = window.SugarCube?.State || window.State;
-      if (state?.variables) delete state.variables.endeventerror;
-      return window.setup.CEFullMapTeleport.teleportTo(target, { skipConfirmation: true });
-    }, dest);
+    let teleRes;
+    try {
+      teleRes = await session.page.evaluate(async target => {
+        if (Array.isArray(window.Errors?.log)) window.Errors.log.length = 0;
+        const state = window.SugarCube?.State || window.State;
+        if (state?.variables) delete state.variables.endeventerror;
+        try {
+          return await window.setup.CEFullMapTeleport.teleportTo(target, { skipConfirmation: true });
+        } catch (err) {
+          return { ok: false, reason: "eval-throw", error: err?.stack || err?.message || String(err) };
+        }
+      }, dest);
+    } catch (err) {
+      teleRes = { ok: false, reason: "eval-throw", error: err?.stack || err?.message || String(err) };
+    }
 
-    await waitForEngineIdle(session.page, 5000);
-    await waitTwoRafs(session.page);
+    if (teleRes?.reason !== "eval-throw") {
+      try {
+        await waitForEngineIdle(session.page, 5000);
+      } catch {
+        // Handled via reboot and probe checks below.
+      }
+      await waitTwoRafs(session.page);
+    }
     const collectorsSnap = snapshotCollectorErrors(session.collectors);
     const domProbe = await readDomRuntimeProbe(session.page);
 
@@ -705,6 +757,7 @@ async function runFullMapTeleportSuite(sessionState, browser, readyUrl, blockedR
       launchOk: Boolean(teleRes?.ok),
       launchReason: teleRes?.reason || null,
       detailReason: teleRes?.decision?.reason || null,
+      launchError: teleRes?.error || null,
       currentPassage: domProbe.currentPassage,
       domErrors: domProbe.domErrors,
       dolErrorsLog: domProbe.dolErrorsLog,
@@ -719,7 +772,7 @@ async function runFullMapTeleportSuite(sessionState, browser, readyUrl, blockedR
     const verdict = evaluateTeleportProbe(probe, { mode: "live" });
     destResults.push({ ok: verdict.ok, reasons: verdict.reasons, ...probe });
 
-    const needsReboot = collectorsSnap.pageErrors.length > 0;
+    const needsReboot = teleRes?.reason === "eval-throw" || collectorsSnap.pageErrors.length > 0;
     session = await restoreCleanBedroom(session, browser, readyUrl, blockedRequests, needsReboot);
   }
 
@@ -733,15 +786,30 @@ async function runFullMapTeleportSuite(sessionState, browser, readyUrl, blockedR
     session.runsOnPage += 1;
     resetCollectors(session.collectors);
 
-    const homeRes = await session.page.evaluate(async homeKey => {
-      if (Array.isArray(window.Errors?.log)) window.Errors.log.length = 0;
-      const state = window.SugarCube?.State || window.State;
-      if (state?.variables) delete state.variables.endeventerror;
-      return window.setup.CEFullMapTeleport.teleportHome(homeKey, { skipConfirmation: true });
-    }, spec.home);
+    let homeRes;
+    try {
+      homeRes = await session.page.evaluate(async homeKey => {
+        if (Array.isArray(window.Errors?.log)) window.Errors.log.length = 0;
+        const state = window.SugarCube?.State || window.State;
+        if (state?.variables) delete state.variables.endeventerror;
+        try {
+          return await window.setup.CEFullMapTeleport.teleportHome(homeKey, { skipConfirmation: true });
+        } catch (err) {
+          return { ok: false, reason: "eval-throw", error: err?.stack || err?.message || String(err) };
+        }
+      }, spec.home);
+    } catch (err) {
+      homeRes = { ok: false, reason: "eval-throw", error: err?.stack || err?.message || String(err) };
+    }
 
-    await waitForEngineIdle(session.page, 5000);
-    await waitTwoRafs(session.page);
+    if (homeRes?.reason !== "eval-throw") {
+      try {
+        await waitForEngineIdle(session.page, 5000);
+      } catch {
+        // Handled via reboot and probe checks below.
+      }
+      await waitTwoRafs(session.page);
+    }
     const collectorsSnap = snapshotCollectorErrors(session.collectors);
     const domProbe = await readDomRuntimeProbe(session.page);
 
@@ -754,6 +822,7 @@ async function runFullMapTeleportSuite(sessionState, browser, readyUrl, blockedR
       launchOk: Boolean(homeRes?.ok),
       launchReason: homeRes?.reason || null,
       detailReason: homeRes?.decision?.reason || null,
+      launchError: homeRes?.error || null,
       currentPassage: domProbe.currentPassage,
       domErrors: domProbe.domErrors,
       dolErrorsLog: domProbe.dolErrorsLog,
@@ -772,7 +841,7 @@ async function runFullMapTeleportSuite(sessionState, browser, readyUrl, blockedR
     }
     specialHomeResults.push({ ok: verdict.ok, reasons: verdict.reasons, ...probe });
 
-    const needsReboot = collectorsSnap.pageErrors.length > 0;
+    const needsReboot = homeRes?.reason === "eval-throw" || collectorsSnap.pageErrors.length > 0;
     session = await restoreCleanBedroom(session, browser, readyUrl, blockedRequests, needsReboot);
   }
 
@@ -841,9 +910,14 @@ async function runUiClickThroughSuite(sessionState, browser, readyUrl, blockedRe
     }, launchBtnSelector);
 
     let uiLaunchErrors = [];
+    let uiEvalError = null;
     if (!preClickState.disabled) {
-      await session.page.click(launchBtnSelector);
-      await waitForEngineIdle(session.page, 5000);
+      try {
+        await session.page.click(launchBtnSelector);
+        await waitForEngineIdle(session.page, 5000);
+      } catch (err) {
+        uiEvalError = err?.stack || err?.message || String(err);
+      }
       if (item.triggerKind === "chain") {
         try {
           await session.page.waitForFunction(
@@ -886,11 +960,16 @@ async function runUiClickThroughSuite(sessionState, browser, readyUrl, blockedRe
     };
     if (item.defaultMode === "sandbox" && domProbe.sandboxActive) {
       resetCollectors(session.collectors);
-      const exitRes = await session.page.evaluate(() => {
-        const res = window.setup.CEStorySandbox.exit();
-        return { ok: Boolean(res?.ok) };
-      });
-      await waitForEngineIdle(session.page, 5000);
+      let exitRes;
+      try {
+        exitRes = await session.page.evaluate(() => {
+          const res = window.setup.CEStorySandbox.exit();
+          return { ok: Boolean(res?.ok) };
+        });
+        await waitForEngineIdle(session.page, 5000);
+      } catch {
+        exitRes = exitRes || { ok: false };
+      }
       await waitTwoRafs(session.page);
       const afterExit = await readDomRuntimeProbe(session.page);
       const exitNet = snapshotCollectorErrors(session.collectors);
@@ -910,7 +989,9 @@ async function runUiClickThroughSuite(sessionState, browser, readyUrl, blockedRe
       eventId: item.eventId,
       mode: item.defaultMode,
       triggerKind: item.triggerKind,
-      launchOk: !preClickState.disabled && uiLaunchErrors.length === 0,
+      launchOk: !preClickState.disabled && !uiEvalError && uiLaunchErrors.length === 0,
+      launchReason: uiEvalError ? "eval-throw" : null,
+      launchError: uiEvalError,
       uiButtonDisabled: preClickState.disabled,
       uiDiagnostics: preClickState.diagnosticsText,
       uiLaunchErrors,
@@ -937,7 +1018,7 @@ async function runUiClickThroughSuite(sessionState, browser, readyUrl, blockedRe
       browser,
       readyUrl,
       blockedRequests,
-      collectorsSnap.pageErrors.length > 0,
+      Boolean(uiEvalError) || collectorsSnap.pageErrors.length > 0,
     );
   }
 
