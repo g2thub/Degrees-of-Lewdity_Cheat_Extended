@@ -1792,12 +1792,7 @@
                 if (specialized && typeof specialized.inspect === "function" && typeof specialized.launch === "function") {
                     return specialized;
                 }
-                return (definition.directEntry === true && definition.adapterKey === "CEStoryDirectEntry"
-                    && typeof root.setup?.CEStoryDirectEntry?.createEventAdapter === "function"
-                        ? root.setup.CEStoryDirectEntry.createEventAdapter(root, definition)
-                        : null)
-                    || root.setup?.CEStoryNativeLinkRegistry?.adapterFor?.(definition.eventId)
-                    || null;
+                return null;
             },
             confirmRisk: (definition, context = {}) => {
                 if (typeof root.confirm !== "function") return false;

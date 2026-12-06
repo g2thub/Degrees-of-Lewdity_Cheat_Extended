@@ -11,10 +11,34 @@ import zipfile
 from pathlib import Path
 from typing import Iterable
 
+from build_story_catalog import extract_runtime_catalog_metadata
 from runtime_baseline_harness import build_ce_zip, sha256_bytes
 
 
 DEFAULT_ARCHIVE_NAME = "cheat-extended.mod.zip"
+FORBIDDEN_RELEASE_FILES: frozenset[str] = frozenset({
+    "story-events.json",
+    "data/story/0.5.13.8/release-profile.json",
+    "data/story/0.5.10.12/mvp-release-profile.json",
+    "scripts/CE_getTargetWarmth2.js",
+    "game/CE_test_widget.twee",
+    "game/CE_featUnlocker.twee",
+    "scripts/CE_StoryPlanner_C2_RobinHugCuddle.js",
+    "scripts/CE_StoryPlanner_E1_Tenyclus.js",
+    "scripts/CE_StoryAdapter_C2_RobinHugCuddle.js",
+    "scripts/CE_StoryAdapter_E1_Tenyclus.js",
+    "scripts/CE_StoryAdapter_Wave2_CombatCaptivity.js",
+    "scripts/CE_StoryCombatAdapter.js",
+    "scripts/CE_StoryHighRiskAdapter.js",
+    "scripts/CE_StoryWave3AContracts.js",
+    "scripts/CE_StoryAdapter_Wave3A.js",
+    "scripts/CE_StoryLowRiskBulkContracts.js",
+    "scripts/CE_StoryAdapter_LowRiskBulk.js",
+    "scripts/CE_StoryWave3CContracts.js",
+    "scripts/CE_StoryAdapter_Wave3C.js",
+    "scripts/CE_StoryNativeLinkRegistry.js",
+    "scripts/CE_StoryDirectEntryAdapter.js",
+})
 
 
 def verify_release_archive(
@@ -28,15 +52,22 @@ def verify_release_archive(
                 raise ValueError("release archive file list does not match manifest resources")
             if len(names) != len(set(names)):
                 raise ValueError("release archive contains duplicate paths")
+            forbidden = sorted(FORBIDDEN_RELEASE_FILES & set(names))
+            if forbidden:
+                raise ValueError(f"release archive contains forbidden retired or duplicate paths: {forbidden}")
             if json.loads(archive.read("boot.json")) != expected_boot:
                 raise ValueError("release archive boot.json differs from source manifest")
             for resource in expected_resources:
                 if archive.read(resource) != (ce_root / resource).read_bytes():
                     raise ValueError(f"release archive resource differs from source: {resource}")
+            if "scripts/CE_StoryCatalog.js" in names:
+                meta = extract_runtime_catalog_metadata(archive.read("scripts/CE_StoryCatalog.js").decode("utf-8"))
+                if meta["hasDeepFreeze"]:
+                    raise ValueError("release archive CE_StoryCatalog.js must not use startup deepFreeze")
             bad_entries = [info.filename for info in archive.infolist() if info.is_dir()]
             if bad_entries:
                 raise ValueError(f"release archive contains directory entries: {bad_entries}")
-    except (KeyError, OSError, zipfile.BadZipFile, json.JSONDecodeError) as exc:
+    except (KeyError, OSError, UnicodeDecodeError, ValueError, zipfile.BadZipFile, json.JSONDecodeError) as exc:
         raise ValueError(f"cannot verify release archive: {exc}") from exc
 
 

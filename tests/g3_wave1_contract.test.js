@@ -12,9 +12,12 @@ const CONTRACT_TESTS = [
   "tests/story_adapter_d1.test.js",
   "tests/story_adapter_b2_yoga.test.js",
   "tests/story_adapter_c1.test.js",
-  "tests/story_adapter_c2.test.js",
+  "tests/story_l2_town_love_interests.test.js",
   "tests/story_adapter_d2.test.js",
 ];
+const RETIRED_CONTRACT_REPLACEMENTS = new Map([
+  ["tests/story_adapter_c2.test.js", "tests/story_l2_town_love_interests.test.js"],
+]);
 
 test("G3 Wave 1 uses unit/contract evidence and explicitly cancels browser E2E", () => {
   const packet = JSON.parse(fs.readFileSync(EVIDENCE, "utf8"));
@@ -30,7 +33,8 @@ test("G3 Wave 1 uses unit/contract evidence and explicitly cancels browser E2E",
     assert.equal(node.status, "source-adapted");
     assert.equal(node.passed, true);
     assert.equal(node.blockers.includes("real-host-E2E-not-run"), false);
-    assert.ok(fs.existsSync(path.join(ROOT, node.contractTest)));
+    const activeTest = RETIRED_CONTRACT_REPLACEMENTS.get(node.contractTest) || node.contractTest;
+    assert.ok(fs.existsSync(path.join(ROOT, activeTest)), activeTest);
   }
 });
 

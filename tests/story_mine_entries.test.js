@@ -60,7 +60,6 @@ test('escape launches only when mine context and maze continuation are available
 test('Story Tab risk confirmation can cancel mine escape without navigation or state mutation', () => {
   const mineState = { hope: 4, setup: { dust: 0 }, tunnel: {}, maze: null };
   const h = host({ mine: mineState, NPCList: {} });
-  h.root.setup.CEStoryDirectEntry = require('../scripts/CE_StoryDirectEntryAdapter.js');
   h.root.setup.CEStoryMineAdapter = mine.createBrowserFacade(h.root);
   h.root.confirm = () => false;
   const result = tab.createBrowserFacade(h.root).launch(ids.escape);

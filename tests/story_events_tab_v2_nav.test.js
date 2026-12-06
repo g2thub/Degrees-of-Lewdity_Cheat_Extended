@@ -607,7 +607,6 @@ test('Slice 5: delegates v2 recipes to CEStoryRecipeRunner with per-entry mode t
   const policy = require('../scripts/CE_StoryVersionPolicy.js');
   const sandboxMod = require('../scripts/CE_StorySandbox.js');
   const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
-  const directEntry = require('../scripts/CE_StoryDirectEntryAdapter.js');
 
   const doc = createFakeDocument();
   const container = new FakeElement('div');
@@ -648,7 +647,6 @@ test('Slice 5: delegates v2 recipes to CEStoryRecipeRunner with per-entry mode t
     setup: {
       CEStoryVersionPolicy: policy,
       CEStoryRecipeSchema: schema,
-      CEStoryDirectEntry: directEntry,
     },
   };
   root.SugarCube = { Story: root.Story, Engine: root.Engine, State: state };
@@ -721,29 +719,15 @@ test('Slice 5: delegates v2 recipes to CEStoryRecipeRunner with per-entry mode t
   assert.equal(sandbox.isActive(), false);
   assert.equal(variables.kylarTapeWatched, 1);
 
-  // Legacy specialized & direct-entry fallback when CEStoryRecipeRunner is absent
+  // Legacy specialized adapter fallback when CEStoryRecipeRunner is absent
   let legacyB1Calls = 0;
   const b1Def = tab.EVENT_DEFINITIONS.find(e => e.eventId === 'dol-0.5.10.12:dance-studio:dancing-lesson');
-  const directV1 = {
-    eventId: 'dol-0.5.10.12:test:legacy-direct-entry',
-    title: 'Legacy Direct Entry',
-    titleZhCN: '旧版直达入口',
-    gameVersion: '0.5.10.12',
-    entryPassage: 'Dance Studio',
-    storyStart: 'Legacy Direct Start',
-    riskLevel: 'R0',
-    adaptationStatus: 'verified',
-    adapterKey: 'CEStoryDirectEntry',
-    directEntry: true,
-    requirements: [],
-  };
   const legacyRoot = {
     StartConfig: { version: '0.5.10.12' },
     Story: { has: title => passages.has(title) },
     Engine: { play: title => { played.push(title); return true; } },
     setup: {
-      CEStoryCatalog: { EVENTS: [b1Def, directV1] },
-      CEStoryDirectEntry: directEntry,
+      CEStoryCatalog: { EVENTS: [b1Def] },
       CEStoryB1DancingLesson: {
         inspect: () => ({ ok: true, diagnostics: [], writes: [] }),
         launch: () => { legacyB1Calls += 1; return { ok: true, source: 'legacy-b1' }; },
@@ -756,11 +740,6 @@ test('Slice 5: delegates v2 recipes to CEStoryRecipeRunner with per-entry mode t
   assert.equal(b1Res.ok, true);
   assert.equal(b1Res.source, 'legacy-b1');
   assert.equal(legacyB1Calls, 1);
-
-  passages.add(directV1.storyStart);
-  const directRes = legacyFacade.launch(directV1.eventId);
-  assert.equal(directRes.ok, true);
-  assert.equal(played.at(-1), directV1.storyStart);
 });
 
 test('Slice 6 (#52): browser-mode CEStoryCatalog and CEStoryEventsTab defer :storyready / :passagedisplay mounting and read catalog lazily', () => {

@@ -32,9 +32,7 @@ test('boot loads the shared policy before every Story version gate', () => {
   assert.notEqual(policyIndex, -1);
   for (const consumer of [
     'scripts/CE_StoryRuntime.js',
-    'scripts/CE_StoryAdapter_Wave3C.js',
-    'scripts/CE_StoryNativeLinkRegistry.js',
-    'scripts/CE_StoryDirectEntryAdapter.js',
+    'scripts/CE_StoryRecipeRunner.js',
     'scripts/CE_StoryEventsTab.js',
   ]) {
     assert.ok(policyIndex < boot.scriptFileList.indexOf(consumer), consumer);

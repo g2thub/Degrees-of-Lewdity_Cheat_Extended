@@ -1,4 +1,5 @@
 import json
+import shutil
 import tempfile
 import unittest
 import zipfile
@@ -20,37 +21,59 @@ class ReleaseRegressionTest(unittest.TestCase):
             ["reproducible", "clean-install", "upgrade", "uninstall", "packaged-contract-regression"],
         )
         packaged = report["checks"][-1]
-        self.assertGreaterEqual(packaged["catalogEvents"], 1000)
-        self.assertLessEqual(packaged["catalogEvents"], 2000)
+        self.assertEqual(packaged["catalogEvents"], 1979)
         self.assertTrue(set(packaged["requiredLegacyIds"]) <= set(packaged["legacyL2EventIds"]))
+        self.assertEqual(len(packaged["requiredLegacyIds"]), 9)
         self.assertTrue(packaged["runtimeCatalogMatches"])
+        self.assertTrue(packaged["compactRuntimeCatalog"])
         self.assertEqual(packaged["missingFiles"], [])
+        self.assertEqual(packaged["forbiddenFiles"], [])
         self.assertEqual(packaged["schemaErrors"], [])
 
-    def test_packaged_contract_rejects_missing_or_corrupted_release_profile(self):
+    def test_packaged_contract_rejects_missing_tampered_or_unslimmed_artifacts(self):
         with tempfile.TemporaryDirectory() as directory:
             temp = Path(directory)
             artifact = release_regression.build_release(ROOT, temp / "artifact")
             files = release_regression._archive_files(Path(artifact["archive"]))
 
-            missing_profile = temp / "missing-profile.zip"
-            without_profile = dict(files)
-            del without_profile[release_regression.RELEASE_PROFILE_PATH]
-            with zipfile.ZipFile(missing_profile, "w") as package:
-                for name, payload in without_profile.items():
+            missing_catalog = temp / "missing-catalog.zip"
+            without_catalog = {k: v for k, v in files.items() if k != release_regression.RUNTIME_CATALOG_PATH}
+            with zipfile.ZipFile(missing_catalog, "w") as package:
+                for name, payload in without_catalog.items():
                     package.writestr(name, payload)
-            missing = release_regression.check_packaged_contract(missing_profile, temp)
+            missing = release_regression.check_packaged_contract(missing_catalog, temp, ce_root=ROOT)
             self.assertFalse(missing["passed"])
-            self.assertEqual(missing["missingFiles"], [release_regression.RELEASE_PROFILE_PATH])
+            self.assertEqual(missing["missingFiles"], [release_regression.RUNTIME_CATALOG_PATH])
 
-            corrupted_profile = temp / "corrupted-profile.zip"
-            profile = json.loads(files[release_regression.RELEASE_PROFILE_PATH])
-            profile["legacyL2EventIds"].append("dol-0.5.13.8:missing:fake-l2-adapter")
-            altered = {**files, release_regression.RELEASE_PROFILE_PATH: json.dumps(profile).encode("utf-8")}
-            with zipfile.ZipFile(corrupted_profile, "w") as package:
-                for name, payload in altered.items():
+            bloated_zip = temp / "bloated.zip"
+            with_offline = {**files, "story-events.json": (ROOT / "story-events.json").read_bytes()}
+            with zipfile.ZipFile(bloated_zip, "w") as package:
+                for name, payload in with_offline.items():
                     package.writestr(name, payload)
-            corrupted = release_regression.check_packaged_contract(corrupted_profile, temp)
+            bloated = release_regression.check_packaged_contract(bloated_zip, temp, ce_root=ROOT)
+            self.assertFalse(bloated["passed"])
+            self.assertIn("story-events.json", bloated["forbiddenFiles"])
+
+            corrupted_runtime = temp / "corrupted-runtime.zip"
+            altered_runtime = {
+                **files,
+                release_regression.RUNTIME_CATALOG_PATH: files[release_regression.RUNTIME_CATALOG_PATH] + b"\n// deepFreeze\n",
+            }
+            with zipfile.ZipFile(corrupted_runtime, "w") as package:
+                for name, payload in altered_runtime.items():
+                    package.writestr(name, payload)
+            corrupted_js = release_regression.check_packaged_contract(corrupted_runtime, temp, ce_root=ROOT)
+            self.assertFalse(corrupted_js["passed"])
+            self.assertFalse(corrupted_js["runtimeCatalogMatches"])
+
+            fake_root = temp / "fake-root"
+            shutil.copytree(ROOT / "data", fake_root / "data")
+            shutil.copyfile(ROOT / "story-events.json", fake_root / "story-events.json")
+            profile_path = fake_root / release_regression.RELEASE_PROFILE_PATH
+            profile = json.loads(profile_path.read_text(encoding="utf-8"))
+            profile["legacyL2EventIds"].append("dol-0.5.13.8:missing:fake-l2-adapter")
+            profile_path.write_text(json.dumps(profile), encoding="utf-8")
+            corrupted = release_regression.check_packaged_contract(Path(artifact["archive"]), temp, ce_root=fake_root)
             self.assertFalse(corrupted["passed"])
             self.assertNotEqual(corrupted["requiredLegacyIds"], corrupted["legacyL2EventIds"])
 
