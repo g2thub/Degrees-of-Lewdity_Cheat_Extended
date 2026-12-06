@@ -43,11 +43,9 @@
     const RECENT_LIMIT = 10;
     const DEFAULT_SLICE_LIMIT = 50;
     const AUTO_EXPAND_MAX_ITEMS = 24;
-    const STATUS_FILTERS = Object.freeze(["all", "verified", "source-adapted", "direct-safe", "condition-planned", "cataloged", "candidate"]);
     const PLAYABILITY_TIER_FILTERS = Object.freeze(["all", "L1", "L2"]);
     const MODE_FILTERS = Object.freeze(["all", "sandbox", "live"]);
     const RISK_FILTERS = Object.freeze(["all", "R0", "R1", "R2", "R3"]);
-    const IMPORTANCE_FILTERS = Object.freeze(["all", "major", "minor"]);
     const VIEW_FILTERS = Object.freeze(["all", "favorites", "recent"]);
 
     const MODE_LABELS = Object.freeze({
@@ -137,6 +135,7 @@
     const DIAGNOSTIC_LABELS = Object.freeze({
         "transactional-time-adapter-required": "当前时间不满足入口要求，需要可回滚的原生时间调整。",
         "transactional-weekday-adapter-required": "当前星期不满足入口要求，需要可回滚的原生日期调整。",
+        "transactional-dawn-adapter-required": "当前不是清晨时段，需要可回滚的原生清晨时间调整。",
         "clothing-adapter-required": "当前衣着不满足入口要求，需要可回滚的原生衣柜调整。",
         "native-time-adapter-unavailable": "原生时间适配器尚未加载。",
         "native-time-api-unavailable": "游戏未提供所需的原生时间调整接口。",
@@ -146,11 +145,16 @@
         "invalid-target-weekdays": "启动配方的目标星期无效。",
         "native-clothing-adapter-unavailable": "原生衣着适配器尚未加载。",
         "native-clothing-api-unavailable": "游戏未提供所需的原生衣柜接口。",
+        "native-exposure-api-unavailable": "游戏未提供所需的原生暴露度计算接口。",
         "invalid-clothing-state": "无法读取当前穿着状态。",
         "invalid-wardrobe-state": "无法读取衣柜中的可替换衣物。",
         "cursed-clothing-conflict": "受诅咒衣物阻止了可回滚的换装。",
         "no-reversible-conservative-outfit": "衣柜中没有满足入口要求且可完整恢复的衣物组合。",
         "native-clothing-rejected": "游戏拒绝了原生换装操作。",
+        "wardrobe-item-changed": "换装过程中衣柜衣物列表发生变化，已中止并回滚。",
+        "exposure-recheck-failed": "换装后的暴露度复检未通过要求，已中止并回滚。",
+        "clothing-transaction-already-applied": "衣着调整事务已应用，请勿重复执行。",
+        "invalid-native-wear-request": "原生衣柜换装请求的槽位或索引无效。",
         "adapter-unavailable": "此事件入口的启动适配器尚未加载。",
         "event-not-verified": "此事件入口尚未通过真实游戏验证，正式版本暂不可启动。",
         "event-in-testing": "⚠️ 测试模式：此事件入口未经完整验证，可能存在问题。请在测试存档上尝试并反馈 bug。",
@@ -159,14 +163,23 @@
         "version-policy-unavailable": "剧情版本兼容策略尚未加载。",
         "passage-api-unavailable": "游戏剧情索引尚未加载，请等待游戏初始化完成后重试。",
         "story-start-unavailable": "当前游戏版本中找不到该剧情开头。",
+        "entry-passage-unavailable": "当前游戏版本中找不到该入口页面。",
+        "mine-continuation-unavailable": "当前游戏版本中缺少矿井后续推进页面。",
+        "mine-context-unavailable": "当前不在矿井运行时上下文中（缺少矿井状态或守卫列表），请使用沙盒试玩或先进入矿井。",
+        "event-not-found": "在当前事件目录中找不到对应的事件入口。",
         "inspect-failed": "读取当前角色条件时发生错误。",
         "recipe-schema-unavailable": "启动配方 Schema 模块尚未加载。",
         "invalid-recipe": "启动配方格式校验未通过。",
         "invalid-launch-mode": "无效的体验模式（仅支持沙盒试玩或就地触发）。",
         "trigger-handler-unavailable": "该启动配方的触发执行器尚未就绪。",
         "native-navigation-unavailable": "游戏原生剧情导航接口不可用。",
+        "native-navigation-error": "调用游戏原生剧情跳转时发生异常。",
         "sandbox-unavailable": "沙盒试玩管理器尚未加载。",
         "sandbox-already-active": "当前已处于沙盒试玩中，请先退出并还原原档后再启动新事件。",
+        "sandbox-not-active": "当前未处于沙盒试玩状态。",
+        "state-unavailable": "游戏状态对象尚未就绪。",
+        "commit-not-allowed": "该事件入口不允许将沙盒试玩结果保留到真实存档。",
+        "commit-confirmation-required": "保留沙盒试玩状态需要玩家确认。",
         "sandbox-begin-failed": "沙盒试玩初始化失败。",
         "pool-pin-miss": "池内点播未命中目标事件，已中止并输出缺失前置条件诊断。",
         "pool-pin-target-absent": "池内点播未命中目标事件，已中止并输出缺失前置条件诊断。",
@@ -175,8 +188,10 @@
         "pool-container-unavailable": "当前游戏版本中找不到该池内点播容器。",
         "pool-pin-busy": "当前已有进行中的池内点播会话，请稍后重试。",
         "wikifier-unavailable": "游戏原生 Wikifier 渲染接口不可用。",
+        "macro-api-unavailable": "游戏原生 Macro 宏系统尚未加载或不可用。",
         "widget-target-missing": "组件触发缺少目标 Widget 名称。",
         "invalid-widget-name": "组件触发包含不安全的 Widget 名称。",
+        "invalid-widget-args": "组件触发的参数格式不安全或不受支持。",
         "widget-unavailable": "当前游戏版本中找不到目标 Widget。",
         "container-passage-unavailable": "找不到组件触发所需的容器页面。",
         "follow-passage-unavailable": "找不到组件触发后的目标续页。",
@@ -186,25 +201,89 @@
         "post-launch-verify-failed": "进入剧情后的状态校验未通过，已回滚。",
         "passage-init-setup-failed": "进入剧情时准备状态失败，已回滚原档。",
         "launch-failed": "进入剧情失败，已恢复触发前状态。",
-        "chastity-confirmation-required": "就地触发需要临时佩戴贞操带，已取消以免改动当前存档装备。",
+        "chastity-confirmation-required": "此事件入口的就地触发需要为当前存档临时佩戴贞操装备，未获确认已取消。",
+        "task-stage-not-eligible": "任务阶段尚未达到此事件入口要求。",
+        "task-stage-not-initialized": "前置任务进度变量尚未初始化。",
+        "event-already-completed": "该事件或当日阶段已完成，无法重复触发。",
+        "named-npc-unavailable": "目标具名 NPC 状态不可用。",
+        "relationship-transaction-required": "NPC 好感度不满足入口要求，需要可回滚的关系调整。",
+        "native-relationship-adapter-unavailable": "原生 NPC 关系调整接口不可用。",
+        "source-introduction-required": "尚未完成前置初次见面或场景引导。",
+        "source-hours-not-eligible": "当前开放时段不满足入口条件。",
+        "source-session-already-seen": "本阶段校园课题辅导已触发过，无法重复进入。",
+        "source-session-active": "当前已处于该校园课题辅导会话中，无法再次启动。",
+        "school-hours-not-eligible": "当前不是学校开放日或上课与午休时段。",
+        "gag-removal-required": "当前处于口塞状态，需先移除口塞后才可进入。",
+        "arm-restraint-removal-required": "双臂均被束缚，需先解除手臂束缚后才可进入。",
+        "inventory-adapter-required": "缺少已持有的可用食材样本，需要只读库存事务校验。",
+        "natural-source-preempted": "当前入口被更高优先级的原生状态或危机剧情抢占。",
+        "native-inventory-adapter-unavailable": "原生库存事务适配器尚未加载。",
+        "native-inventory-api-unavailable": "游戏未提供所需的原生食材库存读取接口。",
+        "foodstuff-inventory-unavailable": "无法读取游戏当前食材库存。",
+        "foodstuff-catalog-unavailable": "无法读取游戏食材目录定义。",
+        "foodstuff-catalog-entry-unavailable": "食材目录中缺少所选食材的定义条目。",
+        "foodstuff-sample-unavailable": "当前背包中没有可用于摆摊试吃的食材样本。",
+        "invalid-requirement": "启动配方的条件定义格式无效。",
+        "remedy-does-not-satisfy": "自动补齐后仍无法满足前置条件。",
+        "invalid-operand": "条件规则中的操作数配置无效。",
+        "missing-state": "缺少判断条件所需的游戏状态字段。",
+        "unsupported-condition": "包含当前规划器不支持的条件判断类型。",
+        "invalid-number": "条件所需的数值状态未初始化或不是有效数字。",
+        "invalid-set": "条件集合配置无效。",
+        "invalid-collection": "条件待检集合类型无效（需为字符串或数组）。",
+        "invalid-boundary": "自动补齐边界值配置无效。",
+        "unsupported-remedy": "该前置条件无法安全自动补齐，需在游戏内手动满足。",
+        "path-not-allowlisted": "自动补齐路径不在允许修改的安全白名单内。",
+        "conflicting-remedy": "多个前置条件对同一变量产生了冲突的修改请求。",
+        "conditions-unresolved": "尚有未满足的前置条件，无法启动该事件入口。",
+        "runtime-adapter-unavailable": "剧情事务运行时或适配器尚未就绪。",
+        "stale-transaction": "启动事务已过期或被取消。",
+        "post-apply-validation": "前置状态写入后的校验未通过，已自动回滚。",
+        "entry-trigger-rejected": "入口触发动作未通过安全校验，已自动回滚。",
+        "passage-display-trigger-rejected": "目标页面展示时的状态触发失败，已自动回滚。",
+        "entry-display-trigger-rejected": "入口展示钩子执行失败，已自动回滚。",
+        "story-start-validation": "进入目标剧情开头后的状态校验未通过，已自动回滚。",
+        "unknown-lifecycle-phase": "未知的剧情启动生命周期阶段。",
+        "lifecycle-error": "剧情启动生命周期执行出错，已自动回滚。",
+        "launch-timeout": "等待进入目标剧情超时，已自动回滚。",
+        "transaction-pending": "当前已有正在进行的启动事务，请勿重复触发。",
+        "invalid-plan": "启动计划结构无效。",
+        "pre-navigation-rejected": "导航前前置校验未通过，已自动回滚。",
+        "transaction-terminated": "启动事务已被终止。",
+        "navigation-error": "执行剧情跳转时发生错误，已自动回滚。",
+        "unknown-diagnostic": "发生未知诊断错误。",
+        "already-met": "条件已满足。",
     });
 
     function diagnosticText(diagnostic) {
         const code = diagnostic?.code || "unknown-diagnostic";
+        const base = DIAGNOSTIC_LABELS[code];
         if (code === "inspect-failed" && diagnostic?.message) {
-            return `${DIAGNOSTIC_LABELS[code]} ${diagnostic.message}`;
+            return `${base} ${diagnostic.message}`;
         }
-        if (code === "pool-pin-target-absent") {
-            const base = DIAGNOSTIC_LABELS[code];
-            if (diagnostic?.pinId || Array.isArray(diagnostic?.availablePoolIds)) {
-                const available = Array.isArray(diagnostic.availablePoolIds) && diagnostic.availablePoolIds.length
-                    ? diagnostic.availablePoolIds.join(", ")
-                    : "空";
-                return `${base}（目标：${diagnostic.pinId || "未知"}；当前候选池：${available}）`;
-            }
-            return base;
+        if (code === "pool-pin-target-absent" && (diagnostic?.pinId || Array.isArray(diagnostic?.availablePoolIds))) {
+            const available = Array.isArray(diagnostic.availablePoolIds) && diagnostic.availablePoolIds.length
+                ? diagnostic.availablePoolIds.join(", ")
+                : "空";
+            return `${base}（目标：${diagnostic.pinId || "未知"}；当前候选池：${available}）`;
         }
-        return DIAGNOSTIC_LABELS[code] || diagnostic?.message || code;
+        if (base && diagnostic?.passage && [
+            "story-start-unavailable",
+            "entry-passage-unavailable",
+            "mine-continuation-unavailable",
+            "container-passage-unavailable",
+            "follow-passage-unavailable",
+        ].includes(code)) {
+            return `${base}（页面：${diagnostic.passage}）`;
+        }
+        if (base && code === "foodstuff-catalog-entry-unavailable" && diagnostic?.key) {
+            return `${base}（食材：${diagnostic.key}）`;
+        }
+        if (base) return base;
+        if (typeof diagnostic?.message === "string" && diagnostic.message.trim()) {
+            return diagnostic.message.trim();
+        }
+        return "存在未满足的前置条件或运行环境限制，请检查相关状态后重试。";
     }
 
     function writeText(write) {
@@ -529,10 +608,6 @@
         return rawDefinitions(dependencies).map(definition => inspectEvent(definition, dependencies));
     }
 
-    function enabledItems(items) {
-        return items.filter(item => item.definition.adaptationStatus === "verified");
-    }
-
     function findDefinitionByEventId(definitions, eventId) {
         const exact = definitions.find(event => event.eventId === eventId);
         if (exact) return exact;
@@ -618,9 +693,7 @@
                 ? src.playabilityTier
                 : "all",
             mode: MODE_FILTERS.includes(src.mode) ? src.mode : "all",
-            status: STATUS_FILTERS.includes(src.status) ? src.status : "all",
             risk: RISK_FILTERS.includes(src.risk) ? src.risk : "all",
-            importance: IMPORTANCE_FILTERS.includes(src.importance) ? src.importance : "all",
             tag: chastityFlag && rawTag.toLocaleLowerCase() === "chastity" ? "贞操带" : rawTag,
             chastityOnly: chastityFlag,
             view: VIEW_FILTERS.includes(src.view) ? src.view : "all",
@@ -677,14 +750,6 @@
             normalized.entryModes = mappedModes;
         }
 
-        // Migrate legacy v1 UI objects (which lacked uiVersion: 2) cleanly so stale invisible v1 filters never hide v2 recipes.
-        if (src.uiVersion !== 2) {
-            if (src.playabilityTier === undefined && src.status === "verified") {
-                normalized.playabilityTier = "L2";
-            }
-            normalized.status = "all";
-            normalized.importance = "all";
-        }
         return normalized;
     }
 
@@ -850,9 +915,7 @@
             if (state.interactionForm !== "all" && recipe.interactionForm !== state.interactionForm) return false;
             if (state.playabilityTier !== "all" && recipe.playabilityTier !== state.playabilityTier) return false;
             if (state.mode !== "all" && effectiveMode !== state.mode) return false;
-            if (state.status !== "all" && def.adaptationStatus !== state.status) return false;
             if (state.risk !== "all" && def.riskLevel !== state.risk) return false;
-            if (state.importance !== "all" && def.importance !== state.importance) return false;
             if (state.chastityOnly && !isChastityEntry(recipe, dependencies)) return false;
             if (state.tag !== "all") {
                 if (state.tag === "贞操带" || state.tag.toLocaleLowerCase() === "chastity") {
@@ -946,15 +1009,6 @@
             groups: [...bucket.groupMap.values()],
             items: bucket.items,
         }));
-    }
-
-    function seriesProgress(group) {
-        const statuses = group.items.map(item => definitionOf(item).adaptationStatus);
-        return {
-            total: statuses.length,
-            verified: statuses.filter(s => s === "verified").length,
-            adapted: statuses.filter(s => ["source-adapted", "verified"].includes(s)).length,
-        };
     }
 
     function toggleFavorite(value, eventId) {
@@ -1536,13 +1590,13 @@
                     view.hasPendingSearch = false;
                 },
                 update(next, options = {}) {
-                    let candidate = next;
+                    let nextState = next;
                     if (!options.fromSearch && view.hasPendingSearch && !view.isComposing && view.controls?.searchInput) {
                         view.clearSearchTimer();
-                        candidate = { ...candidate, query: view.controls.searchInput.value };
+                        nextState = { ...nextState, query: view.controls.searchInput.value };
                     }
                     const prevHadAuto = hasAutoExpandCondition(view.state);
-                    view.state = normalizeUiState(candidate);
+                    view.state = normalizeUiState(nextState);
                     if (prevHadAuto && !hasAutoExpandCondition(view.state) && view.state.interactionForm === "all") {
                         view.state.collapsedForms = [];
                         view.state.collapsedGroups = [];
@@ -1800,14 +1854,17 @@
                 const summary = summarizeWritesForConfirm(writes, dependencies);
                 const writesBlock = summary ? `\n\n准备修改：\n${summary}` : "";
                 return root.confirm(
-                    `${definition.titleZhCN || definition.title} 为 ${definition.riskLevel} 剧情。确认使用当前存档就地触发？${writesBlock}`
+                    `${definition.titleZhCN || definition.title} 为 ${definition.riskLevel} 高风险事件入口，就地触发会直接修改当前存档。确认继续？${writesBlock}`
                 );
             },
             confirmChastityEquip: info => {
                 if (typeof root.confirmChastityEquip === "function") return root.confirmChastityEquip(info) === true;
                 if (typeof root.confirm === "function") {
                     const label = info?.title || info?.eventId || "当前事件入口";
-                    return root.confirm(`「${label}」在就地触发前需要临时佩戴贞操装备（${info?.itemName || "贞操带"}）。确认修改当前装备？`) === true;
+                    const originSuffix = info?.origin ? `，来源：${info.origin}` : "";
+                    return root.confirm(
+                        `事件入口「${label}」受贞操带优先覆盖规则约束，在就地触发前需为当前存档临时佩戴匹配贞操装备（${info?.itemName || "贞操带"}${originSuffix}），这会改动当前穿戴与衣柜中的对应装备。确认继续？`
+                    ) === true;
                 }
                 return false;
             },
@@ -1863,7 +1920,6 @@
         filterItems,
         groupBySeries,
         groupByInteractionForm,
-        seriesProgress,
         toggleFavorite,
         recordRecent,
         toggleEntryMode,
@@ -1873,7 +1929,6 @@
         render,
         createBrowserFacade,
         installTab,
-        enabledItems,
         resolveVersionPolicy,
     };
 });

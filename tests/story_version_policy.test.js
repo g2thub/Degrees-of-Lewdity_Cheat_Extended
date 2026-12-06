@@ -137,3 +137,47 @@ test('host compatibility never blocks a valid baseline catalog', () => {
     assert.equal(policy.isHostVersionSupported(version), supported, String(version));
   }
 });
+
+test('Slice 5 (#58): assessHostCapabilities checks active v2 core runtime modules instead of retired CEStoryDirectEntry', () => {
+  const baseHost = {
+    Story: { has: () => true, get: () => ({ text: '' }) },
+    Engine: { play() {} },
+    State: { variables: { eventPoolOverride: null }, temporary: {} },
+    Wikifier: function Wikifier() {},
+    document: {},
+    CE_TabManager: { register() {} },
+    setup: {
+      CEStoryVersionPolicy: policy,
+      CEStoryRecipeSchema: {},
+      CEStoryCatalog: { EVENTS: [] },
+      CEStoryRuntime: {},
+      CEStorySandbox: {},
+      CEStoryPoolPin: {},
+      CEStoryWidgetTrigger: {},
+      CEStoryChastityOverride: {},
+      CEStoryRecipeRunner: {},
+      CEStoryEvents: {},
+    },
+  };
+
+  const full = policy.assessHostCapabilities(baseHost);
+  assert.equal(full.facadeReady, true);
+  assert.deepEqual(full.facadeMissing, []);
+  assert.equal(Object.hasOwn(full.capabilities.facade, 'directEntry'), false);
+
+  for (const [setupKey, label] of [
+    ['CEStorySandbox', 'setup.CEStorySandbox'],
+    ['CEStoryPoolPin', 'setup.CEStoryPoolPin'],
+    ['CEStoryWidgetTrigger', 'setup.CEStoryWidgetTrigger'],
+    ['CEStoryChastityOverride', 'setup.CEStoryChastityOverride'],
+    ['CEStoryRecipeRunner', 'setup.CEStoryRecipeRunner'],
+    ['CEStoryEvents', 'setup.CEStoryEvents'],
+  ]) {
+    const partial = { ...baseHost, setup: { ...baseHost.setup } };
+    delete partial.setup[setupKey];
+    const assessed = policy.assessHostCapabilities(partial);
+    assert.equal(assessed.facadeReady, false, `${setupKey} missing must mark facadeReady=false`);
+    assert.equal(assessed.facadeMissing.includes(label), true, `expected ${label} in facadeMissing`);
+    assert.equal(assessed.facadeMissing.includes('setup.CEStoryDirectEntry'), false);
+  }
+});

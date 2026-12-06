@@ -456,7 +456,7 @@
 
         function chainHandler() {
             return {
-                inspect(recipe) {
+                inspect(recipe, context = {}) {
                     const adapter = resolveLegacyAdapter(recipe);
                     if (!adapter) {
                         return {
@@ -465,7 +465,7 @@
                             diagnostics: [{ code: "adapter-unavailable", adapterKey: recipe.trigger.adapterKey || recipe.adapterKey }],
                         };
                     }
-                    const plan = adapter.inspect();
+                    const plan = adapter.inspect({ mode: context?.mode, recipe, host: context?.host || host });
                     return {
                         ok: plan?.ok === true,
                         targetPassage: recipe.trigger.storyStart || recipe.trigger.entryPassage || null,
@@ -612,7 +612,7 @@
             if (typeof host?.confirm === "function") {
                 const title = recipe.titleZhCN || recipe.title || recipe.eventId;
                 const writesBlock = summary ? `\n\n准备修改：\n${summary}` : "";
-                return host.confirm(`${title} 为 ${recipe.riskLevel} 高风险事件入口。确认在当前存档就地触发？${writesBlock}`) === true;
+                return host.confirm(`${title} 为 ${recipe.riskLevel} 高风险事件入口，就地触发会直接修改当前存档。确认继续？${writesBlock}`) === true;
             }
             return false;
         }

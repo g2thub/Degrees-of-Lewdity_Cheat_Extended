@@ -75,3 +75,101 @@ test('missing target passage prevents navigation and reports the native passage 
   assert.equal(result.diagnostics[0].code, 'story-start-unavailable');
   assert.equal(result.diagnostics[0].passage, 'Mine Intro');
 });
+
+test('Slice 1 (#58): legacy mine L2 recipes align Mine Return entryPassage, init outside-mine sandbox cleanly, and fail closed in live or missing-Engine mode', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const schema = require('../scripts/CE_StoryRecipeSchema.js');
+  const policy = require('../scripts/CE_StoryVersionPolicy.js');
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+  const widgetMod = require('../scripts/CE_StoryWidgetTrigger.js');
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+  const catalog = require('../scripts/CE_StoryCatalog.js');
+  const registry = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'story-events.json'), 'utf8'));
+
+  // 1) entryPassage alignment across schema, catalog, registry, and adapter
+  assert.equal(schema.LEGACY_L2_ADAPTERS[ids.regular].entryPassage, 'Mine Return');
+  assert.equal(schema.LEGACY_L2_ADAPTERS[ids.regular].storyStart, 'Mine');
+  const regularCatalog = catalog.EVENTS.find(e => e.eventId === ids.regular);
+  const regularRegistry = registry.events.find(e => e.eventId === ids.regular);
+  assert.equal(regularCatalog.entryPassage, 'Mine Return');
+  assert.equal(regularCatalog.trigger.entryPassage, 'Mine Return');
+  assert.equal(regularCatalog.storyStart, 'Mine');
+  assert.equal(regularRegistry.entryPassage, 'Mine Return');
+  assert.equal(regularRegistry.trigger.entryPassage, 'Mine Return');
+
+  // 2) Direct adapter inspect fails closed when Engine.play is unavailable
+  const noEngineHost = host();
+  delete noEngineHost.root.Engine;
+  const noEngineInspect = mine.createBrowserFacade(noEngineHost.root).inspect(ids.intro);
+  assert.equal(noEngineInspect.ok, false);
+  assert.equal(noEngineInspect.diagnostics.some(d => d.code === 'native-navigation-unavailable'), true);
+
+  // 3) Outside-mine host (V.location = 'home', no V.mine, empty V.NPCList)
+  const passages = new Set(['Bedroom', 'Mine Intro', 'Mine Intro 2', 'Mine Return', 'Mine', 'Mine Explore', 'Barb Street', 'Mine Escape', 'Mine Escape Maze']);
+  const played = [];
+  const state = {
+    active: { title: 'Bedroom' },
+    get passage() { return state.active.title; },
+    variables: { passage: 'Bedroom', location: 'home', NPCList: [] },
+    temporary: {},
+  };
+  const outsideRoot = {
+    StartConfig: { version: '0.5.13.8' },
+    Story: { has: title => passages.has(title) },
+    Engine: {
+      play: title => {
+        played.push(title);
+        state.active.title = title;
+        state.variables.passage = title;
+        return true;
+      },
+      show: () => true,
+    },
+    State: state,
+    V: state.variables,
+    T: state.temporary,
+    setup: {
+      CEStoryVersionPolicy: policy,
+      CEStoryRecipeSchema: schema,
+      CEStoryWidgetTrigger: widgetMod,
+    },
+  };
+  outsideRoot.SugarCube = { Story: outsideRoot.Story, Engine: outsideRoot.Engine, State: state };
+  outsideRoot.setup.CEStoryMineAdapter = mine.createBrowserFacade(outsideRoot);
+  const sandbox = sandboxMod.createSandbox(outsideRoot);
+  outsideRoot.setup.CEStorySandbox = sandbox;
+  const runner = runnerMod.createRunner(outsideRoot, { sandbox });
+
+  const beforeVars = sandboxMod.cloneValue(state.variables);
+  for (const [eventId, expectedPassage] of [
+    [ids.intro, 'Mine Intro'],
+    [ids.regular, 'Mine Return'],
+    [ids.escape, 'Mine Escape'],
+  ]) {
+    const recipe = catalog.EVENTS.find(e => e.eventId === eventId);
+    const inspected = runner.inspect(recipe, { mode: 'sandbox' });
+    assert.equal(inspected.ok, true, `${eventId}: ${JSON.stringify(inspected.diagnostics)}`);
+    const launched = runner.launch(recipe, { mode: 'sandbox' });
+    assert.equal(launched.ok, true, `${eventId}: ${JSON.stringify(launched)}`);
+    assert.equal(played.at(-1), expectedPassage);
+    assert.equal(state.variables.location, 'mines');
+    assert.equal(mine.hasMineRuntimeState(outsideRoot), true);
+    if (eventId === ids.escape) {
+      assert.equal(mine.hasMineEscapeState(outsideRoot), true);
+      assert.ok(Array.isArray(state.variables.NPCList) && state.variables.NPCList.length >= 6);
+    }
+    assert.equal(sandbox.exit().ok, true);
+    assert.deepEqual(state.variables, beforeVars);
+    assert.equal(state.active.title, 'Bedroom');
+  }
+
+  // 4) Live mode outside mines still fails closed with mine-context-unavailable
+  for (const liveId of [ids.regular, ids.escape]) {
+    const recipe = catalog.EVENTS.find(e => e.eventId === liveId);
+    const liveInspect = runner.inspect(recipe, { mode: 'live' });
+    assert.equal(liveInspect.ok, false);
+    assert.equal(liveInspect.diagnostics.some(d => d.code === 'mine-context-unavailable'), true);
+    assert.deepEqual(state.variables, beforeVars);
+  }
+});

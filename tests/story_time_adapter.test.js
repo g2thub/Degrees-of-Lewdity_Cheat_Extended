@@ -131,3 +131,46 @@ test('weekday transaction rejects invalid host and target weekdays without nativ
   assert.equal(invalidTargets.diagnostics[0].code, 'invalid-target-weekdays');
   assert.equal(calls, 0);
 });
+
+test('Slice 3 (#58): browserHost fails closed at inspect time when maplebirch timeTravel API is missing', () => {
+  const d2 = require('../scripts/CE_StoryAdapter_D2_StallRent.js');
+  const rootNoTravel = {
+    Time: { year: 2026, month: 8, monthDay: 10, hour: 22, minute: 0, second: 0, weekDay: 4 },
+  };
+  const hostNoTravel = time.browserHost(rootNoTravel);
+  assert.equal(hostNoTravel.travelAbsolute, null);
+  assert.equal(hostNoTravel.restoreAbsolute, null);
+
+  const openTx = time.createTransaction(hostNoTravel);
+  assert.equal(openTx.ok, false);
+  assert.equal(openTx.diagnostics[0].code, 'native-time-api-unavailable');
+
+  const weekdayTx = time.createWeekdayTransaction(hostNoTravel, [3, 5]);
+  assert.equal(weekdayTx.ok, false);
+  assert.equal(weekdayTx.diagnostics[0].code, 'native-time-api-unavailable');
+
+  const dawnTx = d2.createDawnTransaction(hostNoTravel);
+  assert.equal(dawnTx.ok, false);
+  assert.equal(dawnTx.diagnostics[0].code, 'native-time-api-unavailable');
+
+  // When maplebirch.state.timeTravel is present, this binding and call work cleanly
+  const received = [];
+  const stateOwner = {
+    marker: 'state-owner',
+    timeTravel(payload) {
+      received.push({ owner: this.marker, payload });
+      return true;
+    },
+  };
+  const hostWithTravel = time.browserHost({
+    ...rootNoTravel,
+    maplebirch: { state: stateOwner },
+  });
+  const okTx = time.createTransaction(hostWithTravel);
+  assert.equal(okTx.ok, true);
+  assert.equal(okTx.changed, true);
+  okTx.apply();
+  assert.equal(received.length, 1);
+  assert.equal(received[0].owner, 'state-owner');
+  assert.equal(received[0].payload.hour, 7);
+});

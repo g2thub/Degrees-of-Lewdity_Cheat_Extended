@@ -2025,3 +2025,182 @@ test('Slice 3 (#52): widget and widget-mode pool-pin clear stale T.* and skip co
     /Widget arrived in WidgetNextScene/,
   );
 });
+
+test('Slice 3 (#58): PoolPin and WidgetTrigger inspect fail closed when Engine.play or Macro system is unavailable', () => {
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+
+  // 1) PoolPin passage mode with Story.get + Wikifier present, but Engine.play missing -> must fail closed at inspect
+  const noPlayPoolHost = createSugarCubeMockHost({
+    passages: ['Bedroom', { title: 'Town Pool Passage', text: '<<pool>>' }],
+  });
+  delete noPlayPoolHost.Engine;
+  delete noPlayPoolHost.SugarCube.Engine;
+  const poolRunner = runnerMod.createRunner(noPlayPoolHost);
+  const poolInspect = poolRunner.inspect({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:pool-no-engine',
+    title: 'Pool No Engine',
+    interactionForm: 'random-encounter',
+    groupId: 'loc:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'pool-pin', poolPassage: 'Town Pool Passage', pinId: 'p1' },
+    setup: {},
+    allowCommit: true,
+  });
+  assert.equal(poolInspect.ok, false);
+  assert.equal(poolInspect.diagnostics.some(d => d.code === 'native-navigation-unavailable'), true);
+
+  // 2) WidgetTrigger and PoolPin widget mode with Macro missing -> must fail closed at inspect with macro-api-unavailable
+  const noMacroHost = createSugarCubeMockHost({
+    passages: ['Bedroom', 'Sleep', 'NextScene'],
+  });
+  delete noMacroHost.Macro;
+  delete noMacroHost.SugarCube.Macro;
+  const noMacroRunner = runnerMod.createRunner(noMacroHost);
+
+  const widgetNoMacro = noMacroRunner.inspect({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:widget-no-macro',
+    title: 'Widget No Macro',
+    interactionForm: 'physiology-supernatural',
+    groupId: 'state:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'widget', preWidgets: ['setSlimeSleepEvents'], widgetName: 'slimeSleepEvents' },
+    setup: {},
+    allowCommit: false,
+  });
+  assert.equal(widgetNoMacro.ok, false);
+  assert.equal(widgetNoMacro.diagnostics.some(d => d.code === 'macro-api-unavailable'), true);
+
+  const poolWidgetNoMacro = noMacroRunner.inspect({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:pool-widget-no-macro',
+    title: 'Pool Widget No Macro',
+    interactionForm: 'random-encounter',
+    groupId: 'loc:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'pool-pin', poolWidget: 'eventsstreet', pinId: 'thugAmbush' },
+    setup: {},
+    allowCommit: false,
+  });
+  assert.equal(poolWidgetNoMacro.ok, false);
+  assert.equal(poolWidgetNoMacro.diagnostics.some(d => d.code === 'macro-api-unavailable'), true);
+
+  // 3) WidgetTrigger with followPassage / followOverride and missing Engine.play -> fails closed at inspect
+  const noPlayWidgetHost = createSugarCubeMockHost({
+    passages: ['Bedroom', 'NextScene'],
+    widgets: { myWidget() {} },
+  });
+  delete noPlayWidgetHost.Engine;
+  delete noPlayWidgetHost.SugarCube.Engine;
+  const noPlayWidgetRunner = runnerMod.createRunner(noPlayWidgetHost);
+  const followInspect = noPlayWidgetRunner.inspect({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:widget-follow-no-engine',
+    title: 'Widget Follow No Engine',
+    interactionForm: 'storyline',
+    groupId: 'story:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'widget', widgetName: 'myWidget', followPassage: 'NextScene' },
+    setup: {},
+    allowCommit: false,
+  });
+  assert.equal(followInspect.ok, false);
+  assert.equal(followInspect.diagnostics.some(d => d.code === 'native-navigation-unavailable'), true);
+});
+
+test('Slice 4 (#58): applyClothingPreset syncs exposure state and applyNpcsPreset keeps multi-NPC auxiliary arrays index-aligned', () => {
+  const widgetTrigger = require('../scripts/CE_StoryWidgetTrigger.js');
+
+  // 1) applyClothingPreset calls host.exposure() when V.worn changes (string preset, object.preset, object.worn)
+  let exposureCalls = 0;
+  const hostWithExposure = createSugarCubeMockHost({ passages: ['Bedroom'] });
+  hostWithExposure.exposure = () => {
+    exposureCalls += 1;
+    const upperCovered = ['over_upper', 'upper', 'under_upper'].some(s => hostWithExposure.V.worn[s]?.name !== 'naked' && hostWithExposure.V.worn[s]?.exposed === 0);
+    const lowerCovered = ['over_lower', 'lower', 'under_lower'].some(s => hostWithExposure.V.worn[s]?.name !== 'naked' && hostWithExposure.V.worn[s]?.exposed === 0);
+    hostWithExposure.V.exposed = upperCovered && lowerCovered ? 0 : 2;
+    hostWithExposure.V.exposedRaw = hostWithExposure.V.exposed;
+  };
+
+  widgetTrigger.applyClothingPreset('naked', { host: hostWithExposure, vars: hostWithExposure.V });
+  assert.equal(exposureCalls, 1);
+  assert.equal(hostWithExposure.V.exposed, 2);
+  assert.equal(hostWithExposure.V.exposedRaw, 2);
+
+  widgetTrigger.applyClothingPreset({ preset: 'school' }, { host: hostWithExposure, vars: hostWithExposure.V });
+  assert.equal(exposureCalls, 2);
+  assert.equal(hostWithExposure.V.exposed, 0);
+  assert.equal(hostWithExposure.V.exposedRaw, 0);
+
+  widgetTrigger.applyClothingPreset({ worn: { upper: { name: 'naked', type: ['naked'], exposed: 2 } } }, { host: hostWithExposure, vars: hostWithExposure.V });
+  assert.equal(exposureCalls, 3);
+  assert.equal(hostWithExposure.V.exposed, 2);
+
+  // Wardrobe-only edit does not mutate worn or call exposure()
+  widgetTrigger.applyClothingPreset({ wardrobe: { upper: ['school shirt'] } }, { host: hostWithExposure, vars: hostWithExposure.V });
+  assert.equal(exposureCalls, 3);
+
+  // Headless fallback without host.exposure() still updates V.exposed for naked / casual presets
+  const headlessHost = createSugarCubeMockHost({ passages: ['Bedroom'] });
+  assert.equal(headlessHost.exposure, undefined);
+  widgetTrigger.applyClothingPreset('naked', { host: headlessHost, vars: headlessHost.V });
+  assert.ok(headlessHost.V.exposed >= 1);
+  widgetTrigger.applyClothingPreset('casual', { host: headlessHost, vars: headlessHost.V });
+  assert.equal(headlessHost.V.exposed, 0);
+
+  // 2) Multi-NPC auxiliary arrays stay aligned even when pre-populated or partially stale
+  const npcHost = createSugarCubeMockHost({ passages: ['Bedroom'] });
+  npcHost.V.npcrow = [2];
+  npcHost.V.npc = ['Whitney'];
+  npcHost.V.npcnum = [npcHost.V.NPCNameList.indexOf('Whitney')];
+
+  widgetTrigger.applyNpcsPreset({
+    0: { name: 'Robin', gender: 'f', pronoun: 'f' },
+    1: { name: 'Whitney', gender: 'm', pronoun: 'm' },
+  }, { host: npcHost, vars: npcHost.V });
+
+  assert.equal(npcHost.V.npcrow.length, npcHost.V.npc.length);
+  assert.equal(npcHost.V.npcrow.length, npcHost.V.npcnum.length);
+  assert.equal(npcHost.V.npcrow.length, 2);
+  for (let i = 0; i < npcHost.V.npcrow.length; i += 1) {
+    const slotIdx = npcHost.V.npcrow[i];
+    const npcName = npcHost.V.npc[i];
+    const listIdx = npcHost.V.npcnum[i];
+    assert.equal(npcHost.V.NPCList[slotIdx].fullDescription, npcName);
+    assert.equal(npcHost.V.NPCNameList[listIdx], npcName);
+  }
+
+  // Partially mismatched pre-existing arrays (npc non-empty while npcrow/npcnum empty) also align cleanly
+  const skewedHost = createSugarCubeMockHost({ passages: ['Bedroom'] });
+  skewedHost.V.npc = ['Whitney'];
+  skewedHost.V.npcrow = [];
+  skewedHost.V.npcnum = [];
+  widgetTrigger.applyNpcsPreset([
+    { slot: 0, name: 'Robin' },
+    { slot: 2, name: 'Whitney' },
+  ], { host: skewedHost, vars: skewedHost.V });
+
+  assert.deepEqual(skewedHost.V.npcrow, [0, 2]);
+  assert.deepEqual(skewedHost.V.npc, ['Robin', 'Whitney']);
+  assert.deepEqual(skewedHost.V.npcnum, [
+    skewedHost.V.NPCNameList.indexOf('Robin'),
+    skewedHost.V.NPCNameList.indexOf('Whitney'),
+  ]);
+});

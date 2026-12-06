@@ -544,8 +544,8 @@ test('Slice 4: migrates legacy V.CE_storyEventsUI favorites and recent items wit
 
   const migrated = tab.migrateUiState(legacyUi, catalogV2);
   assert.equal(migrated.uiVersion, 2);
-  assert.equal(migrated.status, 'all');
-  assert.equal(migrated.importance, 'all');
+  assert.equal(migrated.status, undefined);
+  assert.equal(migrated.importance, undefined);
   assert.equal(migrated.playabilityTier, 'all');
   assert.deepEqual(migrated.favorites, [
     'dol-0.5.13.8:renamed:robin-cuddle',
@@ -558,10 +558,11 @@ test('Slice 4: migrates legacy V.CE_storyEventsUI favorites and recent items wit
     'dol-0.5.13.8:renamed:robin-cuddle',
   ]);
 
-  // Legacy status:'verified' maps cleanly to playabilityTier:'L2'
-  const verifiedLegacy = tab.migrateUiState({ status: 'verified', favorites: ['dol-0.5.10.12:dance-studio:dancing-lesson'] }, catalogV2);
-  assert.equal(verifiedLegacy.playabilityTier, 'L2');
-  assert.equal(verifiedLegacy.status, 'all');
+  // Legacy deprecated v1 status/importance keys are stripped without preserving stale filters
+  const strippedLegacy = tab.migrateUiState({ status: 'verified', importance: 'minor', favorites: ['dol-0.5.10.12:dance-studio:dancing-lesson'] }, catalogV2);
+  assert.equal(strippedLegacy.playabilityTier, 'all');
+  assert.equal(strippedLegacy.status, undefined);
+  assert.equal(strippedLegacy.importance, undefined);
 
   // Browser facade renders migrated favorites immediately without losing history
   const doc = createFakeDocument();
@@ -1342,4 +1343,110 @@ test('Slice 10 (#57 AC4): sandbox exit preserves favorites, recent, and entryMod
   findAll(container, n => hasClass(n, 'CE-story-view') && n.textContent === '最近')[0].onclick();
   const recentTitles = findAll(container, n => hasClass(n, 'CE-story-entry-title')).map(n => n.textContent);
   assert.equal(recentTitles.some(t => t.includes('Kylar 庄园录像带')), true);
+});
+
+test('Slice 10 (#58 Objective 5): glossary alignment drops deprecated v1 filter/progress APIs and aligns confirmation prompts', () => {
+  const catalog = require('../scripts/CE_StoryCatalog.js');
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+  const chastityMod = require('../scripts/CE_StoryChastityOverride.js');
+
+  assert.deepEqual(Object.keys(catalog.counts()).sort(), ['L1', 'L2', 'chastity', 'live', 'sandbox', 'total']);
+  assert.equal('candidate' in catalog.counts(), false);
+  assert.equal('verified' in catalog.counts(), false);
+  assert.equal(catalog.seriesProgress, undefined);
+  assert.equal(tab.seriesProgress, undefined);
+  assert.equal(tab.enabledItems, undefined);
+
+  const normalized = tab.normalizeUiState({ status: 'verified', importance: 'major', candidate: true });
+  assert.equal('status' in normalized, false);
+  assert.equal('importance' in normalized, false);
+  assert.equal(normalized.playabilityTier, 'all');
+
+  const prompts = [];
+  const doc = createFakeDocument();
+  const root = {
+    document: doc,
+    StartConfig: { version: '0.5.13.8' },
+    Story: { has: () => true, get: () => ({ text: '' }) },
+    Engine: { play: () => true },
+    State: {
+      passage: 'Town',
+      variables: {
+        location: 'town',
+        worn: { genitals: { name: 'naked', type: ['naked'] } },
+        wardrobe: { genitals: [{ name: 'gold chastity belt', type: ['chastity'], origin: 'temple' }] },
+      },
+      temporary: {},
+      history: [{ title: 'Town', variables: { location: 'town' } }],
+    },
+    confirm(msg) {
+      prompts.push(msg);
+      return false;
+    },
+    setup: {
+      CEStoryCatalog: { EVENTS: [] },
+      CEStoryRecipeSchema: schema,
+      CEStoryVersionPolicy: require('../scripts/CE_StoryVersionPolicy.js'),
+      CEStorySandbox: require('../scripts/CE_StorySandbox.js'),
+      CEStoryPoolPin: require('../scripts/CE_StoryPoolPin.js'),
+      CEStoryWidgetTrigger: require('../scripts/CE_StoryWidgetTrigger.js'),
+      CEStoryChastityOverride: chastityMod,
+      CEStoryEvents: tab,
+    },
+  };
+  const r2Recipe = {
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:confirm-glossary',
+    title: 'Confirm Glossary',
+    titleZhCN: '术语对齐测试入口',
+    interactionForm: 'storyline',
+    groupId: 'story:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'live',
+    riskLevel: 'R2',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'passage', passage: 'Town' },
+    setup: { location: 'manor', variables: { money: 100 } },
+    allowCommit: true,
+  };
+  const chastityRecipe = {
+    ...r2Recipe,
+    eventId: 'dol-0.5.13.8:test:chastity-glossary',
+    riskLevel: 'R1',
+    tags: ['chastity'],
+    setup: { chastity: { required: true, slot: 'genitals', itemType: 'chastity' } },
+  };
+  const runner = runnerMod.createRunner(root);
+  root.setup.CEStoryRecipeRunner = runner;
+  root.setup.CEStoryCatalog = { EVENTS: [r2Recipe, chastityRecipe] };
+
+  const facade = tab.createBrowserFacade(root);
+  assert.equal(facade.launch(r2Recipe.eventId, { mode: 'live' }).reason, 'confirmation-required');
+  assert.equal(facade.launch(chastityRecipe.eventId, { mode: 'live' }).reason, 'chastity-confirmation-required');
+  assert.equal(runner.launch(r2Recipe, { mode: 'live' }).reason, 'confirmation-required');
+
+  const chPrep = chastityMod.createPreLaunchHook({ host: root })(chastityRecipe, { host: root, mode: 'live', options: {} });
+  assert.equal(chPrep.ok, false);
+  assert.equal(chPrep.reason, 'chastity-confirmation-required');
+
+  assert.equal(prompts.length, 4);
+  assert.match(prompts[0], /事件入口/);
+  assert.match(prompts[0], /就地触发/);
+  assert.match(prompts[1], /事件入口/);
+  assert.match(prompts[1], /贞操带优先覆盖/);
+  assert.match(prompts[1], /就地触发/);
+  assert.match(prompts[2], /事件入口/);
+  assert.match(prompts[2], /就地触发/);
+  assert.match(prompts[3], /事件入口/);
+  assert.match(prompts[3], /贞操带优先覆盖/);
+  assert.match(prompts[3], /就地触发/);
+
+  const avoided = ['事件配置', '跳过此前置条件', '剧情大类', '系列分类', '剧情节点', '事件卡片', '适配器脚本', '实档模式', '普通启动', '直接跳转', '预览模式', '回放模式', 'Scene Viewer', '强制随机', '池劫持', '强行抽取', '贞操带白名单', '贞操带补丁', '适配成熟度', 'candidate', 'verified'];
+  for (const prompt of prompts) {
+    assert.equal(prompt.includes('剧情。确认'), false, `unexpected non-canonical phrasing in prompt: ${prompt}`);
+    for (const term of avoided) {
+      assert.equal(prompt.includes(term), false, `avoided glossary term "${term}" in prompt: ${prompt}`);
+    }
+  }
 });

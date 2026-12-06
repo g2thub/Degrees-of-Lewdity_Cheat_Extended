@@ -623,9 +623,7 @@
                     } else if (!story.has(spec.poolPassage)) {
                         diagnostics.push({ code: "pool-container-unavailable", pool: spec.poolPassage });
                     }
-                    const canPlay = typeof engine?.play === "function";
-                    const canWiki = typeof story?.get === "function" && hasWikifier(host);
-                    if (!canPlay && !canWiki) {
+                    if (typeof engine?.play !== "function") {
                         diagnostics.push({ code: "native-navigation-unavailable" });
                     }
                 } else {
@@ -634,9 +632,9 @@
                     } else {
                         const widgetKnown = widgetExists(host, spec.poolWidget);
                         const passageKnown = typeof story?.has === "function" && story.has(spec.poolWidget);
-                        if (widgetKnown === false && !passageKnown) {
-                            diagnostics.push({ code: "pool-container-unavailable", pool: spec.poolWidget });
-                        } else if (widgetKnown === null && !passageKnown) {
+                        if (widgetKnown === null) {
+                            diagnostics.push({ code: "macro-api-unavailable", widget: spec.poolWidget });
+                        } else if (widgetKnown === false && !passageKnown) {
                             diagnostics.push({ code: "pool-container-unavailable", pool: spec.poolWidget });
                         }
                     }
