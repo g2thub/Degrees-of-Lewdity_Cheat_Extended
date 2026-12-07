@@ -4,7 +4,7 @@
 
 面向《Degrees of Lewdity》的开源综合辅助扩展 Mod，基于上游 [chris81605/Degrees-of-Lewdity_Cheat_Extended][upstream] 持续维护与扩展。
 
-- **当前版本**：`v1.22.9`（[GitHub Releases](https://github.com/g2thub/Degrees-of-Lewdity_Cheat_Extended/releases) · [更新日志](CHANGELOG.md)）
+- **当前版本**：`v1.22.10`（[GitHub Releases](https://github.com/g2thub/Degrees-of-Lewdity_Cheat_Extended/releases) · [更新日志](CHANGELOG.md)）
 - **验证基线**：Degrees of Lewdity `0.5.13.8` · MapleBirchFramework `>=5.6.3` · ModLoader `>=2.17.0`
 - **开源协议**：[CC BY-NC-SA 4.0](LICENSE.txt)
 
@@ -58,7 +58,7 @@
 
 | 功能 | 说明 |
 | --- | --- |
-| 全图传送 | 整合宿主主区域与原版作弊传送点并附中文地名，支持收藏与最近记录、Debug 精选分组，以及默认关闭的危险模式（可搜索全部非 widget 游戏段落）与二次确认。 |
+| 全图传送 | 整合宿主主区域与原版作弊传送点并附中文地名，支持收藏与最近记录、Debug 精选分组、危险模式（可搜索全部非 widget 游戏段落）与二次确认；已通过 163 个全图传送目标（含 `DP Test` 无阴茎 NPC 临时性别兼容防护与渲染后还原）及 2 个特殊住所真实浏览器云端 E2E 全量验证。 |
 | 空间节点 | 在左侧状态栏提供常驻快捷传送点（如孤儿院卧室、伊甸小屋），复用统一安全跳转链路且不覆盖宿主 `setup.majorAreas`。 |
 | 特殊住所 | 可将象牙项链地下水牢与触手平原设为常驻住所，支持轻量休息恢复与各自对应的粉雾/豌豆荚互动。 |
 
@@ -67,8 +67,8 @@
 | 功能 | 说明 |
 | --- | --- |
 | 剧情事件目录 | 按 7 大**交互形态**（具名 NPC、随机与异种遭遇、故事线、职业活动、生理心理与超自然、时间天气与节日、囚禁与结局）三级懒加载收录 1,979 条**事件入口**（含 652 条**体验等级** `L2` 完整闭环与 1,327 条 `L1` 基础可启动），打包采用紧凑目录 `scripts/CE_StoryCatalog.js` 与精简发包清单，支持中文搜索、分组折叠、收藏保留与最近记录。 |
-| 沙盒试玩与就地触发 | 每条**事件入口**绑定声明式**启动配方**：**沙盒试玩**适配 SugarCube 2.36.1 冻结 `Save` / `Config.saves` API 的存取器防护与历史/成就/杂项变量隔离，支持多条件 `outside` 前置补齐、退出完整还原；**就地触发**提供最小写入摘要确认，高危与结局入口默认受保护。 |
-| 池内点播与贞操带优先覆盖 | 面向随机事件池提供确定性**池内点播**（含嵌套池处理）与 fail-closed 诊断；内置**贞操带优先覆盖**专题，涵盖 70 条独立 `L2` 入口、一般场景关联标注、一键筛选及**沙盒试玩**临时佩戴与退出还原。 |
+| 沙盒试玩与就地触发 | 每条**事件入口**绑定基于 DoL `0.5.13.8` 源码补全的声明式**启动配方**（含 `data/story/0.5.13.8/recipes/z-e2e-verified-setup.json`）：**沙盒试玩**适配 SugarCube 2.36.1 冻结 `Save` / `Config.saves` 与冻结 `State.prng` 的存取器/伪随机隔离，补齐天气与 NPC 服装兼容防护、零链接无报错空段落续接、退出完整还原；**就地触发**提供最小写入摘要确认（高危默认受保护）。真实浏览器云端 E2E 已 100% 通过 1,979 项沙盒试玩与 1,100 项默认就地触发（`0` 报错、`0` 外联阻塞）。 |
+| 池内点播与贞操带优先覆盖 | 面向随机事件池提供确定性**池内点播**（支持嵌套 `pinPath`、`prngPull` 预探测与 fail-closed 诊断）；内置**贞操带优先覆盖**专题，涵盖 70 条独立 `L2` 入口、一般场景关联标注、一键筛选及**沙盒试玩**临时佩戴与退出还原（含已注释原版条目 strict fail-closed 回滚）。 |
 
 ### 3. 角色状态、属性与生理
 
@@ -138,18 +138,22 @@
 ## 开发与构建
 
 ```bash
-# 1. 运行 JS 单元测试与 Python 全量工具测试（需要 jsonschema 时使用含该依赖的 Python 解释器）
+# 1. 运行 JS 单元测试（498 项）与 Python 全量工具测试（140 项；需要 jsonschema 时使用含该依赖的 Python 解释器）
 node --test tests/*.test.js
 /usr/bin/python3 -m unittest discover -s tools -p 'test_*.py'
 
-# 2. 校验剧情目录、静态门禁与发布回归门禁
+# 2. 校验剧情目录、静态门禁、账本/Fixture 与发布回归门禁
 node tools/pre-e2e-checks.js
 node tools/test_capture_runtime_story_fingerprint.js
-python3 tools/build_story_catalog.py --check
-python3 tools/release_regression.py
+/usr/bin/python3 tools/build_story_catalog.py --check
+/usr/bin/python3 tools/story_state_fixtures.py check
+/usr/bin/python3 tools/release_regression.py --json
 
 # 3. 生成确定性精简发布压缩包与校验文件（dist/cheat-extended.mod.zip）
-python3 tools/build_release.py --ce-root .
+/usr/bin/python3 tools/build_release.py --ce-root .
+
+# 4. 8 分片全量剧情传送与全图传送云端真机 E2E（由 .github/workflows/e2e-browser.yml 调度执行）
+# 核心执行脚本：tools/e2e_story_teleport_all.mjs + tools/merge_story_e2e_reports.mjs
 ```
 
 相关文档与 CI 流程：[术语表 GLOSSARY.md](GLOSSARY.md) · [架构决策记录 docs/adr/](docs/adr/) · [云端浏览器 E2E 工作流](.github/workflows/e2e-browser.yml)

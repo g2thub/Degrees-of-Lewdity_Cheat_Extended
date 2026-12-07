@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.22.10] - 2026-12-07
+
+## Fixed
+- **剧情传送运行时与池内点播 (`CE_StoryPoolPin` / `CE_StoryWidgetTrigger` / `CE_StorySandbox` / `CE_StoryRecipeRunner` / `CE_StoryClothingAdapter` / `CE_StoryEventsTab`)**：支持嵌套 `pinPath` 与冻结 `State.prng` 的 `prngPull` 预探测及快照还原；补齐宿主天气与 NPC 服装兼容防护；在零链接且无报错的纯跳转空段落自动追加继续链接；加固 strict fail-closed 回滚与 `outside` / `store` / `worn` 规范化。
+- **全图传送 (`CE_fullMapTeleport`)**：补齐 Debug 精选与特殊地点前置状态初始化；针对原版 `DP Test` 无阴茎随机 NPC 触发 `<<speak>>` 空指针异常的问题，临时设定 `settings.{maleChanceSplit, maleChance, maleNPCVaginaChance}` 并在 `:passagedisplay` 后自动还原用户设置。
+- **全量 1,979 条剧情事件前置状态源码级补全**（`data/story/0.5.13.8/recipes/z-e2e-verified-setup.json`、`legacy-l2.json`、`l2-chastity.json` 及重新生成的 `story-events.json` / `scripts/CE_StoryCatalog.js`）：依据 DoL `0.5.13.8` 源码全面补齐 `$bird`（含 `materials`/`upgrades`/`firepit`/`hunts` 非零坐标）、`$sexRitual`、`$shopHunt`、`$huntGame`、`$mine`、`$avery_mansion`、`$rentThug`、`$pubfame`、`$undergroundbrothel`、夜间/特定时段事件时间窗、缺失 NPC 槽位及 `Connudatus Street` 随机劫持抑制；保持 `boot.json` 资源清单与 `L2` 数量不变。
+
+## Added
+- 新增 8 分片全量剧情传送与全图传送云端真机 Playwright E2E 套件（`.github/workflows/e2e-browser.yml`、`tools/e2e_story_teleport_all.mjs`、`tools/merge_story_e2e_reports.mjs`）及配套回归单测（`tests/e2e_story_teleport_all.test.js`、`tests/host_integration_nav_robustness.test.js`、`tests/story_pool_pin_and_widget.test.js`、`tests/story_clothing_adapter.test.js`、`tests/story_time_adapter.test.js`、`tests/ui_panels_p1.test.js` 等）。
+
+## Changed
+- 将分支 `fix/story-teleport-full-e2e` 合并入 `main`，清理 `.github/workflows/e2e-browser.yml` 临时特性分支触发器（仅保留 `main` 推送触发与 PR 路径触发），同步更新 `readme.md`、`docs/CHASTITY_L2_SMOKE_CHECKLIST.md` 与 `docs/adr/0001-declarative-recipes-and-isolated-scene-sandbox.md`。
+
+## Testing
+- 合入分支 `fix/story-teleport-full-e2e`（`f571231`）GitHub Actions 真实浏览器全量 E2E 100% 通过：
+  - `CI`（Static validation）：[Run #47691023554](https://github.com/g2thub/Degrees-of-Lewdity_Cheat_Extended/actions/runs/47691023554)
+  - `Cloud Browser E2E`（DoL `0.5.13.8` + ModLoader `2.101.1` + MapleBirch `v5.6.3`，1 Smoke + 8 Shards）：[Run #47691022215](https://github.com/g2thub/Degrees-of-Lewdity_Cheat_Extended/actions/runs/47691022215)（`totalFailures=0`、`blockedOutbound=0`；Sandbox `1,979/1,979`、Live `1,100/1,100`、全图传送 `163/163`、特殊住所 `2/2`、UI 点击 `5/5`、Smoke `passed: true`）
+- `main` 发布前执行全量静态单测（Node `498/498`、Python `140/140`）、`pre-e2e-checks.js`（`CRITICAL: 0, MAJOR: 0, MINOR: 0`）、`test_capture_runtime_story_fingerprint.js`、`audit_story_review_pipeline.py`、`validate_story_ledger.py`、`story_state_fixtures.py check`、`build_story_catalog.py --check`、`release_regression.py`、`build_release.py` 及 `main` 合入后的 GitHub Actions CI + Cloud Browser E2E 复验。
+
+## Rollback
+- 回退到 `v1.22.9` 可恢复上一稳定版本。
+
 ## [1.22.9] - 2026-12-06
 
 ## Fixed

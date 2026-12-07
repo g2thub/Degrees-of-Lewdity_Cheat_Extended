@@ -1,7 +1,7 @@
 # 贞操带专题体验等级 L2 实机冒烟核对清单
 
 > 适用版本：官方原版 `DoL 0.5.13.8` + `MapleBirchFramework v5.6.3`（Cheat Extended 剧情事件标签页）。
-> 验证边界：自动化测试已覆盖 Mock SugarCube/DoL 宿主下全部 **70** 条独立贞操带条目的`启动配方`构建、状态回滚、双重确认与 Fail-Closed 防护；以下清单用于实机浏览器的最终人工冒烟核对。
+> 验证边界：自 `v1.22.10` 起，Mock 宿主单测与 GitHub Actions Playwright Chromium 云端真实浏览器 8 分片全量 E2E 均已覆盖全部 **70** 条独立贞操带条目的`启动配方`执行、状态回滚、双重确认与 Fail-Closed 防护（`school-pool-entrance-whitney` 亦已实机验证回滚通过，`totalFailures=0`）；以下清单保留用于版本升级或手工回归抽检。
 
 ## 0. 通用前置与退场基准检查
 
