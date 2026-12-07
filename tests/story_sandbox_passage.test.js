@@ -2074,3 +2074,123 @@ test('Slice 17 (Bug #2 legacy 0.5.12.13 pregnancy bridge): runner populates lega
   assert.equal(modernHost.V.sexStats.vagina.pregnancy.fetus.length, 0);
   assert.equal(modernHost.C.npc.Alex.pregnancy.enabled, undefined);
 });
+
+test('Slice 18 (Phase 3B runtime & compat guards): default V.index=0, ignore hidden footer links in empty fallback, speech_attitude getter, and WIP link fallback', () => {
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+  const widgetMod = require('../scripts/CE_StoryWidgetTrigger.js');
+
+  // 1) V.index defaults to 0 when undefined and Array.isArray(V.NPCList), without overwriting explicit index, and sandbox exit restores undefined
+  const idxHost = createMockHost({
+    passages: ['Bedroom', 'Wolf Scene'],
+    V: {
+      passage: 'Bedroom',
+      location: 'home',
+      NPCList: [{ name: 'wolf', intro: 0 }],
+    },
+  });
+  const idxSandbox = sandboxMod.createSandbox(idxHost);
+  const idxRunner = runnerMod.createRunner(idxHost, { sandbox: idxSandbox });
+  const baseIdxRecipe = {
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:default-index',
+    title: 'Wolf Scene',
+    titleZhCN: '狼群场景',
+    interactionForm: 'random-encounter',
+    groupId: 'loc:forest',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    allowCommit: true,
+    trigger: { kind: 'passage', passage: 'Wolf Scene' },
+    setup: { location: 'forest' },
+  };
+  assert.equal(idxHost.V.index, undefined);
+  assert.equal(idxRunner.launch(baseIdxRecipe, { mode: 'sandbox' }).ok, true);
+  assert.equal(idxHost.V.index, 0);
+  assert.equal(idxSandbox.exit({ navigate: false }).ok, true);
+  assert.equal(Object.hasOwn(idxHost.V, 'index'), false);
+
+  idxHost.V.index = 2;
+  assert.equal(idxRunner.launch(baseIdxRecipe, { mode: 'live' }).ok, true);
+  assert.equal(idxHost.V.index, 2);
+
+  // 2) installEmptyPassageFallbackHook injects continue link even when hidden #exportWarning has an <a>, and skips when a real visible <a> exists
+  function makeMockPassageDom({ hasVisibleLink }) {
+    const passageEl = new FakeElement('div');
+    passageEl.className = 'passage';
+    const exportWarn = new FakeElement('div');
+    exportWarn.id = 'exportWarning';
+    exportWarn.className = 'no-numberify hidden';
+    const hiddenLink = new FakeElement('a');
+    hiddenLink.textContent = 'Export';
+    hiddenLink.closest = sel => (sel.includes('#exportWarning') || sel.includes('.hidden') ? exportWarn : null);
+    hiddenLink.classList = { contains: () => false };
+    exportWarn.appendChild(hiddenLink);
+    passageEl.appendChild(exportWarn);
+
+    const visibleLink = new FakeElement('a');
+    if (hasVisibleLink) {
+      visibleLink.textContent = 'Real Next';
+      visibleLink.closest = () => null;
+      visibleLink.classList = { contains: () => false };
+      passageEl.appendChild(visibleLink);
+    }
+
+    const candidates = hasVisibleLink ? [hiddenLink, visibleLink] : [hiddenLink];
+    passageEl.querySelector = sel => (sel.includes('.error') ? null : candidates[0] || null);
+    passageEl.querySelectorAll = () => candidates;
+    return passageEl;
+  }
+
+  const hostEmpty = createMockHost({ passages: ['Bedroom', 'Dance Job Docks'] });
+  const emptyDom = makeMockPassageDom({ hasVisibleLink: false });
+  hostEmpty.document.querySelector = sel => (sel.includes('.passage') ? emptyDom : null);
+  const runnerEmpty = runnerMod.createRunner(hostEmpty, { sandbox: sandboxMod.createSandbox(hostEmpty) });
+  assert.equal(runnerEmpty.launch({
+    ...baseIdxRecipe,
+    eventId: 'dol-0.5.13.8:passage:dance-job-docks',
+    trigger: { kind: 'passage', passage: 'Dance Job Docks' },
+  }, { mode: 'sandbox' }).ok, true);
+  const fallbackWrap = emptyDom.children.find(c => c.className === 'ce-empty-passage-continue');
+  assert.ok(fallbackWrap, 'hidden #exportWarning link must not block fallback continue link');
+  assert.equal(fallbackWrap.children[0].attributes['data-passage'], 'Bedroom');
+
+  const hostNonEmpty = createMockHost({ passages: ['Bedroom', 'Real Passage'] });
+  const nonEmptyDom = makeMockPassageDom({ hasVisibleLink: true });
+  hostNonEmpty.document.querySelector = sel => (sel.includes('.passage') ? nonEmptyDom : null);
+  const runnerNonEmpty = runnerMod.createRunner(hostNonEmpty, { sandbox: sandboxMod.createSandbox(hostNonEmpty) });
+  assert.equal(runnerNonEmpty.launch({
+    ...baseIdxRecipe,
+    eventId: 'dol-0.5.13.8:passage:real-passage',
+    trigger: { kind: 'passage', passage: 'Real Passage' },
+  }, { mode: 'sandbox' }).ok, true);
+  assert.equal(nonEmptyDom.children.find(c => c.className === 'ce-empty-passage-continue'), undefined);
+
+  // 3) installNpcClothesCompatGuard installs speech_attitude getter and redirects missing WIP Estate Manor links
+  const seenLinkArgs = [];
+  const wipLinkMacro = {
+    handler() {
+      seenLinkArgs.push(structuredClone(this.args));
+    },
+  };
+  const compatHost = createMockHost({
+    passages: ['Bedroom', 'Estate'],
+    V: { passage: 'Bedroom', speech_attitude: 'meek' },
+  });
+  compatHost.Macro = { get: name => (name === 'link' ? wipLinkMacro : null) };
+  widgetMod.installNpcClothesCompatGuard(compatHost);
+
+  assert.equal(compatHost.speech_attitude, 'meek');
+  compatHost.speech_attitude = 'bratty';
+  assert.equal(compatHost.V.speech_attitude, 'bratty');
+
+  compatHost.Macro.get('link').handler.call({ args: [{ text: 'Next', link: 'Estate Manor Approach Defeat' }] });
+  compatHost.Macro.get('link').handler.call({ args: ['Next', 'Estate Manor Intro Entrance'] });
+  compatHost.Macro.get('link').handler.call({ args: [{ text: 'Back', link: 'Bedroom' }] });
+  assert.equal(seenLinkArgs[0][0].link, 'Estate');
+  assert.equal(seenLinkArgs[1][1], 'Estate');
+  assert.equal(seenLinkArgs[2][0].link, 'Bedroom');
+});

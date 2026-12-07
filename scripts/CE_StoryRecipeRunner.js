@@ -455,7 +455,19 @@
                     || doc.getElementById?.("passages");
                 if (!container || typeof container.querySelector !== "function") return;
                 if (container.querySelector(".error, .error-view, .error-source")) return;
-                if (container.querySelector('a, button, input[type="button"], input[type="submit"]')) return;
+                const actionSelector = 'a, button, input[type="button"], input[type="submit"]';
+                const isUsableActionEl = el => {
+                    if (!el) return false;
+                    if (el.classList?.contains("link-broken") || el.classList?.contains("hidden")) return false;
+                    if (typeof el.closest === "function" && el.closest("#exportWarning, #customOverlayContainer, #debugOverlay, #CE-story-sandbox-bar, .hidden")) {
+                        return false;
+                    }
+                    return true;
+                };
+                const actionCandidates = typeof container.querySelectorAll === "function"
+                    ? Array.from(container.querySelectorAll(actionSelector))
+                    : [container.querySelector(actionSelector)].filter(Boolean);
+                if (actionCandidates.some(isUsableActionEl)) return;
                 const dest = (isNonEmptyString(followPassage) && (typeof story?.has !== "function" || story.has(followPassage)))
                     ? followPassage.trim()
                     : (typeof story?.has !== "function" || story.has("Bedroom") ? "Bedroom" : null);
@@ -840,6 +852,14 @@
             tempWrites.push(...baseResult.tempWrites);
 
             syncLegacyPregnancyBridge(setup, variables, deps.helpers?.cloneValue || (v => v));
+
+            if (
+                variables
+                && (variables.index === undefined || variables.index === null)
+                && Array.isArray(variables.NPCList)
+            ) {
+                variables.index = 0;
+            }
 
             const chastityApplier = setupAppliers.get("chastity");
             if (typeof chastityApplier === "function") {

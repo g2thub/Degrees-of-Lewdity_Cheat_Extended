@@ -3,6 +3,29 @@
   "gameVersion": "0.5.13.8",
   "description": "Source-driven E2E setup and pool-pin path overrides derived from DoL 0.5.13.8 source and merged baseline/run2 failures.",
   "overrides": {
+    "dol-0.5.13.8:chastity:passage:avery-office-warming-chastity": {
+      "setup": {
+        "npcs": {
+          "Avery": {
+            "init": 1,
+            "rage": 25,
+            "love": 30
+          },
+          "0": {
+            "name": "Avery",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:chastity:passage:lake-gold-chastity-belt": {
       "setup": {
         "variables": {
@@ -225,6 +248,33 @@
         }
       }
     },
+    "dol-0.5.13.8:crossover:alex-whitney-cafe": {
+      "setup": {
+        "npcs": {
+          "Alex": {
+            "init": 1,
+            "love": 40,
+            "dom": 30
+          },
+          "Whitney": {
+            "init": 1,
+            "state": "active",
+            "love": 25,
+            "dom": 15
+          },
+          "0": {
+            "name": "Alex",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "1": {
+            "name": "Whitney",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:crossover:robin-bailey-underground-escape": {
       "setup": {
         "variables": {
@@ -260,6 +310,33 @@
       "setup": {
         "variables": {
           "hcItems": []
+        }
+      }
+    },
+    "dol-0.5.13.8:nightmare:nightmare-gwylan": {
+      "setup": {
+        "variables": {
+          "sleephour": 8,
+          "nightmaresSeen": [],
+          "wraith.defeated": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:nightmare:nightmare-mine": {
+      "setup": {
+        "variables": {
+          "sleephour": 8,
+          "nightmaresSeen": [],
+          "wraith.defeated": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:nightmare:nightmare-witch": {
+      "setup": {
+        "variables": {
+          "sleephour": 8,
+          "nightmaresSeen": [],
+          "wraith.defeated": 0
         }
       }
     },
@@ -358,7 +435,18 @@
             "player_bet": "upper",
             "player_lost": false,
             "player_count_win": 0,
-            "player_count_lost": 0
+            "player_count_lost": 0,
+            "npc_braless": false,
+            "npc_clothes": {
+              "upper": {
+                "name": "shirt",
+                "word": "a"
+              },
+              "lower": {
+                "name": "shorts",
+                "word": "a"
+              }
+            }
           }
         },
         "npcs": {
@@ -497,6 +585,25 @@
         }
       }
     },
+    "dol-0.5.13.8:passage:avery-office-meeting": {
+      "setup": {
+        "npcs": {
+          "Avery": {
+            "init": 1,
+            "state": "active",
+            "love": 55,
+            "rage": 0
+          },
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:passage:avery-school-pickup-escape": {
       "setup": {
         "npcs": {
@@ -511,10 +618,67 @@
         }
       }
     },
+    "dol-0.5.13.8:passage:avery-valentines": {
+      "setup": {
+        "variables": {
+          "avery_mansion": {
+            "version": 5,
+            "pool": 0,
+            "kitchen": 0,
+            "lounge": 0,
+            "display": 0,
+            "bedroom": 0,
+            "bathroom": 0,
+            "dining": 0,
+            "garden": 0,
+            "study": 0,
+            "garage": 0,
+            "jobs": [],
+            "schedule": "away",
+            "away_timer": 0,
+            "state": "normal",
+            "bedroom_state": "off-limits",
+            "party_state": "waiting",
+            "study_unlocked": 0,
+            "days": 0,
+            "days_absent": 0,
+            "walk_cycle": 0,
+            "display_antiques": 0,
+            "food": "hamburger",
+            "food_last": "none",
+            "date_ready": false,
+            "date_seen": false,
+            "rage": {
+              "work": false,
+              "apologetic": false,
+              "dinner_missed": 0,
+              "dinner_done": 0,
+              "dinner_wrong": false,
+              "assess": 0,
+              "timer": 0
+            },
+            "fox": {
+              "progress": 0,
+              "known": false
+            }
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:passage:avery-valentines-invite-mansion": {
       "setup": {
         "variables": {
           "avery_valentines": {}
+        },
+        "npcs": {
+          "Avery": {
+            "init": 1
+          },
+          "0": {
+            "name": "Avery",
+            "pronoun": "m",
+            "gender": "m"
+          }
         }
       }
     },
@@ -642,7 +806,10 @@
           "bird.hunts.weight": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.goal": "lurkers",
-          "bird.hunts.direction": "north"
+          "bird.hunts.direction": "north",
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -698,7 +865,10 @@
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -774,7 +944,10 @@
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         },
         "npcs": {
           "0": {
@@ -857,7 +1030,13 @@
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true,
+          "birdSilverHunt": {
+            "failed": 0
+          }
         }
       }
     },
@@ -865,12 +1044,19 @@
       "setup": {
         "npcs": {
           "Great Hawk": {
-            "init": 1
+            "init": 1,
+            "love": 60
           },
           "0": {
             "name": "Great Hawk",
             "pronoun": "m",
             "gender": "m"
+          },
+          "saved": {
+            "estateHuntGuard0": {},
+            "estateHuntGuard1": {},
+            "estateHuntGuard2": {},
+            "estateHuntGuardCaptain": {}
           }
         },
         "variables": {
@@ -927,7 +1113,10 @@
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -1092,7 +1281,9 @@
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -1151,7 +1342,10 @@
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -1230,7 +1424,10 @@
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         },
         "npcs": {
           "0": {
@@ -1314,7 +1511,10 @@
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         },
         "npcs": {
           "0": {
@@ -1398,7 +1598,10 @@
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         },
         "npcs": {
           "0": {
@@ -1459,6 +1662,20 @@
         }
       }
     },
+    "dol-0.5.13.8:passage:briar-machine-ask": {
+      "setup": {
+        "npcs": {
+          "Briar": {
+            "init": 1
+          },
+          "0": {
+            "name": "Briar",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:passage:brothel-escort-job-intro": {
       "setup": {
         "npcs": {
@@ -1474,6 +1691,20 @@
         "location": "brothel",
         "variables": {
           "phase": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:brothel-leighton-sit": {
+      "setup": {
+        "npcs": {
+          "Leighton": {
+            "init": 1
+          },
+          "0": {
+            "name": "Leighton",
+            "pronoun": "m",
+            "gender": "m"
+          }
         }
       }
     },
@@ -1604,7 +1835,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": true,
+              "waterBreaking": false,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -1816,8 +2047,10 @@
             "childid": 0,
             "event": "stroke",
             "otherChildrenIds": []
-          }
-        }
+          },
+          "exitPassage": "Bedroom"
+        },
+        "location": "home"
       }
     },
     "dol-0.5.13.8:passage:childrens-home": {
@@ -1871,7 +2104,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": true,
+              "waterBreaking": false,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -2121,6 +2354,21 @@
         }
       }
     },
+    "dol-0.5.13.8:passage:dance-job-party": {
+      "setup": {
+        "variables": {
+          "danceStudio.job": {
+            "interest": 50,
+            "stage": true,
+            "stageExplore": 0,
+            "bunny": false,
+            "exhibitionism": false,
+            "exposed": false,
+            "time": 999999999
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:passage:dance-job-stage": {
       "setup": {
         "npcs": {
@@ -2131,6 +2379,17 @@
           "1": {
             "pronoun": "f",
             "gender": "f"
+          }
+        },
+        "variables": {
+          "danceStudio.job": {
+            "interest": 50,
+            "stage": true,
+            "stageExplore": 0,
+            "bunny": false,
+            "exhibitionism": false,
+            "exposed": false,
+            "time": 999999999
           }
         }
       }
@@ -2154,6 +2413,18 @@
           "0": {
             "pronoun": "m",
             "gender": "m"
+          },
+          "1": {
+            "pronoun": "f",
+            "gender": "f"
+          },
+          "2": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "saved": {
+            "danube_garden_0": {},
+            "danube_garden_1": {}
           }
         }
       }
@@ -2227,6 +2498,16 @@
       }
     },
     "dol-0.5.13.8:passage:domus-loft-intro": {
+      "setup": {
+        "npcs": {
+          "0": {
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:domus-tech-support-intro": {
       "setup": {
         "npcs": {
           "0": {
@@ -2355,7 +2636,72 @@
         }
       }
     },
+    "dol-0.5.13.8:passage:eden-radio-intro": {
+      "setup": {
+        "npcs": {
+          "Eden": {
+            "init": 1,
+            "love": 125,
+            "dom": 75,
+            "trust": 85
+          },
+          "0": {
+            "name": "Eden",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:eden-raft-intro": {
+      "setup": {
+        "npcs": {
+          "Eden": {
+            "init": 1,
+            "love": 130,
+            "dom": 75,
+            "trust": 85
+          },
+          "0": {
+            "name": "Eden",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:passage:eden-recaptured": {
+      "setup": {
+        "npcs": {
+          "Eden": {
+            "init": 1
+          },
+          "0": {
+            "name": "Eden",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:eden-spring-intro": {
+      "setup": {
+        "npcs": {
+          "Eden": {
+            "init": 1,
+            "love": 120,
+            "dom": 75,
+            "trust": 80
+          },
+          "0": {
+            "name": "Eden",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:eden-valentines-bath": {
       "setup": {
         "npcs": {
           "Eden": {
@@ -2488,6 +2834,13 @@
         }
       }
     },
+    "dol-0.5.13.8:passage:english-play-kylar-manor": {
+      "setup": {
+        "variables": {
+          "sydneySeen": []
+        }
+      }
+    },
     "dol-0.5.13.8:passage:english-play-manor-talk": {
       "setup": {
         "variables": {
@@ -2522,7 +2875,13 @@
     "dol-0.5.13.8:passage:estate-cards-intro": {
       "setup": {
         "variables": {
-          "wrenSeen": []
+          "wrenSeen": [],
+          "estate": {
+            "chaos": 0,
+            "cards": {
+              "cattle": 0
+            }
+          }
         }
       }
     },
@@ -2571,175 +2930,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": true,
-              "birthInProgress": false,
-              "awareOfPregnancy": [
-                "pc",
-                "Alex"
-              ],
-              "awareOfCarrier": [
-                "pc",
-                "Alex"
-              ],
-              "awareOfDonor": [
-                "pc",
-                "Alex"
-              ],
-              "talkedAbout": {
-                "pc": true
-              },
-              "playerLearnedFrom": "mirror"
-            },
-            {
-              "pregnancyId": 1,
-              "carrier": "Alex",
-              "carrierSpecies": "human",
-              "donor": "pc",
-              "donorSpecies": "human",
-              "possibleDonors": [
-                "pc"
-              ],
-              "conceivedDate": -60000000,
-              "conceivedLocation": "alex_cottage",
-              "gestationVariance": 1,
-              "orifice": "vagina",
-              "deliveredDate": 2000,
-              "deliveredLocation": "alex_cottage",
-              "litterBorn": true,
               "waterBreaking": false,
-              "birthInProgress": false,
-              "awareOfPregnancy": [
-                "pc",
-                "Alex"
-              ],
-              "awareOfCarrier": [
-                "pc",
-                "Alex"
-              ],
-              "awareOfDonor": [
-                "pc",
-                "Alex"
-              ],
-              "talkedAbout": {
-                "pc": true
-              },
-              "playerLearnedFrom": "mirror"
-            }
-          ],
-          "childRecords": [
-            {
-              "childId": 0,
-              "pregnancyId": 0,
-              "species": "human",
-              "features": {
-                "size": "normal",
-                "hairColour": "amber",
-                "eyeColour": "green",
-                "skinColour": "tan",
-                "monster": 0,
-                "divine": false,
-                "beastTransform": false,
-                "clothes": "none"
-              },
-              "gender": "f",
-              "identical": null,
-              "development": {
-                "location": "Alex",
-                "growth": 0,
-                "fed": 100,
-                "stress": 0,
-                "stage": "fetus"
-              },
-              "bornDate": null,
-              "name": "BumpAlex",
-              "coParents": [],
-              "awareOfChild": [
-                "pc",
-                "Alex"
-              ],
-              "awareOfGender": [
-                "pc",
-                "Alex"
-              ]
-            },
-            {
-              "childId": 1,
-              "pregnancyId": 1,
-              "species": "human",
-              "features": {
-                "size": "normal",
-                "hairColour": "amber",
-                "eyeColour": "green",
-                "skinColour": "tan",
-                "monster": 0,
-                "divine": false,
-                "beastTransform": false,
-                "clothes": "none"
-              },
-              "gender": "m",
-              "identical": null,
-              "development": {
-                "location": "alex_cottage",
-                "birthLocation": "alex_cottage",
-                "growth": 1,
-                "fed": 100,
-                "stress": 0,
-                "stage": "child"
-              },
-              "bornDate": 2000,
-              "name": "AlexKid",
-              "coParents": [],
-              "awareOfChild": [
-                "pc",
-                "Alex"
-              ],
-              "awareOfGender": [
-                "pc",
-                "Alex"
-              ]
-            }
-          ],
-          "childSelected": {
-            "childId": 0
-          },
-          "recentBirthId": 1,
-          "settings.humanPregnancyMonths": 9,
-          "settings.wolfPregnancyWeeks": 12,
-          "harperSeen": []
-        }
-      }
-    },
-    "dol-0.5.13.8:passage:farm-alex-forgotten-birth": {
-      "setup": {
-        "npcs": {
-          "Alex": {
-            "init": 1
-          },
-          "0": {
-            "name": "Alex",
-            "pronoun": "m",
-            "gender": "m"
-          }
-        },
-        "variables": {
-          "pregnancies": [
-            {
-              "pregnancyId": 0,
-              "carrier": "Alex",
-              "carrierSpecies": "human",
-              "donor": "pc",
-              "donorSpecies": "human",
-              "possibleDonors": [
-                "pc"
-              ],
-              "conceivedDate": -30000000,
-              "conceivedLocation": "alex_cottage",
-              "gestationVariance": 1,
-              "orifice": "vagina",
-              "deliveredDate": null,
-              "deliveredLocation": null,
-              "litterBorn": false,
-              "waterBreaking": true,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc",
@@ -2874,17 +3065,49 @@
           "settings.humanPregnancyMonths": 9,
           "settings.wolfPregnancyWeeks": 12,
           "harperSeen": [],
-          "farm_work.cottage_clean": 0
+          "farm.wall": 1,
+          "farm.build": 0,
+          "farm.build_finished": [],
+          "farm.wage": 15,
+          "farm.clearing": 100,
+          "farm.milking": {
+            "caught": false,
+            "alexNightEvent": false,
+            "catchChance": 0,
+            "dayMilking": false
+          },
+          "farm.beasts.pigs": 3,
+          "farm.beasts.horses": 3,
+          "farm.beasts.cattle": 3,
+          "farm.beasts.dogs": 3,
+          "farm_work.time": 0,
+          "farm_work.shower": 0,
+          "farm_work.border": 0,
+          "farm_work.yard": 0,
+          "farm_work.chickens_fed": 0,
+          "farm_work.chickens_out": 0,
+          "farm_work.pigs_fed": 0,
+          "farm_work.pigs_out": 0,
+          "farm_work.horses_brushed": 0,
+          "farm_work.horses_out": 1,
+          "farm_work.horses_satisfied": 0,
+          "farm_work.cattle_out": 0,
+          "farm_work.cattle_milked": 0,
+          "farm_work.cattle_need": 0,
+          "farm_work.dogs_fed": 0,
+          "farm_work.fence_damage": 0,
+          "farm_work.recent_shift": 0,
+          "farm_work.cottage_clean": 0,
+          "farm_work.alex": "still",
+          "farm_shift": 0,
+          "fields_damaged": []
         }
       }
     },
-    "dol-0.5.13.8:passage:farm-alex-missed-birth": {
+    "dol-0.5.13.8:passage:farm-alex-forgotten-birth": {
       "setup": {
         "npcs": {
           "Alex": {
-            "init": 1
-          },
-          "Bailey": {
             "init": 1
           },
           "0": {
@@ -2911,7 +3134,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": true,
+              "waterBreaking": false,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc",
@@ -3045,7 +3268,303 @@
           "recentBirthId": 1,
           "settings.humanPregnancyMonths": 9,
           "settings.wolfPregnancyWeeks": 12,
-          "harperSeen": []
+          "harperSeen": [],
+          "farm_work.cottage_clean": 0,
+          "farm.wall": 1,
+          "farm.build": 0,
+          "farm.build_finished": [],
+          "farm.wage": 15,
+          "farm.clearing": 100,
+          "farm.milking": {
+            "caught": false,
+            "alexNightEvent": false,
+            "catchChance": 0,
+            "dayMilking": false
+          },
+          "farm.beasts.pigs": 3,
+          "farm.beasts.horses": 3,
+          "farm.beasts.cattle": 3,
+          "farm.beasts.dogs": 3,
+          "farm_work.time": 0,
+          "farm_work.shower": 0,
+          "farm_work.border": 0,
+          "farm_work.yard": 0,
+          "farm_work.chickens_fed": 0,
+          "farm_work.chickens_out": 0,
+          "farm_work.pigs_fed": 0,
+          "farm_work.pigs_out": 0,
+          "farm_work.horses_brushed": 0,
+          "farm_work.horses_out": 1,
+          "farm_work.horses_satisfied": 0,
+          "farm_work.cattle_out": 0,
+          "farm_work.cattle_milked": 0,
+          "farm_work.cattle_need": 0,
+          "farm_work.dogs_fed": 0,
+          "farm_work.fence_damage": 0,
+          "farm_work.recent_shift": 0,
+          "farm_work.alex": "still",
+          "farm_shift": 0,
+          "fields_damaged": []
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:farm-alex-missed-birth": {
+      "setup": {
+        "npcs": {
+          "Alex": {
+            "init": 1
+          },
+          "Bailey": {
+            "init": 1
+          },
+          "0": {
+            "name": "Alex",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "pregnancies": [
+            {
+              "pregnancyId": 0,
+              "carrier": "Alex",
+              "carrierSpecies": "human",
+              "donor": "pc",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "pc"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "alex_cottage",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": null,
+              "deliveredLocation": null,
+              "litterBorn": false,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfCarrier": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfDonor": [
+                "pc",
+                "Alex"
+              ],
+              "talkedAbout": {
+                "pc": true
+              },
+              "playerLearnedFrom": "mirror"
+            },
+            {
+              "pregnancyId": 1,
+              "carrier": "Alex",
+              "carrierSpecies": "human",
+              "donor": "pc",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "pc"
+              ],
+              "conceivedDate": -60000000,
+              "conceivedLocation": "alex_cottage",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": 2000,
+              "deliveredLocation": "alex_cottage",
+              "litterBorn": true,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfCarrier": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfDonor": [
+                "pc",
+                "Alex"
+              ],
+              "talkedAbout": {
+                "pc": true
+              },
+              "playerLearnedFrom": "mirror"
+            }
+          ],
+          "childRecords": [
+            {
+              "childId": 0,
+              "pregnancyId": 0,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "amber",
+                "eyeColour": "green",
+                "skinColour": "tan",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "Alex",
+                "growth": 0,
+                "fed": 100,
+                "stress": 0,
+                "stage": "fetus"
+              },
+              "bornDate": null,
+              "name": "BumpAlex",
+              "coParents": [],
+              "awareOfChild": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfGender": [
+                "pc",
+                "Alex"
+              ]
+            },
+            {
+              "childId": 1,
+              "pregnancyId": 1,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "amber",
+                "eyeColour": "green",
+                "skinColour": "tan",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "m",
+              "identical": null,
+              "development": {
+                "location": "alex_cottage",
+                "birthLocation": "alex_cottage",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "AlexKid",
+              "coParents": [],
+              "awareOfChild": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfGender": [
+                "pc",
+                "Alex"
+              ]
+            }
+          ],
+          "childSelected": {
+            "childId": 0
+          },
+          "recentBirthId": 1,
+          "settings.humanPregnancyMonths": 9,
+          "settings.wolfPregnancyWeeks": 12,
+          "harperSeen": [],
+          "farm.wall": 1,
+          "farm.build": 0,
+          "farm.build_finished": [],
+          "farm.wage": 15,
+          "farm.clearing": 100,
+          "farm.milking": {
+            "caught": false,
+            "alexNightEvent": false,
+            "catchChance": 0,
+            "dayMilking": false
+          },
+          "farm.beasts.pigs": 3,
+          "farm.beasts.horses": 3,
+          "farm.beasts.cattle": 3,
+          "farm.beasts.dogs": 3,
+          "farm_work.time": 0,
+          "farm_work.shower": 0,
+          "farm_work.border": 0,
+          "farm_work.yard": 0,
+          "farm_work.chickens_fed": 0,
+          "farm_work.chickens_out": 0,
+          "farm_work.pigs_fed": 0,
+          "farm_work.pigs_out": 0,
+          "farm_work.horses_brushed": 0,
+          "farm_work.horses_out": 1,
+          "farm_work.horses_satisfied": 0,
+          "farm_work.cattle_out": 0,
+          "farm_work.cattle_milked": 0,
+          "farm_work.cattle_need": 0,
+          "farm_work.dogs_fed": 0,
+          "farm_work.fence_damage": 0,
+          "farm_work.recent_shift": 0,
+          "farm_work.cottage_clean": 0,
+          "farm_work.alex": "still",
+          "farm_shift": 0,
+          "fields_damaged": []
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:farm-cottage-nighttime-nursery": {
+      "setup": {
+        "variables": {
+          "farm.wall": 1,
+          "farm.build": 0,
+          "farm.build_finished": [],
+          "farm.wage": 15,
+          "farm.clearing": 100,
+          "farm.milking": {
+            "caught": false,
+            "alexNightEvent": false,
+            "catchChance": 0,
+            "dayMilking": false
+          },
+          "farm.beasts.pigs": 3,
+          "farm.beasts.horses": 3,
+          "farm.beasts.cattle": 3,
+          "farm.beasts.dogs": 3,
+          "farm_work.time": 0,
+          "farm_work.shower": 0,
+          "farm_work.border": 0,
+          "farm_work.yard": 0,
+          "farm_work.chickens_fed": 0,
+          "farm_work.chickens_out": 0,
+          "farm_work.pigs_fed": 0,
+          "farm_work.pigs_out": 0,
+          "farm_work.horses_brushed": 0,
+          "farm_work.horses_out": 1,
+          "farm_work.horses_satisfied": 0,
+          "farm_work.cattle_out": 0,
+          "farm_work.cattle_milked": 0,
+          "farm_work.cattle_need": 0,
+          "farm_work.dogs_fed": 0,
+          "farm_work.fence_damage": 0,
+          "farm_work.recent_shift": 0,
+          "farm_work.cottage_clean": 0,
+          "farm_work.alex": "still",
+          "farm_shift": 0,
+          "fields_damaged": []
+        },
+        "npcs": {
+          "Alex": {
+            "init": 1,
+            "love": 70
+          },
+          "0": {
+            "name": "Alex",
+            "pronoun": "m",
+            "gender": "m"
+          }
         }
       }
     },
@@ -3071,7 +3590,83 @@
             "monster": false,
             "gender": "m",
             "gender_plural": "m"
-          }
+          },
+          "farm.wall": 1,
+          "farm.build": 0,
+          "farm.build_finished": [],
+          "farm.wage": 15,
+          "farm.clearing": 100,
+          "farm.milking": {
+            "caught": false,
+            "alexNightEvent": false,
+            "catchChance": 0,
+            "dayMilking": false
+          },
+          "farm.beasts.pigs": 3,
+          "farm.beasts.cattle": 3,
+          "farm.beasts.dogs": 3,
+          "farm_work.time": 0,
+          "farm_work.shower": 0,
+          "farm_work.border": 0,
+          "farm_work.yard": 0,
+          "farm_work.chickens_fed": 0,
+          "farm_work.chickens_out": 0,
+          "farm_work.pigs_fed": 0,
+          "farm_work.pigs_out": 0,
+          "farm_work.horses_brushed": 0,
+          "farm_work.horses_satisfied": 0,
+          "farm_work.cattle_out": 0,
+          "farm_work.cattle_milked": 0,
+          "farm_work.cattle_need": 0,
+          "farm_work.dogs_fed": 0,
+          "farm_work.fence_damage": 0,
+          "farm_work.recent_shift": 0,
+          "farm_work.cottage_clean": 0,
+          "farm_work.alex": "still",
+          "farm_shift": 0,
+          "fields_damaged": []
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:farm-intro": {
+      "setup": {
+        "variables": {
+          "farm.wall": 1,
+          "farm.build": 0,
+          "farm.build_finished": [],
+          "farm.wage": 15,
+          "farm.clearing": 100,
+          "farm.milking": {
+            "caught": false,
+            "alexNightEvent": false,
+            "catchChance": 0,
+            "dayMilking": false
+          },
+          "farm.beasts.pigs": 3,
+          "farm.beasts.horses": 3,
+          "farm.beasts.cattle": 3,
+          "farm.beasts.dogs": 3,
+          "farm_work.time": 0,
+          "farm_work.shower": 0,
+          "farm_work.border": 0,
+          "farm_work.yard": 0,
+          "farm_work.chickens_fed": 0,
+          "farm_work.chickens_out": 0,
+          "farm_work.pigs_fed": 0,
+          "farm_work.pigs_out": 0,
+          "farm_work.horses_brushed": 0,
+          "farm_work.horses_out": 1,
+          "farm_work.horses_satisfied": 0,
+          "farm_work.cattle_out": 0,
+          "farm_work.cattle_milked": 0,
+          "farm_work.cattle_need": 0,
+          "farm_work.dogs_fed": 0,
+          "farm_work.fence_damage": 0,
+          "farm_work.recent_shift": 0,
+          "farm_work.cottage_clean": 0,
+          "farm_work.alex": "still",
+          "farm_shift": 0,
+          "fields_damaged": []
         }
       }
     },
@@ -3344,7 +3939,43 @@
           "settings.humanPregnancyMonths": 9,
           "settings.wolfPregnancyWeeks": 12,
           "pregnancyStats.humanToysUnlocked": true,
-          "harperSeen": []
+          "harperSeen": [],
+          "farm.wall": 1,
+          "farm.build": 0,
+          "farm.build_finished": [],
+          "farm.wage": 15,
+          "farm.clearing": 100,
+          "farm.milking": {
+            "caught": false,
+            "alexNightEvent": false,
+            "catchChance": 0,
+            "dayMilking": false
+          },
+          "farm.beasts.pigs": 3,
+          "farm.beasts.horses": 3,
+          "farm.beasts.cattle": 3,
+          "farm.beasts.dogs": 3,
+          "farm_work.time": 0,
+          "farm_work.shower": 0,
+          "farm_work.border": 0,
+          "farm_work.yard": 0,
+          "farm_work.chickens_fed": 0,
+          "farm_work.chickens_out": 0,
+          "farm_work.pigs_fed": 0,
+          "farm_work.pigs_out": 0,
+          "farm_work.horses_brushed": 0,
+          "farm_work.horses_out": 1,
+          "farm_work.horses_satisfied": 0,
+          "farm_work.cattle_out": 0,
+          "farm_work.cattle_milked": 0,
+          "farm_work.cattle_need": 0,
+          "farm_work.dogs_fed": 0,
+          "farm_work.fence_damage": 0,
+          "farm_work.recent_shift": 0,
+          "farm_work.cottage_clean": 0,
+          "farm_work.alex": "still",
+          "farm_shift": 0,
+          "fields_damaged": []
         }
       }
     },
@@ -3398,7 +4029,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": true,
+              "waterBreaking": false,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -3605,7 +4236,43 @@
           },
           "recentBirthId": 0,
           "settings.humanPregnancyMonths": 9,
-          "settings.wolfPregnancyWeeks": 12
+          "settings.wolfPregnancyWeeks": 12,
+          "farm.wall": 1,
+          "farm.build": 0,
+          "farm.build_finished": [],
+          "farm.wage": 15,
+          "farm.clearing": 100,
+          "farm.milking": {
+            "caught": false,
+            "alexNightEvent": false,
+            "catchChance": 0,
+            "dayMilking": false
+          },
+          "farm.beasts.pigs": 3,
+          "farm.beasts.horses": 3,
+          "farm.beasts.cattle": 3,
+          "farm.beasts.dogs": 3,
+          "farm_work.time": 0,
+          "farm_work.shower": 0,
+          "farm_work.border": 0,
+          "farm_work.yard": 0,
+          "farm_work.chickens_fed": 0,
+          "farm_work.chickens_out": 0,
+          "farm_work.pigs_fed": 0,
+          "farm_work.pigs_out": 0,
+          "farm_work.horses_brushed": 0,
+          "farm_work.horses_out": 1,
+          "farm_work.horses_satisfied": 0,
+          "farm_work.cattle_out": 0,
+          "farm_work.cattle_milked": 0,
+          "farm_work.cattle_need": 0,
+          "farm_work.dogs_fed": 0,
+          "farm_work.fence_damage": 0,
+          "farm_work.recent_shift": 0,
+          "farm_work.cottage_clean": 0,
+          "farm_work.alex": "still",
+          "farm_shift": 0,
+          "fields_damaged": []
         }
       }
     },
@@ -3620,6 +4287,44 @@
             "pronoun": "m",
             "gender": "m"
           }
+        },
+        "variables": {
+          "farm.wall": 1,
+          "farm.build": 0,
+          "farm.build_finished": [],
+          "farm.wage": 15,
+          "farm.clearing": 100,
+          "farm.milking": {
+            "caught": false,
+            "alexNightEvent": false,
+            "catchChance": 0,
+            "dayMilking": false
+          },
+          "farm.beasts.pigs": 3,
+          "farm.beasts.horses": 3,
+          "farm.beasts.cattle": 3,
+          "farm.beasts.dogs": 3,
+          "farm_work.time": 0,
+          "farm_work.shower": 0,
+          "farm_work.border": 0,
+          "farm_work.yard": 0,
+          "farm_work.chickens_fed": 0,
+          "farm_work.chickens_out": 0,
+          "farm_work.pigs_fed": 0,
+          "farm_work.pigs_out": 0,
+          "farm_work.horses_brushed": 0,
+          "farm_work.horses_out": 1,
+          "farm_work.horses_satisfied": 0,
+          "farm_work.cattle_out": 0,
+          "farm_work.cattle_milked": 0,
+          "farm_work.cattle_need": 0,
+          "farm_work.dogs_fed": 0,
+          "farm_work.fence_damage": 0,
+          "farm_work.recent_shift": 0,
+          "farm_work.cottage_clean": 0,
+          "farm_work.alex": "still",
+          "farm_shift": 0,
+          "fields_damaged": []
         }
       }
     },
@@ -3645,6 +4350,66 @@
             "monster": false,
             "gender": "m",
             "gender_plural": "m"
+          },
+          "farm.wall": 1,
+          "farm.build": 0,
+          "farm.wage": 15,
+          "farm.milking": {
+            "caught": false,
+            "alexNightEvent": false,
+            "catchChance": 0,
+            "dayMilking": false
+          },
+          "farm_work.time": 0,
+          "farm_work.shower": 0,
+          "farm_work.border": 0,
+          "farm_work.yard": 0,
+          "farm_work.chickens_fed": 0,
+          "farm_work.chickens_out": 0,
+          "farm_work.pigs_fed": 0,
+          "farm_work.pigs_out": 0,
+          "farm_work.horses_brushed": 0,
+          "farm_work.horses_out": 1,
+          "farm_work.horses_satisfied": 0,
+          "farm_work.cattle_out": 0,
+          "farm_work.cattle_milked": 0,
+          "farm_work.cattle_need": 0,
+          "farm_work.dogs_fed": 0,
+          "farm_work.fence_damage": 0,
+          "farm_work.recent_shift": 0,
+          "farm_work.cottage_clean": 0,
+          "farm_shift": 0,
+          "fields_damaged": []
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:farm-work": {
+      "setup": {
+        "variables": {
+          "farm_work.time": 0,
+          "farm_work.shower": 0,
+          "farm_work.border": 0,
+          "farm_work.yard": 0,
+          "farm_work.chickens_out": 0,
+          "farm_work.pigs_fed": 0,
+          "farm_work.pigs_out": 0,
+          "farm_work.horses_brushed": 0,
+          "farm_work.horses_satisfied": 0,
+          "farm_work.cattle_need": 0,
+          "farm_work.dogs_fed": 0,
+          "farm_work.fence_damage": 0,
+          "farm_work.recent_shift": 0,
+          "farm_work.cottage_clean": 0,
+          "farm_shift": 0,
+          "fields_damaged": []
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:farmland-dungeon-escape": {
+      "setup": {
+        "variables": {
+          "farmland_dungeon": {
+            "antique": false
           }
         }
       }
@@ -4023,7 +4788,18 @@
             "name": "Large",
             "count": 0,
             "maxCount": 5,
-            "visited": true
+            "visited": true,
+            "creatures": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "container.portable": {
+            "creatures": [],
+            "value": 0
           }
         }
       }
@@ -4259,7 +5035,7 @@
             "playerTrackedKnown": false,
             "playerAction": "",
             "consensual": 1,
-            "event": "",
+            "event": "Gwylan Ritual Hunt",
             "chaseDistance": 2,
             "distance": 2,
             "otherHealth": 3,
@@ -4271,6 +5047,24 @@
               "danceMin": 200,
               "danceMax": 400
             }
+          },
+          "sexRitual": {
+            "virginity": [],
+            "penetrated": false,
+            "purge": 0,
+            "arousal": 30,
+            "gwylanOrgasms": 0,
+            "gwylanOrgasmsBlocked": 0,
+            "playerOrgasms": 0,
+            "orgasmTarget": 5,
+            "playerOrgasmsFailed": 0,
+            "playerOrgasmsResisted": 0,
+            "tentacles": 0,
+            "hypnosis": "",
+            "wolfbrew": false,
+            "kissCount": 0,
+            "bondage": false,
+            "vision": false
           }
         },
         "npcs": {
@@ -4451,6 +5245,26 @@
             "name": "Gwylan",
             "pronoun": "m",
             "gender": "m"
+          }
+        },
+        "variables": {
+          "sexRitual": {
+            "virginity": [],
+            "penetrated": false,
+            "purge": 0,
+            "arousal": 30,
+            "gwylanOrgasms": 0,
+            "gwylanOrgasmsBlocked": 0,
+            "playerOrgasms": 0,
+            "orgasmTarget": 5,
+            "playerOrgasmsFailed": 0,
+            "playerOrgasmsResisted": 0,
+            "tentacles": 0,
+            "hypnosis": "",
+            "wolfbrew": false,
+            "kissCount": 0,
+            "bondage": false,
+            "vision": false
           }
         }
       }
@@ -4687,6 +5501,26 @@
             "pronoun": "m",
             "gender": "m"
           }
+        },
+        "variables": {
+          "sexRitual": {
+            "virginity": [],
+            "penetrated": false,
+            "purge": 0,
+            "arousal": 30,
+            "gwylanOrgasms": 0,
+            "gwylanOrgasmsBlocked": 0,
+            "playerOrgasms": 0,
+            "orgasmTarget": 5,
+            "playerOrgasmsFailed": 0,
+            "playerOrgasmsResisted": 0,
+            "tentacles": 0,
+            "hypnosis": "",
+            "wolfbrew": false,
+            "kissCount": 0,
+            "bondage": false,
+            "vision": false
+          }
         }
       }
     },
@@ -4708,6 +5542,16 @@
       "setup": {
         "variables": {
           "gwylanTalked": []
+        },
+        "npcs": {
+          "Gwylan": {
+            "init": 1
+          },
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
+          }
         }
       }
     },
@@ -5022,10 +5866,89 @@
           "island.home": "rocky_hillock",
           "island.rocky_hillock": {
             "space": 1,
-            "space_used": 0
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
           },
-          "island.explore_locations": [],
-          "island.explore": "shore"
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.explore": "shore",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:island-beach": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         }
       }
     },
@@ -5035,10 +5958,273 @@
           "island.home": "rocky_hillock",
           "island.rocky_hillock": {
             "space": 1,
-            "space_used": 0
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
           },
-          "island.explore_locations": [],
-          "island.explore": "shore"
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.explore": "shore",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:island-build-raft": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:island-build-simple-camouflage": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:island-build-simple-curtains": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:island-build-simple-trap": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:island-castle-approach": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         }
       }
     },
@@ -5056,6 +6242,48 @@
             "pronoun": "m",
             "gender": "m"
           }
+        },
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         }
       }
     },
@@ -5070,6 +6298,48 @@
             "pronoun": "f",
             "gender": "f"
           }
+        },
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         }
       }
     },
@@ -5077,29 +6347,92 @@
       "setup": {
         "location": "island",
         "variables": {
-          "island": {
-            "home": "rocky_hillock",
-            "rocky_hillock": {
-              "space": 1,
-              "space_used": 0
-            },
-            "explore": "shore",
-            "explore_locations": []
-          },
           "island.home": "rocky_hillock",
           "island.rocky_hillock": {
             "space": 1,
-            "space_used": 0
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
           },
-          "island.explore_locations": [],
-          "island.explore": "shore"
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.explore": "shore",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         }
       }
     },
     "dol-0.5.13.8:passage:island-hunger": {
       "setup": {
         "variables": {
-          "island.explore_locations": []
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         }
       }
     },
@@ -5110,20 +6443,508 @@
             "pronoun": "m",
             "gender": "m"
           }
+        },
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         }
       }
     },
     "dol-0.5.13.8:passage:island-masturbation": {
       "setup": {
         "variables": {
-          "island.explore_locations": []
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         }
       }
     },
     "dol-0.5.13.8:passage:island-passout": {
       "setup": {
         "variables": {
-          "island.explore_locations": []
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:island-plumeria": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:island-return-voyage": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:island-rope": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:island-runes-physique": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:island-runes-submit": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:island-runes-willpower": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:island-sail": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:island-sleep": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         }
       }
     },
@@ -5131,14 +6952,94 @@
       "setup": {
         "location": "island",
         "variables": {
-          "struggle_start": 1
+          "struggle_start": 1,
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         }
       }
     },
     "dol-0.5.13.8:passage:island-snake-rape": {
       "setup": {
         "variables": {
-          "molestationstart": 1
+          "molestationstart": 1,
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         },
         "npcs": {
           "0": {
@@ -5151,12 +7052,190 @@
     "dol-0.5.13.8:passage:island-trap-fight": {
       "setup": {
         "variables": {
-          "fightstart": 1
+          "fightstart": 1,
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         },
         "npcs": {
           "0": {
             "pronoun": "m",
             "gender": "m"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:island-treeline": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:island-walnut-gather": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:island-walnut-punch": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
           }
         }
       }
@@ -5167,6 +7246,94 @@
           "0": {
             "pronoun": "m",
             "gender": "m"
+          }
+        },
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:islander": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
           }
         }
       }
@@ -5181,6 +7348,48 @@
           "Zephyr": {
             "init": 1
           }
+        },
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         }
       }
     },
@@ -5194,6 +7403,84 @@
           "1": {
             "pronoun": "f",
             "gender": "f"
+          }
+        },
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:kylar-christmas": {
+      "setup": {
+        "npcs": {
+          "Kylar": {
+            "init": 1
+          },
+          "0": {
+            "name": "Kylar",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:kylar-halloween": {
+      "setup": {
+        "npcs": {
+          "Kylar": {
+            "init": 1,
+            "state": "active",
+            "love": 75,
+            "rage": 30
+          },
+          "Whitney": {
+            "init": 1,
+            "state": "active",
+            "dom": 20
+          },
+          "0": {
+            "name": "Kylar",
+            "pronoun": "m",
+            "gender": "m"
           }
         }
       }
@@ -5258,6 +7545,26 @@
           "1": {
             "pronoun": "f",
             "gender": "f"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:lake-ruin-ivory": {
+      "setup": {
+        "variables": {
+          "lakeRuin": {
+            "rune": false,
+            "key": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:lake-ruin-prison-intro": {
+      "setup": {
+        "variables": {
+          "lakeRuin": {
+            "rune": false,
+            "key": 1
           }
         }
       }
@@ -5353,6 +7660,21 @@
         "location": "livestock",
         "variables": {
           "livestock.lock.intro": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:manor-kylar-secret": {
+      "setup": {
+        "npcs": {
+          "Kylar": {
+            "init": 1,
+            "state": "active"
+          },
+          "0": {
+            "name": "Kylar",
+            "pronoun": "m",
+            "gender": "m"
+          }
         }
       }
     },
@@ -5484,6 +7806,34 @@
             "pronoun": "m",
             "gender": "m"
           }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:maths-whitney-work": {
+      "setup": {
+        "npcs": {
+          "Whitney": {
+            "init": 1
+          },
+          "0": {
+            "name": "Whitney",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:maze-entrance": {
+      "setup": {
+        "npcs": {
+          "0": {
+            "beast": "lizard",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "variables": {
+          "maze_passage": "Maze 0 0"
         }
       }
     },
@@ -5787,7 +8137,16 @@
           "settings.wolfPregnancyWeeks": 12,
           "pregnancyStats.humanToysUnlocked": true,
           "mine": {
-            "birth": 0
+            "birth": 0,
+            "hope": 10,
+            "job": {
+              "current": "mining",
+              "list": [],
+              "mining": {
+                "shackle": 8
+              },
+              "cleaning": {}
+            }
           }
         }
       }
@@ -5799,6 +8158,14 @@
             "pronoun": "m",
             "gender": "m"
           }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:moor-abduction": {
+      "setup": {
+        "variables": {
+          "moor": 30,
+          "moor_binding": 10
         }
       }
     },
@@ -5837,6 +8204,10 @@
           "2": {
             "pronoun": "m",
             "gender": "m"
+          },
+          "3": {
+            "pronoun": "f",
+            "gender": "f"
           }
         }
       }
@@ -5855,6 +8226,10 @@
           "2": {
             "pronoun": "m",
             "gender": "m"
+          },
+          "3": {
+            "pronoun": "f",
+            "gender": "f"
           }
         }
       }
@@ -5895,6 +8270,14 @@
           "0": {
             "pronoun": "m",
             "gender": "m"
+          },
+          "1": {
+            "pronoun": "f",
+            "gender": "f"
+          },
+          "saved": {
+            "office_filing_temp": {},
+            "office_filing_client": {}
           }
         }
       }
@@ -5905,6 +8288,14 @@
           "0": {
             "pronoun": "m",
             "gender": "m"
+          },
+          "1": {
+            "pronoun": "f",
+            "gender": "f"
+          },
+          "saved": {
+            "office_filing_temp": {},
+            "office_filing_client": {}
           }
         }
       }
@@ -5915,6 +8306,14 @@
           "0": {
             "pronoun": "m",
             "gender": "m"
+          },
+          "1": {
+            "pronoun": "f",
+            "gender": "f"
+          },
+          "saved": {
+            "office_filing_temp": {},
+            "office_filing_client": {}
           }
         }
       }
@@ -5958,6 +8357,10 @@
           "5": {
             "pronoun": "f",
             "gender": "f"
+          },
+          "saved": {
+            "office_filing_temp": {},
+            "office_filing_client": {}
           }
         }
       }
@@ -5989,6 +8392,13 @@
             "pronoun": "m",
             "gender": "m"
           }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:olive-book-1": {
+      "setup": {
+        "variables": {
+          "oliveExitPassage": "School Library"
         }
       }
     },
@@ -6056,6 +8466,32 @@
         }
       }
     },
+    "dol-0.5.13.8:passage:penis-inspection": {
+      "setup": {
+        "npcs": {
+          "Leighton": {
+            "init": 1
+          },
+          "0": {
+            "name": "Leighton",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "1": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "2": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "3": {
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:passage:photo-ask": {
       "setup": {
         "npcs": {
@@ -6102,6 +8538,22 @@
             "niki": {
               "hair": "red"
             }
+          },
+          "nikiSeen": []
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:photo-high-start": {
+      "setup": {
+        "npcs": {
+          "Niki": {
+            "init": 1,
+            "state": "active"
+          },
+          "0": {
+            "name": "Niki",
+            "pronoun": "m",
+            "gender": "m"
           }
         }
       }
@@ -6128,6 +8580,20 @@
         "npcs": {
           "Zephyr": {
             "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-end": {
+      "setup": {
+        "npcs": {
+          "Zephyr": {
+            "init": 1
+          },
+          "0": {
+            "name": "Zephyr",
+            "pronoun": "m",
+            "gender": "m"
           }
         }
       }
@@ -6159,6 +8625,20 @@
         "npcs": {
           "Zephyr": {
             "init": 1
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:pirate-return": {
+      "setup": {
+        "npcs": {
+          "Zephyr": {
+            "init": 1
+          },
+          "0": {
+            "name": "Zephyr",
+            "pronoun": "m",
+            "gender": "m"
           }
         }
       }
@@ -6367,6 +8847,19 @@
         "npcs": {
           "0": {
             "beast": "dog"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:pound-show": {
+      "setup": {
+        "variables": {
+          "pound": {
+            "status": 50,
+            "sneak": 0,
+            "progress": 1,
+            "tasks": [],
+            "compete": 3
           }
         }
       }
@@ -7207,7 +9700,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": true,
+              "waterBreaking": false,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -7415,6 +9908,16 @@
           "recentBirthId": 0,
           "settings.humanPregnancyMonths": 9,
           "settings.wolfPregnancyWeeks": 12
+        },
+        "npcs": {
+          "Alex": {
+            "init": 1,
+            "love": 60
+          },
+          "saved": {
+            "alexs_parent1": {},
+            "alexs_parent2": {}
+          }
         }
       }
     },
@@ -7984,7 +10487,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": true,
+              "waterBreaking": false,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -8077,13 +10580,277 @@
     "dol-0.5.13.8:passage:pregnancy-ultrasound": {
       "setup": {
         "variables": {
-          "harperSeen": []
+          "harperSeen": [],
+          "pregnancies": [
+            {
+              "pregnancyId": 0,
+              "carrier": "pc",
+              "carrierSpecies": "human",
+              "donor": "Black Wolf",
+              "donorSpecies": "wolf",
+              "possibleDonors": [
+                "Black Wolf"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "wolf_cave",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": 2000,
+              "deliveredLocation": "wolf_cave",
+              "litterBorn": true,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc"
+              ],
+              "awareOfCarrier": [
+                "pc"
+              ],
+              "awareOfDonor": [
+                "pc"
+              ],
+              "talkedAbout": {},
+              "playerLearnedFrom": "mirror"
+            },
+            {
+              "pregnancyId": 1,
+              "carrier": "pc",
+              "carrierSpecies": "human",
+              "donor": "Alex",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "Alex"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "alex_cottage",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": null,
+              "deliveredLocation": null,
+              "litterBorn": false,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc"
+              ],
+              "awareOfCarrier": [
+                "pc"
+              ],
+              "awareOfDonor": [
+                "pc"
+              ],
+              "talkedAbout": {},
+              "playerLearnedFrom": "mirror"
+            },
+            {
+              "pregnancyId": 2,
+              "carrier": "Black Wolf",
+              "carrierSpecies": "wolf",
+              "donor": "pc",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "pc"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "wolf_cave",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": null,
+              "deliveredLocation": null,
+              "litterBorn": false,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [],
+              "awareOfCarrier": [],
+              "awareOfDonor": [],
+              "talkedAbout": {},
+              "playerLearnedFrom": null
+            }
+          ],
+          "childRecords": [
+            {
+              "childId": 0,
+              "pregnancyId": 0,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "black",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "m",
+              "identical": null,
+              "development": {
+                "location": "wolf_cave",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Pup",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 1,
+              "pregnancyId": 0,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "brown",
+                "eyeColour": "blue",
+                "skinColour": "light",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "home",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Kiddo",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 2,
+              "pregnancyId": 0,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "grey",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "wolf_cave",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Pup2",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 3,
+              "pregnancyId": 1,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "brown",
+                "eyeColour": "blue",
+                "skinColour": "light",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "pc",
+                "growth": 0,
+                "fed": 100,
+                "stress": 0,
+                "stage": "fetus"
+              },
+              "bornDate": null,
+              "name": "BumpHuman",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 4,
+              "pregnancyId": 2,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "black",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "m",
+              "identical": null,
+              "development": {
+                "location": "Black Wolf",
+                "growth": 0,
+                "fed": 100,
+                "stress": 0,
+                "stage": "fetus"
+              },
+              "bornDate": null,
+              "name": "BumpWolf",
+              "coParents": [],
+              "awareOfChild": [],
+              "awareOfGender": []
+            }
+          ],
+          "childSelected": {
+            "childId": 0
+          },
+          "recentBirthId": 0,
+          "settings.humanPregnancyMonths": 9,
+          "settings.wolfPregnancyWeeks": 12
         }
       }
     },
     "dol-0.5.13.8:passage:prison-intro": {
       "setup": {
         "npcs": {
+          "anxious_guard": {
+            "init": 1
+          },
+          "relaxed_guard": {
+            "init": 1
+          },
+          "veteran_guard": {
+            "init": 1
+          },
           "0": {
             "pronoun": "m",
             "gender": "m"
@@ -8096,14 +10863,9 @@
             "pronoun": "m",
             "gender": "m"
           },
-          "anxious_guard": {
-            "init": 1
-          },
-          "relaxed_guard": {
-            "init": 1
-          },
-          "veteran_guard": {
-            "init": 1
+          "3": {
+            "pronoun": "f",
+            "gender": "f"
           }
         }
       }
@@ -8148,6 +10910,11 @@
           "hacker": {
             "init": 1
           }
+        },
+        "variables": {
+          "pubfame": {
+            "intro": 0
+          }
         }
       }
     },
@@ -8165,12 +10932,88 @@
         }
       }
     },
+    "dol-0.5.13.8:passage:pussy-inspection": {
+      "setup": {
+        "npcs": {
+          "Leighton": {
+            "init": 1
+          },
+          "0": {
+            "name": "Leighton",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "1": {
+            "pronoun": "f",
+            "gender": "f"
+          },
+          "2": {
+            "pronoun": "f",
+            "gender": "f"
+          },
+          "3": {
+            "pronoun": "f",
+            "gender": "f"
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:passage:residential-escape": {
       "setup": {
         "npcs": {
           "0": {
             "pronoun": "m",
             "gender": "m"
+          }
+        },
+        "variables": {
+          "phase": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:residential-mansion-wardrobe-intro": {
+      "setup": {
+        "variables": {
+          "avery_mansion": {
+            "version": 5,
+            "pool": 0,
+            "kitchen": 0,
+            "lounge": 0,
+            "display": 0,
+            "bedroom": 0,
+            "bathroom": 0,
+            "dining": 0,
+            "garden": 0,
+            "study": 0,
+            "garage": 0,
+            "jobs": [],
+            "schedule": "away",
+            "away_timer": 0,
+            "state": "normal",
+            "bedroom_state": "off-limits",
+            "party_state": "waiting",
+            "study_unlocked": 0,
+            "days": 0,
+            "days_absent": 0,
+            "walk_cycle": 0,
+            "display_antiques": 0,
+            "food": "hamburger",
+            "food_last": "none",
+            "date_ready": false,
+            "date_seen": false,
+            "rage": {
+              "work": false,
+              "apologetic": false,
+              "dinner_missed": 0,
+              "dinner_done": 0,
+              "dinner_wrong": false,
+              "assess": 0,
+              "timer": 0
+            },
+            "fox": {
+              "progress": 0,
+              "known": false
+            }
           }
         }
       }
@@ -8188,6 +11031,36 @@
         },
         "npcs": {
           "0": {
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:robin-amusements": {
+      "setup": {
+        "npcs": {
+          "Robin": {
+            "init": 1,
+            "love": 75,
+            "trauma": 5
+          },
+          "0": {
+            "name": "Robin",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:robin-bailey-subject": {
+      "setup": {
+        "npcs": {
+          "Robin": {
+            "init": 1
+          },
+          "0": {
+            "name": "Robin",
             "pronoun": "m",
             "gender": "m"
           }
@@ -8270,6 +11143,23 @@
             "bought": false,
             "cd": 0,
             "name": "witch"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:robin-hug-cuddle": {
+      "setup": {
+        "npcs": {
+          "Robin": {
+            "init": 1,
+            "love": 80,
+            "trauma": 5,
+            "dom": 30
+          },
+          "0": {
+            "name": "Robin",
+            "pronoun": "m",
+            "gender": "m"
           }
         }
       }
@@ -8412,6 +11302,20 @@
         }
       }
     },
+    "dol-0.5.13.8:passage:sam-park-intro": {
+      "setup": {
+        "npcs": {
+          "Sam": {
+            "init": 1
+          },
+          "0": {
+            "name": "Sam",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:passage:sam-park-talk-2": {
       "setup": {
         "npcs": {
@@ -8531,6 +11435,26 @@
           "0": {
             "pronoun": "m",
             "gender": "m"
+          },
+          "1": {
+            "pronoun": "f",
+            "gender": "f"
+          },
+          "2": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "3": {
+            "pronoun": "f",
+            "gender": "f"
+          },
+          "4": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "5": {
+            "pronoun": "f",
+            "gender": "f"
           }
         }
       }
@@ -8578,6 +11502,49 @@
             "pronoun": "m",
             "gender": "m"
           }
+        },
+        "variables": {
+          "avery_mansion": {
+            "version": 5,
+            "pool": 0,
+            "kitchen": 0,
+            "lounge": 0,
+            "display": 0,
+            "bedroom": 0,
+            "bathroom": 0,
+            "dining": 0,
+            "garden": 0,
+            "study": 0,
+            "garage": 0,
+            "jobs": [],
+            "schedule": "away",
+            "away_timer": 0,
+            "state": "normal",
+            "bedroom_state": "off-limits",
+            "party_state": "waiting",
+            "study_unlocked": 0,
+            "days": 0,
+            "days_absent": 0,
+            "walk_cycle": 0,
+            "display_antiques": 0,
+            "food": "hamburger",
+            "food_last": "none",
+            "date_ready": false,
+            "date_seen": false,
+            "rage": {
+              "work": false,
+              "apologetic": false,
+              "dinner_missed": 0,
+              "dinner_done": 0,
+              "dinner_wrong": false,
+              "assess": 0,
+              "timer": 0
+            },
+            "fox": {
+              "progress": 0,
+              "known": false
+            }
+          }
         }
       }
     },
@@ -8617,6 +11584,47 @@
           "1": {
             "pronoun": "f",
             "gender": "f"
+          },
+          "2": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "3": {
+            "pronoun": "f",
+            "gender": "f"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:stall-manage": {
+      "setup": {
+        "variables": {
+          "stall_stats": {},
+          "stall_money": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:street-alex-cafe": {
+      "setup": {
+        "npcs": {
+          "Alex": {
+            "init": 1,
+            "love": 35,
+            "dom": 25
+          },
+          "Whitney": {
+            "init": 1,
+            "state": "active"
+          },
+          "0": {
+            "name": "Alex",
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "1": {
+            "name": "Whitney",
+            "pronoun": "m",
+            "gender": "m"
           }
         }
       }
@@ -8811,6 +11819,29 @@
         }
       }
     },
+    "dol-0.5.13.8:passage:street-private-show-masturbate": {
+      "setup": {
+        "npcs": {
+          "0": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "1": {
+            "pronoun": "f",
+            "gender": "f"
+          },
+          "2": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "saved": {
+            "street_show_1": {},
+            "street_show_2": {},
+            "street_show_3": {}
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:passage:street-private-show-strip": {
       "setup": {
         "npcs": {
@@ -8911,6 +11942,13 @@
             "pronoun": "m",
             "gender": "m"
           }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:sydney-beach-start": {
+      "setup": {
+        "variables": {
+          "sydney.swim": "school"
         }
       }
     },
@@ -9018,6 +12056,13 @@
             "pronoun": "f",
             "gender": "f"
           }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:sydney-walk": {
+      "setup": {
+        "variables": {
+          "money": 10000
         }
       }
     },
@@ -9274,7 +12319,8 @@
         "npcs": {
           "0": {
             "pronoun": "m",
-            "gender": "m"
+            "gender": "m",
+            "name": "Bailey"
           },
           "1": {
             "pronoun": "f",
@@ -9283,6 +12329,19 @@
           "2": {
             "pronoun": "m",
             "gender": "m"
+          },
+          "Bailey": {
+            "init": 1
+          },
+          "saved": {
+            "rent_thug": {}
+          }
+        },
+        "variables": {
+          "rentThug": {
+            "anger": 2,
+            "angerCountdown": 0,
+            "traps": []
           }
         }
       }
@@ -9619,7 +12678,8 @@
           "undergroundbrothel.robinTopics": {},
           "undergroundbrothel.water": 0,
           "undergroundbrothel.time": 0,
-          "undergroundbrothel.timepass": true
+          "undergroundbrothel.timepass": true,
+          "robinSeen": []
         }
       }
     },
@@ -9710,6 +12770,16 @@
           "undergroundbrothel.water": 0,
           "undergroundbrothel.time": 0,
           "undergroundbrothel.timepass": true
+        },
+        "npcs": {
+          "Robin": {
+            "init": 1
+          },
+          "0": {
+            "name": "Robin",
+            "pronoun": "m",
+            "gender": "m"
+          }
         }
       }
     },
@@ -9719,7 +12789,8 @@
           "undergroundbrothel.robinTopics": {},
           "undergroundbrothel.water": 0,
           "undergroundbrothel.time": 0,
-          "undergroundbrothel.timepass": true
+          "undergroundbrothel.timepass": true,
+          "robinSeen": []
         }
       }
     },
@@ -9749,7 +12820,8 @@
           "undergroundbrothel.robinTopics": {},
           "undergroundbrothel.water": 0,
           "undergroundbrothel.time": 0,
-          "undergroundbrothel.timepass": true
+          "undergroundbrothel.timepass": true,
+          "robinSeen": []
         }
       }
     },
@@ -9812,6 +12884,20 @@
       }
     },
     "dol-0.5.13.8:passage:whitney-home-intro-authentic": {
+      "setup": {
+        "npcs": {
+          "Whitney": {
+            "init": 1
+          },
+          "0": {
+            "name": "Whitney",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:whitney-home-intro-barb": {
       "setup": {
         "npcs": {
           "Whitney": {
@@ -9899,6 +12985,20 @@
       }
     },
     "dol-0.5.13.8:passage:whitney-roof-show-blow": {
+      "setup": {
+        "npcs": {
+          "Whitney": {
+            "init": 1
+          },
+          "0": {
+            "name": "Whitney",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:whitney-roof-show-crouch": {
       "setup": {
         "npcs": {
           "Whitney": {
@@ -10023,7 +13123,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": true,
+              "waterBreaking": false,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -10708,6 +13808,96 @@
         }
       }
     },
+    "dol-0.5.13.8:pool:avery-office-work:avery-office-business-meeting": {
+      "setup": {
+        "npcs": {
+          "Avery": {
+            "init": 1
+          },
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:avery-office-work:avery-office-copies": {
+      "setup": {
+        "npcs": {
+          "Avery": {
+            "init": 1
+          },
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:avery-office-work:avery-office-file": {
+      "setup": {
+        "npcs": {
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:avery-office-work:avery-office-lunch-break": {
+      "setup": {
+        "npcs": {
+          "Avery": {
+            "init": 1,
+            "state": "active",
+            "love": 55,
+            "rage": 0
+          },
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:avery-office-work:avery-office-oral": {
+      "setup": {
+        "npcs": {
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:avery-office-work:avery-office-warming": {
+      "setup": {
+        "npcs": {
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:pool:bathroom-brush:orphanage-toothbrushing-orphan": {
       "setup": {
         "location": "home"
@@ -10805,7 +13995,10 @@
           "bird.hunts.weight": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -10871,7 +14064,10 @@
           "bird.hunts.weight": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -10937,7 +14133,10 @@
           "bird.hunts.weight": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -10993,7 +14192,10 @@
             "items": []
           },
           "bird.hunts.lootAmount": 0,
-          "bird.hunts.timer": 0
+          "bird.hunts.timer": 0,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -11059,7 +14261,10 @@
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -11125,7 +14330,10 @@
             "items": []
           },
           "bird.hunts.lootAmount": 0,
-          "bird.hunts.timer": 0
+          "bird.hunts.timer": 0,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         },
         "time": {
           "month": 10,
@@ -11186,7 +14394,10 @@
             "items": []
           },
           "bird.hunts.lootAmount": 0,
-          "bird.hunts.timer": 0
+          "bird.hunts.timer": 0,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -11252,7 +14463,10 @@
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -11318,7 +14532,10 @@
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -11384,7 +14601,10 @@
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -11450,7 +14670,9 @@
             "items": []
           },
           "bird.hunts.lootAmount": 0,
-          "bird.hunts.timer": 0
+          "bird.hunts.timer": 0,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -11516,7 +14738,10 @@
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -11582,7 +14807,10 @@
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -11666,7 +14894,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": true,
+              "waterBreaking": false,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -11903,7 +15131,10 @@
             "items": []
           },
           "bird.hunts.lootAmount": 0,
-          "bird.hunts.timer": 0
+          "bird.hunts.timer": 0,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -11969,7 +15200,10 @@
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -12036,7 +15270,10 @@
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -12092,7 +15329,9 @@
             "items": []
           },
           "bird.hunts.lootAmount": 0,
-          "bird.hunts.timer": 0
+          "bird.hunts.timer": 0,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true
         }
       }
     },
@@ -12158,7 +15397,10 @@
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -12224,7 +15466,10 @@
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -12292,7 +15537,10 @@
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -12360,7 +15608,10 @@
           },
           "bird.hunts.lootAmount": 0,
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -12426,7 +15677,10 @@
           "bird.hunts.lootAmount": 0,
           "bird.hunts.timer": 0,
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -12482,7 +15736,10 @@
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -12541,7 +15798,10 @@
           "bird.hunts.goal": "lurkers",
           "bird.hunts.direction": "north",
           "bird.hunts.distanceNorth": 2,
-          "bird.hunts.distanceEast": 1
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -12731,7 +15991,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": true,
+              "waterBreaking": false,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -12981,6 +16241,16 @@
         }
       }
     },
+    "dol-0.5.13.8:pool:catcallteaseresponse:catcall-proposition": {
+      "setup": {
+        "npcs": {
+          "0": {
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:pool:catcallteaseresponse:catcall-stun": {
       "setup": {
         "npcs": {
@@ -13048,7 +16318,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": true,
+              "waterBreaking": false,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -13227,10 +16497,94 @@
         }
       }
     },
+    "dol-0.5.13.8:pool:dance-job-stage-explore-2:dance-explore-jewellery": {
+      "setup": {
+        "variables": {
+          "danceStudio.job": {
+            "interest": 50,
+            "stage": true,
+            "stageExplore": 0,
+            "bunny": false,
+            "exhibitionism": false,
+            "exposed": false,
+            "time": 999999999
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:dance-job-stage-explore-2:dance-explore-kitchen": {
+      "setup": {
+        "variables": {
+          "danceStudio.job": {
+            "interest": 50,
+            "stage": true,
+            "stageExplore": 0,
+            "bunny": false,
+            "exhibitionism": false,
+            "exposed": false,
+            "time": 999999999
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:pool:dance-job-stage-explore-2:dance-explore-passage": {
       "setup": {
         "variables": {
-          "jordan_ritual_dance": 3
+          "jordan_ritual_dance": 3,
+          "danceStudio.job": {
+            "interest": 50,
+            "stage": true,
+            "stageExplore": 0,
+            "bunny": false,
+            "exhibitionism": false,
+            "exposed": false,
+            "time": 999999999
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:dance-job-stage-explore-2:dance-explore-pool": {
+      "setup": {
+        "variables": {
+          "danceStudio.job": {
+            "interest": 50,
+            "stage": true,
+            "stageExplore": 0,
+            "bunny": false,
+            "exhibitionism": false,
+            "exposed": false,
+            "time": 999999999
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:dance-job-stage-explore-2:dance-explore-safe": {
+      "setup": {
+        "variables": {
+          "danceStudio.job": {
+            "interest": 50,
+            "stage": true,
+            "stageExplore": 0,
+            "bunny": false,
+            "exhibitionism": false,
+            "exposed": false,
+            "time": 999999999
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:dance-job-stage-explore-2:dance-explore-tapestry": {
+      "setup": {
+        "variables": {
+          "danceStudio.job": {
+            "interest": 50,
+            "stage": true,
+            "stageExplore": 0,
+            "bunny": false,
+            "exhibitionism": false,
+            "exposed": false,
+            "time": 999999999
+          }
         }
       }
     },
@@ -13680,7 +17034,16 @@
         "location": "bog",
         "variables": {
           "bogwater": 0,
-          "hallucinations": 1
+          "hallucinations": 1,
+          "bogdepth": 1
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:eventbog:bog-noise": {
+      "setup": {
+        "variables": {
+          "bogdepth": 1,
+          "bogwater": 0
         }
       }
     },
@@ -14110,6 +17473,11 @@
           "drains_rescue_location": 0,
           "world_corruption_soft": 50
         }
+      }
+    },
+    "dol-0.5.13.8:pool:eventsdrain:events-drain-torrent-water": {
+      "setup": {
+        "bus": "residentialdrain"
       }
     },
     "dol-0.5.13.8:pool:eventsdrain:events-drains-slimes": {
@@ -19112,7 +22480,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": true,
+              "waterBreaking": false,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -19322,6 +22690,174 @@
           "settings.wolfPregnancyWeeks": 12
         },
         "clothing": "naked"
+      }
+    },
+    "dol-0.5.13.8:pool:farm-tending-alex-events:farm-tending-alex-general-1": {
+      "setup": {
+        "variables": {
+          "farm.wall": 1,
+          "farm.build": 0,
+          "farm.build_finished": [],
+          "farm.wage": 15,
+          "farm.clearing": 100,
+          "farm.milking": {
+            "caught": false,
+            "alexNightEvent": false,
+            "catchChance": 0,
+            "dayMilking": false
+          },
+          "farm.beasts.pigs": 3,
+          "farm.beasts.horses": 3,
+          "farm.beasts.cattle": 3,
+          "farm.beasts.dogs": 3,
+          "farm_work.time": 0,
+          "farm_work.shower": 0,
+          "farm_work.border": 0,
+          "farm_work.yard": 0,
+          "farm_work.chickens_fed": 0,
+          "farm_work.chickens_out": 0,
+          "farm_work.pigs_fed": 0,
+          "farm_work.pigs_out": 0,
+          "farm_work.horses_brushed": 0,
+          "farm_work.horses_out": 1,
+          "farm_work.horses_satisfied": 0,
+          "farm_work.cattle_out": 0,
+          "farm_work.cattle_milked": 0,
+          "farm_work.cattle_need": 0,
+          "farm_work.dogs_fed": 0,
+          "farm_work.fence_damage": 0,
+          "farm_work.recent_shift": 0,
+          "farm_work.cottage_clean": 0,
+          "farm_work.alex": "still",
+          "farm_shift": 0,
+          "fields_damaged": []
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:farm-tending-alex-events:farm-tending-alex-general-2": {
+      "setup": {
+        "variables": {
+          "farm.wall": 1,
+          "farm.build": 0,
+          "farm.build_finished": [],
+          "farm.wage": 15,
+          "farm.clearing": 100,
+          "farm.milking": {
+            "caught": false,
+            "alexNightEvent": false,
+            "catchChance": 0,
+            "dayMilking": false
+          },
+          "farm.beasts.pigs": 3,
+          "farm.beasts.horses": 3,
+          "farm.beasts.cattle": 3,
+          "farm.beasts.dogs": 3,
+          "farm_work.time": 0,
+          "farm_work.shower": 0,
+          "farm_work.border": 0,
+          "farm_work.yard": 0,
+          "farm_work.chickens_fed": 0,
+          "farm_work.chickens_out": 0,
+          "farm_work.pigs_fed": 0,
+          "farm_work.pigs_out": 0,
+          "farm_work.horses_brushed": 0,
+          "farm_work.horses_out": 1,
+          "farm_work.horses_satisfied": 0,
+          "farm_work.cattle_out": 0,
+          "farm_work.cattle_milked": 0,
+          "farm_work.cattle_need": 0,
+          "farm_work.dogs_fed": 0,
+          "farm_work.fence_damage": 0,
+          "farm_work.recent_shift": 0,
+          "farm_work.cottage_clean": 0,
+          "farm_work.alex": "still",
+          "farm_shift": 0,
+          "fields_damaged": []
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:farm-tending-alex-events:farm-tending-alex-general-4": {
+      "setup": {
+        "variables": {
+          "farm.wall": 1,
+          "farm.build": 0,
+          "farm.build_finished": [],
+          "farm.wage": 15,
+          "farm.clearing": 100,
+          "farm.milking": {
+            "caught": false,
+            "alexNightEvent": false,
+            "catchChance": 0,
+            "dayMilking": false
+          },
+          "farm.beasts.pigs": 3,
+          "farm.beasts.horses": 3,
+          "farm.beasts.cattle": 3,
+          "farm.beasts.dogs": 3,
+          "farm_work.time": 0,
+          "farm_work.shower": 0,
+          "farm_work.border": 0,
+          "farm_work.yard": 0,
+          "farm_work.chickens_fed": 0,
+          "farm_work.chickens_out": 0,
+          "farm_work.pigs_fed": 0,
+          "farm_work.pigs_out": 0,
+          "farm_work.horses_brushed": 0,
+          "farm_work.horses_out": 1,
+          "farm_work.horses_satisfied": 0,
+          "farm_work.cattle_out": 0,
+          "farm_work.cattle_milked": 0,
+          "farm_work.cattle_need": 0,
+          "farm_work.dogs_fed": 0,
+          "farm_work.fence_damage": 0,
+          "farm_work.recent_shift": 0,
+          "farm_work.cottage_clean": 0,
+          "farm_work.alex": "still",
+          "farm_shift": 0,
+          "fields_damaged": []
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:farm-tending-alex-events:farm-tending-alex-summer-1": {
+      "setup": {
+        "variables": {
+          "farm.wall": 1,
+          "farm.build": 0,
+          "farm.build_finished": [],
+          "farm.wage": 15,
+          "farm.clearing": 100,
+          "farm.milking": {
+            "caught": false,
+            "alexNightEvent": false,
+            "catchChance": 0,
+            "dayMilking": false
+          },
+          "farm.beasts.pigs": 3,
+          "farm.beasts.horses": 3,
+          "farm.beasts.cattle": 3,
+          "farm.beasts.dogs": 3,
+          "farm_work.time": 0,
+          "farm_work.shower": 0,
+          "farm_work.border": 0,
+          "farm_work.yard": 0,
+          "farm_work.chickens_fed": 0,
+          "farm_work.chickens_out": 0,
+          "farm_work.pigs_fed": 0,
+          "farm_work.pigs_out": 0,
+          "farm_work.horses_brushed": 0,
+          "farm_work.horses_out": 1,
+          "farm_work.horses_satisfied": 0,
+          "farm_work.cattle_out": 0,
+          "farm_work.cattle_milked": 0,
+          "farm_work.cattle_need": 0,
+          "farm_work.dogs_fed": 0,
+          "farm_work.fence_damage": 0,
+          "farm_work.recent_shift": 0,
+          "farm_work.cottage_clean": 0,
+          "farm_work.alex": "still",
+          "farm_shift": 0,
+          "fields_damaged": []
+        }
       }
     },
     "dol-0.5.13.8:pool:farmland-road-events:farmland-road-11": {
@@ -19691,7 +23227,23 @@
         "variables": {
           "gwylanSeen": [],
           "garden_flowers_intro": 0,
-          "phase": 1
+          "phase": 1,
+          "plots.garden": [
+            {
+              "plant": "none",
+              "stage": 0,
+              "days": 0,
+              "water": 0,
+              "till": 0,
+              "bed": "earth",
+              "quality": 1,
+              "size": "small"
+            }
+          ],
+          "fertiliser": {
+            "current": 0,
+            "used": 0
+          }
         }
       }
     },
@@ -19712,7 +23264,23 @@
           "backgroundTraits": [
             "plantlover"
           ],
-          "daily.robin.tending": 1
+          "daily.robin.tending": 1,
+          "plots.garden": [
+            {
+              "plant": "none",
+              "stage": 0,
+              "days": 0,
+              "water": 0,
+              "till": 0,
+              "bed": "earth",
+              "quality": 1,
+              "size": "small"
+            }
+          ],
+          "fertiliser": {
+            "current": 0,
+            "used": 0
+          }
         }
       }
     },
@@ -19722,6 +23290,11 @@
         "npcs": {
           "Gwylan": {
             "init": 1
+          },
+          "0": {
+            "name": "Gwylan",
+            "pronoun": "m",
+            "gender": "m"
           }
         },
         "variables": {
@@ -19989,24 +23562,647 @@
         }
       }
     },
+    "dol-0.5.13.8:pool:island-events-category-antiques:island-events-arrow": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-antiques:island-events-broken-mask": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-antiques:island-events-trilobite": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:pool:island-events-category-islanders:island-events-battle": {
       "setup": {
         "variables": {
-          "island.explore": "battleground"
+          "island.explore": "battleground",
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-islanders:island-events-duel": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-islanders:island-events-overhear": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-islanders:island-events-sing": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-walnuts:island-events-walnut": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-walnuts:island-events-walnut-2": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         }
       }
     },
     "dol-0.5.13.8:pool:island-events-category-walnuts:island-events-walnut-3": {
       "setup": {
         "variables": {
-          "island.explore": "shore"
+          "island.explore": "shore",
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-wood:island-events-wood-1": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-wood:island-events-wood-2": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:island-events-category-wood:island-events-wood-3": {
+      "setup": {
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         }
       }
     },
     "dol-0.5.13.8:pool:island-events-category-wood:island-events-wood-4": {
       "setup": {
         "variables": {
-          "island.explore": "wood"
+          "island.explore": "wood",
+          "island.home": "rocky_hillock",
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.explore_count": 1,
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.rocky_hillock": {
+            "space": 2,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         }
       }
     },
@@ -20017,7 +24213,12 @@
           "island.home": "rocky_hillock",
           "island.rocky_hillock": {
             "space": 1,
-            "space_used": 0
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
           },
           "island.explore": "shore",
           "island.explore_locations": [
@@ -20029,7 +24230,28 @@
           ],
           "island.explore_count": 1,
           "islander_language": 50,
-          "allure": 10000
+          "allure": 10000,
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         },
         "temporary": {
           "danger": 10000
@@ -20043,7 +24265,12 @@
           "island.home": "rocky_hillock",
           "island.rocky_hillock": {
             "space": 1,
-            "space_used": 0
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
           },
           "island.explore": "shore",
           "island.explore_locations": [
@@ -20055,7 +24282,28 @@
           ],
           "island.explore_count": 1,
           "islander_language": 50,
-          "allure": 10000
+          "allure": 10000,
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         },
         "temporary": {
           "danger": 10000
@@ -20069,7 +24317,12 @@
           "island.home": "rocky_hillock",
           "island.rocky_hillock": {
             "space": 1,
-            "space_used": 0
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
           },
           "island.explore": "shore",
           "island.explore_locations": [
@@ -20081,7 +24334,28 @@
           ],
           "island.explore_count": 1,
           "islander_language": 50,
-          "allure": 0
+          "allure": 0,
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         },
         "temporary": {
           "danger": 1
@@ -20095,29 +24369,12 @@
           "island.home": "rocky_hillock",
           "island.rocky_hillock": {
             "space": 1,
-            "space_used": 0
-          },
-          "island.explore": "shore",
-          "island.explore_locations": [
-            "shore",
-            "wood",
-            "battleground",
-            "plain",
-            "catacombs"
-          ],
-          "island.explore_count": 1,
-          "islander_language": 50
-        }
-      }
-    },
-    "dol-0.5.13.8:pool:island-explore:island-events-category-miscellaneous": {
-      "setup": {
-        "location": "island",
-        "variables": {
-          "island.home": "rocky_hillock",
-          "island.rocky_hillock": {
-            "space": 1,
-            "space_used": 0
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
           },
           "island.explore": "shore",
           "island.explore_locations": [
@@ -20129,7 +24386,76 @@
           ],
           "island.explore_count": 1,
           "islander_language": 50,
-          "allure": 0
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:island-explore:island-events-category-miscellaneous": {
+      "setup": {
+        "location": "island",
+        "variables": {
+          "island.home": "rocky_hillock",
+          "island.rocky_hillock": {
+            "space": 1,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.explore": "shore",
+          "island.explore_locations": [
+            "shore",
+            "wood",
+            "battleground",
+            "plain",
+            "catacombs"
+          ],
+          "island.explore_count": 1,
+          "islander_language": 50,
+          "allure": 0,
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         },
         "temporary": {
           "danger": 1
@@ -20143,7 +24469,12 @@
           "island.home": "rocky_hillock",
           "island.rocky_hillock": {
             "space": 1,
-            "space_used": 0
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
           },
           "island.explore": "shore",
           "island.explore_locations": [
@@ -20154,7 +24485,28 @@
             "catacombs"
           ],
           "island.explore_count": 1,
-          "islander_language": 50
+          "islander_language": 50,
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         }
       }
     },
@@ -20165,7 +24517,12 @@
           "island.home": "rocky_hillock",
           "island.rocky_hillock": {
             "space": 1,
-            "space_used": 0
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
           },
           "island.explore": "shore",
           "island.explore_locations": [
@@ -20176,7 +24533,28 @@
             "catacombs"
           ],
           "island.explore_count": 1,
-          "islander_language": 50
+          "islander_language": 50,
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         }
       }
     },
@@ -20187,7 +24565,12 @@
           "island.home": "rocky_hillock",
           "island.rocky_hillock": {
             "space": 1,
-            "space_used": 0
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
           },
           "island.explore": "battleground",
           "island.explore_locations": [
@@ -20199,7 +24582,28 @@
           ],
           "island.explore_count": 1,
           "islander_language": 50,
-          "allure": 10000
+          "allure": 10000,
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         },
         "temporary": {
           "danger": 10000
@@ -20213,7 +24617,12 @@
           "island.home": "rocky_hillock",
           "island.rocky_hillock": {
             "space": 1,
-            "space_used": 0
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
           },
           "island.explore": "shore",
           "island.explore_locations": [
@@ -20225,7 +24634,28 @@
           ],
           "island.explore_count": 1,
           "islander_language": 50,
-          "allure": 10000
+          "allure": 10000,
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         },
         "temporary": {
           "danger": 10000
@@ -20239,7 +24669,12 @@
           "island.home": "rocky_hillock",
           "island.rocky_hillock": {
             "space": 1,
-            "space_used": 0
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
           },
           "island.explore": "shore",
           "island.explore_locations": [
@@ -20251,7 +24686,28 @@
           ],
           "island.explore_count": 1,
           "islander_language": 50,
-          "allure": 10000
+          "allure": 10000,
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         },
         "temporary": {
           "danger": 10000
@@ -20265,7 +24721,12 @@
           "island.home": "rocky_hillock",
           "island.rocky_hillock": {
             "space": 1,
-            "space_used": 0
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
           },
           "island.explore": "shore",
           "island.explore_locations": [
@@ -20277,7 +24738,28 @@
           ],
           "island.explore_count": 1,
           "islander_language": 50,
-          "allure": 10000
+          "allure": 10000,
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         },
         "temporary": {
           "danger": 10000
@@ -20291,7 +24773,12 @@
           "island.home": "rocky_hillock",
           "island.rocky_hillock": {
             "space": 1,
-            "space_used": 0
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
           },
           "island.explore": "shore",
           "island.explore_locations": [
@@ -20303,7 +24790,28 @@
           ],
           "island.explore_count": 1,
           "islander_language": 50,
-          "allure": 10000
+          "allure": 10000,
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         },
         "temporary": {
           "danger": 10000
@@ -20317,7 +24825,12 @@
           "island.home": "rocky_hillock",
           "island.rocky_hillock": {
             "space": 1,
-            "space_used": 0
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
           },
           "island.explore": "shore",
           "island.explore_locations": [
@@ -20330,7 +24843,28 @@
           "island.explore_count": 1,
           "islander_language": 50,
           "allure": 10000,
-          "settings.slugsEnabled": 1
+          "settings.slugsEnabled": 1,
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         },
         "temporary": {
           "danger": 10000
@@ -20344,7 +24878,12 @@
           "island.home": "rocky_hillock",
           "island.rocky_hillock": {
             "space": 1,
-            "space_used": 0
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
           },
           "island.explore": "shore",
           "island.explore_locations": [
@@ -20356,7 +24895,28 @@
           ],
           "island.explore_count": 1,
           "islander_language": 50,
-          "allure": 10000
+          "allure": 10000,
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         },
         "temporary": {
           "danger": 10000
@@ -20370,7 +24930,12 @@
           "island.home": "rocky_hillock",
           "island.rocky_hillock": {
             "space": 1,
-            "space_used": 0
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
           },
           "island.explore": "shore",
           "island.explore_locations": [
@@ -20382,7 +24947,28 @@
           ],
           "island.explore_count": 1,
           "islander_language": 50,
-          "allure": 10000
+          "allure": 10000,
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         },
         "temporary": {
           "danger": 10000
@@ -20396,7 +24982,12 @@
           "island.home": "rocky_hillock",
           "island.rocky_hillock": {
             "space": 1,
-            "space_used": 0
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
           },
           "island.explore": "shore",
           "island.explore_locations": [
@@ -20408,7 +24999,28 @@
           ],
           "island.explore_count": 1,
           "islander_language": 50,
-          "allure": 10000
+          "allure": 10000,
+          "island.wood": 10,
+          "island.walnut": 2,
+          "island.walnut_dried": 0,
+          "island.waterfall": {
+            "space": 3,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          },
+          "island.gulch": {
+            "space": 5,
+            "space_used": 0,
+            "decor": "none",
+            "bird_feeder": "none",
+            "trap": "none",
+            "curtains": "none",
+            "camouflage": "none"
+          }
         },
         "temporary": {
           "danger": 10000
@@ -24151,7 +28763,60 @@
         },
         "variables": {
           "robinSeen": [],
-          "harpy": 6
+          "harpy": 6,
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
+            "tarp": 0,
+            "telescope": 0,
+            "shelter": 1,
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
+          },
+          "bird.hunts.loot": {},
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.weight": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.goal": "lurkers",
+          "bird.hunts.direction": "north",
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         }
       }
     },
@@ -24168,7 +28833,60 @@
         },
         "variables": {
           "robinSeen": [],
-          "harpy": 6
+          "harpy": 6,
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
+            "tarp": 0,
+            "telescope": 0,
+            "shelter": 1,
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
+          },
+          "bird.hunts.loot": {},
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.weight": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.goal": "lurkers",
+          "bird.hunts.direction": "north",
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         },
         "time": {
           "hour": 21
@@ -24344,7 +29062,60 @@
           "passout": "cold"
         },
         "variables": {
-          "bodytemperature": 30
+          "bodytemperature": 30,
+          "bird.materials": {
+            "wood": 0,
+            "fabric": 0,
+            "sticks": 0,
+            "leaves": 0,
+            "junk": 0,
+            "lurkers": 0,
+            "leather": 0,
+            "feathers": 0,
+            "valuables": {}
+          },
+          "bird.upgrades": {
+            "mirror": 0,
+            "tools": 0,
+            "tarp": 0,
+            "telescope": 0,
+            "shelter": 1,
+            "nest": 0,
+            "firepit": 0,
+            "pot": 0,
+            "rack": 0,
+            "snare": 0,
+            "decor": 0,
+            "wardrobe": 0
+          },
+          "bird.hunts.loot": {},
+          "bird.loot": {
+            "lurker": 100,
+            "trash": 0,
+            "valuables": 0,
+            "food": 0,
+            "clothes": 0
+          },
+          "bird.firepit": {
+            "lastsUntil": 36000,
+            "maxItems": 1,
+            "cookMult": 2,
+            "maxBurnTime": 7200,
+            "cookTime": {
+              "lurker": 86400
+            },
+            "items": []
+          },
+          "bird.hunts.lootAmount": 0,
+          "bird.hunts.weight": 0,
+          "bird.hunts.timer": 0,
+          "bird.hunts.goal": "lurkers",
+          "bird.hunts.direction": "north",
+          "bird.hunts.distanceNorth": 2,
+          "bird.hunts.distanceEast": 1,
+          "bird.hunts.lurkers": true,
+          "bird.hunts.materials": true,
+          "bird.hunts.valuables": true
         },
         "location": "tower"
       }
@@ -24563,7 +29334,14 @@
           "bodytemperature": 30,
           "moormove": "horse"
         },
-        "location": "moor"
+        "location": "moor",
+        "npcs": {
+          "0": {
+            "beast": "horse",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
       }
     },
     "dol-0.5.13.8:pool:passouttemperature:mud": {
@@ -24773,7 +29551,8 @@
         "variables": {
           "overdosePillsTaken": "fertility booster",
           "sexStats.pills.lastTaken.pregnancy": "fertility booster",
-          "sexStats.vagina.menstruation.currentState": "normal"
+          "sexStats.vagina.menstruation.currentState": "normal",
+          "pillsExitPassage": "Bedroom"
         }
       }
     },
@@ -24782,7 +29561,8 @@
         "variables": {
           "overdosePillsTaken": "fertility booster",
           "sexStats.pills.lastTaken.pregnancy": "fertility booster",
-          "sexStats.vagina.menstruation.currentState": "normal"
+          "sexStats.vagina.menstruation.currentState": "normal",
+          "pillsExitPassage": "Bedroom"
         }
       }
     },
@@ -24791,7 +29571,8 @@
         "variables": {
           "overdosePillsTaken": "contraceptive",
           "sexStats.pills.lastTaken.pregnancy": "contraceptive",
-          "sexStats.vagina.menstruation.currentState": "normal"
+          "sexStats.vagina.menstruation.currentState": "normal",
+          "pillsExitPassage": "Bedroom"
         }
       }
     },
@@ -24800,7 +29581,8 @@
         "variables": {
           "overdosePillsTaken": "contraceptive",
           "sexStats.pills.lastTaken.pregnancy": "contraceptive",
-          "sexStats.vagina.menstruation.currentState": "normal"
+          "sexStats.vagina.menstruation.currentState": "normal",
+          "pillsExitPassage": "Bedroom"
         }
       }
     },
@@ -24809,7 +29591,15 @@
         "variables": {
           "overdosePillsTaken": "fertility booster",
           "sexStats.pills.lastTaken.pregnancy": "fertility booster",
-          "sexStats.vagina.menstruation.currentState": "normal"
+          "sexStats.vagina.menstruation.currentState": "normal",
+          "pillsExitPassage": "Bedroom"
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:pillcollectionseconddosepregnancy:pills-error": {
+      "setup": {
+        "variables": {
+          "pillsExitPassage": "Bedroom"
         }
       }
     },
@@ -24818,7 +29608,8 @@
         "variables": {
           "overdosePillsTaken": "contraceptive",
           "sexStats.pills.lastTaken.pregnancy": "contraceptive",
-          "sexStats.vagina.menstruation.currentState": "normal"
+          "sexStats.vagina.menstruation.currentState": "normal",
+          "pillsExitPassage": "Bedroom"
         }
       }
     },
@@ -24827,7 +29618,8 @@
         "variables": {
           "overdosePillsTaken": "fertility booster",
           "sexStats.pills.lastTaken.pregnancy": "fertility booster",
-          "sexStats.vagina.menstruation.currentState": "normal"
+          "sexStats.vagina.menstruation.currentState": "normal",
+          "pillsExitPassage": "Bedroom"
         }
       }
     },
@@ -24836,7 +29628,8 @@
         "variables": {
           "overdosePillsTaken": "fertility booster",
           "sexStats.pills.lastTaken.pregnancy": "fertility booster",
-          "sexStats.vagina.menstruation.currentState": "normal"
+          "sexStats.vagina.menstruation.currentState": "normal",
+          "pillsExitPassage": "Bedroom"
         }
       }
     },
@@ -24879,6 +29672,84 @@
         "variables": {
           "eventforced": 1,
           "eventskip": 0
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:pound-work-brush:pound-brush-1": {
+      "setup": {
+        "variables": {
+          "pound": {
+            "status": 50,
+            "sneak": 0,
+            "progress": 1,
+            "tasks": [],
+            "compete": 3
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:pound-work-brush:pound-brush-2": {
+      "setup": {
+        "variables": {
+          "pound": {
+            "status": 50,
+            "sneak": 0,
+            "progress": 1,
+            "tasks": [],
+            "compete": 3
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:pound-work-brush:pound-brush-3": {
+      "setup": {
+        "variables": {
+          "pound": {
+            "status": 50,
+            "sneak": 0,
+            "progress": 1,
+            "tasks": [],
+            "compete": 3
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:pound-work-wash:wash-excited": {
+      "setup": {
+        "variables": {
+          "pound": {
+            "status": 50,
+            "sneak": 0,
+            "progress": 1,
+            "tasks": [],
+            "compete": 3
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:pound-work-wash:wash-hate": {
+      "setup": {
+        "variables": {
+          "pound": {
+            "status": 50,
+            "sneak": 0,
+            "progress": 1,
+            "tasks": [],
+            "compete": 3
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:pool:pound-work-wash:wash-shake": {
+      "setup": {
+        "variables": {
+          "pound": {
+            "status": 50,
+            "sneak": 0,
+            "progress": 1,
+            "tasks": [],
+            "compete": 3
+          }
         }
       }
     },
@@ -26148,7 +31019,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": true,
+              "waterBreaking": false,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -26412,7 +31283,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": true,
+              "waterBreaking": false,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -26676,7 +31547,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": true,
+              "waterBreaking": false,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -26945,7 +31816,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": true,
+              "waterBreaking": false,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -27212,7 +32083,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": true,
+              "waterBreaking": false,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -27478,7 +32349,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": true,
+              "waterBreaking": false,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -27746,7 +32617,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": true,
+              "waterBreaking": false,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -28010,7 +32881,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": true,
+              "waterBreaking": false,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -28278,7 +33149,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": true,
+              "waterBreaking": false,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -28552,7 +33423,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": true,
+              "waterBreaking": false,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -28781,7 +33652,8 @@
         "variables": {
           "wraith.hunt": 5,
           "wraith.state": "active",
-          "wraithIntro": 1
+          "wraithIntro": 1,
+          "wraith.exit": "home"
         }
       }
     },
@@ -29011,6 +33883,13 @@
           "earSlime.defyCooldown": 0,
           "slimeBedExit": "Bed",
           "slimeBedroomExit": "Bedroom"
+        }
+      }
+    },
+    "dol-0.5.13.8:widget:slimewakealleyway": {
+      "setup": {
+        "variables": {
+          "tutorial": 1
         }
       }
     },

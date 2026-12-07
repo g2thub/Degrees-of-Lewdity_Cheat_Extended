@@ -289,6 +289,22 @@
 
     function installNpcClothesCompatGuard(host) {
         if (!host) return;
+        if (typeof Object.defineProperty === "function" && !("speech_attitude" in host)) {
+            try {
+                Object.defineProperty(host, "speech_attitude", {
+                    configurable: true,
+                    enumerable: false,
+                    get() {
+                        const vars = host.SugarCube?.State?.variables || host.State?.variables || host.V;
+                        return vars ? vars.speech_attitude : undefined;
+                    },
+                    set(val) {
+                        const vars = host.SugarCube?.State?.variables || host.State?.variables || host.V;
+                        if (vars) vars.speech_attitude = val;
+                    },
+                });
+            } catch (_) {}
+        }
         if (typeof host.npcClothes === "function" && !host.npcClothes._ceCaseGuardWrapped) {
             const origNpcClothes = host.npcClothes;
             const wrapped = function ceGuardedNpcClothes(npc, type, ...rest) {
@@ -312,6 +328,34 @@
             host.npcClothes = wrapped;
         }
         const macroApi = host.Macro || host.SugarCube?.Macro;
+        const BROKEN_WIP_LINK_FALLBACKS = Object.freeze({
+            "Estate Manor Intro Entrance": "Estate",
+            "Estate Manor Approach Defeat": "Estate",
+        });
+        const linkMacro = macroApi && typeof macroApi.get === "function" ? macroApi.get("link") : null;
+        if (linkMacro && typeof linkMacro.handler === "function" && !linkMacro.handler._ceWipLinkGuardWrapped) {
+            const origLinkHandler = linkMacro.handler;
+            const wrappedLinkHandler = function ceGuardedLinkHandler(...args) {
+                const story = host.SugarCube?.Story || host.Story;
+                if (typeof story?.has === "function" && Array.isArray(this?.args) && this.args.length > 0) {
+                    const first = this.args[0];
+                    if (first && typeof first === "object" && typeof first.link === "string") {
+                        const fb = BROKEN_WIP_LINK_FALLBACKS[first.link];
+                        if (fb && !story.has(first.link) && story.has(fb)) {
+                            first.link = fb;
+                        }
+                    } else if (typeof this.args[1] === "string") {
+                        const fb = BROKEN_WIP_LINK_FALLBACKS[this.args[1]];
+                        if (fb && !story.has(this.args[1]) && story.has(fb)) {
+                            this.args[1] = fb;
+                        }
+                    }
+                }
+                return origLinkHandler.apply(this, args);
+            };
+            wrappedLinkHandler._ceWipLinkGuardWrapped = true;
+            linkMacro.handler = wrappedLinkHandler;
+        }
         const initMacro = macroApi && typeof macroApi.get === "function" ? macroApi.get("initnpc") : null;
         if (initMacro && typeof initMacro.handler === "function" && !initMacro.handler._ceSpeakerGuarded) {
             const origInit = initMacro.handler;

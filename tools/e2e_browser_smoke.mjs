@@ -719,6 +719,12 @@ async function run() {
       );
     };
 
+    const waitTwoRafs = async () => {
+      await page.evaluate(
+        () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+      );
+    };
+
     // Check 3: Initialize real DoL player state & test CE Story Events Tab 7-form lazy UI
     await page.evaluate(() => {
       const sc = window.SugarCube || {};

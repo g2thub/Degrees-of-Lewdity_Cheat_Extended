@@ -551,41 +551,18 @@
         "location": { "location": "mer_pier", "bus": "fishingPier", "outside": 0, "weather": "clear" },
         "clothing": "towel",
         "items": { "fishingRod": true, "bait": { "type": "bread", "amount": 5, "autoRebait": true } },
+        "npcs": {
+          "saved": {
+            "fishing_pier_npc_fisher": { "name": "Alex", "description": "fisher", "fullDescription": "fisher", "pronoun": "m", "gender": "m" }
+          }
+        },
         "flags": { "fishing": { "record": {}, "waitsSinceLastCatch": 0, "autoRebait": true } },
         "variables": {
           "leftarm": 0,
           "rightarm": 0,
           "exposed": 1,
           "daily.fishing.eventArrivalTime": 0,
-          "daily.fishing.fishingPier": { "sessionStartTime": 0, "whitney": { "age": 0, "pcCider": 0, "pcCiderTotal": 0 }, "fisher": { "phase": "fishing", "age": 0 }, "fisherOgle": 5 },
-          "per_npc.fishing_pier_npc_fisher": {
-            "name": "Alex",
-            "description": "fisher",
-            "fullDescription": "fisher",
-            "pronoun": "m",
-            "gender": "m",
-            "adult": 1,
-            "teen": 0,
-            "type": "human",
-            "monster": 0,
-            "penis": "clothed",
-            "vagina": 0,
-            "lefthand": 0,
-            "righthand": 0,
-            "mouth": 0,
-            "location": { "head": 0, "genitals": 0 },
-            "bold": 0,
-            "healthmax": 100,
-            "health": 100,
-            "arousalmax": 100,
-            "arousal": 0,
-            "trust": 0,
-            "anger": 0,
-            "stance": 0,
-            "index": 0,
-            "virginity": {},
-            "pronouns": { "he": "he", "his": "his", "hers": "his", "him": "him", "himself": "himself", "man": "man", "boy": "boy", "men": "men" }
-          }
+          "daily.fishing.fishingPier": { "sessionStartTime": 0, "whitney": { "age": 0, "pcCider": 0, "pcCiderTotal": 0 }, "fisher": { "phase": "fishing", "age": 0 }, "fisherOgle": 5 }
         }
       }
     },
@@ -932,41 +909,18 @@
         "location": { "location": "beach", "bus": "fishingBeach", "outside": 1, "weather": "clear" },
         "clothing": "towel",
         "items": { "fishingRod": true, "bait": { "type": "bread", "amount": 5, "autoRebait": true } },
+        "npcs": {
+          "saved": {
+            "fishing_beach_npc_fisher": { "name": "Sam", "description": "fisher", "fullDescription": "fisher", "pronoun": "m", "gender": "m" }
+          }
+        },
         "flags": { "fishing": { "record": {}, "waitsSinceLastCatch": 0, "autoRebait": true } },
         "variables": {
           "leftarm": 0,
           "rightarm": 0,
           "exposed": 1,
           "daily.fishing.eventArrivalTime": 0,
-          "daily.fishing.fishingBeach": { "sessionStartTime": 0, "fisher": { "phase": "fishing", "age": 0 }, "fisherOgle": 5 },
-          "per_npc.fishing_beach_npc_fisher": {
-            "name": "Sam",
-            "description": "fisher",
-            "fullDescription": "fisher",
-            "pronoun": "m",
-            "gender": "m",
-            "adult": 1,
-            "teen": 0,
-            "type": "human",
-            "monster": 0,
-            "penis": "clothed",
-            "vagina": 0,
-            "lefthand": 0,
-            "righthand": 0,
-            "mouth": 0,
-            "location": { "head": 0, "genitals": 0 },
-            "bold": 0,
-            "healthmax": 100,
-            "health": 100,
-            "arousalmax": 100,
-            "arousal": 0,
-            "trust": 0,
-            "anger": 0,
-            "stance": 0,
-            "index": 0,
-            "virginity": {},
-            "pronouns": { "he": "he", "his": "his", "hers": "his", "him": "him", "himself": "himself", "man": "man", "boy": "boy", "men": "men" }
-          }
+          "daily.fishing.fishingBeach": { "sessionStartTime": 0, "fisher": { "phase": "fishing", "age": 0 }, "fisherOgle": 5 }
         }
       }
     },
@@ -1737,6 +1691,12 @@
         "location": { "location": "moor", "bus": "fishingMoor", "outside": 1, "weather": "clear" },
         "clothing": "towel",
         "items": { "fishingRod": true, "bait": { "type": "bread", "amount": 5, "autoRebait": true } },
+        "npcs": {
+          "saved": {
+            "moor_hiker_1": { "name": "Taylor", "description": "hiker", "fullDescription": "hiker", "pronoun": "m", "gender": "m" },
+            "moor_hiker_2": { "name": "Jordan", "description": "hiker", "fullDescription": "hiker", "pronoun": "f", "gender": "f" }
+          }
+        },
         "flags": {
           "fishing": { "record": {}, "waitsSinceLastCatch": 0, "autoRebait": true, "fishingMoor": { "event": "blocked", "eventDanger": 0 } }
         },
@@ -1751,62 +1711,6 @@
             "fox": {},
             "hikers": { "phase": "sit", "leaveChance": 0 },
             "hikersOgle": 5
-          },
-          "per_npc.moor_hiker_1": {
-            "name": "Taylor",
-            "description": "hiker",
-            "fullDescription": "hiker",
-            "pronoun": "m",
-            "gender": "m",
-            "adult": 1,
-            "teen": 0,
-            "type": "human",
-            "monster": 0,
-            "penis": "clothed",
-            "vagina": 0,
-            "lefthand": 0,
-            "righthand": 0,
-            "mouth": 0,
-            "location": { "head": 0, "genitals": 0 },
-            "bold": 0,
-            "healthmax": 100,
-            "health": 100,
-            "arousalmax": 100,
-            "arousal": 0,
-            "trust": 0,
-            "anger": 0,
-            "stance": 0,
-            "index": 0,
-            "virginity": {},
-            "pronouns": { "he": "he", "his": "his", "hers": "his", "him": "him", "himself": "himself", "man": "man", "boy": "boy", "men": "men" }
-          },
-          "per_npc.moor_hiker_2": {
-            "name": "Casey",
-            "description": "hiker",
-            "fullDescription": "hiker",
-            "pronoun": "f",
-            "gender": "f",
-            "adult": 1,
-            "teen": 0,
-            "type": "human",
-            "monster": 0,
-            "penis": 0,
-            "vagina": "clothed",
-            "lefthand": 0,
-            "righthand": 0,
-            "mouth": 0,
-            "location": { "head": 0, "genitals": 0 },
-            "bold": 0,
-            "healthmax": 100,
-            "health": 100,
-            "arousalmax": 100,
-            "arousal": 0,
-            "trust": 0,
-            "anger": 0,
-            "stance": 0,
-            "index": 1,
-            "virginity": {},
-            "pronouns": { "he": "she", "his": "her", "hers": "hers", "him": "her", "himself": "herself", "man": "woman", "boy": "girl", "men": "women" }
           }
         }
       }
