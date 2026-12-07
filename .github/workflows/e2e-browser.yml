@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - 'fix/deep-story-e2e-and-stepper'
   pull_request:
     branches:
       - main
