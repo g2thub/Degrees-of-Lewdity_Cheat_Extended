@@ -12,6 +12,7 @@
 
 ## Changed
 - 将分支 `fix/story-teleport-full-e2e` 合并入 `main`，清理 `.github/workflows/e2e-browser.yml` 临时特性分支触发器（仅保留 `main` 推送触发与 PR 路径触发），同步更新 `readme.md`、`docs/CHASTITY_L2_SMOKE_CHECKLIST.md` 与 `docs/adr/0001-declarative-recipes-and-isolated-scene-sandbox.md`。
+- `.github/workflows/e2e-browser.yml` 因上游移除了 `v5.6.3` Release 资产，将云端 E2E 默认拉取的 MapleBirch 压缩包更新为官方 `v5.6.7`（SHA-256 锁定校验，`boot.json` 最低依赖保持 `>=5.6.3` 不变）。
 
 ## Testing
 - 合入分支 `fix/story-teleport-full-e2e`（`f571231`）GitHub Actions 真实浏览器全量 E2E 100% 通过：

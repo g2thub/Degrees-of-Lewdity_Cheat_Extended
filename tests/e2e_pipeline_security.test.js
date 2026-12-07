@@ -14,7 +14,7 @@ const E2E_WORKFLOW_PATH = path.join(ROOT, ".github", "workflows", "e2e-browser.y
 
 const VERIFIED_DOL_COMMIT = "fa81d94d1d2cdb582e957c9ff40ec7c1a5c343ad";
 const VERIFIED_DONOR_SHA256 = "c7c1039c3a380e2608fa3366e431791174e45f064004b9dcb6ec0fdcc6091f72";
-const VERIFIED_MAPLEBIRCH_SHA256 = "ee81ca924611598e2288509b514a2a837166d5b01983f1585423385f3be3d9df";
+const VERIFIED_MAPLEBIRCH_SHA256 = "082b6d0dba8cc4fd8434c737e2eafa7e869d8c194a7e842070b6182c666739fa";
 const VERIFIED_PLAYWRIGHT_VERSION = "1.65.2";
 
 function extractWorkflowEnv(yamlText) {
@@ -357,7 +357,7 @@ printf '<html>prepared-host</html>' > "$out"
       return {
         status: res.status,
         stderr: res.stderr,
-        hasMbCache: fs.existsSync(path.join(cacheDir, "maplebirch-0.5.13.8-v5.6.3.mod.zip")),
+        hasMbCache: fs.existsSync(path.join(cacheDir, "maplebirch-0.5.13.8-v5.6.7.mod.zip")),
         hasHostCache: fs.existsSync(path.join(cacheDir, "DoL-0.5.13.8-ModLoader.html")),
         curlLog: fs.existsSync(curlLog) ? fs.readFileSync(curlLog, "utf8") : "",
         gitLog: fs.existsSync(gitLog) ? fs.readFileSync(gitLog, "utf8") : "",

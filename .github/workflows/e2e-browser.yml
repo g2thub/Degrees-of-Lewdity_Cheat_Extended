@@ -31,7 +31,7 @@ on:
         default: ''
         type: string
       maplebirch_zip_url:
-        description: 'Optional direct download URL for MapleBirch .mod.zip (blank = official v5.6.3)'
+        description: 'Optional direct download URL for MapleBirch .mod.zip (blank = official v5.6.7)'
         required: false
         default: ''
         type: string
@@ -57,8 +57,8 @@ env:
   DOL_COMMIT: fa81d94d1d2cdb582e957c9ff40ec7c1a5c343ad
   DONOR_MODLOADER_ZIP_URL: https://github.com/Lyoko-Jeremie/DoLModLoaderBuild/releases/download/v2.101.1-dol-0.5.12.13-update-submodule-210d837b351ae70dc58ff2b5393aa5fd0c1a2cf3/DoL-ModLoader-2.101.1-dol-0.5.12.13-update-submodule-210d837b351ae70dc58ff2b5393aa5fd0c1a2cf3.zip
   DONOR_MODLOADER_ZIP_SHA256: c7c1039c3a380e2608fa3366e431791174e45f064004b9dcb6ec0fdcc6091f72
-  DEFAULT_MAPLEBIRCH_ZIP_URL: https://github.com/MaplebirchLeaf/SCML-DOL-maplebirchFramework/releases/download/maplebirch-release-v5.6.3/maplebirch-0.5.13.8-v5.6.3.mod.zip
-  DEFAULT_MAPLEBIRCH_ZIP_SHA256: ee81ca924611598e2288509b514a2a837166d5b01983f1585423385f3be3d9df
+  DEFAULT_MAPLEBIRCH_ZIP_URL: https://github.com/MaplebirchLeaf/SCML-DOL-maplebirchFramework/releases/download/maplebirch-release-v5.6.7/maplebirch-0.5.13.8-v5.6.7.mod.zip
+  DEFAULT_MAPLEBIRCH_ZIP_SHA256: 082b6d0dba8cc4fd8434c737e2eafa7e869d8c194a7e842070b6182c666739fa
   PLAYWRIGHT_VERSION: 1.65.2
 
 jobs:
@@ -102,7 +102,7 @@ jobs:
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: /tmp/ce-e2e-host-cache
-          key: dol-0.5.13.8-modloader-2.101.1-mb-5.6.3-${{ hashFiles('tools/prepare_dol_0_5_13_8_host.py', 'tools/extract_host_mod_inventory.py', '.github/workflows/e2e-browser.yml') }}-v3
+          key: dol-0.5.13.8-modloader-2.101.1-mb-5.6.7-${{ hashFiles('tools/prepare_dol_0_5_13_8_host.py', 'tools/extract_host_mod_inventory.py', '.github/workflows/e2e-browser.yml') }}-v3
 
       - name: Prepare DoL 0.5.13.8 ModLoader host & MapleBirch ZIP
         if: steps.host_cache.outputs.cache-hit != 'true'
@@ -119,11 +119,11 @@ jobs:
           trap 'rm -rf "$WORK_TMP"' EXIT
 
           MB_URL="${INPUT_MB_URL:-${SECRET_MB_URL:-$DEFAULT_MAPLEBIRCH_ZIP_URL}}"
-          curl -fsSL --proto '=https' --proto-redir '=https' --tlsv1.2 --retry 3 -o "$WORK_TMP/maplebirch-0.5.13.8-v5.6.3.mod.zip" "$MB_URL"
+          curl -fsSL --proto '=https' --proto-redir '=https' --tlsv1.2 --retry 3 -o "$WORK_TMP/maplebirch-0.5.13.8-v5.6.7.mod.zip" "$MB_URL"
           if [ "$MB_URL" = "$DEFAULT_MAPLEBIRCH_ZIP_URL" ]; then
-            printf '%s  %s\n' "$DEFAULT_MAPLEBIRCH_ZIP_SHA256" "$WORK_TMP/maplebirch-0.5.13.8-v5.6.3.mod.zip" | sha256sum -c -
+            printf '%s  %s\n' "$DEFAULT_MAPLEBIRCH_ZIP_SHA256" "$WORK_TMP/maplebirch-0.5.13.8-v5.6.7.mod.zip" | sha256sum -c -
           fi
-          mv "$WORK_TMP/maplebirch-0.5.13.8-v5.6.3.mod.zip" "$HOST_CACHE_DIR/maplebirch-0.5.13.8-v5.6.3.mod.zip"
+          mv "$WORK_TMP/maplebirch-0.5.13.8-v5.6.7.mod.zip" "$HOST_CACHE_DIR/maplebirch-0.5.13.8-v5.6.7.mod.zip"
 
           CUSTOM_HOST_URL="${INPUT_HOST_URL:-${SECRET_HOST_URL:-}}"
           if [ -n "$CUSTOM_HOST_URL" ]; then
@@ -162,7 +162,7 @@ jobs:
           set -euo pipefail
           NODE_PATH="$PW_DIR/node_modules" node tools/e2e_browser_smoke.mjs \
             --host-html "$HOST_CACHE_DIR/DoL-0.5.13.8-ModLoader.html" \
-            --maplebirch-zip "$HOST_CACHE_DIR/maplebirch-0.5.13.8-v5.6.3.mod.zip" \
+            --maplebirch-zip "$HOST_CACHE_DIR/maplebirch-0.5.13.8-v5.6.7.mod.zip" \
             --ce-root "$PWD" \
             --output-dir "$ARTIFACT_DIR" \
             --summary-file "$GITHUB_STEP_SUMMARY"
@@ -221,7 +221,7 @@ jobs:
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: /tmp/ce-e2e-host-cache
-          key: dol-0.5.13.8-modloader-2.101.1-mb-5.6.3-${{ hashFiles('tools/prepare_dol_0_5_13_8_host.py', 'tools/extract_host_mod_inventory.py', '.github/workflows/e2e-browser.yml') }}-v3
+          key: dol-0.5.13.8-modloader-2.101.1-mb-5.6.7-${{ hashFiles('tools/prepare_dol_0_5_13_8_host.py', 'tools/extract_host_mod_inventory.py', '.github/workflows/e2e-browser.yml') }}-v3
 
       - name: Fallback DoL 0.5.13.8 ModLoader host & MapleBirch ZIP preparation
         if: steps.host_cache.outputs.cache-hit != 'true'
@@ -238,11 +238,11 @@ jobs:
           trap 'rm -rf "$WORK_TMP"' EXIT
 
           MB_URL="${INPUT_MB_URL:-${SECRET_MB_URL:-$DEFAULT_MAPLEBIRCH_ZIP_URL}}"
-          curl -fsSL --proto '=https' --proto-redir '=https' --tlsv1.2 --retry 3 -o "$WORK_TMP/maplebirch-0.5.13.8-v5.6.3.mod.zip" "$MB_URL"
+          curl -fsSL --proto '=https' --proto-redir '=https' --tlsv1.2 --retry 3 -o "$WORK_TMP/maplebirch-0.5.13.8-v5.6.7.mod.zip" "$MB_URL"
           if [ "$MB_URL" = "$DEFAULT_MAPLEBIRCH_ZIP_URL" ]; then
-            printf '%s  %s\n' "$DEFAULT_MAPLEBIRCH_ZIP_SHA256" "$WORK_TMP/maplebirch-0.5.13.8-v5.6.3.mod.zip" | sha256sum -c -
+            printf '%s  %s\n' "$DEFAULT_MAPLEBIRCH_ZIP_SHA256" "$WORK_TMP/maplebirch-0.5.13.8-v5.6.7.mod.zip" | sha256sum -c -
           fi
-          mv "$WORK_TMP/maplebirch-0.5.13.8-v5.6.3.mod.zip" "$HOST_CACHE_DIR/maplebirch-0.5.13.8-v5.6.3.mod.zip"
+          mv "$WORK_TMP/maplebirch-0.5.13.8-v5.6.7.mod.zip" "$HOST_CACHE_DIR/maplebirch-0.5.13.8-v5.6.7.mod.zip"
 
           CUSTOM_HOST_URL="${INPUT_HOST_URL:-${SECRET_HOST_URL:-}}"
           if [ -n "$CUSTOM_HOST_URL" ]; then
@@ -282,7 +282,7 @@ jobs:
           mkdir -p "$ARTIFACT_DIR"
           NODE_PATH="$PW_DIR/node_modules" node tools/e2e_story_teleport_all.mjs \
             --host-html "$HOST_CACHE_DIR/DoL-0.5.13.8-ModLoader.html" \
-            --maplebirch-zip "$HOST_CACHE_DIR/maplebirch-0.5.13.8-v5.6.3.mod.zip" \
+            --maplebirch-zip "$HOST_CACHE_DIR/maplebirch-0.5.13.8-v5.6.7.mod.zip" \
             --ce-root "$PWD" \
             --output-dir "$ARTIFACT_DIR" \
             --shard-index "${{ matrix.shard }}" \
