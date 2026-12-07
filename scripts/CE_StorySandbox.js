@@ -66,9 +66,65 @@
         return null;
     }
 
-    function isSafeForSugarCubeClone(value, visited = new Set()) {
+    function isWindowLike(value, host = null) {
+        if (!value || typeof value !== "object") return false;
+        try {
+            if (value === host) return true;
+            if (typeof window !== "undefined" && value === window) return true;
+            if (typeof globalThis !== "undefined" && value === globalThis) return true;
+            return value.window === value && typeof value.document === "object";
+        } catch {
+            return false;
+        }
+    }
+
+    function isDomNode(value) {
+        if (!value || typeof value !== "object") return false;
+        try {
+            if (typeof Node !== "undefined" && value instanceof Node) return true;
+            return typeof value.nodeType === "number"
+                && typeof value.nodeName === "string"
+                && typeof value.cloneNode === "function";
+        } catch {
+            return false;
+        }
+    }
+
+    function isJQueryObject(value) {
+        if (!value || typeof value !== "object") return false;
+        try {
+            return typeof value.jquery === "string"
+                && typeof value.clone === "function"
+                && typeof value.length === "number";
+        } catch {
+            return false;
+        }
+    }
+
+    function isNonCloneableHostObject(value, host = null) {
+        if (!value || typeof value !== "object") return false;
+        try {
+            if (isWindowLike(value, host)) return true;
+            if ((typeof Document !== "undefined" && value instanceof Document) || (isDomNode(value) && value.nodeType === 9)) {
+                return true;
+            }
+            if (typeof Event !== "undefined" && value instanceof Event) return true;
+            if (value instanceof Error) return true;
+            if (typeof Promise !== "undefined" && value instanceof Promise) return true;
+            if (typeof WeakMap !== "undefined" && value instanceof WeakMap) return true;
+            if (typeof WeakSet !== "undefined" && value instanceof WeakSet) return true;
+            return false;
+        } catch {
+            return true;
+        }
+    }
+
+    function isSafeForSugarCubeClone(value, visited = new Set(), host = null) {
         if (value === null || typeof value !== "object") return true;
         if (visited.has(value)) return false;
+        if (isNonCloneableHostObject(value, host) || isDomNode(value) || isJQueryObject(value)) {
+            return false;
+        }
         if (typeof ArrayBuffer !== "undefined" && (value instanceof ArrayBuffer || ArrayBuffer.isView(value))) {
             return false;
         }
@@ -78,18 +134,18 @@
         try {
             if (value instanceof Set) {
                 for (const item of value.values()) {
-                    if (!isSafeForSugarCubeClone(item, visited)) return false;
+                    if (!isSafeForSugarCubeClone(item, visited, host)) return false;
                 }
                 return true;
             }
             if (value instanceof Map) {
                 for (const [k, v] of value.entries()) {
-                    if (!isSafeForSugarCubeClone(k, visited) || !isSafeForSugarCubeClone(v, visited)) return false;
+                    if (!isSafeForSugarCubeClone(k, visited, host) || !isSafeForSugarCubeClone(v, visited, host)) return false;
                 }
                 return true;
             }
             for (const key of Object.keys(value)) {
-                if (!isSafeForSugarCubeClone(value[key], visited)) return false;
+                if (!isSafeForSugarCubeClone(value[key], visited, host)) return false;
             }
             return true;
         } catch {
@@ -119,6 +175,32 @@
     function cloneValue(value, seen = new Map(), host = null) {
         if (value === null || typeof value !== "object") return value;
         if (seen.has(value)) return seen.get(value);
+        if (isNonCloneableHostObject(value, host)) return value;
+        if (isJQueryObject(value)) {
+            for (let i = 0; i < value.length; i += 1) {
+                if (isNonCloneableHostObject(value[i], host) || value[i]?.isConnected === true) return value;
+            }
+            try {
+                const cloned = value.clone();
+                if (cloned && typeof cloned === "object" && isJQueryObject(cloned) && cloned.length === value.length) {
+                    seen.set(value, cloned);
+                    return cloned;
+                }
+            } catch {
+                // Keep original jQuery wrapper instead of creating a broken plain prototype copy.
+            }
+            return value;
+        }
+        if (isDomNode(value)) {
+            if (value.isConnected === true) return value;
+            try {
+                const cloned = value.cloneNode(true);
+                seen.set(value, cloned);
+                return cloned;
+            } catch {
+                return value;
+            }
+        }
         if (value instanceof Date) {
             const copy = new Date(value.getTime());
             seen.set(value, copy);
@@ -177,7 +259,7 @@
         }
 
         const proto = Object.getPrototypeOf(value);
-        const safeForSc = isSafeForSugarCubeClone(value);
+        const safeForSc = isSafeForSugarCubeClone(value, new Set(), host);
         if (safeForSc && typeof value.clone === "function") {
             const cloned = tryValidatedClone(() => value.clone(), value, value, proto);
             if (cloned) {

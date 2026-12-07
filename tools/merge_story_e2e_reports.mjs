@@ -114,6 +114,7 @@ export function mergeShardReports(shardReports, sourceMaps = [], options = {}) {
   const reasonMap = new Map();
   const poolContainerMap = new Map();
   const errorSignatureMap = new Map();
+  const failingPassageMap = new Map();
   const failingChains = [];
   const failingWidgets = [];
 
@@ -121,9 +122,15 @@ export function mergeShardReports(shardReports, sourceMaps = [], options = {}) {
   let sandboxPassed = 0;
   let liveTotal = 0;
   let livePassed = 0;
+  let totalStepsExecuted = 0;
+  let step0FailedRuns = 0;
+  let multiStepFailedRuns = 0;
 
   for (const ev of uniqueEvents) {
     for (const [mode, run] of Object.entries(ev.runs || {})) {
+      if (Number.isFinite(run.stepsCompleted)) {
+        totalStepsExecuted += run.stepsCompleted;
+      }
       if (mode === "sandbox") {
         sandboxTotal += 1;
         if (run.ok) sandboxPassed += 1;
@@ -150,6 +157,12 @@ export function mergeShardReports(shardReports, sourceMaps = [], options = {}) {
 
       if (run.ok) continue;
 
+      if (Number.isInteger(run.failedStepIndex) && run.failedStepIndex >= 1) {
+        multiStepFailedRuns += 1;
+      } else {
+        step0FailedRuns += 1;
+      }
+
       const primaryReason = (Array.isArray(run.reasons) && run.reasons[0])
         || run.detailReason
         || run.launchReason
@@ -161,6 +174,24 @@ export function mergeShardReports(shardReports, sourceMaps = [], options = {}) {
         if (r !== primaryReason) {
           incrementBucket(reasonMap, `${mode}:${r}`, ev.eventId);
         }
+      }
+
+      const failPassage = run.failedPassage || run.currentPassage || "<none>";
+      const fpKey = `${failPassage}|${primaryReason}`;
+      if (!failingPassageMap.has(fpKey)) {
+        failingPassageMap.set(fpKey, {
+          failedPassage: failPassage,
+          primaryReason,
+          count: 0,
+          sampleEventIds: [],
+          sampleFromPassage: run.failedFromPassage || null,
+          sampleClickedLink: run.failedClickedLink || null,
+        });
+      }
+      const fp = failingPassageMap.get(fpKey);
+      fp.count += 1;
+      if (fp.sampleEventIds.length < 5) {
+        fp.sampleEventIds.push(`${ev.eventId} [${mode}:step${run.failedStepIndex ?? 0}]`);
       }
 
       if (ev.triggerKind === "pool-pin") {
@@ -211,6 +242,12 @@ export function mergeShardReports(shardReports, sourceMaps = [], options = {}) {
           mode,
           reasons: run.reasons,
           currentPassage: run.currentPassage,
+          failedStepIndex: run.failedStepIndex ?? null,
+          failedPassage: run.failedPassage ?? null,
+          failedFromPassage: run.failedFromPassage ?? null,
+          failedClickedLink: run.failedClickedLink ?? null,
+          stepsCompleted: run.stepsCompleted ?? 0,
+          stopReason: run.stopReason ?? null,
           launchReason: run.launchReason,
           detailReason: run.detailReason,
           diagnostics: run.diagnostics,
@@ -224,6 +261,12 @@ export function mergeShardReports(shardReports, sourceMaps = [], options = {}) {
           mode,
           reasons: run.reasons,
           currentPassage: run.currentPassage,
+          failedStepIndex: run.failedStepIndex ?? null,
+          failedPassage: run.failedPassage ?? null,
+          failedFromPassage: run.failedFromPassage ?? null,
+          failedClickedLink: run.failedClickedLink ?? null,
+          stepsCompleted: run.stepsCompleted ?? 0,
+          stopReason: run.stopReason ?? null,
           launchReason: run.launchReason,
           detailReason: run.detailReason,
           diagnostics: run.diagnostics,
@@ -257,6 +300,9 @@ export function mergeShardReports(shardReports, sourceMaps = [], options = {}) {
     liveTotal,
     livePassed,
     liveFailed: liveTotal - livePassed,
+    totalStepsExecuted,
+    step0FailedRuns,
+    multiStepFailedRuns,
     mapTeleportTotal: mapDestinations.length,
     mapTeleportPassed: mapDestinations.length - failingMapTeleports.length,
     mapTeleportFailed: failingMapTeleports.length,
@@ -281,6 +327,9 @@ export function mergeShardReports(shardReports, sourceMaps = [], options = {}) {
   const groupedReasons = [...reasonMap.values()].sort((a, b) => b.count - a.count || a.key.localeCompare(b.key));
   const groupedPoolContainers = [...poolContainerMap.values()].sort((a, b) => b.failedRuns - a.failedRuns || a.container.localeCompare(b.container));
   const topErrorSignatures = [...errorSignatureMap.values()].sort((a, b) => b.count - a.count || a.key.localeCompare(b.key)).slice(0, 40);
+  const groupedFailingPassages = [...failingPassageMap.values()]
+    .sort((a, b) => b.count - a.count || a.failedPassage.localeCompare(b.failedPassage))
+    .slice(0, 40);
 
   return {
     report: {
@@ -290,6 +339,7 @@ export function mergeShardReports(shardReports, sourceMaps = [], options = {}) {
       passed: counts.totalFailures === 0 && blockedRequests.length === 0,
       breakdown,
       groupedReasons,
+      groupedFailingPassages,
       groupedPoolContainers,
       topErrorSignatures,
       failingChains,
@@ -315,7 +365,8 @@ export function formatMergedMarkdown(mergedReport) {
     `- **Overall**: ${mergedReport.passed ? "PASSED" : "FAILED"} (totalFailures=${c.totalFailures}, blockedOutbound=${c.blockedOutboundCount})`,
     `- **Unique Story Events Tested**: ${c.uniqueEvents}`,
     `- **Sandbox Mode**: ${c.sandboxPassed}/${c.sandboxTotal} passed (${c.sandboxFailed} failed)`,
-    `- **Live Mode (defaultMode=live)**: ${c.livePassed}/${c.liveTotal} passed (${c.liveFailed} failed)`,
+    `- **Live Mode (all live-eligible)**: ${c.livePassed}/${c.liveTotal} passed (${c.liveFailed} failed)`,
+    `- **Deep Multi-Step Playthrough**: totalSteps=${c.totalStepsExecuted ?? 0}, step0Failed=${c.step0FailedRuns ?? 0}, multiStepFailed=${c.multiStepFailedRuns ?? 0}`,
     `- **Full Map Teleport**: ${c.mapTeleportPassed}/${c.mapTeleportTotal} passed (${c.mapTeleportFailed} failed)`,
     `- **Special Homes**: ${c.specialHomesPassed}/${c.specialHomesTotal} passed (${c.specialHomesFailed} failed)`,
     `- **UI Click-Through**: ${c.uiLaunchPassed}/${c.uiLaunchTotal} passed (${c.uiLaunchFailed} failed)`,
@@ -334,6 +385,13 @@ export function formatMergedMarkdown(mergedReport) {
       r => `| \`${r.key}\` | ${r.count} | ${r.samples.join(", ")} |`,
     ),
     "",
+    "## Top 40 Failing Passages (Step 0 & Multi-Step)",
+    "| Passage | Primary Reason | Count | From Passage | Link Clicked | Sample Events |",
+    "| --- | --- | ---: | --- | --- | --- |",
+    ...(mergedReport.groupedFailingPassages || []).map(
+      p => `| \`${p.failedPassage}\` | \`${p.primaryReason}\` | ${p.count} | ${p.sampleFromPassage ? `\`${p.sampleFromPassage}\`` : "-"} | ${p.sampleClickedLink ? `\`${p.sampleClickedLink}\`` : "-"} | ${p.sampleEventIds.join(", ")} |`,
+    ),
+    "",
     "## Pool-Pin Failures by Container",
     "| Pool Container | Failed Runs | Sample Reasons | Sample Pin IDs | Sample Available Pool IDs |",
     "| --- | ---: | --- | --- | --- |",
@@ -350,12 +408,12 @@ export function formatMergedMarkdown(mergedReport) {
     "",
     `## Failing Chain Events (${mergedReport.failingChains.length})`,
     ...mergedReport.failingChains.map(
-      x => `- \`${x.eventId}\` [${x.mode}]: reasons=${JSON.stringify(x.reasons)}, passage=${x.currentPassage}, diagnostics=${JSON.stringify(x.diagnostics)}`,
+      x => `- \`${x.eventId}\` [${x.mode}]: reasons=${JSON.stringify(x.reasons)}, passage=${x.currentPassage}, failedStep=${x.failedStepIndex}, failedPassage=${x.failedPassage}, steps=${x.stepsCompleted}, diagnostics=${JSON.stringify(x.diagnostics)}`,
     ),
     "",
     `## Failing Widget Events (${mergedReport.failingWidgets.length})`,
     ...mergedReport.failingWidgets.map(
-      x => `- \`${x.eventId}\` [${x.mode}]: reasons=${JSON.stringify(x.reasons)}, passage=${x.currentPassage}, diagnostics=${JSON.stringify(x.diagnostics)}`,
+      x => `- \`${x.eventId}\` [${x.mode}]: reasons=${JSON.stringify(x.reasons)}, passage=${x.currentPassage}, failedStep=${x.failedStepIndex}, failedPassage=${x.failedPassage}, steps=${x.stepsCompleted}, diagnostics=${JSON.stringify(x.diagnostics)}`,
     ),
     "",
     `## Failing Full Map Teleports (${mergedReport.failingMapTeleports.length})`,

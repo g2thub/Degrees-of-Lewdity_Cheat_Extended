@@ -441,6 +441,32 @@ test("Slice 4: additional E2E gates validate outside condition, repaired UI pane
   });
   assert.equal(brokenPanel.passed, false);
 
+  // Rejects broken cheats <<numberStepper>> round-trip when provided, accepts healthy one
+  const goodWithCheats = smoke.evaluateAdditionalSmokeGates({
+    ...validInput,
+    cheatsStepperRoundTrip: {
+      ok: true,
+      birthStepsCompleted: 5,
+      initial: { stepperCount: 20, hasStepperCache: true },
+      afterSandbox: { stepperCount: 20, clickedStepperButton: true, hasIllegalInvocation: false, overlayErrors: [] },
+      afterLiveRollback: { stepperCount: 20, hasIllegalInvocation: false, overlayErrors: [] },
+    },
+  });
+  assert.equal(goodWithCheats.passed, true);
+
+  const badCheats = smoke.evaluateAdditionalSmokeGates({
+    ...validInput,
+    cheatsStepperRoundTrip: {
+      ok: false,
+      birthStepsCompleted: 5,
+      initial: { stepperCount: 20 },
+      afterSandbox: { stepperCount: 0, clickedStepperButton: false, hasIllegalInvocation: true, overlayErrors: ["cannot execute macro <<numberStepper>>: Illegal invocation"] },
+      afterLiveRollback: { stepperCount: 0, hasIllegalInvocation: true, overlayErrors: [] },
+    },
+  });
+  assert.equal(badCheats.passed, false);
+  assert.ok(badCheats.reasons.some(r => r.includes("<<numberStepper>>")));
+
   // Verify e2e_browser_smoke.mjs contains all real-browser checks and respects #55 slimmed manifest
   const smokeSource = fs.readFileSync(E2E_SMOKE_PATH, "utf8");
   assert.equal(smokeSource.includes("CEStoryDirectEntry"), false, "slimmed manifest removed CEStoryDirectEntry");

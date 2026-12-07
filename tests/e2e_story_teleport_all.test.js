@@ -277,3 +277,151 @@ test("evaluateTeleportProbe enforces fail-closed rollback contract when sourceCo
   assert.equal(withDomError.ok, false);
   assert.equal(withDomError.reasons.includes("dom-error"), true);
 });
+
+test("isLiveEligibleRecipe, isHubPassage, pickNextActionLink, RAW_ERROR_TEXT_RE, and multi-step evaluateTeleportProbe enforce deep playthrough contract", async () => {
+  const {
+    RAW_ERROR_TEXT_RE,
+    isLiveEligibleRecipe,
+    isHubPassage,
+    pickNextActionLink,
+    candidateClickKey,
+    evaluateTeleportProbe,
+  } = await import(RUNNER_URL);
+
+  assert.equal(isLiveEligibleRecipe({ trigger: { kind: "passage" }, defaultMode: "sandbox" }), true);
+  assert.equal(isLiveEligibleRecipe({ trigger: { kind: "pool-pin" }, defaultMode: "sandbox" }), true);
+  assert.equal(isLiveEligibleRecipe({ trigger: { kind: "widget" }, defaultMode: "sandbox" }), true);
+  assert.equal(isLiveEligibleRecipe({ trigger: { kind: "chain" }, defaultMode: "live" }), true);
+  assert.equal(isLiveEligibleRecipe({ trigger: { kind: "chain" }, defaultMode: "sandbox" }), false);
+
+  assert.equal(isHubPassage("Bedroom"), true);
+  assert.equal(isHubPassage("Prison Cell"), true);
+  assert.equal(isHubPassage("Pregnancy Birth Prison 2"), false);
+
+  assert.equal(RAW_ERROR_TEXT_RE.test("The passage Pregnancy Birth Prison 2 has no usable links."), true);
+  assert.equal(RAW_ERROR_TEXT_RE.test("cannot execute macro <<numberStepper>>: Illegal invocation"), true);
+  assert.equal(RAW_ERROR_TEXT_RE.test("Error Pregnancy Object not found in the passage"), true);
+  assert.equal(RAW_ERROR_TEXT_RE.test("Corrupted variables have been detected."), true);
+
+  // Combat prioritizes #next / Continue
+  const combatChosen = pickNextActionLink(
+    [
+      { index: 0, tag: "A", text: "Stroke", dataPassage: "", inNextContainer: false, isInternalLink: true, isNoNumberify: false },
+      { index: 1, tag: "A", text: "Continue", dataPassage: "Battle Next", inNextContainer: true, isInternalLink: true, isNoNumberify: false },
+    ],
+    { currentPassage: "ForestWolfFight", visitedPassages: new Set(["ForestWolfFight"]), inCombat: true, clickedKeys: new Set() },
+  );
+  assert.equal(combatChosen.index, 1);
+
+  // birthUi prioritizes Next (2:00) over .no-numberify Random Name and avoids hubs when story branch exists
+  const birthUiChosen = pickNextActionLink(
+    [
+      { index: 0, tag: "A", text: "Random Name", dataPassage: "", inNextContainer: false, isInternalLink: true, isNoNumberify: true },
+      { index: 1, tag: "A", text: "Back to Cell", dataPassage: "Prison Cell", inNextContainer: false, isInternalLink: true, isNoNumberify: false },
+      { index: 2, tag: "A", text: "Next (2:00)", dataPassage: "Pregnancy Birth Prison 4", inNextContainer: false, isInternalLink: true, isNoNumberify: false },
+    ],
+    { currentPassage: "Pregnancy Birth Prison 3", visitedPassages: new Set(["Pregnancy Birth Prison 3"]), inCombat: false, clickedKeys: new Set() },
+  );
+  assert.equal(birthUiChosen.index, 2);
+
+  // Skips already-clicked JS-only choices and picks remaining choice
+  const js1 = { index: 0, tag: "A", text: "Inspect", dataPassage: "", inNextContainer: false, isInternalLink: true, isNoNumberify: false };
+  const js2 = { index: 1, tag: "A", text: "Proceed", dataPassage: "", inNextContainer: false, isInternalLink: true, isNoNumberify: false };
+  const jsChosen = pickNextActionLink(
+    [js1, js2],
+    { currentPassage: "CustomJS", visitedPassages: new Set(["CustomJS"]), inCombat: false, clickedKeys: new Set([candidateClickKey(js1)]) },
+  );
+  assert.equal(jsChosen.index, 1);
+
+  // Fails evaluateTeleportProbe when multiStepReasons is non-empty
+  const failedMulti = evaluateTeleportProbe(
+    {
+      mode: "sandbox",
+      triggerKind: "passage",
+      launchOk: true,
+      sandboxActiveDuring: true,
+      exitOk: true,
+      sandboxActiveAfterExit: false,
+      restoredPassage: "Bedroom",
+      currentPassage: "Pregnancy Birth Prison",
+      domErrors: [],
+      dolErrorsLog: [],
+      endEventError: null,
+      hasRawErrorText: false,
+      passageEmpty: false,
+      linkCount: 1,
+      pendingRuntimeAfter: false,
+      pageErrors: [],
+      blockingConsoleErrors: [],
+      httpErrors: [],
+      requestFailures: [],
+      exitDomErrors: [],
+      exitDolErrorsLog: [],
+      exitPageErrors: [],
+      exitBlockingConsoleErrors: [],
+      multiStepReasons: ["step-1:zero-links", "step-1:raw-error-text"],
+    },
+    { mode: "sandbox" },
+  );
+  assert.equal(failedMulti.ok, false);
+  assert.equal(failedMulti.reasons.includes("step-1:zero-links"), true);
+  assert.equal(failedMulti.reasons.includes("step-1:raw-error-text"), true);
+});
+
+test("mergeShardReports aggregates multi-step counts and groupedFailingPassages", async () => {
+  const { mergeShardReports } = await import(MERGER_URL);
+  const shard0 = {
+    shardIndex: 0,
+    shardCount: 1,
+    storyEvents: [
+      {
+        eventId: "e-ok",
+        playabilityTier: "L2",
+        triggerKind: "passage",
+        interactionForm: "storyline",
+        groupId: "g1",
+        defaultMode: "sandbox",
+        riskLevel: "R1",
+        runs: {
+          sandbox: { ok: true, reasons: [], stepsCompleted: 4, domErrors: [], dolErrorsLog: [], pageErrors: [], blockingConsoleErrors: [] },
+        },
+      },
+      {
+        eventId: "e-step1-fail",
+        playabilityTier: "L2",
+        triggerKind: "passage",
+        interactionForm: "storyline",
+        groupId: "g1",
+        defaultMode: "sandbox",
+        riskLevel: "R1",
+        runs: {
+          sandbox: {
+            ok: false,
+            reasons: ["step-1:zero-links"],
+            currentPassage: "StartEvt",
+            failedStepIndex: 1,
+            failedPassage: "DeadEndPassage 2",
+            failedFromPassage: "StartEvt",
+            failedClickedLink: "Next",
+            stepsCompleted: 1,
+            domErrors: [],
+            dolErrorsLog: [],
+            pageErrors: [],
+            blockingConsoleErrors: [],
+          },
+        },
+      },
+    ],
+    mapTeleport: { included: true, destinations: [], specialHomes: [] },
+    uiLaunch: { included: true, cases: [] },
+    blockedRequests: [],
+  };
+
+  const merged = mergeShardReports([shard0], [], { expectedUniqueEvents: 2 });
+  assert.equal(merged.report.counts.totalStepsExecuted, 5);
+  assert.equal(merged.report.counts.step0FailedRuns, 0);
+  assert.equal(merged.report.counts.multiStepFailedRuns, 1);
+  assert.equal(merged.report.groupedFailingPassages.length, 1);
+  assert.equal(merged.report.groupedFailingPassages[0].failedPassage, "DeadEndPassage 2");
+  assert.equal(merged.report.groupedFailingPassages[0].primaryReason, "step-1:zero-links");
+});

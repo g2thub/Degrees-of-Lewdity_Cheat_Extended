@@ -1865,3 +1865,212 @@ test('Slice 15 (real-browser SugarCube 2.36.1 frozen Config.saves & Save): sandb
   assert.equal(host.Save.autosave.save(), true);
   assert.deepEqual(autosaveWrites, ['auto']);
 });
+
+test('Slice 16 (Bug #1 <<numberStepper>> Illegal invocation): sandbox snapshot/restore and runtime clone preserve brand-checked DOM nodes and jQuery wrappers without passing T to SugarCube.clone', () => {
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+  const runtimeMod = require('../scripts/CE_StoryRuntime.js');
+
+  const validBrandSlots = new WeakSet();
+  function MockHTMLButtonElement(label) {
+    this.nodeType = 1;
+    this.nodeName = 'BUTTON';
+    this.label = label;
+    validBrandSlots.add(this);
+  }
+  MockHTMLButtonElement.prototype.cloneNode = function cloneNode() {
+    if (!validBrandSlots.has(this)) {
+      throw new TypeError('Illegal invocation');
+    }
+    return new MockHTMLButtonElement(this.label);
+  };
+
+  function makeJQueryButton(el) {
+    const jq = {
+      0: el,
+      length: 1,
+      jquery: '3.7.1',
+      clone() {
+        return makeJQueryButton(this[0].cloneNode(true));
+      },
+    };
+    return jq;
+  }
+
+  let sugarCubeCloneCalledWithDom = false;
+  const host = createMockHost({
+    passages: ['Bedroom', 'Scene'],
+    T: { transientFlag: 'before' },
+  });
+  host.T.stepperStaticElements = {
+    goToMin: makeJQueryButton(new MockHTMLButtonElement('goToMin')),
+    singleLeft: makeJQueryButton(new MockHTMLButtonElement('singleLeft')),
+  };
+  host.SugarCube.clone = function mockSugarCubeClone(val) {
+    if (val && typeof val === 'object' && ('stepperStaticElements' in val || val.jquery || typeof val.nodeType === 'number')) {
+      sugarCubeCloneCalledWithDom = true;
+      throw new Error('SugarCube.clone must not receive DOM/jQuery containers');
+    }
+    return JSON.parse(JSON.stringify(val));
+  };
+  host.SugarCube.Engine.show = function showWithPassageInit() {
+    const passage = host.SugarCube.State.passage;
+    for (const key of Object.keys(host.SugarCube.State.temporary)) delete host.SugarCube.State.temporary[key];
+    host.emit(':passageinit', { passage: { title: passage } });
+    host.emit(':passagestart', { passage: { title: passage } });
+    host.emit(':passagedisplay', { passage: { title: passage } });
+    return undefined;
+  };
+
+  const sandbox = sandboxMod.createSandbox(host);
+  assert.equal(sandbox.begin({ eventId: 'test:stepper', title: 'Stepper Test' }).ok, true);
+  host.SugarCube.State.active.title = 'Scene';
+  host.T.stepperStaticElements = { mutated: true };
+  host.T.transientFlag = 'during-sandbox';
+
+  const exitRes = sandbox.exit({ navigate: true });
+  assert.equal(exitRes.ok, true);
+  assert.equal(sugarCubeCloneCalledWithDom, false);
+  assert.equal(host.T.transientFlag, 'before');
+  assert.ok(host.T.stepperStaticElements?.goToMin?.jquery);
+
+  // Exact invocation used by DoL numberStepper macro after exiting sandbox
+  const clonedBtn = host.T.stepperStaticElements.goToMin.clone();
+  assert.equal(clonedBtn[0].label, 'goToMin');
+  assert.equal(host.T.stepperStaticElements.singleLeft.clone()[0].label, 'singleLeft');
+
+  // Verify captureStateSnapshot / restoreStateSnapshot preserve Windows/Errors/DOM cleanly
+  const connectedNode = new MockHTMLButtonElement('connectedTab');
+  connectedNode.isConnected = true;
+  host.T.connectedTabNode = connectedNode;
+  host.T.errObj = new Error('sample error');
+  host.T.winRef = host;
+  const snap = sandbox.helpers.captureStateSnapshot(host, { includeStorage: false });
+  assert.equal(snap.temporary.errObj instanceof Error, true);
+  assert.equal(snap.temporary.winRef, host);
+  assert.equal(snap.temporary.connectedTabNode, connectedNode);
+  sandbox.helpers.restoreStateSnapshot(host, snap, { restoreStorage: false, navigate: false });
+  assert.equal(host.T.connectedTabNode, connectedNode);
+  assert.equal(host.T.stepperStaticElements.goToMin.clone()[0].label, 'goToMin');
+
+  // Verify CE_StoryRuntime cloneValue/freezeValue/equalValue never corrupt DOM/jQuery refs
+  const jqBtn = makeJQueryButton(new MockHTMLButtonElement('rtBtn'));
+  const clonedRt = runtimeMod.cloneValue({ jq: jqBtn, rawNode: jqBtn[0], err: new Error('e') });
+  assert.equal(clonedRt.jq.clone()[0].label, 'rtBtn');
+  assert.equal(clonedRt.rawNode.cloneNode(true).label, 'rtBtn');
+  runtimeMod.freezeValue(clonedRt);
+  assert.equal(Object.isFrozen(clonedRt.jq), false);
+  assert.equal(Object.isFrozen(clonedRt.rawNode), false);
+  assert.equal(runtimeMod.equalValue(jqBtn, clonedRt.jq), false);
+  assert.equal(runtimeMod.equalValue(jqBtn, jqBtn), true);
+});
+
+test('Slice 17 (Bug #2 legacy 0.5.12.13 pregnancy bridge): runner populates legacy sexStats/C.npc pregnancy only when host lacks 0.5.13+ getLabouringPregnancy', () => {
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+  const recipe = {
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:passage:pregnancy-birth-prison',
+    title: 'Pregnancy Birth Prison',
+    titleZhCN: '监狱分娩',
+    interactionForm: 'storyline',
+    groupId: 'loc:prison',
+    groupTitle: 'Prison',
+    groupTitleZhCN: '监狱',
+    tags: [],
+    playabilityTier: 'L2',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    allowCommit: true,
+    trigger: { kind: 'passage', passage: 'Pregnancy Birth Prison' },
+    setup: {
+      location: 'prison',
+      variables: {
+        pregnancies: [
+          {
+            pregnancyId: 0,
+            carrier: 'pc',
+            carrierSpecies: 'human',
+            donor: 'Alex',
+            donorSpecies: 'human',
+            possibleDonors: ['Alex'],
+            conceivedDate: -30000000,
+            conceivedLocation: 'alex_cottage',
+            orifice: 'vagina',
+            deliveredDate: null,
+            waterBreaking: true,
+          },
+          {
+            pregnancyId: 1,
+            carrier: 'Alex',
+            carrierSpecies: 'human',
+            donor: 'pc',
+            donorSpecies: 'human',
+            possibleDonors: ['pc'],
+            conceivedDate: -30000000,
+            conceivedLocation: 'alex_cottage',
+            orifice: 'vagina',
+            deliveredDate: null,
+            waterBreaking: true,
+          },
+        ],
+        childRecords: [
+          {
+            childId: 0,
+            pregnancyId: 0,
+            species: 'human',
+            gender: 'f',
+            features: { hairColour: 'brown' },
+            name: 'BumpHuman',
+          },
+          {
+            childId: 1,
+            pregnancyId: 1,
+            species: 'human',
+            gender: 'm',
+            features: { hairColour: 'blonde' },
+            name: 'BumpAlex',
+          },
+        ],
+      },
+    },
+  };
+
+  // 1) Legacy 0.5.12.13 host (no getLabouringPregnancy)
+  const legacyHost = createMockHost({
+    passages: ['Bedroom', 'Pregnancy Birth Prison'],
+    V: {
+      passage: 'Bedroom',
+      sexStats: { vagina: { pregnancy: { type: null, fetus: [] } }, anus: { pregnancy: { type: null, fetus: [] } } },
+    },
+  });
+  legacyHost.C = { npc: { Alex: { init: 1, pregnancy: { nursery: true } } } };
+  const legacySandbox = sandboxMod.createSandbox(legacyHost);
+  const legacyRunner = runnerMod.createRunner(legacyHost, { sandbox: legacySandbox });
+  assert.equal(legacyRunner.launch(recipe, { mode: 'sandbox' }).ok, true);
+  assert.equal(legacyHost.V.sexStats.vagina.pregnancy.type, 'human');
+  assert.equal(legacyHost.V.sexStats.vagina.pregnancy.waterBreaking, true);
+  assert.equal(legacyHost.V.sexStats.vagina.pregnancy.fetus.length, 1);
+  assert.equal(legacyHost.V.sexStats.vagina.pregnancy.fetus[0].father, 'Alex');
+  assert.equal(legacyHost.C.npc.Alex.pregnancy.enabled, true);
+  assert.equal(legacyHost.C.npc.Alex.pregnancy.nursery, true);
+  assert.equal(legacyHost.C.npc.Alex.pregnancy.type, 'human');
+  assert.equal(legacyHost.C.npc.Alex.pregnancy.fetus.length, 1);
+
+  // 2) Modern 0.5.13.8 host (has getLabouringPregnancy): sexStats.vagina.pregnancy must remain untouched
+  const modernHost = createMockHost({
+    passages: ['Bedroom', 'Pregnancy Birth Prison'],
+    V: {
+      passage: 'Bedroom',
+      sexStats: { vagina: { pregnancy: { type: null, fetus: [] } }, anus: { pregnancy: { type: null, fetus: [] } } },
+    },
+  });
+  modernHost.getLabouringPregnancy = () => undefined;
+  modernHost.C = { npc: { Alex: { init: 1, pregnancy: { nursery: true } } } };
+  const modernSandbox = sandboxMod.createSandbox(modernHost);
+  const modernRunner = runnerMod.createRunner(modernHost, { sandbox: modernSandbox });
+  assert.equal(modernRunner.launch(recipe, { mode: 'sandbox' }).ok, true);
+  assert.equal(modernHost.V.sexStats.vagina.pregnancy.type, null);
+  assert.equal(modernHost.V.sexStats.vagina.pregnancy.fetus.length, 0);
+  assert.equal(modernHost.C.npc.Alex.pregnancy.enabled, undefined);
+});

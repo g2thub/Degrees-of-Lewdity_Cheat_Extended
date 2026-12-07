@@ -1604,7 +1604,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": false,
+              "waterBreaking": true,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -1871,7 +1871,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": false,
+              "waterBreaking": true,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -2552,6 +2552,160 @@
             "pronoun": "m",
             "gender": "m"
           }
+        },
+        "variables": {
+          "pregnancies": [
+            {
+              "pregnancyId": 0,
+              "carrier": "Alex",
+              "carrierSpecies": "human",
+              "donor": "pc",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "pc"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "alex_cottage",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": null,
+              "deliveredLocation": null,
+              "litterBorn": false,
+              "waterBreaking": true,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfCarrier": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfDonor": [
+                "pc",
+                "Alex"
+              ],
+              "talkedAbout": {
+                "pc": true
+              },
+              "playerLearnedFrom": "mirror"
+            },
+            {
+              "pregnancyId": 1,
+              "carrier": "Alex",
+              "carrierSpecies": "human",
+              "donor": "pc",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "pc"
+              ],
+              "conceivedDate": -60000000,
+              "conceivedLocation": "alex_cottage",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": 2000,
+              "deliveredLocation": "alex_cottage",
+              "litterBorn": true,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfCarrier": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfDonor": [
+                "pc",
+                "Alex"
+              ],
+              "talkedAbout": {
+                "pc": true
+              },
+              "playerLearnedFrom": "mirror"
+            }
+          ],
+          "childRecords": [
+            {
+              "childId": 0,
+              "pregnancyId": 0,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "amber",
+                "eyeColour": "green",
+                "skinColour": "tan",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "Alex",
+                "growth": 0,
+                "fed": 100,
+                "stress": 0,
+                "stage": "fetus"
+              },
+              "bornDate": null,
+              "name": "BumpAlex",
+              "coParents": [],
+              "awareOfChild": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfGender": [
+                "pc",
+                "Alex"
+              ]
+            },
+            {
+              "childId": 1,
+              "pregnancyId": 1,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "amber",
+                "eyeColour": "green",
+                "skinColour": "tan",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "m",
+              "identical": null,
+              "development": {
+                "location": "alex_cottage",
+                "birthLocation": "alex_cottage",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "AlexKid",
+              "coParents": [],
+              "awareOfChild": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfGender": [
+                "pc",
+                "Alex"
+              ]
+            }
+          ],
+          "childSelected": {
+            "childId": 0
+          },
+          "recentBirthId": 1,
+          "settings.humanPregnancyMonths": 9,
+          "settings.wolfPregnancyWeeks": 12,
+          "harperSeen": []
         }
       }
     },
@@ -2566,6 +2720,161 @@
             "pronoun": "m",
             "gender": "m"
           }
+        },
+        "variables": {
+          "pregnancies": [
+            {
+              "pregnancyId": 0,
+              "carrier": "Alex",
+              "carrierSpecies": "human",
+              "donor": "pc",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "pc"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "alex_cottage",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": null,
+              "deliveredLocation": null,
+              "litterBorn": false,
+              "waterBreaking": true,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfCarrier": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfDonor": [
+                "pc",
+                "Alex"
+              ],
+              "talkedAbout": {
+                "pc": true
+              },
+              "playerLearnedFrom": "mirror"
+            },
+            {
+              "pregnancyId": 1,
+              "carrier": "Alex",
+              "carrierSpecies": "human",
+              "donor": "pc",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "pc"
+              ],
+              "conceivedDate": -60000000,
+              "conceivedLocation": "alex_cottage",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": 2000,
+              "deliveredLocation": "alex_cottage",
+              "litterBorn": true,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfCarrier": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfDonor": [
+                "pc",
+                "Alex"
+              ],
+              "talkedAbout": {
+                "pc": true
+              },
+              "playerLearnedFrom": "mirror"
+            }
+          ],
+          "childRecords": [
+            {
+              "childId": 0,
+              "pregnancyId": 0,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "amber",
+                "eyeColour": "green",
+                "skinColour": "tan",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "Alex",
+                "growth": 0,
+                "fed": 100,
+                "stress": 0,
+                "stage": "fetus"
+              },
+              "bornDate": null,
+              "name": "BumpAlex",
+              "coParents": [],
+              "awareOfChild": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfGender": [
+                "pc",
+                "Alex"
+              ]
+            },
+            {
+              "childId": 1,
+              "pregnancyId": 1,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "amber",
+                "eyeColour": "green",
+                "skinColour": "tan",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "m",
+              "identical": null,
+              "development": {
+                "location": "alex_cottage",
+                "birthLocation": "alex_cottage",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "AlexKid",
+              "coParents": [],
+              "awareOfChild": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfGender": [
+                "pc",
+                "Alex"
+              ]
+            }
+          ],
+          "childSelected": {
+            "childId": 0
+          },
+          "recentBirthId": 1,
+          "settings.humanPregnancyMonths": 9,
+          "settings.wolfPregnancyWeeks": 12,
+          "harperSeen": [],
+          "farm_work.cottage_clean": 0
         }
       }
     },
@@ -2583,6 +2892,160 @@
             "pronoun": "m",
             "gender": "m"
           }
+        },
+        "variables": {
+          "pregnancies": [
+            {
+              "pregnancyId": 0,
+              "carrier": "Alex",
+              "carrierSpecies": "human",
+              "donor": "pc",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "pc"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "alex_cottage",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": null,
+              "deliveredLocation": null,
+              "litterBorn": false,
+              "waterBreaking": true,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfCarrier": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfDonor": [
+                "pc",
+                "Alex"
+              ],
+              "talkedAbout": {
+                "pc": true
+              },
+              "playerLearnedFrom": "mirror"
+            },
+            {
+              "pregnancyId": 1,
+              "carrier": "Alex",
+              "carrierSpecies": "human",
+              "donor": "pc",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "pc"
+              ],
+              "conceivedDate": -60000000,
+              "conceivedLocation": "alex_cottage",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": 2000,
+              "deliveredLocation": "alex_cottage",
+              "litterBorn": true,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfCarrier": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfDonor": [
+                "pc",
+                "Alex"
+              ],
+              "talkedAbout": {
+                "pc": true
+              },
+              "playerLearnedFrom": "mirror"
+            }
+          ],
+          "childRecords": [
+            {
+              "childId": 0,
+              "pregnancyId": 0,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "amber",
+                "eyeColour": "green",
+                "skinColour": "tan",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "Alex",
+                "growth": 0,
+                "fed": 100,
+                "stress": 0,
+                "stage": "fetus"
+              },
+              "bornDate": null,
+              "name": "BumpAlex",
+              "coParents": [],
+              "awareOfChild": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfGender": [
+                "pc",
+                "Alex"
+              ]
+            },
+            {
+              "childId": 1,
+              "pregnancyId": 1,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "amber",
+                "eyeColour": "green",
+                "skinColour": "tan",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "m",
+              "identical": null,
+              "development": {
+                "location": "alex_cottage",
+                "birthLocation": "alex_cottage",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "AlexKid",
+              "coParents": [],
+              "awareOfChild": [
+                "pc",
+                "Alex"
+              ],
+              "awareOfGender": [
+                "pc",
+                "Alex"
+              ]
+            }
+          ],
+          "childSelected": {
+            "childId": 0
+          },
+          "recentBirthId": 1,
+          "settings.humanPregnancyMonths": 9,
+          "settings.wolfPregnancyWeeks": 12,
+          "harperSeen": []
         }
       }
     },
@@ -2623,6 +3086,265 @@
             "pronoun": "m",
             "gender": "m"
           }
+        },
+        "variables": {
+          "pregnancies": [
+            {
+              "pregnancyId": 0,
+              "carrier": "pc",
+              "carrierSpecies": "human",
+              "donor": "Black Wolf",
+              "donorSpecies": "wolf",
+              "possibleDonors": [
+                "Black Wolf"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "wolf_cave",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": 2000,
+              "deliveredLocation": "wolf_cave",
+              "litterBorn": true,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc"
+              ],
+              "awareOfCarrier": [
+                "pc"
+              ],
+              "awareOfDonor": [
+                "pc"
+              ],
+              "talkedAbout": {},
+              "playerLearnedFrom": "mirror"
+            },
+            {
+              "pregnancyId": 1,
+              "carrier": "pc",
+              "carrierSpecies": "human",
+              "donor": "Alex",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "Alex"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "alex_cottage",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": null,
+              "deliveredLocation": null,
+              "litterBorn": false,
+              "waterBreaking": true,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc"
+              ],
+              "awareOfCarrier": [
+                "pc"
+              ],
+              "awareOfDonor": [
+                "pc"
+              ],
+              "talkedAbout": {},
+              "playerLearnedFrom": "mirror"
+            },
+            {
+              "pregnancyId": 2,
+              "carrier": "Black Wolf",
+              "carrierSpecies": "wolf",
+              "donor": "pc",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "pc"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "wolf_cave",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": null,
+              "deliveredLocation": null,
+              "litterBorn": false,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [],
+              "awareOfCarrier": [],
+              "awareOfDonor": [],
+              "talkedAbout": {},
+              "playerLearnedFrom": null
+            }
+          ],
+          "childRecords": [
+            {
+              "childId": 0,
+              "pregnancyId": 0,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "black",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "m",
+              "identical": null,
+              "development": {
+                "location": "wolf_cave",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Pup",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 1,
+              "pregnancyId": 0,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "brown",
+                "eyeColour": "blue",
+                "skinColour": "light",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "home",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Kiddo",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 2,
+              "pregnancyId": 0,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "grey",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "wolf_cave",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Pup2",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 3,
+              "pregnancyId": 1,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "brown",
+                "eyeColour": "blue",
+                "skinColour": "light",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "pc",
+                "growth": 0,
+                "fed": 100,
+                "stress": 0,
+                "stage": "fetus"
+              },
+              "bornDate": null,
+              "name": "BumpHuman",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 4,
+              "pregnancyId": 2,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "black",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "m",
+              "identical": null,
+              "development": {
+                "location": "Black Wolf",
+                "growth": 0,
+                "fed": 100,
+                "stress": 0,
+                "stage": "fetus"
+              },
+              "bornDate": null,
+              "name": "BumpWolf",
+              "coParents": [],
+              "awareOfChild": [],
+              "awareOfGender": []
+            }
+          ],
+          "childSelected": {
+            "childId": 0
+          },
+          "recentBirthId": 0,
+          "settings.humanPregnancyMonths": 9,
+          "settings.wolfPregnancyWeeks": 12,
+          "pregnancyStats.humanToysUnlocked": true,
+          "harperSeen": []
         }
       }
     },
@@ -2676,7 +3398,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": false,
+              "waterBreaking": true,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -4806,6 +5528,267 @@
             "pronoun": "f",
             "gender": "f"
           }
+        },
+        "variables": {
+          "pregnancies": [
+            {
+              "pregnancyId": 0,
+              "carrier": "pc",
+              "carrierSpecies": "human",
+              "donor": "Black Wolf",
+              "donorSpecies": "wolf",
+              "possibleDonors": [
+                "Black Wolf"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "wolf_cave",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": 2000,
+              "deliveredLocation": "wolf_cave",
+              "litterBorn": true,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc"
+              ],
+              "awareOfCarrier": [
+                "pc"
+              ],
+              "awareOfDonor": [
+                "pc"
+              ],
+              "talkedAbout": {},
+              "playerLearnedFrom": "mirror"
+            },
+            {
+              "pregnancyId": 1,
+              "carrier": "pc",
+              "carrierSpecies": "human",
+              "donor": "Alex",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "Alex"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "alex_cottage",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": null,
+              "deliveredLocation": null,
+              "litterBorn": false,
+              "waterBreaking": true,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc"
+              ],
+              "awareOfCarrier": [
+                "pc"
+              ],
+              "awareOfDonor": [
+                "pc"
+              ],
+              "talkedAbout": {},
+              "playerLearnedFrom": "mirror"
+            },
+            {
+              "pregnancyId": 2,
+              "carrier": "Black Wolf",
+              "carrierSpecies": "wolf",
+              "donor": "pc",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "pc"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "wolf_cave",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": null,
+              "deliveredLocation": null,
+              "litterBorn": false,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [],
+              "awareOfCarrier": [],
+              "awareOfDonor": [],
+              "talkedAbout": {},
+              "playerLearnedFrom": null
+            }
+          ],
+          "childRecords": [
+            {
+              "childId": 0,
+              "pregnancyId": 0,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "black",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "m",
+              "identical": null,
+              "development": {
+                "location": "wolf_cave",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Pup",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 1,
+              "pregnancyId": 0,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "brown",
+                "eyeColour": "blue",
+                "skinColour": "light",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "home",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Kiddo",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 2,
+              "pregnancyId": 0,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "grey",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "wolf_cave",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Pup2",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 3,
+              "pregnancyId": 1,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "brown",
+                "eyeColour": "blue",
+                "skinColour": "light",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "pc",
+                "growth": 0,
+                "fed": 100,
+                "stress": 0,
+                "stage": "fetus"
+              },
+              "bornDate": null,
+              "name": "BumpHuman",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 4,
+              "pregnancyId": 2,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "black",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "m",
+              "identical": null,
+              "development": {
+                "location": "Black Wolf",
+                "growth": 0,
+                "fed": 100,
+                "stress": 0,
+                "stage": "fetus"
+              },
+              "bornDate": null,
+              "name": "BumpWolf",
+              "coParents": [],
+              "awareOfChild": [],
+              "awareOfGender": []
+            }
+          ],
+          "childSelected": {
+            "childId": 0
+          },
+          "recentBirthId": 0,
+          "settings.humanPregnancyMonths": 9,
+          "settings.wolfPregnancyWeeks": 12,
+          "pregnancyStats.humanToysUnlocked": true,
+          "mine": {
+            "birth": 0
+          }
         }
       }
     },
@@ -5388,6 +6371,792 @@
         }
       }
     },
+    "dol-0.5.13.8:passage:pregnancy-birth-asylum": {
+      "setup": {
+        "variables": {
+          "pregnancies": [
+            {
+              "pregnancyId": 0,
+              "carrier": "pc",
+              "carrierSpecies": "human",
+              "donor": "Black Wolf",
+              "donorSpecies": "wolf",
+              "possibleDonors": [
+                "Black Wolf"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "wolf_cave",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": 2000,
+              "deliveredLocation": "wolf_cave",
+              "litterBorn": true,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc"
+              ],
+              "awareOfCarrier": [
+                "pc"
+              ],
+              "awareOfDonor": [
+                "pc"
+              ],
+              "talkedAbout": {},
+              "playerLearnedFrom": "mirror"
+            },
+            {
+              "pregnancyId": 1,
+              "carrier": "pc",
+              "carrierSpecies": "human",
+              "donor": "Alex",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "Alex"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "alex_cottage",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": null,
+              "deliveredLocation": null,
+              "litterBorn": false,
+              "waterBreaking": true,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc"
+              ],
+              "awareOfCarrier": [
+                "pc"
+              ],
+              "awareOfDonor": [
+                "pc"
+              ],
+              "talkedAbout": {},
+              "playerLearnedFrom": "mirror"
+            },
+            {
+              "pregnancyId": 2,
+              "carrier": "Black Wolf",
+              "carrierSpecies": "wolf",
+              "donor": "pc",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "pc"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "wolf_cave",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": null,
+              "deliveredLocation": null,
+              "litterBorn": false,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [],
+              "awareOfCarrier": [],
+              "awareOfDonor": [],
+              "talkedAbout": {},
+              "playerLearnedFrom": null
+            }
+          ],
+          "childRecords": [
+            {
+              "childId": 0,
+              "pregnancyId": 0,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "black",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "m",
+              "identical": null,
+              "development": {
+                "location": "wolf_cave",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Pup",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 1,
+              "pregnancyId": 0,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "brown",
+                "eyeColour": "blue",
+                "skinColour": "light",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "home",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Kiddo",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 2,
+              "pregnancyId": 0,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "grey",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "wolf_cave",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Pup2",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 3,
+              "pregnancyId": 1,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "brown",
+                "eyeColour": "blue",
+                "skinColour": "light",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "pc",
+                "growth": 0,
+                "fed": 100,
+                "stress": 0,
+                "stage": "fetus"
+              },
+              "bornDate": null,
+              "name": "BumpHuman",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 4,
+              "pregnancyId": 2,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "black",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "m",
+              "identical": null,
+              "development": {
+                "location": "Black Wolf",
+                "growth": 0,
+                "fed": 100,
+                "stress": 0,
+                "stage": "fetus"
+              },
+              "bornDate": null,
+              "name": "BumpWolf",
+              "coParents": [],
+              "awareOfChild": [],
+              "awareOfGender": []
+            }
+          ],
+          "childSelected": {
+            "childId": 0
+          },
+          "recentBirthId": 0,
+          "settings.humanPregnancyMonths": 9,
+          "settings.wolfPregnancyWeeks": 12,
+          "pregnancyStats.humanToysUnlocked": true
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:pregnancy-birth-forest-shop": {
+      "setup": {
+        "variables": {
+          "pregnancies": [
+            {
+              "pregnancyId": 0,
+              "carrier": "pc",
+              "carrierSpecies": "human",
+              "donor": "Black Wolf",
+              "donorSpecies": "wolf",
+              "possibleDonors": [
+                "Black Wolf"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "wolf_cave",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": 2000,
+              "deliveredLocation": "wolf_cave",
+              "litterBorn": true,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc"
+              ],
+              "awareOfCarrier": [
+                "pc"
+              ],
+              "awareOfDonor": [
+                "pc"
+              ],
+              "talkedAbout": {},
+              "playerLearnedFrom": "mirror"
+            },
+            {
+              "pregnancyId": 1,
+              "carrier": "pc",
+              "carrierSpecies": "human",
+              "donor": "Alex",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "Alex"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "alex_cottage",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": null,
+              "deliveredLocation": null,
+              "litterBorn": false,
+              "waterBreaking": true,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc"
+              ],
+              "awareOfCarrier": [
+                "pc"
+              ],
+              "awareOfDonor": [
+                "pc"
+              ],
+              "talkedAbout": {},
+              "playerLearnedFrom": "mirror"
+            },
+            {
+              "pregnancyId": 2,
+              "carrier": "Black Wolf",
+              "carrierSpecies": "wolf",
+              "donor": "pc",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "pc"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "wolf_cave",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": null,
+              "deliveredLocation": null,
+              "litterBorn": false,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [],
+              "awareOfCarrier": [],
+              "awareOfDonor": [],
+              "talkedAbout": {},
+              "playerLearnedFrom": null
+            }
+          ],
+          "childRecords": [
+            {
+              "childId": 0,
+              "pregnancyId": 0,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "black",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "m",
+              "identical": null,
+              "development": {
+                "location": "wolf_cave",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Pup",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 1,
+              "pregnancyId": 0,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "brown",
+                "eyeColour": "blue",
+                "skinColour": "light",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "home",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Kiddo",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 2,
+              "pregnancyId": 0,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "grey",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "wolf_cave",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Pup2",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 3,
+              "pregnancyId": 1,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "brown",
+                "eyeColour": "blue",
+                "skinColour": "light",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "pc",
+                "growth": 0,
+                "fed": 100,
+                "stress": 0,
+                "stage": "fetus"
+              },
+              "bornDate": null,
+              "name": "BumpHuman",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 4,
+              "pregnancyId": 2,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "black",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "m",
+              "identical": null,
+              "development": {
+                "location": "Black Wolf",
+                "growth": 0,
+                "fed": 100,
+                "stress": 0,
+                "stage": "fetus"
+              },
+              "bornDate": null,
+              "name": "BumpWolf",
+              "coParents": [],
+              "awareOfChild": [],
+              "awareOfGender": []
+            }
+          ],
+          "childSelected": {
+            "childId": 0
+          },
+          "recentBirthId": 0,
+          "settings.humanPregnancyMonths": 9,
+          "settings.wolfPregnancyWeeks": 12,
+          "pregnancyStats.humanToysUnlocked": true
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:pregnancy-birth-hospital": {
+      "setup": {
+        "variables": {
+          "pregnancies": [
+            {
+              "pregnancyId": 0,
+              "carrier": "pc",
+              "carrierSpecies": "human",
+              "donor": "Black Wolf",
+              "donorSpecies": "wolf",
+              "possibleDonors": [
+                "Black Wolf"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "wolf_cave",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": 2000,
+              "deliveredLocation": "wolf_cave",
+              "litterBorn": true,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc"
+              ],
+              "awareOfCarrier": [
+                "pc"
+              ],
+              "awareOfDonor": [
+                "pc"
+              ],
+              "talkedAbout": {},
+              "playerLearnedFrom": "mirror"
+            },
+            {
+              "pregnancyId": 1,
+              "carrier": "pc",
+              "carrierSpecies": "human",
+              "donor": "Alex",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "Alex"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "alex_cottage",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": null,
+              "deliveredLocation": null,
+              "litterBorn": false,
+              "waterBreaking": true,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc"
+              ],
+              "awareOfCarrier": [
+                "pc"
+              ],
+              "awareOfDonor": [
+                "pc"
+              ],
+              "talkedAbout": {},
+              "playerLearnedFrom": "mirror"
+            },
+            {
+              "pregnancyId": 2,
+              "carrier": "Black Wolf",
+              "carrierSpecies": "wolf",
+              "donor": "pc",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "pc"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "wolf_cave",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": null,
+              "deliveredLocation": null,
+              "litterBorn": false,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [],
+              "awareOfCarrier": [],
+              "awareOfDonor": [],
+              "talkedAbout": {},
+              "playerLearnedFrom": null
+            }
+          ],
+          "childRecords": [
+            {
+              "childId": 0,
+              "pregnancyId": 0,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "black",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "m",
+              "identical": null,
+              "development": {
+                "location": "wolf_cave",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Pup",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 1,
+              "pregnancyId": 0,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "brown",
+                "eyeColour": "blue",
+                "skinColour": "light",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "home",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Kiddo",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 2,
+              "pregnancyId": 0,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "grey",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "wolf_cave",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Pup2",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 3,
+              "pregnancyId": 1,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "brown",
+                "eyeColour": "blue",
+                "skinColour": "light",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "pc",
+                "growth": 0,
+                "fed": 100,
+                "stress": 0,
+                "stage": "fetus"
+              },
+              "bornDate": null,
+              "name": "BumpHuman",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 4,
+              "pregnancyId": 2,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "black",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "m",
+              "identical": null,
+              "development": {
+                "location": "Black Wolf",
+                "growth": 0,
+                "fed": 100,
+                "stress": 0,
+                "stage": "fetus"
+              },
+              "bornDate": null,
+              "name": "BumpWolf",
+              "coParents": [],
+              "awareOfChild": [],
+              "awareOfGender": []
+            }
+          ],
+          "childSelected": {
+            "childId": 0
+          },
+          "recentBirthId": 0,
+          "settings.humanPregnancyMonths": 9,
+          "settings.wolfPregnancyWeeks": 12,
+          "pregnancyStats.humanToysUnlocked": true
+        }
+      }
+    },
     "dol-0.5.13.8:passage:pregnancy-birth-hospital-alex": {
       "setup": {
         "variables": {
@@ -5438,7 +7207,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": false,
+              "waterBreaking": true,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -5649,6 +7418,268 @@
         }
       }
     },
+    "dol-0.5.13.8:passage:pregnancy-birth-livestock": {
+      "setup": {
+        "variables": {
+          "pregnancies": [
+            {
+              "pregnancyId": 0,
+              "carrier": "pc",
+              "carrierSpecies": "human",
+              "donor": "Black Wolf",
+              "donorSpecies": "wolf",
+              "possibleDonors": [
+                "Black Wolf"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "wolf_cave",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": 2000,
+              "deliveredLocation": "wolf_cave",
+              "litterBorn": true,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc"
+              ],
+              "awareOfCarrier": [
+                "pc"
+              ],
+              "awareOfDonor": [
+                "pc"
+              ],
+              "talkedAbout": {},
+              "playerLearnedFrom": "mirror"
+            },
+            {
+              "pregnancyId": 1,
+              "carrier": "pc",
+              "carrierSpecies": "human",
+              "donor": "Alex",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "Alex"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "alex_cottage",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": null,
+              "deliveredLocation": null,
+              "litterBorn": false,
+              "waterBreaking": true,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc"
+              ],
+              "awareOfCarrier": [
+                "pc"
+              ],
+              "awareOfDonor": [
+                "pc"
+              ],
+              "talkedAbout": {},
+              "playerLearnedFrom": "mirror"
+            },
+            {
+              "pregnancyId": 2,
+              "carrier": "Black Wolf",
+              "carrierSpecies": "wolf",
+              "donor": "pc",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "pc"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "wolf_cave",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": null,
+              "deliveredLocation": null,
+              "litterBorn": false,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [],
+              "awareOfCarrier": [],
+              "awareOfDonor": [],
+              "talkedAbout": {},
+              "playerLearnedFrom": null
+            }
+          ],
+          "childRecords": [
+            {
+              "childId": 0,
+              "pregnancyId": 0,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "black",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "m",
+              "identical": null,
+              "development": {
+                "location": "wolf_cave",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Pup",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 1,
+              "pregnancyId": 0,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "brown",
+                "eyeColour": "blue",
+                "skinColour": "light",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "home",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Kiddo",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 2,
+              "pregnancyId": 0,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "grey",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "wolf_cave",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Pup2",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 3,
+              "pregnancyId": 1,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "brown",
+                "eyeColour": "blue",
+                "skinColour": "light",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "pc",
+                "growth": 0,
+                "fed": 100,
+                "stress": 0,
+                "stage": "fetus"
+              },
+              "bornDate": null,
+              "name": "BumpHuman",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 4,
+              "pregnancyId": 2,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "black",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "m",
+              "identical": null,
+              "development": {
+                "location": "Black Wolf",
+                "growth": 0,
+                "fed": 100,
+                "stress": 0,
+                "stage": "fetus"
+              },
+              "bornDate": null,
+              "name": "BumpWolf",
+              "coParents": [],
+              "awareOfChild": [],
+              "awareOfGender": []
+            }
+          ],
+          "childSelected": {
+            "childId": 0
+          },
+          "recentBirthId": 0,
+          "settings.humanPregnancyMonths": 9,
+          "settings.wolfPregnancyWeeks": 12,
+          "pregnancyStats.humanToysUnlocked": true
+        }
+      }
+    },
     "dol-0.5.13.8:passage:pregnancy-birth-prison": {
       "setup": {
         "variables": {
@@ -5659,7 +7690,263 @@
             "active_punishments": [],
             "punishments": []
           },
-          "prisonerBrands": []
+          "prisonerBrands": [],
+          "pregnancies": [
+            {
+              "pregnancyId": 0,
+              "carrier": "pc",
+              "carrierSpecies": "human",
+              "donor": "Black Wolf",
+              "donorSpecies": "wolf",
+              "possibleDonors": [
+                "Black Wolf"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "wolf_cave",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": 2000,
+              "deliveredLocation": "wolf_cave",
+              "litterBorn": true,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc"
+              ],
+              "awareOfCarrier": [
+                "pc"
+              ],
+              "awareOfDonor": [
+                "pc"
+              ],
+              "talkedAbout": {},
+              "playerLearnedFrom": "mirror"
+            },
+            {
+              "pregnancyId": 1,
+              "carrier": "pc",
+              "carrierSpecies": "human",
+              "donor": "Alex",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "Alex"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "alex_cottage",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": null,
+              "deliveredLocation": null,
+              "litterBorn": false,
+              "waterBreaking": true,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc"
+              ],
+              "awareOfCarrier": [
+                "pc"
+              ],
+              "awareOfDonor": [
+                "pc"
+              ],
+              "talkedAbout": {},
+              "playerLearnedFrom": "mirror"
+            },
+            {
+              "pregnancyId": 2,
+              "carrier": "Black Wolf",
+              "carrierSpecies": "wolf",
+              "donor": "pc",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "pc"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "wolf_cave",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": null,
+              "deliveredLocation": null,
+              "litterBorn": false,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [],
+              "awareOfCarrier": [],
+              "awareOfDonor": [],
+              "talkedAbout": {},
+              "playerLearnedFrom": null
+            }
+          ],
+          "childRecords": [
+            {
+              "childId": 0,
+              "pregnancyId": 0,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "black",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "m",
+              "identical": null,
+              "development": {
+                "location": "wolf_cave",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Pup",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 1,
+              "pregnancyId": 0,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "brown",
+                "eyeColour": "blue",
+                "skinColour": "light",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "home",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Kiddo",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 2,
+              "pregnancyId": 0,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "grey",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "wolf_cave",
+                "growth": 1,
+                "fed": 100,
+                "stress": 0,
+                "stage": "child"
+              },
+              "bornDate": 2000,
+              "name": "Pup2",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 3,
+              "pregnancyId": 1,
+              "species": "human",
+              "features": {
+                "size": "normal",
+                "hairColour": "brown",
+                "eyeColour": "blue",
+                "skinColour": "light",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "pc",
+                "growth": 0,
+                "fed": 100,
+                "stress": 0,
+                "stage": "fetus"
+              },
+              "bornDate": null,
+              "name": "BumpHuman",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            },
+            {
+              "childId": 4,
+              "pregnancyId": 2,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "black",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "m",
+              "identical": null,
+              "development": {
+                "location": "Black Wolf",
+                "growth": 0,
+                "fed": 100,
+                "stress": 0,
+                "stage": "fetus"
+              },
+              "bornDate": null,
+              "name": "BumpWolf",
+              "coParents": [],
+              "awareOfChild": [],
+              "awareOfGender": []
+            }
+          ],
+          "childSelected": {
+            "childId": 0
+          },
+          "recentBirthId": 0,
+          "settings.humanPregnancyMonths": 9,
+          "settings.wolfPregnancyWeeks": 12,
+          "pregnancyStats.humanToysUnlocked": true
         },
         "npcs": {
           "0": {
@@ -5674,6 +7961,109 @@
             "pronoun": "m",
             "gender": "m"
           }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:pregnancy-birth-wolf-rescue": {
+      "setup": {
+        "variables": {
+          "pregnancies": [
+            {
+              "pregnancyId": 0,
+              "carrier": "pc",
+              "carrierSpecies": "human",
+              "donor": "Black Wolf",
+              "donorSpecies": "wolf",
+              "possibleDonors": [
+                "Black Wolf"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "wolf_cave",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": null,
+              "deliveredLocation": null,
+              "litterBorn": false,
+              "waterBreaking": true,
+              "birthInProgress": false,
+              "awareOfPregnancy": [
+                "pc"
+              ],
+              "awareOfCarrier": [
+                "pc"
+              ],
+              "awareOfDonor": [
+                "pc"
+              ],
+              "talkedAbout": {},
+              "playerLearnedFrom": "mirror"
+            },
+            {
+              "pregnancyId": 2,
+              "carrier": "Black Wolf",
+              "carrierSpecies": "wolf",
+              "donor": "pc",
+              "donorSpecies": "human",
+              "possibleDonors": [
+                "pc"
+              ],
+              "conceivedDate": -30000000,
+              "conceivedLocation": "wolf_cave",
+              "gestationVariance": 1,
+              "orifice": "vagina",
+              "deliveredDate": null,
+              "deliveredLocation": null,
+              "litterBorn": false,
+              "waterBreaking": false,
+              "birthInProgress": false,
+              "awareOfPregnancy": [],
+              "awareOfCarrier": [],
+              "awareOfDonor": [],
+              "talkedAbout": {},
+              "playerLearnedFrom": null
+            }
+          ],
+          "childRecords": [
+            {
+              "childId": 0,
+              "pregnancyId": 0,
+              "species": "wolf",
+              "features": {
+                "size": "normal",
+                "hairColour": "black",
+                "eyeColour": "yellow",
+                "skinColour": "dark",
+                "monster": 0,
+                "divine": false,
+                "beastTransform": false,
+                "clothes": "none"
+              },
+              "gender": "f",
+              "identical": null,
+              "development": {
+                "location": "pc",
+                "growth": 0,
+                "fed": 100,
+                "stress": 0,
+                "stage": "fetus"
+              },
+              "bornDate": null,
+              "name": "BumpPup",
+              "coParents": [],
+              "awareOfChild": [
+                "pc"
+              ],
+              "awareOfGender": [
+                "pc"
+              ]
+            }
+          ],
+          "childSelected": {
+            "childId": 0
+          },
+          "recentBirthId": 0,
+          "settings.humanPregnancyMonths": 9,
+          "settings.wolfPregnancyWeeks": 12
         }
       }
     },
@@ -7633,7 +10023,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": false,
+              "waterBreaking": true,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -9276,7 +11666,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": false,
+              "waterBreaking": true,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -10341,7 +12731,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": false,
+              "waterBreaking": true,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -10658,7 +13048,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": false,
+              "waterBreaking": true,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -16722,7 +19112,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": false,
+              "waterBreaking": true,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -23758,7 +26148,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": false,
+              "waterBreaking": true,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -24022,7 +26412,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": false,
+              "waterBreaking": true,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -24286,7 +26676,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": false,
+              "waterBreaking": true,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -24555,7 +26945,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": false,
+              "waterBreaking": true,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -24822,7 +27212,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": false,
+              "waterBreaking": true,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -25088,7 +27478,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": false,
+              "waterBreaking": true,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -25356,7 +27746,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": false,
+              "waterBreaking": true,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -25620,7 +28010,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": false,
+              "waterBreaking": true,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -25888,7 +28278,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": false,
+              "waterBreaking": true,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"
@@ -26162,7 +28552,7 @@
               "deliveredDate": null,
               "deliveredLocation": null,
               "litterBorn": false,
-              "waterBreaking": false,
+              "waterBreaking": true,
               "birthInProgress": false,
               "awareOfPregnancy": [
                 "pc"

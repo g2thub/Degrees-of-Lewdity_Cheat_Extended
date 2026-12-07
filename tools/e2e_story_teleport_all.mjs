@@ -19,7 +19,107 @@ import {
 
 const require = createRequire(import.meta.url);
 const REBOOT_EVERY_RUNS = 150;
-const RAW_ERROR_TEXT_RE = /Error:\s*<<|Error:\s*cannot execute macro|An error has occurred|\[object Object\]/i;
+export const MAX_PLAYTHROUGH_STEPS = 12;
+export const MAX_COMBAT_TURNS = 3;
+export const MAX_SAME_PASSAGE_CLICKS = 3;
+export const RAW_ERROR_TEXT_RE = /Error:\s*<<|Error:\s*cannot execute macro|An error has occurred|\[object Object\]|has no usable links|Illegal invocation|Error (?:Pregnancy|Children) Objects? not found|Corrupted variables have been detected/i;
+
+export const HUB_PASSAGES = new Set([
+  "Bedroom", "Orphanage",
+  "Domus Street", "Barb Street", "Connudatus Street", "Cliff Street", "Danube Street",
+  "High Street", "Harvest Street", "Mer Street", "Nightingale Street", "Oxford Street",
+  "Starfish Street", "Wolf Street", "Elk Street",
+  "Park", "Beach", "Forest", "Moor", "Lake Shore", "Farmland", "Farm Work", "Farm Cottage",
+  "School Hallways", "School Front Courtyard", "School Rear Courtyard",
+  "Hospital front", "Police Station", "Prison Cell", "Prison Yard", "Asylum",
+  "Strip Club", "Brothel", "Docks", "Underground Cell", "Wolf Cave", "Wolf Cave Clearing",
+  "Bird Tower", "Island", "Eden Cabin", "Eden Clearing", "Pirate Deck", "Sewers",
+  "Temple", "Forest Shop", "Forest Shop Entrance", "Shopping Centre",
+  "Alleyways", "Commercial alleyways", "Industrial alleyways", "Residential alleyways",
+  "Bus", "Bus Station", "Town", "Start", "Start2", "Sea", "Bog",
+  "Farm Road 1", "Farm Road 2", "Farm Road 3", "Farm Road 4", "Farm Road 5", "Farm Road 6",
+  "Lake Ruin", "Prison Block", "Mines",
+]);
+
+export function isHubPassage(title) {
+  return typeof title === "string" && HUB_PASSAGES.has(title.trim());
+}
+
+export function isLiveEligibleRecipe(recipe) {
+  return !(recipe?.trigger?.kind === "chain" && recipe?.defaultMode !== "live");
+}
+
+export function candidateClickKey(candidate = {}) {
+  const tag = String(candidate.tag || "").toUpperCase();
+  const text = String(candidate.text || "").trim();
+  const dataPassage = String(candidate.dataPassage || "").trim();
+  if (!text && !dataPassage) {
+    return `${tag}|#${candidate.index ?? ""}`;
+  }
+  return `${tag}|${text}|${dataPassage}`;
+}
+
+export function pickNextActionLink(candidates = [], context = {}) {
+  if (!Array.isArray(candidates) || candidates.length === 0) return null;
+  const currentPassage = typeof context.currentPassage === "string" ? context.currentPassage : "";
+  const visitedPassages = context.visitedPassages instanceof Set
+    ? context.visitedPassages
+    : new Set(Array.isArray(context.visitedPassages) ? context.visitedPassages : []);
+  const clickedKeys = context.clickedKeys instanceof Set
+    ? context.clickedKeys
+    : new Set(Array.isArray(context.clickedKeys) ? context.clickedKeys : []);
+  const inCombat = Boolean(context.inCombat);
+
+  const eligible = candidates.filter(c => {
+    if (!c || c.disabled || c.hidden) return false;
+    const text = String(c.text || "").trim();
+    if (/^random name$/i.test(text)) return false;
+    if (!text && !c.dataPassage && !c.inNextContainer) return false;
+    return true;
+  });
+  if (eligible.length === 0) return null;
+
+  const nonNoNumberify = eligible.filter(c => !c.isNoNumberify);
+  const pool = nonNoNumberify.length > 0 ? nonNoNumberify : eligible;
+  const isNextLike = c => c.inNextContainer === true || /^(next|continue|proceed|继续)/i.test(String(c.text || "").trim());
+  const isPositiveJsAction = c => c.inNextContainer === true || /^(next|continue|proceed|ok|confirm|accept|yes|继续|确认)/i.test(String(c.text || "").trim());
+  const notClicked = c => !clickedKeys.has(candidateClickKey(c));
+
+  // Tier 1 (combat): advance combat round via #next / Continue
+  if (inCombat) {
+    const unclickedCombatNext = pool.find(c => notClicked(c) && isNextLike(c));
+    if (unclickedCombatNext) return unclickedCombatNext;
+    const anyCombatNext = pool.find(c => isNextLike(c));
+    if (anyCombatNext) return anyCombatNext;
+  }
+
+  // Tier 2 (story progression): unvisited dataPassage !== currentPassage
+  const unvisitedData = pool.filter(
+    c => typeof c.dataPassage === "string" && c.dataPassage.trim() !== ""
+      && c.dataPassage !== currentPassage
+      && !visitedPassages.has(c.dataPassage),
+  );
+  if (unvisitedData.length > 0) {
+    const nonHubUnvisited = unvisitedData.filter(c => !isHubPassage(c.dataPassage));
+    const preferredBucket = nonHubUnvisited.length > 0 ? nonHubUnvisited : unvisitedData;
+    return preferredBucket.find(isNextLike) || preferredBucket[0];
+  }
+
+  // Tier 3 (JS/macro navigation links without dataPassage)
+  const jsPool = pool.filter(c => (!c.dataPassage || !String(c.dataPassage).trim()) && !c.isNoNumberify && notClicked(c));
+  if (jsPool.length > 0) {
+    return jsPool.find(isPositiveJsAction) || jsPool.find(c => c.isInternalLink) || jsPool[0];
+  }
+
+  // Tier 4 (fallback revisit/hub exit)
+  const diffPassageUnclicked = pool.find(
+    c => c.dataPassage && c.dataPassage !== currentPassage && notClicked(c),
+  );
+  if (diffPassageUnclicked) return diffPassageUnclicked;
+  const diffPassageAny = pool.find(c => c.dataPassage && c.dataPassage !== currentPassage);
+  if (diffPassageAny) return diffPassageAny;
+  return pool.find(notClicked) || null;
+}
 
 /**
  * Partition an array deterministically across shards using modulo distribution.
@@ -154,6 +254,12 @@ export function evaluateTeleportProbe(probe = {}, options = {}) {
   }
   if (Array.isArray(probe.uiLaunchErrors) && probe.uiLaunchErrors.length > 0) {
     reasons.push("ui-launch-error-banner");
+  }
+
+  if (Array.isArray(probe.multiStepReasons) && probe.multiStepReasons.length > 0) {
+    for (const r of probe.multiStepReasons) {
+      reasons.push(r);
+    }
   }
 
   if (mode === "sandbox") {
@@ -488,7 +594,9 @@ async function readDomRuntimeProbe(page) {
     const sandbox = window.setup?.CEStorySandbox;
     const runtime = window.setup?.CEStoryRuntime;
     const errNodes = Array.from(
-      document.querySelectorAll("#passages .error, #passages .error-view, #passages .error-source, #error-reporter .error-view"),
+      document.querySelectorAll(
+        "#passages .error, #passages .error-view, #passages .error-source, #error-reporter .error-view, #customOverlay .error, #customOverlay .error-view, #customOverlay .error-source",
+      ),
     );
     const domErrors = errNodes
       .map(el => String(el.textContent || "").trim())
@@ -504,9 +612,64 @@ async function readDomRuntimeProbe(page) {
       : [];
     const passageContainer = document.querySelector("#passages .passage") || document.querySelector("#passages");
     const passageText = String(passageContainer?.innerText ?? passageContainer?.textContent ?? "").trim();
-    const links = document.querySelectorAll(
-      '#passages a.link-internal, #passages a.macro-link, #passages a[data-passage], #passages button.macro-button, #passages .link-internal, #passages a, #passages button, #passages input[type="button"], #passages input[type="submit"]',
-    );
+
+    const EXCLUDE_ANCESTORS = "#exportWarning, #customOverlayContainer, #debugOverlay, #CE-story-sandbox-bar, #ui-bar, #ui-dialog, .hidden";
+    const rawLinks = passageContainer
+      ? Array.from(passageContainer.querySelectorAll('a, button, input[type="button"], input[type="submit"], .link-internal'))
+      : [];
+    const visibleEls = [];
+    const candidates = [];
+    const seenEls = new Set();
+    for (const el of rawLinks) {
+      if (!el || seenEls.has(el)) continue;
+      if (el.closest(EXCLUDE_ANCESTORS)) continue;
+      if (el.matches('a.link-external, [disabled], [aria-hidden="true"]') || el.disabled) continue;
+      const tag = (el.tagName || "").toUpperCase();
+      if (tag !== "A" && tag !== "BUTTON" && tag !== "INPUT") {
+        if (!el.classList.contains("link-internal") || el.querySelector("a, button, input")) continue;
+      }
+      if (tag === "A") {
+        const hasAction = el.hasAttribute("data-passage")
+          || el.hasAttribute("href")
+          || el.hasAttribute("onclick")
+          || el.classList.contains("link-internal")
+          || el.classList.contains("macro-link");
+        if (!hasAction) continue;
+      }
+      let cur = el;
+      let isVisible = true;
+      while (cur && cur !== document.body) {
+        if (cur.classList?.contains("hidden")) {
+          isVisible = false;
+          break;
+        }
+        const cs = window.getComputedStyle(cur);
+        if (!cs || cs.display === "none" || cs.visibility === "hidden") {
+          isVisible = false;
+          break;
+        }
+        cur = cur.parentElement;
+      }
+      if (!isVisible) continue;
+      seenEls.add(el);
+      const index = visibleEls.length;
+      visibleEls.push(el);
+      const text = tag === "INPUT"
+        ? String(el.value || "").trim()
+        : String(el.innerText ?? el.textContent ?? "").trim();
+      const dataPassage = String(el.getAttribute("data-passage") || "").trim();
+      candidates.push({
+        index,
+        tag,
+        text: text.slice(0, 120),
+        dataPassage,
+        inNextContainer: Boolean(el.closest("#next")),
+        isInternalLink: el.classList.contains("link-internal") || el.classList.contains("macro-link") || Boolean(dataPassage),
+        isNoNumberify: Boolean(el.closest(".no-numberify")),
+      });
+    }
+    window.__ceLastStepClickables = visibleEls;
+
     const overlay = document.getElementById("customOverlay");
     const overlayVisible = Boolean(
       overlay
@@ -524,11 +687,14 @@ async function readDomRuntimeProbe(page) {
       genitalsName: vars?.worn?.genitals?.name ?? null,
       sandboxActive: Boolean(sandbox?.isActive?.()),
       pendingRuntime: Boolean(runtime?.getPending?.()),
+      inCombat: vars?.combat === 1,
+      hasUsableLinkFlag: Boolean(state?.temporary?.link),
       domErrors,
       dolErrorsLog,
       endEventError: vars.endeventerror ?? null,
       passageText,
-      linkCount: links.length,
+      linkCount: visibleEls.length,
+      candidates,
       overlayVisible,
     };
   });
@@ -559,6 +725,206 @@ function poolPinIdLabel(recipe) {
   const trigger = recipe?.trigger || {};
   if (trigger.kind !== "pool-pin") return null;
   return trigger.pinId || trigger.poolEventId || trigger.event || trigger.target || trigger.eventId || null;
+}
+
+async function runPlaythroughSteps(session, mode, step0Probe) {
+  let curDom = step0Probe;
+  const visitedPassages = new Set(curDom.currentPassage ? [curDom.currentPassage] : []);
+  const clickedKeys = new Set();
+  let combatTurnCount = curDom.inCombat ? 1 : 0;
+  let samePassageClicks = 0;
+  let stepsCompleted = 0;
+  let stopReason = null;
+  let failedStepIndex = null;
+  let failedPassage = null;
+  let failedFromPassage = null;
+  let failedClickedLink = null;
+  const multiStepReasons = [];
+  const stepTrail = [
+    {
+      step: 0,
+      passage: curDom.currentPassage,
+      linkText: null,
+      linkCount: curDom.linkCount,
+      ok: true,
+    },
+  ];
+  const mergedErrors = {
+    domErrors: [],
+    dolErrorsLog: [],
+    pageErrors: [],
+    blockingConsoleErrors: [],
+    httpErrors: [],
+    requestFailures: [],
+    endEventError: null,
+    hasRawErrorText: false,
+    rawErrorTextMatch: null,
+    passageSnippet: null,
+  };
+
+  for (let stepIdx = 1; stepIdx <= MAX_PLAYTHROUGH_STEPS; stepIdx += 1) {
+    if (stepIdx > 1 && isHubPassage(curDom.currentPassage) && curDom.currentPassage !== step0Probe.currentPassage) {
+      stopReason = "reached-hub";
+      break;
+    }
+    if (curDom.inCombat && combatTurnCount >= MAX_COMBAT_TURNS) {
+      stopReason = "combat-turns-verified";
+      break;
+    }
+
+    const chosen = pickNextActionLink(curDom.candidates, {
+      currentPassage: curDom.currentPassage,
+      visitedPassages,
+      inCombat: curDom.inCombat,
+      clickedKeys,
+    });
+    if (!chosen) {
+      stopReason = "no-more-links";
+      break;
+    }
+
+    const fromPassage = curDom.currentPassage;
+    resetCollectors(session.collectors);
+    let clickRes;
+    try {
+      clickRes = await session.page.evaluate(index => {
+        const sc = window.SugarCube || {};
+        const state = sc.State || window.State;
+        if (Array.isArray(window.Errors?.log)) window.Errors.log.length = 0;
+        if (state?.variables) delete state.variables.endeventerror;
+        const els = window.__ceLastStepClickables;
+        const target = Array.isArray(els) ? els[index] : null;
+        if (!target || !target.isConnected) {
+          return { clicked: false, reason: "stale-or-missing-element" };
+        }
+        target.click();
+        return { clicked: true };
+      }, chosen.index);
+    } catch (err) {
+      clickRes = { clicked: false, reason: "eval-throw", error: err?.stack || err?.message || String(err) };
+    }
+
+    if (clickRes?.clicked) {
+      try {
+        await waitForEngineIdle(session.page, 5000);
+      } catch {
+        // Evaluated via pendingRuntime below.
+      }
+      await waitTwoRafs(session.page);
+    }
+
+    const stepNet = snapshotCollectorErrors(session.collectors);
+    const stepDom = await readDomRuntimeProbe(session.page);
+    stepsCompleted += 1;
+
+    const rawStepReasons = [];
+    if (!clickRes?.clicked) rawStepReasons.push(`step-click-failed:${clickRes?.reason || "unknown"}`);
+    if (stepNet.pageErrors.length > 0) rawStepReasons.push("pageerror");
+    if (stepNet.blockingConsoleErrors.length > 0) rawStepReasons.push("blocking-console-error");
+    if (stepNet.httpErrors.length > 0) rawStepReasons.push("http-error");
+    if (stepNet.requestFailures.length > 0) rawStepReasons.push("request-failed");
+    if (stepDom.domErrors.length > 0) rawStepReasons.push("dom-error");
+    if (stepDom.dolErrorsLog.length > 0) rawStepReasons.push("dol-errors-log");
+    if (stepDom.endEventError) rawStepReasons.push("endeventerror");
+    if (stepDom.hasRawErrorText) rawStepReasons.push("raw-error-text");
+    if (stepDom.passageEmpty) rawStepReasons.push("empty-passage");
+    if (!(Number(stepDom.linkCount) > 0)) rawStepReasons.push("zero-links");
+    if (stepDom.pendingRuntime) rawStepReasons.push("pending-runtime-not-settled");
+    if (mode === "sandbox" && stepDom.sandboxActive !== true) rawStepReasons.push("sandbox-lost-during-playthrough");
+
+    if (rawStepReasons.length > 0) {
+      stopReason = "step-error";
+      failedStepIndex = stepIdx;
+      failedPassage = stepDom.currentPassage;
+      failedFromPassage = fromPassage;
+      failedClickedLink = chosen.text || chosen.dataPassage || null;
+      for (const r of rawStepReasons) {
+        multiStepReasons.push(`step-${stepIdx}:${r}`);
+      }
+      mergedErrors.domErrors.push(...stepDom.domErrors);
+      mergedErrors.dolErrorsLog.push(...stepDom.dolErrorsLog);
+      mergedErrors.pageErrors.push(...stepNet.pageErrors);
+      mergedErrors.blockingConsoleErrors.push(...stepNet.blockingConsoleErrors);
+      mergedErrors.httpErrors.push(...stepNet.httpErrors);
+      mergedErrors.requestFailures.push(...stepNet.requestFailures);
+      if (stepDom.endEventError && !mergedErrors.endEventError) mergedErrors.endEventError = stepDom.endEventError;
+      if (stepDom.hasRawErrorText) {
+        mergedErrors.hasRawErrorText = true;
+        mergedErrors.rawErrorTextMatch = stepDom.rawErrorTextMatch;
+      }
+      mergedErrors.passageSnippet = stepDom.passageSnippet;
+      stepTrail.push({
+        step: stepIdx,
+        passage: stepDom.currentPassage,
+        linkText: chosen.text || null,
+        linkCount: stepDom.linkCount,
+        ok: false,
+        reasons: rawStepReasons,
+      });
+      curDom = stepDom;
+      break;
+    }
+
+    stepTrail.push({
+      step: stepIdx,
+      passage: stepDom.currentPassage,
+      linkText: chosen.text || null,
+      linkCount: stepDom.linkCount,
+      ok: true,
+    });
+
+    if (stepDom.currentPassage === fromPassage) {
+      if (stepDom.inCombat) {
+        combatTurnCount += 1;
+        if (combatTurnCount >= MAX_COMBAT_TURNS) {
+          stopReason = "combat-turns-verified";
+          curDom = stepDom;
+          break;
+        }
+      } else {
+        samePassageClicks += 1;
+        clickedKeys.add(candidateClickKey(chosen));
+        if (samePassageClicks >= MAX_SAME_PASSAGE_CLICKS) {
+          stopReason = "in-place-settled";
+          curDom = stepDom;
+          break;
+        }
+      }
+    } else {
+      samePassageClicks = 0;
+      clickedKeys.clear();
+      if (stepDom.inCombat) combatTurnCount += 1;
+      if (visitedPassages.has(stepDom.currentPassage) && !stepDom.inCombat) {
+        stopReason = "visited-cycle";
+        curDom = stepDom;
+        break;
+      }
+      if (isHubPassage(stepDom.currentPassage) && stepDom.currentPassage !== step0Probe.currentPassage) {
+        stopReason = "reached-hub";
+        curDom = stepDom;
+        break;
+      }
+      if (stepDom.currentPassage) visitedPassages.add(stepDom.currentPassage);
+    }
+    curDom = stepDom;
+  }
+
+  if (!stopReason) {
+    stopReason = "max-steps-reached";
+  }
+
+  return {
+    stepsCompleted,
+    stopReason,
+    stepTrail,
+    failedStepIndex,
+    failedPassage,
+    failedFromPassage,
+    failedClickedLink,
+    multiStepReasons,
+    finalDomProbe: curDom,
+    mergedErrors,
+  };
 }
 
 async function runSingleStoryEvent(sessionState, browser, readyUrl, blockedRequests, recipe, mode) {
@@ -642,6 +1008,61 @@ async function runSingleStoryEvent(sessionState, browser, readyUrl, blockedReque
   const launchErrors = snapshotCollectorErrors(session.collectors);
   const domProbe = await readDomRuntimeProbe(session.page);
 
+  const step0Clean = Boolean(
+    !recipe.sourceCommentedOut
+    && launchRes.ok
+    && launchErrors.pageErrors.length === 0
+    && launchErrors.blockingConsoleErrors.length === 0
+    && launchErrors.httpErrors.length === 0
+    && launchErrors.requestFailures.length === 0
+    && domProbe.domErrors.length === 0
+    && domProbe.dolErrorsLog.length === 0
+    && !domProbe.endEventError
+    && !domProbe.hasRawErrorText
+    && !domProbe.passageEmpty
+    && Number(domProbe.linkCount) > 0
+    && !domProbe.pendingRuntime
+    && (mode !== "sandbox" || domProbe.sandboxActive === true),
+  );
+
+  let walkthrough = {
+    stepsCompleted: 0,
+    stopReason: recipe.sourceCommentedOut
+      ? "commented-out-rollback"
+      : (step0Clean ? "not-run" : "step0-error"),
+    stepTrail: [
+      {
+        step: 0,
+        passage: domProbe.currentPassage,
+        linkText: null,
+        linkCount: domProbe.linkCount,
+        ok: step0Clean,
+      },
+    ],
+    failedStepIndex: step0Clean || recipe.sourceCommentedOut ? null : 0,
+    failedPassage: step0Clean || recipe.sourceCommentedOut ? null : domProbe.currentPassage,
+    failedFromPassage: null,
+    failedClickedLink: null,
+    multiStepReasons: [],
+    finalDomProbe: domProbe,
+    mergedErrors: {
+      domErrors: [],
+      dolErrorsLog: [],
+      pageErrors: [],
+      blockingConsoleErrors: [],
+      httpErrors: [],
+      requestFailures: [],
+      endEventError: null,
+      hasRawErrorText: false,
+      rawErrorTextMatch: null,
+      passageSnippet: null,
+    },
+  };
+
+  if (step0Clean) {
+    walkthrough = await runPlaythroughSteps(session, mode, domProbe);
+  }
+
   let exitProbe = {
     exitOk: null,
     sandboxActiveAfterExit: null,
@@ -652,7 +1073,8 @@ async function runSingleStoryEvent(sessionState, browser, readyUrl, blockedReque
     exitBlockingConsoleErrors: [],
   };
 
-  if (mode === "sandbox" && domProbe.sandboxActive) {
+  const sandboxStillActive = Boolean(walkthrough.finalDomProbe?.sandboxActive ?? domProbe.sandboxActive);
+  if (mode === "sandbox" && sandboxStillActive) {
     resetCollectors(session.collectors);
     await session.page.evaluate(() => {
       if (Array.isArray(window.Errors?.log)) window.Errors.log.length = 0;
@@ -685,6 +1107,14 @@ async function runSingleStoryEvent(sessionState, browser, readyUrl, blockedReque
     };
   }
 
+  const combinedErrors = {
+    pageErrors: [...launchErrors.pageErrors, ...walkthrough.mergedErrors.pageErrors],
+    blockingConsoleErrors: [...launchErrors.blockingConsoleErrors, ...walkthrough.mergedErrors.blockingConsoleErrors],
+    httpErrors: [...launchErrors.httpErrors, ...walkthrough.mergedErrors.httpErrors],
+    requestFailures: [...launchErrors.requestFailures, ...walkthrough.mergedErrors.requestFailures],
+    dialogs: launchErrors.dialogs,
+  };
+
   const probe = {
     mode,
     triggerKind: recipe.trigger?.kind || "unknown",
@@ -696,16 +1126,24 @@ async function runSingleStoryEvent(sessionState, browser, readyUrl, blockedReque
     sandboxActiveDuring: domProbe.sandboxActive,
     currentPassage: domProbe.currentPassage,
     genitalsName: domProbe.genitalsName ?? null,
-    domErrors: domProbe.domErrors,
-    dolErrorsLog: domProbe.dolErrorsLog,
-    endEventError: domProbe.endEventError,
-    hasRawErrorText: domProbe.hasRawErrorText,
-    rawErrorTextMatch: domProbe.rawErrorTextMatch,
+    domErrors: [...domProbe.domErrors, ...walkthrough.mergedErrors.domErrors],
+    dolErrorsLog: [...domProbe.dolErrorsLog, ...walkthrough.mergedErrors.dolErrorsLog],
+    endEventError: domProbe.endEventError || walkthrough.mergedErrors.endEventError,
+    hasRawErrorText: domProbe.hasRawErrorText || walkthrough.mergedErrors.hasRawErrorText,
+    rawErrorTextMatch: walkthrough.mergedErrors.rawErrorTextMatch || domProbe.rawErrorTextMatch,
     passageEmpty: domProbe.passageEmpty,
     linkCount: domProbe.linkCount,
     pendingRuntimeAfter: domProbe.pendingRuntime,
-    passageSnippet: domProbe.passageSnippet,
-    ...launchErrors,
+    passageSnippet: walkthrough.mergedErrors.passageSnippet || domProbe.passageSnippet,
+    stepsCompleted: walkthrough.stepsCompleted,
+    stopReason: walkthrough.stopReason,
+    stepTrail: walkthrough.stepTrail,
+    failedStepIndex: walkthrough.failedStepIndex,
+    failedPassage: walkthrough.failedPassage,
+    failedFromPassage: walkthrough.failedFromPassage,
+    failedClickedLink: walkthrough.failedClickedLink,
+    multiStepReasons: walkthrough.multiStepReasons,
+    ...combinedErrors,
     ...exitProbe,
   };
 
@@ -715,9 +1153,9 @@ async function runSingleStoryEvent(sessionState, browser, readyUrl, blockedReque
   });
   const needsReboot =
     launchRes.reason === "eval-throw"
-    || launchErrors.pageErrors.length > 0
+    || combinedErrors.pageErrors.length > 0
     || exitProbe.exitPageErrors.length > 0
-    || (mode === "sandbox" && domProbe.sandboxActive && (
+    || (mode === "sandbox" && sandboxStillActive && (
       !exitProbe.exitOk || exitProbe.sandboxActiveAfterExit || exitProbe.restoredPassage !== "Bedroom"
     ));
 
@@ -892,6 +1330,91 @@ async function runFullMapTeleportSuite(sessionState, browser, readyUrl, blockedR
   };
 }
 
+async function probeCheatsOverlayStepper(page, collectors) {
+  resetCollectors(collectors);
+  const openRes = await page.evaluate(() => {
+    if (Array.isArray(window.Errors?.log)) window.Errors.log.length = 0;
+    const sc = window.SugarCube || {};
+    const state = sc.State || window.State;
+    const wikifier = sc.Wikifier || window.Wikifier;
+    let evalErr = null;
+    try {
+      if (typeof wikifier?.wikifyEval === "function") {
+        wikifier.wikifyEval('<<overlayReplace "cheats">>');
+      } else {
+        evalErr = "Wikifier.wikifyEval unavailable";
+      }
+    } catch (err) {
+      evalErr = err?.stack || err?.message || String(err);
+    }
+    return { evalErr, hasOverlay: Boolean(document.getElementById("customOverlay")) };
+  });
+  await waitTwoRafs(page);
+
+  const inspectOpen = await page.evaluate(() => {
+    const sc = window.SugarCube || {};
+    const state = sc.State || window.State;
+    const overlay = document.getElementById("customOverlay");
+    const steppers = overlay ? overlay.querySelectorAll(".numberStepperContainer") : [];
+    const firstBtn = overlay ? overlay.querySelector(".numberStepperContainer button.numberStepper") : null;
+    let clickErr = null;
+    if (firstBtn) {
+      try {
+        firstBtn.click();
+      } catch (err) {
+        clickErr = err?.stack || err?.message || String(err);
+      }
+    }
+    const overlayErrors = overlay
+      ? Array.from(overlay.querySelectorAll(".error, .error-view, .error-source"))
+          .map(el => String(el.textContent || "").trim())
+          .filter(Boolean)
+      : [];
+    const overlayText = String(overlay?.innerText ?? overlay?.textContent ?? "");
+    const dolErrorsLog = Array.isArray(window.Errors?.log)
+      ? window.Errors.log.map(item => (typeof item === "string" ? item : String(item?.message || item?.error || JSON.stringify(item))))
+      : [];
+    const hasStepperCache = Boolean(state?.temporary?.stepperStaticElements?.goToMin?.jquery);
+    const hasIllegalInvocation = /Illegal invocation|cannot execute macro <<numberStepper>>/i.test(overlayText)
+      || overlayErrors.some(e => /Illegal invocation|numberStepper/i.test(e))
+      || dolErrorsLog.some(e => /Illegal invocation|numberStepper/i.test(e));
+    if (typeof window.closeOverlay === "function") {
+      try { window.closeOverlay(); } catch {}
+    } else if (overlay) {
+      overlay.classList.add("hidden");
+    }
+    return {
+      stepperCount: steppers.length,
+      clickedStepperButton: Boolean(firstBtn),
+      clickErr,
+      overlayErrors,
+      dolErrorsLog,
+      hasStepperCache,
+      hasIllegalInvocation,
+    };
+  });
+  await waitTwoRafs(page);
+  const net = snapshotCollectorErrors(collectors);
+  const ok = Boolean(
+    !openRes.evalErr
+    && !inspectOpen.clickErr
+    && inspectOpen.stepperCount > 0
+    && inspectOpen.clickedStepperButton
+    && inspectOpen.hasStepperCache
+    && !inspectOpen.hasIllegalInvocation
+    && inspectOpen.overlayErrors.length === 0
+    && inspectOpen.dolErrorsLog.length === 0
+    && net.pageErrors.length === 0
+    && net.blockingConsoleErrors.length === 0,
+  );
+  return {
+    ok,
+    evalErr: openRes.evalErr,
+    ...inspectOpen,
+    ...net,
+  };
+}
+
 async function runUiClickThroughSuite(sessionState, browser, readyUrl, blockedRequests) {
   let session = await restoreCleanBedroom(sessionState, browser, readyUrl, blockedRequests, false);
   const selectedCases = await session.page.evaluate(() => {
@@ -1063,6 +1586,114 @@ async function runUiClickThroughSuite(sessionState, browser, readyUrl, blockedRe
     );
   }
 
+  // Dedicated vanilla <<cheats>> <<numberStepper>> round-trip test:
+  // open <<cheats>> -> launch Pregnancy Birth Prison in Sandbox & play through -> exit Sandbox
+  // -> re-open <<cheats>> -> trigger fail-closed Live rollback -> re-open <<cheats>>.
+  session = await restoreCleanBedroom(session, browser, readyUrl, blockedRequests, false);
+  session.runsOnPage += 1;
+  const cheatsCase = await (async () => {
+    const initialCheats = await probeCheatsOverlayStepper(session.page, session.collectors);
+    const { birthRecipe, rollbackRecipe } = await session.page.evaluate(() => {
+      const events = window.setup?.CEStoryCatalog?.EVENTS || [];
+      return {
+        birthRecipe: events.find(e => e.eventId === "dol-0.5.13.8:passage:pregnancy-birth-prison") || null,
+        rollbackRecipe: events.find(e => e.sourceCommentedOut === true) || null,
+      };
+    });
+
+    resetCollectors(session.collectors);
+    const launchBirth = birthRecipe
+      ? await session.page.evaluate(recipeObj => {
+          try {
+            const res = window.setup.CEStoryRecipeRunner.launch(recipeObj, { mode: "sandbox" });
+            return { ok: Boolean(res?.ok), reason: res?.reason || null };
+          } catch (err) {
+            return { ok: false, error: err?.stack || err?.message || String(err) };
+          }
+        }, birthRecipe)
+      : { ok: false, reason: "missing-birth-recipe" };
+    await waitForEngineIdle(session.page, 5000);
+    await waitTwoRafs(session.page);
+    const birthStep0Dom = await readDomRuntimeProbe(session.page);
+    const birthWalk = launchBirth.ok && !birthStep0Dom.domErrors.length && !birthStep0Dom.hasRawErrorText && birthStep0Dom.linkCount > 0
+      ? await runPlaythroughSteps(session, "sandbox", birthStep0Dom)
+      : { stepsCompleted: 0, stopReason: "step0-failed", multiStepReasons: ["birth-step0-failed"], mergedErrors: { domErrors: birthStep0Dom.domErrors, dolErrorsLog: birthStep0Dom.dolErrorsLog, pageErrors: [], blockingConsoleErrors: [] } };
+
+    resetCollectors(session.collectors);
+    const sandboxExitRes = await session.page.evaluate(() => {
+      try {
+        const res = window.setup?.CEStorySandbox?.isActive?.() ? window.setup.CEStorySandbox.exit() : { ok: false };
+        return { ok: Boolean(res?.ok), activeAfter: Boolean(window.setup?.CEStorySandbox?.isActive?.()) };
+      } catch (err) {
+        return { ok: false, error: err?.stack || err?.message || String(err) };
+      }
+    });
+    await waitForEngineIdle(session.page, 5000);
+    await waitTwoRafs(session.page);
+    const afterSandboxCheats = await probeCheatsOverlayStepper(session.page, session.collectors);
+
+    let afterLiveRollbackCheats = { ok: true, skipped: true };
+    if (rollbackRecipe) {
+      resetCollectors(session.collectors);
+      await session.page.evaluate(recipeObj => {
+        try {
+          window.setup.CEStoryRecipeRunner.launch(recipeObj, {
+            mode: "live",
+            confirmRisk: () => true,
+            confirmChastityEquip: () => true,
+          });
+        } catch {}
+      }, rollbackRecipe);
+      await waitForEngineIdle(session.page, 5000);
+      await waitTwoRafs(session.page);
+      afterLiveRollbackCheats = await probeCheatsOverlayStepper(session.page, session.collectors);
+    }
+
+    const ok = Boolean(
+      initialCheats.ok
+      && launchBirth.ok
+      && birthWalk.multiStepReasons.length === 0
+      && birthWalk.stepsCompleted >= 4
+      && sandboxExitRes.ok
+      && !sandboxExitRes.activeAfter
+      && afterSandboxCheats.ok
+      && afterLiveRollbackCheats.ok,
+    );
+    const reasons = [];
+    if (!initialCheats.ok) reasons.push("cheats-initial-failed");
+    if (!launchBirth.ok) reasons.push("cheats-birth-launch-failed");
+    if (birthWalk.multiStepReasons.length > 0) reasons.push(...birthWalk.multiStepReasons);
+    if (!(birthWalk.stepsCompleted >= 4)) reasons.push(`cheats-birth-steps-too-short:${birthWalk.stepsCompleted}`);
+    if (!sandboxExitRes.ok || sandboxExitRes.activeAfter) reasons.push("cheats-sandbox-exit-failed");
+    if (!afterSandboxCheats.ok) reasons.push("cheats-after-sandbox-failed");
+    if (!afterLiveRollbackCheats.ok) reasons.push("cheats-after-live-rollback-failed");
+
+    return {
+      ok,
+      reasons,
+      label: "ui-cheats-stepper-roundtrip",
+      eventId: birthRecipe?.eventId || "dol-0.5.13.8:passage:pregnancy-birth-prison",
+      mode: "sandbox",
+      triggerKind: "passage",
+      launchOk: Boolean(launchBirth.ok),
+      stepsCompleted: birthWalk.stepsCompleted,
+      stopReason: birthWalk.stopReason,
+      initialCheats,
+      afterSandboxCheats,
+      afterLiveRollbackCheats,
+      domErrors: afterSandboxCheats.overlayErrors || [],
+      dolErrorsLog: afterSandboxCheats.dolErrorsLog || [],
+      pageErrors: afterSandboxCheats.pageErrors || [],
+      blockingConsoleErrors: afterSandboxCheats.blockingConsoleErrors || [],
+      uiButtonDisabled: false,
+      overlayVisibleAfter: false,
+      uiDiagnostics: [],
+      uiLaunchErrors: reasons,
+    };
+  })();
+  cases.push(cheatsCase);
+  session = await restoreCleanBedroom(session, browser, readyUrl, blockedRequests, true);
+
   return { session, cases };
 }
 
@@ -1073,8 +1704,8 @@ function collectFailingTargetNames(storyEventResults, mapTeleportResults, specia
   };
 
   for (const row of storyEventResults) {
-    const anyFailed = Object.values(row.runs || {}).some(run => !run.ok);
-    if (!anyFailed) continue;
+    const failedRuns = Object.values(row.runs || {}).filter(run => !run.ok);
+    if (failedRuns.length === 0) continue;
     const recipe = recipeMap.get(row.eventId);
     const t = recipe?.trigger || {};
     add(t.passage);
@@ -1091,6 +1722,13 @@ function collectFailingTargetNames(storyEventResults, mapTeleportResults, specia
     add(t.storyStart);
     add(recipe?.entryPassage);
     add(recipe?.storyStart);
+    for (const run of failedRuns) {
+      add(run.failedPassage);
+      add(run.failedFromPassage);
+      for (const st of run.stepTrail || []) {
+        add(st?.passage);
+      }
+    }
   }
   for (const row of mapTeleportResults) {
     if (!row.ok) add(row.dest);
@@ -1161,7 +1799,8 @@ function formatShardMarkdown(report) {
     "",
     `- **Passed**: ${report.passed ? "PASSED" : "FAILED"} (totalFailures=${c.totalFailures}, blockedOutbound=${report.blockedRequests.length})`,
     `- **Sandbox (all shard events)**: ${c.sandboxPassed}/${c.sandboxTotal} passed (${c.sandboxFailed} failed)`,
-    `- **Live (defaultMode=live events)**: ${c.livePassed}/${c.liveTotal} passed (${c.liveFailed} failed)`,
+    `- **Live (all live-eligible shard events)**: ${c.livePassed}/${c.liveTotal} passed (${c.liveFailed} failed)`,
+    `- **Total Playthrough Steps**: ${c.totalStepsExecuted ?? 0}`,
   ];
   if (report.mapTeleport.included) {
     lines.push(
@@ -1230,7 +1869,7 @@ async function run() {
       session = sbRun.session;
       entryRecord.runs.sandbox = sbRun.result;
 
-      if (recipe.defaultMode === "live") {
+      if (isLiveEligibleRecipe(recipe)) {
         const liveRun = await runSingleStoryEvent(
           session, browser, ready.url, blockedRequests, recipe, "live",
         );
@@ -1278,6 +1917,10 @@ async function run() {
     const mapTeleportPassed = mapTeleportOut.destinations.filter(r => r.ok).length;
     const specialHomesPassed = mapTeleportOut.specialHomes.filter(r => r.ok).length;
     const uiLaunchPassed = uiLaunchOut.cases.filter(r => r.ok).length;
+    const totalStepsExecuted = [...sandboxRuns, ...liveRuns].reduce(
+      (acc, r) => acc + (Number.isFinite(r.stepsCompleted) ? r.stepsCompleted : 0),
+      0,
+    );
 
     const counts = {
       sandboxTotal: sandboxRuns.length,
@@ -1286,6 +1929,7 @@ async function run() {
       liveTotal: liveRuns.length,
       livePassed,
       liveFailed: liveRuns.length - livePassed,
+      totalStepsExecuted,
       mapTeleportTotal: mapTeleportOut.destinations.length,
       mapTeleportPassed,
       mapTeleportFailed: mapTeleportOut.destinations.length - mapTeleportPassed,
