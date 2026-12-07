@@ -588,6 +588,25 @@
         }
       }
     },
+    "dol-0.5.13.8:passage:avery-office-assistant": {
+      "setup": {
+        "npcs": {
+          "Avery": {
+            "init": 1,
+            "state": "active",
+            "love": 50,
+            "rage": 0
+          },
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:passage:avery-office-meeting": {
       "setup": {
         "npcs": {
@@ -8045,12 +8064,58 @@
         }
       }
     },
+    "dol-0.5.13.8:passage:office-assignment-start": {
+      "setup": {
+        "npcs": {
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:office-coffee-start": {
+      "setup": {
+        "npcs": {
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
+      }
+    },
     "dol-0.5.13.8:passage:office-executive-escape": {
       "setup": {
         "npcs": {
           "0": {
             "pronoun": "m",
             "gender": "m"
+          },
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:office-executive-start": {
+      "setup": {
+        "npcs": {
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
           }
         }
       }
@@ -8061,6 +8126,13 @@
           "0": {
             "pronoun": "m",
             "gender": "m"
+          },
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
           }
         }
       }
@@ -8072,18 +8144,18 @@
             "pronoun": "m",
             "gender": "m"
           },
-          "1": {
-            "pronoun": "f",
-            "gender": "f"
-          },
           "saved": {
-            "office_filing_temp": {},
-            "office_filing_client": {},
             "manager": {
               "name": "Manager",
               "pronoun": "m",
               "gender": "m"
-            }
+            },
+            "office_filing_temp": {},
+            "office_filing_client": {}
+          },
+          "1": {
+            "pronoun": "f",
+            "gender": "f"
           }
         }
       }
@@ -8095,18 +8167,18 @@
             "pronoun": "m",
             "gender": "m"
           },
-          "1": {
-            "pronoun": "f",
-            "gender": "f"
-          },
           "saved": {
-            "office_filing_temp": {},
-            "office_filing_client": {},
             "manager": {
               "name": "Manager",
               "pronoun": "m",
               "gender": "m"
-            }
+            },
+            "office_filing_temp": {},
+            "office_filing_client": {}
+          },
+          "1": {
+            "pronoun": "f",
+            "gender": "f"
           }
         }
       }
@@ -8118,18 +8190,18 @@
             "pronoun": "m",
             "gender": "m"
           },
-          "1": {
-            "pronoun": "f",
-            "gender": "f"
-          },
           "saved": {
-            "office_filing_temp": {},
-            "office_filing_client": {},
             "manager": {
               "name": "Manager",
               "pronoun": "m",
               "gender": "m"
-            }
+            },
+            "office_filing_temp": {},
+            "office_filing_client": {}
+          },
+          "1": {
+            "pronoun": "f",
+            "gender": "f"
           }
         }
       }
@@ -8175,13 +8247,13 @@
             "gender": "f"
           },
           "saved": {
-            "office_filing_temp": {},
-            "office_filing_client": {},
             "manager": {
               "name": "Manager",
               "pronoun": "m",
               "gender": "m"
-            }
+            },
+            "office_filing_temp": {},
+            "office_filing_client": {}
           }
         }
       }
@@ -8192,6 +8264,13 @@
           "0": {
             "pronoun": "m",
             "gender": "m"
+          },
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
           }
         }
       }
@@ -8202,6 +8281,52 @@
           "0": {
             "pronoun": "m",
             "gender": "m"
+          },
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:office-job-start": {
+      "setup": {
+        "npcs": {
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:office-meeting-start": {
+      "setup": {
+        "npcs": {
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:office-secretary-start": {
+      "setup": {
+        "npcs": {
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
           }
         }
       }
@@ -8212,6 +8337,26 @@
           "0": {
             "pronoun": "m",
             "gender": "m"
+          },
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
+      }
+    },
+    "dol-0.5.13.8:passage:office-shredder-start": {
+      "setup": {
+        "npcs": {
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
           }
         }
       }

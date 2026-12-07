@@ -2900,6 +2900,13 @@
             "state": "active",
             "love": 50,
             "rage": 0
+          },
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
           }
         },
         "time": {
@@ -75405,7 +75412,16 @@
         "passage": "Office Assignment Start"
       },
       "setup": {
-        "location": "office"
+        "location": "office",
+        "npcs": {
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
       },
       "allowCommit": true,
       "storyStart": "Office Assignment Start",
@@ -75434,7 +75450,16 @@
         "passage": "Office Coffee Start"
       },
       "setup": {
-        "location": "avery_skyscraper"
+        "location": "avery_skyscraper",
+        "npcs": {
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
       },
       "allowCommit": false,
       "storyStart": "Office Coffee Start",
@@ -75468,6 +75493,13 @@
           "0": {
             "pronoun": "m",
             "gender": "m"
+          },
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
           }
         }
       },
@@ -75498,7 +75530,16 @@
         "passage": "Office Executive Start"
       },
       "setup": {
-        "location": "office"
+        "location": "office",
+        "npcs": {
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
       },
       "allowCommit": true,
       "storyStart": "Office Executive Start",
@@ -75532,6 +75573,13 @@
           "0": {
             "pronoun": "m",
             "gender": "m"
+          },
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
           }
         }
       },
@@ -75568,18 +75616,18 @@
             "pronoun": "m",
             "gender": "m"
           },
-          "1": {
-            "pronoun": "f",
-            "gender": "f"
-          },
           "saved": {
-            "office_filing_temp": {},
-            "office_filing_client": {},
             "manager": {
               "name": "Manager",
               "pronoun": "m",
               "gender": "m"
-            }
+            },
+            "office_filing_temp": {},
+            "office_filing_client": {}
+          },
+          "1": {
+            "pronoun": "f",
+            "gender": "f"
           }
         }
       },
@@ -75616,18 +75664,18 @@
             "pronoun": "m",
             "gender": "m"
           },
-          "1": {
-            "pronoun": "f",
-            "gender": "f"
-          },
           "saved": {
-            "office_filing_temp": {},
-            "office_filing_client": {},
             "manager": {
               "name": "Manager",
               "pronoun": "m",
               "gender": "m"
-            }
+            },
+            "office_filing_temp": {},
+            "office_filing_client": {}
+          },
+          "1": {
+            "pronoun": "f",
+            "gender": "f"
           }
         }
       },
@@ -75664,18 +75712,18 @@
             "pronoun": "m",
             "gender": "m"
           },
-          "1": {
-            "pronoun": "f",
-            "gender": "f"
-          },
           "saved": {
-            "office_filing_temp": {},
-            "office_filing_client": {},
             "manager": {
               "name": "Manager",
               "pronoun": "m",
               "gender": "m"
-            }
+            },
+            "office_filing_temp": {},
+            "office_filing_client": {}
+          },
+          "1": {
+            "pronoun": "f",
+            "gender": "f"
           }
         }
       },
@@ -75771,13 +75819,13 @@
             "gender": "f"
           },
           "saved": {
-            "office_filing_temp": {},
-            "office_filing_client": {},
             "manager": {
               "name": "Manager",
               "pronoun": "m",
               "gender": "m"
-            }
+            },
+            "office_filing_temp": {},
+            "office_filing_client": {}
           }
         }
       },
@@ -75813,6 +75861,13 @@
           "0": {
             "pronoun": "m",
             "gender": "m"
+          },
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
           }
         }
       },
@@ -75848,6 +75903,13 @@
           "0": {
             "pronoun": "m",
             "gender": "m"
+          },
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
           }
         }
       },
@@ -75878,7 +75940,16 @@
         "passage": "Office Job Start"
       },
       "setup": {
-        "location": "avery_skyscraper"
+        "location": "avery_skyscraper",
+        "npcs": {
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
       },
       "allowCommit": false,
       "storyStart": "Office Job Start",
@@ -75907,7 +75978,16 @@
         "passage": "Office Meeting Start"
       },
       "setup": {
-        "location": "avery_skyscraper"
+        "location": "avery_skyscraper",
+        "npcs": {
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
       },
       "allowCommit": false,
       "storyStart": "Office Meeting Start",
@@ -75936,7 +76016,16 @@
         "passage": "Office Secretary Start"
       },
       "setup": {
-        "location": "avery_skyscraper"
+        "location": "avery_skyscraper",
+        "npcs": {
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
       },
       "allowCommit": false,
       "storyStart": "Office Secretary Start",
@@ -75970,6 +76059,13 @@
           "0": {
             "pronoun": "m",
             "gender": "m"
+          },
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
           }
         }
       },
@@ -76000,7 +76096,16 @@
         "passage": "Office Shredder Start"
       },
       "setup": {
-        "location": "avery_skyscraper"
+        "location": "avery_skyscraper",
+        "npcs": {
+          "saved": {
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
+          }
+        }
       },
       "allowCommit": false,
       "storyStart": "Office Shredder Start",

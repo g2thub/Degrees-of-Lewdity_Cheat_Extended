@@ -70,6 +70,11 @@ test('boot.json targets MapleBirchFramework >=5.6.3 and valid DoL 0.5.13.8 host 
   const debugFeatRule = rp.twee.find(rule => rule.passageName === 'FeatsUI' && rule.from.includes('$debug'));
   assert.equal(debugFeatRule.from, '<<elseif $debug>>');
   assert.equal(debugFeatRule.to, '<<elseif $debug and !$CE_featBypass>>');
+
+  // Machine debug output uses non-wikifying <<- ... >> so _bottom in left_bottom/right_bottom never expands T.bottom.
+  const machineRule = rp.twee.find(rule => rule.passageName === 'Machine');
+  assert.equal(machineRule.from, 'Tattoo gun use: <<print $machine.tattoo.use>><br>');
+  assert.equal(machineRule.to, 'Tattoo gun use: <<- $machine.tattoo.use>><br>');
 });
 
 test('Widgets_5.txt and Widgets_6.txt coexist with MapleBirch 5.6.3 defiance companion damage in both orders', () => {

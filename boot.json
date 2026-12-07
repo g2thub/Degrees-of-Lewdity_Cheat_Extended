@@ -247,6 +247,12 @@
             "passageName": "FeatsUI",
             "from": "<<elseif $debug>>",
             "to": "<<elseif $debug and !$CE_featBypass>>"
+          },
+          {
+            "TODO": "修復原版 Machine 調試段落 <<print $machine.tattoo.use>> 將 left_bottom/right_bottom 誤展開為 _bottom 物件",
+            "passageName": "Machine",
+            "from": "Tattoo gun use: <<print $machine.tattoo.use>><br>",
+            "to": "Tattoo gun use: <<- $machine.tattoo.use>><br>"
           }
         ]
       }
