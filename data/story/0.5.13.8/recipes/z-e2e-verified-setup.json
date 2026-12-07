@@ -8078,7 +8078,12 @@
           },
           "saved": {
             "office_filing_temp": {},
-            "office_filing_client": {}
+            "office_filing_client": {},
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
           }
         }
       }
@@ -8096,7 +8101,12 @@
           },
           "saved": {
             "office_filing_temp": {},
-            "office_filing_client": {}
+            "office_filing_client": {},
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
           }
         }
       }
@@ -8114,7 +8124,12 @@
           },
           "saved": {
             "office_filing_temp": {},
-            "office_filing_client": {}
+            "office_filing_client": {},
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
           }
         }
       }
@@ -8161,7 +8176,12 @@
           },
           "saved": {
             "office_filing_temp": {},
-            "office_filing_client": {}
+            "office_filing_client": {},
+            "manager": {
+              "name": "Manager",
+              "pronoun": "m",
+              "gender": "m"
+            }
           }
         }
       }
@@ -11511,6 +11531,25 @@
             "beast": "dog"
           }
         }
+      }
+    },
+    "dol-0.5.13.8:passage:street-ex-wait": {
+      "setup": {
+        "npcs": {
+          "0": {
+            "pronoun": "m",
+            "gender": "m"
+          },
+          "1": {
+            "pronoun": "f",
+            "gender": "f"
+          },
+          "2": {
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
+        "bus": "domus"
       }
     },
     "dol-0.5.13.8:passage:street-fame-flaunt-escape": {
@@ -23023,12 +23062,20 @@
         },
         "variables": {
           "beastRitual": {
-            "progress": 0,
             "lure": 0,
-            "stalked": 0,
-            "binding": "collar"
+            "person": "Gwylan",
+            "difficultyMin": 550,
+            "difficultyMax": 850,
+            "binding": "collar",
+            "petplay": 0,
+            "hasScent": false,
+            "progress": 0,
+            "distance": 0,
+            "time": 0,
+            "stalked": 0
           },
-          "beastRitual.eventSkip": 0
+          "beastRitual.eventSkip": 0,
+          "gwylanSeen": []
         }
       }
     },
@@ -23042,14 +23089,22 @@
         },
         "variables": {
           "beastRitual": {
-            "progress": 0,
             "lure": 0,
-            "stalked": 0,
-            "binding": "none"
+            "person": "Gwylan",
+            "difficultyMin": 550,
+            "difficultyMax": 850,
+            "binding": "none",
+            "petplay": 0,
+            "hasScent": false,
+            "progress": 0,
+            "distance": 0,
+            "time": 0,
+            "stalked": 0
           },
           "beastRitual.person": "player",
           "beastRitual.stalked": 0,
-          "beastRitual.lure": "fox"
+          "beastRitual.lure": "fox",
+          "gwylanSeen": []
         }
       }
     },
@@ -23063,15 +23118,23 @@
         },
         "variables": {
           "beastRitual": {
-            "progress": 0,
             "lure": 0,
-            "stalked": 0,
-            "binding": "none"
+            "person": "Gwylan",
+            "difficultyMin": 550,
+            "difficultyMax": 850,
+            "binding": "none",
+            "petplay": 0,
+            "hasScent": false,
+            "progress": 0,
+            "distance": 0,
+            "time": 0,
+            "stalked": 0
           },
           "beastRitual.person": "player",
           "beastRitual.stalked": "normal",
           "beastRitual.lure": "wolf",
-          "beastRitual.stalkedProgress": 3
+          "beastRitual.stalkedProgress": 3,
+          "gwylanSeen": []
         }
       }
     },
