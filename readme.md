@@ -4,7 +4,7 @@
 
 面向《Degrees of Lewdity》的开源综合辅助扩展 Mod，基于上游 [chris81605/Degrees-of-Lewdity_Cheat_Extended][upstream] 持续维护与扩展。
 
-- **当前版本**：`v1.22.10`（[GitHub Releases](https://github.com/g2thub/Degrees-of-Lewdity_Cheat_Extended/releases) · [更新日志](CHANGELOG.md)）
+- **当前版本**：`v1.22.11`（[GitHub Releases](https://github.com/g2thub/Degrees-of-Lewdity_Cheat_Extended/releases) · [更新日志](CHANGELOG.md)）
 - **验证基线**：Degrees of Lewdity `0.5.13.8` · MapleBirchFramework `>=5.6.3` · ModLoader `>=2.17.0`
 - **开源协议**：[CC BY-NC-SA 4.0](LICENSE.txt)
 
@@ -67,7 +67,7 @@
 | 功能 | 说明 |
 | --- | --- |
 | 剧情事件目录 | 按 7 大**交互形态**（具名 NPC、随机与异种遭遇、故事线、职业活动、生理心理与超自然、时间天气与节日、囚禁与结局）三级懒加载收录 1,979 条**事件入口**（含 652 条**体验等级** `L2` 完整闭环与 1,327 条 `L1` 基础可启动），打包采用紧凑目录 `scripts/CE_StoryCatalog.js` 与精简发包清单，支持中文搜索、分组折叠、收藏保留与最近记录。 |
-| 沙盒试玩与就地触发 | 每条**事件入口**绑定基于 DoL `0.5.13.8` 源码补全的声明式**启动配方**（含 `data/story/0.5.13.8/recipes/z-e2e-verified-setup.json`）：**沙盒试玩**适配 SugarCube 2.36.1 冻结 `Save` / `Config.saves` 与冻结 `State.prng` 的存取器/伪随机隔离，补齐天气与 NPC 服装兼容防护、零链接无报错空段落续接、退出完整还原；**就地触发**提供最小写入摘要确认（高危默认受保护）。真实浏览器云端 E2E 已 100% 通过 1,979 项沙盒试玩与 1,100 项默认就地触发（`0` 报错、`0` 外联阻塞）。 |
+| 沙盒试玩与就地触发 | 每条**事件入口**绑定基于 DoL `0.5.13.8` 源码补全的声明式**启动配方**（含 `data/story/0.5.13.8/recipes/z-e2e-verified-setup.json`）：**沙盒试玩**适配 SugarCube 2.36.1 冻结 `Save` / `Config.saves`、冻结 `State.prng` 与 DOM / jQuery / 原生宿主引用克隆隔离，消除沙盒退出后原版 `<<numberStepper>>` `Illegal invocation`，并补齐 DoL `<= 0.5.12.13` 旧版妊娠结构桥接、天气与 NPC 服装兼容防护、`farm`/`farm_work`/`avery_mansion` 标准默认状态及零链接空段落续接，支持退出完整还原；**就地触发**提供最小写入摘要确认（高危默认受保护）。16 分片深层多步云端真实浏览器 E2E 已 100% 通过 1,979 项沙盒试玩与 1,976 项全量可就地触发（累计 15,211 步从触发至结局连续推进，`0` 报错、`0` 外联阻塞）。 |
 | 池内点播与贞操带优先覆盖 | 面向随机事件池提供确定性**池内点播**（支持嵌套 `pinPath`、`prngPull` 预探测与 fail-closed 诊断）；内置**贞操带优先覆盖**专题，涵盖 70 条独立 `L2` 入口、一般场景关联标注、一键筛选及**沙盒试玩**临时佩戴与退出还原（含已注释原版条目 strict fail-closed 回滚）。 |
 
 ### 3. 角色状态、属性与生理
@@ -138,7 +138,7 @@
 ## 开发与构建
 
 ```bash
-# 1. 运行 JS 单元测试（498 项）与 Python 全量工具测试（140 项；需要 jsonschema 时使用含该依赖的 Python 解释器）
+# 1. 运行 JS 单元测试（504 项）与 Python 全量工具测试（140 项；需要 jsonschema 时使用含该依赖的 Python 解释器）
 node --test tests/*.test.js
 /usr/bin/python3 -m unittest discover -s tools -p 'test_*.py'
 
@@ -152,7 +152,7 @@ node tools/test_capture_runtime_story_fingerprint.js
 # 3. 生成确定性精简发布压缩包与校验文件（dist/cheat-extended.mod.zip）
 /usr/bin/python3 tools/build_release.py --ce-root .
 
-# 4. 8 分片全量剧情传送与全图传送云端真机 E2E（由 .github/workflows/e2e-browser.yml 调度执行）
+# 4. 16 分片深层多步全量剧情传送与全图传送云端真机 E2E（由 .github/workflows/e2e-browser.yml 调度执行）
 # 核心执行脚本：tools/e2e_story_teleport_all.mjs + tools/merge_story_e2e_reports.mjs
 ```
 

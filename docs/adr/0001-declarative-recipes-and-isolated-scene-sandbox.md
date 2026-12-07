@@ -15,3 +15,4 @@
 - **沙盒试玩**将快照保存在 CE 独立命名空间内，进入时常驻「沙盒试玩中 · 退出并还原原档」操作条，默认屏蔽 `feats` 成就解锁并提醒玩家避免在沙盒态覆盖正常存档，同时保留显式的高级「解除沙盒并保留当前状态」选项。
 - 既有的 9 个专用 JS 适配器作为成熟 `L2` 实现继续在统一运行时下运行。
 - 自 `v1.22.10` 起，4 原语运行时、DoL `0.5.13.8` 源码驱动配方覆盖层（`z-e2e-verified-setup.json`）、冻结 `State.prng` 下的 `prngPull` / 嵌套 `pinPath` **池内点播**探测、天气与 NPC 服装兼容防护及零链接空段落续接均已通过 8 分片云端真实浏览器 E2E 全量验证（1,979/1,979 Sandbox 与 1,100/1,100 Live 全部 0 失败）。
+- 自 `v1.22.11` 起，补充 `CE_StorySandbox` / `CE_StoryRuntime` 的 DOM、jQuery 与原生宿主引用克隆守卫（消除沙盒退出后原版 `<<numberStepper>>` `Illegal invocation`）、`CE_StoryRecipeRunner` 对 DoL `<= 0.5.12.13` 旧版妊娠结构的兼容桥接、`CE_StoryWidgetTrigger` 的 `avery_mansion` / `DEFAULT_FARM_STATE` / `DEFAULT_FARM_WORK_STATE` 统一默认值，并将云端浏览器 E2E 升级为 16 分片从触发至结局的深层多步连续推进（`1,979/1,979` 沙盒试玩与 `1,976/1,976` 就地触发、15,211 步全部 0 失败）。

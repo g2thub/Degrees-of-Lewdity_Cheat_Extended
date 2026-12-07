@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.22.11] - 2026-12-07
+
+## Fixed
+- **沙盒克隆与回滚宿主演示组件完整性 (`CE_StorySandbox` / `CE_StoryRuntime`)**：增加 DOM 元素、jQuery 实例、函数、正则/日期/集合及原生宿主引用克隆守卫，彻底修复在 `:: Bedroom` 或剧情退出/回滚沙盒后重新打开原版作弊菜单渲染 `<<cheats>>` 时大量 `cannot execute macro <<numberStepper>>: Illegal invocation` 报错的问题（真实 Chromium Check `4j` 验证：沙盒前 64 个、退出/回滚后 64 个步进器均完好且无 `Illegal invocation`）。
+- **旧版 `0.5.12.13` 妊娠与空段落兜底 (`CE_StoryRecipeRunner`)**：新增 DoL `<= 0.5.12.13` 旧版妊娠结构桥接 `syncLegacyPregnancyBridge`，解决监狱分娩剧情跳转至 `:: Pregnancy Birth Prison 2` 时出现 `has no usable links` 卡死的问题；在 `variables.index == null` 且存在 `NPCList` 数组时默认 `V.index = 0`；并加固 `installEmptyPassageFallbackHook`，过滤 `#exportWarning` / `#customOverlayContainer` / `#debugOverlay` / `#CE-story-sandbox-bar` / `.hidden` / `.link-broken` 干扰元素。
+- **NPC 服装/地点预设与精简目录容量控制 (`CE_StoryWidgetTrigger`)**：新增 `speech_attitude` 宿主 getter/setter 兼容守卫与 `BROKEN_WIP_LINK_FALLBACKS`（`Estate Manor` 缺失段落回退至 `Estate`）；在 `applyLocationPreset` 进入 `"avery_mansion"` 前置设置 `{ schedule: "work" }`，保留 `applyNpcsPreset` 既有顺序并避免 `<<npc "Avery" 1>>` -> `<<getNNPCClothes Avery>>` 抛错导致后续 `$NPCList[0].clothes.lower` 缺失；统一引入 `FLAG_STATE_DEFAULTS`（含 `DEFAULT_FARM_STATE` / `DEFAULT_FARM_WORK_STATE`）与递归 `fillMissingDefaults()`，将重复农场预设字段收拢至运行时默认，确保 `scripts/CE_StoryCatalog.js` 保持在 `1,984,770` bytes（严格 `< 2,000,000` bytes 发包上限）。
+- **全量深层多步剧情前置状态补全**（`data/story/0.5.13.8/recipes/l2-fishing.json`、`l2-wild-supernatural-captivity.json`、`z-e2e-verified-setup.json`、`story-events.json`、`scripts/CE_StoryCatalog.js`）：逐轮消除云端 16 分片深测中暴露的 445 个跨步骤前置缺漏（包括钓鱼袭击 `setup.npcs.saved`、`hopeless-cycle-ending-*` `hcChallengesRun`/`prisonerBrands`/`hcItems`、`bird` 狩猎计数、`farm_work` 牲畜描述符、`avery_tower`/`avery_passage`、`nightmareExit`、`wraithclose2` `bus`、产子容器 `upgrades`/`deadCreatures`/`leaveLink`、`per_npc.manager`、`beastRitual` 等）。
+
+## Added
+- **16 分片深层多步云端真机 E2E 与工作流升级**：扩展 `tools/e2e_story_teleport_all.mjs`、`tools/merge_story_e2e_reports.mjs` 与 `.github/workflows/e2e-browser.yml` 至 16 分片（`shard: [0..15]`、`--shard-count 16`、`timeout-minutes: 25`），在**沙盒试玩**与**全量可就地触发（Live）**双模式下沿剧情链接连续推进至结局/步数上限；在 `tools/e2e_browser_smoke.mjs` 新增 Check `4j`（实机覆盖 `Bedroom` 原版 `<<numberStepper>>` 64 项步进器与 `Pregnancy Birth Prison 2` 产程全链路）；补充 `tests/story_sandbox_passage.test.js`（Slices 16–19）、`tests/e2e_smoke_and_ci.test.js`、`tests/e2e_story_teleport_all.test.js` 回归单测。
+
+## Changed
+- 将分支 `fix/deep-story-e2e-and-stepper` 合入 `main`，移除 `.github/workflows/e2e-browser.yml` 的临时特性分支推送触发器，发布版本升级至 `v1.22.11`，并同步更新 `boot.json`、`data/story/0.5.13.8/release-profile.json`、`data/story/0.5.10.12/mvp-release-profile.json`、`readme.md`、`docs/CHASTITY_L2_SMOKE_CHECKLIST.md` 与 `docs/adr/0001-declarative-recipes-and-isolated-scene-sandbox.md`。
+
+## Testing
+- 合入分支 `fix/deep-story-e2e-and-stepper`（`97db229`）GitHub Actions 16 分片深层多步 E2E 100% 通过：
+  - `Cloud Browser E2E`（DoL `0.5.13.8` + ModLoader `2.101.1` + MapleBirch `5.6.7`，1 Smoke + 16 Shards，17/17 全部 `success`）：[Run #47750370863](https://github.com/g2thub/Degrees-of-Lewdity_Cheat_Extended/actions/runs/47750370863)（`totalFailures=0`、`blockedOutbound=0`；Sandbox `1,979/1,979`、Live `1,976/1,976`、累计深层推进 `totalSteps=15,211`、`step0Failed=0`、`multiStepFailed=0`、全图传送 `163/163`、特殊住所 `2/2`、UI 点击 `6/6`、Smoke Check `4j` PASS）。
+- `main` 发布前执行全量静态单测（Node `504/504`、Python `140/140`）、`pre-e2e-checks.js`（`CRITICAL: 0, MAJOR: 0, MINOR: 0`）、`test_capture_runtime_story_fingerprint.js`、`audit_story_review_pipeline.py`、`validate_story_ledger.py`、`story_state_fixtures.py check`、`build_story_catalog.py --check`、`release_regression.py`、`build_release.py` 与 `(cd dist && shasum -a 256 -c cheat-extended.mod.zip.sha256)`，及 `main` 合入后的 GitHub Actions `CI` + `Cloud Browser E2E` 复验。
+
+## Rollback
+- 回退到 `v1.22.10` 可恢复上一稳定版本。
+
 ## [1.22.10] - 2026-12-07
 
 ## Fixed
