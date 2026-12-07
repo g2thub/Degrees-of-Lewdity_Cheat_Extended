@@ -2316,4 +2316,21 @@ test('Slice 19 (Phase 3C avery_mansion location default): applyLocationPreset in
   assert.equal(partialFarmHost.V.farm.stage, 6);
   assert.equal(partialFarmHost.V.farm_work.cattle_need, 3);
   assert.equal(partialFarmHost.V.farm_work.horse.gender, 'm');
+
+  // flags.mine mirrors DoL <<mine_init>> by initializing V.prof.pickaxe = 0 without overwriting existing values
+  const mineHost = createMockHost({ passages: ['Bedroom'] });
+  widgetMod.applyFlagsPreset({ mine: true }, { host: mineHost, vars: mineHost.V });
+  assert.deepEqual(mineHost.V.mine.gemPool, []);
+  assert.equal(mineHost.V.prof.pickaxe, 0);
+
+  const partialMineHost = createMockHost({ passages: ['Bedroom'] });
+  widgetMod.applyFlagsPreset({ mine: { hope: 5 } }, { host: partialMineHost, vars: partialMineHost.V });
+  assert.equal(partialMineHost.V.mine.hope, 5);
+  assert.equal(partialMineHost.V.prof.pickaxe, 0);
+
+  const skilledMineHost = createMockHost({ passages: ['Bedroom'] });
+  skilledMineHost.V.prof = { pickaxe: 250 };
+  widgetMod.applyFlagsPreset({ mine: { hope: 8 } }, { host: skilledMineHost, vars: skilledMineHost.V });
+  assert.equal(skilledMineHost.V.mine.hope, 8);
+  assert.equal(skilledMineHost.V.prof.pickaxe, 250);
 });

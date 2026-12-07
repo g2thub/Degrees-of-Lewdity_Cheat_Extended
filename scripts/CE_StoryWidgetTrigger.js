@@ -1297,6 +1297,14 @@
         }
     }
 
+    function ensureMinePickaxeDefault(vars, writes) {
+        if (!isPlainObject(vars.prof)) vars.prof = {};
+        if (typeof vars.prof.pickaxe !== "number" || !Number.isFinite(vars.prof.pickaxe)) {
+            vars.prof.pickaxe = 0;
+            writes.push({ path: "V.prof.pickaxe", value: 0 });
+        }
+    }
+
     function applyFlagsPreset(flagsSpec, ctx) {
         const { host, vars } = ctx;
         const shared = getShared(host);
@@ -1324,6 +1332,7 @@
                     fillMissingDefaults(vars[key], stateDefaults, cloneFn);
                 }
                 writes.push({ path: `V.${key}`, value: vars[key] });
+                if (key === "mine") ensureMinePickaxeDefault(vars, writes);
             } else if (isPlainObject(value)) {
                 const stateDefaults = Object.prototype.hasOwnProperty.call(FLAG_STATE_DEFAULTS, key)
                     ? FLAG_STATE_DEFAULTS[key]
@@ -1335,6 +1344,7 @@
                 }
                 mergePlainObjects(vars[key], value, cloneFn);
                 writes.push({ path: `V.${key}`, value: vars[key] });
+                if (key === "mine") ensureMinePickaxeDefault(vars, writes);
             } else {
                 const safeValue = sanitizeValue(value, cloneFn);
                 vars[key] = safeValue;
