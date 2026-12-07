@@ -107,7 +107,21 @@
         "location": "dance_studio",
         "npcs": [
           "Charlie"
-        ]
+        ],
+        "time": {
+          "weekDay": 3,
+          "hour": 12
+        },
+        "clothing": {
+          "wardrobe": {
+            "feet": [
+              "high heel ankle boots"
+            ]
+          }
+        },
+        "variables": {
+          "money": 2000
+        }
       },
       "allowCommit": true,
       "requirements": [
@@ -220,9 +234,23 @@
       },
       "setup": {
         "location": "temple",
-        "npcs": [
-          "River"
-        ]
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "npcs": {
+          "River": {
+            "init": 1,
+            "love": 35
+          }
+        },
+        "variables": {
+          "mathsproject": "ongoing",
+          "mathsprojectdays": 5,
+          "mathschance": 50,
+          "river_help": 0,
+          "soup_kitchen_init": 1
+        }
       },
       "allowCommit": true,
       "requirements": [
@@ -296,7 +324,19 @@
         "target": "Stall Rent"
       },
       "setup": {
-        "location": "connudatus_street"
+        "location": "connudatus_street",
+        "time": {
+          "hour": 6,
+          "minute": 0
+        },
+        "variables": {
+          "foodstuff.apple": {
+            "amount": 5
+          },
+          "money": 2000,
+          "eventskip": 1,
+          "daily.fruitSell": true
+        }
       },
       "allowCommit": true,
       "requirements": [
@@ -370,7 +410,21 @@
         "target": "Maths Project"
       },
       "setup": {
-        "location": "school"
+        "location": "school",
+        "time": {
+          "weekDay": 2,
+          "hour": 12
+        },
+        "variables": {
+          "mathsproject": "ongoing",
+          "mathschance": 50,
+          "mathsstim": 50,
+          "mathsinfo": 0,
+          "mathslibraryknown": 0,
+          "mathslibrarystudent": 0,
+          "schoolstate": "lunch",
+          "exposed": 0
+        }
       },
       "allowCommit": true,
       "requirements": [

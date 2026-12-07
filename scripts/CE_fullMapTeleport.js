@@ -339,9 +339,268 @@
         return target;
     }
 
+    const ZERO_LINK_DEBUG_DESTS = new Set([
+        "Foodstuff Prop Debug",
+        "Caught Fish Prop Debug",
+        "Sextoys Inventory",
+        "NPCInsertionAssert",
+    ]);
+
+    function findBestDebugMenuWidgets(hostSetup, dest) {
+        const eventList = hostSetup?.debugMenu?.eventList;
+        if (!eventList || typeof eventList !== "object") return [];
+        let bestWidgets = [];
+        let bestScore = -1;
+        const importantRe = /\b(?:generate|npc|person1|beastNEWinit|machine_init|swarm|tentaclestart|estate_init|robinPunishment|timeDistortion|molestationstart|sexstart|struggle_start)\b/;
+        for (const group of Object.values(eventList)) {
+            if (!Array.isArray(group)) continue;
+            for (const entry of group) {
+                if (!entry || !Array.isArray(entry.link) || entry.link[1] !== dest) continue;
+                const widgets = Array.isArray(entry.widgets)
+                    ? entry.widgets
+                        .filter(w => typeof w === "string")
+                        .map(w => w.replace(/\/\*[\s\S]*?\*\//g, "").trim())
+                        .filter(Boolean)
+                    : [];
+                if (widgets.length === 0) continue;
+                const joined = widgets.join("\n");
+                const score = (importantRe.test(joined) ? 10 : 0) + widgets.length;
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestWidgets = widgets;
+                }
+            }
+        }
+        return bestWidgets;
+    }
+
+    function installOneShotDebugLinkHook(win, dest) {
+        const jq = win?.jQuery || win?.$;
+        if (!win?.document || typeof jq !== "function") return;
+        const ns = ".CEFullMapDebugLink";
+        const $doc = jq(win.document);
+        $doc.off(ns);
+        const matchesDest = (ev) => {
+            const title = ev?.passage?.title || win?.State?.passage || win?.V?.passage;
+            return title === dest;
+        };
+        $doc.one(":passageinit" + ns, (ev) => {
+            if (!matchesDest(ev)) {
+                $doc.off(ns);
+                return;
+            }
+            const temps = win?.SugarCube?.State?.temporary || win?.State?.temporary || win?.T;
+            if (temps && typeof temps === "object") {
+                temps.link = true;
+            }
+        });
+        $doc.one(":passagedisplay" + ns, (ev) => {
+            if (!matchesDest(ev) || !win.document?.querySelector) return;
+            const container = win.document.querySelector("#passages .passage:last-child")
+                || win.document.querySelector("#passages .passage")
+                || win.document.getElementById("passages");
+            if (!container || container.querySelector("a[data-passage]")) return;
+            const wrap = win.document.createElement("div");
+            wrap.className = "ce-debug-return-link";
+            const WikifierCtor = win.Wikifier || win.SugarCube?.Wikifier;
+            if (typeof WikifierCtor === "function") {
+                new WikifierCtor(wrap, '<br><br><<link "返回卧室" "Bedroom">><</link>>');
+            } else {
+                const a = win.document.createElement("a");
+                a.href = "#";
+                a.setAttribute("data-passage", "Bedroom");
+                a.textContent = "返回卧室";
+                wrap.appendChild(a);
+            }
+            container.appendChild(wrap);
+        });
+    }
+
+    function restoreSettingsSnapshot(settingsObj, saved) {
+        if (!settingsObj || typeof settingsObj !== "object" || !saved) return;
+        for (const key of Object.keys(saved)) {
+            const entry = saved[key];
+            if (entry.hadOwn) settingsObj[key] = entry.value;
+            else delete settingsObj[key];
+        }
+    }
+
+    function installOneShotDpTestGenderRestore(win, adapter, origSettings, saved) {
+        const jq = win?.jQuery || win?.$;
+        if (!win?.document || typeof jq !== "function") return;
+        const ns = ".CEFullMapDpTestRestore";
+        const $doc = jq(win.document);
+        $doc.off(ns);
+        $doc.one(":passagedisplay" + ns, () => {
+            const liveV = typeof adapter?.getV === "function" ? adapter.getV() : null;
+            const liveSettings = liveV?.settings || win?.SugarCube?.State?.variables?.settings || win?.State?.variables?.settings || win?.V?.settings;
+            if (liveSettings && typeof liveSettings === "object") {
+                restoreSettingsSnapshot(liveSettings, saved);
+            }
+            if (origSettings && origSettings !== liveSettings && typeof origSettings === "object") {
+                restoreSettingsSnapshot(origSettings, saved);
+            }
+        });
+    }
+
+    function prepareDestination(V, dest, adapter, catalog, hostSetup) {
+        if (!V || typeof V !== "object" || !dest) return;
+        const win = typeof adapter?.getWindow === "function"
+            ? adapter.getWindow()
+            : (typeof window !== "undefined" ? window : null);
+        const setupObj = hostSetup || adapter?.getSetup?.() || win?.setup;
+        const runWikify = (code) => {
+            if (typeof code !== "string" || !code.trim()) return;
+            if (typeof adapter?.wikify === "function") adapter.wikify(code);
+            else if (win?.Wikifier && typeof win.Wikifier.wikifyEval === "function") win.Wikifier.wikifyEval(code);
+        };
+        const hasMacro = (name) => {
+            const macroApi = win?.Macro || win?.SugarCube?.Macro;
+            return Boolean(macroApi && typeof macroApi.has === "function" && macroApi.has(name));
+        };
+
+        setupObj?.CEStorySandbox?.helpers?.installHostWeatherGuards?.(win);
+        setupObj?.CEStoryWidgetTrigger?.installNpcClothesCompatGuard?.(win);
+
+        const debugWidgets = findBestDebugMenuWidgets(setupObj, dest);
+        if (debugWidgets.length > 0) {
+            let debugCode = debugWidgets.join("");
+            if (/\b(?:npc|generate|beastNEWinit)\b/.test(debugCode) && !/<<end(?:combat|event)\b/.test(debugCode)) {
+                debugCode = "<<endevent>>" + debugCode;
+            }
+            try {
+                runWikify(debugCode);
+            } catch (_) { /* keep teleport non-fatal if optional debug macro is absent */ }
+            if (Object.prototype.hasOwnProperty.call(V, "endeventerror")) {
+                delete V.endeventerror;
+            }
+        }
+
+        if (dest === "Underground Cell" && (!V.undergroundbrothel || typeof V.undergroundbrothel !== "object")) {
+            V.undergroundbrothel = { water: 0, time: 0, timepass: true, robin: false };
+        }
+        if (dest === "Prison Cell" && (!V.prison || typeof V.prison !== "object")) {
+            if (hasMacro("prison_init")) runWikify("<<prison_init>>");
+            if (!V.prison || typeof V.prison !== "object") {
+                V.prison = { guards: 50, inmates: 0, schedule: "free", job: "laundry", active_punishments: [], punishments: [] };
+            }
+        }
+        if (dest === "Island") {
+            if (!V.island || typeof V.island !== "object") {
+                if (hasMacro("island_init")) runWikify("<<island_init>>");
+            }
+            if (!V.island || typeof V.island !== "object") {
+                V.island = { rocky_hillock: { space: 1, space_used: 0 }, waterfall: { space: 3, space_used: 0 }, gulch: { space: 5, space_used: 0 }, explore_locations: [] };
+            }
+            if (!V.island.home) V.island.home = "rocky_hillock";
+            if (!V.island[V.island.home] || typeof V.island[V.island.home] !== "object") {
+                V.island[V.island.home] = { space: 1, space_used: 0 };
+            }
+        }
+        if (dest === "Mansion Ruin" || dest === "Mansion Enter") {
+            if (!V.avery_mansion || typeof V.avery_mansion !== "object") {
+                if (hasMacro("avery_mansion_init")) runWikify("<<avery_mansion_init>>");
+            }
+            if (!V.avery_mansion || typeof V.avery_mansion !== "object") {
+                V.avery_mansion = { version: 5, schedule: "home", state: "normal" };
+            }
+            if (!V.avery_mansion.fox || typeof V.avery_mansion.fox !== "object") {
+                V.avery_mansion.fox = { known: 0, end: 0 };
+            }
+            if (!V.museumAntiques || typeof V.museumAntiques !== "object") {
+                V.museumAntiques = { antiques: { antiquegoldmask: "notFound" } };
+            } else if (!V.museumAntiques.antiques || typeof V.museumAntiques.antiques !== "object") {
+                V.museumAntiques.antiques = { antiquegoldmask: "notFound" };
+            }
+        }
+        if (dest === "Forest Shop") {
+            if (!Array.isArray(V.gwylanSeen)) V.gwylanSeen = [];
+            if (!V.tryOn || typeof V.tryOn !== "object") V.tryOn = { autoReset: true, value: 0, owned: [] };
+        }
+        if (dest === "Bait Shop Request") {
+            if (!V.daily || typeof V.daily !== "object") V.daily = {};
+            if (!V.daily.fishing || typeof V.daily.fishing !== "object") V.daily.fishing = {};
+            if (!V.per_npc || typeof V.per_npc !== "object") V.per_npc = {};
+            if (!V.per_npc.bait_shop_owner && hasMacro("saveNPC") && hasMacro("generate1")) {
+                try {
+                    runWikify('<<clearnpc>><<generate1>><<saveNPC 0 "bait_shop_owner">><<clearnpc>>');
+                } catch (_) { /* ignore */ }
+            }
+        }
+        if (dest === "CanvasModel Example") {
+            const sexdemo = win?.Renderer?.CanvasModels?.sexdemo || setupObj?.CanvasModels?.sexdemo;
+            const ensureWornUnderLower = (opts) => {
+                if (!opts || typeof opts !== "object") return opts;
+                if (!opts.worn || typeof opts.worn !== "object") opts.worn = {};
+                if (!opts.worn.under_lower || typeof opts.worn.under_lower !== "object") {
+                    opts.worn.under_lower = { index: 0, state: "waist", colour: "white" };
+                } else {
+                    if (opts.worn.under_lower.index == null) opts.worn.under_lower.index = 0;
+                    if (!opts.worn.under_lower.state) opts.worn.under_lower.state = "waist";
+                    if (!opts.worn.under_lower.colour) opts.worn.under_lower.colour = "white";
+                }
+                return opts;
+            };
+            if (sexdemo && typeof sexdemo.defaultOptions === "function" && !sexdemo.defaultOptions._ceGuarded) {
+                const origDefaultOptions = sexdemo.defaultOptions;
+                const guardedDefaultOptions = function ceSexdemoDefaultOptions(...args) {
+                    const opts = origDefaultOptions.apply(this, args) || {};
+                    return ensureWornUnderLower(opts);
+                };
+                guardedDefaultOptions._ceGuarded = true;
+                sexdemo.defaultOptions = guardedDefaultOptions;
+            }
+            if (sexdemo && typeof sexdemo.preprocess === "function" && !sexdemo.preprocess._ceGuarded) {
+                const origPreprocess = sexdemo.preprocess;
+                const guardedPreprocess = function ceSexdemoPreprocess(options, ...rest) {
+                    if (options && typeof options === "object") {
+                        ensureWornUnderLower(options);
+                    }
+                    return origPreprocess.call(this, options, ...rest);
+                };
+                guardedPreprocess._ceGuarded = true;
+                sexdemo.preprocess = guardedPreprocess;
+            }
+        }
+        if (dest === "TimeTest") {
+            if (V.prevPassage == null) V.prevPassage = V.passage || "Bedroom";
+            if (!Number.isFinite(V.timeDistortion)) V.timeDistortion = 5;
+        }
+        if (dest === "Science Event3" && (!Array.isArray(V.NPCList) || V.NPCList[0]?.intro === undefined)) {
+            if (hasMacro("npc")) {
+                try {
+                    runWikify('<<npc "Sirris">><<person1>>');
+                } catch (_) { /* ignore */ }
+            }
+        }
+        if (dest === "Avery Skyscraper" || dest === "avery_skyscraper") {
+            if (!V.avery_tower || typeof V.avery_tower !== "object") V.avery_tower = { progress: 80 };
+        }
+        if (dest === "DP Test") {
+            if (!V.settings || typeof V.settings !== "object") V.settings = {};
+            const saved = {};
+            for (const key of ["maleChanceSplit", "maleChance", "maleNPCVaginaChance"]) {
+                saved[key] = {
+                    hadOwn: Object.prototype.hasOwnProperty.call(V.settings, key),
+                    value: V.settings[key],
+                };
+            }
+            V.settings.maleChanceSplit = false;
+            V.settings.maleChance = 100;
+            V.settings.maleNPCVaginaChance = 0;
+            installOneShotDpTestGenderRestore(win, adapter, V.settings, saved);
+        }
+        if (ZERO_LINK_DEBUG_DESTS.has(dest)) {
+            installOneShotDebugLinkHook(win, dest);
+        }
+
+        setupObj?.CEStorySandbox?.helpers?.syncWeatherGeneration?.(win);
+    }
+
     function createBrowserAdapter(win) {
         win = win || (typeof window !== "undefined" ? window : null);
         return {
+            getWindow: () => win,
             getV: () => win.V || win.State?.variables || {},
             getSetup: () => win.setup,
             storyHas: (name) => {
@@ -466,6 +725,7 @@
 
         const display = localizeText(dest, dest);
         pushRecent(V, { label: display, passage: dest });
+        prepareDestination(V, dest, adapter, catalog, setup);
         adapter.play(dest);
         return { ok: true, decision };
     }
@@ -554,6 +814,7 @@
         classifyTeleport,
         SPECIAL_HOME_TARGETS,
         prepareSpecialHome,
+        prepareDestination,
         teleportTo,
         teleportHome,
         pushRecent,

@@ -9,15 +9,24 @@
     function register(target, pluginApi) {
         let installed = false;
         const mount = () => {
-            if (installed) return true;
-            const setup = target.setup;
-            if (!setup || (typeof setup !== "object" && typeof setup !== "function")) return false;
-            if (!Object.isExtensible(setup)) return false;
-            setup.CEStorySandbox = pluginApi.createSandbox(target);
-            installed = true;
+            if (!installed) {
+                const setup = target.setup;
+                if (!setup || (typeof setup !== "object" && typeof setup !== "function")) return false;
+                if (!Object.isExtensible(setup)) return false;
+                setup.CEStorySandbox = pluginApi.createSandbox(target);
+                installed = true;
+            }
+            pluginApi.installHostWeatherGuards?.(target);
             return true;
         };
-        if (mount() || !target.document || typeof target.jQuery !== "function") return installed;
+        if (mount() || !target.document || typeof target.jQuery !== "function") {
+            if (target.document && typeof target.jQuery === "function") {
+                target.jQuery(target.document).one(":storyready.CEStorySandboxWeather", () => {
+                    pluginApi.installHostWeatherGuards?.(target);
+                });
+            }
+            return installed;
+        }
         const namespace = ".CEStorySandboxRegister";
         const retry = () => {
             if (!mount()) return;
@@ -255,15 +264,126 @@
         };
     }
 
+    function wrapReflectiveEffectDraw(orig) {
+        if (typeof orig !== "function" || orig._ceWeatherGuardWrapped) return orig;
+        const wrapped = function ceGuardedLocationReflectiveDraw(...args) {
+            if (!this?.reflectionCanvas || !this?.locationCanvas || !this?.distortionMask || !this?.distortionCanvas) {
+                if (this?.location?.[this.key] !== undefined && !this._ceInitInFlight && typeof this.init === "function") {
+                    try {
+                        this._ceInitInFlight = Promise.resolve(this.init()).finally(() => {
+                            this._ceInitInFlight = null;
+                        });
+                    } catch (_) {
+                        this._ceInitInFlight = null;
+                    }
+                }
+                return;
+            }
+            return orig.apply(this, args);
+        };
+        wrapped._ceWeatherGuardWrapped = true;
+        return wrapped;
+    }
+
+    function wrapLocationAnimationDraw(orig, host) {
+        if (typeof orig !== "function" || orig._ceWeatherGuardWrapped) return orig;
+        const wrapped = function ceGuardedLocationAnimationDraw(...args) {
+            const loc = this?.renderInstance ? (host?.V?.location ?? host?.State?.variables?.location) : null;
+            if (loc === "avery_skyscraper") {
+                const vars = host?.State?.variables || host?.V;
+                if (vars && !vars.avery_tower) vars.avery_tower = { progress: 80 };
+            }
+            try {
+                return orig.apply(this, args);
+            } catch (err) {
+                if (err instanceof TypeError) return;
+                throw err;
+            }
+        };
+        wrapped._ceWeatherGuardWrapped = true;
+        return wrapped;
+    }
+
+    function guardWeatherEffectTree(effect, host, seen = new Set()) {
+        if (!effect || typeof effect !== "object" || seen.has(effect)) return;
+        seen.add(effect);
+        if (effect.effectName === "locationReflective" && typeof effect.onDraw === "function") {
+            effect.onDraw = wrapReflectiveEffectDraw(effect.onDraw);
+        } else if (effect.effectName === "locationImageAnimation" && typeof effect.onDraw === "function") {
+            effect.onDraw = wrapLocationAnimationDraw(effect.onDraw, host);
+        }
+        if (Array.isArray(effect.effects)) {
+            for (const sub of effect.effects) guardWeatherEffectTree(sub, host, seen);
+        }
+    }
+
+    function installHostWeatherGuards(host) {
+        const renderer = host?.Weather?.Renderer;
+        const effectsMap = renderer?.Effects?.effects;
+        if (effectsMap) {
+            const reflectiveDef = typeof effectsMap.get === "function"
+                ? effectsMap.get("locationReflective")
+                : effectsMap.locationReflective;
+            if (reflectiveDef && typeof reflectiveDef.draw === "function") {
+                reflectiveDef.draw = wrapReflectiveEffectDraw(reflectiveDef.draw);
+            }
+            const animDef = typeof effectsMap.get === "function"
+                ? effectsMap.get("locationImageAnimation")
+                : effectsMap.locationImageAnimation;
+            if (animDef && typeof animDef.draw === "function") {
+                animDef.draw = wrapLocationAnimationDraw(animDef.draw, host);
+            }
+        }
+
+        const layers = host?.Weather?.activeRenderer?.layers;
+        if (layers) {
+            const layerIter = typeof layers.values === "function" ? layers.values() : Object.values(layers);
+            for (const layer of layerIter) {
+                if (Array.isArray(layer?.effects)) {
+                    for (const eff of layer.effects) guardWeatherEffectTree(eff, host);
+                }
+            }
+        }
+
+        const animProto = renderer?.Animation?.prototype;
+        if (animProto && typeof animProto.canUpdate === "function" && !animProto.canUpdate._ceWeatherGuardWrapped) {
+            const origCanUpdate = animProto.canUpdate;
+            const wrappedCanUpdate = function ceGuardedAnimCanUpdate(...args) {
+                try {
+                    return origCanUpdate.apply(this, args);
+                } catch (err) {
+                    if (err instanceof TypeError) return false;
+                    throw err;
+                }
+            };
+            wrappedCanUpdate._ceWeatherGuardWrapped = true;
+            animProto.canUpdate = wrappedCanUpdate;
+        }
+    }
+
+    function syncWeatherGeneration(host) {
+        const timeDate = host?.Time?.date;
+        if (!timeDate) return;
+        const dt = typeof host?.DateTime === "function" ? new host.DateTime(timeDate) : timeDate;
+        if (typeof host?.Weather?.WeatherGeneration?.updateWeather === "function") {
+            try { host.Weather.WeatherGeneration.updateWeather(dt); } catch (_) {}
+        }
+        if (typeof host?.Weather?.Temperature?.updateTemperature === "function") {
+            try { host.Weather.Temperature.updateTemperature(dt); } catch (_) {}
+        }
+    }
+
     function resolveTimeSpec(timeSpec, ctx = {}) {
         if (timeSpec == null) return [];
         const { host, vars } = ctx;
         const timeApi = host?.Time || null;
         const writes = [];
+        installHostWeatherGuards(host);
 
         if (typeof timeSpec === "number" && Number.isFinite(timeSpec)) {
             if (vars) vars.timeStamp = timeSpec;
             if (typeof timeApi?.set === "function") timeApi.set(timeSpec);
+            syncWeatherGeneration(host);
             writes.push({ path: "V.timeStamp", value: timeSpec });
             return writes;
         }
@@ -306,6 +426,18 @@
                 if (vars) vars.timeStamp = targetTs;
                 if (typeof timeApi?.set === "function") timeApi.set(targetTs);
             }
+            if (Number.isFinite(timeSpec.weekDay) && timeSpec.monthDay == null && timeSpec.day == null) {
+                const currentWeekDay = Number.isFinite(timeApi?.weekDay)
+                    ? timeApi.weekDay
+                    : (deriveUtcClock(vars?.timeStamp)?.weekDay ?? 1);
+                const deltaDays = (timeSpec.weekDay - currentWeekDay + 7) % 7;
+                if (deltaDays > 0) {
+                    const currentTs = Number.isFinite(vars?.timeStamp) ? vars.timeStamp : 0;
+                    const shifted = currentTs + (deltaDays * 86400);
+                    if (vars) vars.timeStamp = shifted;
+                    if (typeof timeApi?.set === "function") timeApi.set(shifted);
+                }
+            }
             writes.push({ path: "V.timeStamp", value: vars?.timeStamp });
         } else {
             if (Number.isFinite(timeSpec.weekDay)) {
@@ -341,6 +473,7 @@
             writes.push({ path: "V.daystate", value: finalDayState });
         }
 
+        syncWeatherGeneration(host);
         return writes;
     }
 
@@ -389,6 +522,10 @@
         const expired = Array.isArray(apis.state?.expired) ? cloneValue(apis.state.expired, new Map(), host) : null;
         const activeIdx = readStateActiveIndex(apis.state);
         const turns = Number.isFinite(apis.state?.turns) ? apis.state.turns : null;
+        const prng = apis.state?.prng;
+        const prngPull = (prng && (typeof prng.isEnabled !== "function" || prng.isEnabled()) && Number.isInteger(prng.pull))
+            ? prng.pull
+            : null;
         let marshaledState = null;
         if (typeof apis.state?.marshalForSave === "function" && typeof apis.state?.unmarshalForSave === "function") {
             try {
@@ -406,6 +543,7 @@
             expired,
             activeIdx,
             turns,
+            prngPull,
             marshaledState,
             dolFeatsExists: dolFeatsRaw !== null && dolFeatsRaw !== undefined,
             dolFeatsRaw: dolFeatsRaw ?? null,
@@ -495,6 +633,19 @@
             if ("activeIndex" in apis.state) assignWritableProperty(apis.state, "activeIndex", snap.activeIdx);
         }
 
+        const restorePrngPull = () => {
+            if (!Number.isInteger(snap.prngPull)) return;
+            const prng = apis.state?.prng;
+            if (prng && (typeof prng.isEnabled !== "function" || prng.isEnabled())) {
+                try {
+                    prng.pull = snap.prngPull;
+                } catch (_) {
+                    // Skip read-only PRNG pull implementations safely.
+                }
+            }
+        };
+        restorePrngPull();
+
         const needsStateSync = Boolean(
             apis.state && (
                 (snap.activeIdx != null && readStateActiveIndex(apis.state) !== snap.activeIdx)
@@ -520,6 +671,7 @@
                 }
                 apis = resolveHostApis(host);
             }
+            restorePrngPull();
         }
 
         if (apis.variables && snap.variables) {
@@ -552,10 +704,13 @@
         if (apis.state && snap.returnPassage != null) {
             assignWritableProperty(apis.state, "passage", snap.returnPassage);
         }
+        restorePrngPull();
 
+        installHostWeatherGuards(host);
         if (typeof host?.Time?.set === "function") {
             host.Time.set();
         }
+        syncWeatherGeneration(host);
 
         let navigated = false;
         const canShow = typeof apis.engine?.show === "function";
@@ -1048,6 +1203,7 @@
             saveWarningCount = 0;
             lastSaveWarning = null;
 
+            installHostWeatherGuards(host);
             installFeatGuards();
             installSaveGuards();
             ensureLifecycleBarSync();
@@ -1178,6 +1334,8 @@
                 resolveHostApis,
                 captureStateSnapshot,
                 restoreStateSnapshot,
+                installHostWeatherGuards,
+                syncWeatherGeneration,
             }),
             isActive: () => active,
             getState,
@@ -1202,6 +1360,8 @@
         resolveHostApis,
         captureStateSnapshot,
         restoreStateSnapshot,
+        installHostWeatherGuards,
+        syncWeatherGeneration,
         createSandbox,
     };
 });

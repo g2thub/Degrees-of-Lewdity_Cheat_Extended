@@ -149,7 +149,8 @@
         }
         if (!isPlainObject(npcsSpec)) return;
         for (const [key, patch] of Object.entries(npcsSpec)) {
-            if (key === "NPCList") writes.push({ path: "V.NPCList", value: cloneFn(patch) });
+            if (key === "saved") writes.push({ path: "V.per_npc", value: cloneFn(patch) });
+            else if (key === "NPCList") writes.push({ path: "V.NPCList", value: cloneFn(patch) });
             else if (/^\d+$/.test(key)) writes.push({ path: `V.NPCList.${key}`, value: cloneFn(patch) });
             else writes.push({ path: `V.NPCName[${key}]`, value: cloneFn(patch) });
         }
@@ -349,13 +350,23 @@
             }
         }
         if (isPlainObject(setup.variables)) {
+            let touchedStoreClothing = false;
             for (const [key, value] of Object.entries(setup.variables)) {
                 if (key.startsWith("T.")) {
                     tempWrites.push([key, value]);
                 } else {
+                    if (
+                        key === "store" || key === "V.store" || key.startsWith("store.") || key.startsWith("V.store.")
+                        || key === "worn" || key === "V.worn" || key.startsWith("worn.") || key.startsWith("V.worn.")
+                    ) {
+                        touchedStoreClothing = true;
+                    }
                     if (vars) helpers.setByDotPath(vars, key, value, cloneFn);
                     appliedWrites.push({ path: key.startsWith("V.") ? key : `V.${key}`, value });
                 }
+            }
+            if (touchedStoreClothing && vars && typeof options.normalizeStoreClothing === "function") {
+                options.normalizeStoreClothing(host, vars, cloneFn);
             }
         }
         if (isPlainObject(setup.temporary)) {
@@ -426,6 +437,47 @@
                 || recipe.trigger.entryPassage;
         }
 
+        function installEmptyPassageFallbackHook(targetPassage, followPassage) {
+            if (!targetPassage || !host?.document || typeof host?.jQuery !== "function") return;
+            const jq = host.jQuery;
+            const $doc = jq(host.document);
+            if (!$doc || typeof $doc.on !== "function") return;
+            const ns = ".CEStoryRecipeRunnerEmptyFallback";
+            if (typeof $doc.off === "function") $doc.off(ns);
+            const onDisplay = ev => {
+                if (typeof $doc.off === "function") $doc.off(ns, onDisplay);
+                const { story, state } = hostApis();
+                const title = ev?.passage?.title || ev?.passage?.name || ev?.title || state?.active?.title || state?.passage || host?.V?.passage;
+                if (title !== targetPassage) return;
+                const doc = host.document;
+                const container = doc.querySelector?.("#passages .passage:last-child")
+                    || doc.querySelector?.("#passages .passage")
+                    || doc.getElementById?.("passages");
+                if (!container || typeof container.querySelector !== "function") return;
+                if (container.querySelector(".error, .error-view, .error-source")) return;
+                if (container.querySelector('a, button, input[type="button"], input[type="submit"]')) return;
+                const dest = (isNonEmptyString(followPassage) && (typeof story?.has !== "function" || story.has(followPassage)))
+                    ? followPassage.trim()
+                    : (typeof story?.has !== "function" || story.has("Bedroom") ? "Bedroom" : null);
+                if (!dest) return;
+                const wrap = doc.createElement("div");
+                wrap.className = "ce-empty-passage-continue";
+                const WikifierCtor = host?.SugarCube?.Wikifier || host?.Wikifier;
+                if (typeof WikifierCtor === "function") {
+                    new WikifierCtor(wrap, `<br><br><<link "继续" ${JSON.stringify(dest)}>><</link>>`);
+                } else {
+                    const a = doc.createElement("a");
+                    if (typeof a.setAttribute === "function") a.setAttribute("data-passage", dest);
+                    a.href = "#";
+                    a.textContent = "继续";
+                    wrap.appendChild(a);
+                }
+                if (typeof container.appendChild === "function") container.appendChild(wrap);
+            };
+            if (typeof $doc.one === "function") $doc.one(`:passagedisplay${ns}`, onDisplay);
+            else $doc.on(`:passagedisplay${ns}`, onDisplay);
+        }
+
         function passageHandler() {
             return {
                 inspect(recipe) {
@@ -459,6 +511,7 @@
                             }
                         }, "CEStoryRecipeRunnerTemp")
                         : null;
+                    installEmptyPassageFallbackHook(targetPassage, recipe?.trigger?.followPassage);
 
                     try {
                         const result = engine.play(targetPassage);
@@ -473,6 +526,19 @@
             };
         }
 
+        function hasBridgingChainSetup(setup) {
+            if (!isPlainObject(setup)) return false;
+            for (const key of ["items", "inventory", "clothing", "wardrobe", "variables", "flags", "stage", "time"]) {
+                if (setup[key] !== undefined && setup[key] !== null) return true;
+            }
+            if (isPlainObject(setup.npcs)) {
+                for (const patch of Object.values(setup.npcs)) {
+                    if (isPlainObject(patch) && Object.keys(patch).some(k => k !== "init")) return true;
+                }
+            }
+            return false;
+        }
+
         function chainHandler() {
             return {
                 inspect(recipe, context = {}) {
@@ -484,7 +550,26 @@
                             diagnostics: [{ code: "adapter-unavailable", adapterKey: recipe.trigger.adapterKey || recipe.adapterKey }],
                         };
                     }
-                    const plan = adapter.inspect({ mode: context?.mode, recipe, host: context?.host || host });
+                    const inspectHost = context?.host || host;
+                    let plan = adapter.inspect({ mode: context?.mode, recipe, host: inspectHost });
+                    const allowLiveBridge = context?.mode !== "live" || recipe?.defaultMode === "live";
+                    if (
+                        plan?.ok !== true
+                        && allowLiveBridge
+                        && hasBridgingChainSetup(recipe?.setup)
+                        && inspectHost === host
+                        && typeof deps.helpers?.captureStateSnapshot === "function"
+                        && typeof deps.helpers?.restoreStateSnapshot === "function"
+                        && hostApis().variables
+                    ) {
+                        const snap = deps.helpers.captureStateSnapshot(host, { includeStorage: false });
+                        try {
+                            applySetup(recipe, context?.options || {});
+                            plan = adapter.inspect({ mode: context?.mode, recipe, host: inspectHost });
+                        } finally {
+                            deps.helpers.restoreStateSnapshot(host, snap, { restoreStorage: false, navigate: false });
+                        }
+                    }
                     return {
                         ok: plan?.ok === true,
                         targetPassage: recipe.trigger.storyStart || recipe.trigger.entryPassage || null,
@@ -663,6 +748,7 @@
                 hasTimeApplier: setupAppliers.has("time"),
                 applyTime: deps.widgetTrigger?.applyTimePreset,
                 applyWeather: deps.widgetTrigger?.applyWeather,
+                normalizeStoreClothing: deps.widgetTrigger?.normalizeStoreClothing,
             });
             appliedWrites.push(...baseResult.appliedWrites);
             tempWrites.push(...baseResult.tempWrites);
@@ -681,6 +767,8 @@
         }
 
         function launch(rawRecipe, launchOptions = {}) {
+            deps.widgetTrigger?.installNpcClothesCompatGuard?.(host);
+            deps.helpers?.installHostWeatherGuards?.(host);
             const inspected = inspect(rawRecipe, launchOptions);
             if (!inspected.ok) {
                 return Object.freeze({

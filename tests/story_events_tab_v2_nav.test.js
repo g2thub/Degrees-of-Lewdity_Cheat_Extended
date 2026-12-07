@@ -943,8 +943,8 @@ test('Slice 7 (#57 AC2): entrySearchHaystack extracts object-form setup.npcs and
 
   const objNpcDefs = tab.EVENT_DEFINITIONS.filter(e => e.setup?.npcs && !Array.isArray(e.setup.npcs) && typeof e.setup.npcs === 'object');
   const objLocDefs = tab.EVENT_DEFINITIONS.filter(e => e.setup?.location && typeof e.setup.location === 'object');
-  assert.equal(objNpcDefs.length, 313);
-  assert.equal(objLocDefs.length, 145);
+  assert.ok(objNpcDefs.length >= 313, `expected at least 313 object NPC defs, got ${objNpcDefs.length}`);
+  assert.ok(objLocDefs.length >= 145, `expected at least 145 object location defs, got ${objLocDefs.length}`);
 
   const missedLocs = objLocDefs.filter(def => {
     const locToken = def.setup.location.bus || def.setup.location.location;

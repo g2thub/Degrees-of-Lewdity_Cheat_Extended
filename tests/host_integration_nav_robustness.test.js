@@ -295,6 +295,63 @@ test('Slice 2: CE_fullMapTeleport records recent before cloning Engine.play and 
   assert.equal(host.V.CE_fullMapTeleport.recent[0]?.passage, 'Lake Ruin Prison');
 });
 
+test('Slice 2b: CE_fullMapTeleport guards DP Test NPC gender during Engine.play and restores settings on :passagedisplay', async () => {
+  const host = createFakeHost({
+    cloneOnPlay: true,
+    passages: ['Bedroom', 'DP Test'],
+    setup: {
+      majorAreas: ['Bedroom'],
+      debugMenu: {
+        eventList: {
+          encounters: [
+            { link: ['DP Test', 'DP Test'], widgets: ['<<endcombat>>', '<<set $molestationstart to 1>>'] },
+          ],
+        },
+      },
+    },
+    V: {
+      passage: 'Bedroom',
+      settings: { maleChanceSplit: true, maleChance: 50, maleNPCVaginaChance: 15 },
+    },
+  });
+
+  host.runScript('scripts/CE_hostLocationCatalog.js');
+  host.runScript('scripts/CE_locationLabelsZhCN.js');
+  host.runScript('scripts/CE_fullMapTeleport.js');
+
+  const api = host.setup.CEFullMapTeleport;
+  const res = await api.teleportTo('DP Test', { skipConfirmation: true });
+  assert.equal(res.ok, true);
+  assert.equal(host.V.passage, 'DP Test');
+  assert.equal(host.V.settings.maleChanceSplit, false);
+  assert.equal(host.V.settings.maleChance, 100);
+  assert.equal(host.V.settings.maleNPCVaginaChance, 0);
+
+  host.trigger(':passagedisplay');
+  assert.deepEqual(host.V.settings, { maleChanceSplit: true, maleChance: 50, maleNPCVaginaChance: 15 });
+
+  // Case where maleNPCVaginaChance was not originally an own property
+  const hostAbsent = createFakeHost({
+    cloneOnPlay: true,
+    passages: ['Bedroom', 'DP Test'],
+    setup: { majorAreas: ['Bedroom'] },
+    V: {
+      passage: 'Bedroom',
+      settings: { maleChanceSplit: true, maleChance: 25 },
+    },
+  });
+  hostAbsent.runScript('scripts/CE_hostLocationCatalog.js');
+  hostAbsent.runScript('scripts/CE_locationLabelsZhCN.js');
+  hostAbsent.runScript('scripts/CE_fullMapTeleport.js');
+
+  await hostAbsent.setup.CEFullMapTeleport.teleportTo('DP Test', { skipConfirmation: true });
+  assert.equal(hostAbsent.V.settings.maleChance, 100);
+  hostAbsent.trigger(':passagedisplay');
+  assert.equal(hostAbsent.V.settings.maleChanceSplit, true);
+  assert.equal(hostAbsent.V.settings.maleChance, 25);
+  assert.equal(Object.prototype.hasOwnProperty.call(hostAbsent.V.settings, 'maleNPCVaginaChance'), false);
+});
+
 test('Slice 3: CE_TimeTravelPlus guards undeclared globals, validates numbers, handles addSeconds/mixed offsets/month-end dates, and skips reload when API is none', () => {
   // 1. Bare host with undeclared maplebirch / TimeHandle / modUtils must NOT throw and must NOT reload passage
   const bareHost = createFakeHost({

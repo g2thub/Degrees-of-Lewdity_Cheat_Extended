@@ -74,7 +74,9 @@
           },
           "phase": 0,
           "worn.neck": {
+            "index": 0,
             "name": "naked",
+            "variable": "naked",
             "type": [
               "naked"
             ],
@@ -243,7 +245,9 @@
           },
           "phase": 0,
           "worn.neck": {
+            "index": 0,
             "name": "naked",
+            "variable": "naked",
             "type": [
               "naked"
             ],

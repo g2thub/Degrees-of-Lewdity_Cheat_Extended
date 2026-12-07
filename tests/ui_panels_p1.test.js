@@ -2230,3 +2230,122 @@ test('P1 UI panel static invariants hold across all 11 twee files', () => {
   assert.equal(/\bif\s*\(\s*T\.buttons\.activeTab/.test(overlay), false);
   assert.equal(overlay.includes('T.buttons && T.buttons.activeTab'), true);
 });
+
+test('Phase 2A: CE_StorySandbox weather canvas guards and CE_fullMapTeleport.prepareDestination cover host edge cases', async () => {
+  const storySandbox = require('../scripts/CE_StorySandbox.js');
+  const fullMap = require('../scripts/CE_fullMapTeleport.js');
+
+  // 1) Weather / Effects.effects & activeRenderer.layers draw guards tolerate missing reflectionCanvas
+  const reflectiveDef = {
+    draw() {
+      if (!this.reflectionCanvas) throw new TypeError("Cannot read properties of undefined (reading 'reset')");
+    },
+  };
+  const animDef = {
+    draw() {
+      throw new TypeError("Cannot read properties of undefined (reading 'progress')");
+    },
+  };
+  const layerEffect = {
+    effectName: 'locationReflective',
+    onDraw() {
+      if (!this.reflectionCanvas) throw new TypeError("Cannot read properties of undefined (reading 'reset')");
+    },
+  };
+  const mockHost = {
+    Time: { date: new Date(0) },
+    Weather: {
+      Renderer: {
+        Effects: {
+          effects: new Map([
+            ['locationReflective', reflectiveDef],
+            ['locationImageAnimation', animDef],
+          ]),
+        },
+      },
+      activeRenderer: {
+        layers: new Map([
+          ['location', { effects: [layerEffect] }],
+        ]),
+      },
+      WeatherGeneration: {
+        updateCalled: 0,
+        updateWeather() { this.updateCalled += 1; },
+      },
+      Temperature: {
+        updateCalled: 0,
+        updateTemperature() { this.updateCalled += 1; },
+      },
+    },
+  };
+  storySandbox.installHostWeatherGuards(mockHost);
+  assert.doesNotThrow(() => reflectiveDef.draw());
+  assert.doesNotThrow(() => animDef.draw());
+  assert.doesNotThrow(() => layerEffect.onDraw());
+  storySandbox.syncWeatherGeneration(mockHost);
+  assert.equal(mockHost.Weather.WeatherGeneration.updateCalled, 1);
+  assert.equal(mockHost.Weather.Temperature.updateCalled, 1);
+
+  // 2) prepareDestination replays debugMenu widgets, seeds missing subsystem objects, and installs CanvasModels guard
+  const wikified = [];
+  const canvasOpts = {
+    defaultOptions: () => ({ show_face: true }),
+    preprocess: opts => opts,
+  };
+  const fakeWin = {
+    Macro: { has: () => true },
+    Renderer: { CanvasModels: {} },
+    setup: {
+      debugMenu: {
+        eventList: {
+          Combat: [{ link: ['Rape Me', 'Molestation'], widgets: ['<<endcombat>>', '<<set $molestationstart to 1>>'] }],
+        },
+      },
+      CanvasModels: { sexdemo: canvasOpts },
+      CEStorySandbox: storySandbox,
+    },
+  };
+  const fakeAdapter = {
+    getWindow: () => fakeWin,
+    getSetup: () => fakeWin.setup,
+    wikify: code => wikified.push(code),
+  };
+
+  const V1 = {};
+  fullMap.prepareDestination(V1, 'Molestation', fakeAdapter, {}, fakeWin.setup);
+  assert.equal(wikified.includes('<<endcombat>><<set $molestationstart to 1>>'), true);
+
+  const V2 = {};
+  fullMap.prepareDestination(V2, 'Underground Cell', fakeAdapter, {}, fakeWin.setup);
+  assert.equal(V2.undergroundbrothel.water, 0);
+
+  fullMap.prepareDestination(V2, 'CanvasModel Example', fakeAdapter, {}, fakeWin.setup);
+  assert.deepEqual(canvasOpts.defaultOptions().worn, {
+    under_lower: { index: 0, state: 'waist', colour: 'white' },
+  });
+  assert.deepEqual(canvasOpts.preprocess({}).worn, {
+    under_lower: { index: 0, state: 'waist', colour: 'white' },
+  });
+  assert.deepEqual(canvasOpts.preprocess({ worn: { under_lower: { name: 'briefs' } } }).worn, {
+    under_lower: { name: 'briefs', index: 0, state: 'waist', colour: 'white' },
+  });
+  assert.deepEqual(
+    canvasOpts.preprocess({ worn: { under_lower: { name: 'briefs', index: 2, state: 'thighs', colour: 'black' } } }).worn,
+    { under_lower: { name: 'briefs', index: 2, state: 'thighs', colour: 'black' } },
+  );
+
+  // Also verify lookup via win.Renderer.CanvasModels.sexdemo (preferential branch)
+  const rendererSexdemo = {
+    defaultOptions: () => ({}),
+    preprocess: opts => opts,
+  };
+  fakeWin.Renderer.CanvasModels.sexdemo = rendererSexdemo;
+  fullMap.prepareDestination(V2, 'CanvasModel Example', fakeAdapter, {}, fakeWin.setup);
+  fullMap.prepareDestination(V2, 'CanvasModel Example', fakeAdapter, {}, fakeWin.setup);
+  assert.deepEqual(rendererSexdemo.defaultOptions().worn, {
+    under_lower: { index: 0, state: 'waist', colour: 'white' },
+  });
+  assert.deepEqual(rendererSexdemo.preprocess({ worn: {} }).worn, {
+    under_lower: { index: 0, state: 'waist', colour: 'white' },
+  });
+});

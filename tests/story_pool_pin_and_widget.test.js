@@ -10,7 +10,7 @@ class FakeElement {
     this.tagName = tagName.toUpperCase();
     this.id = '';
     this.className = '';
-    this.textContent = '';
+    this._text = '';
     this.type = '';
     this.disabled = false;
     this.onclick = null;
@@ -60,8 +60,30 @@ class FakeElement {
     return null;
   }
 
+  querySelectorAll(selector) {
+    if (selector.startsWith('.')) {
+      const cls = selector.slice(1);
+      return findAll(this, node => hasClass(node, cls));
+    }
+    if (selector.startsWith('#')) {
+      const targetId = selector.slice(1);
+      return findAll(this, node => node.id === targetId);
+    }
+    const tag = String(selector || '').toUpperCase();
+    return findAll(this, node => node.tagName === tag);
+  }
+
+  get textContent() {
+    return this._text + this.children.map(child => child.textContent).join('');
+  }
+
+  set textContent(value) {
+    this._text = value == null ? '' : String(value);
+  }
+
   set innerHTML(value) {
     assert.equal(value, '');
+    this._text = '';
     for (const child of this.children) child.parentNode = null;
     this.children = [];
   }
@@ -2203,4 +2225,595 @@ test('Slice 4 (#58): applyClothingPreset syncs exposure state and applyNpcsPrese
     skewedHost.V.NPCNameList.indexOf('Robin'),
     skewedHost.V.NPCNameList.indexOf('Whitney'),
   ]);
+});
+
+test('Phase 2A: nested pinPath, RNG pool probe, saved NPCs, store/worn normalization, npcClothes guard, and widget continue link', () => {
+  const poolPin = require('../scripts/CE_StoryPoolPin.js');
+  const widgetTrigger = require('../scripts/CE_StoryWidgetTrigger.js');
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+
+  // 1) 3-level nested pool-pin via trigger.pinPath + RNG-gated outer/inner pool
+  const host = createSugarCubeMockHost({
+    passages: ['Bedroom', { title: 'Nested Courtyard', text: '<<nestedCourtyardPool>>' }],
+    widgets: {
+      nestedCourtyardPool() {
+        const rng = host.Macro.get('rng');
+        rng?.handler?.call({ args: [100] });
+        host.Macro.get('cleareventpool').handler.call(this);
+        host.Macro.get('addinlineevent').handler.call(this, 'outer_other', 5, 'Outer Other');
+        if (Math.random() > 0.7) {
+          host.Macro.get('addinlineevent').handler.call(this, 'courtyard_minor_events', 1, '<<nestedLevel2>>');
+        }
+        host.Macro.get('runeventpool').handler.call(this);
+      },
+      nestedLevel2() {
+        host.Macro.get('cleareventpool').handler.call(this);
+        host.Macro.get('addinlineevent').handler.call(this, 'courtyard_bullying', 1, '<<nestedLevel3>>');
+        host.Macro.get('runeventpool').handler.call(this);
+      },
+      nestedLevel3() {
+        host.Macro.get('cleareventpool').handler.call(this);
+        host.Macro.get('addinlineevent').handler.call(this, 'courtyard_bullying_bra', 1, 'Pinned 3-level content');
+        host.Macro.get('runeventpool').handler.call(this);
+      },
+    },
+  });
+  const runner = runnerMod.createRunner(host);
+  const nestedRes = runner.launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:pool:test:nested-3-level',
+    title: 'Nested 3-level Pool',
+    interactionForm: 'random-encounter',
+    groupId: 'school:courtyard',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: {
+      kind: 'pool-pin',
+      poolPassage: 'Nested Courtyard',
+      pinId: 'courtyard_bullying_bra',
+      pinPath: ['courtyard_minor_events', 'courtyard_bullying', 'courtyard_bullying_bra'],
+    },
+    setup: {},
+    allowCommit: true,
+  });
+  assert.equal(nestedRes.ok, true);
+  assert.deepEqual(host.executedEvents.slice(-3), ['courtyard_minor_events', 'courtyard_bullying', 'courtyard_bullying_bra']);
+
+  // 2) setup.npcs.saved initializes V.per_npc cleanly in fallback & wikifier modes
+  const savedHost = createSugarCubeMockHost({ passages: ['Bedroom'] });
+  widgetTrigger.applyNpcsPreset({ saved: { bait_shop_owner: { name: 'Shopkeeper' } } }, { host: savedHost, vars: savedHost.V });
+  assert.equal(savedHost.V.per_npc.bait_shop_owner.name, 'Shopkeeper');
+
+  // 3) normalizeStoreClothing populates canonical index/variable on store.* AND incomplete worn.*
+  const clothHost = createSugarCubeMockHost({ passages: ['Bedroom'] });
+  clothHost.setup.clothes = {
+    upper: [{ index: 1, slot: 'upper', name: 't-shirt', name_cap: 'T-shirt', variable: 'tshirt', word: 'a', plural: 0, type: ['normal'], integrity: 200 }],
+    neck: [{ index: 0, slot: 'neck', name: 'naked', name_cap: 'Naked', variable: 'naked', word: 'a', plural: 0, type: ['naked'], integrity: 10 }],
+  };
+  clothHost.V.store = { upper: [{ name: 't-shirt', location: 'gwylanChastity' }] };
+  clothHost.V.worn = { neck: { name: 'naked', type: ['naked'], cursed: 0 } };
+  widgetTrigger.normalizeStoreClothing(clothHost, clothHost.V);
+  assert.equal(clothHost.V.store.upper[0].index, 1);
+  assert.equal(clothHost.V.store.upper[0].variable, 'tshirt');
+  assert.equal(clothHost.V.store.upper[0].location, 'gwylanChastity');
+  assert.equal(clothHost.V.worn.neck.variable, 'naked');
+  assert.equal(clothHost.V.worn.neck.index, 0);
+
+  // 4) installNpcClothesCompatGuard fixes case-mismatched npcClothesSets & initnpc speaker slot
+  let initSawIntro = null;
+  let nnpcHost = null;
+  const initNpcMacro = {
+    handler() {
+      initSawIntro = nnpcHost.V.NPCList[nnpcHost.V.index]?.intro;
+    },
+  };
+  nnpcHost = {
+    V: { NPCList: [], index: undefined },
+    setup: { npcClothesSets: [{ type: 'Zephyr', upper: 'coat' }] },
+    npcClothes(npc, type) {
+      const hit = this.setup.npcClothesSets.find(s => s.type === type);
+      if (hit) npc.clothes = { set: hit.type };
+    },
+    Macro: {
+      get: name => name === 'initnpc' ? initNpcMacro : null,
+    },
+  };
+  widgetTrigger.installNpcClothesCompatGuard(nnpcHost);
+  const npcObj = {};
+  nnpcHost.npcClothes(npcObj, 'zephyr');
+  assert.equal(npcObj.clothes.set, 'Zephyr');
+  nnpcHost.Macro.get('initnpc').handler.call({ args: ['Zephyr'] });
+  assert.equal(initSawIntro, 0);
+  assert.equal(nnpcHost.V.NPCList.length, 0);
+
+  // 5) Zero-link non-empty inline widget gets safe return link appended
+  const widgetHost = createSugarCubeMockHost({
+    passages: ['Bedroom'],
+    widgets: {
+      proseOnlyWidget() {
+        const el = this.output;
+        if (el) {
+          const p = widgetHost.document.createElement('p');
+          p.textContent = 'Slime glow.';
+          el.appendChild(p);
+        }
+      },
+      link(label) {
+        const el = this.output;
+        if (el) {
+          const a = widgetHost.document.createElement('a');
+          a.textContent = String(label || '');
+          el.appendChild(a);
+        }
+      },
+    },
+  });
+  const widgetRunner = runnerMod.createRunner(widgetHost);
+  const wRes = widgetRunner.launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:widget:prose-only-test',
+    title: 'Prose Only Widget',
+    interactionForm: 'physiology-supernatural',
+    groupId: 'widget:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'widget', widget: 'proseOnlyWidget', containerPassage: 'Bedroom' },
+    setup: {},
+    allowCommit: true,
+  });
+  assert.equal(wRes.ok, true);
+  assert.ok(findAll(widgetHost.document.getElementById('passages'), n => n.tagName === 'A').length >= 1);
+  assert.equal(typeof poolPin.helpers.withDeterministicRng, 'function');
+
+  // 6) applyWeather maps legacy "rain"/"snow" aliases to DoL weatherTypes while keeping V.weather intact & setting temperature
+  const weatherCalls = [];
+  const tempCalls = [];
+  const wHost = {
+    V: { weather: 'clear', weatherObj: { snow: 0, keypointsArr: [{ timestamp: 0, value: 0 }], monthlyTemperatures: [{ m: 1, t: [0, 0] }] } },
+    Time: { date: { month: 1, day: 1, timeStamp: 0 }, month: 1 },
+    DateTime: function FakeDateTime(ts) { return { month: 1, day: Math.floor(ts / 86400) + 1, timeStamp: ts }; },
+    setWeather(name, instant) { weatherCalls.push([name, instant]); },
+    Weather: {
+      genSettings: { weatherTypes: [{ name: 'clear' }, { name: 'lightPrecipitation' }, { name: 'heavyClouds' }] },
+      Temperature: {
+        updateCalled: 0,
+        updateTemperature() { this.updateCalled += 1; },
+        set(temp, dt) { tempCalls.push([temp, dt?.day ?? null]); },
+      },
+    },
+  };
+  widgetTrigger.applyWeather(wHost, wHost.V, 'rain');
+  assert.equal(wHost.V.weather, 'rain');
+  assert.deepEqual(weatherCalls.at(-1), ['lightPrecipitation', true]);
+  assert.equal(tempCalls[0][0], 20);
+  assert.equal(tempCalls.at(-1)[0], 20);
+
+  tempCalls.length = 0;
+  widgetTrigger.applyWeather(wHost, wHost.V, 'snow');
+  assert.equal(wHost.V.weather, 'snow');
+  assert.deepEqual(weatherCalls.at(-1), ['lightPrecipitation', true]);
+  assert.equal(tempCalls[0][0], -10);
+  assert.equal(tempCalls.at(-1)[0], -10);
+  assert.ok(wHost.V.weatherObj.snow >= 200);
+});
+
+test('Phase 2B: frozen State/PRNG uses prngPull probing, rng macro override, and sandbox prng.pull snapshot restore', () => {
+  const poolPin = require('../scripts/CE_StoryPoolPin.js');
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+
+  let currentPull = 10;
+  const seq = Array.from({ length: 160 }, (_, idx) => (idx === 55 ? 0.04 : 0.85));
+  const prng = {
+    isEnabled: () => true,
+    random() {
+      const val = seq[currentPull % seq.length];
+      currentPull += 1;
+      return val;
+    },
+    peek(depth = 120) {
+      return Array.from({ length: depth }, (_, k) => seq[(currentPull + k) % seq.length]);
+    },
+  };
+  Object.defineProperty(prng, 'pull', {
+    enumerable: true,
+    get() { return currentPull; },
+    set(val) { currentPull = val; },
+  });
+  Object.freeze(prng);
+
+  const host = createSugarCubeMockHost({
+    passages: [
+      'Bedroom',
+      { title: 'Frozen Prng Pool', text: '<<frozen_prng_gate>>' },
+    ],
+    widgets: {
+      rng(min, max) {
+        host.V.rng = 99;
+      },
+      frozen_prng_gate() {
+        const roll = host.State.random();
+        host.Macro.get('cleareventpool').handler.call(this);
+        if (roll < 0.09) {
+          host.Macro.get('addinlineevent').handler.call(this, 'frozen_pin_evt', 1, 'Pinned Frozen PRNG Event!');
+        } else {
+          host.Macro.get('addinlineevent').handler.call(this, 'miss_evt', 1, 'Missed Gate');
+        }
+        host.Macro.get('runeventpool').handler.call(this);
+      },
+    },
+  });
+  Object.defineProperty(host.State, 'prng', { value: prng, enumerable: true });
+  Object.defineProperty(host.State, 'random', { value: () => prng.random(), enumerable: true });
+  Object.freeze(host.State);
+
+  // 1) Macro.get('rng').handler override under numeric rolls & V.debug + V.rngOverride
+  poolPin.helpers.withDeterministicRng(host, 0.0, () => {
+    host.Macro.get('rng').handler.call({ args: [1, 10] });
+    assert.equal(host.V.rng, 1);
+  });
+  poolPin.helpers.withDeterministicRng(host, 0.99, () => {
+    host.Macro.get('rng').handler.call({ args: [1, 10] });
+    assert.equal(host.V.rng, 10);
+  });
+  host.V.debug = 1;
+  host.V.rngOverride = 7;
+  poolPin.helpers.withDeterministicRng(host, 0.0, () => {
+    host.Macro.get('rng').handler.call({ args: [1, 10] });
+    assert.equal(host.V.rng, 7);
+  });
+  delete host.V.debug;
+  delete host.V.rngOverride;
+  host.Macro.get('rng').handler.call({ args: [1, 10] });
+  assert.equal(host.V.rng, 99);
+
+  // 2) buildPrngPullProfiles discovers index 55 via peek(120) and launch in sandbox pins + restores pull
+  assert.equal(Boolean(poolPin.helpers.resolveActivePrng(host)), true);
+  assert.equal(poolPin.helpers.buildPrngPullProfiles(host, false).some(p => p.prngPull === 55), true);
+
+  currentPull = 12;
+  const runner = runnerMod.createRunner(host);
+  const res = runner.launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:frozen-prng-pin',
+    title: 'Frozen PRNG Pin',
+    interactionForm: 'random-encounter',
+    groupId: 'encounter:frozen',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'pool-pin', poolPassage: 'Frozen Prng Pool', pinId: 'frozen_pin_evt' },
+    setup: {},
+    allowCommit: true,
+  });
+  assert.equal(res.ok, true);
+  assert.deepEqual(host.executedEvents, ['frozen_pin_evt']);
+  assert.match(findAll(host.document.getElementById('passages'), () => true).map(n => n.textContent).join(' '), /Pinned Frozen PRNG Event!/);
+
+  // Sandbox mutated prng.pull while playing; exiting sandbox must restore pull back to 12
+  assert.notEqual(host.State.prng.pull, 12);
+  const exitRes = runner.getSandbox().exit();
+  assert.equal(exitRes.ok, true);
+  assert.equal(host.State.prng.pull, 12);
+
+  // Also test captureStateSnapshot / restoreStateSnapshot directly with frozen State.prng
+  currentPull = 23;
+  const snap = sandboxMod.captureStateSnapshot(host);
+  assert.equal(snap.prngPull, 23);
+  currentPull = 99;
+  sandboxMod.restoreStateSnapshot(host, snap);
+  assert.equal(host.State.prng.pull, 23);
+});
+
+test('Phase 2B: CE_StoryRecipeRunner passageHandler injects empty-passage continue link only when zero links and zero errors exist', () => {
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+
+  function makeFallbackTestHost(passageTitle, passageMode) {
+    const host = createSugarCubeMockHost({
+      passages: [
+        'Bedroom',
+        'Follow Dest',
+        { title: passageTitle, text: '<<render_mode>>' },
+      ],
+      widgets: {
+        link(label, dest) {
+          const a = host.document.createElement('a');
+          a.textContent = String(label || '');
+          a.setAttribute('data-passage', String(dest || ''));
+          this.output?.appendChild?.(a);
+        },
+        render_mode() {
+          const el = this.output;
+          if (!el) return;
+          if (passageMode === 'prose-only') {
+            const p = host.document.createElement('p');
+            p.textContent = 'Empty prose passage.';
+            el.appendChild(p);
+          } else if (passageMode === 'with-link') {
+            const a = host.document.createElement('a');
+            a.textContent = 'Continue';
+            el.appendChild(a);
+          } else if (passageMode === 'with-error') {
+            const err = host.document.createElement('div');
+            err.className = 'error-view';
+            err.textContent = 'Error: macro failed';
+            el.appendChild(err);
+          }
+        },
+      },
+    });
+
+    const matchesToken = (node, token) => {
+      if (token.startsWith('.')) return hasClass(node, token.slice(1));
+      if (token.startsWith('#')) return node.id === token.slice(1);
+      if (token === 'input[type="button"]') return node.tagName === 'INPUT' && node.attributes?.type === 'button';
+      if (token === 'input[type="submit"]') return node.tagName === 'INPUT' && node.attributes?.type === 'submit';
+      return node.tagName === token.toUpperCase();
+    };
+    const queryNodeAll = (root, selector) => {
+      const s = String(selector || '').trim();
+      if (s === '#passages .passage:last-child') {
+        const passages = host.document.getElementById('passages');
+        const list = findAll(passages, n => hasClass(n, 'passage'));
+        return list.length ? [list[list.length - 1]] : [];
+      }
+      if (s === '#passages .passage') {
+        return findAll(host.document.getElementById('passages'), n => hasClass(n, 'passage'));
+      }
+      const parts = s.split(',').map(x => x.trim()).filter(Boolean);
+      const out = [];
+      for (const part of parts) {
+        for (const match of findAll(root, n => matchesToken(n, part))) {
+          if (!out.includes(match)) out.push(match);
+        }
+      }
+      return out;
+    };
+    const attachElQueries = node => {
+      node.querySelector = sel => queryNodeAll(node, sel)[0] || null;
+      node.querySelectorAll = sel => queryNodeAll(node, sel);
+    };
+    for (const existing of findAll(host.document.body, () => true)) {
+      attachElQueries(existing);
+    }
+    const origCreate = host.document.createElement;
+    host.document.createElement = tag => {
+      const el = origCreate(tag);
+      attachElQueries(el);
+      return el;
+    };
+    host.document.querySelector = sel => queryNodeAll(host.document.body, sel)[0] || null;
+    host.document.querySelectorAll = sel => queryNodeAll(host.document.body, sel);
+    return host;
+  }
+
+  // 1) Prose-only passage with followPassage -> appends .ce-empty-passage-continue link to Follow Dest
+  const h1 = makeFallbackTestHost('Empty With Follow', 'prose-only');
+  const r1 = runnerMod.createRunner(h1);
+  assert.equal(r1.launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:empty-follow',
+    title: 'Empty Follow',
+    interactionForm: 'named-npc',
+    groupId: 'npc:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'live',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'passage', passage: 'Empty With Follow', followPassage: 'Follow Dest' },
+    setup: {},
+    allowCommit: true,
+  }).ok, true);
+  const wraps1 = findAll(h1.document.getElementById('passages'), n => hasClass(n, 'ce-empty-passage-continue'));
+  assert.equal(wraps1.length, 1);
+  const links1 = findAll(wraps1[0], n => n.tagName === 'A');
+  assert.equal(links1.length, 1);
+  assert.equal(links1[0].attributes['data-passage'], 'Follow Dest');
+
+  // 2) Prose-only passage without followPassage -> falls back to Bedroom
+  const h2 = makeFallbackTestHost('Empty No Follow', 'prose-only');
+  const r2 = runnerMod.createRunner(h2);
+  assert.equal(r2.launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:empty-bedroom',
+    title: 'Empty Bedroom',
+    interactionForm: 'named-npc',
+    groupId: 'npc:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'live',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'passage', passage: 'Empty No Follow' },
+    setup: {},
+    allowCommit: true,
+  }).ok, true);
+  const wraps2 = findAll(h2.document.getElementById('passages'), n => hasClass(n, 'ce-empty-passage-continue'));
+  assert.equal(wraps2.length, 1);
+  assert.equal(findAll(wraps2[0], n => n.tagName === 'A')[0].attributes['data-passage'], 'Bedroom');
+
+  // 3) Passage with existing link -> untouched (no .ce-empty-passage-continue)
+  const h3 = makeFallbackTestHost('Has Existing Link', 'with-link');
+  assert.equal(runnerMod.createRunner(h3).launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:has-link',
+    title: 'Has Link',
+    interactionForm: 'named-npc',
+    groupId: 'npc:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'live',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'passage', passage: 'Has Existing Link', followPassage: 'Follow Dest' },
+    setup: {},
+    allowCommit: true,
+  }).ok, true);
+  assert.equal(findAll(h3.document.getElementById('passages'), n => hasClass(n, 'ce-empty-passage-continue')).length, 0);
+
+  // 4) Passage with error node -> untouched (never mask errors)
+  const h4 = makeFallbackTestHost('Has Error View', 'with-error');
+  assert.equal(runnerMod.createRunner(h4).launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:has-error',
+    title: 'Has Error',
+    interactionForm: 'named-npc',
+    groupId: 'npc:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'live',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'passage', passage: 'Has Error View', followPassage: 'Follow Dest' },
+    setup: {},
+    allowCommit: true,
+  }).ok, true);
+  assert.equal(findAll(h4.document.getElementById('passages'), n => hasClass(n, 'ce-empty-passage-continue')).length, 0);
+});
+
+test('Phase 2C: probeProfilesForPin ignores unexecuted runeventpool passages until PRNG pull matches, and post-exec fallback reads fresh State.temporary', () => {
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+
+  // Part A: passage populates T.eventpool on every roll, but only executes <<runeventpool>> when State.random() < 0.09
+  let currentPull = 10;
+  const seq = Array.from({ length: 160 }, (_, idx) => (idx === 55 ? 0.04 : 0.85));
+  const prng = {
+    isEnabled: () => true,
+    random() {
+      const val = seq[currentPull % seq.length];
+      currentPull += 1;
+      return val;
+    },
+    peek(depth = 120) {
+      return Array.from({ length: depth }, (_, k) => seq[(currentPull + k) % seq.length]);
+    },
+  };
+  Object.defineProperty(prng, 'pull', {
+    enumerable: true,
+    get() { return currentPull; },
+    set(val) { currentPull = val; },
+  });
+  Object.freeze(prng);
+
+  const hostA = createSugarCubeMockHost({
+    passages: [
+      'Bedroom',
+      { title: 'Conditional Pool Passage', text: '<<fill_and_maybe_run>><<runeventpool>>' },
+    ],
+    onWiki(outputEl, text, h) {
+      if (!String(text || '').includes('<<fill_and_maybe_run>>')) return false;
+      h.Macro.get('cleareventpool').handler.call({ output: outputEl });
+      h.Macro.get('addinlineevent').handler.call({ output: outputEl }, 'target_evt', 1, 'Pinned Conditional RunEventPool!');
+      h.Macro.get('addinlineevent').handler.call({ output: outputEl }, 'other_evt', 1, 'Other Event');
+      if (h.State.random() < 0.09) {
+        h.Macro.get('runeventpool').handler.call({ output: outputEl });
+      }
+      return true;
+    },
+  });
+  Object.defineProperty(hostA.State, 'prng', { value: prng, enumerable: true });
+  Object.defineProperty(hostA.State, 'random', { value: () => prng.random(), enumerable: true });
+  Object.freeze(hostA.State);
+
+  currentPull = 10;
+  const resA = runnerMod.createRunner(hostA).launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:conditional-runeventpool',
+    title: 'Conditional RunEventPool',
+    interactionForm: 'random-encounter',
+    groupId: 'encounter:park',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'pool-pin', pool: 'Conditional Pool Passage', poolEventId: 'target_evt' },
+    setup: {},
+    allowCommit: true,
+  });
+  assert.equal(resA.ok, true);
+  assert.deepEqual(hostA.executedEvents, ['target_evt']);
+  assert.match(findAll(hostA.document.getElementById('passages'), () => true).map(n => n.textContent).join(' '), /Pinned Conditional RunEventPool!/);
+
+  // Part B: post-navigation fallback reads fresh State.temporary after Engine.play replaces State.temporary reference
+  let liveTemp = { stale: true };
+  let playedCount = 0;
+  const stateVars = { passage: 'Bedroom', location: 'home' };
+  const stateObj = {
+    active: { title: 'Bedroom' },
+    get passage() { return this.active.title; },
+    variables: stateVars,
+    get temporary() { return liveTemp; },
+    set temporary(val) { liveTemp = val; },
+  };
+  const macrosB = new Map();
+  const listenersB = new Map();
+  const passagesB = new Map([
+    ['Bedroom', { title: 'Bedroom', text: '' }],
+    ['Fresh Temp Subpool', { title: 'Fresh Temp Subpool', text: '<<fill_no_run>>' }],
+  ]);
+  const docEl = { tagName: 'DIV', className: 'passage', textContent: '', children: [], appendChild(c) { this.children.push(c); return c; }, querySelector: () => null, querySelectorAll: () => [] };
+  const hostB = {
+    StartConfig: { version: '0.5.13.8' },
+    setup: {},
+    document: {
+      body: docEl,
+      createElement: t => ({ tagName: t.toUpperCase(), className: '', textContent: '', children: [], style: {}, attributes: {}, setAttribute(k, v) { this.attributes[k] = v; }, appendChild(c) { this.children.push(c); return c; } }),
+      getElementById: () => docEl,
+      querySelector: () => docEl,
+      querySelectorAll: () => [docEl],
+    },
+    jQuery: () => ({
+      on(ev, fn) { const arr = listenersB.get(ev) || []; arr.push(fn); listenersB.set(ev, arr); return this; },
+      one(ev, fn) { const arr = listenersB.get(ev) || []; arr.push(fn); listenersB.set(ev, arr); return this; },
+      off(ev) { for (const k of [...listenersB.keys()]) if (k === ev || k.endsWith(ev)) listenersB.delete(k); return this; },
+    }),
+    Story: { has: t => passagesB.has(t), get: t => passagesB.get(t) },
+    Macro: { has: n => macrosB.has(n), get: n => macrosB.get(n) || null },
+    Engine: {
+      play(t) {
+        playedCount += 1;
+        stateObj.active.title = t;
+        // SugarCube replaces State.temporary with a brand new {} object on navigation
+        liveTemp = {};
+        if (t === 'Fresh Temp Subpool') {
+          liveTemp.eventpool = [{ name: 'sub_evt', weight: 1, content: 'Sub' }];
+        }
+        return undefined;
+      },
+    },
+    State: stateObj,
+    V: stateVars,
+    get T() { return liveTemp; },
+  };
+  macrosB.set('cleareventpool', { name: 'cleareventpool', handler() { liveTemp.eventpool = []; } });
+  macrosB.set('runeventpool', { name: 'runeventpool', handler() {} });
+  hostB.SugarCube = { Story: hostB.Story, Engine: hostB.Engine, State: stateObj, Macro: hostB.Macro };
+
+  const resB = runnerMod.createRunner(hostB).launch({
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:fresh-temp-fallback',
+    title: 'Fresh Temp Fallback',
+    interactionForm: 'random-encounter',
+    groupId: 'encounter:test',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'live',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    trigger: { kind: 'pool-pin', pool: 'Fresh Temp Subpool', poolEventId: 'sub_evt' },
+    setup: {},
+    allowCommit: true,
+  });
+  assert.equal(resB.ok, true);
+  assert.equal(playedCount, 1);
 });
