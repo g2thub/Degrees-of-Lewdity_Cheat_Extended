@@ -41,7 +41,9 @@
         },
         "flags": {
           "farm_stage": 7,
-          "alexBabiesCount": 1
+          "alexBabiesCount": 1,
+          "farm": true,
+          "farm_work": true
         },
         "variables": {
           "pregnancies": [
@@ -196,40 +198,6 @@
           "settings.humanPregnancyMonths": 9,
           "settings.wolfPregnancyWeeks": 12,
           "harperSeen": [],
-          "farm.wall": 1,
-          "farm.build": 0,
-          "farm.build_finished": [],
-          "farm.wage": 15,
-          "farm.clearing": 100,
-          "farm.milking": {
-            "caught": false,
-            "alexNightEvent": false,
-            "catchChance": 0,
-            "dayMilking": false
-          },
-          "farm.beasts.pigs": 3,
-          "farm.beasts.horses": 3,
-          "farm.beasts.cattle": 3,
-          "farm.beasts.dogs": 3,
-          "farm_work.time": 0,
-          "farm_work.shower": 0,
-          "farm_work.border": 0,
-          "farm_work.yard": 0,
-          "farm_work.chickens_fed": 0,
-          "farm_work.chickens_out": 0,
-          "farm_work.pigs_fed": 0,
-          "farm_work.pigs_out": 0,
-          "farm_work.horses_brushed": 0,
-          "farm_work.horses_out": 1,
-          "farm_work.horses_satisfied": 0,
-          "farm_work.cattle_out": 0,
-          "farm_work.cattle_milked": 0,
-          "farm_work.cattle_need": 0,
-          "farm_work.dogs_fed": 0,
-          "farm_work.fence_damage": 0,
-          "farm_work.recent_shift": 0,
-          "farm_work.cottage_clean": 0,
-          "farm_work.alex": "still",
           "farm_shift": 0,
           "fields_damaged": []
         }
@@ -276,7 +244,9 @@
           }
         },
         "flags": {
-          "farm_stage": 7
+          "farm_stage": 7,
+          "farm": true,
+          "farm_work": true
         },
         "variables": {
           "pregnancies": [
@@ -432,39 +402,6 @@
           "settings.wolfPregnancyWeeks": 12,
           "harperSeen": [],
           "farm_work.cottage_clean": 0,
-          "farm.wall": 1,
-          "farm.build": 0,
-          "farm.build_finished": [],
-          "farm.wage": 15,
-          "farm.clearing": 100,
-          "farm.milking": {
-            "caught": false,
-            "alexNightEvent": false,
-            "catchChance": 0,
-            "dayMilking": false
-          },
-          "farm.beasts.pigs": 3,
-          "farm.beasts.horses": 3,
-          "farm.beasts.cattle": 3,
-          "farm.beasts.dogs": 3,
-          "farm_work.time": 0,
-          "farm_work.shower": 0,
-          "farm_work.border": 0,
-          "farm_work.yard": 0,
-          "farm_work.chickens_fed": 0,
-          "farm_work.chickens_out": 0,
-          "farm_work.pigs_fed": 0,
-          "farm_work.pigs_out": 0,
-          "farm_work.horses_brushed": 0,
-          "farm_work.horses_out": 1,
-          "farm_work.horses_satisfied": 0,
-          "farm_work.cattle_out": 0,
-          "farm_work.cattle_milked": 0,
-          "farm_work.cattle_need": 0,
-          "farm_work.dogs_fed": 0,
-          "farm_work.fence_damage": 0,
-          "farm_work.recent_shift": 0,
-          "farm_work.alex": "still",
           "farm_shift": 0,
           "fields_damaged": []
         }
@@ -518,7 +455,9 @@
         },
         "flags": {
           "farm_stage": 7,
-          "phase": 1
+          "phase": 1,
+          "farm": true,
+          "farm_work": true
         },
         "variables": {
           "pregnancies": [
@@ -673,40 +612,6 @@
           "settings.humanPregnancyMonths": 9,
           "settings.wolfPregnancyWeeks": 12,
           "harperSeen": [],
-          "farm.wall": 1,
-          "farm.build": 0,
-          "farm.build_finished": [],
-          "farm.wage": 15,
-          "farm.clearing": 100,
-          "farm.milking": {
-            "caught": false,
-            "alexNightEvent": false,
-            "catchChance": 0,
-            "dayMilking": false
-          },
-          "farm.beasts.pigs": 3,
-          "farm.beasts.horses": 3,
-          "farm.beasts.cattle": 3,
-          "farm.beasts.dogs": 3,
-          "farm_work.time": 0,
-          "farm_work.shower": 0,
-          "farm_work.border": 0,
-          "farm_work.yard": 0,
-          "farm_work.chickens_fed": 0,
-          "farm_work.chickens_out": 0,
-          "farm_work.pigs_fed": 0,
-          "farm_work.pigs_out": 0,
-          "farm_work.horses_brushed": 0,
-          "farm_work.horses_out": 1,
-          "farm_work.horses_satisfied": 0,
-          "farm_work.cattle_out": 0,
-          "farm_work.cattle_milked": 0,
-          "farm_work.cattle_need": 0,
-          "farm_work.dogs_fed": 0,
-          "farm_work.fence_damage": 0,
-          "farm_work.recent_shift": 0,
-          "farm_work.cottage_clean": 0,
-          "farm_work.alex": "still",
           "farm_shift": 0,
           "fields_damaged": []
         }
@@ -786,38 +691,6 @@
             "gender": "m",
             "gender_plural": "m"
           },
-          "farm.wall": 1,
-          "farm.build": 0,
-          "farm.build_finished": [],
-          "farm.wage": 15,
-          "farm.clearing": 100,
-          "farm.milking": {
-            "caught": false,
-            "alexNightEvent": false,
-            "catchChance": 0,
-            "dayMilking": false
-          },
-          "farm.beasts.pigs": 3,
-          "farm.beasts.cattle": 3,
-          "farm.beasts.dogs": 3,
-          "farm_work.time": 0,
-          "farm_work.shower": 0,
-          "farm_work.border": 0,
-          "farm_work.yard": 0,
-          "farm_work.chickens_fed": 0,
-          "farm_work.chickens_out": 0,
-          "farm_work.pigs_fed": 0,
-          "farm_work.pigs_out": 0,
-          "farm_work.horses_brushed": 0,
-          "farm_work.horses_satisfied": 0,
-          "farm_work.cattle_out": 0,
-          "farm_work.cattle_milked": 0,
-          "farm_work.cattle_need": 0,
-          "farm_work.dogs_fed": 0,
-          "farm_work.fence_damage": 0,
-          "farm_work.recent_shift": 0,
-          "farm_work.cottage_clean": 0,
-          "farm_work.alex": "still",
           "farm_shift": 0,
           "fields_damaged": []
         }
@@ -869,42 +742,12 @@
         "outside": 1,
         "clothing": "casual",
         "variables": {
-          "farm.wall": 1,
-          "farm.build": 0,
-          "farm.build_finished": [],
-          "farm.wage": 15,
-          "farm.clearing": 100,
-          "farm.milking": {
-            "caught": false,
-            "alexNightEvent": false,
-            "catchChance": 0,
-            "dayMilking": false
-          },
-          "farm.beasts.pigs": 3,
-          "farm.beasts.horses": 3,
-          "farm.beasts.cattle": 3,
-          "farm.beasts.dogs": 3,
-          "farm_work.time": 0,
-          "farm_work.shower": 0,
-          "farm_work.border": 0,
-          "farm_work.yard": 0,
-          "farm_work.chickens_fed": 0,
-          "farm_work.chickens_out": 0,
-          "farm_work.pigs_fed": 0,
-          "farm_work.pigs_out": 0,
-          "farm_work.horses_brushed": 0,
-          "farm_work.horses_out": 1,
-          "farm_work.horses_satisfied": 0,
-          "farm_work.cattle_out": 0,
-          "farm_work.cattle_milked": 0,
-          "farm_work.cattle_need": 0,
-          "farm_work.dogs_fed": 0,
-          "farm_work.fence_damage": 0,
-          "farm_work.recent_shift": 0,
-          "farm_work.cottage_clean": 0,
-          "farm_work.alex": "still",
           "farm_shift": 0,
           "fields_damaged": []
+        },
+        "flags": {
+          "farm": true,
+          "farm_work": true
         }
       },
       "allowCommit": true,
@@ -950,7 +793,9 @@
         },
         "flags": {
           "farm_stage": 7,
-          "pcBabyCount": 1
+          "pcBabyCount": 1,
+          "farm": true,
+          "farm_work": true
         },
         "variables": {
           "pregnancies": [
@@ -1210,40 +1055,6 @@
           "settings.wolfPregnancyWeeks": 12,
           "pregnancyStats.humanToysUnlocked": true,
           "harperSeen": [],
-          "farm.wall": 1,
-          "farm.build": 0,
-          "farm.build_finished": [],
-          "farm.wage": 15,
-          "farm.clearing": 100,
-          "farm.milking": {
-            "caught": false,
-            "alexNightEvent": false,
-            "catchChance": 0,
-            "dayMilking": false
-          },
-          "farm.beasts.pigs": 3,
-          "farm.beasts.horses": 3,
-          "farm.beasts.cattle": 3,
-          "farm.beasts.dogs": 3,
-          "farm_work.time": 0,
-          "farm_work.shower": 0,
-          "farm_work.border": 0,
-          "farm_work.yard": 0,
-          "farm_work.chickens_fed": 0,
-          "farm_work.chickens_out": 0,
-          "farm_work.pigs_fed": 0,
-          "farm_work.pigs_out": 0,
-          "farm_work.horses_brushed": 0,
-          "farm_work.horses_out": 1,
-          "farm_work.horses_satisfied": 0,
-          "farm_work.cattle_out": 0,
-          "farm_work.cattle_milked": 0,
-          "farm_work.cattle_need": 0,
-          "farm_work.dogs_fed": 0,
-          "farm_work.fence_damage": 0,
-          "farm_work.recent_shift": 0,
-          "farm_work.cottage_clean": 0,
-          "farm_work.alex": "still",
           "farm_shift": 0,
           "fields_damaged": []
         }
@@ -1292,7 +1103,9 @@
         },
         "outside": 0,
         "flags": {
-          "farm_stage": 7
+          "farm_stage": 7,
+          "farm": true,
+          "farm_work": true
         },
         "variables": {
           "pregnancies": [
@@ -1550,40 +1363,6 @@
           "recentBirthId": 0,
           "settings.humanPregnancyMonths": 9,
           "settings.wolfPregnancyWeeks": 12,
-          "farm.wall": 1,
-          "farm.build": 0,
-          "farm.build_finished": [],
-          "farm.wage": 15,
-          "farm.clearing": 100,
-          "farm.milking": {
-            "caught": false,
-            "alexNightEvent": false,
-            "catchChance": 0,
-            "dayMilking": false
-          },
-          "farm.beasts.pigs": 3,
-          "farm.beasts.horses": 3,
-          "farm.beasts.cattle": 3,
-          "farm.beasts.dogs": 3,
-          "farm_work.time": 0,
-          "farm_work.shower": 0,
-          "farm_work.border": 0,
-          "farm_work.yard": 0,
-          "farm_work.chickens_fed": 0,
-          "farm_work.chickens_out": 0,
-          "farm_work.pigs_fed": 0,
-          "farm_work.pigs_out": 0,
-          "farm_work.horses_brushed": 0,
-          "farm_work.horses_out": 1,
-          "farm_work.horses_satisfied": 0,
-          "farm_work.cattle_out": 0,
-          "farm_work.cattle_milked": 0,
-          "farm_work.cattle_need": 0,
-          "farm_work.dogs_fed": 0,
-          "farm_work.fence_damage": 0,
-          "farm_work.recent_shift": 0,
-          "farm_work.cottage_clean": 0,
-          "farm_work.alex": "still",
           "farm_shift": 0,
           "fields_damaged": []
         }
@@ -1638,43 +1417,11 @@
           }
         },
         "flags": {
-          "farm_stage": 7
+          "farm_stage": 7,
+          "farm": true,
+          "farm_work": true
         },
         "variables": {
-          "farm.wall": 1,
-          "farm.build": 0,
-          "farm.build_finished": [],
-          "farm.wage": 15,
-          "farm.clearing": 100,
-          "farm.milking": {
-            "caught": false,
-            "alexNightEvent": false,
-            "catchChance": 0,
-            "dayMilking": false
-          },
-          "farm.beasts.pigs": 3,
-          "farm.beasts.horses": 3,
-          "farm.beasts.cattle": 3,
-          "farm.beasts.dogs": 3,
-          "farm_work.time": 0,
-          "farm_work.shower": 0,
-          "farm_work.border": 0,
-          "farm_work.yard": 0,
-          "farm_work.chickens_fed": 0,
-          "farm_work.chickens_out": 0,
-          "farm_work.pigs_fed": 0,
-          "farm_work.pigs_out": 0,
-          "farm_work.horses_brushed": 0,
-          "farm_work.horses_out": 1,
-          "farm_work.horses_satisfied": 0,
-          "farm_work.cattle_out": 0,
-          "farm_work.cattle_milked": 0,
-          "farm_work.cattle_need": 0,
-          "farm_work.dogs_fed": 0,
-          "farm_work.fence_damage": 0,
-          "farm_work.recent_shift": 0,
-          "farm_work.cottage_clean": 0,
-          "farm_work.alex": "still",
           "farm_shift": 0,
           "fields_damaged": []
         }
@@ -1765,33 +1512,6 @@
             "gender": "m",
             "gender_plural": "m"
           },
-          "farm.wall": 1,
-          "farm.build": 0,
-          "farm.wage": 15,
-          "farm.milking": {
-            "caught": false,
-            "alexNightEvent": false,
-            "catchChance": 0,
-            "dayMilking": false
-          },
-          "farm_work.time": 0,
-          "farm_work.shower": 0,
-          "farm_work.border": 0,
-          "farm_work.yard": 0,
-          "farm_work.chickens_fed": 0,
-          "farm_work.chickens_out": 0,
-          "farm_work.pigs_fed": 0,
-          "farm_work.pigs_out": 0,
-          "farm_work.horses_brushed": 0,
-          "farm_work.horses_out": 1,
-          "farm_work.horses_satisfied": 0,
-          "farm_work.cattle_out": 0,
-          "farm_work.cattle_milked": 0,
-          "farm_work.cattle_need": 0,
-          "farm_work.dogs_fed": 0,
-          "farm_work.fence_damage": 0,
-          "farm_work.recent_shift": 0,
-          "farm_work.cottage_clean": 0,
           "farm_shift": 0,
           "fields_damaged": []
         }
@@ -1883,20 +1603,6 @@
           }
         },
         "variables": {
-          "farm_work.time": 0,
-          "farm_work.shower": 0,
-          "farm_work.border": 0,
-          "farm_work.yard": 0,
-          "farm_work.chickens_out": 0,
-          "farm_work.pigs_fed": 0,
-          "farm_work.pigs_out": 0,
-          "farm_work.horses_brushed": 0,
-          "farm_work.horses_satisfied": 0,
-          "farm_work.cattle_need": 0,
-          "farm_work.dogs_fed": 0,
-          "farm_work.fence_damage": 0,
-          "farm_work.recent_shift": 0,
-          "farm_work.cottage_clean": 0,
           "farm_shift": 0,
           "fields_damaged": []
         }
@@ -2015,43 +1721,11 @@
         "bus": "farm",
         "outside": 1,
         "flags": {
-          "farm_stage": 7
+          "farm_stage": 7,
+          "farm": true,
+          "farm_work": true
         },
         "variables": {
-          "farm.wall": 1,
-          "farm.build": 0,
-          "farm.build_finished": [],
-          "farm.wage": 15,
-          "farm.clearing": 100,
-          "farm.milking": {
-            "caught": false,
-            "alexNightEvent": false,
-            "catchChance": 0,
-            "dayMilking": false
-          },
-          "farm.beasts.pigs": 3,
-          "farm.beasts.horses": 3,
-          "farm.beasts.cattle": 3,
-          "farm.beasts.dogs": 3,
-          "farm_work.time": 0,
-          "farm_work.shower": 0,
-          "farm_work.border": 0,
-          "farm_work.yard": 0,
-          "farm_work.chickens_fed": 0,
-          "farm_work.chickens_out": 0,
-          "farm_work.pigs_fed": 0,
-          "farm_work.pigs_out": 0,
-          "farm_work.horses_brushed": 0,
-          "farm_work.horses_out": 1,
-          "farm_work.horses_satisfied": 0,
-          "farm_work.cattle_out": 0,
-          "farm_work.cattle_milked": 0,
-          "farm_work.cattle_need": 0,
-          "farm_work.dogs_fed": 0,
-          "farm_work.fence_damage": 0,
-          "farm_work.recent_shift": 0,
-          "farm_work.cottage_clean": 0,
-          "farm_work.alex": "still",
           "farm_shift": 0,
           "fields_damaged": []
         }
@@ -2099,43 +1773,11 @@
         "bus": "farm",
         "outside": 1,
         "flags": {
-          "farm_stage": 7
+          "farm_stage": 7,
+          "farm": true,
+          "farm_work": true
         },
         "variables": {
-          "farm.wall": 1,
-          "farm.build": 0,
-          "farm.build_finished": [],
-          "farm.wage": 15,
-          "farm.clearing": 100,
-          "farm.milking": {
-            "caught": false,
-            "alexNightEvent": false,
-            "catchChance": 0,
-            "dayMilking": false
-          },
-          "farm.beasts.pigs": 3,
-          "farm.beasts.horses": 3,
-          "farm.beasts.cattle": 3,
-          "farm.beasts.dogs": 3,
-          "farm_work.time": 0,
-          "farm_work.shower": 0,
-          "farm_work.border": 0,
-          "farm_work.yard": 0,
-          "farm_work.chickens_fed": 0,
-          "farm_work.chickens_out": 0,
-          "farm_work.pigs_fed": 0,
-          "farm_work.pigs_out": 0,
-          "farm_work.horses_brushed": 0,
-          "farm_work.horses_out": 1,
-          "farm_work.horses_satisfied": 0,
-          "farm_work.cattle_out": 0,
-          "farm_work.cattle_milked": 0,
-          "farm_work.cattle_need": 0,
-          "farm_work.dogs_fed": 0,
-          "farm_work.fence_damage": 0,
-          "farm_work.recent_shift": 0,
-          "farm_work.cottage_clean": 0,
-          "farm_work.alex": "still",
           "farm_shift": 0,
           "fields_damaged": []
         }
@@ -2183,43 +1825,11 @@
         "outside": 1,
         "flags": {
           "farm_stage": 7,
-          "tending": 400
+          "tending": 400,
+          "farm": true,
+          "farm_work": true
         },
         "variables": {
-          "farm.wall": 1,
-          "farm.build": 0,
-          "farm.build_finished": [],
-          "farm.wage": 15,
-          "farm.clearing": 100,
-          "farm.milking": {
-            "caught": false,
-            "alexNightEvent": false,
-            "catchChance": 0,
-            "dayMilking": false
-          },
-          "farm.beasts.pigs": 3,
-          "farm.beasts.horses": 3,
-          "farm.beasts.cattle": 3,
-          "farm.beasts.dogs": 3,
-          "farm_work.time": 0,
-          "farm_work.shower": 0,
-          "farm_work.border": 0,
-          "farm_work.yard": 0,
-          "farm_work.chickens_fed": 0,
-          "farm_work.chickens_out": 0,
-          "farm_work.pigs_fed": 0,
-          "farm_work.pigs_out": 0,
-          "farm_work.horses_brushed": 0,
-          "farm_work.horses_out": 1,
-          "farm_work.horses_satisfied": 0,
-          "farm_work.cattle_out": 0,
-          "farm_work.cattle_milked": 0,
-          "farm_work.cattle_need": 0,
-          "farm_work.dogs_fed": 0,
-          "farm_work.fence_damage": 0,
-          "farm_work.recent_shift": 0,
-          "farm_work.cottage_clean": 0,
-          "farm_work.alex": "still",
           "farm_shift": 0,
           "fields_damaged": []
         }
@@ -2270,43 +1880,11 @@
         "outside": 1,
         "flags": {
           "farm_stage": 7,
-          "promiscuity": 25
+          "promiscuity": 25,
+          "farm": true,
+          "farm_work": true
         },
         "variables": {
-          "farm.wall": 1,
-          "farm.build": 0,
-          "farm.build_finished": [],
-          "farm.wage": 15,
-          "farm.clearing": 100,
-          "farm.milking": {
-            "caught": false,
-            "alexNightEvent": false,
-            "catchChance": 0,
-            "dayMilking": false
-          },
-          "farm.beasts.pigs": 3,
-          "farm.beasts.horses": 3,
-          "farm.beasts.cattle": 3,
-          "farm.beasts.dogs": 3,
-          "farm_work.time": 0,
-          "farm_work.shower": 0,
-          "farm_work.border": 0,
-          "farm_work.yard": 0,
-          "farm_work.chickens_fed": 0,
-          "farm_work.chickens_out": 0,
-          "farm_work.pigs_fed": 0,
-          "farm_work.pigs_out": 0,
-          "farm_work.horses_brushed": 0,
-          "farm_work.horses_out": 1,
-          "farm_work.horses_satisfied": 0,
-          "farm_work.cattle_out": 0,
-          "farm_work.cattle_milked": 0,
-          "farm_work.cattle_need": 0,
-          "farm_work.dogs_fed": 0,
-          "farm_work.fence_damage": 0,
-          "farm_work.recent_shift": 0,
-          "farm_work.cottage_clean": 0,
-          "farm_work.alex": "still",
           "farm_shift": 0,
           "fields_damaged": []
         }
@@ -3511,7 +3089,55 @@
       "setup": {
         "location": "town",
         "variables": {
-          "avery_valentines": {}
+          "avery_valentines": {},
+          "avery_mansion": {
+            "version": 5,
+            "pool": 0,
+            "kitchen": 0,
+            "lounge": 0,
+            "display": 0,
+            "bedroom": 0,
+            "bathroom": 0,
+            "dining": 0,
+            "garden": 0,
+            "study": 0,
+            "garage": 0,
+            "jobs": [],
+            "schedule": "away",
+            "away_timer": 0,
+            "state": "normal",
+            "bedroom_state": "off-limits",
+            "party_state": "waiting",
+            "study_unlocked": 0,
+            "days": 0,
+            "days_absent": 0,
+            "walk_cycle": 0,
+            "display_antiques": 0,
+            "food": "hamburger",
+            "food_last": "none",
+            "date_ready": false,
+            "date_seen": false,
+            "rage": {
+              "work": false,
+              "apologetic": false,
+              "dinner_missed": 0,
+              "dinner_done": 0,
+              "dinner_wrong": false,
+              "assess": 0,
+              "timer": 0
+            },
+            "fox": {
+              "progress": 0,
+              "known": false
+            }
+          },
+          "avery_tower": {
+            "progress": 0,
+            "stage": 0,
+            "intro": 0,
+            "effects": []
+          },
+          "avery_passage": "Mansion Garage"
         },
         "npcs": {
           "Avery": {
@@ -3890,6 +3516,12 @@
               "progress": 0,
               "known": false
             }
+          },
+          "avery_tower": {
+            "progress": 0,
+            "stage": 0,
+            "intro": 0,
+            "effects": []
           }
         }
       },
@@ -17513,7 +17145,8 @@
           "wraith.state": "active",
           "wraithIntro": 1,
           "wraith.exit": "home"
-        }
+        },
+        "bus": "sewersresidential"
       },
       "allowCommit": false,
       "adapterKey": "CEStoryDirectEntry",
@@ -22904,6 +22537,16 @@
       },
       "setup": {
         "location": "promenade",
+        "npcs": {
+          "Sydney": {
+            "init": 1
+          },
+          "0": {
+            "name": "Sydney",
+            "pronoun": "m",
+            "gender": "m"
+          }
+        },
         "variables": {
           "sydney.swim": "school"
         }
@@ -25913,7 +25556,8 @@
             "dom": 15
           },
           "saved": {
-            "whitneys_auncle": {}
+            "whitneys_auncle": {},
+            "whitney_parent_flat": {}
           }
         },
         "time": {
@@ -26617,6 +26261,12 @@
               "progress": 0,
               "known": false
             }
+          },
+          "avery_tower": {
+            "progress": 0,
+            "stage": 0,
+            "intro": 0,
+            "effects": []
           }
         }
       },
@@ -31021,6 +30671,10 @@
           "0": {
             "pronoun": "m",
             "gender": "m"
+          },
+          "1": {
+            "pronoun": "f",
+            "gender": "f"
           }
         }
       },
@@ -35083,7 +34737,11 @@
         "entryPassage": "Widgets Bog"
       },
       "setup": {
-        "location": "bog"
+        "location": "bog",
+        "variables": {
+          "bogdepth": 1,
+          "bogwater": 0
+        }
       },
       "allowCommit": false,
       "entryPassage": "Widgets Bog",
@@ -36770,7 +36428,13 @@
         "entryPassage": "Widgets Street"
       },
       "setup": {
-        "location": "town"
+        "location": "town",
+        "npcs": {
+          "0": {
+            "pronoun": "m",
+            "gender": "m"
+          }
+        }
       },
       "allowCommit": false,
       "entryPassage": "Widgets Street",
@@ -43585,7 +43249,21 @@
         "entryPassage": "Estate Manor"
       },
       "setup": {
-        "location": "estate"
+        "location": "estate",
+        "variables": {
+          "estate": {
+            "chaos": 0,
+            "security": 0,
+            "entrance": "gate",
+            "cards_done": false,
+            "cards": {
+              "cattle": 0,
+              "fire": 0,
+              "lust": 0,
+              "daring": 0
+            }
+          }
+        }
       },
       "allowCommit": false,
       "entryPassage": "Estate Manor",
@@ -80930,7 +80608,8 @@
         "variables": {
           "sleephour": 8,
           "nightmaresSeen": [],
-          "wraith.defeated": 0
+          "wraith.defeated": 0,
+          "nightmareExit": "Bedroom"
         }
       },
       "allowCommit": false,
@@ -81016,7 +80695,8 @@
         "variables": {
           "sleephour": 8,
           "nightmaresSeen": [],
-          "wraith.defeated": 0
+          "wraith.defeated": 0,
+          "nightmareExit": "Bedroom"
         }
       },
       "allowCommit": false,
@@ -81098,7 +80778,8 @@
         "variables": {
           "sleephour": 8,
           "nightmaresSeen": [],
-          "wraith.defeated": 0
+          "wraith.defeated": 0,
+          "nightmareExit": "Bedroom"
         }
       },
       "allowCommit": false,
@@ -82000,43 +81681,11 @@
         "bus": "farm_alex_room",
         "flags": {
           "farm_stage": 7,
-          "phase": 1
+          "phase": 1,
+          "farm": true,
+          "farm_work": true
         },
         "variables": {
-          "farm.wall": 1,
-          "farm.build": 0,
-          "farm.build_finished": [],
-          "farm.wage": 15,
-          "farm.clearing": 100,
-          "farm.milking": {
-            "caught": false,
-            "alexNightEvent": false,
-            "catchChance": 0,
-            "dayMilking": false
-          },
-          "farm.beasts.pigs": 3,
-          "farm.beasts.horses": 3,
-          "farm.beasts.cattle": 3,
-          "farm.beasts.dogs": 3,
-          "farm_work.time": 0,
-          "farm_work.shower": 0,
-          "farm_work.border": 0,
-          "farm_work.yard": 0,
-          "farm_work.chickens_fed": 0,
-          "farm_work.chickens_out": 0,
-          "farm_work.pigs_fed": 0,
-          "farm_work.pigs_out": 0,
-          "farm_work.horses_brushed": 0,
-          "farm_work.horses_out": 1,
-          "farm_work.horses_satisfied": 0,
-          "farm_work.cattle_out": 0,
-          "farm_work.cattle_milked": 0,
-          "farm_work.cattle_need": 0,
-          "farm_work.dogs_fed": 0,
-          "farm_work.fence_damage": 0,
-          "farm_work.recent_shift": 0,
-          "farm_work.cottage_clean": 0,
-          "farm_work.alex": "still",
           "farm_shift": 0,
           "fields_damaged": []
         }
@@ -82121,6 +81770,13 @@
             "count": 0,
             "maxCount": 5,
             "visited": true,
+            "deadCreatures": 0,
+            "leaveLink": "Bedroom",
+            "upgrades": {
+              "luxury": 0,
+              "heating": 0,
+              "security": 0
+            },
             "creatures": [
               null,
               null,
@@ -82439,6 +82095,10 @@
           "mine": {
             "birth": 0,
             "hope": 10,
+            "bomb": {
+              "parts": 0,
+              "progress": 0
+            },
             "job": {
               "current": "mining",
               "list": [],
@@ -82446,7 +82106,19 @@
                 "shackle": 8
               },
               "cleaning": {}
-            }
+            },
+            "favor": {
+              "job": {},
+              "mining": 0
+            },
+            "distraction": {},
+            "setup": {},
+            "tunnel": {
+              "collapse": 0,
+              "diamond": 0,
+              "intro": 0
+            },
+            "gemPool": []
           }
         }
       },
@@ -83112,7 +82784,9 @@
           "litter_size": 1,
           "bornChildrenIds": [
             "alex-child-1"
-          ]
+          ],
+          "farm": true,
+          "farm_work": true
         },
         "variables": {
           "pregnancies": [
@@ -83369,7 +83043,9 @@
           },
           "recentBirthId": 0,
           "settings.humanPregnancyMonths": 9,
-          "settings.wolfPregnancyWeeks": 12
+          "settings.wolfPregnancyWeeks": 12,
+          "farm_shift": 0,
+          "fields_damaged": []
         }
       },
       "allowCommit": true,
@@ -87154,6 +86830,12 @@
               "progress": 0,
               "known": false
             }
+          },
+          "avery_tower": {
+            "progress": 0,
+            "stage": 0,
+            "intro": 0,
+            "effects": []
           }
         }
       },
@@ -105730,7 +105412,8 @@
         "poolEventId": "drain_events_deluge"
       },
       "setup": {
-        "location": "sewers"
+        "location": "sewers",
+        "bus": "residentialdrain"
       },
       "allowCommit": false,
       "adapterKey": "CEStoryDirectEntry",
@@ -106924,7 +106607,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -107002,7 +106686,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         },
         "variables": {
           "prisonerBrands": [],
@@ -107087,7 +106772,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -107162,7 +106848,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -107237,7 +106924,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -107312,7 +107000,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         },
         "variables": {
           "prisonerBrands": []
@@ -107390,7 +107079,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -107468,7 +107158,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -107543,7 +107234,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -107618,7 +107310,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -107693,7 +107386,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -107768,7 +107462,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -107843,7 +107538,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -107921,7 +107617,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -107996,7 +107693,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         },
         "variables": {
           "hcItems": []
@@ -108074,7 +107772,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -108152,7 +107851,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -108231,7 +107931,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -108309,7 +108010,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -108384,7 +108086,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -108462,7 +108165,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -108540,7 +108244,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -108615,7 +108320,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -108690,7 +108396,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -108765,7 +108472,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -108840,7 +108548,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,
@@ -108915,7 +108624,8 @@
             "antiques": {}
           },
           "prisonerBrands": [],
-          "hcItems": []
+          "hcItems": [],
+          "hcChallengesRun": []
         }
       },
       "allowCommit": false,

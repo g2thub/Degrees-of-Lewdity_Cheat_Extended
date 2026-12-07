@@ -2194,3 +2194,126 @@ test('Slice 18 (Phase 3B runtime & compat guards): default V.index=0, ignore hid
   assert.equal(seenLinkArgs[1][1], 'Estate');
   assert.equal(seenLinkArgs[2][0].link, 'Bedroom');
 });
+
+test('Slice 19 (Phase 3C avery_mansion location default): applyLocationPreset initializes V.avery_mansion before <<npc "Avery" 1>> runs <<getNNPCClothes>> and preserves subsequent flags merge', () => {
+  const widgetMod = require('../scripts/CE_StoryWidgetTrigger.js');
+  const order = [];
+  const makeAveryHost = () => {
+    const host = createMockHost({
+      passages: ['Bedroom'],
+      V: {
+        passage: 'Bedroom',
+        NPCNameList: ['Avery'],
+        NPCName: [{ nam: 'Avery', description: 'Avery', init: 0 }],
+        NPCList: [],
+        C: { npc: { Avery: { nam: 'Avery', init: 0 } } },
+      },
+    });
+    host.setup = {
+      NPCNameList: ['Avery'],
+      baseNPC: { chastity: { penis: '', vagina: '', anus: '' }, skills: {}, pronouns: {}, traits: [] },
+      baseNNPC: { init: 0 },
+    };
+    const macros = {
+      clearnpc: {
+        handler() {
+          host.V.NPCList = [];
+        },
+      },
+      personselect: {
+        handler() {
+          host.V.index = Number(this.args?.[0] ?? 0);
+        },
+      },
+      npc: {
+        handler() {
+          const name = this.args?.[0];
+          const slot = Number(this.args?.[1] ?? 1) - 1;
+          order.push(`npc:${name}:${slot}`);
+          // Simulate DoL <<initnpc Avery>> -> <<getNNPCClothes Avery>>:
+          // DoL reads $avery_mansion.schedule directly when $location is "avery_mansion".
+          host.V.NPCName[0].init = 1;
+          host.V.NPCName[0].gender = 'm';
+          const clothes = (host.V.location === 'avery_mansion' && host.V.avery_mansion.schedule === 'sleep')
+            ? { lower: { name: 'pyjama bottoms' }, upper: { name: 'pyjama shirt' } }
+            : { lower: { name: 'slacks' }, upper: { name: 'formal shirt' } };
+          host.V.NPCName[0].clothes = clothes;
+          host.V.C.npc.Avery.clothes = structuredClone(clothes);
+          host.V.NPCList[slot] = {
+            fullDescription: name,
+            pronoun: 'm',
+            gender: 'm',
+            clothes: structuredClone(clothes),
+          };
+        },
+      },
+    };
+    host.Macro = { get: name => macros[name] || null };
+    host.SugarCube.Macro = host.Macro;
+    host.Wikifier = function MockWikifier(_el, text) {
+      const m = /<<(\w+)(?:\s+([^>]*))?>>/.exec(text || '');
+      if (!m) return;
+      const macro = macros[m[1]];
+      if (!macro) return;
+      const rawArgs = (m[2] || '').trim().match(/"[^"]*"|\S+/g) || [];
+      const args = rawArgs.map(tok => (tok.startsWith('"') ? JSON.parse(tok) : (/^-?\d+$/.test(tok) ? Number(tok) : tok)));
+      macro.handler.call({ args });
+    };
+    return host;
+  };
+
+  // String form: 'avery_mansion'
+  const host = makeAveryHost();
+  widgetMod.applyLocationPreset('avery_mansion', { host, vars: host.V });
+  assert.equal(host.V.location, 'avery_mansion');
+  assert.deepEqual(host.V.avery_mansion, { schedule: 'work' });
+
+  widgetMod.applyNpcsPreset({
+    Avery: { init: 1, love: 75 },
+    0: { name: 'Avery', pronoun: 'm', gender: 'm' },
+  }, { host, vars: host.V });
+  widgetMod.applyFlagsPreset({
+    avery_mansion: { days_absent: 0, study_secret: 1 },
+  }, { host, vars: host.V });
+
+  assert.deepEqual(order, ['npc:Avery:0']);
+  assert.equal(host.V.NPCList[0]?.clothes?.lower?.name, 'slacks');
+  assert.equal(host.V.C.npc.Avery.love, 75);
+  assert.equal(host.V.avery_mansion.schedule, 'work');
+  assert.equal(host.V.avery_mansion.study_secret, 1);
+
+  // Plain-object form: { location: 'avery_mansion' } and preservation when V.avery_mansion already exists
+  const objHost = makeAveryHost();
+  widgetMod.applyLocationPreset({ location: 'avery_mansion' }, { host: objHost, vars: objHost.V });
+  assert.equal(objHost.V.location, 'avery_mansion');
+  assert.deepEqual(objHost.V.avery_mansion, { schedule: 'work' });
+
+  const presetHost = makeAveryHost();
+  presetHost.V.avery_mansion = { schedule: 'sleep', custom: 1 };
+  widgetMod.applyLocationPreset('avery_mansion', { host: presetHost, vars: presetHost.V });
+  widgetMod.applyNpcsPreset({ 0: { name: 'Avery', pronoun: 'm', gender: 'm' } }, { host: presetHost, vars: presetHost.V });
+  assert.equal(presetHost.V.avery_mansion.custom, 1);
+  assert.equal(presetHost.V.NPCList[0]?.clothes?.lower?.name, 'pyjama bottoms');
+
+  // flags.farm / flags.farm_work default hydration (both boolean `true` and partial object merge)
+  const farmHost = createMockHost({ passages: ['Bedroom'] });
+  widgetMod.applyFlagsPreset({ farm: true, farm_work: true }, { host: farmHost, vars: farmHost.V });
+  assert.equal(farmHost.V.farm.beasts.pigs, 3);
+  assert.equal(farmHost.V.farm.milking.caught, false);
+  assert.equal(farmHost.V.farm_work.horse.genitals, 'penis');
+  assert.equal(farmHost.V.farm_work.cattle.genitals, 'vagina');
+  assert.equal(farmHost.V.farm_work.alex, 'still');
+
+  const partialFarmHost = createMockHost({ passages: ['Bedroom'] });
+  partialFarmHost.V.farm = { beasts: { horses: 5 } };
+  widgetMod.applyFlagsPreset({
+    farm: { stage: 6, wall: 0 },
+    farm_work: { cattle_need: 3 },
+  }, { host: partialFarmHost, vars: partialFarmHost.V });
+  assert.equal(partialFarmHost.V.farm.beasts.horses, 5);
+  assert.equal(partialFarmHost.V.farm.beasts.pigs, 3);
+  assert.equal(partialFarmHost.V.farm.wall, 0);
+  assert.equal(partialFarmHost.V.farm.stage, 6);
+  assert.equal(partialFarmHost.V.farm_work.cattle_need, 3);
+  assert.equal(partialFarmHost.V.farm_work.horse.gender, 'm');
+});

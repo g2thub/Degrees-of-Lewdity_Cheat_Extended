@@ -113,6 +113,49 @@
         locationsFound: [],
     });
 
+    const DEFAULT_FARM_STATE = Object.freeze({
+        wall: 1,
+        build: 0,
+        build_finished: [],
+        wage: 15,
+        clearing: 100,
+        milking: { caught: false, alexNightEvent: false, catchChance: 0, dayMilking: false },
+        beasts: { pigs: 3, horses: 3, cattle: 3, dogs: 3 },
+    });
+
+    const DEFAULT_FARM_WORK_STATE = Object.freeze({
+        time: 0,
+        shower: 0,
+        border: 0,
+        yard: 0,
+        chickens_fed: 0,
+        chickens_out: 0,
+        pigs_fed: 0,
+        pigs_out: 0,
+        horses_brushed: 0,
+        horses_out: 1,
+        horses_satisfied: 0,
+        cattle_out: 0,
+        cattle_milked: 0,
+        cattle_need: 0,
+        dogs_fed: 0,
+        fence_damage: 0,
+        recent_shift: 0,
+        cottage_clean: 0,
+        alex: "still",
+        horse: { monster: false, monster_roll: false, gender: "m", gender_plural: "m", genitals: "penis" },
+        pig: { monster: false, monster_roll: false, gender: "m", gender_plural: "m", genitals: "penis" },
+        cattle: { monster: false, monster_roll: false, gender: "f", gender_plural: "f", genitals: "vagina" },
+        dog: { monster: false, monster_roll: false, gender: "m", gender_plural: "m", genitals: "penis" },
+    });
+
+    const FLAG_STATE_DEFAULTS = Object.freeze({
+        mine: DEFAULT_MINE_STATE,
+        fishing: DEFAULT_FISHING_STATE,
+        farm: DEFAULT_FARM_STATE,
+        farm_work: DEFAULT_FARM_WORK_STATE,
+    });
+
     const FORBIDDEN_KEYS = new Set(["__proto__", "prototype", "constructor"]);
 
     function getShared(host) {
@@ -167,6 +210,18 @@
                 mergePlainObjects(target[key], value, cloneFn);
             } else {
                 target[key] = sanitizeValue(value, cloneFn);
+            }
+        }
+    }
+
+    function fillMissingDefaults(target, defaults, cloneFn) {
+        if (!isPlainObject(target) || !isPlainObject(defaults)) return;
+        for (const [k, defVal] of Object.entries(defaults)) {
+            if (!isSafeKey(k)) continue;
+            if (target[k] === undefined) {
+                target[k] = cloneFn(defVal);
+            } else if (isPlainObject(defVal) && isPlainObject(target[k])) {
+                fillMissingDefaults(target[k], defVal, cloneFn);
             }
         }
     }
@@ -256,6 +311,10 @@
                 vars.avery_tower = { progress: 80 };
                 writes.push({ path: "V.avery_tower", value: vars.avery_tower });
             }
+            if (locationSpec === "avery_mansion" && !isPlainObject(vars.avery_mansion)) {
+                vars.avery_mansion = { schedule: "work" };
+                writes.push({ path: "V.avery_mansion", value: vars.avery_mansion });
+            }
             writes.push({ path: "V.location", value: locationSpec });
             return writes;
         }
@@ -270,6 +329,10 @@
         if (vars.location === "avery_skyscraper" && !isPlainObject(vars.avery_tower)) {
             vars.avery_tower = { progress: 80 };
             writes.push({ path: "V.avery_tower", value: vars.avery_tower });
+        }
+        if (vars.location === "avery_mansion" && !isPlainObject(vars.avery_mansion)) {
+            vars.avery_mansion = { schedule: "work" };
+            writes.push({ path: "V.avery_mansion", value: vars.avery_mansion });
         }
         for (const flagField of ["outside", "inwater"]) {
             if (locationSpec[flagField] !== undefined) {
@@ -1253,26 +1316,22 @@
                 const safeValue = sanitizeValue(value, cloneFn);
                 setter(vars, key, safeValue, cloneFn);
                 writes.push({ path: key.startsWith("V.") ? key : `V.${key}`, value: safeValue });
-            } else if (key === "mine" && value === true) {
-                if (!isPlainObject(vars.mine)) {
-                    vars.mine = cloneFn(DEFAULT_MINE_STATE);
+            } else if (Object.prototype.hasOwnProperty.call(FLAG_STATE_DEFAULTS, key) && value === true) {
+                const stateDefaults = FLAG_STATE_DEFAULTS[key];
+                if (!isPlainObject(vars[key])) {
+                    vars[key] = cloneFn(stateDefaults);
                 } else {
-                    for (const [mineKey, mineDefault] of Object.entries(DEFAULT_MINE_STATE)) {
-                        if (vars.mine[mineKey] === undefined) {
-                            vars.mine[mineKey] = cloneFn(mineDefault);
-                        }
-                    }
+                    fillMissingDefaults(vars[key], stateDefaults, cloneFn);
                 }
-                writes.push({ path: "V.mine", value: vars.mine });
-            } else if (key === "fishing" && value === true) {
-                if (!isPlainObject(vars.fishing)) vars.fishing = cloneFn(DEFAULT_FISHING_STATE);
-                writes.push({ path: "V.fishing", value: vars.fishing });
+                writes.push({ path: `V.${key}`, value: vars[key] });
             } else if (isPlainObject(value)) {
+                const stateDefaults = Object.prototype.hasOwnProperty.call(FLAG_STATE_DEFAULTS, key)
+                    ? FLAG_STATE_DEFAULTS[key]
+                    : null;
                 if (!Object.prototype.hasOwnProperty.call(vars, key) || !isPlainObject(vars[key])) {
-                    const defaults = key === "mine"
-                        ? cloneFn(DEFAULT_MINE_STATE)
-                        : (key === "fishing" ? cloneFn(DEFAULT_FISHING_STATE) : {});
-                    vars[key] = defaults;
+                    vars[key] = stateDefaults ? cloneFn(stateDefaults) : {};
+                } else if (stateDefaults) {
+                    fillMissingDefaults(vars[key], stateDefaults, cloneFn);
                 }
                 mergePlainObjects(vars[key], value, cloneFn);
                 writes.push({ path: `V.${key}`, value: vars[key] });
