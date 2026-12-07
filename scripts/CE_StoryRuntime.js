@@ -45,9 +45,87 @@
             || nodeVersionPolicy;
     }
 
+    function isWindowLike(value) {
+        if (!value || typeof value !== "object") return false;
+        try {
+            if (typeof window !== "undefined" && value === window) return true;
+            if (typeof globalThis !== "undefined" && value === globalThis) return true;
+            return value.window === value && typeof value.document === "object";
+        } catch {
+            return false;
+        }
+    }
+
+    function isDomNode(value) {
+        if (!value || typeof value !== "object") return false;
+        try {
+            if (typeof Node !== "undefined" && value instanceof Node) return true;
+            return typeof value.nodeType === "number"
+                && typeof value.nodeName === "string"
+                && typeof value.cloneNode === "function";
+        } catch {
+            return false;
+        }
+    }
+
+    function isJQueryObject(value) {
+        if (!value || typeof value !== "object") return false;
+        try {
+            return typeof value.jquery === "string"
+                && typeof value.clone === "function"
+                && typeof value.length === "number";
+        } catch {
+            return false;
+        }
+    }
+
+    function isNonCloneableHostObject(value) {
+        if (!value || typeof value !== "object") return false;
+        try {
+            if (isWindowLike(value)) return true;
+            if ((typeof Document !== "undefined" && value instanceof Document) || (isDomNode(value) && value.nodeType === 9)) {
+                return true;
+            }
+            if (typeof Event !== "undefined" && value instanceof Event) return true;
+            if (value instanceof Error) return true;
+            if (typeof Promise !== "undefined" && value instanceof Promise) return true;
+            if (typeof WeakMap !== "undefined" && value instanceof WeakMap) return true;
+            if (typeof WeakSet !== "undefined" && value instanceof WeakSet) return true;
+            return false;
+        } catch {
+            return true;
+        }
+    }
+
     function cloneValue(value, seen = new Map()) {
         if (value === null || typeof value !== "object") return value;
         if (seen.has(value)) return seen.get(value);
+        if (isNonCloneableHostObject(value)) return value;
+        if (isJQueryObject(value)) {
+            for (let i = 0; i < value.length; i += 1) {
+                if (isNonCloneableHostObject(value[i]) || value[i]?.isConnected === true) return value;
+            }
+            try {
+                const cloned = value.clone();
+                if (cloned && typeof cloned === "object" && isJQueryObject(cloned) && cloned.length === value.length) {
+                    seen.set(value, cloned);
+                    return cloned;
+                }
+            } catch {
+                // Keep original jQuery wrapper if cloning fails.
+            }
+            return value;
+        }
+        if (isDomNode(value)) {
+            if (value.isConnected === true) return value;
+            try {
+                const cloned = value.cloneNode(true);
+                seen.set(value, cloned);
+                return cloned;
+            } catch {
+                return value;
+            }
+        }
         if (value instanceof Date) return new Date(value.getTime());
         const copy = Array.isArray(value) ? [] : {};
         seen.set(value, copy);
@@ -57,6 +135,7 @@
 
     function freezeValue(value, seen = new Set()) {
         if (value === null || typeof value !== "object" || seen.has(value)) return value;
+        if (isNonCloneableHostObject(value) || isDomNode(value) || isJQueryObject(value)) return value;
         seen.add(value);
         Object.keys(value).forEach(key => freezeValue(value[key], seen));
         return Object.freeze(value);
@@ -65,6 +144,13 @@
     function equalValue(left, right, seen = new Map()) {
         if (Object.is(left, right)) return true;
         if (!left || !right || typeof left !== "object" || typeof right !== "object") return false;
+        if (
+            isNonCloneableHostObject(left) || isNonCloneableHostObject(right)
+            || isDomNode(left) || isDomNode(right)
+            || isJQueryObject(left) || isJQueryObject(right)
+        ) {
+            return Object.is(left, right);
+        }
         if (left instanceof Date || right instanceof Date) {
             return left instanceof Date && right instanceof Date && left.getTime() === right.getTime();
         }
@@ -697,6 +783,7 @@
         RECOVERY_POLICIES,
         LIFECYCLE_EVENTS,
         cloneValue,
+        freezeValue,
         equalValue,
         parsePath,
         validateWrites,

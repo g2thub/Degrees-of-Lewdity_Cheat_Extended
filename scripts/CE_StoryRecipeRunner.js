@@ -455,7 +455,19 @@
                     || doc.getElementById?.("passages");
                 if (!container || typeof container.querySelector !== "function") return;
                 if (container.querySelector(".error, .error-view, .error-source")) return;
-                if (container.querySelector('a, button, input[type="button"], input[type="submit"]')) return;
+                const actionSelector = 'a, button, input[type="button"], input[type="submit"]';
+                const isUsableActionEl = el => {
+                    if (!el) return false;
+                    if (el.classList?.contains("link-broken") || el.classList?.contains("hidden")) return false;
+                    if (typeof el.closest === "function" && el.closest("#exportWarning, #customOverlayContainer, #debugOverlay, #CE-story-sandbox-bar, .hidden")) {
+                        return false;
+                    }
+                    return true;
+                };
+                const actionCandidates = typeof container.querySelectorAll === "function"
+                    ? Array.from(container.querySelectorAll(actionSelector))
+                    : [container.querySelector(actionSelector)].filter(Boolean);
+                if (actionCandidates.some(isUsableActionEl)) return;
                 const dest = (isNonEmptyString(followPassage) && (typeof story?.has !== "function" || story.has(followPassage)))
                     ? followPassage.trim()
                     : (typeof story?.has !== "function" || story.has("Bedroom") ? "Bedroom" : null);
@@ -729,6 +741,92 @@
             }
         }
 
+        function syncLegacyPregnancyBridge(setup, vars, cloneFn) {
+            if (!vars || !Array.isArray(vars.pregnancies) || !Array.isArray(vars.childRecords)) return;
+            const setupVars = isPlainObject(setup?.variables) ? setup.variables : null;
+            if (!setupVars || (setupVars.pregnancies === undefined && setupVars["V.pregnancies"] === undefined)) {
+                return;
+            }
+            // DoL 0.5.13+ reads pregnancies directly from V.pregnancies + V.childRecords.
+            // Keep V.sexStats.*.pregnancy completely untouched on 0.5.13+ hosts.
+            if (typeof host?.getLabouringPregnancy === "function") return;
+
+            const toLegacyFetus = (preg, child) => ({
+                type: child?.species || preg.donorSpecies || "human",
+                mother: preg.carrier || "pc",
+                father: preg.donor || "unknown",
+                fatherKnown: true,
+                motherKnown: true,
+                gender: child?.gender || "f",
+                features: cloneFn(child?.features || {}),
+                conceivedLocation: preg.conceivedLocation || "unknown",
+                name: child?.name || "Baby",
+            });
+            const toPotentialFathers = preg => (
+                Array.isArray(preg.possibleDonors)
+                    ? preg.possibleDonors.map(name => ({
+                        type: preg.donorSpecies || "human",
+                        source: typeof name === "string" ? name : name?.source || "unknown",
+                    }))
+                    : []
+            );
+
+            const activePcPregs = vars.pregnancies.filter(
+                p => p && p.carrier === "pc" && (p.deliveredDate === null || p.deliveredDate === undefined),
+            );
+            const pcPreg = activePcPregs.find(p => p.waterBreaking) || activePcPregs[0] || null;
+            if (pcPreg && isPlainObject(vars.sexStats)) {
+                const orifice = pcPreg.orifice === "anus"
+                    ? "anus"
+                    : (vars.player?.vaginaExist === false ? "anus" : "vagina");
+                if (!isPlainObject(vars.sexStats[orifice])) vars.sexStats[orifice] = {};
+                if (!isPlainObject(vars.sexStats[orifice].pregnancy)) vars.sexStats[orifice].pregnancy = {};
+                const pregSlot = vars.sexStats[orifice].pregnancy;
+                if (pregSlot.type !== "parasite") {
+                    const matchingChildren = vars.childRecords.filter(c => c && c.pregnancyId === pcPreg.pregnancyId);
+                    const fetusList = matchingChildren.length > 0
+                        ? matchingChildren.map(child => toLegacyFetus(pcPreg, child))
+                        : [toLegacyFetus(pcPreg, null)];
+                    Object.assign(pregSlot, {
+                        type: pcPreg.donorSpecies || fetusList[0].type || "human",
+                        fetus: fetusList,
+                        timer: 280,
+                        timerEnd: 280,
+                        waterBreaking: Boolean(pcPreg.waterBreaking),
+                        awareOf: true,
+                        potentialFathers: toPotentialFathers(pcPreg),
+                    });
+                }
+            }
+
+            const npcMap = host?.C?.npc;
+            if (isPlainObject(npcMap)) {
+                for (const p of vars.pregnancies) {
+                    if (!p || !p.carrier || p.carrier === "pc") continue;
+                    if (p.deliveredDate !== null && p.deliveredDate !== undefined) continue;
+                    const npc = npcMap[p.carrier];
+                    if (!isPlainObject(npc)) continue;
+                    if (!isPlainObject(npc.pregnancy)) npc.pregnancy = {};
+                    const matchingChildren = vars.childRecords.filter(c => c && c.pregnancyId === p.pregnancyId);
+                    const fetusList = matchingChildren.length > 0
+                        ? matchingChildren.map(child => toLegacyFetus(p, child))
+                        : [toLegacyFetus(p, null)];
+                    Object.assign(npc.pregnancy, {
+                        enabled: true,
+                        type: p.donorSpecies || fetusList[0].type || "human",
+                        fetus: fetusList,
+                        timer: 280,
+                        timerEnd: 280,
+                        waterBreaking: Boolean(p.waterBreaking),
+                        awareOf: true,
+                        potentialFathers: toPotentialFathers(p),
+                    });
+                }
+            }
+
+            if (!isPlainObject(vars.children)) vars.children = {};
+        }
+
         function applySetup(recipe, launchOptions) {
             const setup = recipe.setup || {};
             const { variables, temporary } = hostApis();
@@ -752,6 +850,16 @@
             });
             appliedWrites.push(...baseResult.appliedWrites);
             tempWrites.push(...baseResult.tempWrites);
+
+            syncLegacyPregnancyBridge(setup, variables, deps.helpers?.cloneValue || (v => v));
+
+            if (
+                variables
+                && (variables.index === undefined || variables.index === null)
+                && Array.isArray(variables.NPCList)
+            ) {
+                variables.index = 0;
+            }
 
             const chastityApplier = setupAppliers.get("chastity");
             if (typeof chastityApplier === "function") {

@@ -272,6 +272,7 @@ export function evaluateAdditionalSmokeGates({
   panelsCheck,
   badgeTransitions,
   clothingShopBlock,
+  cheatsStepperRoundTrip,
 } = {}) {
   const reasons = [];
 
@@ -316,6 +317,23 @@ export function evaluateAdditionalSmokeGates({
     reasons.push(`Clothing Shop portable-wardrobe block failed: ${JSON.stringify(shop)}`);
   }
 
+  if (cheatsStepperRoundTrip !== undefined) {
+    const cs = cheatsStepperRoundTrip;
+    if (
+      !cs?.ok ||
+      !(cs?.initial?.stepperCount > 0) ||
+      !(cs?.afterSandbox?.stepperCount > 0) ||
+      !cs?.afterSandbox?.clickedStepperButton ||
+      cs?.afterSandbox?.hasIllegalInvocation ||
+      (cs?.afterSandbox?.overlayErrors?.length ?? 0) > 0 ||
+      cs?.afterLiveRollback?.hasIllegalInvocation ||
+      (cs?.afterLiveRollback?.overlayErrors?.length ?? 0) > 0 ||
+      !(cs?.birthStepsCompleted >= 4)
+    ) {
+      reasons.push(`Vanilla cheats <<numberStepper>> round-trip failed: ${JSON.stringify(cs)}`);
+    }
+  }
+
   return {
     passed: reasons.length === 0,
     reasons,
@@ -323,6 +341,7 @@ export function evaluateAdditionalSmokeGates({
     outsideCheck,
     badgeTransitions,
     clothingShopBlock,
+    cheatsStepperRoundTrip,
   };
 }
 
@@ -697,6 +716,12 @@ async function run() {
         },
         null,
         { timeout: 5000 },
+      );
+    };
+
+    const waitTwoRafs = async () => {
+      await page.evaluate(
+        () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))),
       );
     };
 
@@ -1406,11 +1431,178 @@ async function run() {
     await waitForEngineIdle();
     await recordVersionBadge("return-bedroom");
 
+    // 4j. Vanilla Cheats Overlay <<numberStepper>> Round-Trip After Sandbox & Rollback
+    async function probeVanillaCheatsStepper() {
+      await page.evaluate(() => {
+        if (Array.isArray(window.Errors?.log)) window.Errors.log.length = 0;
+        const wikifier = window.SugarCube?.Wikifier || window.Wikifier;
+        wikifier.wikifyEval('<<overlayReplace "cheats">>');
+      });
+      await waitTwoRafs();
+      const res = await page.evaluate(() => {
+        const sc = window.SugarCube || {};
+        const state = sc.State || window.State;
+        const overlay = document.getElementById("customOverlay");
+        const steppers = overlay ? overlay.querySelectorAll(".numberStepperContainer") : [];
+        const firstBtn = overlay ? overlay.querySelector(".numberStepperContainer button.numberStepper") : null;
+        let clickError = null;
+        if (firstBtn) {
+          try {
+            firstBtn.click();
+          } catch (err) {
+            clickError = err?.stack || err?.message || String(err);
+          }
+        }
+        const overlayErrors = overlay
+          ? Array.from(overlay.querySelectorAll(".error, .error-view, .error-source"))
+              .map(el => String(el.textContent || "").trim())
+              .filter(Boolean)
+          : [];
+        const overlayText = String(overlay?.innerText ?? overlay?.textContent ?? "");
+        const dolErrorsLog = Array.isArray(window.Errors?.log)
+          ? window.Errors.log.map(item => (typeof item === "string" ? item : String(item?.message || item?.error || JSON.stringify(item))))
+          : [];
+        const hasIllegalInvocation = /Illegal invocation|cannot execute macro <<numberStepper>>/i.test(overlayText)
+          || overlayErrors.some(e => /Illegal invocation|numberStepper/i.test(e))
+          || dolErrorsLog.some(e => /Illegal invocation|numberStepper/i.test(e));
+        const hasStepperCache = Boolean(state?.temporary?.stepperStaticElements?.goToMin?.jquery);
+        if (typeof window.closeOverlay === "function") {
+          try { window.closeOverlay(); } catch {}
+        } else if (overlay) {
+          overlay.classList.add("hidden");
+        }
+        return {
+          stepperCount: steppers.length,
+          clickedStepperButton: Boolean(firstBtn) && !clickError,
+          clickError,
+          overlayErrors,
+          dolErrorsLog,
+          hasIllegalInvocation,
+          hasStepperCache,
+        };
+      });
+      await waitTwoRafs();
+      return res;
+    }
+
+    const cheatsInitial = await probeVanillaCheatsStepper();
+    const birthRun = await page.evaluate(() => {
+      const runner = window.setup.CEStoryRecipeRunner;
+      const events = window.setup.CEStoryCatalog.EVENTS;
+      const recipe = events.find(e => e.eventId === "dol-0.5.13.8:passage:pregnancy-birth-prison");
+      if (!recipe) return { launchOk: false, reason: "missing-birth-recipe" };
+      const res = runner.launch(recipe, { mode: "sandbox" });
+      return { launchOk: Boolean(res?.ok), reason: res?.reason || null };
+    });
+    await waitForEngineIdle();
+    await waitTwoRafs();
+
+    let birthStepsCompleted = 0;
+    const birthStepErrors = [];
+    const birthVisited = [];
+    if (birthRun.launchOk) {
+      for (let s = 1; s <= 10; s += 1) {
+        const curState = await page.evaluate(() => {
+          const state = window.SugarCube?.State || window.State;
+          const errNodes = Array.from(document.querySelectorAll("#passages .error, #passages .error-view"));
+          const container = document.querySelector("#passages .passage") || document.querySelector("#passages");
+          const links = Array.from((container || document).querySelectorAll("a.link-internal, a.macro-link, a[data-passage]"))
+            .filter(el => !el.closest("#exportWarning, #customOverlayContainer, #debugOverlay, #CE-story-sandbox-bar, .hidden"))
+            .filter(el => !el.closest(".no-numberify") && !/^random name$/i.test((el.textContent || "").trim()));
+          const nextEl = links.find(el => el.hasAttribute("data-passage") && el.getAttribute("data-passage") !== state.passage)
+            || links[0]
+            || null;
+          const passage = state?.passage || null;
+          const text = String(container?.innerText ?? container?.textContent ?? "");
+          const errors = errNodes.map(el => String(el.textContent || "").trim()).filter(Boolean);
+          const hasNoLinksErr = /has no usable links|Error Pregnancy Object not found/i.test(text);
+          if (errors.length === 0 && !hasNoLinksErr && nextEl) {
+            const target = nextEl.getAttribute("data-passage") || (nextEl.textContent || "").trim();
+            nextEl.click();
+            return { ok: true, passage, clicked: target, endReached: false };
+          }
+          return { ok: errors.length === 0 && !hasNoLinksErr, passage, errors, hasNoLinksErr, endReached: true };
+        });
+        birthVisited.push(curState.passage);
+        if (!curState.ok) {
+          birthStepErrors.push(curState);
+          break;
+        }
+        if (curState.endReached) break;
+        birthStepsCompleted += 1;
+        await waitForEngineIdle();
+        await waitTwoRafs();
+        if (curState.clicked === "Prison Cell") break;
+      }
+      await page.evaluate(() => {
+        if (window.setup.CEStorySandbox.isActive()) window.setup.CEStorySandbox.exit();
+      });
+      await waitForEngineIdle();
+      await waitTwoRafs();
+    }
+    const cheatsAfterSandbox = await probeVanillaCheatsStepper();
+
+    // Trigger a fail-closed Live rollback and re-open <<cheats>>
+    await page.evaluate(() => {
+      const runner = window.setup.CEStoryRecipeRunner;
+      const events = window.setup.CEStoryCatalog.EVENTS;
+      const commented = events.find(e => e.sourceCommentedOut === true);
+      if (commented) {
+        try {
+          runner.launch(commented, { mode: "live", confirmRisk: () => true, confirmChastityEquip: () => true });
+        } catch {}
+      }
+    });
+    await waitForEngineIdle();
+    await waitTwoRafs();
+    const cheatsAfterLiveRollback = await probeVanillaCheatsStepper();
+
+    const cheatsStepperRoundTrip = {
+      ok: Boolean(
+        cheatsInitial.stepperCount > 0 &&
+          cheatsInitial.hasStepperCache &&
+          !cheatsInitial.hasIllegalInvocation &&
+          cheatsInitial.overlayErrors.length === 0 &&
+          birthRun.launchOk &&
+          birthStepsCompleted >= 4 &&
+          birthStepErrors.length === 0 &&
+          cheatsAfterSandbox.stepperCount > 0 &&
+          cheatsAfterSandbox.clickedStepperButton &&
+          !cheatsAfterSandbox.hasIllegalInvocation &&
+          cheatsAfterSandbox.overlayErrors.length === 0 &&
+          cheatsAfterSandbox.dolErrorsLog.length === 0 &&
+          cheatsAfterLiveRollback.stepperCount > 0 &&
+          !cheatsAfterLiveRollback.hasIllegalInvocation &&
+          cheatsAfterLiveRollback.overlayErrors.length === 0 &&
+          cheatsAfterLiveRollback.dolErrorsLog.length === 0,
+      ),
+      initial: cheatsInitial,
+      birthLaunchOk: birthRun.launchOk,
+      birthStepsCompleted,
+      birthVisited,
+      birthStepErrors,
+      afterSandbox: cheatsAfterSandbox,
+      afterLiveRollback: cheatsAfterLiveRollback,
+    };
+    report.playthroughs.cheatsStepperRoundTrip = cheatsStepperRoundTrip;
+
     const additionalGates = evaluateAdditionalSmokeGates({
       outsideCheck,
       panelsCheck,
       badgeTransitions,
       clothingShopBlock,
+      cheatsStepperRoundTrip,
+    });
+
+    const cheatsOk = assertCondition(
+      cheatsStepperRoundTrip.ok,
+      `Vanilla <<cheats>> <<numberStepper>> round-trip check failed: ${JSON.stringify(cheatsStepperRoundTrip)}`,
+      failures,
+    );
+    checks.push({
+      name: "4j. Vanilla Cheats <<numberStepper>> Round-Trip & Prison Birth Playthrough",
+      passed: cheatsOk,
+      detail: `initialSteppers=${cheatsInitial.stepperCount}, birthSteps=${birthStepsCompleted}, afterSandbox=${cheatsAfterSandbox.stepperCount} (illegal=${cheatsAfterSandbox.hasIllegalInvocation}), afterRollback=${cheatsAfterLiveRollback.stepperCount}`,
     });
 
     const shopBlockOk = assertCondition(

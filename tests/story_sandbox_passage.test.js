@@ -1865,3 +1865,455 @@ test('Slice 15 (real-browser SugarCube 2.36.1 frozen Config.saves & Save): sandb
   assert.equal(host.Save.autosave.save(), true);
   assert.deepEqual(autosaveWrites, ['auto']);
 });
+
+test('Slice 16 (Bug #1 <<numberStepper>> Illegal invocation): sandbox snapshot/restore and runtime clone preserve brand-checked DOM nodes and jQuery wrappers without passing T to SugarCube.clone', () => {
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+  const runtimeMod = require('../scripts/CE_StoryRuntime.js');
+
+  const validBrandSlots = new WeakSet();
+  function MockHTMLButtonElement(label) {
+    this.nodeType = 1;
+    this.nodeName = 'BUTTON';
+    this.label = label;
+    validBrandSlots.add(this);
+  }
+  MockHTMLButtonElement.prototype.cloneNode = function cloneNode() {
+    if (!validBrandSlots.has(this)) {
+      throw new TypeError('Illegal invocation');
+    }
+    return new MockHTMLButtonElement(this.label);
+  };
+
+  function makeJQueryButton(el) {
+    const jq = {
+      0: el,
+      length: 1,
+      jquery: '3.7.1',
+      clone() {
+        return makeJQueryButton(this[0].cloneNode(true));
+      },
+    };
+    return jq;
+  }
+
+  let sugarCubeCloneCalledWithDom = false;
+  const host = createMockHost({
+    passages: ['Bedroom', 'Scene'],
+    T: { transientFlag: 'before' },
+  });
+  host.T.stepperStaticElements = {
+    goToMin: makeJQueryButton(new MockHTMLButtonElement('goToMin')),
+    singleLeft: makeJQueryButton(new MockHTMLButtonElement('singleLeft')),
+  };
+  host.SugarCube.clone = function mockSugarCubeClone(val) {
+    if (val && typeof val === 'object' && ('stepperStaticElements' in val || val.jquery || typeof val.nodeType === 'number')) {
+      sugarCubeCloneCalledWithDom = true;
+      throw new Error('SugarCube.clone must not receive DOM/jQuery containers');
+    }
+    return JSON.parse(JSON.stringify(val));
+  };
+  host.SugarCube.Engine.show = function showWithPassageInit() {
+    const passage = host.SugarCube.State.passage;
+    for (const key of Object.keys(host.SugarCube.State.temporary)) delete host.SugarCube.State.temporary[key];
+    host.emit(':passageinit', { passage: { title: passage } });
+    host.emit(':passagestart', { passage: { title: passage } });
+    host.emit(':passagedisplay', { passage: { title: passage } });
+    return undefined;
+  };
+
+  const sandbox = sandboxMod.createSandbox(host);
+  assert.equal(sandbox.begin({ eventId: 'test:stepper', title: 'Stepper Test' }).ok, true);
+  host.SugarCube.State.active.title = 'Scene';
+  host.T.stepperStaticElements = { mutated: true };
+  host.T.transientFlag = 'during-sandbox';
+
+  const exitRes = sandbox.exit({ navigate: true });
+  assert.equal(exitRes.ok, true);
+  assert.equal(sugarCubeCloneCalledWithDom, false);
+  assert.equal(host.T.transientFlag, 'before');
+  assert.ok(host.T.stepperStaticElements?.goToMin?.jquery);
+
+  // Exact invocation used by DoL numberStepper macro after exiting sandbox
+  const clonedBtn = host.T.stepperStaticElements.goToMin.clone();
+  assert.equal(clonedBtn[0].label, 'goToMin');
+  assert.equal(host.T.stepperStaticElements.singleLeft.clone()[0].label, 'singleLeft');
+
+  // Verify captureStateSnapshot / restoreStateSnapshot preserve Windows/Errors/DOM cleanly
+  const connectedNode = new MockHTMLButtonElement('connectedTab');
+  connectedNode.isConnected = true;
+  host.T.connectedTabNode = connectedNode;
+  host.T.errObj = new Error('sample error');
+  host.T.winRef = host;
+  const snap = sandbox.helpers.captureStateSnapshot(host, { includeStorage: false });
+  assert.equal(snap.temporary.errObj instanceof Error, true);
+  assert.equal(snap.temporary.winRef, host);
+  assert.equal(snap.temporary.connectedTabNode, connectedNode);
+  sandbox.helpers.restoreStateSnapshot(host, snap, { restoreStorage: false, navigate: false });
+  assert.equal(host.T.connectedTabNode, connectedNode);
+  assert.equal(host.T.stepperStaticElements.goToMin.clone()[0].label, 'goToMin');
+
+  // Verify CE_StoryRuntime cloneValue/freezeValue/equalValue never corrupt DOM/jQuery refs
+  const jqBtn = makeJQueryButton(new MockHTMLButtonElement('rtBtn'));
+  const clonedRt = runtimeMod.cloneValue({ jq: jqBtn, rawNode: jqBtn[0], err: new Error('e') });
+  assert.equal(clonedRt.jq.clone()[0].label, 'rtBtn');
+  assert.equal(clonedRt.rawNode.cloneNode(true).label, 'rtBtn');
+  runtimeMod.freezeValue(clonedRt);
+  assert.equal(Object.isFrozen(clonedRt.jq), false);
+  assert.equal(Object.isFrozen(clonedRt.rawNode), false);
+  assert.equal(runtimeMod.equalValue(jqBtn, clonedRt.jq), false);
+  assert.equal(runtimeMod.equalValue(jqBtn, jqBtn), true);
+});
+
+test('Slice 17 (Bug #2 legacy 0.5.12.13 pregnancy bridge): runner populates legacy sexStats/C.npc pregnancy only when host lacks 0.5.13+ getLabouringPregnancy', () => {
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+  const recipe = {
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:passage:pregnancy-birth-prison',
+    title: 'Pregnancy Birth Prison',
+    titleZhCN: '监狱分娩',
+    interactionForm: 'storyline',
+    groupId: 'loc:prison',
+    groupTitle: 'Prison',
+    groupTitleZhCN: '监狱',
+    tags: [],
+    playabilityTier: 'L2',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    allowCommit: true,
+    trigger: { kind: 'passage', passage: 'Pregnancy Birth Prison' },
+    setup: {
+      location: 'prison',
+      variables: {
+        pregnancies: [
+          {
+            pregnancyId: 0,
+            carrier: 'pc',
+            carrierSpecies: 'human',
+            donor: 'Alex',
+            donorSpecies: 'human',
+            possibleDonors: ['Alex'],
+            conceivedDate: -30000000,
+            conceivedLocation: 'alex_cottage',
+            orifice: 'vagina',
+            deliveredDate: null,
+            waterBreaking: true,
+          },
+          {
+            pregnancyId: 1,
+            carrier: 'Alex',
+            carrierSpecies: 'human',
+            donor: 'pc',
+            donorSpecies: 'human',
+            possibleDonors: ['pc'],
+            conceivedDate: -30000000,
+            conceivedLocation: 'alex_cottage',
+            orifice: 'vagina',
+            deliveredDate: null,
+            waterBreaking: true,
+          },
+        ],
+        childRecords: [
+          {
+            childId: 0,
+            pregnancyId: 0,
+            species: 'human',
+            gender: 'f',
+            features: { hairColour: 'brown' },
+            name: 'BumpHuman',
+          },
+          {
+            childId: 1,
+            pregnancyId: 1,
+            species: 'human',
+            gender: 'm',
+            features: { hairColour: 'blonde' },
+            name: 'BumpAlex',
+          },
+        ],
+      },
+    },
+  };
+
+  // 1) Legacy 0.5.12.13 host (no getLabouringPregnancy)
+  const legacyHost = createMockHost({
+    passages: ['Bedroom', 'Pregnancy Birth Prison'],
+    V: {
+      passage: 'Bedroom',
+      sexStats: { vagina: { pregnancy: { type: null, fetus: [] } }, anus: { pregnancy: { type: null, fetus: [] } } },
+    },
+  });
+  legacyHost.C = { npc: { Alex: { init: 1, pregnancy: { nursery: true } } } };
+  const legacySandbox = sandboxMod.createSandbox(legacyHost);
+  const legacyRunner = runnerMod.createRunner(legacyHost, { sandbox: legacySandbox });
+  assert.equal(legacyRunner.launch(recipe, { mode: 'sandbox' }).ok, true);
+  assert.equal(legacyHost.V.sexStats.vagina.pregnancy.type, 'human');
+  assert.equal(legacyHost.V.sexStats.vagina.pregnancy.waterBreaking, true);
+  assert.equal(legacyHost.V.sexStats.vagina.pregnancy.fetus.length, 1);
+  assert.equal(legacyHost.V.sexStats.vagina.pregnancy.fetus[0].father, 'Alex');
+  assert.equal(legacyHost.C.npc.Alex.pregnancy.enabled, true);
+  assert.equal(legacyHost.C.npc.Alex.pregnancy.nursery, true);
+  assert.equal(legacyHost.C.npc.Alex.pregnancy.type, 'human');
+  assert.equal(legacyHost.C.npc.Alex.pregnancy.fetus.length, 1);
+
+  // 2) Modern 0.5.13.8 host (has getLabouringPregnancy): sexStats.vagina.pregnancy must remain untouched
+  const modernHost = createMockHost({
+    passages: ['Bedroom', 'Pregnancy Birth Prison'],
+    V: {
+      passage: 'Bedroom',
+      sexStats: { vagina: { pregnancy: { type: null, fetus: [] } }, anus: { pregnancy: { type: null, fetus: [] } } },
+    },
+  });
+  modernHost.getLabouringPregnancy = () => undefined;
+  modernHost.C = { npc: { Alex: { init: 1, pregnancy: { nursery: true } } } };
+  const modernSandbox = sandboxMod.createSandbox(modernHost);
+  const modernRunner = runnerMod.createRunner(modernHost, { sandbox: modernSandbox });
+  assert.equal(modernRunner.launch(recipe, { mode: 'sandbox' }).ok, true);
+  assert.equal(modernHost.V.sexStats.vagina.pregnancy.type, null);
+  assert.equal(modernHost.V.sexStats.vagina.pregnancy.fetus.length, 0);
+  assert.equal(modernHost.C.npc.Alex.pregnancy.enabled, undefined);
+});
+
+test('Slice 18 (Phase 3B runtime & compat guards): default V.index=0, ignore hidden footer links in empty fallback, speech_attitude getter, and WIP link fallback', () => {
+  const sandboxMod = require('../scripts/CE_StorySandbox.js');
+  const runnerMod = require('../scripts/CE_StoryRecipeRunner.js');
+  const widgetMod = require('../scripts/CE_StoryWidgetTrigger.js');
+
+  // 1) V.index defaults to 0 when undefined and Array.isArray(V.NPCList), without overwriting explicit index, and sandbox exit restores undefined
+  const idxHost = createMockHost({
+    passages: ['Bedroom', 'Wolf Scene'],
+    V: {
+      passage: 'Bedroom',
+      location: 'home',
+      NPCList: [{ name: 'wolf', intro: 0 }],
+    },
+  });
+  const idxSandbox = sandboxMod.createSandbox(idxHost);
+  const idxRunner = runnerMod.createRunner(idxHost, { sandbox: idxSandbox });
+  const baseIdxRecipe = {
+    schemaVersion: 2,
+    eventId: 'dol-0.5.13.8:test:default-index',
+    title: 'Wolf Scene',
+    titleZhCN: '狼群场景',
+    interactionForm: 'random-encounter',
+    groupId: 'loc:forest',
+    tags: [],
+    playabilityTier: 'L1',
+    defaultMode: 'sandbox',
+    riskLevel: 'R1',
+    gameVersion: '0.5.13.8',
+    allowCommit: true,
+    trigger: { kind: 'passage', passage: 'Wolf Scene' },
+    setup: { location: 'forest' },
+  };
+  assert.equal(idxHost.V.index, undefined);
+  assert.equal(idxRunner.launch(baseIdxRecipe, { mode: 'sandbox' }).ok, true);
+  assert.equal(idxHost.V.index, 0);
+  assert.equal(idxSandbox.exit({ navigate: false }).ok, true);
+  assert.equal(Object.hasOwn(idxHost.V, 'index'), false);
+
+  idxHost.V.index = 2;
+  assert.equal(idxRunner.launch(baseIdxRecipe, { mode: 'live' }).ok, true);
+  assert.equal(idxHost.V.index, 2);
+
+  // 2) installEmptyPassageFallbackHook injects continue link even when hidden #exportWarning has an <a>, and skips when a real visible <a> exists
+  function makeMockPassageDom({ hasVisibleLink }) {
+    const passageEl = new FakeElement('div');
+    passageEl.className = 'passage';
+    const exportWarn = new FakeElement('div');
+    exportWarn.id = 'exportWarning';
+    exportWarn.className = 'no-numberify hidden';
+    const hiddenLink = new FakeElement('a');
+    hiddenLink.textContent = 'Export';
+    hiddenLink.closest = sel => (sel.includes('#exportWarning') || sel.includes('.hidden') ? exportWarn : null);
+    hiddenLink.classList = { contains: () => false };
+    exportWarn.appendChild(hiddenLink);
+    passageEl.appendChild(exportWarn);
+
+    const visibleLink = new FakeElement('a');
+    if (hasVisibleLink) {
+      visibleLink.textContent = 'Real Next';
+      visibleLink.closest = () => null;
+      visibleLink.classList = { contains: () => false };
+      passageEl.appendChild(visibleLink);
+    }
+
+    const candidates = hasVisibleLink ? [hiddenLink, visibleLink] : [hiddenLink];
+    passageEl.querySelector = sel => (sel.includes('.error') ? null : candidates[0] || null);
+    passageEl.querySelectorAll = () => candidates;
+    return passageEl;
+  }
+
+  const hostEmpty = createMockHost({ passages: ['Bedroom', 'Dance Job Docks'] });
+  const emptyDom = makeMockPassageDom({ hasVisibleLink: false });
+  hostEmpty.document.querySelector = sel => (sel.includes('.passage') ? emptyDom : null);
+  const runnerEmpty = runnerMod.createRunner(hostEmpty, { sandbox: sandboxMod.createSandbox(hostEmpty) });
+  assert.equal(runnerEmpty.launch({
+    ...baseIdxRecipe,
+    eventId: 'dol-0.5.13.8:passage:dance-job-docks',
+    trigger: { kind: 'passage', passage: 'Dance Job Docks' },
+  }, { mode: 'sandbox' }).ok, true);
+  const fallbackWrap = emptyDom.children.find(c => c.className === 'ce-empty-passage-continue');
+  assert.ok(fallbackWrap, 'hidden #exportWarning link must not block fallback continue link');
+  assert.equal(fallbackWrap.children[0].attributes['data-passage'], 'Bedroom');
+
+  const hostNonEmpty = createMockHost({ passages: ['Bedroom', 'Real Passage'] });
+  const nonEmptyDom = makeMockPassageDom({ hasVisibleLink: true });
+  hostNonEmpty.document.querySelector = sel => (sel.includes('.passage') ? nonEmptyDom : null);
+  const runnerNonEmpty = runnerMod.createRunner(hostNonEmpty, { sandbox: sandboxMod.createSandbox(hostNonEmpty) });
+  assert.equal(runnerNonEmpty.launch({
+    ...baseIdxRecipe,
+    eventId: 'dol-0.5.13.8:passage:real-passage',
+    trigger: { kind: 'passage', passage: 'Real Passage' },
+  }, { mode: 'sandbox' }).ok, true);
+  assert.equal(nonEmptyDom.children.find(c => c.className === 'ce-empty-passage-continue'), undefined);
+
+  // 3) installNpcClothesCompatGuard installs speech_attitude getter and redirects missing WIP Estate Manor links
+  const seenLinkArgs = [];
+  const wipLinkMacro = {
+    handler() {
+      seenLinkArgs.push(structuredClone(this.args));
+    },
+  };
+  const compatHost = createMockHost({
+    passages: ['Bedroom', 'Estate'],
+    V: { passage: 'Bedroom', speech_attitude: 'meek' },
+  });
+  compatHost.Macro = { get: name => (name === 'link' ? wipLinkMacro : null) };
+  widgetMod.installNpcClothesCompatGuard(compatHost);
+
+  assert.equal(compatHost.speech_attitude, 'meek');
+  compatHost.speech_attitude = 'bratty';
+  assert.equal(compatHost.V.speech_attitude, 'bratty');
+
+  compatHost.Macro.get('link').handler.call({ args: [{ text: 'Next', link: 'Estate Manor Approach Defeat' }] });
+  compatHost.Macro.get('link').handler.call({ args: ['Next', 'Estate Manor Intro Entrance'] });
+  compatHost.Macro.get('link').handler.call({ args: [{ text: 'Back', link: 'Bedroom' }] });
+  assert.equal(seenLinkArgs[0][0].link, 'Estate');
+  assert.equal(seenLinkArgs[1][1], 'Estate');
+  assert.equal(seenLinkArgs[2][0].link, 'Bedroom');
+});
+
+test('Slice 19 (Phase 3C avery_mansion location default): applyLocationPreset initializes V.avery_mansion before <<npc "Avery" 1>> runs <<getNNPCClothes>> and preserves subsequent flags merge', () => {
+  const widgetMod = require('../scripts/CE_StoryWidgetTrigger.js');
+  const order = [];
+  const makeAveryHost = () => {
+    const host = createMockHost({
+      passages: ['Bedroom'],
+      V: {
+        passage: 'Bedroom',
+        NPCNameList: ['Avery'],
+        NPCName: [{ nam: 'Avery', description: 'Avery', init: 0 }],
+        NPCList: [],
+        C: { npc: { Avery: { nam: 'Avery', init: 0 } } },
+      },
+    });
+    host.setup = {
+      NPCNameList: ['Avery'],
+      baseNPC: { chastity: { penis: '', vagina: '', anus: '' }, skills: {}, pronouns: {}, traits: [] },
+      baseNNPC: { init: 0 },
+    };
+    const macros = {
+      clearnpc: {
+        handler() {
+          host.V.NPCList = [];
+        },
+      },
+      personselect: {
+        handler() {
+          host.V.index = Number(this.args?.[0] ?? 0);
+        },
+      },
+      npc: {
+        handler() {
+          const name = this.args?.[0];
+          const slot = Number(this.args?.[1] ?? 1) - 1;
+          order.push(`npc:${name}:${slot}`);
+          // Simulate DoL <<initnpc Avery>> -> <<getNNPCClothes Avery>>:
+          // DoL reads $avery_mansion.schedule directly when $location is "avery_mansion".
+          host.V.NPCName[0].init = 1;
+          host.V.NPCName[0].gender = 'm';
+          const clothes = (host.V.location === 'avery_mansion' && host.V.avery_mansion.schedule === 'sleep')
+            ? { lower: { name: 'pyjama bottoms' }, upper: { name: 'pyjama shirt' } }
+            : { lower: { name: 'slacks' }, upper: { name: 'formal shirt' } };
+          host.V.NPCName[0].clothes = clothes;
+          host.V.C.npc.Avery.clothes = structuredClone(clothes);
+          host.V.NPCList[slot] = {
+            fullDescription: name,
+            pronoun: 'm',
+            gender: 'm',
+            clothes: structuredClone(clothes),
+          };
+        },
+      },
+    };
+    host.Macro = { get: name => macros[name] || null };
+    host.SugarCube.Macro = host.Macro;
+    host.Wikifier = function MockWikifier(_el, text) {
+      const m = /<<(\w+)(?:\s+([^>]*))?>>/.exec(text || '');
+      if (!m) return;
+      const macro = macros[m[1]];
+      if (!macro) return;
+      const rawArgs = (m[2] || '').trim().match(/"[^"]*"|\S+/g) || [];
+      const args = rawArgs.map(tok => (tok.startsWith('"') ? JSON.parse(tok) : (/^-?\d+$/.test(tok) ? Number(tok) : tok)));
+      macro.handler.call({ args });
+    };
+    return host;
+  };
+
+  // String form: 'avery_mansion'
+  const host = makeAveryHost();
+  widgetMod.applyLocationPreset('avery_mansion', { host, vars: host.V });
+  assert.equal(host.V.location, 'avery_mansion');
+  assert.deepEqual(host.V.avery_mansion, { schedule: 'work' });
+
+  widgetMod.applyNpcsPreset({
+    Avery: { init: 1, love: 75 },
+    0: { name: 'Avery', pronoun: 'm', gender: 'm' },
+  }, { host, vars: host.V });
+  widgetMod.applyFlagsPreset({
+    avery_mansion: { days_absent: 0, study_secret: 1 },
+  }, { host, vars: host.V });
+
+  assert.deepEqual(order, ['npc:Avery:0']);
+  assert.equal(host.V.NPCList[0]?.clothes?.lower?.name, 'slacks');
+  assert.equal(host.V.C.npc.Avery.love, 75);
+  assert.equal(host.V.avery_mansion.schedule, 'work');
+  assert.equal(host.V.avery_mansion.study_secret, 1);
+
+  // Plain-object form: { location: 'avery_mansion' } and preservation when V.avery_mansion already exists
+  const objHost = makeAveryHost();
+  widgetMod.applyLocationPreset({ location: 'avery_mansion' }, { host: objHost, vars: objHost.V });
+  assert.equal(objHost.V.location, 'avery_mansion');
+  assert.deepEqual(objHost.V.avery_mansion, { schedule: 'work' });
+
+  const presetHost = makeAveryHost();
+  presetHost.V.avery_mansion = { schedule: 'sleep', custom: 1 };
+  widgetMod.applyLocationPreset('avery_mansion', { host: presetHost, vars: presetHost.V });
+  widgetMod.applyNpcsPreset({ 0: { name: 'Avery', pronoun: 'm', gender: 'm' } }, { host: presetHost, vars: presetHost.V });
+  assert.equal(presetHost.V.avery_mansion.custom, 1);
+  assert.equal(presetHost.V.NPCList[0]?.clothes?.lower?.name, 'pyjama bottoms');
+
+  // flags.farm / flags.farm_work default hydration (both boolean `true` and partial object merge)
+  const farmHost = createMockHost({ passages: ['Bedroom'] });
+  widgetMod.applyFlagsPreset({ farm: true, farm_work: true }, { host: farmHost, vars: farmHost.V });
+  assert.equal(farmHost.V.farm.beasts.pigs, 3);
+  assert.equal(farmHost.V.farm.milking.caught, false);
+  assert.equal(farmHost.V.farm_work.horse.genitals, 'penis');
+  assert.equal(farmHost.V.farm_work.cattle.genitals, 'vagina');
+  assert.equal(farmHost.V.farm_work.alex, 'still');
+
+  const partialFarmHost = createMockHost({ passages: ['Bedroom'] });
+  partialFarmHost.V.farm = { beasts: { horses: 5 } };
+  widgetMod.applyFlagsPreset({
+    farm: { stage: 6, wall: 0 },
+    farm_work: { cattle_need: 3 },
+  }, { host: partialFarmHost, vars: partialFarmHost.V });
+  assert.equal(partialFarmHost.V.farm.beasts.horses, 5);
+  assert.equal(partialFarmHost.V.farm.beasts.pigs, 3);
+  assert.equal(partialFarmHost.V.farm.wall, 0);
+  assert.equal(partialFarmHost.V.farm.stage, 6);
+  assert.equal(partialFarmHost.V.farm_work.cattle_need, 3);
+  assert.equal(partialFarmHost.V.farm_work.horse.gender, 'm');
+});
