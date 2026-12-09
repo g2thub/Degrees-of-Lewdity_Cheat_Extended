@@ -1,0 +1,1842 @@
+{
+  "schemaVersion": 1,
+  "dolVersion": "0.5.13.8",
+  "domainId": "D02",
+  "presetFile": "scripts/CE_YanlingPresets_D02.js",
+  "bindings": {
+    "s1:dir:base-combat": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_combat_escalate_doggy",
+        "yl_d02_watcher_combat_enemy_health",
+        "yl_d02_watcher_combat_enemy_arousal",
+        "yl_d02_guard_combat_choke_pain_rescue"
+      ],
+      "notes": "全战斗核心状态、击倒/高潮/安抚/升级动作、敌方血量与兴奋度监控及窒息剧痛自动守护"
+    },
+    "s1:dir:base-combat/ejaculation": {
+      "presetIds": [
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_sex_stats_boost",
+        "yl_d02_watcher_combat_enemy_arousal"
+      ],
+      "notes": "战斗高潮结算链路（V.enemyarousal 推至上限与性爱统计计数）"
+    },
+    "s1:dir:base-combat/machine": {
+      "presetIds": [
+        "yl_d02_machine_shutdown_escape",
+        "yl_d02_trigger_machine_combat",
+        "yl_d02_guard_machine_auto_shutdown"
+      ],
+      "notes": "性爱机器战斗遭遇、断电停机脱困与高压过载自动停机守护（V.machine）"
+    },
+    "s1:dir:base-combat/speech": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗对话、语气态度（V.speech_attitude / V.submissive）与具名 NPC 多人战对白触发"
+    },
+    "s1:dir:base-combat/stalk": {
+      "presetIds": [
+        "yl_d02_stalk_instant_escape",
+        "yl_d02_trigger_stalk_solo",
+        "yl_d02_trigger_stalk_named_select",
+        "yl_d02_guard_combat_choke_pain_rescue"
+      ],
+      "notes": "尾随追逐脱困（V.stalk_end / NPCList[0].distance）与单人/具名尾随入口"
+    },
+    "s1:dir:base-combat/tentacles": {
+      "presetIds": [
+        "yl_d02_tentacle_swarm_struggle_escape",
+        "yl_d02_trigger_tentacles_encounter",
+        "yl_d02_all_special_traits_unlock"
+      ],
+      "notes": "触手战斗脱困（V.tentacles.active）、荒原沼泽触手遭遇与触手特质（V.tentacletrait）"
+    },
+    "s1:dir:flavour-text-generators": {
+      "presetIds": [
+        "yl_d02_exhibition_challenge_ready",
+        "yl_d02_lewd_trinity_max",
+        "yl_d02_watcher_exhibitionism"
+      ],
+      "notes": "露出度风味文本与 V.exhibitionism / 裸奔进度条件"
+    },
+    "s1:dir:special-exhibition": {
+      "presetIds": [
+        "yl_d02_exhibition_challenge_ready",
+        "yl_d02_trigger_street_exhibition_show",
+        "yl_d02_watcher_exhibitionism",
+        "yl_d02_guard_school_delinquency_clear"
+      ],
+      "notes": "特殊露出玩法（日夜暴露事件、街头展示、露出监控与校园风纪防护）"
+    },
+    "s1:dir:special-masturbation": {
+      "presetIds": [
+        "yl_d02_masturbation_slime_release",
+        "yl_d02_trigger_masturbation_slime_wake",
+        "yl_d02_lewd_trinity_max"
+      ],
+      "notes": "特殊自慰系统：解除耳史莱姆自慰强制封锁与催情自慰醒来场景入口"
+    },
+    "s1:file:03-JavaScript/beast-settings.js": {
+      "presetIds": [
+        "yl_d02_beasts_all_monster_people",
+        "yl_d02_beasts_all_male",
+        "yl_d02_beasts_all_female"
+      ],
+      "notes": "覆盖 14 种野兽与 3 个具名野兽的 V.settings.beastSettings / namedBeasts / genericBeastSettings 规则"
+    },
+    "s1:file:base-combat/actions-anus.twee": {
+      "presetIds": [
+        "yl_d02_all_sex_skills_max",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_watcher_combat_enemy_arousal"
+      ],
+      "notes": "对应部位战斗动作与性技熟练度（oralskill/vaginalskill/penileskill/analskill/handskill/feetskill）及高潮结算"
+    },
+    "s1:file:base-combat/actions-feet.twee": {
+      "presetIds": [
+        "yl_d02_all_sex_skills_max",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_watcher_combat_enemy_arousal"
+      ],
+      "notes": "对应部位战斗动作与性技熟练度（oralskill/vaginalskill/penileskill/analskill/handskill/feetskill）及高潮结算"
+    },
+    "s1:file:base-combat/actions-hands.twee": {
+      "presetIds": [
+        "yl_d02_all_sex_skills_max",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_watcher_combat_enemy_arousal"
+      ],
+      "notes": "对应部位战斗动作与性技熟练度（oralskill/vaginalskill/penileskill/analskill/handskill/feetskill）及高潮结算"
+    },
+    "s1:file:base-combat/actions-mouth.twee": {
+      "presetIds": [
+        "yl_d02_all_sex_skills_max",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_watcher_combat_enemy_arousal"
+      ],
+      "notes": "对应部位战斗动作与性技熟练度（oralskill/vaginalskill/penileskill/analskill/handskill/feetskill）及高潮结算"
+    },
+    "s1:file:base-combat/actions-penis.twee": {
+      "presetIds": [
+        "yl_d02_all_sex_skills_max",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_watcher_combat_enemy_arousal"
+      ],
+      "notes": "对应部位战斗动作与性技熟练度（oralskill/vaginalskill/penileskill/analskill/handskill/feetskill）及高潮结算"
+    },
+    "s1:file:base-combat/actions-speech.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual"
+      ],
+      "notes": "战斗发言行动与语气态度配置（V.speech_attitude / V.submissive / V.enemytrust）"
+    },
+    "s1:file:base-combat/actions-text.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_combat_escalate_doggy",
+        "yl_d02_guard_combat_choke_pain_rescue"
+      ],
+      "notes": "战斗动作生成与状态结算控制（击倒/高潮/合意/非合意切换及急救守护）"
+    },
+    "s1:file:base-combat/actions-vagina.twee": {
+      "presetIds": [
+        "yl_d02_all_sex_skills_max",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_watcher_combat_enemy_arousal"
+      ],
+      "notes": "对应部位战斗动作与性技熟练度（oralskill/vaginalskill/penileskill/analskill/handskill/feetskill）及高潮结算"
+    },
+    "s1:file:base-combat/actions.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_combat_escalate_doggy",
+        "yl_d02_guard_combat_choke_pain_rescue"
+      ],
+      "notes": "战斗动作生成与状态结算控制（击倒/高潮/合意/非合意切换及急救守护）"
+    },
+    "s1:file:base-combat/actionsGeneration.js": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_combat_escalate_doggy",
+        "yl_d02_guard_combat_choke_pain_rescue"
+      ],
+      "notes": "战斗动作生成与状态结算控制（击倒/高潮/合意/非合意切换及急救守护）"
+    },
+    "s1:file:base-combat/actionsGeneration.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_combat_escalate_doggy",
+        "yl_d02_guard_combat_choke_pain_rescue"
+      ],
+      "notes": "战斗动作生成与状态结算控制（击倒/高潮/合意/非合意切换及急救守护）"
+    },
+    "s1:file:base-combat/audience.twee": {
+      "presetIds": [
+        "yl_d02_trigger_combat_group_audience",
+        "yl_d02_exhibition_challenge_ready",
+        "yl_d02_watcher_exhibitionism"
+      ],
+      "notes": "群体围观战斗与观众反馈（数学课群体战及露出度联动）"
+    },
+    "s1:file:base-combat/audienceswarm.twee": {
+      "presetIds": [
+        "yl_d02_trigger_combat_group_audience",
+        "yl_d02_exhibition_challenge_ready",
+        "yl_d02_watcher_exhibitionism"
+      ],
+      "notes": "群体围观战斗与观众反馈（数学课群体战及露出度联动）"
+    },
+    "s1:file:base-combat/beast-generation.twee": {
+      "presetIds": [
+        "yl_d02_beasts_all_monster_people",
+        "yl_d02_beasts_all_male",
+        "yl_d02_beasts_all_female",
+        "yl_d02_trigger_beast_street_dogs"
+      ],
+      "notes": "野兽生成参数、性别/魔物人化开关与流浪犬群野兽遭遇"
+    },
+    "s1:file:base-combat/beast.twee": {
+      "presetIds": [
+        "yl_d02_beasts_all_monster_people",
+        "yl_d02_beasts_all_male",
+        "yl_d02_beasts_all_female",
+        "yl_d02_trigger_beast_street_dogs"
+      ],
+      "notes": "野兽生成参数、性别/魔物人化开关与流浪犬群野兽遭遇"
+    },
+    "s1:file:base-combat/combat.js": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_combat_escalate_doggy",
+        "yl_d02_combat_physique_arsenal_max",
+        "yl_d02_trigger_combat_group_audience",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_health",
+        "yl_d02_watcher_combat_enemy_arousal",
+        "yl_d02_guard_combat_choke_pain_rescue"
+      ],
+      "notes": "通用战斗引擎（初始化、状态、伤害、结束、解缚与自动急救守护）"
+    },
+    "s1:file:base-combat/effects-disabled.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_combat_escalate_doggy",
+        "yl_d02_combat_physique_arsenal_max",
+        "yl_d02_trigger_combat_group_audience",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_health",
+        "yl_d02_watcher_combat_enemy_arousal",
+        "yl_d02_guard_combat_choke_pain_rescue"
+      ],
+      "notes": "通用战斗引擎（初始化、状态、伤害、结束、解缚与自动急救守护）"
+    },
+    "s1:file:base-combat/effects.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_combat_escalate_doggy",
+        "yl_d02_combat_physique_arsenal_max",
+        "yl_d02_trigger_combat_group_audience",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_health",
+        "yl_d02_watcher_combat_enemy_arousal",
+        "yl_d02_guard_combat_choke_pain_rescue"
+      ],
+      "notes": "通用战斗引擎（初始化、状态、伤害、结束、解缚与自动急救守护）"
+    },
+    "s1:file:base-combat/ejaculation/ejaculation-alex.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_sex_stats_boost",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_arousal"
+      ],
+      "notes": "各角色/场景射精与高潮分支（V.enemyarousal 即刻结算与性爱统计计数）"
+    },
+    "s1:file:base-combat/ejaculation/ejaculation-eden.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_sex_stats_boost",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_arousal"
+      ],
+      "notes": "各角色/场景射精与高潮分支（V.enemyarousal 即刻结算与性爱统计计数）"
+    },
+    "s1:file:base-combat/ejaculation/ejaculation-gloryhole.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_sex_stats_boost",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_arousal"
+      ],
+      "notes": "各角色/场景射精与高潮分支（V.enemyarousal 即刻结算与性爱统计计数）"
+    },
+    "s1:file:base-combat/ejaculation/ejaculation-gwylan.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_sex_stats_boost",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_arousal"
+      ],
+      "notes": "各角色/场景射精与高潮分支（V.enemyarousal 即刻结算与性爱统计计数）"
+    },
+    "s1:file:base-combat/ejaculation/ejaculation-kylar.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_sex_stats_boost",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_arousal"
+      ],
+      "notes": "各角色/场景射精与高潮分支（V.enemyarousal 即刻结算与性爱统计计数）"
+    },
+    "s1:file:base-combat/ejaculation/ejaculation-leighton.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_sex_stats_boost",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_arousal"
+      ],
+      "notes": "各角色/场景射精与高潮分支（V.enemyarousal 即刻结算与性爱统计计数）"
+    },
+    "s1:file:base-combat/ejaculation/ejaculation-pillory.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_sex_stats_boost",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_arousal"
+      ],
+      "notes": "各角色/场景射精与高潮分支（V.enemyarousal 即刻结算与性爱统计计数）"
+    },
+    "s1:file:base-combat/ejaculation/ejaculation-plant.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_sex_stats_boost",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_arousal"
+      ],
+      "notes": "各角色/场景射精与高潮分支（V.enemyarousal 即刻结算与性爱统计计数）"
+    },
+    "s1:file:base-combat/ejaculation/ejaculation-robin.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_sex_stats_boost",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_arousal"
+      ],
+      "notes": "各角色/场景射精与高潮分支（V.enemyarousal 即刻结算与性爱统计计数）"
+    },
+    "s1:file:base-combat/ejaculation/ejaculation-sydney.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_sex_stats_boost",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_arousal"
+      ],
+      "notes": "各角色/场景射精与高潮分支（V.enemyarousal 即刻结算与性爱统计计数）"
+    },
+    "s1:file:base-combat/ejaculation/ejaculation-wall.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_sex_stats_boost",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_arousal"
+      ],
+      "notes": "各角色/场景射精与高潮分支（V.enemyarousal 即刻结算与性爱统计计数）"
+    },
+    "s1:file:base-combat/ejaculation/ejaculation.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_sex_stats_boost",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_arousal"
+      ],
+      "notes": "各角色/场景射精与高潮分支（V.enemyarousal 即刻结算与性爱统计计数）"
+    },
+    "s1:file:base-combat/end.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_combat_escalate_doggy",
+        "yl_d02_combat_physique_arsenal_max",
+        "yl_d02_trigger_combat_group_audience",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_health",
+        "yl_d02_watcher_combat_enemy_arousal",
+        "yl_d02_guard_combat_choke_pain_rescue"
+      ],
+      "notes": "通用战斗引擎（初始化、状态、伤害、结束、解缚与自动急救守护）"
+    },
+    "s1:file:base-combat/init.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_combat_escalate_doggy",
+        "yl_d02_combat_physique_arsenal_max",
+        "yl_d02_trigger_combat_group_audience",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_health",
+        "yl_d02_watcher_combat_enemy_arousal",
+        "yl_d02_guard_combat_choke_pain_rescue"
+      ],
+      "notes": "通用战斗引擎（初始化、状态、伤害、结束、解缚与自动急救守护）"
+    },
+    "s1:file:base-combat/machine/actions.twee": {
+      "presetIds": [
+        "yl_d02_machine_shutdown_escape",
+        "yl_d02_trigger_machine_combat",
+        "yl_d02_guard_machine_auto_shutdown"
+      ],
+      "notes": "性爱机器核心机制（V.machine.number/speed 停机脱困、机器遭遇与过载守护）"
+    },
+    "s1:file:base-combat/machine/effects.twee": {
+      "presetIds": [
+        "yl_d02_machine_shutdown_escape",
+        "yl_d02_trigger_machine_combat",
+        "yl_d02_guard_machine_auto_shutdown"
+      ],
+      "notes": "性爱机器核心机制（V.machine.number/speed 停机脱困、机器遭遇与过载守护）"
+    },
+    "s1:file:base-combat/machine/machine.twee": {
+      "presetIds": [
+        "yl_d02_machine_shutdown_escape",
+        "yl_d02_trigger_machine_combat",
+        "yl_d02_guard_machine_auto_shutdown"
+      ],
+      "notes": "性爱机器核心机制（V.machine.number/speed 停机脱困、机器遭遇与过载守护）"
+    },
+    "s1:file:base-combat/machine/state.twee": {
+      "presetIds": [
+        "yl_d02_machine_shutdown_escape",
+        "yl_d02_trigger_machine_combat",
+        "yl_d02_guard_machine_auto_shutdown"
+      ],
+      "notes": "性爱机器核心机制（V.machine.number/speed 停机脱困、机器遭遇与过载守护）"
+    },
+    "s1:file:base-combat/man-combat.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_combat_escalate_doggy",
+        "yl_d02_combat_physique_arsenal_max",
+        "yl_d02_trigger_combat_group_audience",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_health",
+        "yl_d02_watcher_combat_enemy_arousal",
+        "yl_d02_guard_combat_choke_pain_rescue"
+      ],
+      "notes": "通用战斗引擎（初始化、状态、伤害、结束、解缚与自动急救守护）"
+    },
+    "s1:file:base-combat/npc-actions.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_combat_escalate_doggy",
+        "yl_d02_combat_physique_arsenal_max",
+        "yl_d02_trigger_combat_group_audience",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_health",
+        "yl_d02_watcher_combat_enemy_arousal",
+        "yl_d02_guard_combat_choke_pain_rescue"
+      ],
+      "notes": "通用战斗引擎（初始化、状态、伤害、结束、解缚与自动急救守护）"
+    },
+    "s1:file:base-combat/npc-behaviour.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_combat_escalate_doggy",
+        "yl_d02_combat_physique_arsenal_max",
+        "yl_d02_trigger_combat_group_audience",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_health",
+        "yl_d02_watcher_combat_enemy_arousal",
+        "yl_d02_guard_combat_choke_pain_rescue"
+      ],
+      "notes": "通用战斗引擎（初始化、状态、伤害、结束、解缚与自动急救守护）"
+    },
+    "s1:file:base-combat/npc-damage.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_combat_escalate_doggy",
+        "yl_d02_combat_physique_arsenal_max",
+        "yl_d02_trigger_combat_group_audience",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_health",
+        "yl_d02_watcher_combat_enemy_arousal",
+        "yl_d02_guard_combat_choke_pain_rescue"
+      ],
+      "notes": "通用战斗引擎（初始化、状态、伤害、结束、解缚与自动急救守护）"
+    },
+    "s1:file:base-combat/npc-generation.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_combat_escalate_doggy",
+        "yl_d02_combat_physique_arsenal_max",
+        "yl_d02_trigger_combat_group_audience",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_health",
+        "yl_d02_watcher_combat_enemy_arousal",
+        "yl_d02_guard_combat_choke_pain_rescue"
+      ],
+      "notes": "通用战斗引擎（初始化、状态、伤害、结束、解缚与自动急救守护）"
+    },
+    "s1:file:base-combat/speech.js": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/named-npcs-speech.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/reaction-alex.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/reaction-avery.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/reaction-blackwolf.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_beasts_all_monster_people"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/reaction-eden.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/reaction-greathawk.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_beasts_all_monster_people"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/reaction-gwylan.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/reaction-kylar.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/reaction-robin.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/reaction-sydney.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/reaction-whitney.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/speech-alex.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/speech-avery.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/speech-bailey.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/speech-eden.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/speech-gwylan.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/speech-harper.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/speech-kylar.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/speech-leighton.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/speech-morgan.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/speech-robin.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/speech-sydney.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/speech-whitney.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/speech-zephyr.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/speech/speech.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "战斗台词/反应分支与语气态度、合意度及具名 NPC 遭遇联动"
+    },
+    "s1:file:base-combat/stalk/actions.twee": {
+      "presetIds": [
+        "yl_d02_stalk_instant_escape",
+        "yl_d02_trigger_stalk_solo",
+        "yl_d02_trigger_stalk_named_select"
+      ],
+      "notes": "尾随系统核心机制（V.stalk_end/distance 甩脱与单人/具名 NPC 尾随入口）"
+    },
+    "s1:file:base-combat/stalk/stalk.twee": {
+      "presetIds": [
+        "yl_d02_stalk_instant_escape",
+        "yl_d02_trigger_stalk_solo",
+        "yl_d02_trigger_stalk_named_select"
+      ],
+      "notes": "尾随系统核心机制（V.stalk_end/distance 甩脱与单人/具名 NPC 尾随入口）"
+    },
+    "s1:file:base-combat/state.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_combat_escalate_doggy",
+        "yl_d02_combat_physique_arsenal_max",
+        "yl_d02_trigger_combat_group_audience",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_health",
+        "yl_d02_watcher_combat_enemy_arousal",
+        "yl_d02_guard_combat_choke_pain_rescue"
+      ],
+      "notes": "通用战斗引擎（初始化、状态、伤害、结束、解缚与自动急救守护）"
+    },
+    "s1:file:base-combat/struggle.js": {
+      "presetIds": [
+        "yl_d02_tentacle_swarm_struggle_escape",
+        "yl_d02_trigger_struggle_lurkers"
+      ],
+      "notes": "潜伏生物挣扎子系统（V.struggle.done 脱困与排水道潜伏遭遇）"
+    },
+    "s1:file:base-combat/struggle.twee": {
+      "presetIds": [
+        "yl_d02_tentacle_swarm_struggle_escape",
+        "yl_d02_trigger_struggle_lurkers"
+      ],
+      "notes": "潜伏生物挣扎子系统（V.struggle.done 脱困与排水道潜伏遭遇）"
+    },
+    "s1:file:base-combat/swarm-effects.twee": {
+      "presetIds": [
+        "yl_d02_tentacle_swarm_struggle_escape",
+        "yl_d02_trigger_swarm_eels_lake"
+      ],
+      "notes": "虫群/鳗鱼/史莱姆子系统（V.swimdistance / V.timer 脱困与湖泊虫群遭遇）"
+    },
+    "s1:file:base-combat/swarms.twee": {
+      "presetIds": [
+        "yl_d02_tentacle_swarm_struggle_escape",
+        "yl_d02_trigger_swarm_eels_lake"
+      ],
+      "notes": "虫群/鳗鱼/史莱姆子系统（V.swimdistance / V.timer 脱困与湖泊虫群遭遇）"
+    },
+    "s1:file:base-combat/tentacles/abomination.twee": {
+      "presetIds": [
+        "yl_d02_tentacle_swarm_struggle_escape",
+        "yl_d02_trigger_tentacles_encounter",
+        "yl_d02_all_special_traits_unlock"
+      ],
+      "notes": "触手/异形战斗子系统（V.tentacles.active 脱困与荒原沼泽触手遭遇）"
+    },
+    "s1:file:base-combat/tentacles/tentacle-action.twee": {
+      "presetIds": [
+        "yl_d02_tentacle_swarm_struggle_escape",
+        "yl_d02_trigger_tentacles_encounter",
+        "yl_d02_all_special_traits_unlock"
+      ],
+      "notes": "触手/异形战斗子系统（V.tentacles.active 脱困与荒原沼泽触手遭遇）"
+    },
+    "s1:file:base-combat/tentacles/tentacle-adv.twee": {
+      "presetIds": [
+        "yl_d02_tentacle_swarm_struggle_escape",
+        "yl_d02_trigger_tentacles_encounter",
+        "yl_d02_all_special_traits_unlock"
+      ],
+      "notes": "触手/异形战斗子系统（V.tentacles.active 脱困与荒原沼泽触手遭遇）"
+    },
+    "s1:file:base-combat/tentacles/tentacle-combat.js": {
+      "presetIds": [
+        "yl_d02_tentacle_swarm_struggle_escape",
+        "yl_d02_trigger_tentacles_encounter",
+        "yl_d02_all_special_traits_unlock"
+      ],
+      "notes": "触手/异形战斗子系统（V.tentacles.active 脱困与荒原沼泽触手遭遇）"
+    },
+    "s1:file:base-combat/tentacles/tentacleActionsGeneration.twee": {
+      "presetIds": [
+        "yl_d02_tentacle_swarm_struggle_escape",
+        "yl_d02_trigger_tentacles_encounter",
+        "yl_d02_all_special_traits_unlock"
+      ],
+      "notes": "触手/异形战斗子系统（V.tentacles.active 脱困与荒原沼泽触手遭遇）"
+    },
+    "s1:file:base-combat/tentacles/tentacles.twee": {
+      "presetIds": [
+        "yl_d02_tentacle_swarm_struggle_escape",
+        "yl_d02_trigger_tentacles_encounter",
+        "yl_d02_all_special_traits_unlock"
+      ],
+      "notes": "触手/异形战斗子系统（V.tentacles.active 脱困与荒原沼泽触手遭遇）"
+    },
+    "s1:file:base-combat/tutorial.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_combat_escalate_doggy",
+        "yl_d02_combat_physique_arsenal_max",
+        "yl_d02_trigger_combat_group_audience",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_health",
+        "yl_d02_watcher_combat_enemy_arousal",
+        "yl_d02_guard_combat_choke_pain_rescue"
+      ],
+      "notes": "通用战斗引擎（初始化、状态、伤害、结束、解缚与自动急救守护）"
+    },
+    "s1:file:base-combat/vore.twee": {
+      "presetIds": [
+        "yl_d02_vore_instant_escape",
+        "yl_d02_trigger_sea_whale_vore",
+        "yl_d02_guard_vore_auto_escape"
+      ],
+      "notes": "软吞噬子系统（V.vorestage/vorestomach 脱困、深海巨鲸吞噬遭遇与自动脱困守护）"
+    },
+    "s1:file:base-combat/widgets.twee": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_combat_escalate_doggy",
+        "yl_d02_combat_physique_arsenal_max",
+        "yl_d02_trigger_combat_group_audience",
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_watcher_combat_enemy_health",
+        "yl_d02_watcher_combat_enemy_arousal",
+        "yl_d02_guard_combat_choke_pain_rescue"
+      ],
+      "notes": "通用战斗引擎（初始化、状态、伤害、结束、解缚与自动急救守护）"
+    },
+    "s1:file:base-system/attitudes.twee": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_lewd_trinity_max",
+        "yl_d02_watcher_submissive"
+      ],
+      "notes": "态度面板（V.submissive / speech_attitude / assertiveaction / attitudesControl / uncomfortable）与顺从监控"
+    },
+    "s1:file:base-system/deviancy.twee": {
+      "presetIds": [
+        "yl_d02_lewd_trinity_max",
+        "yl_d02_beasts_all_monster_people"
+      ],
+      "notes": "异种癖等级（V.deviancy）与魔物/野兽规则联动"
+    },
+    "s1:file:base-system/exhibitionism.twee": {
+      "presetIds": [
+        "yl_d02_lewd_trinity_max",
+        "yl_d02_exhibition_challenge_ready",
+        "yl_d02_watcher_exhibitionism"
+      ],
+      "notes": "露出癖等级（V.exhibitionism）、裸奔挑战进度与实时露出监控"
+    },
+    "s1:file:base-system/overlays/traits.twee": {
+      "presetIds": [
+        "yl_d02_all_special_traits_unlock",
+        "yl_d02_academic_skills_max",
+        "yl_d02_sadomasochism_max",
+        "yl_d02_school_uniform_compliance"
+      ],
+      "notes": "特质面板：9 项特殊特质、背景特质、学业特质、受虐/施虐特质与校服风纪合规"
+    },
+    "s1:file:base-system/promiscuity.twee": {
+      "presetIds": [
+        "yl_d02_lewd_trinity_max",
+        "yl_d02_all_sex_skills_max"
+      ],
+      "notes": "淫乱度等级（V.promiscuity）与全性技熟练度联动"
+    },
+    "s1:file:base-system/skill-difficulties.twee": {
+      "presetIds": [
+        "yl_d02_academic_skills_max",
+        "yl_d02_core_life_skills_max",
+        "yl_d02_all_sex_skills_max",
+        "yl_d02_combat_physique_arsenal_max",
+        "yl_d02_super_debug_all_skills"
+      ],
+      "notes": "全技能检定难度覆盖（学业、核心生活技能、体格意志与全性技）"
+    },
+    "s1:file:flavour-text-generators/exhibitionism.twee": {
+      "presetIds": [
+        "yl_d02_exhibition_challenge_ready",
+        "yl_d02_trigger_street_exhibition_show",
+        "yl_d02_allure_stealth_control",
+        "yl_d02_allure_boost_flaunt",
+        "yl_d02_watcher_exhibitionism",
+        "yl_d02_watcher_allure"
+      ],
+      "notes": "街头/农场/日夜暴露事件、魅惑与躲藏控制及露出度监控"
+    },
+    "s1:file:overworld-plains/loc-farm/exhibitionism.twee": {
+      "presetIds": [
+        "yl_d02_exhibition_challenge_ready",
+        "yl_d02_trigger_street_exhibition_show",
+        "yl_d02_allure_stealth_control",
+        "yl_d02_allure_boost_flaunt",
+        "yl_d02_watcher_exhibitionism",
+        "yl_d02_watcher_allure",
+        "yl_d02_trigger_farm_hitchhike_pair"
+      ],
+      "notes": "街头/农场/日夜暴露事件、魅惑与躲藏控制及露出度监控"
+    },
+    "s1:file:overworld-town/loc-street/exposed-widgets.twee": {
+      "presetIds": [
+        "yl_d02_exhibition_challenge_ready",
+        "yl_d02_trigger_street_exhibition_show",
+        "yl_d02_allure_stealth_control",
+        "yl_d02_allure_boost_flaunt",
+        "yl_d02_watcher_exhibitionism",
+        "yl_d02_watcher_allure",
+        "yl_d02_guard_combat_choke_pain_rescue"
+      ],
+      "notes": "街头/农场/日夜暴露事件、魅惑与躲藏控制及露出度监控"
+    },
+    "s1:file:overworld-town/loc-street/exposed.twee": {
+      "presetIds": [
+        "yl_d02_exhibition_challenge_ready",
+        "yl_d02_trigger_street_exhibition_show",
+        "yl_d02_allure_stealth_control",
+        "yl_d02_allure_boost_flaunt",
+        "yl_d02_watcher_exhibitionism",
+        "yl_d02_watcher_allure"
+      ],
+      "notes": "街头/农场/日夜暴露事件、魅惑与躲藏控制及露出度监控"
+    },
+    "s1:file:special-exhibition/main.twee": {
+      "presetIds": [
+        "yl_d02_exhibition_challenge_ready",
+        "yl_d02_trigger_street_exhibition_show",
+        "yl_d02_allure_stealth_control",
+        "yl_d02_allure_boost_flaunt",
+        "yl_d02_watcher_exhibitionism",
+        "yl_d02_watcher_allure"
+      ],
+      "notes": "街头/农场/日夜暴露事件、魅惑与躲藏控制及露出度监控"
+    },
+    "s1:file:special-exhibition/night.twee": {
+      "presetIds": [
+        "yl_d02_exhibition_challenge_ready",
+        "yl_d02_trigger_street_exhibition_show",
+        "yl_d02_allure_stealth_control",
+        "yl_d02_allure_boost_flaunt",
+        "yl_d02_watcher_exhibitionism",
+        "yl_d02_watcher_allure"
+      ],
+      "notes": "街头/农场/日夜暴露事件、魅惑与躲藏控制及露出度监控"
+    },
+    "s1:file:special-masturbation/actions.js": {
+      "presetIds": [
+        "yl_d02_masturbation_slime_release",
+        "yl_d02_trigger_masturbation_slime_wake",
+        "yl_d02_lewd_trinity_max"
+      ],
+      "notes": "特殊自慰模块（耳史莱姆自慰强制封锁解除与催情自慰醒来场景）"
+    },
+    "s1:file:special-masturbation/audience.js": {
+      "presetIds": [
+        "yl_d02_masturbation_slime_release",
+        "yl_d02_trigger_masturbation_slime_wake",
+        "yl_d02_lewd_trinity_max"
+      ],
+      "notes": "特殊自慰模块（耳史莱姆自慰强制封锁解除与催情自慰醒来场景）"
+    },
+    "s1:file:special-masturbation/effects.js": {
+      "presetIds": [
+        "yl_d02_masturbation_slime_release",
+        "yl_d02_trigger_masturbation_slime_wake",
+        "yl_d02_lewd_trinity_max"
+      ],
+      "notes": "特殊自慰模块（耳史莱姆自慰强制封锁解除与催情自慰醒来场景）"
+    },
+    "s1:file:special-masturbation/macros-masturbation.js": {
+      "presetIds": [
+        "yl_d02_masturbation_slime_release",
+        "yl_d02_trigger_masturbation_slime_wake",
+        "yl_d02_lewd_trinity_max"
+      ],
+      "notes": "特殊自慰模块（耳史莱姆自慰强制封锁解除与催情自慰醒来场景）"
+    },
+    "s1:file:special-masturbation/main.twee": {
+      "presetIds": [
+        "yl_d02_masturbation_slime_release",
+        "yl_d02_trigger_masturbation_slime_wake",
+        "yl_d02_lewd_trinity_max"
+      ],
+      "notes": "特殊自慰模块（耳史莱姆自慰强制封锁解除与催情自慰醒来场景）"
+    },
+    "s1:file:special-masturbation/widgets.twee": {
+      "presetIds": [
+        "yl_d02_masturbation_slime_release",
+        "yl_d02_trigger_masturbation_slime_wake",
+        "yl_d02_lewd_trinity_max"
+      ],
+      "notes": "特殊自慰模块（耳史莱姆自慰强制封锁解除与催情自慰醒来场景）"
+    },
+    "s3:debug:Main:26:enemy_trust": {
+      "presetIds": [
+        "yl_d02_combat_pacify_consensual"
+      ],
+      "notes": "对应敌方信任度拉满（V.enemytrust = 2000）"
+    },
+    "s3:debug:Main:27:enemy_trust": {
+      "presetIds": [
+        "yl_d02_combat_escalate_doggy"
+      ],
+      "notes": "对应敌方信任度骤降与愤怒提升（V.enemytrust / V.enemyanger）"
+    },
+    "s3:debug:Main:28:super_punch": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_watcher_combat_enemy_health"
+      ],
+      "notes": "对应敌血归零一键击倒（V.enemyhealth = 0）"
+    },
+    "s3:debug:Main:29:super_stroke": {
+      "presetIds": [
+        "yl_d02_combat_instant_enemy_climax",
+        "yl_d02_watcher_combat_enemy_arousal"
+      ],
+      "notes": "对应敌方兴奋度瞬间拉满（V.enemyarousal = 10000）"
+    },
+    "s3:debug:Main:30:scream": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_guard_combat_choke_pain_rescue"
+      ],
+      "notes": "对应呼救警报触发（V.alarm = 1 / V.rescue = 1）"
+    },
+    "s3:debug:Main:31:finish_var_doesn_t_always_work": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_machine_shutdown_escape",
+        "yl_d02_vore_instant_escape"
+      ],
+      "notes": "对应 V.finish = 1 及对应子系统安全结算条件"
+    },
+    "s3:debug:Main:32:make_rape": {
+      "presetIds": [
+        "yl_d02_combat_escalate_doggy"
+      ],
+      "notes": "对应非合意战斗切换（V.consensual = 0）"
+    },
+    "s3:debug:Main:33:make_consensual": {
+      "presetIds": [
+        "yl_d02_combat_pacify_consensual"
+      ],
+      "notes": "对应合意战斗切换（V.consensual = 1）"
+    },
+    "s3:debug:Main:34:enemy_arousal": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_watcher_combat_enemy_arousal"
+      ],
+      "notes": "对应敌方兴奋度与血量控制及兴奋度监控"
+    },
+    "s3:debug:Main:35:roll_over": {
+      "presetIds": [
+        "yl_d02_combat_pacify_consensual",
+        "yl_d02_combat_escalate_doggy"
+      ],
+      "notes": "对应战斗体位在 missionary / doggy 之间切换（V.position）"
+    },
+    "s3:debug:Main:53:end_event": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_stalk_instant_escape",
+        "yl_d02_machine_shutdown_escape",
+        "yl_d02_tentacle_swarm_struggle_escape"
+      ],
+      "notes": "对应多子系统战斗/事件安全结束条件"
+    },
+    "s3:debug:Main:54:escape_vore": {
+      "presetIds": [
+        "yl_d02_vore_instant_escape",
+        "yl_d02_guard_vore_auto_escape"
+      ],
+      "notes": "对应软吞噬脱困（V.vorestage = 0 / V.vorestomach = 0 / V.finish = 1）"
+    },
+    "s3:debug:Main:58:make_all_beasts_male": {
+      "presetIds": [
+        "yl_d02_beasts_all_male"
+      ],
+      "notes": "对应全部 14 种野兽与通用设置设为 100% 雄性"
+    },
+    "s3:debug:Main:59:make_all_beasts_female": {
+      "presetIds": [
+        "yl_d02_beasts_all_female"
+      ],
+      "notes": "对应全部 14 种野兽与通用设置设为 100% 雌性"
+    },
+    "s3:debug:Main:60:make_all_beasts_monster_people": {
+      "presetIds": [
+        "yl_d02_beasts_all_monster_people"
+      ],
+      "notes": "对应全部 14 种野兽及 3 具名野兽设为 100% 魔物人化"
+    },
+    "s3:debug:Events:5:rape_me": {
+      "presetIds": [
+        "yl_d02_trigger_combat_group_audience",
+        "yl_d02_combat_escalate_doggy",
+        "yl_d02_combat_instant_win_escape"
+      ],
+      "notes": "对应非合意战斗触发与击倒脱困"
+    },
+    "s3:debug:Events:6:double_rape_me": {
+      "presetIds": [
+        "yl_d02_trigger_combat_group_audience",
+        "yl_d02_combat_escalate_doggy"
+      ],
+      "notes": "对应多人非合意战斗触发与姿态升级"
+    },
+    "s3:debug:Events:7:gang_rape_me_w_audience": {
+      "presetIds": [
+        "yl_d02_trigger_combat_group_audience",
+        "yl_d02_combat_escalate_doggy"
+      ],
+      "notes": "对应群体围观战斗入口（数学课群体战）"
+    },
+    "s3:debug:Events:8:sex_me_m": {
+      "presetIds": [
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_combat_pacify_consensual"
+      ],
+      "notes": "对应合意战斗编组与安抚合意预设"
+    },
+    "s3:debug:Events:9:sex_me_f": {
+      "presetIds": [
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_combat_pacify_consensual"
+      ],
+      "notes": "对应合意战斗编组与安抚合意预设"
+    },
+    "s3:debug:Events:10:gang_sex_me_w_audience": {
+      "presetIds": [
+        "yl_d02_trigger_combat_group_audience",
+        "yl_d02_combat_pacify_consensual"
+      ],
+      "notes": "对应群体围观战斗入口并支持合意切换"
+    },
+    "s3:debug:Events:11:dp_test": {
+      "presetIds": [
+        "yl_d02_trigger_combat_group_audience",
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "对应多人战斗编组与群体围观战斗入口"
+    },
+    "s3:debug:Events:12:choke_suffocate_test": {
+      "presetIds": [
+        "yl_d02_guard_combat_choke_pain_rescue",
+        "yl_d02_combat_instant_win_escape"
+      ],
+      "notes": "对应窒息（V.suffocating）急救自动守护与一键脱困"
+    },
+    "s3:debug:Events:13:named_npc_gangbang_test": {
+      "presetIds": [
+        "yl_d02_trigger_named_npc_gangbang_menu"
+      ],
+      "notes": "直接进入官方 Named NPC Gangbang Select 具名 NPC 多人战斗编组选单"
+    },
+    "s3:debug:Events:14:npc_role_select": {
+      "presetIds": [
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_combat_pacify_consensual"
+      ],
+      "notes": "对应具名 NPC 战斗编组与态度控制"
+    },
+    "s3:debug:Events:22:eels_swarm_me": {
+      "presetIds": [
+        "yl_d02_trigger_swarm_eels_lake",
+        "yl_d02_tentacle_swarm_struggle_escape"
+      ],
+      "notes": "对应湖泊虫群/鳗鱼遭遇入口与通用虫群脱困"
+    },
+    "s3:debug:Events:23:machine": {
+      "presetIds": [
+        "yl_d02_trigger_machine_combat",
+        "yl_d02_machine_shutdown_escape",
+        "yl_d02_guard_machine_auto_shutdown"
+      ],
+      "notes": "对应性爱机器战斗遭遇（asylum-machine）、停机脱困与自动守护"
+    },
+    "s3:debug:Events:24:struggle": {
+      "presetIds": [
+        "yl_d02_trigger_struggle_lurkers",
+        "yl_d02_tentacle_swarm_struggle_escape"
+      ],
+      "notes": "对应排水道潜伏挣扎遭遇与 V.struggle.done 脱困"
+    },
+    "s3:debug:Events:25:bus_rape": {
+      "presetIds": [
+        "yl_d02_trigger_combat_group_audience",
+        "yl_d02_combat_instant_win_escape",
+        "yl_d02_guard_combat_choke_pain_rescue"
+      ],
+      "notes": "对应群体突袭战斗遭遇、击倒脱困与自动急救守护"
+    },
+    "s3:debug:Events:26:whale_vore_me": {
+      "presetIds": [
+        "yl_d02_trigger_sea_whale_vore",
+        "yl_d02_vore_instant_escape",
+        "yl_d02_guard_vore_auto_escape"
+      ],
+      "notes": "直接进入官方 Sea Vore（vorecreature=whale）并配套脱困与守护"
+    },
+    "s3:debug:Events:27:dogs_rape_me": {
+      "presetIds": [
+        "yl_d02_trigger_beast_street_dogs",
+        "yl_d02_beasts_all_male",
+        "yl_d02_combat_instant_win_escape"
+      ],
+      "notes": "对应街头流浪犬群遭遇与野兽规则配置"
+    },
+    "s3:debug:Events:28:beast_gang_test_currently_broken": {
+      "presetIds": [
+        "yl_d02_trigger_beast_street_dogs",
+        "yl_d02_beasts_all_monster_people"
+      ],
+      "notes": "对应稳定版街头犬群野兽遭遇与全魔物人化预设"
+    },
+    "s3:debug:Events:29:dolphin_sex_me": {
+      "presetIds": [
+        "yl_d02_trigger_beast_street_dogs",
+        "yl_d02_beasts_all_monster_people",
+        "yl_d02_combat_pacify_consensual"
+      ],
+      "notes": "对应海豚等野兽规则配置、遭遇入口与合意切换"
+    },
+    "s3:debug:Events:30:cow_test": {
+      "presetIds": [
+        "yl_d02_beasts_all_female",
+        "yl_d02_beasts_all_monster_people",
+        "yl_d02_trigger_beast_street_dogs"
+      ],
+      "notes": "对应牛群等野兽性别/魔物人化规则与野兽遭遇"
+    },
+    "s3:debug:Events:31:tentacle_rape_me": {
+      "presetIds": [
+        "yl_d02_trigger_tentacles_encounter",
+        "yl_d02_tentacle_swarm_struggle_escape"
+      ],
+      "notes": "对应荒原沼泽触手遭遇与 V.tentacles.active 脱困"
+    },
+    "s3:debug:Events:78:alley_dog": {
+      "presetIds": [
+        "yl_d02_trigger_beast_street_dogs",
+        "yl_d02_beasts_all_male"
+      ],
+      "notes": "对应街头/巷道流浪犬遭遇与雄性野兽设置"
+    },
+    "s3:debug:Events:79:nnpc_parade": {
+      "presetIds": [
+        "yl_d02_trigger_named_npc_gangbang_menu",
+        "yl_d02_combat_instant_win_escape"
+      ],
+      "notes": "对应具名 NPC 群体编组选单"
+    },
+    "s3:debug:Events:80:beast_parade": {
+      "presetIds": [
+        "yl_d02_trigger_beast_street_dogs",
+        "yl_d02_beasts_all_monster_people"
+      ],
+      "notes": "对应野兽遭遇与全部野兽魔物人化设置"
+    },
+    "s3:debug:Events:81:beast_train": {
+      "presetIds": [
+        "yl_d02_trigger_beast_street_dogs",
+        "yl_d02_beasts_all_male",
+        "yl_d02_beasts_all_female"
+      ],
+      "notes": "对应野兽遭遇与野兽性别/魔物人化配置"
+    },
+    "s3:debug:Events:93:stalk_me": {
+      "presetIds": [
+        "yl_d02_trigger_stalk_solo",
+        "yl_d02_stalk_instant_escape"
+      ],
+      "notes": "对应街头单人尾随追逐入口与一键甩脱"
+    },
+    "s3:debug:Events:94:named_npc_stalk_test": {
+      "presetIds": [
+        "yl_d02_trigger_stalk_named_select",
+        "yl_d02_stalk_instant_escape"
+      ],
+      "notes": "直接进入官方 Named NPC Stalk Select 具名 NPC 尾随选单"
+    },
+    "s3:debug:Events:100:horse": {
+      "presetIds": [
+        "yl_d02_beasts_all_monster_people",
+        "yl_d02_beasts_all_male",
+        "yl_d02_beasts_all_female",
+        "yl_d02_trigger_beast_street_dogs"
+      ],
+      "notes": "对应各物种野兽/魔物人化生成规则配置（V.settings.beastSettings）与野兽战斗遭遇"
+    },
+    "s3:debug:Events:101:pig": {
+      "presetIds": [
+        "yl_d02_beasts_all_monster_people",
+        "yl_d02_beasts_all_male",
+        "yl_d02_beasts_all_female",
+        "yl_d02_trigger_beast_street_dogs"
+      ],
+      "notes": "对应各物种野兽/魔物人化生成规则配置（V.settings.beastSettings）与野兽战斗遭遇"
+    },
+    "s3:debug:Events:102:boar": {
+      "presetIds": [
+        "yl_d02_beasts_all_monster_people",
+        "yl_d02_beasts_all_male",
+        "yl_d02_beasts_all_female",
+        "yl_d02_trigger_beast_street_dogs"
+      ],
+      "notes": "对应各物种野兽/魔物人化生成规则配置（V.settings.beastSettings）与野兽战斗遭遇"
+    },
+    "s3:debug:Events:103:dog": {
+      "presetIds": [
+        "yl_d02_beasts_all_monster_people",
+        "yl_d02_beasts_all_male",
+        "yl_d02_beasts_all_female",
+        "yl_d02_trigger_beast_street_dogs"
+      ],
+      "notes": "对应各物种野兽/魔物人化生成规则配置（V.settings.beastSettings）与野兽战斗遭遇"
+    },
+    "s3:debug:Events:104:fox": {
+      "presetIds": [
+        "yl_d02_beasts_all_monster_people",
+        "yl_d02_beasts_all_male",
+        "yl_d02_beasts_all_female",
+        "yl_d02_trigger_beast_street_dogs"
+      ],
+      "notes": "对应各物种野兽/魔物人化生成规则配置（V.settings.beastSettings）与野兽战斗遭遇"
+    },
+    "s3:debug:Events:105:bear": {
+      "presetIds": [
+        "yl_d02_beasts_all_monster_people",
+        "yl_d02_beasts_all_male",
+        "yl_d02_beasts_all_female",
+        "yl_d02_trigger_beast_street_dogs"
+      ],
+      "notes": "对应各物种野兽/魔物人化生成规则配置（V.settings.beastSettings）与野兽战斗遭遇"
+    },
+    "s3:debug:Events:107:creature": {
+      "presetIds": [
+        "yl_d02_beasts_all_monster_people",
+        "yl_d02_beasts_all_male",
+        "yl_d02_beasts_all_female",
+        "yl_d02_trigger_beast_street_dogs"
+      ],
+      "notes": "对应各物种野兽/魔物人化生成规则配置（V.settings.beastSettings）与野兽战斗遭遇"
+    },
+    "s3:debug:Events:108:dog": {
+      "presetIds": [
+        "yl_d02_beasts_all_monster_people",
+        "yl_d02_beasts_all_male",
+        "yl_d02_beasts_all_female",
+        "yl_d02_trigger_beast_street_dogs"
+      ],
+      "notes": "对应各物种野兽/魔物人化生成规则配置（V.settings.beastSettings）与野兽战斗遭遇"
+    },
+    "s3:debug:Events:109:wolf": {
+      "presetIds": [
+        "yl_d02_beasts_all_monster_people",
+        "yl_d02_beasts_all_male",
+        "yl_d02_beasts_all_female",
+        "yl_d02_trigger_beast_street_dogs"
+      ],
+      "notes": "对应各物种野兽/魔物人化生成规则配置（V.settings.beastSettings）与野兽战斗遭遇"
+    },
+    "s3:debug:Events:110:dolphin": {
+      "presetIds": [
+        "yl_d02_beasts_all_monster_people",
+        "yl_d02_beasts_all_male",
+        "yl_d02_beasts_all_female",
+        "yl_d02_trigger_beast_street_dogs"
+      ],
+      "notes": "对应各物种野兽/魔物人化生成规则配置（V.settings.beastSettings）与野兽战斗遭遇"
+    },
+    "s3:debug:Events:111:bear": {
+      "presetIds": [
+        "yl_d02_beasts_all_monster_people",
+        "yl_d02_beasts_all_male",
+        "yl_d02_beasts_all_female",
+        "yl_d02_trigger_beast_street_dogs"
+      ],
+      "notes": "对应各物种野兽/魔物人化生成规则配置（V.settings.beastSettings）与野兽战斗遭遇"
+    },
+    "s3:debug:Events:112:boar": {
+      "presetIds": [
+        "yl_d02_beasts_all_monster_people",
+        "yl_d02_beasts_all_male",
+        "yl_d02_beasts_all_female",
+        "yl_d02_trigger_beast_street_dogs"
+      ],
+      "notes": "对应各物种野兽/魔物人化生成规则配置（V.settings.beastSettings）与野兽战斗遭遇"
+    },
+    "s3:debug:Events:113:pig": {
+      "presetIds": [
+        "yl_d02_beasts_all_monster_people",
+        "yl_d02_beasts_all_male",
+        "yl_d02_beasts_all_female",
+        "yl_d02_trigger_beast_street_dogs"
+      ],
+      "notes": "对应各物种野兽/魔物人化生成规则配置（V.settings.beastSettings）与野兽战斗遭遇"
+    },
+    "s3:debug:Events:114:lizard": {
+      "presetIds": [
+        "yl_d02_beasts_all_monster_people",
+        "yl_d02_beasts_all_male",
+        "yl_d02_beasts_all_female",
+        "yl_d02_trigger_beast_street_dogs"
+      ],
+      "notes": "对应各物种野兽/魔物人化生成规则配置（V.settings.beastSettings）与野兽战斗遭遇"
+    },
+    "s3:debug:Events:116:ruin_fish": {
+      "presetIds": [
+        "yl_d02_trigger_swarm_eels_lake",
+        "yl_d02_tentacle_swarm_struggle_escape"
+      ],
+      "notes": "对应虫群/鱼群/蜘蛛/蠕虫遭遇（湖泊虫群入口）与 V.swimdistance / V.timer 通用脱困"
+    },
+    "s3:debug:Events:117:lake_fish": {
+      "presetIds": [
+        "yl_d02_trigger_swarm_eels_lake",
+        "yl_d02_tentacle_swarm_struggle_escape"
+      ],
+      "notes": "对应虫群/鱼群/蜘蛛/蠕虫遭遇（湖泊虫群入口）与 V.swimdistance / V.timer 通用脱困"
+    },
+    "s3:debug:Events:118:forest_snakes": {
+      "presetIds": [
+        "yl_d02_trigger_swarm_eels_lake",
+        "yl_d02_tentacle_swarm_struggle_escape"
+      ],
+      "notes": "对应虫群/鱼群/蜘蛛/蠕虫遭遇（湖泊虫群入口）与 V.swimdistance / V.timer 通用脱困"
+    },
+    "s3:debug:Events:119:danube_spiders": {
+      "presetIds": [
+        "yl_d02_trigger_swarm_eels_lake",
+        "yl_d02_tentacle_swarm_struggle_escape"
+      ],
+      "notes": "对应虫群/鱼群/蜘蛛/蠕虫遭遇（湖泊虫群入口）与 V.swimdistance / V.timer 通用脱困"
+    },
+    "s3:debug:Events:120:bath_slimes": {
+      "presetIds": [
+        "yl_d02_trigger_swarm_eels_lake",
+        "yl_d02_tentacle_swarm_struggle_escape"
+      ],
+      "notes": "对应虫群/鱼群/蜘蛛/蠕虫遭遇（湖泊虫群入口）与 V.swimdistance / V.timer 通用脱困"
+    },
+    "s3:debug:Events:121:trash_maggots": {
+      "presetIds": [
+        "yl_d02_trigger_swarm_eels_lake",
+        "yl_d02_tentacle_swarm_struggle_escape"
+      ],
+      "notes": "对应虫群/鱼群/蜘蛛/蠕虫遭遇（湖泊虫群入口）与 V.swimdistance / V.timer 通用脱困"
+    },
+    "s3:debug:Events:122:science_worms": {
+      "presetIds": [
+        "yl_d02_trigger_swarm_eels_lake",
+        "yl_d02_tentacle_swarm_struggle_escape"
+      ],
+      "notes": "对应虫群/鱼群/蜘蛛/蠕虫遭遇（湖泊虫群入口）与 V.swimdistance / V.timer 通用脱困"
+    },
+    "s3:debug:Events:123:sea_eels": {
+      "presetIds": [
+        "yl_d02_trigger_swarm_eels_lake",
+        "yl_d02_tentacle_swarm_struggle_escape"
+      ],
+      "notes": "对应虫群/鱼群/蜘蛛/蠕虫遭遇（湖泊虫群入口）与 V.swimdistance / V.timer 通用脱困"
+    },
+    "s3:debug:Events:124:crate_worms": {
+      "presetIds": [
+        "yl_d02_trigger_swarm_eels_lake",
+        "yl_d02_tentacle_swarm_struggle_escape"
+      ],
+      "notes": "对应虫群/鱼群/蜘蛛/蠕虫遭遇（湖泊虫群入口）与 V.swimdistance / V.timer 通用脱困"
+    },
+    "s3:debug:Character:0:default_allure": {
+      "presetIds": [
+        "yl_d02_allure_stealth_control",
+        "yl_d02_watcher_allure"
+      ],
+      "notes": "对应魅惑度开关（V.alluretest）与实时魅惑监控"
+    },
+    "s3:debug:Character:1:become_alluring": {
+      "presetIds": [
+        "yl_d02_allure_boost_flaunt",
+        "yl_d02_watcher_allure"
+      ],
+      "notes": "对应拉满魅惑度（V.alluretest = 1 / V.baseAllure / V.allure）"
+    },
+    "s3:debug:Character:2:become_unalluring": {
+      "presetIds": [
+        "yl_d02_allure_stealth_control",
+        "yl_d02_watcher_allure"
+      ],
+      "notes": "对应隐匿降魅（V.alluretest = 2 / V.dontHide = false）"
+    },
+    "s3:debug:Character:3:hide": {
+      "presetIds": [
+        "yl_d02_allure_stealth_control"
+      ],
+      "notes": "对应允许躲藏（V.dontHide = false）"
+    },
+    "s3:debug:Character:4:don_t_hide": {
+      "presetIds": [
+        "yl_d02_allure_boost_flaunt"
+      ],
+      "notes": "对应禁止躲藏并开放裸露姿态（V.dontHide = true）"
+    },
+    "s3:debug:Character:9:full_lewd_characteristics": {
+      "presetIds": [
+        "yl_d02_lewd_trinity_max",
+        "yl_d02_watcher_exhibitionism"
+      ],
+      "notes": "对应淫乱/露出/异种三项拉满并解锁态度开关"
+    },
+    "s3:debug:Character:10:exhibitionism": {
+      "presetIds": [
+        "yl_d02_lewd_trinity_max",
+        "yl_d02_watcher_exhibitionism"
+      ],
+      "notes": "对应露出度拉满（V.exhibitionism = 100）与监控"
+    },
+    "s3:debug:Character:11:promiscuity": {
+      "presetIds": [
+        "yl_d02_lewd_trinity_max"
+      ],
+      "notes": "对应淫乱度拉满（V.promiscuity = 100）"
+    },
+    "s3:debug:Character:12:deviancy": {
+      "presetIds": [
+        "yl_d02_lewd_trinity_max"
+      ],
+      "notes": "对应异种癖拉满（V.deviancy = 100）"
+    },
+    "s3:debug:Character:34:seduction_up": {
+      "presetIds": [
+        "yl_d02_all_sex_skills_max"
+      ],
+      "notes": "对应诱惑技能拉满（V.seductionskill = 1000）"
+    },
+    "s3:debug:Character:35:skulduggery_up": {
+      "presetIds": [
+        "yl_d02_core_life_skills_max"
+      ],
+      "notes": "对应诡术技能拉满（V.skulduggery = 1000）"
+    },
+    "s3:debug:Character:36:swimming_skill_up": {
+      "presetIds": [
+        "yl_d02_core_life_skills_max"
+      ],
+      "notes": "对应游泳技能拉满（V.swimmingskill = 1000）"
+    },
+    "s3:debug:Character:41:reset_npc_0_s_hand": {
+      "presetIds": [
+        "yl_d02_combat_instant_win_escape"
+      ],
+      "notes": "对应重置 NPC[0] 双手束缚（NPCList.0.lefthand/righthand = 0）"
+    },
+    "s3:debug:Character:70:all_skills": {
+      "presetIds": [
+        "yl_d02_academic_skills_max",
+        "yl_d02_core_life_skills_max",
+        "yl_d02_all_sex_skills_max",
+        "yl_d02_combat_physique_arsenal_max"
+      ],
+      "notes": "对应全维度技能拉满预设组"
+    },
+    "s3:debug:Character:71:all_skills_super": {
+      "presetIds": [
+        "yl_d02_super_debug_all_skills"
+      ],
+      "notes": "对应全能满级一键成型（全技能 + 淫欲 + 特殊特质）"
+    },
+    "s3:debug:Character:78:submission": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_watcher_submissive"
+      ],
+      "notes": "对应顺从值拉满（V.submissive = 2000）与倾向监控"
+    },
+    "s3:debug:Character:79:defiance": {
+      "presetIds": [
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_watcher_submissive"
+      ],
+      "notes": "对应反抗值拉满（V.submissive = 0）与倾向监控"
+    },
+    "s3:debug:Character:85:sex_statistics_up": {
+      "presetIds": [
+        "yl_d02_sex_stats_boost"
+      ],
+      "notes": "对应性爱与遭遇统计计数快速提升（stat_sex 体系）"
+    },
+    "s3:debug:Character:128:make_creature": {
+      "presetIds": [
+        "yl_d02_trigger_beast_street_dogs",
+        "yl_d02_beasts_all_monster_people",
+        "yl_d02_beasts_all_male"
+      ],
+      "notes": "对应野兽/生物生成规则配置与野兽遭遇入口"
+    },
+    "s3:debug:Character:133:super_debug_character": {
+      "presetIds": [
+        "yl_d02_super_debug_all_skills",
+        "yl_d02_all_special_traits_unlock",
+        "yl_d02_combat_physique_arsenal_max"
+      ],
+      "notes": "对应全能角色一键成型（技能、体格、意志、淫欲与特质）"
+    },
+    "s3:cheat:cheats_characterstats:characteristics_secondary_characteristics": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_sadomasochism_max",
+        "yl_d02_watcher_submissive"
+      ],
+      "notes": "对应作弊菜单次要性格特征（顺从/反抗、受虐/施虐与圣殿恩典）"
+    },
+    "s3:cheat:cheats_characterstats:characteristics_core_skills": {
+      "presetIds": [
+        "yl_d02_academic_skills_max",
+        "yl_d02_core_life_skills_max",
+        "yl_d02_combat_physique_arsenal_max"
+      ],
+      "notes": "对应作弊菜单核心技能（学业四科、六大生活技能、体格与意志）"
+    },
+    "s3:cheat:cheats_characterstats:characteristics_sex_skills": {
+      "presetIds": [
+        "yl_d02_all_sex_skills_max",
+        "yl_d02_sex_stats_boost"
+      ],
+      "notes": "对应作弊菜单全 10 项性技（诱惑 + 9 项身体技巧）与性爱统计"
+    },
+    "s3:cheat:cheats_characterstats:characteristics_traits": {
+      "presetIds": [
+        "yl_d02_all_special_traits_unlock",
+        "yl_d02_school_uniform_compliance",
+        "yl_d02_guard_school_delinquency_clear"
+      ],
+      "notes": "对应作弊菜单特质开关、背景特质与校服风纪合规"
+    },
+    "s4:feat:no_more_control": {
+      "presetIds": [
+        "yl_d02_lewd_trinity_max",
+        "yl_d02_watcher_exhibitionism"
+      ],
+      "notes": "达成条件：V.promiscuity/exhibitionism/deviancy 全 >= 100"
+    },
+    "s4:feat:thief": {
+      "presetIds": [
+        "yl_d02_core_life_skills_max"
+      ],
+      "notes": "达成条件：V.skulduggery >= 1000"
+    },
+    "s4:feat:may_i_have_this_dance": {
+      "presetIds": [
+        "yl_d02_core_life_skills_max"
+      ],
+      "notes": "达成条件：V.danceskill >= 1000"
+    },
+    "s4:feat:aquanaut": {
+      "presetIds": [
+        "yl_d02_core_life_skills_max"
+      ],
+      "notes": "达成条件：V.swimmingskill >= 1000"
+    },
+    "s4:feat:seductress": {
+      "presetIds": [
+        "yl_d02_all_sex_skills_max"
+      ],
+      "notes": "达成条件：V.seductionskill >= 1000"
+    },
+    "s4:feat:green_fingered": {
+      "presetIds": [
+        "yl_d02_core_life_skills_max"
+      ],
+      "notes": "达成条件：V.tending >= 1000"
+    },
+    "s4:feat:majordomo": {
+      "presetIds": [
+        "yl_d02_core_life_skills_max"
+      ],
+      "notes": "达成条件：V.housekeeping >= 1000"
+    },
+    "s4:feat:swift": {
+      "presetIds": [
+        "yl_d02_core_life_skills_max"
+      ],
+      "notes": "达成条件：V.athletics >= 1000"
+    },
+    "s4:feat:alluring": {
+      "presetIds": [
+        "yl_d02_allure_boost_flaunt",
+        "yl_d02_watcher_allure"
+      ],
+      "notes": "达成条件：户外非血月下 V.allure >= 7000"
+    },
+    "s4:feat:sex_specialist": {
+      "presetIds": [
+        "yl_d02_all_sex_skills_max"
+      ],
+      "notes": "达成条件：全身体性技均 >= 1000"
+    },
+    "s4:feat:perfect_sub": {
+      "presetIds": [
+        "yl_d02_attitude_submissive_meek",
+        "yl_d02_watcher_submissive"
+      ],
+      "notes": "达成条件：V.submissive >= 2000"
+    },
+    "s4:feat:defying_the_odds": {
+      "presetIds": [
+        "yl_d02_attitude_defiant_bratty",
+        "yl_d02_watcher_submissive"
+      ],
+      "notes": "达成条件：V.submissive <= 0"
+    },
+    "s4:feat:twisted_desire": {
+      "presetIds": [
+        "yl_d02_sadomasochism_max"
+      ],
+      "notes": "达成条件：V.masochism >= 1000"
+    },
+    "s4:feat:served_hot": {
+      "presetIds": [
+        "yl_d02_sadomasochism_max"
+      ],
+      "notes": "达成条件：V.sadism >= 1000"
+    },
+    "s4:feat:sadomasochist": {
+      "presetIds": [
+        "yl_d02_sadomasochism_max"
+      ],
+      "notes": "达成条件：V.masochism >= 1000 且 V.sadism >= 1000"
+    },
+    "s4:feat:a_special_trait": {
+      "presetIds": [
+        "yl_d02_all_special_traits_unlock"
+      ],
+      "notes": "达成条件：解锁任一特殊特质"
+    },
+    "s4:feat:a_special_trait_collector": {
+      "presetIds": [
+        "yl_d02_all_special_traits_unlock"
+      ],
+      "notes": "达成条件：解锁全部 9 项特殊特质"
+    },
+    "s4:feat:a_lewd_adventure": {
+      "presetIds": [
+        "yl_d02_exhibition_challenge_ready",
+        "yl_d02_trigger_street_exhibition_show",
+        "yl_d02_watcher_exhibitionism"
+      ],
+      "notes": "达成条件：V.daily.ex.road / cream / flyover 三项均完成"
+    },
+    "s4:feat:rear_passenger": {
+      "presetIds": [
+        "yl_d02_trigger_farm_hitchhike_pair",
+        "yl_d02_exhibition_challenge_ready"
+      ],
+      "notes": "达成条件：触发农场公路双人搭便车剧情（Farm Hitchhike Pair -> Gear）"
+    },
+    "s4:feat:a_knot_to_remember": {
+      "presetIds": [
+        "yl_d02_beasts_all_male",
+        "yl_d02_trigger_beast_street_dogs",
+        "yl_d02_combat_instant_enemy_climax"
+      ],
+      "notes": "达成条件：雄性犬类战斗结锁相关事件链路"
+    }
+  }
+}
