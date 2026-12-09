@@ -305,17 +305,44 @@ test('Bug #2: CE_YanlingRegistry, CE_YanlingRuntime, and CE_YanlingCodeRunner re
   assert.equal(badPlayRes.ok, false);
   assert.ok(String(badPlayRes.error).includes('不存在'), `expected passage missing error, got: ${badPlayRes.error}`);
 
-  // poolPin fallback path works via host.SugarCube.Engine.play
-  const poolFallbackRes = playBlock.execute(
+  // ADR-0001 fail-closed Pool Pin: must abort WITHOUT setting V.eventPoolOverride or calling Engine.play when CEStoryPoolPin/CEStoryRecipeRunner are absent
+  const playedBeforePin = played.length;
+  const poolAbortRes = playBlock.execute(
     {
       blockId: 'play_scene_passage',
       params: { passage: 'Lake Shore', poolPin: { targetId: 'lake_sample_event' } },
     },
     host,
   );
-  assert.equal(poolFallbackRes.ok, true, `poolPin fallback failed on SugarCube-only host: ${poolFallbackRes.error}`);
+  assert.equal(poolAbortRes.ok, false, 'poolPin without CEStoryPoolPin/CEStoryRecipeRunner must abort fail-closed');
+  assert.match(poolAbortRes.error, /CEStoryPoolPin|CEStoryRecipeRunner/);
+  assert.equal(played.length, playedBeforePin, 'fail-closed poolPin abort must NOT call Engine.play');
+  assert.equal(V.eventPoolOverride, undefined, 'fail-closed poolPin abort must NOT set V.eventPoolOverride');
+
+  // When CEStoryPoolPin IS mounted, poolPin succeeds cleanly via CEStoryPoolPin
+  const pinnedCalls = [];
+  host.setup.CEStoryPoolPin = {
+    createHandler() {
+      return {
+        execute({ recipe }) {
+          pinnedCalls.push(recipe.trigger.pinId);
+          host.SugarCube.Engine.play(recipe.trigger.poolPassage);
+          return { ok: true, targetPassage: recipe.trigger.poolPassage };
+        },
+      };
+    },
+  };
+  const poolOkRes = playBlock.execute(
+    {
+      blockId: 'play_scene_passage',
+      params: { passage: 'Lake Shore', poolPin: { targetId: 'lake_sample_event' } },
+    },
+    host,
+  );
+  assert.equal(poolOkRes.ok, true, `poolPin via CEStoryPoolPin failed on SugarCube-only host: ${poolOkRes.error}`);
+  assert.deepEqual(pinnedCalls, ['lake_sample_event']);
   assert.equal(played.at(-1), 'Lake Shore');
-  assert.equal(V.eventPoolOverride, 'lake_sample_event');
+  delete host.setup.CEStoryPoolPin;
 
   // 2. teleport_safe_location works via host.SugarCube.{Story,Engine}
   const tpRes = tpBlock.execute(

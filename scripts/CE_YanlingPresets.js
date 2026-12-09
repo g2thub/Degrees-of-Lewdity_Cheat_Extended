@@ -180,7 +180,7 @@
             id: "starter_d05_lake_ruin_gold_chastity_box",
             domainId: "D05",
             title: "湖底遗迹：金贞操带宝箱直达",
-            description: "补满水下氧气并备妥开锁成功与保底计数，直接进入湖底遗迹宝箱场景并点播金贞操带（触发场景跳转）。",
+            description: "补满水下氧气并备妥开锁难度 0、圣殿负担 0、水下状态与保底计数，直接进入湖底遗迹宝箱场景并点播金贞操带（触发场景跳转）。",
             kind: "action",
             executionKind: "scene-jump",
             tags: ["深层玩法", "湖底遗迹", "贞操带", "宝箱"],
@@ -191,6 +191,10 @@
                     blockId: "set_vars",
                     params: {
                         assignments: [
+                            { path: "V.skulduggerydifficulty", value: 0, label: "宝箱开锁难度" },
+                            { path: "V.temple_burden", value: 0, label: "圣殿负担清零" },
+                            { path: "V.underwater", value: 1, label: "水下状态" },
+                            { path: "V.underwatercheck", value: 1, label: "水下检定标记" },
                             { path: "V.skulduggerysuccess", value: 1, label: "开锁判定成功" },
                             { path: "V.lakeRuin.goldChastityAttempts", value: 198, label: "金贞操带保底计数" },
                         ],
@@ -202,7 +206,10 @@
                     params: {
                         passage: "Lake Ruin Box",
                         label: "湖底遗迹宝箱",
-                        preSetup: { location: "lake_ruin" },
+                        preSetup: {
+                            location: { location: "lake_ruin", inwater: 1, outside: 0 },
+                            eventPoolOverride: "gold chastity belt",
+                        },
                         poolPin: { targetId: "gold chastity belt", passage: "Lake Ruin Box" },
                     },
                 },
@@ -248,7 +255,7 @@
             executionKind: "instant",
             tags: ["状态监控", "贝利", "房租", "孤儿院"],
             recommended: false,
-            metric: { metricId: "bailey_rent_days", params: {} },
+            metric: { metricId: "rent_time", params: {} },
         },
         {
             id: "starter_d12a_blood_moon_preview",
@@ -621,11 +628,53 @@
         return DOMAINS.map(d => Object.assign({}, d, { count: counts.get(d.id) || 0 }));
     }
 
-    function getRecommendedStarterPresets() {
+    function getRecommendedStarterPresets(limit = 6) {
+        const maxCount = typeof limit === "number" && Number.isFinite(limit) && limit > 0
+            ? Math.trunc(limit)
+            : 6;
         const active = collectActivePresets();
-        const recommended = active.filter(p => p.recommended);
-        if (recommended.length > 0) return recommended.map(cloneSafe);
-        return starterPresets.slice(0, 4).map(cloneSafe);
+        const activeById = new Map(active.map(p => [p.id, p]));
+        const picked = [];
+        const pickedIds = new Set();
+
+        const addPreset = preset => {
+            if (!preset || pickedIds.has(preset.id) || picked.length >= maxCount) return;
+            pickedIds.add(preset.id);
+            picked.push(preset);
+        };
+
+        // 1. Prefer canonical curated starter presets flagged recommended (covers Action instant, Action scene-jump, Watcher, Guard)
+        for (const starter of starterPresets) {
+            if (!starter.recommended) continue;
+            addPreset(activeById.get(starter.id) || starter);
+        }
+
+        // 2. If fewer than 4 canonical recommended starters are present, top up from active recommended presets
+        //    ensuring coverage across Action instant, Action scene-jump, Watcher, and Guard
+        const targetFloor = Math.min(4, maxCount);
+        if (picked.length < targetFloor) {
+            const domainRecommended = active.filter(p => p.recommended && !pickedIds.has(p.id));
+            const shapePredicates = [
+                p => p.kind === "action" && p.executionKind !== "scene-jump",
+                p => p.kind === "action" && p.executionKind === "scene-jump",
+                p => p.kind === "watcher",
+                p => p.kind === "guard",
+            ];
+            for (const pred of shapePredicates) {
+                if (picked.length >= maxCount) break;
+                if (!picked.some(pred)) {
+                    const match = domainRecommended.find(p => !pickedIds.has(p.id) && pred(p));
+                    if (match) addPreset(match);
+                }
+            }
+            for (const p of domainRecommended) {
+                if (picked.length >= targetFloor) break;
+                addPreset(p);
+            }
+        }
+
+        if (picked.length > 0) return picked.slice(0, maxCount).map(cloneSafe);
+        return starterPresets.slice(0, maxCount).map(cloneSafe);
     }
 
     function summarizePreset(preset, opts = {}) {
@@ -1023,19 +1072,42 @@
         return res;
     }
 
+    function readPresetFilterPrefs(store) {
+        const raw = store && typeof store.getPrefs === "function" ? (store.getPrefs() || {}) : {};
+        const rawDomain = typeof raw.presetDomainId === "string" ? raw.presetDomainId.trim() : "all";
+        const domainId = (rawDomain === "all" || rawDomain === "D12" || DOMAIN_BY_ID.has(rawDomain)) ? rawDomain : "all";
+        const rawKind = typeof raw.presetKind === "string" ? raw.presetKind.trim() : "all";
+        const kind = (rawKind === "all" || ALLOWED_PRESET_KINDS.includes(rawKind)) ? rawKind : "all";
+        const rawExec = typeof raw.presetExecutionKind === "string" ? raw.presetExecutionKind.trim() : "all";
+        const executionKind = (rawExec === "all" || rawExec === "instant" || rawExec === "scene-jump") ? rawExec : "all";
+        const rawTag = typeof raw.presetTag === "string" ? raw.presetTag.trim() : "all";
+        const tag = rawTag || "all";
+        return { domainId, kind, executionKind, tag };
+    }
+
+    function persistPresetFilterPrefs(vState) {
+        vState?.ctx?.store?.setPrefs?.({
+            presetDomainId: vState.domainId || "all",
+            presetKind: vState.kind || "all",
+            presetExecutionKind: vState.executionKind || "all",
+            presetTag: vState.tag || "all",
+        });
+    }
+
     // =========================================================================
     // Preset Library View Renderer (mounted into CE_YanlingUI "presets" view)
     // =========================================================================
     function createPresetsViewState(container, ctx) {
         const { doc } = ctx;
+        const savedFilters = readPresetFilterPrefs(ctx?.store);
         const vState = {
             ctx,
-            domainId: "all",
+            domainId: savedFilters.domainId,
             query: "",
             composing: false,
-            kind: "all",
-            executionKind: "all",
-            tag: "all",
+            kind: savedFilters.kind,
+            executionKind: savedFilters.executionKind,
+            tag: savedFilters.tag,
             rootEl: makeEl(doc, "div", "CE-yanling-presets-view"),
             domainBarEl: makeEl(doc, "div", "CE-yanling-preset-domains"),
             filterBarEl: makeEl(doc, "div", "CE-yanling-preset-filters"),
@@ -1072,9 +1144,10 @@
             opt.value = val;
             vState.kindSelect.appendChild(opt);
         }
-        vState.kindSelect.value = "all";
+        vState.kindSelect.value = vState.kind;
         bindEvent(vState.kindSelect, "change", e => {
             vState.kind = String(e?.target?.value ?? vState.kindSelect.value ?? "all");
+            persistPresetFilterPrefs(vState);
             renderPresetCards(vState);
         });
 
@@ -1088,9 +1161,10 @@
             opt.value = val;
             vState.execSelect.appendChild(opt);
         }
-        vState.execSelect.value = "all";
+        vState.execSelect.value = vState.executionKind;
         bindEvent(vState.execSelect, "change", e => {
             vState.executionKind = String(e?.target?.value ?? vState.execSelect.value ?? "all");
+            persistPresetFilterPrefs(vState);
             renderPresetCards(vState);
         });
 
@@ -1125,6 +1199,7 @@
             () => {
                 vState.domainId = "all";
                 vState.tag = "all";
+                persistPresetFilterPrefs(vState);
                 renderDomainNav(vState);
                 renderTagChips(vState);
                 renderPresetCards(vState);
@@ -1144,6 +1219,7 @@
                 () => {
                     vState.domainId = dom.id;
                     vState.tag = "all";
+                    persistPresetFilterPrefs(vState);
                     renderDomainNav(vState);
                     renderTagChips(vState);
                     renderPresetCards(vState);
@@ -1168,6 +1244,7 @@
             { "data-tag": "all" },
             () => {
                 vState.tag = "all";
+                persistPresetFilterPrefs(vState);
                 renderTagChips(vState);
                 renderPresetCards(vState);
             },
@@ -1185,6 +1262,7 @@
                 { "data-tag": entry.tag },
                 () => {
                     vState.tag = vState.tag === entry.tag ? "all" : entry.tag;
+                    persistPresetFilterPrefs(vState);
                     renderTagChips(vState);
                     renderPresetCards(vState);
                 },
@@ -1265,6 +1343,7 @@
                         { "data-tag-pill": tag },
                         () => {
                             vState.tag = vState.tag === tag ? "all" : tag;
+                            persistPresetFilterPrefs(vState);
                             renderTagChips(vState);
                             renderPresetCards(vState);
                         },
@@ -1332,6 +1411,15 @@
             presetsViewStates.set(ctx.container, vState);
         } else {
             vState.ctx = ctx;
+            if (ctx.store && typeof ctx.store.getPrefs === "function") {
+                const synced = readPresetFilterPrefs(ctx.store);
+                vState.domainId = synced.domainId;
+                vState.kind = synced.kind;
+                vState.executionKind = synced.executionKind;
+                vState.tag = synced.tag;
+                vState.kindSelect.value = vState.kind;
+                vState.execSelect.value = vState.executionKind;
+            }
         }
         renderDomainNav(vState);
         renderTagChips(vState);
@@ -1359,7 +1447,7 @@
             ),
         );
 
-        const starters = getRecommendedStarterPresets();
+        const starters = getRecommendedStarterPresets(6);
         const grid = makeEl(doc, "div", "CE-yanling-onboarding-grid");
 
         for (const preset of starters) {

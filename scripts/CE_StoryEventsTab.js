@@ -659,19 +659,22 @@
         const inspected = inspectEvent(definition, dependencies, { mode });
         if (!inspected.canLaunch) return { ok: false, reason: "conditions-unresolved", inspected };
 
+        const confirmRisk = options.confirmRisk ?? dependencies.confirmRisk;
+        const confirmChastityEquip = options.confirmChastityEquip ?? dependencies.confirmChastityEquip;
+
         if (shouldUseRecipeRunner(definition, recipe, dependencies, mode)) {
             const runner = resolveRecipeRunner(dependencies);
             return runner.launch(recipe, {
                 mode,
-                confirmRisk: dependencies.confirmRisk,
-                confirmChastityEquip: options.confirmChastityEquip ?? dependencies.confirmChastityEquip,
+                confirmRisk,
+                confirmChastityEquip,
                 verify: options.verify,
             });
         }
 
         if (["R2", "R3"].includes(definition.riskLevel)
-            && (typeof dependencies.confirmRisk !== "function"
-                || dependencies.confirmRisk(definition, { writes: inspected.plan?.writes || [], mode }) !== true)) {
+            && (typeof confirmRisk !== "function"
+                || confirmRisk(definition, { writes: inspected.plan?.writes || [], mode }) !== true)) {
             return { ok: false, reason: "confirmation-required", inspected };
         }
         return adapterFor(definition, dependencies).launch();

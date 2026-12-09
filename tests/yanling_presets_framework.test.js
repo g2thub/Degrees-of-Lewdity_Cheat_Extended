@@ -637,10 +637,16 @@ test('Slice 2: trigger_event_entry integrates unidirectionally with Story Event 
   assert.equal(runnerCalls[0].recipe.trigger.kind, 'pool-pin');
   assert.equal(runnerCalls[0].opts.mode, 'live');
   assert.equal(typeof runnerCalls[0].opts.confirmRisk, 'function');
-  assert.equal(runnerCalls[0].opts.confirmRisk(), true);
+  assert.equal(runnerCalls[0].opts.confirmRisk(), false, 'unconfirmed live trigger_event_entry must NOT bypass ADR-0002 risk confirmation');
   assert.equal(typeof runnerCalls[0].opts.confirmChastityEquip, 'function');
-  assert.equal(runnerCalls[0].opts.confirmChastityEquip(), true);
+  assert.equal(runnerCalls[0].opts.confirmChastityEquip(), false, 'unconfirmed live trigger_event_entry must NOT bypass ADR-0002 chastity confirmation');
   assert.equal(nativeConfirmCalls, 0, 'trigger_event_entry must never invoke native window.confirm');
+
+  // Confirmed live call passes positive confirmation callbacks cleanly
+  const confirmedComboRes = runnerRuntime.executeAction(comboAction, { host: hostWithRunner.context, confirmed: true });
+  assert.equal(confirmedComboRes.ok, true, confirmedComboRes.error);
+  assert.equal(runnerCalls[1].opts.confirmRisk(), true);
+  assert.equal(runnerCalls[1].opts.confirmChastityEquip(), true);
 
   // 3. Fallback to CEStoryEvents.launch when CEStoryRecipeRunner is absent (sandbox mode)
   const facadeCalls = [];
