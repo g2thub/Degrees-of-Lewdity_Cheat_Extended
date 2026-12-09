@@ -1,0 +1,568 @@
+{
+  "schemaVersion": 1,
+  "dolVersion": "0.5.13.8",
+  "domainId": "D12A",
+  "presetFile": "scripts/CE_YanlingPresets_D12A.js",
+  "bindings": {
+    "s1:dir:03-JavaScript/weather": {
+      "presetIds": [
+        "yl_d12a_weather_clear_and_fog_off",
+        "yl_d12a_weather_rain",
+        "yl_d12a_weather_thunderstorm",
+        "yl_d12a_weather_heavy_fog",
+        "yl_d12a_body_temp_comfort_reset",
+        "yl_d12a_watcher_weather_temp",
+        "yl_d12a_watcher_body_temperature",
+        "yl_d12a_guard_body_temp_hypothermia",
+        "yl_d12a_guard_body_temp_hyperthermia"
+      ],
+      "notes": "覆盖 03-JavaScript/weather 全天候天气、雾气浓度、积雪结冰与体感温度调节、监控与自动守护"
+    },
+    "s1:dir:03-JavaScript/weather/01-setup": {
+      "presetIds": [
+        "yl_d12a_season_spring",
+        "yl_d12a_season_summer",
+        "yl_d12a_season_autumn_october",
+        "yl_d12a_season_full_winter",
+        "yl_d12a_weather_clear_and_fog_off",
+        "yl_d12a_watcher_weather_temp",
+        "yl_d12a_watcher_season"
+      ],
+      "notes": "覆盖 setup.WeatherGeneration 与 setup.WeatherTemperature 四季温区、天气类型与积雪结冰阈值配置"
+    },
+    "s1:dir:03-JavaScript/weather/02-main": {
+      "presetIds": [
+        "yl_d12a_weather_clear_and_fog_off",
+        "yl_d12a_weather_rain",
+        "yl_d12a_weather_thunderstorm",
+        "yl_d12a_weather_heavy_fog",
+        "yl_d12a_body_temp_comfort_reset",
+        "yl_d12a_blood_moon_activate",
+        "yl_d12a_watcher_weather_temp",
+        "yl_d12a_watcher_body_temperature",
+        "yl_d12a_watcher_lake_ice_thickness",
+        "yl_d12a_guard_body_temp_hypothermia",
+        "yl_d12a_guard_body_temp_hyperthermia"
+      ],
+      "notes": "覆盖 Weather 单例、BodyTemperature、FogGeneration、Overcast、Temperature 与 WeatherGeneration 核心引擎"
+    },
+    "s1:dir:base-system/weather": {
+      "presetIds": [
+        "yl_d12a_body_temp_comfort_reset",
+        "yl_d12a_temperature_passout_sandbox",
+        "yl_d12a_guard_body_temp_hypothermia",
+        "yl_d12a_guard_body_temp_hyperthermia"
+      ],
+      "notes": "覆盖 base-system/weather 极寒失温与酷暑中暑昏迷场景试玩、一键恒温校准与自动防昏迷守护"
+    },
+    "s1:file:03-JavaScript/time-macros.js": {
+      "presetIds": [
+        "yl_d12a_time_advance_15m",
+        "yl_d12a_time_advance_3h",
+        "yl_d12a_time_advance_24h_rested",
+        "yl_d12a_time_set_daytime",
+        "yl_d12a_time_set_night"
+      ],
+      "notes": "覆盖时间推进（pass）与昼夜时刻设定核心时间操作"
+    },
+    "s1:file:03-JavaScript/time.js": {
+      "presetIds": [
+        "yl_d12a_time_advance_15m",
+        "yl_d12a_time_advance_3h",
+        "yl_d12a_time_advance_24h_rested",
+        "yl_d12a_season_spring",
+        "yl_d12a_season_summer",
+        "yl_d12a_season_autumn_october",
+        "yl_d12a_season_full_winter",
+        "yl_d12a_blood_moon_activate",
+        "yl_d12a_blood_moon_deactivate",
+        "yl_d12a_halloween_all_ready",
+        "yl_d12a_christmas_all_ready",
+        "yl_d12a_valentines_all_ready",
+        "yl_d12a_watcher_calendar_date",
+        "yl_d12a_watcher_game_clock",
+        "yl_d12a_watcher_season",
+        "yl_d12a_watcher_blood_moon",
+        "yl_d12a_watcher_festival_status"
+      ],
+      "notes": "核验 03-JavaScript/time.js 中 Time.isBloodMoon、getSeason、yearlyEventChecks 与 moonState 全历法机制"
+    },
+    "s1:file:03-JavaScript/weather/01-setup/weather-bindings.js": {
+      "presetIds": [
+        "yl_d12a_blood_moon_activate",
+        "yl_d12a_weather_clear_and_fog_off",
+        "yl_d12a_watcher_blood_moon",
+        "yl_d12a_watcher_weather_temp"
+      ],
+      "notes": "覆盖 Weather.bloodMoon、天气状态与侧边栏观察者绑定"
+    },
+    "s1:file:03-JavaScript/weather/01-setup/weather-config.js": {
+      "presetIds": [
+        "yl_d12a_weather_clear_and_fog_off",
+        "yl_d12a_weather_rain",
+        "yl_d12a_weather_thunderstorm",
+        "yl_d12a_weather_heavy_fog",
+        "yl_d12a_watcher_weather_temp"
+      ],
+      "notes": "核验 setup.WeatherGeneration.weatherTypes（clear/lightClouds/heavyClouds/lightPrecipitation/thunderstorm）与月度雾气配置"
+    },
+    "s1:file:03-JavaScript/weather/01-setup/weather-descriptions.js": {
+      "presetIds": [
+        "yl_d12a_body_temp_comfort_reset",
+        "yl_d12a_blood_moon_activate",
+        "yl_d12a_watcher_weather_temp",
+        "yl_d12a_watcher_body_temperature"
+      ],
+      "notes": "覆盖天气、血月夜空与体感温度分层文本描述的对应状态控制与实时监控"
+    },
+    "s1:file:03-JavaScript/weather/01-setup/weather-exceptions.js": {
+      "presetIds": [
+        "yl_d12a_season_full_winter",
+        "yl_d12a_halloween_all_ready",
+        "yl_d12a_christmas_all_ready",
+        "yl_d12a_watcher_weather_temp"
+      ],
+      "notes": "覆盖特定日期与节庆窗口的天气例外设定与覆盖"
+    },
+    "s1:file:03-JavaScript/weather/01-setup/weather-temperature.js": {
+      "presetIds": [
+        "yl_d12a_season_full_winter",
+        "yl_d12a_lake_frozen_skating_ready",
+        "yl_d12a_body_temp_comfort_reset",
+        "yl_d12a_watcher_body_temperature",
+        "yl_d12a_watcher_lake_ice_thickness"
+      ],
+      "notes": "核验 setup.WeatherTemperature 积雪（min 15/max 500）、湖面结冰（min 40/max 450）及体温失温/中暑线（33°C/41°C）"
+    },
+    "s1:file:03-JavaScript/weather/02-main/01-weather.js": {
+      "presetIds": [
+        "yl_d12a_blood_moon_activate",
+        "yl_d12a_blood_moon_deactivate",
+        "yl_d12a_lake_frozen_skating_ready",
+        "yl_d12a_weather_clear_and_fog_off",
+        "yl_d12a_watcher_weather_temp",
+        "yl_d12a_watcher_blood_moon",
+        "yl_d12a_watcher_lake_ice_thickness",
+        "yl_d12a_guard_blood_moon_protection"
+      ],
+      "notes": "核验 Weather.bloodMoon、Weather.isFrozen('lake')、Weather.isSnow 与积雪冰厚计算"
+    },
+    "s1:file:03-JavaScript/weather/02-main/02-body-temperature.js": {
+      "presetIds": [
+        "yl_d12a_body_temp_comfort_reset",
+        "yl_d12a_watcher_body_temperature",
+        "yl_d12a_guard_body_temp_hypothermia",
+        "yl_d12a_guard_body_temp_hyperthermia"
+      ],
+      "notes": "核验 Weather.BodyTemperature 与 $player.bodyTemperature / $passout（cold/heat）双向恒温与自动防昏迷守护"
+    },
+    "s1:file:03-JavaScript/weather/02-main/02-fog-generation.js": {
+      "presetIds": [
+        "yl_d12a_weather_heavy_fog",
+        "yl_d12a_weather_clear_and_fog_off",
+        "yl_d12a_watcher_weather_temp"
+      ],
+      "notes": "核验 Weather.FogGeneration.interpolateFog 与 $weatherObj.fogKeypoints 雾气浓度精确控制（0%/100%）"
+    },
+    "s1:file:03-JavaScript/weather/02-main/02-overcast.js": {
+      "presetIds": [
+        "yl_d12a_weather_clear_and_fog_off",
+        "yl_d12a_weather_heavy_fog",
+        "yl_d12a_weather_thunderstorm",
+        "yl_d12a_watcher_weather_temp"
+      ],
+      "notes": "核验 Weather.Overcast 与晴朗（0）/多云（0.6）/雷暴（1.0）及血月阴云缩放"
+    },
+    "s1:file:03-JavaScript/weather/02-main/02-temperature.js": {
+      "presetIds": [
+        "yl_d12a_season_summer",
+        "yl_d12a_season_full_winter",
+        "yl_d12a_weather_rain",
+        "yl_d12a_body_temp_comfort_reset",
+        "yl_d12a_watcher_weather_temp",
+        "yl_d12a_guard_body_temp_hypothermia",
+        "yl_d12a_guard_body_temp_hyperthermia"
+      ],
+      "notes": "核验 Weather.Temperature.set 与雨（20°C）/雪（-10°C）环境气温及防极端温差守护"
+    },
+    "s1:file:03-JavaScript/weather/02-main/02-weather-generation.js": {
+      "presetIds": [
+        "yl_d12a_weather_clear_and_fog_off",
+        "yl_d12a_weather_rain",
+        "yl_d12a_weather_thunderstorm",
+        "yl_d12a_weather_heavy_fog",
+        "yl_d12a_watcher_weather_temp"
+      ],
+      "notes": "核验 Weather.WeatherGeneration.setWeather 与天气类型实时切换"
+    },
+    "s1:file:03-JavaScript/weather/02-main/03-macros.js": {
+      "presetIds": [
+        "yl_d12a_weather_clear_and_fog_off",
+        "yl_d12a_body_temp_comfort_reset",
+        "yl_d12a_watcher_weather_temp",
+        "yl_d12a_guard_body_temp_hypothermia"
+      ],
+      "notes": "覆盖天气/温度宏效果的状态校准、监控与守护"
+    },
+    "s1:file:base-system/datetime-text.twee": {
+      "presetIds": [
+        "yl_d12a_watcher_calendar_date",
+        "yl_d12a_watcher_game_clock",
+        "yl_d12a_watcher_season",
+        "yl_d12a_watcher_festival_status"
+      ],
+      "notes": "侧边栏中文日期、时钟、季节与节日状态可读监控"
+    },
+    "s1:file:base-system/questmarkers.js": {
+      "presetIds": [
+        "yl_d12a_watcher_calendar_date",
+        "yl_d12a_watcher_game_clock",
+        "yl_d12a_watcher_festival_status"
+      ],
+      "notes": "配合 18 项限时任务与情人节艾弗里约会时间窗口的日期/时钟实时监控"
+    },
+    "s1:file:base-system/weather/passout-scenes.twee": {
+      "presetIds": [
+        "yl_d12a_temperature_passout_sandbox",
+        "yl_d12a_body_temp_comfort_reset",
+        "yl_d12a_guard_body_temp_hypothermia",
+        "yl_d12a_guard_body_temp_hyperthermia"
+      ],
+      "notes": "关联 passouttemperature 事件池沙盒试玩与极寒/酷暑昏迷自动守护"
+    },
+    "s1:file:flavour-text-generators/seasonal-events.twee": {
+      "presetIds": [
+        "yl_d12a_season_spring",
+        "yl_d12a_season_summer",
+        "yl_d12a_season_autumn_october",
+        "yl_d12a_season_full_winter",
+        "yl_d12a_weather_rain",
+        "yl_d12a_watcher_season",
+        "yl_d12a_watcher_weather_temp"
+      ],
+      "notes": "覆盖四季与雨雪环境氛围事件触发所需的季节与降水条件"
+    },
+    "s1:file:overworld-forest/loc-cabin/christmas.twee": {
+      "presetIds": [
+        "yl_d12a_christmas_all_ready",
+        "yl_d12a_christmas_eden_dinner"
+      ],
+      "notes": "覆盖伊甸木屋圣诞猎装礼物（$christmas_gift_eden）、邀约（$edenmeal）与圣诞大餐直达（Eden Christmas Meal）"
+    },
+    "s1:file:overworld-forest/loc-cabin/halloween.twee": {
+      "presetIds": [
+        "yl_d12a_halloween_all_ready",
+        "yl_d12a_halloween_eden_cabin"
+      ],
+      "notes": "覆盖伊甸木屋万圣节糖果篮前置与刻南瓜剧情直达（Eden Halloween）"
+    },
+    "s1:file:overworld-forest/loc-cabin/valentines.twee": {
+      "presetIds": [
+        "yl_d12a_valentines_all_ready",
+        "yl_d12a_valentines_eden_bath"
+      ],
+      "notes": "覆盖伊甸木屋情人节浴油采购前置（$valentines_eden_bought）与浪漫共浴直达（Eden Valentines Bath）"
+    },
+    "s1:file:overworld-forest/loc-lake/skating.twee": {
+      "presetIds": [
+        "yl_d12a_lake_frozen_skating_ready",
+        "yl_d12a_lake_skate_scene",
+        "yl_d12a_lake_under_the_ice_escape",
+        "yl_d12a_watcher_lake_ice_thickness"
+      ],
+      "notes": "覆盖冬日冰封湖面厚冰就绪、Lake Skate 滑冰场景直达、Lake Underwater Ice 破冰逃生与冰层厚度监控"
+    },
+    "s1:file:overworld-forest/loc-wolfpack/halloween.twee": {
+      "presetIds": [
+        "yl_d12a_halloween_all_ready",
+        "yl_d12a_halloween_wolfpack_lake"
+      ],
+      "notes": "覆盖狼群万圣节湖畔伤狼前置（$halloweenWolves）与 Wolf Halloween 事件直达"
+    },
+    "s1:file:overworld-town/loc-home/christmas.twee": {
+      "presetIds": [
+        "yl_d12a_christmas_all_ready",
+        "yl_d12a_christmas_shopping_centre",
+        "yl_d12a_christmas_orphanage_celebration",
+        "yl_d12a_christmas_robin_gift_wrap",
+        "yl_d12a_watcher_festival_status"
+      ],
+      "notes": "覆盖孤儿院圣诞买礼、包装纸、卧室为罗宾包礼（Bedroom Robin Christmas Wrap）与圣诞派礼庆典全流程"
+    },
+    "s1:file:overworld-town/special-avery/valentines.twee": {
+      "presetIds": [
+        "yl_d12a_valentines_all_ready",
+        "yl_d12a_valentines_avery_dinner"
+      ],
+      "notes": "覆盖 $avery_valentines 完整结构体初始化与 Avery Valentines 顶级餐厅约会直达"
+    },
+    "s1:file:overworld-town/special-kylar/christmas.twee": {
+      "presetIds": [
+        "yl_d12a_christmas_all_ready",
+        "yl_d12a_christmas_kylar_visit"
+      ],
+      "notes": "覆盖凯拉尔圣诞节烟囱夜访（Kylar Christmas）专属剧情直达"
+    },
+    "s1:file:overworld-town/special-kylar/halloween.twee": {
+      "presetIds": [
+        "yl_d12a_halloween_all_ready",
+        "yl_d12a_halloween_kylar_date"
+      ],
+      "notes": "覆盖凯拉尔万圣节公园邀约前置（$halloween_kylar）与 halloweenkylar 沙盒直达"
+    },
+    "s1:file:overworld-town/special-robin/halloween.twee": {
+      "presetIds": [
+        "yl_d12a_halloween_all_ready",
+        "yl_d12a_halloween_robin_trick"
+      ],
+      "notes": "覆盖罗宾万圣节不给糖就捣蛋前置（$halloween_robin）与 Robin Trick Hall 场景直达"
+    },
+    "s1:file:overworld-town/special-whitney/halloween.twee": {
+      "presetIds": [
+        "yl_d12a_halloween_all_ready",
+        "yl_d12a_halloween_whitney_trick"
+      ],
+      "notes": "覆盖惠特尼万圣节多姆斯街前置（$halloween_whitney）与 Whitney Trick 1 场景直达"
+    },
+    "s2:journal:holidays": {
+      "presetIds": [
+        "yl_d12a_halloween_all_ready",
+        "yl_d12a_christmas_all_ready",
+        "yl_d12a_valentines_all_ready",
+        "yl_d12a_watcher_festival_status"
+      ],
+      "notes": "完整覆盖日志 Holidays 栏全部三大年度节日（情人节、万圣节、圣诞节）状态激活与监控"
+    },
+    "s3:debug:Main:4:pass_1_minute": {
+      "presetIds": [
+        "yl_d12a_time_advance_15m",
+        "yl_d12a_watcher_game_clock"
+      ],
+      "notes": "精细短步长推进预设（基于 time_advance 积木，支持复制调整为 1 分钟）与时钟监控"
+    },
+    "s3:debug:Main:5:pass_15_minutes": {
+      "presetIds": [
+        "yl_d12a_time_advance_15m",
+        "yl_d12a_watcher_game_clock"
+      ],
+      "notes": "15 分钟快进预设（time_advance）与时钟监控"
+    },
+    "s3:debug:Main:6:pass_20_minutes": {
+      "presetIds": [
+        "yl_d12a_time_advance_15m",
+        "yl_d12a_watcher_game_clock"
+      ],
+      "notes": "短步长快进预设（支持复制自定义 20 分钟）与时钟监控"
+    },
+    "s3:debug:Main:7:pass_1_hour": {
+      "presetIds": [
+        "yl_d12a_time_advance_3h",
+        "yl_d12a_watcher_game_clock"
+      ],
+      "notes": "小时级时间快进预设（time_advance，支持复制微调为 1 小时）与时钟监控"
+    },
+    "s3:debug:Main:8:pass_3_hours": {
+      "presetIds": [
+        "yl_d12a_time_advance_3h",
+        "yl_d12a_watcher_game_clock"
+      ],
+      "notes": "3 小时跨时段推进预设与时钟监控"
+    },
+    "s3:debug:Main:9:pass_6_hours": {
+      "presetIds": [
+        "yl_d12a_time_advance_3h",
+        "yl_d12a_time_set_daytime",
+        "yl_d12a_time_set_night",
+        "yl_d12a_watcher_game_clock"
+      ],
+      "notes": "跨时段推进与昼夜定点切换预设及实时时钟监控"
+    },
+    "s3:debug:Main:10:pass_12_hours": {
+      "presetIds": [
+        "yl_d12a_time_set_daytime",
+        "yl_d12a_time_set_night",
+        "yl_d12a_watcher_game_clock"
+      ],
+      "notes": "昼夜半日对切预设（08:00 / 22:00）与时钟监控"
+    },
+    "s3:debug:Main:11:pass_18_hours": {
+      "presetIds": [
+        "yl_d12a_time_advance_24h_rested",
+        "yl_d12a_time_set_daytime",
+        "yl_d12a_watcher_game_clock"
+      ],
+      "notes": "跨日推进与定点时刻设定预设及时钟监控"
+    },
+    "s3:debug:Main:12:pass_23_hours": {
+      "presetIds": [
+        "yl_d12a_time_advance_24h_rested",
+        "yl_d12a_watcher_calendar_date"
+      ],
+      "notes": "整日级推进预设与游戏天数日期监控"
+    },
+    "s3:debug:Main:13:pass_24_hours": {
+      "presetIds": [
+        "yl_d12a_time_advance_24h_rested",
+        "yl_d12a_watcher_calendar_date"
+      ],
+      "notes": "完全对照 debug-menu Pass 24 hours（快进 24 小时并清零 $tiredness）"
+    },
+    "s3:debug:Main:62:spring": {
+      "presetIds": [
+        "yl_d12a_season_spring",
+        "yl_d12a_watcher_season"
+      ],
+      "notes": "对照 debug-menu Spring（3 月）一键切换春季并融雪"
+    },
+    "s3:debug:Main:63:summer": {
+      "presetIds": [
+        "yl_d12a_season_summer",
+        "yl_d12a_watcher_season"
+      ],
+      "notes": "对照 debug-menu Summer（6–7 月）一键切换盛夏"
+    },
+    "s3:debug:Main:64:autumn": {
+      "presetIds": [
+        "yl_d12a_season_autumn_october",
+        "yl_d12a_watcher_season"
+      ],
+      "notes": "对照 debug-menu Autumn 一键切换秋季并监控当前季节"
+    },
+    "s3:debug:Main:65:winter": {
+      "presetIds": [
+        "yl_d12a_season_full_winter",
+        "yl_d12a_watcher_season"
+      ],
+      "notes": "对照 debug-menu Winter（12 月）一键切换冬季并监控季节"
+    },
+    "s3:debug:Events:63:halloween": {
+      "presetIds": [
+        "yl_d12a_halloween_all_ready",
+        "yl_d12a_halloween_park_pumpkin_stall",
+        "yl_d12a_halloween_pumpkin_competition",
+        "yl_d12a_watcher_festival_status"
+      ],
+      "notes": "对照 debug-menu Halloween 直达万圣节档期与全线事件"
+    },
+    "s3:debug:Events:64:full_winter": {
+      "presetIds": [
+        "yl_d12a_season_full_winter",
+        "yl_d12a_lake_frozen_skating_ready",
+        "yl_d12a_watcher_lake_ice_thickness"
+      ],
+      "notes": "对照 debug-menu Full winter（12 月 1 日严冬）并同步厚雪与冰湖"
+    },
+    "s3:debug:Events:65:christmas": {
+      "presetIds": [
+        "yl_d12a_christmas_all_ready",
+        "yl_d12a_christmas_shopping_centre",
+        "yl_d12a_christmas_orphanage_celebration",
+        "yl_d12a_watcher_festival_status"
+      ],
+      "notes": "对照 debug-menu Christmas 直达圣诞节档期、采购与孤儿院庆典"
+    },
+    "s3:debug:Events:66:blood_moon": {
+      "presetIds": [
+        "yl_d12a_blood_moon_activate",
+        "yl_d12a_blood_moon_deactivate",
+        "yl_d12a_blood_moon_beach_event",
+        "yl_d12a_blood_moon_avery_skyscraper",
+        "yl_d12a_watcher_blood_moon",
+        "yl_d12a_guard_blood_moon_protection"
+      ],
+      "notes": "对照 debug-menu Blood moon（月末 21:00 + $moonstate='evening'）完整覆盖开关、场景、监控与自动护体"
+    },
+    "s3:debug:Events:67:month_is_october": {
+      "presetIds": [
+        "yl_d12a_season_autumn_october",
+        "yl_d12a_halloween_all_ready",
+        "yl_d12a_watcher_calendar_date"
+      ],
+      "notes": "对照 debug-menu Month is October 直达 10 月历法窗口"
+    },
+    "s3:debug:Character:64:month": {
+      "presetIds": [
+        "yl_d12a_season_spring",
+        "yl_d12a_season_summer",
+        "yl_d12a_season_autumn_october",
+        "yl_d12a_season_full_winter",
+        "yl_d12a_watcher_calendar_date"
+      ],
+      "notes": "按月/季历法跳转预设（set_world_time_weather）与日历日期监控"
+    },
+    "s3:debug:Character:114:undertemp_off": {
+      "presetIds": [
+        "yl_d12a_body_temp_comfort_reset",
+        "yl_d12a_watcher_body_temperature",
+        "yl_d12a_guard_body_temp_hypothermia"
+      ],
+      "notes": "对照 debug-menu Undertemp off（$undertemp = 0）并恢复 37°C 体感体温"
+    },
+    "s3:cheat:cheats_other:time_and_weather_advance_time_weather_fog_temperature": {
+      "presetIds": [
+        "yl_d12a_time_advance_15m",
+        "yl_d12a_time_advance_3h",
+        "yl_d12a_time_advance_24h_rested",
+        "yl_d12a_weather_clear_and_fog_off",
+        "yl_d12a_weather_rain",
+        "yl_d12a_weather_thunderstorm",
+        "yl_d12a_weather_heavy_fog",
+        "yl_d12a_body_temp_comfort_reset",
+        "yl_d12a_watcher_weather_temp",
+        "yl_d12a_watcher_body_temperature",
+        "yl_d12a_guard_body_temp_hypothermia",
+        "yl_d12a_guard_body_temp_hyperthermia"
+      ],
+      "notes": "完整覆盖 cheats.twee Time and Weather 区块的推进时间、即时天气、雾气覆盖与温度控制及守护"
+    },
+    "s4:feat:most_exclusive": {
+      "presetIds": [
+        "yl_d12a_valentines_all_ready",
+        "yl_d12a_valentines_avery_dinner",
+        "yl_d12a_watcher_festival_status"
+      ],
+      "notes": "成就 Most Exclusive：艾弗里情人节顶级餐厅晚宴全前置与一键直达"
+    },
+    "s4:feat:be_my_valentine": {
+      "presetIds": [
+        "yl_d12a_valentines_all_ready",
+        "yl_d12a_valentines_avery_dinner",
+        "yl_d12a_watcher_festival_status"
+      ],
+      "notes": "成就 Be My Valentine：激活 $valentines = 1 并补充 $foodstuff.valentines_chocolate.amount 供情人节赠礼"
+    },
+    "s4:feat:flurry": {
+      "presetIds": [
+        "yl_d12a_winter_robin_hot_chocolate_flurry",
+        "yl_d12a_season_full_winter",
+        "yl_d12a_watcher_weather_temp"
+      ],
+      "notes": "成就 Flurry：冬日积雪备妥手技/舞技并直达罗宾热可可摊击退雪球不良"
+    },
+    "s4:feat:under_the_ice": {
+      "presetIds": [
+        "yl_d12a_lake_under_the_ice_escape",
+        "yl_d12a_lake_frozen_skating_ready",
+        "yl_d12a_watcher_lake_ice_thickness"
+      ],
+      "notes": "成就 Under the Ice：满氧气与高体格/意志直达 Lake Underwater Ice 破冰逃生"
+    },
+    "s4:feat:a_festive_home": {
+      "presetIds": [
+        "yl_d12a_christmas_all_ready",
+        "yl_d12a_christmas_orphanage_celebration",
+        "yl_d12a_watcher_festival_status"
+      ],
+      "notes": "成就 A Festive Home：备齐 12 月 25 日 $christmas = 1 与 $christmas_gift = 'clothes' 触发孤儿院派礼"
+    },
+    "s4:feat:pumpkin_master": {
+      "presetIds": [
+        "yl_d12a_halloween_all_ready",
+        "yl_d12a_halloween_park_pumpkin_stall",
+        "yl_d12a_halloween_pumpkin_competition",
+        "yl_d12a_watcher_festival_status"
+      ],
+      "notes": "成就 Pumpkin Master：解锁南瓜种子、拉满 $pumpkin_carving = 10 与双文献知识并直达 10 月 30 日公园南瓜雕刻大赛"
+    }
+  }
+}
