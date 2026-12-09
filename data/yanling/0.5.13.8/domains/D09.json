@@ -1,0 +1,656 @@
+{
+  "schemaVersion": 1,
+  "dolVersion": "0.5.13.8",
+  "domainId": "D09",
+  "presetFile": "scripts/CE_YanlingPresets_D09.js",
+  "bindings": {
+    "s1:dir:overworld-town/loc-arcade": {
+      "presetIds": [
+        "yl_d09_arcade_tenyclus_and_games_prep",
+        "yl_d09_arcade_play_direct",
+        "yl_d09_arcade_tenyclus_hidden_direct"
+      ],
+      "notes": "星鱼街街机厅娱乐与 Tenyclus 隐藏机台线（Arcade Play / $tenyclusPlayCount）"
+    },
+    "s1:dir:overworld-town/loc-brothel": {
+      "presetIds": [
+        "yl_d09_brothel_career_and_shows_unlock",
+        "yl_d09_brothel_machine_and_vending_max",
+        "yl_d09_brothel_basement_gloryhole_boost",
+        "yl_d09_brothel_briar_office_and_machine",
+        "yl_d09_watcher_brothel_show_type",
+        "yl_d09_guard_briar_punishment_clear"
+      ],
+      "notes": "地下妓院全职、周五秀场、伴游预约、贩卖机、性爱机器修缮与地下室寻欢洞（$brotheljob / $brothelshowdata / $brothelVending / $brothel_machine_repair）"
+    },
+    "s1:dir:overworld-town/loc-cafe": {
+      "presetIds": [
+        "yl_d09_cafe_waiter_and_chef_unlock",
+        "yl_d09_cafe_chef_work_direct",
+        "yl_d09_cafe_chef_opening_head_chef",
+        "yl_d09_cafe_ocean_breeze_visit",
+        "yl_d09_watcher_cafe_suspicion",
+        "yl_d09_guard_cafe_chef_suspicion_clear"
+      ],
+      "notes": "海风咖啡厅侍应打工与 Sam 主厨奶油面包翻新重开线（$oceanbreezejob / $chef_state / $bun_value / $chef_sus）"
+    },
+    "s1:dir:overworld-town/loc-chalets": {
+      "presetIds": [
+        "yl_d09_chalets_work_and_bags_prep",
+        "yl_d09_chalets_island_direct"
+      ],
+      "notes": "海滨度假木屋区保洁兼职与垃圾袋结算（$chaletsintro / $chalets_bags / Chalets）"
+    },
+    "s1:dir:overworld-town/loc-dance-studio": {
+      "presetIds": [
+        "yl_d09_dance_studio_master_and_stage_boost",
+        "yl_d09_dance_job_party_direct",
+        "yl_d09_dance_job_aristocrat_stage_direct",
+        "yl_d09_dance_studio_lessons_direct",
+        "yl_d09_dance_studio_yoga_class_direct",
+        "yl_d09_watcher_dance_skill"
+      ],
+      "notes": "查理舞蹈工作室舞蹈/瑜伽/高跟鞋课程与派对/贵族舞台商演（$danceStudio / $danceskill / Dance Job Party / Dance Job Stage）"
+    },
+    "s1:dir:overworld-town/loc-docks": {
+      "presetIds": [
+        "yl_d09_docks_career_rep_and_heist_prep",
+        "yl_d09_docks_work_shift_direct",
+        "yl_d09_docks_pub_crawl_quiz_direct",
+        "yl_d09_docks_night_gold_heist_direct",
+        "yl_d09_watcher_docks_rep",
+        "yl_d09_guard_office_complaints_and_docks_suspicion_clear"
+      ],
+      "notes": "码头搬运工职业、假身份证通行、区域声望⑥、酒吧知识竞赛与夜盗集装箱金条（$docks / Docks Work / Docks Sneak Start）"
+    },
+    "s1:dir:overworld-town/loc-domus-homes": {
+      "presetIds": [
+        "yl_d09_residential_housekeeping_all_prep",
+        "yl_d09_domus_house_work_direct"
+      ],
+      "notes": "多姆斯街入户家政、裸身求助与阁楼打工事件（$housekeeping / Domus House Wait）"
+    },
+    "s1:dir:overworld-town/loc-office": {
+      "presetIds": [
+        "yl_d09_office_temp_agency_master_prep",
+        "yl_d09_office_job_start_direct",
+        "yl_d09_office_assignment_hub_direct",
+        "yl_d09_office_filing_direct",
+        "yl_d09_office_coffee_direct",
+        "yl_d09_office_meeting_direct",
+        "yl_d09_office_secretary_direct",
+        "yl_d09_office_shredder_direct",
+        "yl_d09_office_executive_suite_direct",
+        "yl_d09_watcher_office_complaints",
+        "yl_d09_guard_office_complaints_and_docks_suspicion_clear"
+      ],
+      "notes": "写字楼文秘中介全部 7 类岗位与经理互动（$officejobintro / $officecomplaints / $managerLove / $officeFloor）"
+    },
+    "s1:dir:overworld-town/loc-photography": {
+      "presetIds": [
+        "yl_d09_photo_studio_and_flyers_prep",
+        "yl_d09_photo_high_street_flyers_direct",
+        "yl_d09_photo_studio_model_direct",
+        "yl_d09_watcher_photo_flyers"
+      ],
+      "notes": "尼基摄影工作室模特棚拍、名声照片与 0.5.11 高街怪兽装发传单（$photo / $photo_flyers / Photo High Start）"
+    },
+    "s1:dir:overworld-town/loc-spa": {
+      "presetIds": [
+        "yl_d09_spa_masseur_and_steal_prep",
+        "yl_d09_spa_work_tired_client_direct",
+        "yl_d09_spa_salon_visit_direct"
+      ],
+      "notes": "水疗中心按摩师职业、偷钱包/手表事件与美黑沙龙（$spa_job / Spa Work Start / Spa）"
+    },
+    "s1:dir:overworld-town/loc-strip club": {
+      "presetIds": [
+        "yl_d09_strip_club_jobs_and_id_unlock",
+        "yl_d09_strip_club_dancing_direct",
+        "yl_d09_strip_club_vip_bartending_direct",
+        "yl_d09_strip_club_darryl_management"
+      ],
+      "notes": "脱衣舞俱乐部假身份证、舞者舞台、Darryl 管理室与 VIP 吧台（$stripclubdancingintro / $stripclubbartendingintro / $bartend_info）"
+    },
+    "s1:dir:special-dance": {
+      "presetIds": [
+        "yl_d09_dance_studio_master_and_stage_boost",
+        "yl_d09_brothel_dance_stage_direct",
+        "yl_d09_strip_club_dancing_direct",
+        "yl_d09_watcher_dance_skill"
+      ],
+      "notes": "舞台舞蹈表演核心动作、小费倍率与观众兴致度机制（$danceskill / $tipmod / $audiencemod / $audienceexcitement）"
+    },
+    "s1:file:base-clothing/danceWidgets.twee": {
+      "presetIds": [
+        "yl_d09_dance_studio_master_and_stage_boost",
+        "yl_d09_strip_club_dancing_direct"
+      ],
+      "notes": "舞台舞蹈服装表现与观众热情加成（$audienceexcitement / $audiencemod / $dance_stage_cum）"
+    },
+    "s1:file:overworld-town/loc-arcade/events.twee": {
+      "presetIds": [
+        "yl_d09_arcade_tenyclus_and_games_prep",
+        "yl_d09_arcade_play_direct"
+      ],
+      "notes": "街机厅格斗机、高分围观与热舞对决事件（Arcade Play / $cool / $danceskill）"
+    },
+    "s1:file:overworld-town/loc-arcade/main.twee": {
+      "presetIds": [
+        "yl_d09_arcade_tenyclus_and_games_prep",
+        "yl_d09_arcade_play_direct",
+        "yl_d09_arcade_tenyclus_hidden_direct"
+      ],
+      "notes": "街机厅主厅、冰球赌注与 Tenyclus 触手机台主线（Arcade Play / Arcade Tenyclus Intro / $tenyclusPlayCount）"
+    },
+    "s1:file:overworld-town/loc-arcade/widgets.twee": {
+      "presetIds": [
+        "yl_d09_arcade_tenyclus_and_games_prep",
+        "yl_d09_arcade_play_direct"
+      ],
+      "notes": "街机厅事件池与 Tenyclus 游玩宏（$tenyclusPlayCount / $daily.tenyclusPlayed）"
+    },
+    "s1:file:overworld-town/loc-brothel/basement.twee": {
+      "presetIds": [
+        "yl_d09_brothel_basement_gloryhole_boost",
+        "yl_d09_brothel_gloryhole_direct"
+      ],
+      "notes": "地下妓院地下室寻欢洞接客与基础定价机制（Brothel Gloryhole / $brothel_basement_intro / $brothel_basement_price）"
+    },
+    "s1:file:overworld-town/loc-brothel/main.twee": {
+      "presetIds": [
+        "yl_d09_brothel_career_and_shows_unlock",
+        "yl_d09_brothel_machine_and_vending_max",
+        "yl_d09_brothel_briar_office_and_machine",
+        "yl_d09_brothel_escort_job_direct",
+        "yl_d09_brothel_punishment_direct",
+        "yl_d09_brothel_briar_pay_refuse_prompt",
+        "yl_d09_guard_briar_punishment_clear",
+        "yl_d09_guard_brothel_vending_auto_restock"
+      ],
+      "notes": "地下妓院大厅、Briar 办公室、更衣室自动贩卖机、性爱机器粉色凝胶交付、伴游预约与惩戒线"
+    },
+    "s1:file:overworld-town/loc-brothel/shows.twee": {
+      "presetIds": [
+        "yl_d09_brothel_career_and_shows_unlock",
+        "yl_d09_brothel_friday_show_and_swarm",
+        "yl_d09_watcher_brothel_show_type"
+      ],
+      "notes": "地下妓院周五全类型舞台秀场（Brothel Show / $brothelshowdata.type / swarm / machine / flirt / bukkake）"
+    },
+    "s1:file:overworld-town/loc-brothel/widgets.twee": {
+      "presetIds": [
+        "yl_d09_brothel_career_and_shows_unlock",
+        "yl_d09_brothel_machine_and_vending_max",
+        "yl_d09_watcher_brothel_show_type"
+      ],
+      "notes": "地下妓院秀场结算与性爱机器状态宏（$brothelshowdata / $brothel_machine_repair）"
+    },
+    "s1:file:overworld-town/loc-cafe/chef.twee": {
+      "presetIds": [
+        "yl_d09_cafe_waiter_and_chef_unlock",
+        "yl_d09_cafe_chef_work_direct",
+        "yl_d09_cafe_chef_opening_head_chef",
+        "yl_d09_watcher_cafe_suspicion",
+        "yl_d09_guard_cafe_chef_suspicion_clear"
+      ],
+      "notes": "海风咖啡厅主厨奶油面包线、怀疑度机制与盛大翻新重开典礼（Chef Work / Chef Opening / $chef_state / $chef_sus）"
+    },
+    "s1:file:overworld-town/loc-cafe/main.twee": {
+      "presetIds": [
+        "yl_d09_cafe_waiter_and_chef_unlock",
+        "yl_d09_cafe_ocean_breeze_visit",
+        "yl_d09_watcher_cafe_suspicion"
+      ],
+      "notes": "海风咖啡厅侍应入职、日常营业大厅与翻新阶段推进（Ocean Breeze / $oceanbreezejob / $bunstat）"
+    },
+    "s1:file:overworld-town/loc-cafe/widgets.twee": {
+      "presetIds": [
+        "yl_d09_cafe_waiter_and_chef_unlock",
+        "yl_d09_guard_cafe_chef_suspicion_clear"
+      ],
+      "notes": "海风咖啡厅小费、面包分成与主厨演讲选项宏（$bun_cut / $bun_value / $chef_sus）"
+    },
+    "s1:file:overworld-town/loc-chalets/end.twee": {
+      "presetIds": [
+        "yl_d09_chalets_work_and_bags_prep",
+        "yl_d09_chalets_island_direct"
+      ],
+      "notes": "海滨度假木屋保洁收工结算与返程事件（$chalets_bags / Chalets）"
+    },
+    "s1:file:overworld-town/loc-chalets/events.twee": {
+      "presetIds": [
+        "yl_d09_chalets_work_and_bags_prep",
+        "yl_d09_chalets_island_direct"
+      ],
+      "notes": "海滨度假木屋入户清理突发事件与现金奖励（$chalets_bags / $housekeeping）"
+    },
+    "s1:file:overworld-town/loc-chalets/main.twee": {
+      "presetIds": [
+        "yl_d09_chalets_work_and_bags_prep",
+        "yl_d09_chalets_island_direct"
+      ],
+      "notes": "海滨度假木屋入职引导与木屋岛作业主场景（$chaletsintro / Chalets）"
+    },
+    "s1:file:overworld-town/loc-chalets/widgets.twee": {
+      "presetIds": [
+        "yl_d09_chalets_work_and_bags_prep",
+        "yl_d09_chalets_island_direct"
+      ],
+      "notes": "海滨度假木屋敲门事件池与垃圾袋计数宏（$chalets_bags）"
+    },
+    "s1:file:overworld-town/loc-dance-studio/job.twee": {
+      "presetIds": [
+        "yl_d09_dance_studio_master_and_stage_boost",
+        "yl_d09_dance_job_party_direct",
+        "yl_d09_dance_job_aristocrat_stage_direct"
+      ],
+      "notes": "查理舞蹈工作室私人派对与多瑙河贵族晚宴商业演出任务线（Dance Job Party / Dance Job Stage）"
+    },
+    "s1:file:overworld-town/loc-dance-studio/main.twee": {
+      "presetIds": [
+        "yl_d09_dance_studio_master_and_stage_boost",
+        "yl_d09_dance_studio_lessons_direct",
+        "yl_d09_dance_studio_yoga_class_direct",
+        "yl_d09_watcher_dance_skill"
+      ],
+      "notes": "查理舞蹈工作室舞蹈课、高跟鞋课与瑜伽课程主场景（Dancing Lesson / Yoga Classes Change Room / $danceStudio）"
+    },
+    "s1:file:overworld-town/loc-dance-studio/widgets.twee": {
+      "presetIds": [
+        "yl_d09_dance_studio_master_and_stage_boost",
+        "yl_d09_dance_studio_lessons_direct"
+      ],
+      "notes": "舞蹈工作室查理初见引导宏（$danceStudio.intro）"
+    },
+    "s1:file:overworld-town/loc-danube-homes/work.twee": {
+      "presetIds": [
+        "yl_d09_residential_housekeeping_all_prep",
+        "yl_d09_danube_mansion_work_direct"
+      ],
+      "notes": "多瑙河富人区豪宅家教、庭院、茶会与猫人照顾兼职（$danube_housekeeping / $danubecathappiness / Danube House Intro）"
+    },
+    "s1:file:overworld-town/loc-docks/main.twee": {
+      "presetIds": [
+        "yl_d09_docks_career_rep_and_heist_prep",
+        "yl_d09_docks_work_shift_direct",
+        "yl_d09_docks_pub_crawl_quiz_direct",
+        "yl_d09_docks_night_gold_heist_direct",
+        "yl_d09_watcher_docks_rep"
+      ],
+      "notes": "码头搬运工雇佣、假身份证通行、工友声望加薪与酒吧知识竞赛（$docks / Docks Work / Docks Pub Crawl）"
+    },
+    "s1:file:overworld-town/loc-docks/widgets.twee": {
+      "presetIds": [
+        "yl_d09_docks_career_rep_and_heist_prep",
+        "yl_d09_docks_night_gold_heist_direct",
+        "yl_d09_guard_office_complaints_and_docks_suspicion_clear"
+      ],
+      "notes": "码头装卸事件、声望结算与夜间集装箱潜行警戒宏（$docks.status / $docks.suspicion / $dock_security）"
+    },
+    "s1:file:overworld-town/loc-domus-homes/nude.twee": {
+      "presetIds": [
+        "yl_d09_residential_housekeeping_all_prep",
+        "yl_d09_domus_house_work_direct"
+      ],
+      "notes": "多姆斯街裸身敲门求助与暴露交互事件（Domus House Wait / $housekeeping）"
+    },
+    "s1:file:overworld-town/loc-domus-homes/work.twee": {
+      "presetIds": [
+        "yl_d09_residential_housekeeping_all_prep",
+        "yl_d09_domus_house_work_direct"
+      ],
+      "notes": "多姆斯街入户家政、保姆、修电脑与阁楼兼职（Domus House Wait / $housekeeping / $daily.domusLoft）"
+    },
+    "s1:file:overworld-town/loc-flats/work.twee": {
+      "presetIds": [
+        "yl_d09_residential_housekeeping_all_prep",
+        "yl_d09_flats_housekeeping_direct"
+      ],
+      "notes": "巴布街公寓入户敲门家政与厨房/洗衣/水烟兼职（$flats_progress / Flats Knock Intro）"
+    },
+    "s1:file:overworld-town/loc-office/agency.twee": {
+      "presetIds": [
+        "yl_d09_office_temp_agency_master_prep",
+        "yl_d09_office_assignment_hub_direct"
+      ],
+      "notes": "写字楼临时工中介休息室、经理赠礼与接单中枢（$managerLove / $managerGift / $officecomplaints）"
+    },
+    "s1:file:overworld-town/loc-office/assignments.twee": {
+      "presetIds": [
+        "yl_d09_office_temp_agency_master_prep",
+        "yl_d09_office_assignment_hub_direct"
+      ],
+      "notes": "写字楼临时工随机岗位派单逻辑（Office Assignment Start / $daily.officeHoursWorked / $officeFloor）"
+    },
+    "s1:file:overworld-town/loc-office/coffee.twee": {
+      "presetIds": [
+        "yl_d09_office_coffee_direct",
+        "yl_d09_office_temp_agency_master_prep"
+      ],
+      "notes": "写字楼跑腿买咖啡岗位与电梯/蜂群险情（Office Coffee Start / $officeFloor）"
+    },
+    "s1:file:overworld-town/loc-office/exec.twee": {
+      "presetIds": [
+        "yl_d09_office_executive_suite_direct",
+        "yl_d09_office_temp_agency_master_prep"
+      ],
+      "notes": "写字楼顶层高管室专属任务与特殊癖好互动（Office Executive Start / $officeFloor）"
+    },
+    "s1:file:overworld-town/loc-office/filing.twee": {
+      "presetIds": [
+        "yl_d09_office_filing_direct",
+        "yl_d09_office_temp_agency_master_prep"
+      ],
+      "notes": "写字楼档案室归档岗位、窃贼遭遇与经理好评线（Office Filing Start / $managerLove）"
+    },
+    "s1:file:overworld-town/loc-office/jobstart.twee": {
+      "presetIds": [
+        "yl_d09_office_temp_agency_master_prep",
+        "yl_d09_office_job_start_direct"
+      ],
+      "notes": "写字楼中介初次应聘、人事经理建档与更衣柜解锁（Office Job Start / $officejobintro / $wardrobes.officeBuilding.unlocked）"
+    },
+    "s1:file:overworld-town/loc-office/lift.twee": {
+      "presetIds": [
+        "yl_d09_office_assignment_hub_direct",
+        "yl_d09_office_temp_agency_master_prep"
+      ],
+      "notes": "写字楼玻璃电梯楼层通行与突发骚扰事件（$officeFloor / Office Assignment Start）"
+    },
+    "s1:file:overworld-town/loc-office/main.twee": {
+      "presetIds": [
+        "yl_d09_office_temp_agency_master_prep",
+        "yl_d09_office_job_start_direct",
+        "yl_d09_watcher_office_complaints",
+        "yl_d09_guard_office_complaints_and_docks_suspicion_clear"
+      ],
+      "notes": "写字楼大堂、投诉阈值管理与经理好感结算宏（$officejobintro / $officecomplaints / $managerLove）"
+    },
+    "s1:file:overworld-town/loc-office/manager.twee": {
+      "presetIds": [
+        "yl_d09_office_temp_agency_master_prep",
+        "yl_d09_office_job_start_direct"
+      ],
+      "notes": "写字楼人事经理室拜访与高好感专属剧情（$managerLove / Office Job Start）"
+    },
+    "s1:file:overworld-town/loc-office/meeting.twee": {
+      "presetIds": [
+        "yl_d09_office_meeting_direct",
+        "yl_d09_office_temp_agency_master_prep"
+      ],
+      "notes": "写字楼高管会议室记录员岗位与桌下互动事件（Office Meeting Start / $officeFloor）"
+    },
+    "s1:file:overworld-town/loc-office/secretary.twee": {
+      "presetIds": [
+        "yl_d09_office_secretary_direct",
+        "yl_d09_office_temp_agency_master_prep"
+      ],
+      "notes": "写字楼前台文秘接电、摸鱼与职场派对事件（Office Secretary Start / $officeFloor）"
+    },
+    "s1:file:overworld-town/loc-office/security.twee": {
+      "presetIds": [
+        "yl_d09_office_temp_agency_master_prep",
+        "yl_d09_watcher_office_complaints",
+        "yl_d09_guard_office_complaints_and_docks_suspicion_clear"
+      ],
+      "notes": "写字楼安保驱逐与投诉处罚机制（$officecomplaints 清零守护）"
+    },
+    "s1:file:overworld-town/loc-office/shredder.twee": {
+      "presetIds": [
+        "yl_d09_office_shredder_direct",
+        "yl_d09_office_temp_agency_master_prep"
+      ],
+      "notes": "写字楼碎纸机销毁文件卡衣危机事件（Office Shredder Start / $officeFloor）"
+    },
+    "s1:file:overworld-town/loc-office/stairs.twee": {
+      "presetIds": [
+        "yl_d09_office_assignment_hub_direct",
+        "yl_d09_office_temp_agency_master_prep"
+      ],
+      "notes": "写字楼消防楼梯逃避与跨层移动（$officeFloor / $officecomplaints）"
+    },
+    "s1:file:overworld-town/loc-office/streak.twee": {
+      "presetIds": [
+        "yl_d09_office_temp_agency_master_prep",
+        "yl_d09_office_assignment_hub_direct"
+      ],
+      "notes": "写字楼楼层暴露潜逃回中介更衣室事件（$officeFloor / $managerLove）"
+    },
+    "s1:file:overworld-town/loc-photography/jobs.twee": {
+      "presetIds": [
+        "yl_d09_photo_studio_and_flyers_prep",
+        "yl_d09_photo_high_street_flyers_direct",
+        "yl_d09_watcher_photo_flyers"
+      ],
+      "notes": "0.5.11 摄影棚高街怪兽装派发传单兼职与街头事件（Photo High Start / $photo_flyers / $photo_interest）"
+    },
+    "s1:file:overworld-town/loc-photography/main.twee": {
+      "presetIds": [
+        "yl_d09_photo_studio_and_flyers_prep",
+        "yl_d09_photo_studio_model_direct"
+      ],
+      "notes": "尼基摄影工作室主厅、主厨宣传照合作与名声任务入口（Photo / $photo_known / $photo）"
+    },
+    "s1:file:overworld-town/loc-photography/model.twee": {
+      "presetIds": [
+        "yl_d09_photo_studio_and_flyers_prep",
+        "yl_d09_photo_studio_model_direct"
+      ],
+      "notes": "摄影棚室内模特拍摄、观众规模与黑料勒索控制（$photo.audienceSize / $photo.blackmail / $fame.model）"
+    },
+    "s1:file:overworld-town/loc-photography/widgets.twee": {
+      "presetIds": [
+        "yl_d09_photo_studio_and_flyers_prep",
+        "yl_d09_photo_high_street_flyers_direct",
+        "yl_d09_watcher_photo_flyers"
+      ],
+      "notes": "摄影棚传单收益结算与双传单成就判定宏（$photo_flyers / $photo_interest / $photo_heat）"
+    },
+    "s1:file:overworld-town/loc-spa/main.twee": {
+      "presetIds": [
+        "yl_d09_spa_masseur_and_steal_prep",
+        "yl_d09_spa_salon_visit_direct"
+      ],
+      "notes": "多瑙河街水疗中心大厅、按摩师应聘与日光浴美黑沙龙（Spa / $spa_job / $daily.spaEvent）"
+    },
+    "s1:file:overworld-town/loc-spa/widgets.twee": {
+      "presetIds": [
+        "yl_d09_spa_masseur_and_steal_prep",
+        "yl_d09_spa_work_tired_client_direct"
+      ],
+      "notes": "水疗中心客户性格事件池与按摩师初始化宏（spa_tired 池内点播 / $spa_job）"
+    },
+    "s1:file:overworld-town/loc-spa/work.twee": {
+      "presetIds": [
+        "yl_d09_spa_masseur_and_steal_prep",
+        "yl_d09_spa_work_tired_client_direct"
+      ],
+      "notes": "水疗按摩师接客全流程与困倦客人顺手牵羊偷窃事件（Spa Work Start / Idle Hands）"
+    },
+    "s1:file:overworld-town/loc-strip club/dance.twee": {
+      "presetIds": [
+        "yl_d09_strip_club_jobs_and_id_unlock",
+        "yl_d09_strip_club_dancing_direct"
+      ],
+      "notes": "脱衣舞俱乐部舞台热舞与包间私舞打工（Strip Club Dancing / $stripclubdancingintro）"
+    },
+    "s1:file:overworld-town/loc-strip club/events.twee": {
+      "presetIds": [
+        "yl_d09_strip_club_jobs_and_id_unlock",
+        "yl_d09_strip_club_vip_bartending_direct"
+      ],
+      "notes": "脱衣舞俱乐部 VIP 吧台贵宾调酒、竞赛与情报监听事件（Bartending VIP Work / $bartend_info）"
+    },
+    "s1:file:overworld-town/loc-strip club/main.twee": {
+      "presetIds": [
+        "yl_d09_strip_club_jobs_and_id_unlock",
+        "yl_d09_strip_club_darryl_management",
+        "yl_d09_strip_club_vip_bartending_direct"
+      ],
+      "notes": "脱衣舞俱乐部大堂、假身份证核验、更衣柜解锁与 Darryl 管理室（Strip Club Management / $id / $wardrobes.stripClub.unlocked）"
+    },
+    "s1:file:special-dance/actions.twee": {
+      "presetIds": [
+        "yl_d09_dance_studio_master_and_stage_boost",
+        "yl_d09_brothel_dance_stage_direct",
+        "yl_d09_strip_club_dancing_direct"
+      ],
+      "notes": "舞蹈演出动作交互、观众互动与小费计算（$audiencemod / $audienceexcitement / $tipmod）"
+    },
+    "s1:file:special-dance/effects.twee": {
+      "presetIds": [
+        "yl_d09_dance_studio_master_and_stage_boost",
+        "yl_d09_brothel_dance_stage_direct"
+      ],
+      "notes": "舞蹈演出效果与小费倍率结算（$tipmod / $danceskill / $audienceexcitement）"
+    },
+    "s1:file:special-dance/job.twee": {
+      "presetIds": [
+        "yl_d09_dance_studio_master_and_stage_boost",
+        "yl_d09_dance_job_party_direct",
+        "yl_d09_dance_job_aristocrat_stage_direct"
+      ],
+      "notes": "查理商演计时、观众兴致度与每周冷却控制（$weekly.danceJob / $danceStudio.jobOffered）"
+    },
+    "s2:quest:brothel_show": {
+      "presetIds": [
+        "yl_d09_brothel_career_and_shows_unlock",
+        "yl_d09_brothel_friday_show_and_swarm",
+        "yl_d09_watcher_brothel_show_type",
+        "yl_d09_guard_briar_punishment_clear"
+      ],
+      "notes": "周五妓院舞台演出定时提醒管理与免漏演守护（$brothelshowdata.type / intro / done / missed）"
+    },
+    "s2:quest:escort_job": {
+      "presetIds": [
+        "yl_d09_brothel_career_and_shows_unlock",
+        "yl_d09_brothel_escort_job_direct",
+        "yl_d09_brothel_briar_office_and_machine"
+      ],
+      "notes": "地下妓院伴游预约任务资格准备、Briar 办公室接单与直接体验（$weekly.escortjob / Brothel Escort Job Intro）"
+    },
+    "s3:debug:Events:34:work_as_a_dancer": {
+      "presetIds": [
+        "yl_d09_brothel_dance_stage_direct"
+      ],
+      "notes": "原版调试入口 Work as a dancer -> Brothel Dance（preSetup dancestart=1 初始化舞台舞蹈）"
+    },
+    "s3:debug:Events:41:briar_pay_refuse": {
+      "presetIds": [
+        "yl_d09_brothel_briar_pay_refuse_prompt",
+        "yl_d09_guard_briar_punishment_clear"
+      ],
+      "notes": "原版调试入口 Briar Pay Refuse -> 标记漏演进入 Brothel 由引擎生成 Briar 与打手呈现拒付对峙"
+    },
+    "s3:debug:Events:56:brothel_punishment": {
+      "presetIds": [
+        "yl_d09_brothel_punishment_direct",
+        "yl_d09_guard_briar_punishment_clear"
+      ],
+      "notes": "原版调试入口 Brothel Punishment -> 自包含场景直达 Briar 惩戒剧情"
+    },
+    "s3:debug:Events:57:brothel_gloryhole": {
+      "presetIds": [
+        "yl_d09_brothel_basement_gloryhole_boost",
+        "yl_d09_brothel_gloryhole_direct"
+      ],
+      "notes": "原版调试入口 Brothel Gloryhole -> 地下室寻欢洞定价与自包含直达"
+    },
+    "s3:debug:Events:72:brothel_show_swarm": {
+      "presetIds": [
+        "yl_d09_brothel_friday_show_and_swarm"
+      ],
+      "notes": "原版调试入口 Brothel Show Swarm -> 预置 $brothelshowdata.type='swarm' 并启动 Brothel Show"
+    },
+    "s3:debug:Events:84:strip_club": {
+      "presetIds": [
+        "yl_d09_strip_club_jobs_and_id_unlock",
+        "yl_d09_strip_club_dancing_direct",
+        "yl_d09_strip_club_darryl_management"
+      ],
+      "notes": "原版调试入口 Strip Club -> 解锁假身份证 $id=1 与脱衣舞俱乐部更衣柜并直达舞台/管理室"
+    },
+    "s3:debug:Character:127:pub_whore": {
+      "presetIds": [
+        "yl_d09_residential_housekeeping_all_prep",
+        "yl_d09_pub_whore_and_landry_direct"
+      ],
+      "notes": "原版调试入口 Pub Whore -> $pubwhore += 10 推进酒馆卖春与 Landry 地下任务线"
+    },
+    "s3:cheat:cheats_npcs:reputation_regional_reputation_docks": {
+      "presetIds": [
+        "yl_d09_docks_career_rep_and_heist_prep",
+        "yl_d09_watcher_docks_rep"
+      ],
+      "notes": "9 大区域声望⑥：码头工友声望拉满（$docks.status=100）与实时看板监控（rep_docks）"
+    },
+    "s4:feat:pub_crawl_victors": {
+      "presetIds": [
+        "yl_d09_docks_career_rep_and_heist_prep",
+        "yl_d09_docks_pub_crawl_quiz_direct"
+      ],
+      "notes": "成就 Pub Crawl Victors：码头工友酒吧知识竞赛精准触发与领先比分准备（Docks Pub Crawl）"
+    },
+    "s4:feat:head_chief": {
+      "presetIds": [
+        "yl_d09_cafe_waiter_and_chef_unlock",
+        "yl_d09_cafe_chef_opening_head_chef"
+      ],
+      "notes": "成就 Head Chef (earnFeat 'Head Chief')：海风咖啡厅主厨翻新重开盛大开业典礼（Chef Opening / $chef_state）"
+    },
+    "s4:feat:idle_hands": {
+      "presetIds": [
+        "yl_d09_spa_masseur_and_steal_prep",
+        "yl_d09_spa_work_tired_client_direct"
+      ],
+      "notes": "成就 Idle Hands：水疗按摩师池内点播困倦客人（spa_tired）并拉高巧手技能稳偷钱包/名表"
+    },
+    "s4:feat:stolen_technology": {
+      "presetIds": [
+        "yl_d09_brothel_machine_and_vending_max",
+        "yl_d09_brothel_briar_office_and_machine"
+      ],
+      "notes": "成就 Stolen Technology：设置 $brothel_machine_repair=3 并直达 Briar 办公室交付粉色凝胶修缮性爱机器"
+    },
+    "s4:feat:life_of_the_party": {
+      "presetIds": [
+        "yl_d09_dance_studio_master_and_stage_boost",
+        "yl_d09_dance_job_party_direct"
+      ],
+      "notes": "成就 Life of the Party：拉满舞技直达查理私人派对商业演出（Dance Job Party）"
+    },
+    "s4:feat:belle_of_the_ball": {
+      "presetIds": [
+        "yl_d09_dance_studio_master_and_stage_boost",
+        "yl_d09_dance_job_aristocrat_stage_direct"
+      ],
+      "notes": "成就 Belle of the Ball：拉满舞技直达多瑙河贵族晚宴舞台委托（Dance Job Stage）"
+    },
+    "s4:feat:stomping_down_the_street": {
+      "presetIds": [
+        "yl_d09_photo_studio_and_flyers_prep",
+        "yl_d09_photo_high_street_flyers_direct",
+        "yl_d09_watcher_photo_flyers"
+      ],
+      "notes": "成就 Stomping Down The Street：高街传单累计计数 >= 100（$photo_flyers=250）与发传单任务直达"
+    },
+    "s4:feat:hear_me_roar": {
+      "presetIds": [
+        "yl_d09_photo_studio_and_flyers_prep",
+        "yl_d09_photo_high_street_flyers_direct",
+        "yl_d09_watcher_photo_flyers"
+      ],
+      "notes": "成就 Hear Me Roar：高街传单累计计数 >= 250（$photo_flyers=250）与发传单任务直达"
+    },
+    "s4:feat:brothel_provider": {
+      "presetIds": [
+        "yl_d09_brothel_machine_and_vending_max",
+        "yl_d09_brothel_briar_office_and_machine",
+        "yl_d09_watcher_brothel_vending_stock",
+        "yl_d09_guard_brothel_vending_auto_restock"
+      ],
+      "notes": "成就 Brothel Provider：满仓配置妓院自动贩卖机（$brothelVending）与每日防空仓自动补货守护"
+    }
+  }
+}

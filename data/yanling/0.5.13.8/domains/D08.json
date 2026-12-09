@@ -1,0 +1,867 @@
+{
+  "schemaVersion": 1,
+  "dolVersion": "0.5.13.8",
+  "domainId": "D08",
+  "presetFile": "scripts/CE_YanlingPresets_D08.js",
+  "bindings": {
+    "s1:dir:overworld-town/loc-danube-homes": {
+      "presetIds": [
+        "yl_d08_danube_cult_investigation_prep",
+        "yl_d08_danube_cult_monolith_passage_trigger",
+        "yl_d08_danube_manor_sneak_and_meal_trigger",
+        "yl_d08_watcher_danube_cult_progress"
+      ],
+      "notes": "多瑙河街豪宅邪教仪式调查、家教兼职与潜行窃盗（$jordan_ritual_dance / Danube House Sneak / Dance Job Stage）"
+    },
+    "s1:dir:overworld-town/loc-school": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max",
+        "yl_d08_school_attendance_today_clear",
+        "yl_d08_school_model_student_popular",
+        "yl_d08_school_start_courtyard_entry",
+        "yl_d08_watcher_school_cool",
+        "yl_d08_guard_school_anti_detention"
+      ],
+      "notes": "校园总目录：课程考试、声望违纪、三大校际项目、双禁书与校内设施（loc-school）"
+    },
+    "s1:dir:overworld-town/loc-school/classes": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max",
+        "yl_d08_school_attendance_today_clear",
+        "yl_d08_school_lesson_slime_and_classroom",
+        "yl_d08_guard_school_daily_attendance"
+      ],
+      "notes": "校园六门日常课程（英语/数学/科学/历史/家政/游泳）与课堂耳史莱姆事件（$daily.school.attended / $schoolLessonsMissed）"
+    },
+    "s1:dir:overworld-town/loc-temple": {
+      "presetIds": [
+        "yl_d08_temple_initiate_and_monk_advancement",
+        "yl_d08_temple_trial_of_purity_trigger",
+        "yl_d08_temple_trial_of_anguish_trigger",
+        "yl_d08_temple_bishop_confession_truth_trigger",
+        "yl_d08_temple_scriptorium_calligrapher_max",
+        "yl_d08_watcher_temple_grace",
+        "yl_d08_watcher_temple_chastity_timer",
+        "yl_d08_guard_temple_grace_and_grounds_keeper"
+      ],
+      "notes": "圣殿全体系：阶位恩典、纯洁与苦痛试炼、贞洁检查津贴、主教真相、0.5.13 抄经室与汤厨房（loc-temple）"
+    },
+    "s1:file:overworld-town/loc-beach/phallus-project.twee": {
+      "presetIds": [
+        "yl_d08_science_fair_all_3_projects_ready",
+        "yl_d08_science_fair_attend_trigger",
+        "yl_d08_watcher_science_fair_days"
+      ],
+      "notes": "海滩阳具研究科学课题 10 份样本测量进度（$sciencephallus / $sciencephallusready / $sciencephalluschance）"
+    },
+    "s1:file:overworld-town/loc-danube-homes/meal.twee": {
+      "presetIds": [
+        "yl_d08_danube_manor_sneak_and_meal_trigger",
+        "yl_d08_danube_cult_investigation_prep"
+      ],
+      "notes": "多瑙河街豪宅暗宴与庄园潜入事件（loc-danube-homes/meal.twee / Danube House Sneak）"
+    },
+    "s1:file:overworld-town/loc-park/science-project.twee": {
+      "presetIds": [
+        "yl_d08_science_fair_all_3_projects_ready",
+        "yl_d08_watcher_science_fair_days"
+      ],
+      "notes": "公园白色地衣科学课题采样与整合（$sciencelichenpark / $sciencelichenparkready）"
+    },
+    "s1:file:overworld-town/loc-school/canteen.twee": {
+      "presetIds": [
+        "yl_d08_school_model_student_popular",
+        "yl_d08_school_start_courtyard_entry",
+        "yl_d08_watcher_school_cool"
+      ],
+      "notes": "学校食堂社交、校园人气与午餐事件（Canteen / $cool）"
+    },
+    "s1:file:overworld-town/loc-school/changing-rooms-events.twee": {
+      "presetIds": [
+        "yl_d08_school_changing_room_swap_trigger",
+        "yl_d08_school_model_student_popular"
+      ],
+      "notes": "泳池更衣室事件与男女衣物调换（changing-rooms-events.twee / School Changing Wait）"
+    },
+    "s1:file:overworld-town/loc-school/changing-rooms-widgets.twee": {
+      "presetIds": [
+        "yl_d08_school_changing_room_swap_trigger",
+        "yl_d08_school_model_student_popular"
+      ],
+      "notes": "泳池更衣室组件与流言削减机制（changing-rooms-widgets.twee）"
+    },
+    "s1:file:overworld-town/loc-school/changing-rooms.twee": {
+      "presetIds": [
+        "yl_d08_school_changing_room_swap_trigger",
+        "yl_d08_school_model_student_popular"
+      ],
+      "notes": "学校泳池男女更衣室与调换衣物恶作剧（School Changing Wait / School Changing Swap / Wrong Size）"
+    },
+    "s1:file:overworld-town/loc-school/classes/english-events.twee": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max",
+        "yl_d08_school_lesson_slime_and_classroom"
+      ],
+      "notes": "英语课堂随机与耳史莱姆事件（classes/english-events.twee / $english）"
+    },
+    "s1:file:overworld-town/loc-school/classes/english.twee": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max",
+        "yl_d08_school_attendance_today_clear",
+        "yl_d08_guard_school_daily_attendance"
+      ],
+      "notes": "英语日常课程、出勤记录与技能提升（classes/english.twee / $daily.school.attended.english）"
+    },
+    "s1:file:overworld-town/loc-school/classes/history-events.twee": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max",
+        "yl_d08_school_lesson_slime_and_classroom"
+      ],
+      "notes": "历史课堂随机与耳史莱姆事件（classes/history-events.twee / $history）"
+    },
+    "s1:file:overworld-town/loc-school/classes/history.twee": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max",
+        "yl_d08_school_attendance_today_clear",
+        "yl_d08_guard_school_daily_attendance"
+      ],
+      "notes": "历史日常课程、出勤记录与温特课堂（classes/history.twee / $daily.school.attended.history）"
+    },
+    "s1:file:overworld-town/loc-school/classes/housekeeping-events.twee": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max",
+        "yl_d08_school_lesson_slime_and_classroom"
+      ],
+      "notes": "家政课堂随机与耳史莱姆事件（classes/housekeeping-events.twee / $housekeeping）"
+    },
+    "s1:file:overworld-town/loc-school/classes/housekeeping.twee": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max",
+        "yl_d08_school_attendance_today_clear",
+        "yl_d08_guard_school_daily_attendance"
+      ],
+      "notes": "家政日常课程与出勤记录（classes/housekeeping.twee / $daily.school.attended.housekeeping）"
+    },
+    "s1:file:overworld-town/loc-school/classes/maths-events.twee": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max",
+        "yl_d08_school_lesson_slime_and_classroom"
+      ],
+      "notes": "数学课堂事件与里弗/惠特尼互动（classes/maths-events.twee / $maths）"
+    },
+    "s1:file:overworld-town/loc-school/classes/maths.twee": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max",
+        "yl_d08_school_attendance_today_clear",
+        "yl_d08_guard_school_daily_attendance"
+      ],
+      "notes": "数学日常课程与出勤记录（classes/maths.twee / $daily.school.attended.maths）"
+    },
+    "s1:file:overworld-town/loc-school/classes/science-events.twee": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max",
+        "yl_d08_school_notorious_delinquent_setup",
+        "yl_d08_school_lesson_slime_and_classroom"
+      ],
+      "notes": "科学课堂事件与科学裸露进度（classes/science-events.twee / $scienceprogression）"
+    },
+    "s1:file:overworld-town/loc-school/classes/science.twee": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max",
+        "yl_d08_school_attendance_today_clear",
+        "yl_d08_school_exam_distinction_trigger",
+        "yl_d08_guard_school_daily_attendance"
+      ],
+      "notes": "科学日常课程、西里斯教学与出勤记录（classes/science.twee / $daily.school.attended.science）"
+    },
+    "s1:file:overworld-town/loc-school/classes/swimming-events.twee": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max",
+        "yl_d08_school_changing_room_swap_trigger",
+        "yl_d08_school_lesson_slime_and_classroom"
+      ],
+      "notes": "游泳课堂事件与泳池互动（classes/swimming-events.twee / $swimmingskill）"
+    },
+    "s1:file:overworld-town/loc-school/classes/swimming-late.twee": {
+      "presetIds": [
+        "yl_d08_school_attendance_today_clear",
+        "yl_d08_guard_school_daily_attendance",
+        "yl_d08_guard_school_anti_detention"
+      ],
+      "notes": "游泳课迟到留堂处理与全勤免迟到保护（classes/swimming-late.twee）"
+    },
+    "s1:file:overworld-town/loc-school/classes/swimming.twee": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max",
+        "yl_d08_school_attendance_today_clear",
+        "yl_d08_guard_school_daily_attendance"
+      ],
+      "notes": "游泳日常课程与梅森教学（classes/swimming.twee / $daily.school.attended.swimming）"
+    },
+    "s1:file:overworld-town/loc-school/classroom-masturbation.twee": {
+      "presetIds": [
+        "yl_d08_school_lesson_slime_and_classroom",
+        "yl_d08_school_model_student_popular"
+      ],
+      "notes": "空教室暗线与课堂自慰/耳史莱姆事件（classroom-masturbation.twee）"
+    },
+    "s1:file:overworld-town/loc-school/detention.twee": {
+      "presetIds": [
+        "yl_d08_school_detention_leighton_trigger",
+        "yl_d08_school_notorious_delinquent_setup",
+        "yl_d08_school_model_student_popular",
+        "yl_d08_watcher_school_detention",
+        "yl_d08_guard_school_anti_detention"
+      ],
+      "notes": "校园留堂体罚、莱顿办公室戒尺与防留堂守护（detention.twee / $detention / School Detention）"
+    },
+    "s1:file:overworld-town/loc-school/english-play.twee": {
+      "presetIds": [
+        "yl_d08_english_play_100pct_prep",
+        "yl_d08_english_play_attend_trigger",
+        "yl_d08_watcher_english_play_readiness"
+      ],
+      "notes": "英语舞台剧选角、排练与市政厅首演（english-play.twee / $englishPlay / $englishPlayReadiness / Rich Hearts）"
+    },
+    "s1:file:overworld-town/loc-school/exam.twee": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max",
+        "yl_d08_school_exam_distinction_trigger",
+        "yl_d08_guard_school_cool_and_exam_keeper"
+      ],
+      "notes": "校园四科期末考理解度、难度与 Distinction 卓越评级（exam.twee / $science_exam..$history_exam）"
+    },
+    "s1:file:overworld-town/loc-school/fame.twee": {
+      "presetIds": [
+        "yl_d08_school_leighton_blackmail_trigger",
+        "yl_d08_school_model_student_popular"
+      ],
+      "notes": "校园名声公告板与莱顿拍照勒索机制（fame.twee / $schoolfameblackmail / Leighton Club Blackmail）"
+    },
+    "s1:file:overworld-town/loc-school/hallways.twee": {
+      "presetIds": [
+        "yl_d08_school_start_courtyard_entry",
+        "yl_d08_school_model_student_popular",
+        "yl_d08_guard_school_anti_detention"
+      ],
+      "notes": "学校走廊低人气/高违纪遭遇与校园状态枢纽（hallways.twee / $cool / $delinquency）"
+    },
+    "s1:file:overworld-town/loc-school/infirmary.twee": {
+      "presetIds": [
+        "yl_d08_school_infirmary_visit"
+      ],
+      "notes": "校园医务室诊治、校医与角色专属剧情（infirmary.twee / School Infirmary）"
+    },
+    "s1:file:overworld-town/loc-school/inspections.twee": {
+      "presetIds": [
+        "yl_d08_school_inspection_breast_trigger",
+        "yl_d08_school_inspection_pussy_trigger",
+        "yl_d08_school_inspection_penis_trigger"
+      ],
+      "notes": "校园风纪仪容检查全三线（Breast / Pussy / Penis Inspection）"
+    },
+    "s1:file:overworld-town/loc-school/library-functions.js": {
+      "presetIds": [
+        "yl_d08_library_books_and_forbidden_prep",
+        "yl_d08_library_overdue_book_criminal_prep"
+      ],
+      "notes": "校园图书馆借还逻辑与角色排程辅助（library-functions.js / $studyBooks）"
+    },
+    "s1:file:overworld-town/loc-school/library-widgets.twee": {
+      "presetIds": [
+        "yl_d08_library_books_and_forbidden_prep",
+        "yl_d08_library_overdue_book_criminal_prep"
+      ],
+      "notes": "校园图书馆组件与借书计数控制（library-widgets.twee / $book_rent_timer）"
+    },
+    "s1:file:overworld-town/loc-school/library.twee": {
+      "presetIds": [
+        "yl_d08_library_books_and_forbidden_prep",
+        "yl_d08_library_overdue_book_criminal_prep",
+        "yl_d08_library_scarlet_book_trigger",
+        "yl_d08_library_olive_book_trigger",
+        "yl_d08_library_kylar_sancta_vexatio_trigger"
+      ],
+      "notes": "学校图书馆借还/偷书、双禁书入口与凯拉尔祭坛线索调查（library.twee / $studyBooks / $kylar_altar_library）"
+    },
+    "s1:file:overworld-town/loc-school/lockers.twee": {
+      "presetIds": [
+        "yl_d08_school_lockers_and_gloryhole_prep",
+        "yl_d08_school_lockers_visit"
+      ],
+      "notes": "学校储物柜潜撬与书包自动存取（lockers.twee / School Lockers / $lock / $autoLockerEnabled）"
+    },
+    "s1:file:overworld-town/loc-school/main.twee": {
+      "presetIds": [
+        "yl_d08_school_start_courtyard_entry",
+        "yl_d08_school_model_student_popular",
+        "yl_d08_school_attendance_today_clear"
+      ],
+      "notes": "学校前院与后院主枢纽入口（loc-school/main.twee / School Front Courtyard）"
+    },
+    "s1:file:overworld-town/loc-school/maths-project.twee": {
+      "presetIds": [
+        "yl_d08_maths_competition_100pct_prep",
+        "yl_d08_maths_competition_attend_trigger",
+        "yl_d08_watcher_maths_chance"
+      ],
+      "notes": "数学竞赛解题、兴奋剂绑架支线与市政厅决赛（maths-project.twee / $mathsproject / $mathschance / $mathsstim）"
+    },
+    "s1:file:overworld-town/loc-school/roof.twee": {
+      "presetIds": [
+        "yl_d08_school_model_student_popular",
+        "yl_d08_school_notorious_delinquent_setup",
+        "yl_d08_guard_school_anti_detention"
+      ],
+      "notes": "学校天台惠特尼霸凌与校园声望联动（roof.twee / $bullytimer / $cool）"
+    },
+    "s1:file:overworld-town/loc-school/school-project-widgets.twee": {
+      "presetIds": [
+        "yl_d08_science_fair_all_3_projects_ready",
+        "yl_d08_maths_competition_100pct_prep",
+        "yl_d08_english_play_100pct_prep"
+      ],
+      "notes": "三大限时校际项目公共状态与胜率公式组件（school-project-widgets.twee）"
+    },
+    "s1:file:overworld-town/loc-school/science-project.twee": {
+      "presetIds": [
+        "yl_d08_science_fair_all_3_projects_ready",
+        "yl_d08_science_fair_attend_trigger",
+        "yl_d08_watcher_science_fair_days"
+      ],
+      "notes": "科学展三大课题整合与市政厅评奖（science-project.twee / Science Fair / Thesis Offence）"
+    },
+    "s1:file:overworld-town/loc-school/special-night.twee": {
+      "presetIds": [
+        "yl_d08_school_lockers_and_gloryhole_prep",
+        "yl_d08_school_night_pool_party_trigger"
+      ],
+      "notes": "校园夜闯与深夜泳池派对潜入（special-night.twee / School Night Pool Party / $schoolNightPoolParty）"
+    },
+    "s1:file:overworld-town/loc-school/special-olive.twee": {
+      "presetIds": [
+        "yl_d08_library_olive_book_trigger",
+        "yl_d08_library_books_and_forbidden_prep"
+      ],
+      "notes": "橄榄绿禁书《Pinch》完整剧目线（special-olive.twee / Olive Book 1 / $oliveExitPassage）"
+    },
+    "s1:file:overworld-town/loc-school/special-scarlet.twee": {
+      "presetIds": [
+        "yl_d08_library_scarlet_book_trigger",
+        "yl_d08_library_books_and_forbidden_prep"
+      ],
+      "notes": "绯红禁书《Raul and Janet》完整剧目线（special-scarlet.twee / ScarletBook1 / $scarletExitPassage）"
+    },
+    "s1:file:overworld-town/loc-school/toilets-gloryhole.twee": {
+      "presetIds": [
+        "yl_d08_school_lockers_and_gloryhole_prep",
+        "yl_d08_school_toilets_gloryhole_trigger"
+      ],
+      "notes": "校园洗手间暗洞玩法与校工巡查冷却（toilets-gloryhole.twee / $school_gloryhole_intro / $janitor_check）"
+    },
+    "s1:file:overworld-town/loc-school/toilets-widgets.twee": {
+      "presetIds": [
+        "yl_d08_school_lockers_and_gloryhole_prep",
+        "yl_d08_school_toilets_gloryhole_trigger"
+      ],
+      "notes": "校园洗手间随机遭遇与组件（toilets-widgets.twee）"
+    },
+    "s1:file:overworld-town/loc-school/toilets.twee": {
+      "presetIds": [
+        "yl_d08_school_toilets_gloryhole_trigger",
+        "yl_d08_school_lockers_and_gloryhole_prep"
+      ],
+      "notes": "校园男女洗手间主入口与遭遇（toilets.twee / School Toilets）"
+    },
+    "s1:file:overworld-town/loc-school/widgets-events.twee": {
+      "presetIds": [
+        "yl_d08_school_model_student_popular",
+        "yl_d08_school_notorious_delinquent_setup",
+        "yl_d08_guard_school_anti_detention"
+      ],
+      "notes": "校园随机事件与霸凌/声望检定组件（loc-school/widgets-events.twee）"
+    },
+    "s1:file:overworld-town/loc-school/widgets.twee": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max",
+        "yl_d08_school_attendance_today_clear",
+        "yl_d08_library_books_and_forbidden_prep"
+      ],
+      "notes": "校园核心课程/借书/学业公共组件（loc-school/widgets.twee）"
+    },
+    "s1:file:overworld-town/loc-temple/bunk.twee": {
+      "presetIds": [
+        "yl_d08_temple_initiate_and_monk_advancement",
+        "yl_d08_temple_cloister_and_sparring_visit"
+      ],
+      "notes": "圣殿宿舍床位与衣柜解锁（loc-temple/bunk.twee / $wardrobes.temple.unlocked）"
+    },
+    "s1:file:overworld-town/loc-temple/cloister.twee": {
+      "presetIds": [
+        "yl_d08_temple_cloister_and_sparring_visit",
+        "yl_d08_temple_initiate_and_monk_advancement"
+      ],
+      "notes": "修道院隐廊探索与短棍/长鞭双武器对练（loc-temple/cloister.twee / $temple_cloister_progress / $temple_weapon）"
+    },
+    "s1:file:overworld-town/loc-temple/confess.twee": {
+      "presetIds": [
+        "yl_d08_temple_bishop_confession_truth_trigger",
+        "yl_d08_temple_dual_rites_spear_and_divine_prep"
+      ],
+      "notes": "圣殿忏悔室听忏计数与主教真相线（loc-temple/confess.twee / $confessionsTaken / $temple_confessor_intro / Withering Truth）"
+    },
+    "s1:file:overworld-town/loc-temple/events.twee": {
+      "presetIds": [
+        "yl_d08_temple_divine_tf_trigger",
+        "yl_d08_temple_dual_rites_spear_and_divine_prep"
+      ],
+      "notes": "圣殿随机事件、天使赐福与堕天使/恶魔圣殿互动（loc-temple/events.twee / eventstemple）"
+    },
+    "s1:file:overworld-town/loc-temple/garden.twee": {
+      "presetIds": [
+        "yl_d08_temple_initiate_and_monk_advancement",
+        "yl_d08_temple_cloister_and_sparring_visit",
+        "yl_d08_guard_temple_grace_and_grounds_keeper"
+      ],
+      "notes": "圣殿地下花园维护与恩典积累（loc-temple/garden.twee / $temple_garden）"
+    },
+    "s1:file:overworld-town/loc-temple/library.twee": {
+      "presetIds": [
+        "yl_d08_temple_scriptorium_calligrapher_max",
+        "yl_d08_temple_scriptorium_visit_trigger",
+        "yl_d08_watcher_temple_calligraphy"
+      ],
+      "notes": "0.5.13 圣殿抄经室、书法等级与 Temple Calligrapher 特质（loc-temple/library.twee / $temple_calligraphy / Nothing Copied）"
+    },
+    "s1:file:overworld-town/loc-temple/main.twee": {
+      "presetIds": [
+        "yl_d08_temple_initiate_and_monk_advancement",
+        "yl_d08_temple_chastity_exam_and_allowance_ready",
+        "yl_d08_temple_trial_of_purity_trigger",
+        "yl_d08_temple_trial_of_anguish_trigger",
+        "yl_d08_temple_chastity_service_trigger",
+        "yl_d08_temple_wall_hole_arcade_trigger",
+        "yl_d08_temple_sydney_pure_rite_trigger",
+        "yl_d08_temple_sydney_corrupt_rite_trigger",
+        "yl_d08_watcher_temple_chastity_timer"
+      ],
+      "notes": "圣殿主大厅：纯洁试炼、苦痛试炼、贞洁检查与 £4,000 津贴、双仪式、贞操服务与海岛长矛任务（loc-temple/main.twee）"
+    },
+    "s1:file:overworld-town/loc-temple/prayer.twee": {
+      "presetIds": [
+        "yl_d08_temple_initiate_and_monk_advancement",
+        "yl_d08_temple_dual_rites_spear_and_divine_prep"
+      ],
+      "notes": "圣殿祷告秘室准入（花园与宿舍 100%）与深度祷告冷却管理（loc-temple/prayer.twee）"
+    },
+    "s1:file:overworld-town/loc-temple/quarters.twee": {
+      "presetIds": [
+        "yl_d08_temple_initiate_and_monk_advancement",
+        "yl_d08_temple_cloister_and_sparring_visit",
+        "yl_d08_guard_temple_grace_and_grounds_keeper"
+      ],
+      "notes": "圣殿宿舍清扫与潜行机制（loc-temple/quarters.twee / $temple_quarters）"
+    },
+    "s1:file:overworld-town/loc-temple/science-project.twee": {
+      "presetIds": [
+        "yl_d08_science_fair_all_3_projects_ready",
+        "yl_d08_watcher_science_fair_days"
+      ],
+      "notes": "圣殿外墙粉色地衣科学课题采样（loc-temple/science-project.twee / $sciencelichentemple）"
+    },
+    "s1:file:overworld-town/loc-temple/soup-kitchen.twee": {
+      "presetIds": [
+        "yl_d08_temple_soup_kitchen_volunteer_visit"
+      ],
+      "notes": "圣殿周六汤厨房施粥义工与里弗食谱/数学辅导（loc-temple/soup-kitchen.twee / Soup Kitchen / $soup_kitchen_known）"
+    },
+    "s1:file:overworld-town/loc-temple/widgets.twee": {
+      "presetIds": [
+        "yl_d08_temple_initiate_and_monk_advancement",
+        "yl_d08_temple_chastity_exam_and_allowance_ready",
+        "yl_d08_temple_divine_tf_trigger",
+        "yl_d08_watcher_temple_grace",
+        "yl_d08_watcher_temple_chastity_timer",
+        "yl_d08_guard_temple_grace_and_grounds_keeper"
+      ],
+      "notes": "圣殿核心初始化（inittemple）、恩典与圣殿转化事件组件（loc-temple/widgets.twee）"
+    },
+    "s2:journal:science_fair": {
+      "presetIds": [
+        "yl_d08_science_fair_all_3_projects_ready",
+        "yl_d08_science_fair_attend_trigger",
+        "yl_d08_watcher_science_fair_days"
+      ],
+      "notes": "日志区块 Science Fair：科学展倒计时与三大课题 100% 胜率整备及监控"
+    },
+    "s2:journal:maths_competition": {
+      "presetIds": [
+        "yl_d08_maths_competition_100pct_prep",
+        "yl_d08_maths_competition_attend_trigger",
+        "yl_d08_watcher_maths_chance"
+      ],
+      "notes": "日志区块 Maths Competition：数学竞赛胜率、灵感与兴奋剂整备及监控"
+    },
+    "s2:journal:english_play": {
+      "presetIds": [
+        "yl_d08_english_play_100pct_prep",
+        "yl_d08_english_play_attend_trigger",
+        "yl_d08_watcher_english_play_readiness"
+      ],
+      "notes": "日志区块 English Play：英语舞台剧三人排练准备度与首演入口及监控"
+    },
+    "s2:quest:school_day": {
+      "presetIds": [
+        "yl_d08_school_attendance_today_clear",
+        "yl_d08_school_start_courtyard_entry",
+        "yl_d08_watcher_school_delinquency",
+        "yl_d08_guard_school_daily_attendance"
+      ],
+      "notes": "questmarkers.js school day：上学日出勤提醒（$daily.school.attended）与防逃课守护"
+    },
+    "s2:quest:tomorrow": {
+      "presetIds": [
+        "yl_d08_school_attendance_today_clear",
+        "yl_d08_watcher_school_cool"
+      ],
+      "notes": "questmarkers.js tomorrow：次日上学日程提醒与校园状态监控"
+    },
+    "s2:quest:no_school": {
+      "presetIds": [
+        "yl_d08_school_attendance_today_clear",
+        "yl_d08_watcher_school_cool"
+      ],
+      "notes": "questmarkers.js no school：无课日兜底日程与校园人气监控"
+    },
+    "s2:quest:science_fair": {
+      "presetIds": [
+        "yl_d08_science_fair_all_3_projects_ready",
+        "yl_d08_science_fair_attend_trigger",
+        "yl_d08_watcher_science_fair_days"
+      ],
+      "notes": "questmarkers.js science fair：科学竞赛当日（$scienceprojectdays === 0）参展直达与监控"
+    },
+    "s2:quest:science_fair_tomorrow": {
+      "presetIds": [
+        "yl_d08_watcher_science_fair_days",
+        "yl_d08_science_fair_all_3_projects_ready"
+      ],
+      "notes": "questmarkers.js science fair tomorrow：科学竞赛倒计时天数监控与赛前冲刺整备"
+    },
+    "s2:quest:maths_competition": {
+      "presetIds": [
+        "yl_d08_maths_competition_100pct_prep",
+        "yl_d08_maths_competition_attend_trigger",
+        "yl_d08_watcher_maths_chance"
+      ],
+      "notes": "questmarkers.js maths competition：数学竞赛当日（$mathsprojectdays === 0）参赛直达与监控"
+    },
+    "s2:quest:maths_competition_tomorrow": {
+      "presetIds": [
+        "yl_d08_watcher_maths_chance",
+        "yl_d08_maths_competition_100pct_prep"
+      ],
+      "notes": "questmarkers.js maths competition tomorrow：数学竞赛次日预告胜率监控与赛前整备"
+    },
+    "s2:quest:english_play": {
+      "presetIds": [
+        "yl_d08_english_play_100pct_prep",
+        "yl_d08_english_play_attend_trigger",
+        "yl_d08_watcher_english_play_readiness"
+      ],
+      "notes": "questmarkers.js english play：英语话剧当日（17:00-21:00）市政厅首演直达与监控"
+    },
+    "s2:quest:english_play_tomorrow": {
+      "presetIds": [
+        "yl_d08_watcher_english_play_readiness",
+        "yl_d08_english_play_100pct_prep"
+      ],
+      "notes": "questmarkers.js english play tomorrow：英语话剧次日预告排练度监控与整备"
+    },
+    "s3:debug:Events:4:school_start": {
+      "presetIds": [
+        "yl_d08_school_start_courtyard_entry",
+        "yl_d08_school_attendance_today_clear"
+      ],
+      "notes": "debug-menu.js School Start：晨间 08:30 上学直达学校前院"
+    },
+    "s3:debug:Events:33:leighton_office_spank": {
+      "presetIds": [
+        "yl_d08_school_detention_leighton_trigger",
+        "yl_d08_school_notorious_delinquent_setup"
+      ],
+      "notes": "debug-menu.js Leighton Office Spank（$detention = 55 / School Detention）"
+    },
+    "s3:debug:Events:42:leighton_sex": {
+      "presetIds": [
+        "yl_d08_school_leighton_blackmail_trigger",
+        "yl_d08_school_detention_leighton_trigger"
+      ],
+      "notes": "debug-menu.js Leighton Sex：校长办公室拍摄与交易事件"
+    },
+    "s3:debug:Events:43:leighton_forced": {
+      "presetIds": [
+        "yl_d08_school_leighton_blackmail_trigger",
+        "yl_d08_school_detention_leighton_trigger"
+      ],
+      "notes": "debug-menu.js Leighton Forced：校长办公室勒索强制对峙事件"
+    },
+    "s3:debug:Events:55:hole_in_wall": {
+      "presetIds": [
+        "yl_d08_temple_wall_hole_arcade_trigger"
+      ],
+      "notes": "debug-menu.js Hole in wall：圣殿赎罪墙洞净化仪式（Temple Arcade 2）"
+    },
+    "s3:debug:Events:73:pussy_inspection": {
+      "presetIds": [
+        "yl_d08_school_inspection_pussy_trigger"
+      ],
+      "notes": "debug-menu.js Pussy Inspection：校园女生下身风纪检查"
+    },
+    "s3:debug:Events:74:penis_inspection": {
+      "presetIds": [
+        "yl_d08_school_inspection_penis_trigger"
+      ],
+      "notes": "debug-menu.js Penis Inspection：校园男生下身风纪检查"
+    },
+    "s3:debug:Events:75:breast_inspection": {
+      "presetIds": [
+        "yl_d08_school_inspection_breast_trigger"
+      ],
+      "notes": "debug-menu.js Breast Inspection：校园胸部风纪检查"
+    },
+    "s3:debug:Events:76:science_class_exposure": {
+      "presetIds": [
+        "yl_d08_school_notorious_delinquent_setup",
+        "yl_d08_school_lesson_slime_and_classroom"
+      ],
+      "notes": "debug-menu.js Science Class Exposure（$scienceprogression = 3 / $delinquency >= 600）"
+    },
+    "s3:debug:Events:83:temple_initiate": {
+      "presetIds": [
+        "yl_d08_temple_initiate_and_monk_advancement",
+        "yl_d08_temple_trial_of_purity_trigger"
+      ],
+      "notes": "debug-menu.js Temple Initiate（inittemple / $temple_rank / $grace / $temple_chastity_timer）"
+    },
+    "s3:debug:Events:132:raul_and_janet_book_event": {
+      "presetIds": [
+        "yl_d08_library_scarlet_book_trigger"
+      ],
+      "notes": "debug-menu.js Raul and Janet Book Event（ScarletBook1 / special-scarlet.twee）"
+    },
+    "s3:debug:Events:133:olive_book_event": {
+      "presetIds": [
+        "yl_d08_library_olive_book_trigger"
+      ],
+      "notes": "debug-menu.js Olive Book Event（Olive Book 1 / special-olive.twee）"
+    },
+    "s3:debug:Character:66:delinquency": {
+      "presetIds": [
+        "yl_d08_school_notorious_delinquent_setup",
+        "yl_d08_school_model_student_popular",
+        "yl_d08_watcher_school_delinquency"
+      ],
+      "notes": "debug-menu.js Delinquency（$delinquency 满值/清零调节与监控）"
+    },
+    "s3:debug:Character:67:detention": {
+      "presetIds": [
+        "yl_d08_school_notorious_delinquent_setup",
+        "yl_d08_school_model_student_popular",
+        "yl_d08_watcher_school_detention"
+      ],
+      "notes": "debug-menu.js Detention（$detention 调节与监控）"
+    },
+    "s3:debug:Character:68:school_skills": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max"
+      ],
+      "notes": "debug-menu.js School Skills（$school / $science / $maths / $english / $history / 四科特质）"
+    },
+    "s3:debug:Character:69:school_exam_skill": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max",
+        "yl_d08_school_exam_distinction_trigger"
+      ],
+      "notes": "debug-menu.js School Exam Skill（$science_exam / $maths_exam / $english_exam / $history_exam）"
+    },
+    "s3:debug:Character:72:school_status_up": {
+      "presetIds": [
+        "yl_d08_school_model_student_popular",
+        "yl_d08_watcher_school_cool"
+      ],
+      "notes": "debug-menu.js School Status Up（$cool = 400）"
+    },
+    "s3:debug:Character:73:school_status_down": {
+      "presetIds": [
+        "yl_d08_school_notorious_delinquent_setup",
+        "yl_d08_watcher_school_cool"
+      ],
+      "notes": "debug-menu.js School Status Down（$cool = 0）"
+    },
+    "s3:debug:Character:122:bully_timer": {
+      "presetIds": [
+        "yl_d08_school_notorious_delinquent_setup",
+        "yl_d08_school_model_student_popular"
+      ],
+      "notes": "debug-menu.js Bully Timer（$bullytimer = 100 / $bullytimeroutside = 100）"
+    },
+    "s3:cheat:cheats_characterstats:characteristics_school_skills": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max",
+        "yl_d08_school_exam_distinction_trigger"
+      ],
+      "notes": "cheats.twee 校园四大学科（英语/数学/科学/历史）与期末考理解度调节"
+    },
+    "s3:cheat:cheats_npcs:reputation_regional_reputation_school": {
+      "presetIds": [
+        "yl_d08_school_model_student_popular",
+        "yl_d08_school_notorious_delinquent_setup",
+        "yl_d08_watcher_school_cool",
+        "yl_d08_watcher_school_delinquency",
+        "yl_d08_watcher_school_detention",
+        "yl_d08_guard_school_anti_detention",
+        "yl_d08_guard_school_cool_and_exam_keeper"
+      ],
+      "notes": "cheats.twee 9 大区域声望 ③：校园人气、违纪、留堂、传闻与自动守护"
+    },
+    "s4:feat:distinction": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max",
+        "yl_d08_school_exam_distinction_trigger"
+      ],
+      "notes": "base-system/widgets.twee [distinction_stat] -> Distinction（单次期末考卓越评级）"
+    },
+    "s4:feat:distinctive": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max",
+        "yl_d08_school_exam_distinction_trigger"
+      ],
+      "notes": "base-system/widgets.twee [distinction_stat] ($distinction_stat >= 5) -> Distinctive"
+    },
+    "s4:feat:distinguished": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max",
+        "yl_d08_school_exam_distinction_trigger"
+      ],
+      "notes": "base-system/widgets.twee [distinction_stat] ($distinction_stat >= 15) -> Distinguished"
+    },
+    "s4:feat:science_fair_winner": {
+      "presetIds": [
+        "yl_d08_science_fair_all_3_projects_ready",
+        "yl_d08_science_fair_attend_trigger",
+        "yl_d08_watcher_science_fair_days"
+      ],
+      "notes": "loc-school/science-project.twee -> Science Fair Winner"
+    },
+    "s4:feat:thesis_offence": {
+      "presetIds": [
+        "yl_d08_science_fair_all_3_projects_ready",
+        "yl_d08_science_fair_attend_trigger"
+      ],
+      "notes": "loc-school/science-project.twee [Science Fair Wrestle] ($physiqueSuccess) -> Thesis Offence"
+    },
+    "s4:feat:maths_competition_winner": {
+      "presetIds": [
+        "yl_d08_maths_competition_100pct_prep",
+        "yl_d08_maths_competition_attend_trigger",
+        "yl_d08_watcher_maths_chance"
+      ],
+      "notes": "loc-school/maths-project.twee -> Maths Competition Winner"
+    },
+    "s4:feat:rich_hearts": {
+      "presetIds": [
+        "yl_d08_english_play_100pct_prep",
+        "yl_d08_english_play_attend_trigger",
+        "yl_d08_watcher_english_play_readiness"
+      ],
+      "notes": "loc-school/english-play.twee ($englishPlayApproval >= 75) -> Rich Hearts"
+    },
+    "s4:feat:perfect_record": {
+      "presetIds": [
+        "yl_d08_school_academics_and_exams_max"
+      ],
+      "notes": "feats.js (science/maths/english/history >= 1000) -> Perfect Record"
+    },
+    "s4:feat:social_butterfly": {
+      "presetIds": [
+        "yl_d08_school_model_student_popular",
+        "yl_d08_watcher_school_cool"
+      ],
+      "notes": "feats.js ($cool >= 400) -> Social Butterfly"
+    },
+    "s4:feat:anti_social_moth": {
+      "presetIds": [
+        "yl_d08_school_notorious_delinquent_setup",
+        "yl_d08_watcher_school_cool"
+      ],
+      "notes": "feats.js ($cool <= 2) -> Unsocial Moth (Anti-Social Moth)"
+    },
+    "s4:feat:teachers_pet": {
+      "presetIds": [
+        "yl_d08_school_model_student_popular",
+        "yl_d08_watcher_school_delinquency"
+      ],
+      "notes": "feats.js ($delinquency <= 0) -> Teacher's Pet"
+    },
+    "s4:feat:teachers_nightmare": {
+      "presetIds": [
+        "yl_d08_school_notorious_delinquent_setup",
+        "yl_d08_watcher_school_delinquency"
+      ],
+      "notes": "feats.js ($delinquency >= 1000) -> Teacher's Nightmare"
+    },
+    "s4:feat:a_crime_most_foul": {
+      "presetIds": [
+        "yl_d08_library_overdue_book_criminal_prep",
+        "yl_d08_library_books_and_forbidden_prep"
+      ],
+      "notes": "bodywriting.twee (Book Criminal >:( tattoo after overdue book) -> A Crime Most Foul"
+    },
+    "s4:feat:sancta_vexatio": {
+      "presetIds": [
+        "yl_d08_library_kylar_sancta_vexatio_trigger",
+        "yl_d08_library_books_and_forbidden_prep",
+        "yl_d08_temple_scriptorium_calligrapher_max"
+      ],
+      "notes": "special-kylar/manor.twee [Manor Tape 4] -> Sancta Vexatio"
+    },
+    "s4:feat:wrong_size": {
+      "presetIds": [
+        "yl_d08_school_changing_room_swap_trigger"
+      ],
+      "notes": "loc-school/changing-rooms.twee [School Changing Swap] -> Wrong Size"
+    },
+    "s4:feat:breaking_the_stone": {
+      "presetIds": [
+        "yl_d08_danube_cult_investigation_prep",
+        "yl_d08_danube_cult_monolith_passage_trigger",
+        "yl_d08_watcher_danube_cult_progress"
+      ],
+      "notes": "loc-dance-studio/job.twee [Dance Job Stage Ritual Escape 3] -> Breaking the Stone"
+    },
+    "s4:feat:defy_the_night": {
+      "presetIds": [
+        "yl_d08_temple_trial_of_anguish_trigger",
+        "yl_d08_temple_initiate_and_monk_advancement",
+        "yl_d08_watcher_temple_grace"
+      ],
+      "notes": "loc-temple/main.twee [Temple Vigil 14] -> Defy the Night"
+    },
+    "s4:feat:withering_truth": {
+      "presetIds": [
+        "yl_d08_temple_bishop_confession_truth_trigger",
+        "yl_d08_temple_dual_rites_spear_and_divine_prep"
+      ],
+      "notes": "loc-temple/confess.twee (ask bishop 'who') -> Withering Truth"
+    },
+    "s4:feat:nothing_copied": {
+      "presetIds": [
+        "yl_d08_temple_scriptorium_calligrapher_max",
+        "yl_d08_temple_scriptorium_visit_trigger",
+        "yl_d08_watcher_temple_calligraphy"
+      ],
+      "notes": "loc-temple/library.twee ($temple_calligraphy >= 11) -> Nothing Copied"
+    }
+  }
+}
