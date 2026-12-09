@@ -1192,108 +1192,9 @@ test('CE_autoRepairClothesUI renders durability rows for non-naked worn clothes 
 });
 
 // =========================================================================
-// Slice 4: game/CE_yanling.twee
+// Slice 4: game/CE_yanling.twee (controlled mounts & strict XSS isolation)
 // =========================================================================
-test('yanling_mini_ui guards undefined $cccheat_name before checking .length', () => {
-  const h = createSugarCubeHarness({
-    V: {
-      swich_yanling: 1,
-      cccheat: ['cmd1', 'cmd2'],
-      // cccheat_name intentionally undefined
-    },
-  });
-  h.loadTwee('game/CE_yanling.twee');
-
-  const box = h.renderWidget('yanling_mini_ui', ['left'], 'CEstatebox');
-  assert.ok(box.querySelector('#YL_list'));
-  assert.deepEqual(Array.from(h.V.cccheat_name), ['言靈NO.1', '言靈NO.2']);
-  assert.equal(h.alerts.length, 1);
-});
-
-test('yanling_unset "編輯選中" only updates the selected entry, preserves unchanged names, and "查看选中" clears on 未选中', () => {
-  const h = createSugarCubeHarness({
-    V: {
-      swich_yanling: 1,
-      yanling_ui_hide: 0,
-      CE_YL_leftui_enable: true,
-      cccheat: ['cmdA', 'cmdB', 'cmdC'],
-      cccheat_name: ['A', 'B', 'C'],
-      cccheat_display: '',
-      cccheat_name_display: '',
-    },
-    hostMacros: {
-      CE_UiLists: () => {},
-    },
-  });
-  h.loadTwee('game/CE_yanling.twee');
-
-  // Create #CEstatebox so <<replace #CEstatebox>> works
-  const stateBox = h.document.createElement('div');
-  stateBox.id = 'CEstatebox';
-  h.root.appendChild(stateBox);
-
-  const panel = h.renderWidget('swich_yanling', [], 'CE_settingsDiv');
-
-  const getControls = () => {
-    const select = panel.querySelector('select[data-var="_cccount"]');
-    const textarea = panel.querySelector('#cccheatarea');
-    const nameInput = panel.querySelector('input[data-var="_cccheat_name"]');
-    const buttons = new Map(panel.querySelectorAll('button').map(b => [b.textContent, b]));
-    return { select, textarea, nameInput, buttons };
-  };
-
-  // 1) Edit "B" -> "B2" with "cmdB_v2": "A" and "C" must stay completely untouched!
-  {
-    const { select, textarea, nameInput, buttons } = getControls();
-    select.selectOption('B');
-    textarea.setTextValue('cmdB_v2');
-    nameInput.setTextValue('B2');
-    buttons.get('編輯選中').click();
-  }
-  assert.deepEqual(Array.from(h.V.cccheat), ['cmdA', 'cmdB_v2', 'cmdC']);
-  assert.deepEqual(Array.from(h.V.cccheat_name), ['A', 'B2', 'C']);
-
-  // 2) Edit content of "B2" while keeping name "B2": must NOT append "-1" to itself
-  {
-    const { select, textarea, nameInput, buttons } = getControls();
-    select.selectOption('B2');
-    textarea.setTextValue('cmdB_v3');
-    nameInput.setTextValue('B2');
-    buttons.get('編輯選中').click();
-  }
-  assert.deepEqual(Array.from(h.V.cccheat), ['cmdA', 'cmdB_v3', 'cmdC']);
-  assert.deepEqual(Array.from(h.V.cccheat_name), ['A', 'B2', 'C']);
-
-  // 3) Rename "B2" to "A" (collides with entry 0): dedupes only entry 1 -> "A-1"
-  {
-    const { select, textarea, nameInput, buttons } = getControls();
-    select.selectOption('B2');
-    textarea.setTextValue('cmdB_v3');
-    nameInput.setTextValue('A');
-    buttons.get('編輯選中').click();
-  }
-  assert.deepEqual(Array.from(h.V.cccheat_name), ['A', 'A-1', 'C']);
-
-  // 4) Clicking 查看选中 when 未选中 sets textarea value to "" (not "undefined")
-  {
-    const { select, textarea, buttons } = getControls();
-    textarea.setTextValue('stale');
-    select.selectOption('未选中');
-    buttons.get('查看选中').click();
-    assert.equal(getControls().textarea.value, '');
-  }
-
-  // 5) Deleting "A-1" removes only index 1
-  {
-    const { select, buttons } = getControls();
-    select.selectOption('A-1');
-    buttons.get('刪除选中').click();
-  }
-  assert.deepEqual(Array.from(h.V.cccheat), ['cmdA', 'cmdC']);
-  assert.deepEqual(Array.from(h.V.cccheat_name), ['A', 'C']);
-});
-
-test('yanling_mini_ui isolates raw $cccheat[_i] from SugarCube wikification, XSS, and unclosed tags in both modes', () => {
+test('swich_yanling and yanling_mini_ui isolate raw legacy $cccheat payloads from wikification, XSS, and unclosed tags', () => {
   const payloads = [
     '<<run globalThis.__yanlingPwned = true>>',
     '<img src="x" onerror="globalThis.__yanlingXss = true">',
@@ -1303,62 +1204,67 @@ test('yanling_mini_ui isolates raw $cccheat[_i] from SugarCube wikification, XSS
     V: {
       swich_yanling: 1,
       cccheat: payloads.slice(),
-      cccheat_name: ['p1', 'p2', 'p3'],
+      // cccheat_name intentionally undefined to ensure no crash or alert
+      cccheat_display: payloads[1],
+      cccheat_name_display: payloads[0],
     },
   });
   h.loadTwee('game/CE_yanling.twee');
 
+  const menuPanel = h.renderWidget('swich_yanling', [], 'CE_settingsDiv');
   const leftPanel = h.renderWidget('yanling_mini_ui', ['left'], 'CEstatebox');
-  const menuPanel = h.renderWidget('yanling_mini_ui', ['cheat_menu'], 'CE_settingsDiv');
 
   assert.equal(h.vmCtx.__yanlingPwned, undefined);
   assert.equal(h.vmCtx.__yanlingXss, undefined);
   assert.equal(h.xssTriggers.length, 0);
+  assert.equal(h.alerts.length, 0);
 
-  for (const panel of [leftPanel, menuPanel]) {
-    const details = panel.querySelector('#YL_list');
-    assert.ok(details, 'YL_list container must remain intact');
-    assert.equal(panel.querySelectorAll('img').length, 0, 'XSS img element must not be parsed into DOM');
-    const text = details.textContent;
-    for (let i = 0; i < payloads.length; i++) {
-      assert.equal(text.includes(`(${i + 1}) ${payloads[i]}`), true);
-    }
-  }
+  assert.ok(menuPanel.querySelector('#CE-yanling-panel-root'), 'swich_yanling must mount #CE-yanling-panel-root');
+  assert.ok(leftPanel.querySelector('#CE-yanling-sidebar-root'), 'yanling_mini_ui must mount #CE-yanling-sidebar-root');
+  assert.equal(menuPanel.querySelectorAll('img').length, 0, 'XSS img element must not be parsed into main panel DOM');
+  assert.equal(leftPanel.querySelectorAll('img').length, 0, 'XSS img element must not be parsed into sidebar DOM');
+  assert.equal(leftPanel.querySelectorAll('input').length, 0, 'sidebar light view must not render legacy inline code inputs');
+  assert.equal(leftPanel.querySelectorAll('select').length, 0, 'sidebar light view must not render legacy dropdown edit form');
 });
 
-test('yanling_move binds @value and @max on index inputs and reorders entries cleanly', () => {
+test('yanling_mini_ui "管理言灵" button routes to the unified yanling tab and delegates sidebar mount safely', () => {
+  let opened = 0;
+  let renderedRootId = null;
   const h = createSugarCubeHarness({
     V: {
       swich_yanling: 1,
-      cccheat: ['cmdA', 'cmdB', 'cmdC'],
-      cccheat_name: ['A', 'B', 'C'],
-      fromIndex: 2,
-      toIndex: 3,
+      CE_LastTab: 'quickTab',
     },
-    hostMacros: {
-      CE_UiLists: () => {},
+    setup: {
+      CEYanlingUI: {
+        renderSidebar(root, hostWin) {
+          renderedRootId = root.id;
+          const badge = hostWin.document.createElement('span');
+          badge.className = 'CE-yanling-sidebar-badge';
+          badge.textContent = '<img src=x onerror="globalThis.__badgeXss=true">';
+          root.appendChild(badge);
+        },
+      },
+    },
+    globals: {
+      CEiconClicked() {
+        opened += 1;
+      },
     },
   });
   h.loadTwee('game/CE_yanling.twee');
-  const stateBox = h.document.createElement('div');
-  stateBox.id = 'CEstatebox';
-  h.root.appendChild(stateBox);
 
-  const panel = h.renderWidget('yanling_move', [], 'CE_settingsDiv');
-  const fromInput = panel.querySelector('#fromIndexInput');
-  const toInput = panel.querySelector('#toIndexInput');
-  assert.ok(fromInput && toInput);
-  assert.equal(fromInput.getAttribute('value'), '2');
-  assert.equal(toInput.getAttribute('value'), '3');
-  assert.equal(fromInput.getAttribute('min'), '1');
-  assert.equal(fromInput.getAttribute('max'), '3');
-  assert.equal(toInput.getAttribute('max'), '3');
+  const box = h.renderWidget('yanling_mini_ui', ['left'], 'CEstatebox');
+  assert.equal(renderedRootId, 'CE-yanling-sidebar-root');
+  assert.equal(h.xssTriggers.length, 0);
+  assert.equal(h.vmCtx.__badgeXss, undefined);
+  assert.equal(box.querySelectorAll('img').length, 0);
 
-  const moveBtn = panel.querySelectorAll('button').find(b => b.textContent === '更新言靈索引');
-  assert.ok(moveBtn);
-  moveBtn.click();
-  assert.deepEqual(Array.from(h.V.cccheat), ['cmdA', 'cmdC', 'cmdB']);
-  assert.deepEqual(Array.from(h.V.cccheat_name), ['A', 'C', 'B']);
+  const manageBtn = box.querySelectorAll('button').find(b => b.textContent.trim() === '管理言灵');
+  assert.ok(manageBtn, 'yanling_mini_ui must expose controlled 管理言灵 button');
+  manageBtn.click();
+  assert.equal(h.V.CE_LastTab, 'yanling');
+  assert.equal(opened, 1);
 });
 
 // =========================================================================
@@ -1530,7 +1436,10 @@ test('P0 UI panel static invariants hold across all 5 twee files', () => {
   const yanling = readText('game/CE_yanling.twee');
   assert.equal(/\(\s*_j\s*\)\s*\$cccheat\[_i\]/.test(yanling), false, 'CE_yanling.twee must not bare-wikify $cccheat[_i]');
   assert.equal(/value="<<=|max="<<=/.test(yanling), false, 'CE_yanling.twee must use @value/@max instead of <<= inside attributes');
-  assert.equal(yanling.includes('$cccheat_name is undefined or not Array.isArray($cccheat_name) or $cccheat_name.length isnot $cccheat.length'), true);
+  assert.equal(yanling.includes('$cccheat'), false, 'CE_yanling.twee must not interpolate legacy $cccheat directly');
+  assert.equal(/innerHTML\s*=/.test(yanling), false, 'CE_yanling.twee must not assign innerHTML');
+  assert.equal(yanling.includes('CE-yanling-panel-root'), true, 'CE_yanling.twee must mount #CE-yanling-panel-root');
+  assert.equal(yanling.includes('CE-yanling-sidebar-root'), true, 'CE_yanling.twee must mount #CE-yanling-sidebar-root');
 
   const tattoo = readText('game/CE_tattoo_widget.twee');
   assert.equal(/<span class="blue">_CE_tattoo_text<\/span>/.test(tattoo), false, 'CE_tattoo #result must not bare-wikify _CE_tattoo_text');

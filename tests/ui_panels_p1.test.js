@@ -2001,13 +2001,14 @@ test('milk_released_setting preserves $milk_releasedFIX_MIN/MAX across off->on t
 // =========================================================================
 // Slice 10: game/Widgets cheat_extended.twee
 // =========================================================================
-test('quick_yanling sets "default" fangs and numeric 0 for cleared hypnosis fields', () => {
+test('CE_traitGuardSwitches and quick_yanling alias retain only the 5 permanent switches with autocheck', () => {
   const h = createSugarCubeHarness({
     V: {
-      passage: 'Bedroom',
-      hypnosis: 5,
-      hypnosis_traits: { scream: 3, cover: 2, deviancy: 4 },
-      transformationParts: { traits: { fangs: 'disabled' } },
+      CE_nectarKeeperEnabled: true,
+      swich_extraStatusRestore: false,
+      CE_VarHook_enable: true,
+      CE_noAngelBanishLoss: true,
+      CE_lockOxygenEnabled: false,
     },
     hostMacros: {
       printmoney: () => {},
@@ -2015,24 +2016,24 @@ test('quick_yanling sets "default" fangs and numeric 0 for cleared hypnosis fiel
   });
   h.loadTwee('game/Widgets cheat_extended.twee');
 
-  const panel = h.renderWidget('quick_yanling', [], 'CE_settingsDiv');
-  const links = new Map(panel.querySelectorAll('a').map(a => [a.textContent.trim(), a]));
-
-  links.get('长獠牙').click();
-  assert.equal(h.V.transformationParts.traits.fangs, 'default');
-
-  links.get('去除催眠暗示').click();
-  assert.equal(h.V.hypnosis, 0);
-  assert.equal(Number.isNaN(h.V.hypnosis + 1), false);
-
-  links.get('去除渴望特质').click();
-  assert.equal(h.V.hypnosis_traits.scream, 0);
-
-  links.get('去除炫耀特质').click();
-  assert.equal(h.V.hypnosis_traits.cover, 0);
-
-  links.get('去除异种癖特质').click();
-  assert.equal(h.V.hypnosis_traits.deviancy, 0);
+  for (const widgetName of ['CE_traitGuardSwitches', 'quick_yanling']) {
+    const panel = h.renderWidget(widgetName, [], 'CE_settingsDiv');
+    assert.deepEqual(h.unclosedHtmlTags, [], `${widgetName} must have zero unclosed HTML tags`);
+    const checkboxes = panel.querySelectorAll('input[type="checkbox"]');
+    assert.deepEqual(
+      checkboxes.map(cb => [cb.getAttribute('data-var'), cb.checked]),
+      [
+        ['$CE_nectarKeeperEnabled', true],
+        ['$swich_extraStatusRestore', false],
+        ['$CE_VarHook_enable', true],
+        ['$CE_noAngelBanishLoss', true],
+        ['$CE_lockOxygenEnabled', false],
+      ],
+    );
+    assert.equal(panel.querySelectorAll('details').length, 0, `${widgetName} must not render retired hardcoded quick-yanling links`);
+    const links = panel.querySelectorAll('a').map(a => a.textContent.trim());
+    assert.deepEqual(links, ['狀態控制'], `${widgetName} must keep only the 狀態控制 cross-link`);
+  }
 });
 
 test('brothel_basement_setting multiplies from base price without compounding across repeated clicks', () => {
