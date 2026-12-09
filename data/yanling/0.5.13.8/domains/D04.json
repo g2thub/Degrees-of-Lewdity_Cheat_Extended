@@ -1,0 +1,541 @@
+{
+  "schemaVersion": 1,
+  "dolVersion": "0.5.13.8",
+  "domainId": "D04",
+  "presetFile": "scripts/CE_YanlingPresets_D04.js",
+  "bindings": {
+    "s1:dir:03-JavaScript/04-Pregnancy": {
+      "presetIds": [
+        "yl_d04_preg_enable_all_and_ovulate",
+        "yl_d04_preg_contraception_and_reset",
+        "yl_d04_preg_hospital_ultrasound_scene",
+        "yl_d04_preg_hospital_birth_scene",
+        "yl_d04_parasite_broodmother_and_notebook"
+      ],
+      "notes": "DoL 0.5.13.8 V.pregnancies/V.childRecords 统一妊娠引擎与寄生虫妊娠引擎"
+    },
+    "s1:dir:base-system/pregnancy": {
+      "presetIds": [
+        "yl_d04_preg_nursery_scene",
+        "yl_d04_parasite_broodmother_and_notebook",
+        "yl_d04_parasite_givebirth_scene",
+        "yl_d04_watcher_parasite_notebook",
+        "yl_d04_guard_auto_feed_containers"
+      ],
+      "notes": "妊娠事件、育儿室、寄生虫分娩与容器培育系统"
+    },
+    "s1:dir:overworld-town/special-nightmares": {
+      "presetIds": [
+        "yl_d04_nightmare_suppress_all",
+        "yl_d04_nightmare_unlock_all_prereqs",
+        "yl_d04_nightmare_eden",
+        "yl_d04_nightmare_bird",
+        "yl_d04_nightmare_alex",
+        "yl_d04_nightmare_harper",
+        "yl_d04_nightmare_corrupt_sydney",
+        "yl_d04_nightmare_wraith",
+        "yl_d04_nightmare_witch",
+        "yl_d04_nightmare_office",
+        "yl_d04_nightmare_gwylan",
+        "yl_d04_nightmare_mine",
+        "yl_d04_guard_suppress_nightmares"
+      ],
+      "notes": "全部 10 大主题噩梦精准直达、前置备妥与屏蔽守护"
+    },
+    "s1:file:03-JavaScript/04-Pregnancy/child-generator.js": {
+      "presetIds": ["yl_d04_preg_enable_all_and_ovulate", "yl_d04_preg_hospital_birth_scene"],
+      "notes": "子代基因与胎数生成逻辑（V.childRecords）"
+    },
+    "s1:file:03-JavaScript/04-Pregnancy/children-story-functions.js": {
+      "presetIds": ["yl_d04_preg_nursery_scene"],
+      "notes": "育儿室子女互动函数（Childrens Home）"
+    },
+    "s1:file:03-JavaScript/04-Pregnancy/conception.js": {
+      "presetIds": ["yl_d04_preg_enable_all_and_ovulate", "yl_d04_preg_contraception_and_reset"],
+      "notes": "受孕着床、V.cumLoads 与 V.pendingPregnancies"
+    },
+    "s1:file:03-JavaScript/04-Pregnancy/eligibility.js": {
+      "presetIds": ["yl_d04_preg_enable_all_and_ovulate", "yl_d04_preg_contraception_and_reset"],
+      "notes": "V.settings.*Pregnancy*Enabled 与受孕资格判定"
+    },
+    "s1:file:03-JavaScript/04-Pregnancy/parasite.js": {
+      "presetIds": ["yl_d04_parasite_broodmother_and_notebook", "yl_d04_parasite_givebirth_scene", "yl_d04_parasite_body_clear_all"],
+      "notes": "V.sexStats.anus.pregnancy 寄生虫受精、4 槽母体与孵化"
+    },
+    "s1:file:03-JavaScript/04-Pregnancy/pregnancy-constants.js": {
+      "presetIds": ["yl_d04_preg_enable_all_and_ovulate", "yl_d04_preg_contraception_and_reset"],
+      "notes": "生理周期排卵窗口、避孕剂量与孕期常量"
+    },
+    "s1:file:03-JavaScript/04-Pregnancy/pregnancy-lifecycle.js": {
+      "presetIds": ["yl_d04_preg_enable_all_and_ovulate", "yl_d04_preg_hospital_birth_scene", "yl_d04_preg_wolf_and_npc_scene"],
+      "notes": "主角与 NPC 妊娠推进、产后恢复与分娩结算"
+    },
+    "s1:file:03-JavaScript/04-Pregnancy/pregnancy-macros.js": {
+      "presetIds": ["yl_d04_preg_hospital_ultrasound_scene", "yl_d04_preg_hospital_birth_scene"],
+      "notes": "产检 B 超与分娩界面宏（Pregnancy ultrasound / birthUi）"
+    },
+    "s1:file:03-JavaScript/04-Pregnancy/pregnancy-migration.js": {
+      "presetIds": ["yl_d04_preg_contraception_and_reset", "yl_d04_preg_hospital_ultrasound_scene"],
+      "notes": "DoL 0.5.13.8 新妊娠数据结构兼容维护"
+    },
+    "s1:file:03-JavaScript/04-Pregnancy/pregnancy-records.js": {
+      "presetIds": ["yl_d04_preg_hospital_ultrasound_scene", "yl_d04_preg_hospital_birth_scene", "yl_d04_preg_wolf_and_npc_scene"],
+      "notes": "V.pregnancies 与 V.childRecords 核心记录管理"
+    },
+    "s1:file:03-JavaScript/04-Pregnancy/story-functions.js": {
+      "presetIds": ["yl_d04_preg_hospital_ultrasound_scene", "yl_d04_preg_nursery_scene"],
+      "notes": "妊娠剧情查询与育儿室展示辅助"
+    },
+    "s1:file:03-JavaScript/transformations-state.js": {
+      "presetIds": ["yl_d04_tf_demon_full", "yl_d04_tf_clear_all", "yl_d04_watcher_transform_demon"],
+      "notes": "Transformations 状态默认值与恶魔转化监控"
+    },
+    "s1:file:03-JavaScript/transformations-ui.js": {
+      "presetIds": [
+        "yl_d04_tf_cat_full",
+        "yl_d04_tf_wolf_full",
+        "yl_d04_tf_cow_full",
+        "yl_d04_tf_harpy_flight_full",
+        "yl_d04_tf_fox_full",
+        "yl_d04_tf_angel_full",
+        "yl_d04_tf_fallen_angel_full",
+        "yl_d04_tf_demon_full",
+        "yl_d04_tf_clear_all"
+      ],
+      "notes": "8 条转化外观部件与显示控制（$transformationParts）"
+    },
+    "s1:file:04-Variables/pregnancyVar.twee": {
+      "presetIds": ["yl_d04_preg_enable_all_and_ovulate", "yl_d04_parasite_broodmother_and_notebook", "yl_d04_watcher_parasite_notebook"],
+      "notes": "$pregnancyStats 与 $container 培育容器变量体系"
+    },
+    "s1:file:base-system/parasites.twee": {
+      "presetIds": [
+        "yl_d04_parasite_body_clear_all",
+        "yl_d04_earslime_calm_and_complete",
+        "yl_d04_earslime_purge_complete",
+        "yl_d04_earslime_amalgam_max",
+        "yl_d04_watcher_earslime_corruption",
+        "yl_d04_watcher_earslime_growth",
+        "yl_d04_guard_suppress_earslime_control"
+      ],
+      "notes": "$parasite 体表寄生虫与 $earSlime 堕落生长体系"
+    },
+    "s1:file:base-system/pregnancy/children-events.twee": {
+      "presetIds": ["yl_d04_preg_nursery_scene"],
+      "notes": "Childrens Home 育儿室与玩具存储事件"
+    },
+    "s1:file:base-system/pregnancy/children.twee": {
+      "presetIds": ["yl_d04_preg_nursery_scene"],
+      "notes": "子女命名、年龄与互动控件"
+    },
+    "s1:file:base-system/pregnancy/containers.twee": {
+      "presetIds": [
+        "yl_d04_parasite_broodmother_and_notebook",
+        "yl_d04_parasite_givebirth_scene",
+        "yl_d04_watcher_parasite_notebook",
+        "yl_d04_guard_auto_feed_containers"
+      ],
+      "notes": "卧室鱼缸 / 湖泊池塘 / 农场谷仓培育容器与寄生虫图鉴"
+    },
+    "s1:file:base-system/pregnancy/events.twee": {
+      "presetIds": ["yl_d04_parasite_broodmother_and_notebook", "yl_d04_parasite_givebirth_scene"],
+      "notes": "寄生虫诊疗事件、母体发现与图鉴统计"
+    },
+    "s1:file:base-system/pregnancy/pregnancy-widgets.twee": {
+      "presetIds": ["yl_d04_preg_enable_all_and_ovulate", "yl_d04_preg_hospital_ultrasound_scene"],
+      "notes": "妊娠产检与胎动提示控件"
+    },
+    "s1:file:base-system/pregnancy/pregnancy.twee": {
+      "presetIds": ["yl_d04_preg_enable_all_and_ovulate", "yl_d04_preg_contraception_and_reset", "yl_d04_preg_hospital_birth_scene"],
+      "notes": "生理周期 menstruationCycle、分娩 birthUi 与孕期晨吐"
+    },
+    "s1:file:base-system/transformations.twee": {
+      "presetIds": [
+        "yl_d04_tf_cat_full",
+        "yl_d04_tf_wolf_full",
+        "yl_d04_tf_cow_full",
+        "yl_d04_tf_harpy_flight_full",
+        "yl_d04_tf_fox_full",
+        "yl_d04_tf_angel_full",
+        "yl_d04_tf_fallen_angel_full",
+        "yl_d04_tf_demon_full",
+        "yl_d04_tf_clear_all",
+        "yl_d04_tf_demon_redemption_prep"
+      ],
+      "notes": "全 8 条转化升降阶状态机与外观部件开关"
+    },
+    "s1:file:overworld-forest/loc-forestshop/gwylan-hypnosis.twee": {
+      "presetIds": [
+        "yl_d04_hypnosis_clear_all",
+        "yl_d04_hypnosis_full_traits_prep",
+        "yl_d04_hypnosis_gwylan_scene",
+        "yl_d04_watcher_hypnosis_level",
+        "yl_d04_guard_block_hypnosis_and_possession"
+      ],
+      "notes": "格威兰森林安神/缄默/安眠/洞察/移除催眠体系与 $hypnosis_traits"
+    },
+    "s1:file:overworld-forest/loc-wolfpack/pregnancyEvents.twee": {
+      "presetIds": ["yl_d04_preg_wolf_and_npc_scene"],
+      "notes": "狼洞妊娠、黑狼展示孕肚与狼群产崽事件"
+    },
+    "s1:file:overworld-forest/loc-wolfpack/pupsden.twee": {
+      "presetIds": ["yl_d04_preg_enable_all_and_ovulate", "yl_d04_preg_nursery_scene"],
+      "notes": "狼群幼崽洞穴（$knowsAboutDen=1）与育儿照料"
+    },
+    "s1:file:overworld-town/loc-compound/wraith.twee": {
+      "presetIds": [
+        "yl_d04_wraith_activate_and_schism_prep",
+        "yl_d04_wraith_pacify_and_exorcise",
+        "yl_d04_wraith_mirror_abduction_scene",
+        "yl_d04_watcher_wraith_state",
+        "yl_d04_guard_block_hypnosis_and_possession"
+      ],
+      "notes": "麋鹿街基地 Ivory Wraith 遭遇、附身与冷却概率控制"
+    },
+    "s1:file:overworld-town/loc-domus-homes/demon.twee": {
+      "presetIds": ["yl_d04_tf_demon_domus_preying"],
+      "notes": "宅邸街恶魔入户收割与营救孤儿（Domus Window）"
+    },
+    "s1:file:overworld-town/loc-hospital/parasite-removal.twee": {
+      "presetIds": ["yl_d04_parasite_body_clear_all", "yl_d04_parasite_hospital_removal_scene"],
+      "notes": "医院哈珀寄生虫电疗清除手术（Hospital Parasite）"
+    },
+    "s1:file:overworld-town/loc-school/classes/earslime-events.twee": {
+      "presetIds": ["yl_d04_earslime_calm_and_complete", "yl_d04_earslime_classroom_scene", "yl_d04_guard_suppress_earslime_control"],
+      "notes": "校园课堂耳史莱姆指令触发、逃课自慰与压制"
+    },
+    "s1:file:overworld-town/special-nightmares/main.twee": {
+      "presetIds": [
+        "yl_d04_nightmare_suppress_all",
+        "yl_d04_nightmare_eden",
+        "yl_d04_nightmare_bird",
+        "yl_d04_nightmare_alex",
+        "yl_d04_nightmare_harper",
+        "yl_d04_nightmare_corrupt_sydney",
+        "yl_d04_nightmare_wraith",
+        "yl_d04_nightmare_witch",
+        "yl_d04_nightmare_office",
+        "yl_d04_nightmare_gwylan",
+        "yl_d04_nightmare_mine"
+      ],
+      "notes": "全 10 大主题噩梦独立入口（L2 Catalog 核验）"
+    },
+    "s1:file:overworld-town/special-nightmares/widgets.twee": {
+      "presetIds": ["yl_d04_nightmare_suppress_all", "yl_d04_nightmare_unlock_all_prereqs", "yl_d04_guard_suppress_nightmares"],
+      "notes": "nightmareCheck 10 项触发前置、$nightmares 与 $nightmareTimer 控制"
+    },
+    "s1:file:special-masturbation/slime-control.js": {
+      "presetIds": ["yl_d04_earslime_calm_and_complete", "yl_d04_masturbation_audience_clear", "yl_d04_guard_suppress_earslime_control"],
+      "notes": "自慰围观人数（$masturbationAudience）与耳史莱姆强控脱困（$corruptionMasturbation）"
+    },
+    "s3:debug:Main:69:enable_basic_pregnancy_features": {
+      "presetIds": ["yl_d04_parasite_broodmother_and_notebook"],
+      "notes": "设置 $pregnancyStats.parasiteDoctorEvents>=2 启用寄生虫生育功能"
+    },
+    "s3:debug:Main:70:get_initial_mother_trait": {
+      "presetIds": ["yl_d04_parasite_broodmother_and_notebook"],
+      "notes": "设置 $sexStats.anus.pregnancy.motherStatus 激活母体槽位"
+    },
+    "s3:debug:Main:71:fertilise_new_eggs": {
+      "presetIds": ["yl_d04_parasite_broodmother_and_notebook"],
+      "notes": "设置寄生虫卵 fertilised=true 并待产"
+    },
+    "s3:debug:Main:72:pregnancy_progress_day": {
+      "presetIds": ["yl_d04_parasite_broodmother_and_notebook"],
+      "notes": "直接推进寄生虫妊娠至 daysLeft=0 可分娩态"
+    },
+    "s3:debug:Main:73:pregnancy_progress_week": {
+      "presetIds": ["yl_d04_parasite_broodmother_and_notebook"],
+      "notes": "直接跳过整周寄生虫培育周期至待产态"
+    },
+    "s3:debug:Main:74:set_all_pregnancy_events_to_next": {
+      "presetIds": ["yl_d04_parasite_broodmother_and_notebook"],
+      "notes": "将寄生体 fetus[*].timeLeft 设为 1 立即触发下次寄生事件"
+    },
+    "s3:debug:Main:76:get_pregnant_with_an_eel": {
+      "presetIds": ["yl_d04_parasite_broodmother_and_notebook"],
+      "notes": "植入已受精 Eel 寄生体"
+    },
+    "s3:debug:Main:77:get_pregnant_with_a_slime": {
+      "presetIds": ["yl_d04_parasite_broodmother_and_notebook"],
+      "notes": "植入已受精 Slime 寄生体"
+    },
+    "s3:debug:Main:78:get_pregnant_with_a_worm": {
+      "presetIds": ["yl_d04_parasite_broodmother_and_notebook"],
+      "notes": "植入已受精 Worm 寄生体"
+    },
+    "s3:debug:Main:79:get_pregnant_with_a_tentacle": {
+      "presetIds": ["yl_d04_parasite_broodmother_and_notebook"],
+      "notes": "植入已受精 Pale Tentacle 寄生体"
+    },
+    "s3:debug:Main:81:repair_pregnancy_objects": {
+      "presetIds": ["yl_d04_preg_contraception_and_reset", "yl_d04_parasite_broodmother_and_notebook"],
+      "notes": "安全维护容器与寄生虫妊娠对象字段"
+    },
+    "s3:debug:Main:82:reset_pregnancy_objects": {
+      "presetIds": ["yl_d04_preg_contraception_and_reset", "yl_d04_parasite_body_clear_all"],
+      "notes": "重置待着床记录、生理周期与寄生虫插槽"
+    },
+    "s3:debug:Main:85:get_pregnant_with_humans": {
+      "presetIds": ["yl_d04_preg_enable_all_and_ovulate", "yl_d04_preg_hospital_ultrasound_scene"],
+      "notes": "启用人类妊娠排卵或通过 L2 产检入口初始化人类妊娠记录"
+    },
+    "s3:debug:Main:86:get_pregnant_with_wolves": {
+      "presetIds": ["yl_d04_preg_enable_all_and_ovulate", "yl_d04_preg_wolf_and_npc_scene"],
+      "notes": "启用兽类妊娠排卵并直达狼洞妊娠剧情"
+    },
+    "s3:debug:Main:87:progress_pregnancy_to_the_end": {
+      "presetIds": ["yl_d04_preg_hospital_birth_scene", "yl_d04_preg_bailey_labour_prep"],
+      "notes": "直达临产分娩流程或备妥收租临产条件"
+    },
+    "s3:debug:Main:88:end_pregnancy_and_send_children_to_default_locat": {
+      "presetIds": ["yl_d04_preg_hospital_birth_scene", "yl_d04_preg_nursery_scene"],
+      "notes": "完成医院分娩并将子女送至孤儿院/狼洞育儿室"
+    },
+    "s3:debug:Main:91:get_robin_pregnant_with_pcs_children": {
+      "presetIds": ["yl_d04_preg_enable_all_and_ovulate"],
+      "notes": "启用具名 NPC 妊娠并清除罗宾避孕倾向"
+    },
+    "s3:debug:Main:92:get_whitney_pregnant_with_black_wolf_pups": {
+      "presetIds": ["yl_d04_preg_enable_all_and_ovulate", "yl_d04_preg_wolf_and_npc_scene"],
+      "notes": "启用具名 NPC 妊娠并清除惠特尼避孕倾向"
+    },
+    "s3:debug:Events:17:plantperson_test": {
+      "presetIds": ["yl_d04_plantperson_encounter_scene"],
+      "notes": "森林湖植物人超自然遭遇（L2 池内点播）"
+    },
+    "s3:debug:Events:18:hypnotist_test": {
+      "presetIds": ["yl_d04_hypnotist_test_scene"],
+      "notes": "直达 DoL 0.5.13.8 Hypnotist Test 催眠师演练"
+    },
+    "s3:debug:Events:19:pregnancy_belly_test": {
+      "presetIds": ["yl_d04_preg_belly_test_scene"],
+      "notes": "直达 DoL 0.5.13.8 Pregnancy Belly Test 孕肚预览场景"
+    },
+    "s3:debug:Events:82:demon_encounter": {
+      "presetIds": ["yl_d04_tf_demon_encounter_scene"],
+      "notes": "直达 DoL 0.5.13.8 Demon Start 恶魔遭遇测试"
+    },
+    "s3:debug:Events:96:summon_the_wraith": {
+      "presetIds": ["yl_d04_wraith_summon_scene"],
+      "notes": "血月直达 Wraith Test Start 镜前召唤象牙怨灵"
+    },
+    "s3:debug:Events:97:possessed_fight": {
+      "presetIds": ["yl_d04_wraith_possessed_fight_scene"],
+      "notes": "置零自控与附身态直达 Possessed Fight Test"
+    },
+    "s3:debug:Events:129:schism": {
+      "presetIds": ["yl_d04_wraith_activate_and_schism_prep", "yl_d04_wraith_schism_scene"],
+      "notes": "备妥湖底符文前置并直达《Schism》象牙怨灵往昔闪回"
+    },
+    "s3:debug:Character:61:chest_parasite": {
+      "presetIds": ["yl_d04_parasite_body_clear_all", "yl_d04_parasite_hospital_removal_scene"],
+      "notes": "胸部/乳头寄生虫清除与医院电疗去除"
+    },
+    "s3:debug:Character:62:penis_parasite": {
+      "presetIds": ["yl_d04_parasite_body_clear_all", "yl_d04_parasite_hospital_removal_scene"],
+      "notes": "阴茎/私处寄生虫清除与医院电疗去除"
+    },
+    "s3:debug:Character:63:chastity_parasite": {
+      "presetIds": ["yl_d04_parasite_body_clear_all"],
+      "notes": "贞操带内 $penilechastityparasite / $vaginalchastityparasite / $analchastityparasite 清除"
+    },
+    "s3:debug:Character:97:cat_up": {
+      "presetIds": ["yl_d04_tf_cat_full"],
+      "notes": "猫转化满阶激活（$cat=6）"
+    },
+    "s3:debug:Character:98:cat_build_up": {
+      "presetIds": ["yl_d04_tf_cat_full"],
+      "notes": "猫转化点数拉满（$catbuild=100）"
+    },
+    "s3:debug:Character:99:cat_off": {
+      "presetIds": ["yl_d04_tf_clear_all"],
+      "notes": "清除猫转化及全部转化"
+    },
+    "s3:debug:Character:100:wolf_off": {
+      "presetIds": ["yl_d04_tf_clear_all"],
+      "notes": "清除狼转化及全部转化"
+    },
+    "s3:debug:Character:101:wolf_up": {
+      "presetIds": ["yl_d04_tf_wolf_full"],
+      "notes": "狼转化满阶激活（$wolfgirl=6）"
+    },
+    "s3:debug:Character:102:wolf_build_up": {
+      "presetIds": ["yl_d04_tf_wolf_full"],
+      "notes": "狼转化点数拉满（$wolfbuild=100）"
+    },
+    "s3:debug:Character:103:wolf_build_down": {
+      "presetIds": ["yl_d04_tf_clear_all"],
+      "notes": "清零狼转化点数"
+    },
+    "s3:debug:Character:104:oh_for_fox_sake": {
+      "presetIds": ["yl_d04_tf_clear_all"],
+      "notes": "清除狐狸转化（$fox=0）"
+    },
+    "s3:debug:Character:105:go_fox_yourself": {
+      "presetIds": ["yl_d04_tf_fox_full"],
+      "notes": "狐狸转化满阶激活（$fox=6）"
+    },
+    "s3:debug:Character:106:fox_build_up": {
+      "presetIds": ["yl_d04_tf_fox_full"],
+      "notes": "狐狸转化点数拉满（$foxbuild=100）"
+    },
+    "s3:debug:Character:107:fox_build_down": {
+      "presetIds": ["yl_d04_tf_clear_all"],
+      "notes": "清零狐狸转化点数"
+    },
+    "s3:debug:Character:108:cow_build_up": {
+      "presetIds": ["yl_d04_tf_cow_full"],
+      "notes": "奶牛转化点数拉满并扩充产奶/精液上限"
+    },
+    "s3:debug:Character:109:cow_build_down": {
+      "presetIds": ["yl_d04_tf_clear_all"],
+      "notes": "清零奶牛转化点数并恢复上限"
+    },
+    "s3:debug:Character:110:angel_build_up": {
+      "presetIds": ["yl_d04_tf_angel_full"],
+      "notes": "天使转化点数拉满（$angel=6, $angelbuild=100）"
+    },
+    "s3:debug:Character:111:angel_build_down": {
+      "presetIds": ["yl_d04_tf_clear_all"],
+      "notes": "清零天使转化点数"
+    },
+    "s3:debug:Character:112:demon_build_up": {
+      "presetIds": ["yl_d04_tf_demon_full"],
+      "notes": "恶魔转化点数拉满（$demon=6, $demonbuild=100）"
+    },
+    "s3:debug:Character:113:demon_build_down": {
+      "presetIds": ["yl_d04_tf_clear_all", "yl_d04_tf_demon_redemption_prep"],
+      "notes": "降低恶魔点数或备妥恶魔赎罪回归人类前置"
+    },
+    "s3:cheat:cheats_charactervisual:parasites_body_parasites": {
+      "presetIds": ["yl_d04_parasite_body_clear_all", "yl_d04_earslime_purge_complete", "yl_d04_earslime_amalgam_max"],
+      "notes": "体表与耳部寄生虫一键管理"
+    },
+    "s3:cheat:cheats_charactervisual:transformations_transformation_types_points": {
+      "presetIds": [
+        "yl_d04_tf_cat_full",
+        "yl_d04_tf_wolf_full",
+        "yl_d04_tf_cow_full",
+        "yl_d04_tf_harpy_flight_full",
+        "yl_d04_tf_fox_full",
+        "yl_d04_tf_angel_full",
+        "yl_d04_tf_fallen_angel_full",
+        "yl_d04_tf_demon_full",
+        "yl_d04_tf_clear_all",
+        "yl_d04_watcher_transform_demon"
+      ],
+      "notes": "全 8 条转化形态一键切换与监控"
+    },
+    "s3:cheat:cheats_other:pregnancy_parasitic_non_parasitic_impregnation": {
+      "presetIds": [
+        "yl_d04_preg_enable_all_and_ovulate",
+        "yl_d04_preg_contraception_and_reset",
+        "yl_d04_preg_hospital_ultrasound_scene",
+        "yl_d04_preg_hospital_birth_scene",
+        "yl_d04_parasite_broodmother_and_notebook"
+      ],
+      "notes": "寄生虫妊娠、正常妊娠、生理周期与 NPC 妊娠快捷管理"
+    },
+    "s4:feat:neko": {
+      "presetIds": ["yl_d04_tf_cat_full"],
+      "notes": "成就「Purrfect」：$cat>=6"
+    },
+    "s4:feat:wolf": {
+      "presetIds": ["yl_d04_tf_wolf_full"],
+      "notes": "成就「Howl at the Moon」：$wolfgirl>=6"
+    },
+    "s4:feat:cattle": {
+      "presetIds": ["yl_d04_tf_cow_full"],
+      "notes": "成就「Mess With the Bull...」：$cow>=6"
+    },
+    "s4:feat:harpy": {
+      "presetIds": ["yl_d04_tf_harpy_flight_full"],
+      "notes": "成就「Fly Like an Eagle」：$harpy>=6"
+    },
+    "s4:feat:fox": {
+      "presetIds": ["yl_d04_tf_fox_full"],
+      "notes": "成就「You Sly Fox」：$fox>=6"
+    },
+    "s4:feat:angel": {
+      "presetIds": ["yl_d04_tf_angel_full"],
+      "notes": "成就「Walk Like an Angel」：$angel>=6"
+    },
+    "s4:feat:fallen_angel": {
+      "presetIds": ["yl_d04_tf_fallen_angel_full"],
+      "notes": "成就「Falling, Falling, Falling...」：$fallenangel>=2"
+    },
+    "s4:feat:demon": {
+      "presetIds": ["yl_d04_tf_demon_full"],
+      "notes": "成就「Devilish Looks」：$demon>=6"
+    },
+    "s4:feat:broodmother_host": {
+      "presetIds": ["yl_d04_parasite_broodmother_and_notebook", "yl_d04_parasite_givebirth_scene"],
+      "notes": "成就「Broodmother Host」：母体 4 槽与双性寄生体"
+    },
+    "s4:feat:top_broodmother_host": {
+      "presetIds": ["yl_d04_parasite_broodmother_and_notebook", "yl_d04_parasite_givebirth_scene"],
+      "notes": "成就「Top Broodmother Host」：speed<60 完美活跃度寄生体"
+    },
+    "s4:feat:broodmother_zoologist": {
+      "presetIds": ["yl_d04_parasite_broodmother_and_notebook", "yl_d04_watcher_parasite_notebook"],
+      "notes": "成就「Broodmother Zoologist」：parasiteBook=3 + 全 14 种 + Pale/Metal 2 变种"
+    },
+    "s4:feat:miracle_of_life": {
+      "presetIds": ["yl_d04_preg_hospital_birth_scene"],
+      "notes": "成就「Miracle of Life」：完成首次主角分娩"
+    },
+    "s4:feat:first_fatherhood": {
+      "presetIds": ["yl_d04_preg_enable_all_and_ovulate", "yl_d04_preg_wolf_and_npc_scene"],
+      "notes": "成就「First Fatherhood」：使 NPC 怀孕并完成分娩"
+    },
+    "s4:feat:hail_mary": {
+      "presetIds": ["yl_d04_preg_hospital_birth_scene"],
+      "notes": "成就「Hail Mary」：保持阴道贞洁状态下分娩"
+    },
+    "s4:feat:bicycle_mother": {
+      "presetIds": ["yl_d04_preg_hospital_birth_scene"],
+      "notes": "成就「Bicycle Mother」：多潜在生父下完成分娩"
+    },
+    "s4:feat:life_comes_in_threes": {
+      "presetIds": ["yl_d04_preg_hospital_birth_scene"],
+      "notes": "成就「Life Comes in Threes」：生下人类三胞胎"
+    },
+    "s4:feat:life_begins_when_you_least_expect": {
+      "presetIds": ["yl_d04_preg_enable_all_and_ovulate", "yl_d04_preg_hospital_birth_scene"],
+      "notes": "成就「Life Begins When You Least Expect」：启用肛门妊娠并分娩"
+    },
+    "s4:feat:diversity_of_life": {
+      "presetIds": ["yl_d04_preg_enable_all_and_ovulate", "yl_d04_preg_hospital_birth_scene", "yl_d04_preg_wolf_and_npc_scene"],
+      "notes": "成就「Diversity of Life」：多物种分娩生育（人类/狼/鹰）"
+    },
+    "s4:feat:pregnant_pause": {
+      "presetIds": ["yl_d04_preg_bailey_labour_prep"],
+      "notes": "成就「Pregnant Pause」：贝利收租对峙期间临产打断"
+    },
+    "s4:feat:catch_the_wind": {
+      "presetIds": ["yl_d04_tf_harpy_flight_full", "yl_d04_tf_harpy_flight_scene"],
+      "notes": "成就「Catch the Wind」：哈比满阶并解锁羽翼飞行（$birdFly=1）"
+    },
+    "s4:feat:the_value_of_pain": {
+      "presetIds": ["yl_d04_tf_demon_domus_preying"],
+      "notes": "成就「The Value of Pain」：恶魔入户收割时营救孤儿（Domus Window）"
+    },
+    "s4:feat:bewitching_echoes": {
+      "presetIds": ["yl_d04_tf_demon_bukkake_frenzy_prep"],
+      "notes": "成就「Bewitching Echoes」：恶魔狂欢秀观众疯狂前置（$brothel_show_crazed>=3, $brothel_show_security>=6）"
+    },
+    "s4:feat:ear_slime_lover": {
+      "presetIds": ["yl_d04_earslime_amalgam_max", "yl_d04_watcher_earslime_corruption"],
+      "notes": "成就「Ear Slime Lover」：$earSlime.corruption>=100"
+    },
+    "s4:feat:ear_slime_amalgam": {
+      "presetIds": ["yl_d04_earslime_amalgam_max", "yl_d04_watcher_earslime_growth"],
+      "notes": "成就「Ear Slime Amalgam」：$earSlime.corruption>=100 且 $earSlime.growth>=200"
+    },
+    "s4:feat:the_path_to_redemption": {
+      "presetIds": ["yl_d04_tf_demon_redemption_prep"],
+      "notes": "成就「The Path to Redemption」：$demonFeat=true, $demon=1, $demonbuild=0 触发 demonDown0"
+    }
+  }
+}
