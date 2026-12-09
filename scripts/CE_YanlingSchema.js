@@ -71,6 +71,35 @@
         "!=": "不等于",
     });
 
+    const OPERATOR_DISPLAY_SYMBOLS = Object.freeze({
+        ">": ">",
+        ">=": ">=",
+        "<": "<",
+        "<=": "<=",
+        "=": "=",
+        "!=": "≠",
+    });
+
+    const OPERATOR_ALIASES = Object.freeze({
+        "==": "=",
+        "===": "=",
+        "≠": "!=",
+        "!==": "!=",
+        "<>": "!=",
+        "≥": ">=",
+        "≤": "<=",
+    });
+
+    const TRIGGER_LABELS = Object.freeze({
+        passage: "每次过场检查",
+        day: "每日检查",
+    });
+
+    const LOGIC_LABELS = Object.freeze({
+        and: "全部满足 (AND)",
+        or: "任一满足 (OR)",
+    });
+
     let idCounter = 0;
 
     function isPlainObject(value) {
@@ -127,11 +156,15 @@
             || blockId === "run_code";
     }
 
-    function canUseInAutoGuard(item) {
+    function canUseInAutoGuard(item, registry) {
         if (!item || typeof item !== "object") return false;
         if (item.kind === "code") return false;
         if (item.source !== undefined || item.codeMode !== undefined || item.highRisk === true) return false;
-        if (Array.isArray(item.steps) && item.steps.some(isForbiddenCodeStep)) return false;
+        if (Array.isArray(item.steps)) {
+            if (item.steps.some(isForbiddenCodeStep)) return false;
+            const reg = resolveRegistry(registry);
+            if (reg && item.steps.some(step => isStepSceneJump(step, reg))) return false;
+        }
         return item.kind === "guard";
     }
 
@@ -213,22 +246,91 @@
         };
     }
 
+    function normalizeConditionOperator(rawOp) {
+        if (typeof rawOp !== "string") return "";
+        const trimmed = rawOp.trim();
+        if (!trimmed) return "";
+        const mapped = Object.prototype.hasOwnProperty.call(OPERATOR_ALIASES, trimmed)
+            ? OPERATOR_ALIASES[trimmed]
+            : trimmed;
+        return CONDITION_OPERATORS.includes(mapped) ? mapped : "";
+    }
+
+    function extractConditionMetricRef(rawCond) {
+        if (!rawCond || typeof rawCond !== "object") {
+            return { metricId: "", params: {} };
+        }
+        if (rawCond.metric && typeof rawCond.metric === "object") {
+            return normalizeMetricRef(rawCond.metric);
+        }
+        if (typeof rawCond.metric === "string" && rawCond.metric.trim()) {
+            return {
+                metricId: rawCond.metric.trim(),
+                params: sanitizeParams(rawCond.params),
+            };
+        }
+        return {
+            metricId: typeof rawCond.metricId === "string" ? rawCond.metricId.trim() : "",
+            params: sanitizeParams(rawCond.params),
+        };
+    }
+
     function normalizeCondition(rawCond) {
         if (!rawCond || typeof rawCond !== "object") {
             return { metricId: "", params: {}, op: ">=", value: 0 };
         }
-        const metricId = typeof rawCond.metricId === "string" ? rawCond.metricId.trim() : "";
-        const op = typeof rawCond.op === "string" && CONDITION_OPERATORS.includes(rawCond.op.trim())
-            ? rawCond.op.trim()
-            : ">=";
+        const metricRef = extractConditionMetricRef(rawCond);
+        const op = normalizeConditionOperator(rawCond.op) || ">=";
         let value = rawCond.value;
-        if (typeof value === "number" && !Number.isFinite(value)) value = 0;
-        if (value === undefined) value = 0;
+        if (typeof value === "number") {
+            if (!Number.isFinite(value)) value = 0;
+        } else if (typeof value === "string") {
+            value = value.trim();
+        } else if (typeof value !== "boolean") {
+            value = 0;
+        }
         return {
-            metricId,
-            params: sanitizeParams(rawCond.params),
+            metricId: metricRef.metricId,
+            params: metricRef.params,
             op,
             value,
+        };
+    }
+
+    function validateCondition(rawCond, registry) {
+        const errors = [];
+        if (!rawCond || typeof rawCond !== "object") {
+            return { ok: false, errors: ["条件配置必须是有效对象"], condition: normalizeCondition(null) };
+        }
+        if (rawCond.kind === "code" || rawCond.source !== undefined || rawCond.codeMode !== undefined || rawCond.highRisk === true) {
+            errors.push("自动守护条件禁止包含脚本代码");
+        }
+        const metricRef = extractConditionMetricRef(rawCond);
+        if (!metricRef.metricId) {
+            errors.push("缺少监控指标");
+        } else {
+            const metricCheck = validateMetricRef(metricRef, registry);
+            if (!metricCheck.ok) {
+                metricCheck.errors.forEach(err => errors.push(err));
+            }
+        }
+        const op = rawCond.op === undefined ? ">=" : normalizeConditionOperator(rawCond.op);
+        if (!op) {
+            errors.push(`比较符无效：${String(rawCond.op)}`);
+        }
+        const rawVal = rawCond.value;
+        const validValue = (typeof rawVal === "number" && Number.isFinite(rawVal))
+            || typeof rawVal === "boolean"
+            || (typeof rawVal === "string" && rawVal.trim() !== "");
+        if (!validValue) {
+            errors.push("条件阈值不能为空且必须是有效数字或文本");
+        }
+        const condition = normalizeCondition(rawCond);
+        if (op) condition.op = op;
+        return {
+            ok: errors.length === 0,
+            errors,
+            condition,
         };
     }
 
@@ -425,13 +527,19 @@
             if (rawItem.logic !== undefined && !LOGIC_MODES.includes(rawItem.logic)) {
                 errors.push(`不支持的条件逻辑组合：${String(rawItem.logic)}`);
             }
-            if (!Array.isArray(item.conditions) || item.conditions.length === 0) {
+            const rawConditions = Array.isArray(rawItem.conditions) ? rawItem.conditions : [];
+            if (rawConditions.length === 0) {
                 errors.push("自动守护至少需要 1 条触发条件");
             } else {
-                item.conditions.forEach((cond, idx) => {
-                    if (!cond.metricId) errors.push(`条件 ${idx + 1} 缺少监控指标`);
-                    if (!CONDITION_OPERATORS.includes(cond.op)) errors.push(`条件 ${idx + 1} 比较符无效`);
+                const cleanConditions = [];
+                rawConditions.forEach((rawCond, idx) => {
+                    const condCheck = validateCondition(rawCond, registry);
+                    if (!condCheck.ok) {
+                        condCheck.errors.forEach(err => errors.push(`条件 ${idx + 1}：${err}`));
+                    }
+                    cleanConditions.push(condCheck.condition);
                 });
+                item.conditions = cleanConditions;
             }
             if (!Array.isArray(item.steps) || item.steps.length === 0) {
                 errors.push("自动守护至少需要 1 个声明式动作步骤");
@@ -444,6 +552,9 @@
                     const stepCheck = validateStep(step, registry);
                     if (!stepCheck.ok) {
                         stepCheck.errors.forEach(err => errors.push(`守护步骤 ${idx + 1}：${err}`));
+                    }
+                    if (isStepSceneJump(step, registry)) {
+                        errors.push(`守护步骤 ${idx + 1}：自动守护仅支持「即时生效」声明式动作，不支持触发场景跳转`);
                     }
                     cleanSteps.push(stepCheck.step);
                 });
@@ -520,8 +631,10 @@
 
     function summarizeCondition(cond, registry) {
         if (!cond || typeof cond !== "object") return "未配置条件";
-        const metricLabel = summarizeMetricLabel({ metricId: cond.metricId, params: cond.params }, registry);
-        const opLabel = OPERATOR_LABELS[cond.op] || cond.op || "=";
+        const metricRef = extractConditionMetricRef(cond);
+        const metricLabel = summarizeMetricLabel(metricRef, registry);
+        const normOp = normalizeConditionOperator(cond.op) || cond.op || "=";
+        const opLabel = OPERATOR_LABELS[normOp] || normOp || "=";
         return `${metricLabel} ${opLabel} ${cond.value}`;
     }
 
@@ -562,11 +675,18 @@
         KIND_LABELS,
         EXECUTION_KIND_LABELS,
         OPERATOR_LABELS,
+        OPERATOR_DISPLAY_SYMBOLS,
+        TRIGGER_LABELS,
+        LOGIC_LABELS,
         generateId,
         sanitizeParams,
+        isForbiddenCodeStep,
         normalizeStep,
         validateStep,
+        normalizeConditionOperator,
+        extractConditionMetricRef,
         normalizeCondition,
+        validateCondition,
         normalizeMetricRef,
         validateMetricRef,
         normalizeYanling,
