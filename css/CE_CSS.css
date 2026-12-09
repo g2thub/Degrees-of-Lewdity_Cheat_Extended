@@ -1018,6 +1018,194 @@ margin: 0;                /* 消除額外 margin */
     color: #b4c2d4;
 }
 
+/* Code Yanling (高级代码言灵) & Legacy Save Migration */
+.CE-yanling-badge-high-risk {
+    border-color: rgba(235, 82, 82, 0.85);
+    background: rgba(235, 82, 82, 0.2);
+    color: #ff9c9c;
+}
+
+.CE-yanling-badge-code-mode {
+    border-color: rgba(176, 140, 240, 0.55);
+    color: #d6c0ff;
+}
+
+.CE-yanling-badge-legacy {
+    border-color: rgba(216, 176, 74, 0.55);
+    color: #ffe299;
+}
+
+.CE-yanling-code-advanced {
+    margin-top: 12px;
+    border: 1px solid rgba(235, 82, 82, 0.45);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: rgba(80, 16, 16, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.CE-yanling-code-advanced-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.CE-yanling-code-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.CE-yanling-code-editor-title {
+    font-weight: 700;
+    color: #ffb8b8;
+    font-size: 0.96em;
+}
+
+.CE-yanling-code-warning {
+    padding: 7px 10px;
+    border-radius: 5px;
+    border: 1px solid rgba(235, 82, 82, 0.6);
+    background: rgba(235, 82, 82, 0.12);
+    color: #ffc2c2;
+    font-size: 0.86em;
+}
+
+.CE-yanling-code-source-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.CE-yanling-code-textarea {
+    width: 100%;
+    min-height: 92px;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(0, 0, 0, 0.35);
+    color: #e6eef8;
+    font-family: monospace;
+    font-size: 0.88em;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.CE-yanling-code-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.CE-yanling-code-source,
+.CE-yanling-migration-source {
+    margin: 0;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(0, 0, 0, 0.4);
+    color: #dbe7f5;
+    font-family: monospace;
+    font-size: 0.84em;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.CE-yanling-sidebar-btn-code {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    border-color: rgba(235, 82, 82, 0.6);
+}
+
+.CE-yanling-sidebar-btn-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.CE-yanling-migration-banner {
+    border: 1px solid rgba(216, 176, 74, 0.65);
+    border-radius: 7px;
+    padding: 9px 11px;
+    background: rgba(216, 176, 74, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.CE-yanling-migration-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.CE-yanling-migration-text {
+    color: #ffe6a3;
+    font-size: 0.92em;
+    font-weight: 600;
+}
+
+.CE-yanling-migration-actions,
+.CE-yanling-migration-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.CE-yanling-migration-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(216, 176, 74, 0.4);
+}
+
+.CE-yanling-migration-hint {
+    font-size: 0.85em;
+    color: #f2ddb0;
+}
+
+.CE-yanling-migration-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.CE-yanling-migration-item {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.CE-yanling-migration-item-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.CE-yanling-migration-name {
+    font-weight: 600;
+    color: #f3f7fc;
+}
+
 @media (max-width: 640px) {
     .CE-yanling-block-item {
         flex-direction: column;
