@@ -1,0 +1,1224 @@
+{
+  "schemaVersion": 1,
+  "dolVersion": "0.5.13.8",
+  "domainId": "D11",
+  "presetFile": "scripts/CE_YanlingPresets_D11.js",
+  "bindings": {
+    "s1:dir:overworld-forest/loc-asylum": {
+      "presetIds": [
+        "yl_d11_asylum_status_and_escape_prep",
+        "yl_d11_asylum_intro_scene",
+        "yl_d11_asylum_depths_scene",
+        "yl_d11_asylum_escape_scene",
+        "yl_d11_watcher_asylum_status",
+        "yl_d11_guard_prevent_hospital_asylum_transfer"
+      ],
+      "notes": "森林精神病院全循环：评估/怀疑度/门禁卡/深层四大线与防转送守护"
+    },
+    "s1:dir:overworld-forest/loc-cabin": {
+      "presetIds": [
+        "yl_d11_eden_cabin_freedom_and_cage_prep",
+        "yl_d11_eden_cabin_scene",
+        "yl_d11_guard_monster_tower_and_eden_calm"
+      ],
+      "notes": "伊甸森林小屋自由度 ($edenfreedom=2)、设施满级与日常场景 (Eden Cabin)"
+    },
+    "s1:dir:overworld-forest/loc-lake/ivory": {
+      "presetIds": [
+        "yl_d11_ivory_prison_escape_prep",
+        "yl_d11_ivory_prison_scene"
+      ],
+      "notes": "象牙怨灵水下牢狱 ($wraithPrison / $possessed) 脱身筹码与 Lake Ruin Prison Intro 直达"
+    },
+    "s1:dir:overworld-forest/loc-tentacle-world": {
+      "presetIds": [
+        "yl_d11_tentacle_world_portal_and_lurker_prep",
+        "yl_d11_tentacle_escape_scene",
+        "yl_d11_tenyclus_arcade_scene"
+      ],
+      "notes": "触手平原传送门坐标 ($tentnorth/$tenteast)、异界森林潜伏者 ($tentacle_forest_lurker) 与 Tenyclus 入口"
+    },
+    "s1:dir:overworld-forest/loc-wolfpack": {
+      "presetIds": [
+        "yl_d11_wolfpack_alpha_leader_prep",
+        "yl_d11_wolfpack_cave_scene",
+        "yl_d11_watcher_wolfpack_harmony"
+      ],
+      "notes": "狼洞群体囚禁循环、头狼地位 ($wolfpackleader=1)、和谐/凶猛声望与 Wolf Cave 直达"
+    },
+    "s1:dir:overworld-plains/loc-bird": {
+      "presetIds": [
+        "yl_d11_bird_tower_full_nest_and_escape_prep",
+        "yl_d11_bird_tower_scene",
+        "yl_d11_guard_abduction_and_chase_shield"
+      ],
+      "notes": "巨鹰高塔巢穴全升级 ($bird.upgrades / $bird.hunts)、自由往返 ($syndromebird=1) 与 Bird Tower 直达"
+    },
+    "s1:dir:overworld-plains/loc-livestock": {
+      "presetIds": [
+        "yl_d11_livestock_escape_and_horse_prep",
+        "yl_d11_livestock_intro_scene",
+        "yl_d11_livestock_escape_scene",
+        "yl_d11_guard_abduction_and_chase_shield"
+      ],
+      "notes": "Remy 畜牧场服从/钥匙/围栏与谷仓挖洞 ($livestock.dig / $livestock.lock) 及马匹救援"
+    },
+    "s1:dir:overworld-town/loc-island": {
+      "presetIds": [
+        "yl_d11_island_full_survival_and_escape_prep",
+        "yl_d11_island_explore_scene",
+        "yl_d11_island_castle_infiltrate_scene",
+        "yl_d11_island_sail_escape_scene",
+        "yl_d11_watcher_island_raft",
+        "yl_d11_guard_island_tide_safety"
+      ],
+      "notes": "神秘孤岛 6 区域、营地王座、岛民面具/语言、镀金长矛 ($spear_vessel) 与木筏逃生 ($island.raft)"
+    },
+    "s1:dir:overworld-town/loc-monster-tower": {
+      "presetIds": [
+        "yl_d11_monster_tower_escape_prep",
+        "yl_d11_monster_tower_scene",
+        "yl_d11_endgame_avery_skyscraper_prep",
+        "yl_d11_endgame_avery_skyscraper_scene",
+        "yl_d11_watcher_avery_tower_progress",
+        "yl_d11_guard_monster_tower_and_eden_calm"
+      ],
+      "notes": "怪物塔梦魇深眠/床单绳脱逃 ($monsterTowerSheet=12) 与艾弗里摩天塔终局血月仪典 ($avery_tower)"
+    },
+    "s1:dir:overworld-town/loc-pirates": {
+      "presetIds": [
+        "yl_d11_pirates_mate_and_compass_prep",
+        "yl_d11_pirates_intro_scene",
+        "yl_d11_pirates_end_return_scene",
+        "yl_d11_watcher_pirates_status"
+      ],
+      "notes": "Zephyr 海盗船大副阶位 ($pirate_rank=1)、船员声望 ($pirate_status)、返港与黄金罗盘"
+    },
+    "s1:dir:overworld-town/loc-pound": {
+      "presetIds": [
+        "yl_d11_pound_alpha_and_liberator_prep",
+        "yl_d11_pound_runt_prep",
+        "yl_d11_pound_escape_scene",
+        "yl_d11_watcher_pound_status"
+      ],
+      "notes": "流浪狗收容所犬群声望 ($pound.status)、黑狗放生 ($pound.progress=4) 与破笼越狱"
+    },
+    "s1:dir:overworld-town/loc-prison": {
+      "presetIds": [
+        "yl_d11_prison_reputation_and_names",
+        "yl_d11_prison_breakout_and_sentence_prep",
+        "yl_d11_prison_escape_scene",
+        "yl_d11_watcher_prison_guards",
+        "yl_d11_watcher_prison_sentence",
+        "yl_d11_guard_prison_attention_and_shock_shield"
+      ],
+      "notes": "城镇监狱完整循环：工种/电击项圈/穿墙地洞/尖塔守望鹰群/鲨鱼牙与低注目守护"
+    },
+    "s1:dir:overworld-underground": {
+      "presetIds": [
+        "yl_d11_mines_revolt_and_deep_prep",
+        "yl_d11_underground_dig_and_robin_prep",
+        "yl_d11_sewers_morgan_escape_prep",
+        "yl_d11_sewers_morgan_scene",
+        "yl_d11_watcher_mines_bomb_progress"
+      ],
+      "notes": "地下大区总览：0.5.13 重构地下矿井、地下拍卖妓院与旧下水道 Morgan 逃脱线"
+    },
+    "s1:dir:overworld-underground/loc-mines": {
+      "presetIds": [
+        "yl_d11_mines_revolt_and_deep_prep",
+        "yl_d11_mines_revolt_bomb_scene",
+        "yl_d11_mines_escape_maze_scene",
+        "yl_d11_mines_rock_bottom_scene",
+        "yl_d11_watcher_mines_bomb_progress"
+      ],
+      "notes": "0.5.13 重构地下矿井三工种、起义暴动、迷宫逃脱与最深处紫钻洞穴"
+    },
+    "s1:dir:overworld-underground/loc-underground": {
+      "presetIds": [
+        "yl_d11_underground_dig_and_robin_prep",
+        "yl_d11_underground_intro_scene",
+        "yl_d11_underground_robin_rescue_scene"
+      ],
+      "notes": "地下拍卖妓院牢房挖洞逃脱 ($undergroundbrothel.escape=19) 与 Robin 同囚营救"
+    },
+    "s1:file:overworld-forest/loc-asylum/depths.twee": {
+      "presetIds": [
+        "yl_d11_asylum_status_and_escape_prep",
+        "yl_d11_asylum_depths_scene"
+      ],
+      "notes": "精神病院禁忌深层：档案室 ($asylum_office)、秘密花园 ($asylum_garden)、隧道 ($asylum_tunnels) 与镜面疗法 ($asylum_mirror)"
+    },
+    "s1:file:overworld-forest/loc-asylum/events.twee": {
+      "presetIds": [
+        "yl_d11_asylum_status_and_escape_prep",
+        "yl_d11_asylum_intro_scene",
+        "yl_d11_guard_prevent_hospital_asylum_transfer"
+      ],
+      "notes": "精神病院治疗/日常事件与怀疑度 ($suspicion / $asylumstatus) 守护"
+    },
+    "s1:file:overworld-forest/loc-asylum/main.twee": {
+      "presetIds": [
+        "yl_d11_asylum_status_and_escape_prep",
+        "yl_d11_asylum_intro_scene",
+        "yl_d11_asylum_escape_scene",
+        "yl_d11_watcher_asylum_status",
+        "yl_d11_guard_prevent_hospital_asylum_transfer"
+      ],
+      "notes": "精神病院主循环、哈珀评估/门禁卡 ($asylumkeycard) 与越狱直达 (Asylum Escape)"
+    },
+    "s1:file:overworld-forest/loc-asylum/widgets.twee": {
+      "presetIds": [
+        "yl_d11_asylum_status_and_escape_prep",
+        "yl_d11_asylum_intro_scene",
+        "yl_d11_asylum_escape_scene",
+        "yl_d11_watcher_asylum_status",
+        "yl_d11_guard_prevent_hospital_asylum_transfer"
+      ],
+      "notes": "精神病院主循环、哈珀评估/门禁卡 ($asylumkeycard) 与越狱直达 (Asylum Escape)"
+    },
+    "s1:file:overworld-forest/loc-cabin/events.twee": {
+      "presetIds": [
+        "yl_d11_eden_cabin_freedom_and_cage_prep",
+        "yl_d11_eden_cabin_scene",
+        "yl_d11_guard_monster_tower_and_eden_calm"
+      ],
+      "notes": "伊甸森林小屋自由度 ($edenfreedom=2)、设施满级与日常场景 (Eden Cabin)"
+    },
+    "s1:file:overworld-forest/loc-cabin/hunt.twee": {
+      "presetIds": [
+        "yl_d11_eden_cabin_freedom_and_cage_prep",
+        "yl_d11_eden_cabin_scene",
+        "yl_d11_guard_monster_tower_and_eden_calm"
+      ],
+      "notes": "伊甸森林小屋自由度 ($edenfreedom=2)、设施满级与日常场景 (Eden Cabin)"
+    },
+    "s1:file:overworld-forest/loc-cabin/intro.twee": {
+      "presetIds": [
+        "yl_d11_eden_cabin_freedom_and_cage_prep",
+        "yl_d11_eden_cabin_scene",
+        "yl_d11_guard_monster_tower_and_eden_calm"
+      ],
+      "notes": "伊甸森林小屋自由度 ($edenfreedom=2)、设施满级与日常场景 (Eden Cabin)"
+    },
+    "s1:file:overworld-forest/loc-cabin/main.twee": {
+      "presetIds": [
+        "yl_d11_eden_cabin_freedom_and_cage_prep",
+        "yl_d11_eden_cabin_scene",
+        "yl_d11_guard_monster_tower_and_eden_calm"
+      ],
+      "notes": "伊甸森林小屋自由度 ($edenfreedom=2)、设施满级与日常场景 (Eden Cabin)"
+    },
+    "s1:file:overworld-forest/loc-cabin/punishment.twee": {
+      "presetIds": [
+        "yl_d11_eden_cabin_freedom_and_cage_prep",
+        "yl_d11_guard_monster_tower_and_eden_calm"
+      ],
+      "notes": "伊甸铁笼惩罚解除 ($edenCagedEscape=false / $edendays=0) 与每日防铁笼守护"
+    },
+    "s1:file:overworld-forest/loc-cabin/widgets.twee": {
+      "presetIds": [
+        "yl_d11_eden_cabin_freedom_and_cage_prep",
+        "yl_d11_eden_cabin_scene",
+        "yl_d11_guard_monster_tower_and_eden_calm"
+      ],
+      "notes": "伊甸森林小屋自由度 ($edenfreedom=2)、设施满级与日常场景 (Eden Cabin)"
+    },
+    "s1:file:overworld-forest/loc-lake/ivory/main.twee": {
+      "presetIds": [
+        "yl_d11_ivory_prison_escape_prep",
+        "yl_d11_ivory_prison_scene"
+      ],
+      "notes": "象牙怨灵水下牢狱 ($wraithPrison / $possessed) 脱身筹码与 Lake Ruin Prison Intro 直达"
+    },
+    "s1:file:overworld-forest/loc-lake/ivory/schism.twee": {
+      "presetIds": [
+        "yl_d11_ivory_prison_escape_prep",
+        "yl_d11_ivory_prison_scene"
+      ],
+      "notes": "象牙怨灵水下牢狱 ($wraithPrison / $possessed) 脱身筹码与 Lake Ruin Prison Intro 直达"
+    },
+    "s1:file:overworld-forest/loc-lake/ivory/snatched.twee": {
+      "presetIds": [
+        "yl_d11_ivory_prison_escape_prep",
+        "yl_d11_ivory_prison_scene"
+      ],
+      "notes": "象牙怨灵水下牢狱 ($wraithPrison / $possessed) 脱身筹码与 Lake Ruin Prison Intro 直达"
+    },
+    "s1:file:overworld-forest/loc-lake/ivory/underwater-prison.twee": {
+      "presetIds": [
+        "yl_d11_ivory_prison_escape_prep",
+        "yl_d11_ivory_prison_scene"
+      ],
+      "notes": "象牙怨灵水下牢狱 ($wraithPrison / $possessed) 脱身筹码与 Lake Ruin Prison Intro 直达"
+    },
+    "s1:file:overworld-forest/loc-lake/ivory/widgets.twee": {
+      "presetIds": [
+        "yl_d11_ivory_prison_escape_prep",
+        "yl_d11_ivory_prison_scene"
+      ],
+      "notes": "象牙怨灵水下牢狱 ($wraithPrison / $possessed) 脱身筹码与 Lake Ruin Prison Intro 直达"
+    },
+    "s1:file:overworld-forest/loc-tentacle-world/forest.twee": {
+      "presetIds": [
+        "yl_d11_tentacle_world_portal_and_lurker_prep",
+        "yl_d11_tentacle_escape_scene",
+        "yl_d11_tenyclus_arcade_scene"
+      ],
+      "notes": "触手平原传送门坐标 ($tentnorth/$tenteast)、异界森林潜伏者 ($tentacle_forest_lurker) 与 Tenyclus 入口"
+    },
+    "s1:file:overworld-forest/loc-tentacle-world/main.twee": {
+      "presetIds": [
+        "yl_d11_tentacle_world_portal_and_lurker_prep",
+        "yl_d11_tentacle_escape_scene",
+        "yl_d11_tenyclus_arcade_scene"
+      ],
+      "notes": "触手平原传送门坐标 ($tentnorth/$tenteast)、异界森林潜伏者 ($tentacle_forest_lurker) 与 Tenyclus 入口"
+    },
+    "s1:file:overworld-forest/loc-wolfpack/events.twee": {
+      "presetIds": [
+        "yl_d11_wolfpack_alpha_leader_prep",
+        "yl_d11_wolfpack_cave_scene",
+        "yl_d11_watcher_wolfpack_harmony"
+      ],
+      "notes": "狼洞群体囚禁循环、头狼地位 ($wolfpackleader=1)、和谐/凶猛声望与 Wolf Cave 直达"
+    },
+    "s1:file:overworld-forest/loc-wolfpack/hunts.twee": {
+      "presetIds": [
+        "yl_d11_wolfpack_alpha_leader_prep",
+        "yl_d11_wolfpack_cave_scene",
+        "yl_d11_watcher_wolfpack_harmony"
+      ],
+      "notes": "狼洞群体囚禁循环、头狼地位 ($wolfpackleader=1)、和谐/凶猛声望与 Wolf Cave 直达"
+    },
+    "s1:file:overworld-forest/loc-wolfpack/introduction.twee": {
+      "presetIds": [
+        "yl_d11_wolfpack_alpha_leader_prep",
+        "yl_d11_wolfpack_cave_scene",
+        "yl_d11_watcher_wolfpack_harmony"
+      ],
+      "notes": "狼洞群体囚禁循环、头狼地位 ($wolfpackleader=1)、和谐/凶猛声望与 Wolf Cave 直达"
+    },
+    "s1:file:overworld-forest/loc-wolfpack/main.twee": {
+      "presetIds": [
+        "yl_d11_wolfpack_alpha_leader_prep",
+        "yl_d11_wolfpack_cave_scene",
+        "yl_d11_watcher_wolfpack_harmony"
+      ],
+      "notes": "狼洞群体囚禁循环、头狼地位 ($wolfpackleader=1)、和谐/凶猛声望与 Wolf Cave 直达"
+    },
+    "s1:file:overworld-forest/loc-wolfpack/widgets.twee": {
+      "presetIds": [
+        "yl_d11_wolfpack_alpha_leader_prep",
+        "yl_d11_wolfpack_cave_scene",
+        "yl_d11_watcher_wolfpack_harmony"
+      ],
+      "notes": "狼洞群体囚禁循环、头狼地位 ($wolfpackleader=1)、和谐/凶猛声望与 Wolf Cave 直达"
+    },
+    "s1:file:overworld-forest/loc-wolfpack/wolf.twee": {
+      "presetIds": [
+        "yl_d11_wolfpack_alpha_leader_prep",
+        "yl_d11_wolfpack_cave_scene",
+        "yl_d11_watcher_wolfpack_harmony"
+      ],
+      "notes": "狼洞群体囚禁循环、头狼地位 ($wolfpackleader=1)、和谐/凶猛声望与 Wolf Cave 直达"
+    },
+    "s1:file:overworld-plains/loc-bird/hunts.twee": {
+      "presetIds": [
+        "yl_d11_bird_tower_full_nest_and_escape_prep",
+        "yl_d11_bird_tower_scene",
+        "yl_d11_guard_abduction_and_chase_shield"
+      ],
+      "notes": "巨鹰高塔巢穴全升级 ($bird.upgrades / $bird.hunts)、自由往返 ($syndromebird=1) 与 Bird Tower 直达"
+    },
+    "s1:file:overworld-plains/loc-bird/main.twee": {
+      "presetIds": [
+        "yl_d11_bird_tower_full_nest_and_escape_prep",
+        "yl_d11_bird_tower_scene",
+        "yl_d11_guard_abduction_and_chase_shield"
+      ],
+      "notes": "巨鹰高塔巢穴全升级 ($bird.upgrades / $bird.hunts)、自由往返 ($syndromebird=1) 与 Bird Tower 直达"
+    },
+    "s1:file:overworld-plains/loc-bird/widgets.twee": {
+      "presetIds": [
+        "yl_d11_bird_tower_full_nest_and_escape_prep",
+        "yl_d11_bird_tower_scene",
+        "yl_d11_guard_abduction_and_chase_shield"
+      ],
+      "notes": "巨鹰高塔巢穴全升级 ($bird.upgrades / $bird.hunts)、自由往返 ($syndromebird=1) 与 Bird Tower 直达"
+    },
+    "s1:file:overworld-plains/loc-livestock/barn.twee": {
+      "presetIds": [
+        "yl_d11_livestock_escape_and_horse_prep",
+        "yl_d11_livestock_intro_scene",
+        "yl_d11_livestock_escape_scene",
+        "yl_d11_guard_abduction_and_chase_shield"
+      ],
+      "notes": "Remy 畜牧场服从/钥匙/围栏与谷仓挖洞 ($livestock.dig / $livestock.lock) 及马匹救援"
+    },
+    "s1:file:overworld-plains/loc-livestock/field.twee": {
+      "presetIds": [
+        "yl_d11_livestock_escape_and_horse_prep",
+        "yl_d11_livestock_intro_scene",
+        "yl_d11_livestock_escape_scene",
+        "yl_d11_guard_abduction_and_chase_shield"
+      ],
+      "notes": "Remy 畜牧场服从/钥匙/围栏与谷仓挖洞 ($livestock.dig / $livestock.lock) 及马匹救援"
+    },
+    "s1:file:overworld-plains/loc-livestock/intro.twee": {
+      "presetIds": [
+        "yl_d11_livestock_escape_and_horse_prep",
+        "yl_d11_livestock_intro_scene",
+        "yl_d11_livestock_escape_scene",
+        "yl_d11_guard_abduction_and_chase_shield"
+      ],
+      "notes": "Remy 畜牧场服从/钥匙/围栏与谷仓挖洞 ($livestock.dig / $livestock.lock) 及马匹救援"
+    },
+    "s1:file:overworld-plains/loc-livestock/jobs.twee": {
+      "presetIds": [
+        "yl_d11_livestock_escape_and_horse_prep",
+        "yl_d11_livestock_intro_scene",
+        "yl_d11_livestock_escape_scene",
+        "yl_d11_guard_abduction_and_chase_shield"
+      ],
+      "notes": "Remy 畜牧场服从/钥匙/围栏与谷仓挖洞 ($livestock.dig / $livestock.lock) 及马匹救援"
+    },
+    "s1:file:overworld-plains/loc-livestock/main.twee": {
+      "presetIds": [
+        "yl_d11_livestock_escape_and_horse_prep",
+        "yl_d11_livestock_intro_scene",
+        "yl_d11_livestock_escape_scene",
+        "yl_d11_guard_abduction_and_chase_shield"
+      ],
+      "notes": "Remy 畜牧场服从/钥匙/围栏与谷仓挖洞 ($livestock.dig / $livestock.lock) 及马匹救援"
+    },
+    "s1:file:overworld-plains/loc-livestock/passout.twee": {
+      "presetIds": [
+        "yl_d11_livestock_escape_and_horse_prep",
+        "yl_d11_livestock_intro_scene",
+        "yl_d11_livestock_escape_scene",
+        "yl_d11_guard_abduction_and_chase_shield"
+      ],
+      "notes": "Remy 畜牧场服从/钥匙/围栏与谷仓挖洞 ($livestock.dig / $livestock.lock) 及马匹救援"
+    },
+    "s1:file:overworld-plains/loc-livestock/widgets.twee": {
+      "presetIds": [
+        "yl_d11_livestock_escape_and_horse_prep",
+        "yl_d11_livestock_intro_scene",
+        "yl_d11_livestock_escape_scene",
+        "yl_d11_guard_abduction_and_chase_shield"
+      ],
+      "notes": "Remy 畜牧场服从/钥匙/围栏与谷仓挖洞 ($livestock.dig / $livestock.lock) 及马匹救援"
+    },
+    "s1:file:overworld-plains/loc-moor/abduction.twee": {
+      "presetIds": [
+        "yl_d11_livestock_escape_and_horse_prep",
+        "yl_d11_bird_tower_full_nest_and_escape_prep",
+        "yl_d11_guard_abduction_and_chase_shield"
+      ],
+      "notes": "荒原被劫持至畜牧场/巨鹰塔规避 ($moor_hunt=0) 与自动守护"
+    },
+    "s1:file:overworld-town/loc-hospital/abduction.twee": {
+      "presetIds": [
+        "yl_d11_asylum_intro_scene",
+        "yl_d11_guard_prevent_hospital_asylum_transfer"
+      ],
+      "notes": "医院高创伤转送精神病院触发与创伤 < 4500 自动防护守卫"
+    },
+    "s1:file:overworld-town/loc-island/build.twee": {
+      "presetIds": [
+        "yl_d11_island_full_survival_and_escape_prep",
+        "yl_d11_island_explore_scene",
+        "yl_d11_island_castle_infiltrate_scene",
+        "yl_d11_island_sail_escape_scene",
+        "yl_d11_watcher_island_raft",
+        "yl_d11_guard_island_tide_safety"
+      ],
+      "notes": "神秘孤岛 6 区域、营地王座、岛民面具/语言、镀金长矛 ($spear_vessel) 与木筏逃生 ($island.raft)"
+    },
+    "s1:file:overworld-town/loc-island/events.twee": {
+      "presetIds": [
+        "yl_d11_island_full_survival_and_escape_prep",
+        "yl_d11_island_explore_scene",
+        "yl_d11_island_castle_infiltrate_scene",
+        "yl_d11_island_sail_escape_scene",
+        "yl_d11_watcher_island_raft",
+        "yl_d11_guard_island_tide_safety"
+      ],
+      "notes": "神秘孤岛 6 区域、营地王座、岛民面具/语言、镀金长矛 ($spear_vessel) 与木筏逃生 ($island.raft)"
+    },
+    "s1:file:overworld-town/loc-island/main.twee": {
+      "presetIds": [
+        "yl_d11_island_full_survival_and_escape_prep",
+        "yl_d11_island_explore_scene",
+        "yl_d11_island_castle_infiltrate_scene",
+        "yl_d11_island_sail_escape_scene",
+        "yl_d11_watcher_island_raft",
+        "yl_d11_guard_island_tide_safety"
+      ],
+      "notes": "神秘孤岛 6 区域、营地王座、岛民面具/语言、镀金长矛 ($spear_vessel) 与木筏逃生 ($island.raft)"
+    },
+    "s1:file:overworld-town/loc-island/widgets.twee": {
+      "presetIds": [
+        "yl_d11_island_full_survival_and_escape_prep",
+        "yl_d11_island_explore_scene",
+        "yl_d11_island_castle_infiltrate_scene",
+        "yl_d11_island_sail_escape_scene",
+        "yl_d11_watcher_island_raft",
+        "yl_d11_guard_island_tide_safety"
+      ],
+      "notes": "神秘孤岛 6 区域、营地王座、岛民面具/语言、镀金长矛 ($spear_vessel) 与木筏逃生 ($island.raft)"
+    },
+    "s1:file:overworld-town/loc-monster-tower/main.twee": {
+      "presetIds": [
+        "yl_d11_monster_tower_escape_prep",
+        "yl_d11_monster_tower_scene",
+        "yl_d11_endgame_avery_skyscraper_prep",
+        "yl_d11_endgame_avery_skyscraper_scene",
+        "yl_d11_watcher_avery_tower_progress",
+        "yl_d11_guard_monster_tower_and_eden_calm"
+      ],
+      "notes": "怪物塔梦魇深眠/床单绳脱逃 ($monsterTowerSheet=12) 与艾弗里摩天塔终局血月仪典 ($avery_tower)"
+    },
+    "s1:file:overworld-town/loc-pirates/activities.twee": {
+      "presetIds": [
+        "yl_d11_pirates_mate_and_compass_prep",
+        "yl_d11_pirates_intro_scene",
+        "yl_d11_pirates_end_return_scene",
+        "yl_d11_watcher_pirates_status"
+      ],
+      "notes": "Zephyr 海盗船大副阶位 ($pirate_rank=1)、船员声望 ($pirate_status)、返港与黄金罗盘"
+    },
+    "s1:file:overworld-town/loc-pirates/attack.twee": {
+      "presetIds": [
+        "yl_d11_pirates_mate_and_compass_prep",
+        "yl_d11_pirates_intro_scene",
+        "yl_d11_pirates_end_return_scene",
+        "yl_d11_watcher_pirates_status"
+      ],
+      "notes": "Zephyr 海盗船大副阶位 ($pirate_rank=1)、船员声望 ($pirate_status)、返港与黄金罗盘"
+    },
+    "s1:file:overworld-town/loc-pirates/events.twee": {
+      "presetIds": [
+        "yl_d11_pirates_mate_and_compass_prep",
+        "yl_d11_pirates_intro_scene",
+        "yl_d11_pirates_end_return_scene",
+        "yl_d11_watcher_pirates_status"
+      ],
+      "notes": "Zephyr 海盗船大副阶位 ($pirate_rank=1)、船员声望 ($pirate_status)、返港与黄金罗盘"
+    },
+    "s1:file:overworld-town/loc-pirates/main.twee": {
+      "presetIds": [
+        "yl_d11_pirates_mate_and_compass_prep",
+        "yl_d11_pirates_intro_scene",
+        "yl_d11_pirates_end_return_scene",
+        "yl_d11_watcher_pirates_status"
+      ],
+      "notes": "Zephyr 海盗船大副阶位 ($pirate_rank=1)、船员声望 ($pirate_status)、返港与黄金罗盘"
+    },
+    "s1:file:overworld-town/loc-pirates/punish.twee": {
+      "presetIds": [
+        "yl_d11_pirates_mate_and_compass_prep",
+        "yl_d11_pirates_intro_scene",
+        "yl_d11_pirates_end_return_scene",
+        "yl_d11_watcher_pirates_status"
+      ],
+      "notes": "Zephyr 海盗船大副阶位 ($pirate_rank=1)、船员声望 ($pirate_status)、返港与黄金罗盘"
+    },
+    "s1:file:overworld-town/loc-pirates/rope.twee": {
+      "presetIds": [
+        "yl_d11_pirates_mate_and_compass_prep",
+        "yl_d11_pirates_intro_scene",
+        "yl_d11_pirates_end_return_scene",
+        "yl_d11_watcher_pirates_status"
+      ],
+      "notes": "Zephyr 海盗船大副阶位 ($pirate_rank=1)、船员声望 ($pirate_status)、返港与黄金罗盘"
+    },
+    "s1:file:overworld-town/loc-pirates/widgets.twee": {
+      "presetIds": [
+        "yl_d11_pirates_mate_and_compass_prep",
+        "yl_d11_pirates_intro_scene",
+        "yl_d11_pirates_end_return_scene",
+        "yl_d11_watcher_pirates_status"
+      ],
+      "notes": "Zephyr 海盗船大副阶位 ($pirate_rank=1)、船员声望 ($pirate_status)、返港与黄金罗盘"
+    },
+    "s1:file:overworld-town/loc-pound/abduction.twee": {
+      "presetIds": [
+        "yl_d11_pound_alpha_and_liberator_prep",
+        "yl_d11_pound_runt_prep",
+        "yl_d11_pound_escape_scene",
+        "yl_d11_watcher_pound_status"
+      ],
+      "notes": "流浪狗收容所犬群声望 ($pound.status)、黑狗放生 ($pound.progress=4) 与破笼越狱"
+    },
+    "s1:file:overworld-town/loc-pound/main.twee": {
+      "presetIds": [
+        "yl_d11_pound_alpha_and_liberator_prep",
+        "yl_d11_pound_runt_prep",
+        "yl_d11_pound_escape_scene",
+        "yl_d11_watcher_pound_status"
+      ],
+      "notes": "流浪狗收容所犬群声望 ($pound.status)、黑狗放生 ($pound.progress=4) 与破笼越狱"
+    },
+    "s1:file:overworld-town/loc-pound/widgets.twee": {
+      "presetIds": [
+        "yl_d11_pound_alpha_and_liberator_prep",
+        "yl_d11_pound_runt_prep",
+        "yl_d11_pound_escape_scene",
+        "yl_d11_watcher_pound_status"
+      ],
+      "notes": "流浪狗收容所犬群声望 ($pound.status)、黑狗放生 ($pound.progress=4) 与破笼越狱"
+    },
+    "s1:file:overworld-town/loc-prison/beach.twee": {
+      "presetIds": [
+        "yl_d11_prison_breakout_and_sentence_prep",
+        "yl_d11_prison_canteen_wren_scene",
+        "yl_d11_prison_escape_scene"
+      ],
+      "notes": "监狱海滩放风、Wren 鲨鱼牙交易与乘船越狱 (Prison Beach Wren / Prison Escape)"
+    },
+    "s1:file:overworld-town/loc-prison/canteen.twee": {
+      "presetIds": [
+        "yl_d11_prison_reputation_and_names",
+        "yl_d11_prison_breakout_and_sentence_prep",
+        "yl_d11_watcher_prison_guards"
+      ],
+      "notes": "监狱食堂、凯拉尔同狱线与 6 位狱警/囚友真名及疤面囚犯庇护"
+    },
+    "s1:file:overworld-town/loc-prison/events.twee": {
+      "presetIds": [
+        "yl_d11_prison_reputation_and_names",
+        "yl_d11_prison_breakout_and_sentence_prep",
+        "yl_d11_prison_escape_scene",
+        "yl_d11_watcher_prison_guards",
+        "yl_d11_watcher_prison_sentence",
+        "yl_d11_guard_prison_attention_and_shock_shield"
+      ],
+      "notes": "城镇监狱完整循环：工种/电击项圈/穿墙地洞/尖塔守望鹰群/鲨鱼牙与低注目守护"
+    },
+    "s1:file:overworld-town/loc-prison/intro.twee": {
+      "presetIds": [
+        "yl_d11_prison_intro_scene",
+        "yl_d11_prison_breakout_and_sentence_prep",
+        "yl_d11_watcher_prison_sentence"
+      ],
+      "notes": "城镇监狱入狱开端 (Prison Intro) 与刑满释放天数 ($prison.time=1)"
+    },
+    "s1:file:overworld-town/loc-prison/kylar.twee": {
+      "presetIds": [
+        "yl_d11_prison_reputation_and_names",
+        "yl_d11_prison_breakout_and_sentence_prep",
+        "yl_d11_watcher_prison_guards"
+      ],
+      "notes": "监狱食堂、凯拉尔同狱线与 6 位狱警/囚友真名及疤面囚犯庇护"
+    },
+    "s1:file:overworld-town/loc-prison/main.twee": {
+      "presetIds": [
+        "yl_d11_prison_reputation_and_names",
+        "yl_d11_prison_breakout_and_sentence_prep",
+        "yl_d11_prison_escape_scene",
+        "yl_d11_watcher_prison_guards",
+        "yl_d11_watcher_prison_sentence",
+        "yl_d11_guard_prison_attention_and_shock_shield"
+      ],
+      "notes": "城镇监狱完整循环：工种/电击项圈/穿墙地洞/尖塔守望鹰群/鲨鱼牙与低注目守护"
+    },
+    "s1:file:overworld-town/loc-prison/punishment.twee": {
+      "presetIds": [
+        "yl_d11_prison_reputation_and_names",
+        "yl_d11_prison_breakout_and_sentence_prep",
+        "yl_d11_prison_escape_scene",
+        "yl_d11_watcher_prison_guards",
+        "yl_d11_watcher_prison_sentence",
+        "yl_d11_guard_prison_attention_and_shock_shield"
+      ],
+      "notes": "城镇监狱完整循环：工种/电击项圈/穿墙地洞/尖塔守望鹰群/鲨鱼牙与低注目守护"
+    },
+    "s1:file:overworld-town/loc-prison/rut.twee": {
+      "presetIds": [
+        "yl_d11_prison_reputation_and_names",
+        "yl_d11_prison_breakout_and_sentence_prep",
+        "yl_d11_prison_escape_scene",
+        "yl_d11_watcher_prison_guards",
+        "yl_d11_watcher_prison_sentence",
+        "yl_d11_guard_prison_attention_and_shock_shield"
+      ],
+      "notes": "城镇监狱完整循环：工种/电击项圈/穿墙地洞/尖塔守望鹰群/鲨鱼牙与低注目守护"
+    },
+    "s1:file:overworld-town/loc-prison/scarred.twee": {
+      "presetIds": [
+        "yl_d11_prison_reputation_and_names",
+        "yl_d11_prison_breakout_and_sentence_prep",
+        "yl_d11_watcher_prison_guards"
+      ],
+      "notes": "监狱食堂、凯拉尔同狱线与 6 位狱警/囚友真名及疤面囚犯庇护"
+    },
+    "s1:file:overworld-town/loc-prison/widgets.twee": {
+      "presetIds": [
+        "yl_d11_prison_reputation_and_names",
+        "yl_d11_prison_breakout_and_sentence_prep",
+        "yl_d11_prison_escape_scene",
+        "yl_d11_watcher_prison_guards",
+        "yl_d11_watcher_prison_sentence",
+        "yl_d11_guard_prison_attention_and_shock_shield"
+      ],
+      "notes": "城镇监狱完整循环：工种/电击项圈/穿墙地洞/尖塔守望鹰群/鲨鱼牙与低注目守护"
+    },
+    "s1:file:overworld-town/loc-prison/work.twee": {
+      "presetIds": [
+        "yl_d11_prison_reputation_and_names",
+        "yl_d11_prison_breakout_and_sentence_prep",
+        "yl_d11_prison_escape_scene",
+        "yl_d11_watcher_prison_guards",
+        "yl_d11_watcher_prison_sentence",
+        "yl_d11_guard_prison_attention_and_shock_shield"
+      ],
+      "notes": "城镇监狱完整循环：工种/电击项圈/穿墙地洞/尖塔守望鹰群/鲨鱼牙与低注目守护"
+    },
+    "s1:file:overworld-town/loc-prison/wren.twee": {
+      "presetIds": [
+        "yl_d11_prison_breakout_and_sentence_prep",
+        "yl_d11_prison_canteen_wren_scene",
+        "yl_d11_prison_escape_scene"
+      ],
+      "notes": "监狱海滩放风、Wren 鲨鱼牙交易与乘船越狱 (Prison Beach Wren / Prison Escape)"
+    },
+    "s1:file:overworld-town/special-avery/dungeon.twee": {
+      "presetIds": [
+        "yl_d11_avery_dungeon_and_vault_prep",
+        "yl_d11_endgame_avery_skyscraper_prep",
+        "yl_d11_endgame_avery_skyscraper_scene",
+        "yl_d11_watcher_avery_tower_progress"
+      ],
+      "notes": "艾弗里豪宅地牢密室 ($avery_mansion.study_secret=1 / vault_progress=100) 与摩天大楼终局"
+    },
+    "s1:file:overworld-town/special-kylar/abduction.twee": {
+      "presetIds": [
+        "yl_d11_kylar_abduction_escape_prep",
+        "yl_d11_kylar_abduction_scene",
+        "yl_d11_kylar_basement_scene"
+      ],
+      "notes": "凯拉尔绑椅监禁与地下室对峙挣脱筹码 ($kylar_abduction_binds=0 / Longing)"
+    },
+    "s1:file:overworld-town/special-kylar/abduction_events.twee": {
+      "presetIds": [
+        "yl_d11_kylar_abduction_escape_prep",
+        "yl_d11_kylar_abduction_scene",
+        "yl_d11_kylar_basement_scene"
+      ],
+      "notes": "凯拉尔绑椅监禁与地下室对峙挣脱筹码 ($kylar_abduction_binds=0 / Longing)"
+    },
+    "s1:file:overworld-underground/loc-mines/MineMaze.js": {
+      "presetIds": [
+        "yl_d11_mines_revolt_and_deep_prep",
+        "yl_d11_mines_escape_maze_scene"
+      ],
+      "notes": "0.5.13 矿洞网格迷宫逃脱 (MineMaze / Mine Escape Maze) 与灯笼/矿尘筹码"
+    },
+    "s1:file:overworld-underground/loc-mines/birth.twee": {
+      "presetIds": [
+        "yl_d11_mines_revolt_and_deep_prep",
+        "yl_d11_mines_revolt_bomb_scene",
+        "yl_d11_mines_escape_maze_scene",
+        "yl_d11_mines_rock_bottom_scene",
+        "yl_d11_watcher_mines_bomb_progress"
+      ],
+      "notes": "0.5.13 重构地下矿井三工种、起义暴动、迷宫逃脱与最深处紫钻洞穴"
+    },
+    "s1:file:overworld-underground/loc-mines/cleaning.twee": {
+      "presetIds": [
+        "yl_d11_mines_revolt_and_deep_prep",
+        "yl_d11_mines_revolt_bomb_scene",
+        "yl_d11_mines_escape_maze_scene",
+        "yl_d11_mines_rock_bottom_scene",
+        "yl_d11_watcher_mines_bomb_progress"
+      ],
+      "notes": "0.5.13 重构地下矿井三工种、起义暴动、迷宫逃脱与最深处紫钻洞穴"
+    },
+    "s1:file:overworld-underground/loc-mines/escape.twee": {
+      "presetIds": [
+        "yl_d11_mines_revolt_and_deep_prep",
+        "yl_d11_mines_escape_maze_scene"
+      ],
+      "notes": "0.5.13 矿洞网格迷宫逃脱 (MineMaze / Mine Escape Maze) 与灯笼/矿尘筹码"
+    },
+    "s1:file:overworld-underground/loc-mines/main.twee": {
+      "presetIds": [
+        "yl_d11_mines_revolt_and_deep_prep",
+        "yl_d11_mines_revolt_bomb_scene",
+        "yl_d11_mines_escape_maze_scene",
+        "yl_d11_mines_rock_bottom_scene",
+        "yl_d11_watcher_mines_bomb_progress"
+      ],
+      "notes": "0.5.13 重构地下矿井三工种、起义暴动、迷宫逃脱与最深处紫钻洞穴"
+    },
+    "s1:file:overworld-underground/loc-mines/minecarts.twee": {
+      "presetIds": [
+        "yl_d11_mines_revolt_and_deep_prep",
+        "yl_d11_mines_revolt_bomb_scene",
+        "yl_d11_mines_escape_maze_scene",
+        "yl_d11_mines_rock_bottom_scene",
+        "yl_d11_watcher_mines_bomb_progress"
+      ],
+      "notes": "0.5.13 重构地下矿井三工种、起义暴动、迷宫逃脱与最深处紫钻洞穴"
+    },
+    "s1:file:overworld-underground/loc-mines/mining.twee": {
+      "presetIds": [
+        "yl_d11_mines_revolt_and_deep_prep",
+        "yl_d11_mines_revolt_bomb_scene",
+        "yl_d11_mines_escape_maze_scene",
+        "yl_d11_mines_rock_bottom_scene",
+        "yl_d11_watcher_mines_bomb_progress"
+      ],
+      "notes": "0.5.13 重构地下矿井三工种、起义暴动、迷宫逃脱与最深处紫钻洞穴"
+    },
+    "s1:file:overworld-underground/loc-mines/night.twee": {
+      "presetIds": [
+        "yl_d11_mines_revolt_and_deep_prep",
+        "yl_d11_mines_revolt_bomb_scene",
+        "yl_d11_watcher_mines_bomb_progress"
+      ],
+      "notes": "0.5.13 矿井夜间制弹 ($mine.bomb.progress=10) 与炸药爆破闸门起义"
+    },
+    "s1:file:overworld-underground/loc-mines/passout.twee": {
+      "presetIds": [
+        "yl_d11_mines_revolt_and_deep_prep",
+        "yl_d11_mines_revolt_bomb_scene",
+        "yl_d11_mines_escape_maze_scene",
+        "yl_d11_mines_rock_bottom_scene",
+        "yl_d11_watcher_mines_bomb_progress"
+      ],
+      "notes": "0.5.13 重构地下矿井三工种、起义暴动、迷宫逃脱与最深处紫钻洞穴"
+    },
+    "s1:file:overworld-underground/loc-mines/punishment.twee": {
+      "presetIds": [
+        "yl_d11_mines_revolt_and_deep_prep",
+        "yl_d11_mines_revolt_bomb_scene",
+        "yl_d11_mines_escape_maze_scene",
+        "yl_d11_mines_rock_bottom_scene",
+        "yl_d11_watcher_mines_bomb_progress"
+      ],
+      "notes": "0.5.13 重构地下矿井三工种、起义暴动、迷宫逃脱与最深处紫钻洞穴"
+    },
+    "s1:file:overworld-underground/loc-mines/revolt.twee": {
+      "presetIds": [
+        "yl_d11_mines_revolt_and_deep_prep",
+        "yl_d11_mines_revolt_bomb_scene",
+        "yl_d11_watcher_mines_bomb_progress"
+      ],
+      "notes": "0.5.13 矿井夜间制弹 ($mine.bomb.progress=10) 与炸药爆破闸门起义"
+    },
+    "s1:file:overworld-underground/loc-mines/widgets.twee": {
+      "presetIds": [
+        "yl_d11_mines_revolt_and_deep_prep",
+        "yl_d11_mines_revolt_bomb_scene",
+        "yl_d11_mines_escape_maze_scene",
+        "yl_d11_mines_rock_bottom_scene",
+        "yl_d11_watcher_mines_bomb_progress"
+      ],
+      "notes": "0.5.13 重构地下矿井三工种、起义暴动、迷宫逃脱与最深处紫钻洞穴"
+    },
+    "s1:file:overworld-underground/loc-underground/events.twee": {
+      "presetIds": [
+        "yl_d11_underground_dig_and_robin_prep",
+        "yl_d11_underground_intro_scene",
+        "yl_d11_underground_robin_rescue_scene"
+      ],
+      "notes": "地下拍卖妓院牢房挖洞逃脱 ($undergroundbrothel.escape=19) 与 Robin 同囚营救"
+    },
+    "s1:file:overworld-underground/loc-underground/main.twee": {
+      "presetIds": [
+        "yl_d11_underground_dig_and_robin_prep",
+        "yl_d11_underground_intro_scene",
+        "yl_d11_underground_robin_rescue_scene"
+      ],
+      "notes": "地下拍卖妓院牢房挖洞逃脱 ($undergroundbrothel.escape=19) 与 Robin 同囚营救"
+    },
+    "s1:file:overworld-underground/loc-underground/robin.twee": {
+      "presetIds": [
+        "yl_d11_underground_dig_and_robin_prep",
+        "yl_d11_underground_intro_scene",
+        "yl_d11_underground_robin_rescue_scene"
+      ],
+      "notes": "地下拍卖妓院牢房挖洞逃脱 ($undergroundbrothel.escape=19) 与 Robin 同囚营救"
+    },
+    "s1:file:overworld-underground/loc-underground/widgets.twee": {
+      "presetIds": [
+        "yl_d11_underground_dig_and_robin_prep",
+        "yl_d11_underground_intro_scene",
+        "yl_d11_underground_robin_rescue_scene"
+      ],
+      "notes": "地下拍卖妓院牢房挖洞逃脱 ($undergroundbrothel.escape=19) 与 Robin 同囚营救"
+    },
+    "s3:debug:Events:2:imprison_me_with_robin": {
+      "presetIds": [
+        "yl_d11_underground_dig_and_robin_prep",
+        "yl_d11_underground_intro_scene",
+        "yl_d11_underground_robin_rescue_scene"
+      ],
+      "notes": "调试入口 Imprison Me with Robin：地下妓院 Robin 同囚分支与携 Robin 逃脱"
+    },
+    "s3:debug:Events:35:eden_start": {
+      "presetIds": [
+        "yl_d11_eden_cabin_freedom_and_cage_prep",
+        "yl_d11_eden_cabin_scene"
+      ],
+      "notes": "调试入口 Eden Start / Captured by Eden：伊甸小屋初始化与自由进出"
+    },
+    "s3:debug:Events:36:kylar_basement_rape": {
+      "presetIds": [
+        "yl_d11_kylar_abduction_escape_prep",
+        "yl_d11_kylar_basement_scene",
+        "yl_d11_kylar_abduction_scene"
+      ],
+      "notes": "调试入口 Kylar Basement Rape：凯拉尔地下室对峙与绑椅挣脱"
+    },
+    "s3:debug:Events:49:great_hawk_hunt_capture": {
+      "presetIds": [
+        "yl_d11_bird_tower_full_nest_and_escape_prep",
+        "yl_d11_bird_tower_scene",
+        "yl_d11_guard_abduction_and_chase_shield"
+      ],
+      "notes": "调试入口 Great Hawk Hunt Capture / Captured by The Great Hawk：巨鹰塔与荒原追捕防护"
+    },
+    "s3:debug:Events:62:wolf_pack": {
+      "presetIds": [
+        "yl_d11_wolfpack_alpha_leader_prep",
+        "yl_d11_wolfpack_cave_scene"
+      ],
+      "notes": "调试入口 Wolf Pack：狼洞头狼身份与 Wolf Cave 直达"
+    },
+    "s3:debug:Events:85:asylum": {
+      "presetIds": [
+        "yl_d11_asylum_status_and_escape_prep",
+        "yl_d11_asylum_intro_scene",
+        "yl_d11_asylum_escape_scene"
+      ],
+      "notes": "调试入口 Asylum：精神病院收治开端、筹码备妥与越狱"
+    },
+    "s3:debug:Events:86:prison": {
+      "presetIds": [
+        "yl_d11_prison_intro_scene",
+        "yl_d11_prison_reputation_and_names",
+        "yl_d11_prison_breakout_and_sentence_prep"
+      ],
+      "notes": "调试入口 Prison：城镇监狱入狱开端、声望与越狱全筹码"
+    },
+    "s3:debug:Events:87:remy_s_farm": {
+      "presetIds": [
+        "yl_d11_livestock_escape_and_horse_prep",
+        "yl_d11_livestock_intro_scene",
+        "yl_d11_livestock_escape_scene"
+      ],
+      "notes": "调试入口 Remy Farm / Underground Farm：畜牧场开端与逃脱筹码"
+    },
+    "s3:debug:Events:135:underground_brothel": {
+      "presetIds": [
+        "yl_d11_underground_dig_and_robin_prep",
+        "yl_d11_underground_intro_scene"
+      ],
+      "notes": "调试入口 Underground Brothel：地下拍卖妓院开端与逃生洞筹码"
+    },
+    "s3:debug:Events:136:underground_farm": {
+      "presetIds": [
+        "yl_d11_livestock_escape_and_horse_prep",
+        "yl_d11_livestock_intro_scene",
+        "yl_d11_livestock_escape_scene"
+      ],
+      "notes": "调试入口 Remy Farm / Underground Farm：畜牧场开端与逃脱筹码"
+    },
+    "s3:debug:Events:137:prison": {
+      "presetIds": [
+        "yl_d11_prison_intro_scene",
+        "yl_d11_prison_reputation_and_names",
+        "yl_d11_prison_breakout_and_sentence_prep"
+      ],
+      "notes": "调试入口 Prison：城镇监狱入狱开端、声望与越狱全筹码"
+    },
+    "s3:debug:Events:138:asylum": {
+      "presetIds": [
+        "yl_d11_asylum_status_and_escape_prep",
+        "yl_d11_asylum_intro_scene",
+        "yl_d11_asylum_escape_scene"
+      ],
+      "notes": "调试入口 Asylum：精神病院收治开端、筹码备妥与越狱"
+    },
+    "s3:debug:Events:139:captured_by_eden": {
+      "presetIds": [
+        "yl_d11_eden_cabin_freedom_and_cage_prep",
+        "yl_d11_eden_cabin_scene"
+      ],
+      "notes": "调试入口 Eden Start / Captured by Eden：伊甸小屋初始化与自由进出"
+    },
+    "s3:debug:Events:140:captured_by_the_great_hawk": {
+      "presetIds": [
+        "yl_d11_bird_tower_full_nest_and_escape_prep",
+        "yl_d11_bird_tower_scene",
+        "yl_d11_guard_abduction_and_chase_shield"
+      ],
+      "notes": "调试入口 Great Hawk Hunt Capture / Captured by The Great Hawk：巨鹰塔与荒原追捕防护"
+    },
+    "s3:cheat:cheats_npcs:reputation_regional_reputation_wolf_pack": {
+      "presetIds": [
+        "yl_d11_wolfpack_alpha_leader_prep",
+        "yl_d11_watcher_wolfpack_harmony"
+      ],
+      "notes": "区域声望② 狼群：和谐/凶猛/信任/畏惧与头狼控制及监控"
+    },
+    "s3:cheat:cheats_npcs:reputation_regional_reputation_asylum": {
+      "presetIds": [
+        "yl_d11_asylum_status_and_escape_prep",
+        "yl_d11_watcher_asylum_status"
+      ],
+      "notes": "区域声望④ 疯人院：$asylumstatus 与 $suspicion/$asylumsuspicion 控制及监控"
+    },
+    "s3:cheat:cheats_npcs:reputation_regional_reputation_prison": {
+      "presetIds": [
+        "yl_d11_prison_reputation_and_names",
+        "yl_d11_watcher_prison_guards",
+        "yl_d11_watcher_prison_sentence"
+      ],
+      "notes": "区域声望⑤ 监狱：$prison.guards/$prison.inmates/$prison.hope/$prison.reb 控制及监控"
+    },
+    "s3:cheat:cheats_npcs:reputation_regional_reputation_pirates": {
+      "presetIds": [
+        "yl_d11_pirates_mate_and_compass_prep",
+        "yl_d11_watcher_pirates_status"
+      ],
+      "notes": "区域声望⑦ 海盗船：$pirate_rank/$pirate_status 控制及监控"
+    },
+    "s3:cheat:cheats_npcs:reputation_regional_reputation_pound": {
+      "presetIds": [
+        "yl_d11_pound_alpha_and_liberator_prep",
+        "yl_d11_pound_runt_prep",
+        "yl_d11_watcher_pound_status"
+      ],
+      "notes": "区域声望⑧ 流浪狗收容所：$pound.status 与 $stray_happiness 控制及监控"
+    },
+    "s4:feat:longing": {
+      "presetIds": [
+        "yl_d11_kylar_abduction_escape_prep",
+        "yl_d11_kylar_abduction_scene"
+      ],
+      "notes": "成就 Longing：凯拉尔宅邸绑椅挣脱 ($kylar_abduction_binds=0)"
+    },
+    "s4:feat:foxbane": {
+      "presetIds": [
+        "yl_d11_eden_cabin_freedom_and_cage_prep",
+        "yl_d11_eden_cabin_scene"
+      ],
+      "notes": "成就 Foxbane：伊甸森林小屋与森林商店噩梦对抗前置"
+    },
+    "s4:feat:terror_s_equal": {
+      "presetIds": [
+        "yl_d11_bird_tower_full_nest_and_escape_prep",
+        "yl_d11_bird_tower_scene"
+      ],
+      "notes": "成就 Terror's Equal：高塔狩猎战利品满阶 ($bird.upgrades.decor=5 / estate=unlocked)"
+    },
+    "s4:feat:birds_of_a_feather": {
+      "presetIds": [
+        "yl_d11_bird_tower_full_nest_and_escape_prep",
+        "yl_d11_bird_tower_scene"
+      ],
+      "notes": "成就 Birds of a Feather...：巨鹰高塔鸟巢育儿与狩猎收养前置"
+    },
+    "s4:feat:head_of_the_pack": {
+      "presetIds": [
+        "yl_d11_wolfpack_alpha_leader_prep",
+        "yl_d11_wolfpack_cave_scene"
+      ],
+      "notes": "成就 Head of the Pack：成为狼群头狼 ($wolfpackleader=1)"
+    },
+    "s4:feat:top_of_the_food_chain": {
+      "presetIds": [
+        "yl_d11_wolfpack_alpha_leader_prep",
+        "yl_d11_watcher_wolfpack_harmony"
+      ],
+      "notes": "成就 Top of the Food Chain：狼群和谐 20 + 凶猛 20 狩猎全胜前置"
+    },
+    "s4:feat:runaway_cattle": {
+      "presetIds": [
+        "yl_d11_livestock_escape_and_horse_prep",
+        "yl_d11_livestock_escape_scene"
+      ],
+      "notes": "成就 Runaway Cattle：逃离 Remy 畜牧场"
+    },
+    "s4:feat:equine_rescue": {
+      "presetIds": [
+        "yl_d11_livestock_escape_and_horse_prep"
+      ],
+      "notes": "成就 Equine Rescue：马匹敬意拉满 ($farm.beasts.horses=30) 触发马群救援"
+    },
+    "s4:feat:institutionalised": {
+      "presetIds": [
+        "yl_d11_prison_breakout_and_sentence_prep",
+        "yl_d11_watcher_prison_sentence"
+      ],
+      "notes": "成就 Institutionalised：剩余刑期缩至 1 天 ($prison.time=1) 等待刑满释放"
+    },
+    "s4:feat:breaker": {
+      "presetIds": [
+        "yl_d11_prison_breakout_and_sentence_prep",
+        "yl_d11_guard_prison_attention_and_shock_shield"
+      ],
+      "notes": "成就 Breaker：禁用监狱电击项圈 ($prison.shock=0)"
+    },
+    "s4:feat:time_and_pressure": {
+      "presetIds": [
+        "yl_d11_prison_breakout_and_sentence_prep"
+      ],
+      "notes": "成就 Time and Pressure：海报+小锤+穿墙地洞满进度 ($prison.tunnel=120)"
+    },
+    "s4:feat:more_than_a_number": {
+      "presetIds": [
+        "yl_d11_prison_reputation_and_names"
+      ],
+      "notes": "成就 More than a Number：知晓全部监狱狱警与囚友真名 ($per_npc.*.name_known=1)"
+    },
+    "s4:feat:friends_in_the_sky": {
+      "presetIds": [
+        "yl_d11_prison_breakout_and_sentence_prep"
+      ],
+      "notes": "成就 Friends in the Sky：与监狱尖塔守望鹰群结盟 ($prison.watchers_friend=2)"
+    },
+    "s4:feat:not_meant_to_be_caged": {
+      "presetIds": [
+        "yl_d11_prison_breakout_and_sentence_prep",
+        "yl_d11_prison_escape_scene"
+      ],
+      "notes": "成就 Not Meant to be Caged：越狱逃出城镇监狱"
+    },
+    "s4:feat:pound_alpha": {
+      "presetIds": [
+        "yl_d11_pound_alpha_and_liberator_prep",
+        "yl_d11_watcher_pound_status"
+      ],
+      "notes": "成就 Pound Alpha：流浪狗收容所犬群地位满值 ($pound.status=100)"
+    },
+    "s4:feat:pound_runt": {
+      "presetIds": [
+        "yl_d11_pound_runt_prep",
+        "yl_d11_watcher_pound_status"
+      ],
+      "notes": "成就 Pound Runt：流浪狗收容所犬群地位归零 ($pound.status=0)"
+    },
+    "s4:feat:pounded_pound": {
+      "presetIds": [
+        "yl_d11_pound_alpha_and_liberator_prep",
+        "yl_d11_pound_escape_scene"
+      ],
+      "notes": "成就 Pounded Pound：收容所脱逃并向贝利举报黑幕"
+    },
+    "s4:feat:pound_liberator": {
+      "presetIds": [
+        "yl_d11_pound_alpha_and_liberator_prep"
+      ],
+      "notes": "成就 Pound Liberator：收容所进度推进至 4 ($pound.progress=4) 营救黑狗"
+    },
+    "s4:feat:lurker_beyond": {
+      "presetIds": [
+        "yl_d11_tentacle_world_portal_and_lurker_prep"
+      ],
+      "notes": "成就 Lurker Beyond：触手森林潜伏者击破 ($tentacle_forest_lurker 含 defeated)"
+    },
+    "s4:feat:down_below": {
+      "presetIds": [
+        "yl_d11_mines_revolt_and_deep_prep",
+        "yl_d11_mines_escape_maze_scene",
+        "yl_d11_mines_revolt_bomb_scene"
+      ],
+      "notes": "成就 Down Below：逃离 0.5.13 重构地下矿井奴役"
+    },
+    "s4:feat:the_time_is_now": {
+      "presetIds": [
+        "yl_d11_mines_revolt_and_deep_prep",
+        "yl_d11_mines_revolt_bomb_scene",
+        "yl_d11_watcher_mines_bomb_progress"
+      ],
+      "notes": "成就 The Time is Now：炸药 10/10 爆破闸门彻底摧毁奴役矿井"
+    },
+    "s4:feat:rock_bottom": {
+      "presetIds": [
+        "yl_d11_mines_revolt_and_deep_prep",
+        "yl_d11_mines_rock_bottom_scene"
+      ],
+      "notes": "成就 Rock Bottom：清通塌方支洞直达矿井最深处紫钻洞穴 (Mine Diamond)"
+    },
+    "s4:feat:lost_world": {
+      "presetIds": [
+        "yl_d11_island_full_survival_and_escape_prep",
+        "yl_d11_island_explore_scene"
+      ],
+      "notes": "成就 Lost World：发现神秘失落孤岛"
+    },
+    "s4:feat:prehistoric_landscape": {
+      "presetIds": [
+        "yl_d11_island_full_survival_and_escape_prep"
+      ],
+      "notes": "成就 Prehistoric Landscape：解锁孤岛全部 6 大区域 ($island.explore_locations)"
+    },
+    "s4:feat:face_of_a_guardian": {
+      "presetIds": [
+        "yl_d11_island_full_survival_and_escape_prep"
+      ],
+      "notes": "成就 Face of a Guardian：孤岛岛民面具工艺拉满 ($islander_mask=100)"
+    },
+    "s4:feat:wild_monarch": {
+      "presetIds": [
+        "yl_d11_island_full_survival_and_escape_prep"
+      ],
+      "notes": "成就 Wild Monarch：峡谷营地建成荒野王座 ($island.gulch.chair=advanced)"
+    },
+    "s4:feat:naturalised": {
+      "presetIds": [
+        "yl_d11_island_full_survival_and_escape_prep",
+        "yl_d11_island_castle_infiltrate_scene"
+      ],
+      "notes": "成就 Naturalised：满级面具与岛民语潜入岛民城堡"
+    },
+    "s4:feat:gilded_spear": {
+      "presetIds": [
+        "yl_d11_island_full_survival_and_escape_prep",
+        "yl_d11_island_castle_infiltrate_scene"
+      ],
+      "notes": "成就 Gilded Spear：取得圣殿镀金长矛 ($spear_vessel=held)"
+    },
+    "s4:feat:lost_heirloom": {
+      "presetIds": [
+        "yl_d11_pirates_mate_and_compass_prep",
+        "yl_d11_pirates_intro_scene"
+      ],
+      "notes": "成就 Lost Heirloom：海盗船线取得黄金罗盘古董 (antiquegoldcompass)"
+    },
+    "s4:feat:record_keeper": {
+      "presetIds": [
+        "yl_d11_asylum_status_and_escape_prep",
+        "yl_d11_asylum_depths_scene"
+      ],
+      "notes": "成就 Record Keeper：精神病院禁忌档案室整理 ($asylum_office=5)"
+    },
+    "s4:feat:bramble_tamer": {
+      "presetIds": [
+        "yl_d11_asylum_status_and_escape_prep",
+        "yl_d11_asylum_depths_scene"
+      ],
+      "notes": "成就 Bramble Tamer：精神病院秘密花园复原 ($asylum_garden=5)"
+    },
+    "s4:feat:eyes_in_the_night": {
+      "presetIds": [
+        "yl_d11_asylum_status_and_escape_prep",
+        "yl_d11_asylum_depths_scene"
+      ],
+      "notes": "成就 Eyes in the Night：精神病院深层隧道生物释放拉杆就绪 ($asylum_tunnels=5)"
+    },
+    "s4:feat:mirror_madness": {
+      "presetIds": [
+        "yl_d11_asylum_status_and_escape_prep",
+        "yl_d11_asylum_depths_scene"
+      ],
+      "notes": "成就 Mirror Madness：精神病院镜面疗法终阶就绪 ($asylum_mirror=4)"
+    }
+  }
+}
