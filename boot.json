@@ -71,6 +71,10 @@
     "scripts/CE_YanlingShare.js",
     "scripts/CE_YanlingPresets.js",
     "scripts/CE_YanlingPresets_D01.js",
+    "scripts/CE_YanlingPresets_D02.js",
+    "scripts/CE_YanlingPresets_D03.js",
+    "scripts/CE_YanlingPresets_D04.js",
+    "scripts/CE_YanlingPresets_D05.js",
     "scripts/CE_YanlingPresets_D07.js",
     "scripts/CE_YanlingUI.js"
   ],
