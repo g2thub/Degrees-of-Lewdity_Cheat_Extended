@@ -262,6 +262,8 @@
                             { path: "V.baileyRefusedToPay", value: 0, label: "贝利拒付次数", valueLabel: "0" },
                             { path: "V.baileydefeatedchain", value: 0, label: "贝利连败计数", valueLabel: "0" },
                             { path: "V.rentThug.anger", value: 0, label: "打手怒火等级", valueLabel: "0" },
+                            { path: "V.rentThug.angerCountdown", value: 0, label: "打手怒火倒计时", valueLabel: "0" },
+                            { path: "V.rentThug.traps", value: [], label: "清空全城打手埋伏陷阱", valueLabel: "清空" },
                             { path: "V.bailey_confiscation_lost", value: 0, label: "没收典当提示", valueLabel: "清除" },
                             { path: "V.hoursGoneFromHome", value: 0, label: "离家小时数", valueLabel: "0" },
                         ],
@@ -1430,6 +1432,8 @@
                     params: {
                         assignments: [
                             { path: "V.rentThug.anger", value: 0, label: "打手怒火等级", valueLabel: "0" },
+                            { path: "V.rentThug.angerCountdown", value: 0, label: "打手怒火倒计时", valueLabel: "0" },
+                            { path: "V.rentThug.traps", value: [], label: "清空全城打手埋伏陷阱", valueLabel: "清空" },
                             { path: "V.baileyRefusedToPay", value: 0, label: "贝利拒付标记", valueLabel: "0" },
                             { path: "V.hoursGoneFromHome", value: 0, label: "离家失踪小时", valueLabel: "0" },
                         ],

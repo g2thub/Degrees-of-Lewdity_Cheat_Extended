@@ -51,10 +51,16 @@
     const customSidebarSections = new Map();
     const subscribedRuntimes = new WeakSet();
 
+    function getHostState(host) {
+        if (!host || typeof host !== "object") return null;
+        return host.SugarCube?.State || host.State || null;
+    }
+
     function getHostVars(host) {
         if (!host || typeof host !== "object") return null;
-        if (host.State && typeof host.State.variables === "object" && host.State.variables !== null) {
-            return host.State.variables;
+        const stateObj = getHostState(host);
+        if (stateObj && typeof stateObj.variables === "object" && stateObj.variables !== null) {
+            return stateObj.variables;
         }
         return host.V && typeof host.V === "object" ? host.V : null;
     }
