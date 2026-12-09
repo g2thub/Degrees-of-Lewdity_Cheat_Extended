@@ -1,5 +1,43 @@
 # Changelog
 
+## [1.23.0] - 2026-12-09
+
+## Added
+- **全新声明式「言灵」系统重构（闭环 Spec `#1` 及子工单 `#2`–`#23`）**：
+  - **统一入口与常驻开关剥离 (`game/CE_yanling.twee` / `game/CE_cheatExtendedMenu.twee` / `game/Widgets cheat_extended.twee` / `scripts/CE_sideBarIcon.js`)**：合并原「言灵集」与「快速言灵」为单一「言灵」主工作台及侧边栏受控轻视图，将原 5 项常驻系统开关（`$CE_nectarKeeperEnabled`、`$swich_extraStatusRestore`、`$CE_VarHook_enable`、`$CE_noAngelBanishLoss`、`$CE_lockOxygenEnabled`）剥离为独立「特质与守护开关」页签。
+  - **动作言灵、零代码积木构建器、单步撤销与跨存档持久化 (`CE_YanlingSchema` / `CE_YanlingRegistry` / `CE_YanlingRuntime` / `CE_YanlingStore` / `CE_YanlingUI` / `css/CE_CSS.css`)**：提供中文分类积木连招编排、10 个深层机制声明式原语、执行变更摘要与单步撤销（Undo）、筛选与分类偏好持久化及跨存档全局 `localStorage['CE_Yanling_v1']` 存储（不随 `clearCEVars` 清档丢失）。
+  - **共享可读指标库与侧边栏状态监控 (`CE_YanlingRegistry` / `CE_YanlingUI`)**：内置 9 大分类 69 项核验可读指标（覆盖全部 40 位具名 NPC、8 条转化、10 项罪行、13 项名声、9 项区域声望及安全自定义点路径），侧边栏紧凑监控条随 `:passagedisplay`、言灵执行与 Undo 自动刷新。
+  - **自动守护规则引擎与沙盒试玩自动暂停 (`CE_YanlingRuntime` / `CE_YanlingUI`)**：支持过场（单过场每条至多触发一次防循环）与按日节点（`registerCE_genericTimeEvent('onDay', ...)`）条件触发、零代码条件构建器与状态胶囊，同步识别 `CEStorySandbox.isActive()` 在**沙盒试玩**期间自动暂停并在退出后恢复，4 层防线彻底禁止高危代码挂入自动守护。
+  - **高级代码言灵隔离执行与旧存档显式迁移 (`CE_YanlingCodeRunner`)**：提供隔离 JS 执行与仅点击触发的离屏 SugarCube 兼容运行器（带 `Wikifier.stopWikify` 恢复防泄露），支持检测旧存档 `$cccheat` 并通过显式横幅预览勾选迁移（绝不静默执行）。
+  - **便携分享码与本地库重置 (`CE_YanlingShare`)**：支持 `CEYL1:` 版本化分享码导入/导出、高危代码默认取消勾选并标红展开完整源码审查、默认追加后缀合并与显式覆盖冲突策略，以及两步确认重置本地言灵库。
+  - **预设言灵库与 DoL `0.5.13.8` 全游戏 12 大领域深层玩法预设 (`CE_YanlingPresets` + `CE_YanlingPresets_D01..D12B`)**：通过 5 源零遗漏机械化盘点总账（`tools/build_yanling_5source_ledger.py`、`data/yanling/0.5.13.8/audit-5source-ledger.json` 共 1,864 项：1,617 项映射至 13 个领域分桶、247 项经审计排除、0 项未归属）与严格门禁（`tools/audit_yanling_5source.js --strict`），实装 **778** 条深层玩法预设 + **6** 条精选新手引导预设（共 **784** 条，覆盖核心急救、全战斗/吞噬/虫群、外观商店/传送内裤/家具、8 转化/妊娠/耳史莱姆/噩梦、遗迹与全古董画作、种田/烹饪/垂钓/农牧、城镇基建/公寓/9 声望、校园/圣殿/邪教、12 职业与隐藏线、犯罪/通缉/Mickey 13 名声/黑道、12 囚禁循环与终局、季节血月节日与全 40 名 NPC），并支持内联场景跳转/高风险二次确认（严格遵循 ADR-0001 fail-closed 池内点播与 ADR-0002 live 确认闸门）及与剧情事件启动器单向联动。
+  - **云端实机深层浏览器 E2E 与零污染复现工具链**：新增 `tools/e2e_yanling_presets_all.mjs`（默认实测全量 784 条预设，支持 `--deep-steps 3` 连续场景点击与变更后 `<<pass 15>>` + `Engine.play('Bedroom')` 生存验证）、`tools/run_yanling_e2e_cloudshell.sh`（严格 `/tmp` 零污染一键复现）、`tools/e2e_browser_smoke.mjs` Check `4k` 及 `.github/workflows/e2e-browser.yml` 8 分片 `yanling-presets-full-e2e` 作业；在 `.github/workflows/ci.yml` 接入 `audit_yanling_5source.js --strict`。
+
+## Fixed
+- **云端实机深层 E2E 捕获的 10 项运行时与预设根因修复 (`tests/yanling_e2e_bugfixes.test.js` / `tests/yanling_code_review_fixes.test.js`)**：
+  - 修复 `CE_StoryPoolPin` 预探测与 `CE_YanlingCodeRunner` 离屏 `<<exitAll>>` 导致 `Wikifier.stopWikify = 2` 残留中断后续点击的问题。
+  - 修复真实 DoL `0.5.13.8` + ModLoader 宿主下 `Engine`/`Story`/`State`/`Wikifier` 仅挂于 `window.SugarCube.*` 时的解析兼容。
+  - 修复新档进入 `Domus House Lock` → `Domus House Sneak`（看门狗）→ `Domus House Dog` 因原版 `variables-start.twee` 未初始化 `$index` 导致的 `<<stateman>> <<He>>` 空指针崩溃（在 `play_scene_passage` 与 `CE_StoryRecipeRunner` 对齐补齐 `V.index = 0` 安全兜底）。
+  - 修复篝火烹饪 `V.bird.firepit` Cooker 字段、贝利收租 `V.rentThug.traps`、Wren 舞会 `V.wrenHeistDance`、圣殿告解 `V.sydneySeen`、水烟馆 `flats-hookah` 新档启动及码头潜行 `V.bus = "S"` 等多步深层前置缺失。
+  - 修复双轴代码审查发现的 ADR-0002 live 确认闸门绕过、ADR-0001 池内点播未就绪降级、引导预设指标与前置修正、新手引导卡上限收敛、`D05`/`D08`/`D09`/`D12B` 重复 `mount()` 及 `CE_YanlingShare` `Object.defineProperty` 钩子问题。
+  - 修复 `tools/build_yanling_5source_ledger.py` 与其单测在 Python 3.9 下的 `Path.write_text(..., newline=...)` 兼容问题。
+
+## Changed
+- 将分支 `feat/yanling-system` 合入 `main`，版本由 `v1.22.11` 升级至 `v1.23.0`，同步更新 `boot.json`、`data/story/0.5.13.8/release-profile.json`、`data/story/0.5.10.12/mvp-release-profile.json`、`readme.md`、`CHANGELOG.md`、`GLOSSARY.md` 与 `docs/adr/0003-declarative-yanling-system-and-deep-gameplay-presets.md`。
+
+## Testing
+- **本地全量静态与单元测试**：
+  - `node tools/audit_yanling_5source.js --strict`：**PASS**（13/13 领域、1,617/1,617 映射资产 100% 覆盖、778 条唯一领域预设、0 未覆盖、0 失效引用）
+  - `node --test tests/*.test.js`：**656/656 PASS**
+  - `/usr/bin/python3 -m unittest discover -s tools -p 'test_*.py'`：**143/143 PASS**
+  - `node tools/pre-e2e-checks.js`（`CRITICAL: 0, MAJOR: 0, MINOR: 0`）、`node tools/test_capture_runtime_story_fingerprint.js`、`audit_story_review_pipeline.py`、`validate_story_ledger.py`、`story_state_fixtures.py check`、`build_story_catalog.py --check`、`release_regression.py --json`、`build_release.py` 与 SHA-256 校验全部通过。
+- **Google Cloud Shell 真实 `DoL 0.5.13.8 + ModLoader 2.101.1 + MapleBirch 5.6.7` 浏览器深层 E2E（基于 `f2cf867`）**：
+  - 全交互烟雾闭环（`tools/e2e_browser_smoke.mjs`）：**15/15 PASS**（含 Check `4k` 言灵全工作台、5 常驻开关、自动守护沙盒暂停/恢复、分享码审查与 XSS 隔离，`pageErrors=0`、`blockingConsoleErrors=0`、`blockedOutbound=0`）
+  - 4 分片全量深层预设实机验收（`tools/e2e_yanling_presets_all.mjs --deep-steps 3`）：**784/784 PASS**（`280` 立即执行 + `333` 场景跳转 + `117` 状态监控 + `54` 自动守护；累计 **999 次真实场景内交互点击**、**334/334 变更后 `<<pass 15>>` + 场景切换生存检测**，0 报错）
+
+## Rollback
+- 回退到 `v1.22.11` 可恢复上一稳定版本。
+
 ## [1.22.11] - 2026-12-07
 
 ## Fixed

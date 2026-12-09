@@ -4,7 +4,7 @@
 
 面向《Degrees of Lewdity》的开源综合辅助扩展 Mod，基于上游 [chris81605/Degrees-of-Lewdity_Cheat_Extended][upstream] 持续维护与扩展。
 
-- **当前版本**：`v1.22.11`（[GitHub Releases](https://github.com/g2thub/Degrees-of-Lewdity_Cheat_Extended/releases) · [更新日志](CHANGELOG.md)）
+- **当前版本**：`v1.23.0`（[GitHub Releases](https://github.com/g2thub/Degrees-of-Lewdity_Cheat_Extended/releases) · [更新日志](CHANGELOG.md)）
 - **验证基线**：Degrees of Lewdity `0.5.13.8` · MapleBirchFramework `>=5.6.3` · ModLoader `>=2.17.0`
 - **开源协议**：[CC BY-NC-SA 4.0](LICENSE.txt)
 
@@ -80,7 +80,7 @@
 | 额外转化点数 | 每日自动为天使、堕天使、恶魔、狼、猫、奶牛、哈比、狐狸等指定转化路线增加设定点数。 |
 | 大量挤奶 / 大爆蛇模式 | 调节产奶与精液容量、上限、当前存量及单次释放倍率；大爆蛇模式仅在男性/双性 PC 或 DEBUG 模式下显示。 |
 | PC 怀孕与寄生物怀孕控制 | 支持自定义人类与非生物怀孕（适配 DoL `0.5.13.8` 新版怀孕系统），并可调整寄生物前后腔体插槽上限、无限动态扩展与怀孕概率倍率。 |
-| 特质锁定与常驻恢复 | 在「快速言灵」面板提供蜜瘾者/植物爱好者特质锁定、每日状态额外恢复、天使无限放逐，以及战斗与水下场景永不耗氧开关。 |
+| 特质与守护开关 | 原「快速言灵」中的 5 项常驻系统开关已剥离为独立「特质与守护开关」页签：蜜瘾者/植物爱好者特质锁定、每日状态额外恢复、状态变量 Hook、天使无限放逐，以及战斗与水下场景永不耗氧开关。 |
 
 ### 4. 战斗与对抗
 
@@ -122,7 +122,7 @@
 | --- | --- |
 | 时间流速控制 | 支持暂停时间（`0`）或按 `0–10` 倍速调节时间流逝速度。 |
 | 时空穿越 | 支持今天/昨天/明天与整点快捷跳转、精确日期时间跳转及相对时间增减。 |
-| 言灵集与快速言灵 | 管理多条自定义言灵并在左侧状态栏实时显示，可调用游戏内 `widget` 与 `JS`；「快速言灵」内置衣物、状态、道具与转化常用快捷条目。 |
+| 声明式言灵系统与深层玩法预设库 | 将旧版「言灵集」与「快速言灵」统一收口为单一「言灵」工作台与侧边栏轻操作视图，支持跨存档全局 `localStorage` 持久化：内置**动作言灵**（零代码积木构建器、多步连招、执行摘要与单步撤销 Undo）、**状态监控**（共享可读指标库 69 项含全 40 位具名 NPC 与安全自定义点路径，侧边栏随过场/执行/撤销自动刷新）、**自动守护**（过场与按日节点条件触发，进入**沙盒试玩**自动暂停并在退出后恢复）、**预设言灵库**（经 DoL `0.5.13.8` 5 源零遗漏源码盘点构建的 12 大玩法领域 / 13 分桶 **778** 条**深层玩法预设** + **6** 条精选新手引导预设 = **784** 条，含 10 个声明式深层原语、内联场景跳转/高风险二次确认与单向联动剧情事件启动器）、**高级代码言灵**（隔离 JS 与点击式 SugarCube 兼容执行 + 旧存档 `$cccheat` 显式预览勾选迁移）及 `CEYL1:` 分享码（高危代码默认不勾选标红展开源码审查、冲突后缀合并/显式覆盖、两步确认库重置）。 |
 | 虚空创造 | 浏览 DoL `setup.foodstuff` 全量食物/植物/材料并按分类（`_productType`）与数量（`_amount`：`1 / 10 / 100 / 500 / 1000`）向背包直接添加物品。 |
 | DEBUG MODE | 切换原版除错模式，并提供「卸载 `cheatExtended`」变量清理与旧版（`1.3.2` 及更早）升级爆红修复按钮。 |
 | 标签页管理与通用选项 | 调整功能标签顺序、隐藏或收藏置顶；选项页另提供强制显示作弊按钮、侧边栏图标入口、禁用左侧状态栏操作区与隐藏画布辅助图标开关。 |
@@ -138,11 +138,12 @@
 ## 开发与构建
 
 ```bash
-# 1. 运行 JS 单元测试（504 项）与 Python 全量工具测试（140 项；需要 jsonschema 时使用含该依赖的 Python 解释器）
+# 1. 运行 JS 单元测试（656 项）与 Python 全量工具测试（143 项；需要 jsonschema 时使用含该依赖的 Python 解释器）
 node --test tests/*.test.js
 /usr/bin/python3 -m unittest discover -s tools -p 'test_*.py'
 
-# 2. 校验剧情目录、静态门禁、账本/Fixture 与发布回归门禁
+# 2. 校验 5 源零遗漏言灵严格审计、剧情目录、静态门禁、账本/Fixture 与发布回归门禁
+node tools/audit_yanling_5source.js --strict
 node tools/pre-e2e-checks.js
 node tools/test_capture_runtime_story_fingerprint.js
 /usr/bin/python3 tools/build_story_catalog.py --check
@@ -152,8 +153,9 @@ node tools/test_capture_runtime_story_fingerprint.js
 # 3. 生成确定性精简发布压缩包与校验文件（dist/cheat-extended.mod.zip）
 /usr/bin/python3 tools/build_release.py --ce-root .
 
-# 4. 16 分片深层多步全量剧情传送与全图传送云端真机 E2E（由 .github/workflows/e2e-browser.yml 调度执行）
-# 核心执行脚本：tools/e2e_story_teleport_all.mjs + tools/merge_story_e2e_reports.mjs
+# 4. 云端真机 Playwright Chromium 深层 E2E（由 .github/workflows/e2e-browser.yml 调度，或通过 Cloud Shell 零污染脚本一键复现）
+# - 16 分片全量剧情与全图传送：tools/e2e_story_teleport_all.mjs + tools/merge_story_e2e_reports.mjs
+# - 8 分片全量 784 条深层玩法预设 + Check 4k 全交互闭环：tools/e2e_yanling_presets_all.mjs + tools/run_yanling_e2e_cloudshell.sh
 ```
 
 相关文档与 CI 流程：[术语表 GLOSSARY.md](GLOSSARY.md) · [架构决策记录 docs/adr/](docs/adr/) · [云端浏览器 E2E 工作流](.github/workflows/e2e-browser.yml)
