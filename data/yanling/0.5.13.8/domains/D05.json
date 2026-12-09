@@ -1,0 +1,1333 @@
+{
+  "schemaVersion": 1,
+  "dolVersion": "0.5.13.8",
+  "domainId": "D05",
+  "presetFile": "scripts/CE_YanlingPresets_D05.js",
+  "bindings": {
+    "s1:dir:overworld-forest": {
+      "presetIds": [
+        "yl_d05_forest_deep_treasure_prep",
+        "yl_d05_forest_deep_visit",
+        "yl_d05_lake_ruin_gold_chastity_box",
+        "yl_d05_guard_moor_forest_hunt_clear"
+      ],
+      "notes": "森林大区总目录（$forest / $foresthunt / 湖底遗迹与森林探索）"
+    },
+    "s1:dir:overworld-forest/loc-bog": {
+      "presetIds": [
+        "yl_d05_bog_explore_direct"
+      ],
+      "notes": "沼泽探索（Bog Intro / $bogProgress / $bogdepth / $bogwater）"
+    },
+    "s1:dir:overworld-forest/loc-churchyard": {
+      "presetIds": [
+        "yl_d05_catacombs_prep_and_antiques",
+        "yl_d05_churchyard_catacombs_entry",
+        "yl_d05_watcher_catacombs_torch",
+        "yl_d05_guard_catacombs_torch_keeper"
+      ],
+      "notes": "教堂墓地与地下墓穴探索及 9 件古董（Churchyard Catacombs Intro / $catacombs_torch）"
+    },
+    "s1:dir:overworld-forest/loc-forest": {
+      "presetIds": [
+        "yl_d05_forest_deep_treasure_prep",
+        "yl_d05_forest_deep_visit",
+        "yl_d05_guard_moor_forest_hunt_clear"
+      ],
+      "notes": "森林深处探索、追猎守护与 3 件森林古董（Forest / $forest / $foresthunt）"
+    },
+    "s1:dir:overworld-forest/loc-lake": {
+      "presetIds": [
+        "yl_d05_lake_ruin_relics_unlock",
+        "yl_d05_lake_ruin_gold_chastity_box",
+        "yl_d05_lake_ruin_schism_flashback",
+        "yl_d05_watcher_underwater_oxygen",
+        "yl_d05_guard_underwater_oxygen_refill"
+      ],
+      "notes": "森林湖泊、冰湖破冰与湖底遗迹探索（Lake Ruin / Schism / $lake_ice_broken）"
+    },
+    "s1:dir:overworld-plains/loc-coast": {
+      "presetIds": [
+        "yl_d05_coast_path_visit"
+      ],
+      "notes": "海岸小径探索与白玫瑰/卷心菜采集（Coast Path / $plants_known）"
+    },
+    "s1:dir:overworld-plains/loc-maze": {
+      "presetIds": [
+        "yl_d05_maze_petrified_prep_and_antiques",
+        "yl_d05_maze_painting_shortcut"
+      ],
+      "notes": "蛇之迷宫与石化遗迹（$farmland_maze_found / $maze_protection / Maze Painting）"
+    },
+    "s1:dir:overworld-plains/loc-moor": {
+      "presetIds": [
+        "yl_d05_moor_castle_quicksand_prep",
+        "yl_d05_moor_youths_free_booze",
+        "yl_d05_watcher_moor_depth",
+        "yl_d05_guard_moor_forest_hunt_clear"
+      ],
+      "notes": "荒原流沙知识、恶少遭遇与追猎守护（$quicksand / $moor_hunt / Moor Youths）"
+    },
+    "s1:dir:overworld-town/loc-beach": {
+      "presetIds": [
+        "yl_d05_beach_balloon_explore",
+        "yl_d05_sea_endless_deep_and_antiques"
+      ],
+      "notes": "海滩探索、气球摊与开放海域衔接（Beach / Balloon Stand / Sea）"
+    },
+    "s1:dir:overworld-town/loc-landfill": {
+      "presetIds": [
+        "yl_d05_landfill_compactor_pink_gel",
+        "yl_d05_landfill_compactor_search"
+      ],
+      "notes": "麋鹿街垃圾场钥匙、压实机粉色凝胶与 3 古董（Trash Search / $trash / $brothel_machine_repair）"
+    },
+    "s1:dir:overworld-town/loc-museum": {
+      "presetIds": [
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_museum_visit_hall",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆全 67 古董入藏/捐赠、双画作与进度监控（$museumAntiques / Museum）"
+    },
+    "s1:dir:overworld-town/loc-sea": {
+      "presetIds": [
+        "yl_d05_sea_endless_deep_and_antiques",
+        "yl_d05_watcher_underwater_oxygen",
+        "yl_d05_guard_underwater_oxygen_refill"
+      ],
+      "notes": "开放海域无尽深海、礁石池钻石与沉海古董（Sea / $sea / Rocks Diamond）"
+    },
+    "s1:dir:overworld-underground/loc-cave": {
+      "presetIds": [
+        "yl_d05_beach_cave_treasure_and_map",
+        "yl_d05_beach_cave_giant_slug_escape",
+        "yl_d05_smuggler_pub_direct"
+      ],
+      "notes": "海滩走私洞穴深度 100 宝箱、藏宝图与 5 古董（Beach Cave / $cave / $pursuit）"
+    },
+    "s1:dir:overworld-underground/loc-sewers": {
+      "presetIds": [
+        "yl_d05_old_sewers_antiques_and_safe",
+        "yl_d05_old_sewers_morgan_visit"
+      ],
+      "notes": "旧下水道深层探索、怀表保险箱与 5 古董（$sewersintro / $sewerswatchnumber / Sewers Morgan）"
+    },
+    "s1:file:overworld-forest/loc-bog/main.twee": {
+      "presetIds": [
+        "yl_d05_bog_explore_direct"
+      ],
+      "notes": "沼泽探索（Bog Intro / $bogProgress / $bogdepth / $bogwater）"
+    },
+    "s1:file:overworld-forest/loc-bog/widgets.twee": {
+      "presetIds": [
+        "yl_d05_bog_explore_direct"
+      ],
+      "notes": "沼泽探索（Bog Intro / $bogProgress / $bogdepth / $bogwater）"
+    },
+    "s1:file:overworld-forest/loc-churchyard/catacombs.twee": {
+      "presetIds": [
+        "yl_d05_catacombs_prep_and_antiques",
+        "yl_d05_catacombs_white_crystal_scene",
+        "yl_d05_watcher_catacombs_torch",
+        "yl_d05_guard_catacombs_torch_keeper"
+      ],
+      "notes": "地下墓穴白水晶与火把机制（Catacombs Compound / $catacombs_torch / antiquewhitecrystal）"
+    },
+    "s1:file:overworld-forest/loc-churchyard/events.twee": {
+      "presetIds": [
+        "yl_d05_catacombs_prep_and_antiques",
+        "yl_d05_churchyard_catacombs_entry",
+        "yl_d05_watcher_catacombs_torch",
+        "yl_d05_guard_catacombs_torch_keeper"
+      ],
+      "notes": "教堂墓地与地下墓穴探索及 9 件古董（Churchyard Catacombs Intro / $catacombs_torch）"
+    },
+    "s1:file:overworld-forest/loc-churchyard/main.twee": {
+      "presetIds": [
+        "yl_d05_catacombs_prep_and_antiques",
+        "yl_d05_churchyard_catacombs_entry",
+        "yl_d05_watcher_catacombs_torch",
+        "yl_d05_guard_catacombs_torch_keeper"
+      ],
+      "notes": "教堂墓地与地下墓穴探索及 9 件古董（Churchyard Catacombs Intro / $catacombs_torch）"
+    },
+    "s1:file:overworld-forest/loc-churchyard/widgets.twee": {
+      "presetIds": [
+        "yl_d05_catacombs_prep_and_antiques",
+        "yl_d05_churchyard_catacombs_entry",
+        "yl_d05_watcher_catacombs_torch",
+        "yl_d05_guard_catacombs_torch_keeper"
+      ],
+      "notes": "教堂墓地与地下墓穴探索及 9 件古董（Churchyard Catacombs Intro / $catacombs_torch）"
+    },
+    "s1:file:overworld-forest/loc-forest/events.twee": {
+      "presetIds": [
+        "yl_d05_forest_honeycomb_harvest",
+        "yl_d05_forest_blood_lemon_harvest",
+        "yl_d05_forest_deep_treasure_prep"
+      ],
+      "notes": "森林野生蜂巢与血月血柠檬采摘事件（Forest Honey Pick / Forest Blood Lemon Pick）"
+    },
+    "s1:file:overworld-forest/loc-forest/main.twee": {
+      "presetIds": [
+        "yl_d05_forest_deep_treasure_prep",
+        "yl_d05_forest_deep_visit",
+        "yl_d05_guard_moor_forest_hunt_clear"
+      ],
+      "notes": "森林深处探索、追猎守护与 3 件森林古董（Forest / $forest / $foresthunt）"
+    },
+    "s1:file:overworld-forest/loc-forest/widgets.twee": {
+      "presetIds": [
+        "yl_d05_forest_deep_treasure_prep",
+        "yl_d05_forest_deep_visit",
+        "yl_d05_guard_moor_forest_hunt_clear"
+      ],
+      "notes": "森林深处探索、追猎守护与 3 件森林古董（Forest / $forest / $foresthunt）"
+    },
+    "s1:file:overworld-forest/loc-lake/events.twee": {
+      "presetIds": [
+        "yl_d05_lake_ruin_relics_unlock",
+        "yl_d05_lake_ruin_gold_chastity_box",
+        "yl_d05_lake_ruin_schism_flashback",
+        "yl_d05_watcher_underwater_oxygen",
+        "yl_d05_guard_underwater_oxygen_refill"
+      ],
+      "notes": "森林湖泊、冰湖破冰与湖底遗迹探索（Lake Ruin / Schism / $lake_ice_broken）"
+    },
+    "s1:file:overworld-forest/loc-lake/main.twee": {
+      "presetIds": [
+        "yl_d05_lake_ruin_relics_unlock",
+        "yl_d05_lake_ruin_gold_chastity_box",
+        "yl_d05_lake_ruin_schism_flashback",
+        "yl_d05_watcher_underwater_oxygen",
+        "yl_d05_guard_underwater_oxygen_refill"
+      ],
+      "notes": "森林湖泊、冰湖破冰与湖底遗迹探索（Lake Ruin / Schism / $lake_ice_broken）"
+    },
+    "s1:file:overworld-forest/loc-lake/underwater.twee": {
+      "presetIds": [
+        "yl_d05_lake_ruin_gold_chastity_box",
+        "yl_d05_lake_ruin_gold_chastity_wear",
+        "yl_d05_lake_ruin_relics_unlock",
+        "yl_d05_lake_ruin_plinth_visit",
+        "yl_d05_watcher_lake_gold_chastity_attempts",
+        "yl_d05_watcher_underwater_oxygen",
+        "yl_d05_guard_underwater_oxygen_refill"
+      ],
+      "notes": "湖底水下遗迹金贞操带箱池内点播、祭坛圣器与防溺水守护（Lake Ruin Box / $lakeRuin）"
+    },
+    "s1:file:overworld-forest/loc-lake/widgets.twee": {
+      "presetIds": [
+        "yl_d05_lake_ruin_relics_unlock",
+        "yl_d05_lake_ruin_gold_chastity_box",
+        "yl_d05_lake_ruin_schism_flashback",
+        "yl_d05_watcher_underwater_oxygen",
+        "yl_d05_guard_underwater_oxygen_refill"
+      ],
+      "notes": "森林湖泊、冰湖破冰与湖底遗迹探索（Lake Ruin / Schism / $lake_ice_broken）"
+    },
+    "s1:file:overworld-plains/loc-coast/coast.twee": {
+      "presetIds": [
+        "yl_d05_coast_path_visit"
+      ],
+      "notes": "海岸小径探索与白玫瑰/卷心菜采集（Coast Path / $plants_known）"
+    },
+    "s1:file:overworld-plains/loc-coast/widgets.twee": {
+      "presetIds": [
+        "yl_d05_coast_path_visit"
+      ],
+      "notes": "海岸小径探索与白玫瑰/卷心菜采集（Coast Path / $plants_known）"
+    },
+    "s1:file:overworld-plains/loc-maze/main.twee": {
+      "presetIds": [
+        "yl_d05_maze_petrified_prep_and_antiques",
+        "yl_d05_maze_painting_shortcut"
+      ],
+      "notes": "蛇之迷宫与石化遗迹（$farmland_maze_found / $maze_protection / Maze Painting）"
+    },
+    "s1:file:overworld-plains/loc-maze/petrified.twee": {
+      "presetIds": [
+        "yl_d05_maze_petrified_prep_and_antiques",
+        "yl_d05_maze_painting_shortcut"
+      ],
+      "notes": "蛇之迷宫与石化遗迹（$farmland_maze_found / $maze_protection / Maze Painting）"
+    },
+    "s1:file:overworld-plains/loc-maze/widgets.twee": {
+      "presetIds": [
+        "yl_d05_maze_petrified_prep_and_antiques",
+        "yl_d05_maze_painting_shortcut"
+      ],
+      "notes": "蛇之迷宫与石化遗迹（$farmland_maze_found / $maze_protection / Maze Painting）"
+    },
+    "s1:file:overworld-plains/loc-moor/events.twee": {
+      "presetIds": [
+        "yl_d05_moor_castle_quicksand_prep",
+        "yl_d05_moor_youths_free_booze",
+        "yl_d05_watcher_moor_depth",
+        "yl_d05_guard_moor_forest_hunt_clear"
+      ],
+      "notes": "荒原流沙知识、恶少遭遇与追猎守护（$quicksand / $moor_hunt / Moor Youths）"
+    },
+    "s1:file:overworld-plains/loc-moor/main.twee": {
+      "presetIds": [
+        "yl_d05_moor_castle_quicksand_prep",
+        "yl_d05_moor_castle_treasure_dig",
+        "yl_d05_watcher_moor_depth",
+        "yl_d05_guard_moor_forest_hunt_clear"
+      ],
+      "notes": "荒原主路径、废弃城堡与藏宝图掘宝（Moor / Castle / $moor / $treasure_map）"
+    },
+    "s1:file:overworld-plains/loc-moor/widgets.twee": {
+      "presetIds": [
+        "yl_d05_moor_castle_quicksand_prep",
+        "yl_d05_moor_youths_free_booze",
+        "yl_d05_watcher_moor_depth",
+        "yl_d05_guard_moor_forest_hunt_clear"
+      ],
+      "notes": "荒原流沙知识、恶少遭遇与追猎守护（$quicksand / $moor_hunt / Moor Youths）"
+    },
+    "s1:file:overworld-town/loc-beach/balloon.twee": {
+      "presetIds": [
+        "yl_d05_beach_balloon_explore"
+      ],
+      "notes": "海滩气球摊事件与状态前置（Balloon Stand / $balloonStand.open）"
+    },
+    "s1:file:overworld-town/loc-beach/events.twee": {
+      "presetIds": [
+        "yl_d05_beach_balloon_explore",
+        "yl_d05_sea_endless_deep_and_antiques"
+      ],
+      "notes": "海滩探索、气球摊与开放海域衔接（Beach / Balloon Stand / Sea）"
+    },
+    "s1:file:overworld-town/loc-beach/main.twee": {
+      "presetIds": [
+        "yl_d05_beach_balloon_explore",
+        "yl_d05_sea_endless_deep_and_antiques"
+      ],
+      "notes": "海滩探索、气球摊与开放海域衔接（Beach / Balloon Stand / Sea）"
+    },
+    "s1:file:overworld-town/loc-beach/widgets.twee": {
+      "presetIds": [
+        "yl_d05_beach_balloon_explore",
+        "yl_d05_sea_endless_deep_and_antiques"
+      ],
+      "notes": "海滩探索、气球摊与开放海域衔接（Beach / Balloon Stand / Sea）"
+    },
+    "s1:file:overworld-town/loc-home/ward.twee": {
+      "presetIds": [
+        "yl_d05_museum_painting_bleeding_ward_unlock",
+        "yl_d05_museum_painting_bleeding_ward_story"
+      ],
+      "notes": "孤儿院幼童病房与《Bleeding Ward》画作联动（$orphanageWardIntro / $home_event_ward_timer）"
+    },
+    "s1:file:overworld-town/loc-landfill/events.twee": {
+      "presetIds": [
+        "yl_d05_landfill_compactor_pink_gel",
+        "yl_d05_landfill_compactor_search"
+      ],
+      "notes": "麋鹿街垃圾场钥匙、压实机粉色凝胶与 3 古董（Trash Search / $trash / $brothel_machine_repair）"
+    },
+    "s1:file:overworld-town/loc-landfill/main.twee": {
+      "presetIds": [
+        "yl_d05_landfill_compactor_pink_gel",
+        "yl_d05_landfill_compactor_search"
+      ],
+      "notes": "麋鹿街垃圾场钥匙、压实机粉色凝胶与 3 古董（Trash Search / $trash / $brothel_machine_repair）"
+    },
+    "s1:file:overworld-town/loc-landfill/widgets.twee": {
+      "presetIds": [
+        "yl_d05_landfill_compactor_pink_gel",
+        "yl_d05_landfill_compactor_search"
+      ],
+      "notes": "麋鹿街垃圾场钥匙、压实机粉色凝胶与 3 古董（Trash Search / $trash / $brothel_machine_repair）"
+    },
+    "s1:file:overworld-town/loc-museum/bdsm.twee": {
+      "presetIds": [
+        "yl_d05_museum_bdsm_demos_prep",
+        "yl_d05_museum_bdsm_horse_trigger",
+        "yl_d05_museum_bdsm_duck_trigger"
+      ],
+      "notes": "博物馆木马与浸水凳 BDSM 演示（Museum Horse / Museum Duck / antiquesilvermask）"
+    },
+    "s1:file:overworld-town/loc-museum/main.twee": {
+      "presetIds": [
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_museum_visit_hall",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆全 67 古董入藏/捐赠、双画作与进度监控（$museumAntiques / Museum）"
+    },
+    "s1:file:overworld-town/loc-museum/museumAntiques.twee": {
+      "presetIds": [
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_museum_visit_hall",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆全 67 古董入藏/捐赠、双画作与进度监控（$museumAntiques / Museum）"
+    },
+    "s1:file:overworld-town/loc-museum/painting-snake-cell.twee": {
+      "presetIds": [
+        "yl_d05_museum_painting_hopeless_cycle_unlock",
+        "yl_d05_museum_painting_hopeless_cycle_challenge",
+        "yl_d05_watcher_hopeless_cycle_endings"
+      ],
+      "notes": "画作《Hopeless Cycle》全 7 结局与 30 项挑战词条（paintingsnake / $hcEndings / Museum Hopeless Cycle Story）"
+    },
+    "s1:file:overworld-town/loc-museum/painting-snake-widgets.twee": {
+      "presetIds": [
+        "yl_d05_museum_painting_hopeless_cycle_unlock",
+        "yl_d05_museum_painting_hopeless_cycle_challenge",
+        "yl_d05_watcher_hopeless_cycle_endings"
+      ],
+      "notes": "画作《Hopeless Cycle》全 7 结局与 30 项挑战词条（paintingsnake / $hcEndings / Museum Hopeless Cycle Story）"
+    },
+    "s1:file:overworld-town/loc-museum/painting-snake.twee": {
+      "presetIds": [
+        "yl_d05_museum_painting_hopeless_cycle_unlock",
+        "yl_d05_museum_painting_hopeless_cycle_challenge",
+        "yl_d05_watcher_hopeless_cycle_endings"
+      ],
+      "notes": "画作《Hopeless Cycle》全 7 结局与 30 项挑战词条（paintingsnake / $hcEndings / Museum Hopeless Cycle Story）"
+    },
+    "s1:file:overworld-town/loc-museum/painting-ward.twee": {
+      "presetIds": [
+        "yl_d05_museum_painting_bleeding_ward_unlock",
+        "yl_d05_museum_painting_bleeding_ward_story"
+      ],
+      "notes": "画作《Bleeding Ward》入藏与温特个人往事（paintingward / Museum Bleeding Ward Story）"
+    },
+    "s1:file:overworld-town/loc-museum/paintings.js": {
+      "presetIds": [
+        "yl_d05_museum_painting_hopeless_cycle_unlock",
+        "yl_d05_museum_painting_hopeless_cycle_challenge",
+        "yl_d05_watcher_hopeless_cycle_endings"
+      ],
+      "notes": "画作《Hopeless Cycle》全 7 结局与 30 项挑战词条（paintingsnake / $hcEndings / Museum Hopeless Cycle Story）"
+    },
+    "s1:file:overworld-town/loc-sea/events.twee": {
+      "presetIds": [
+        "yl_d05_sea_endless_deep_and_antiques",
+        "yl_d05_watcher_underwater_oxygen",
+        "yl_d05_guard_underwater_oxygen_refill"
+      ],
+      "notes": "开放海域无尽深海、礁石池钻石与沉海古董（Sea / $sea / Rocks Diamond）"
+    },
+    "s1:file:overworld-town/loc-sea/main.twee": {
+      "presetIds": [
+        "yl_d05_sea_endless_deep_and_antiques",
+        "yl_d05_watcher_underwater_oxygen",
+        "yl_d05_guard_underwater_oxygen_refill"
+      ],
+      "notes": "开放海域无尽深海、礁石池钻石与沉海古董（Sea / $sea / Rocks Diamond）"
+    },
+    "s1:file:overworld-town/loc-sea/widgets.twee": {
+      "presetIds": [
+        "yl_d05_sea_endless_deep_and_antiques",
+        "yl_d05_watcher_underwater_oxygen",
+        "yl_d05_guard_underwater_oxygen_refill"
+      ],
+      "notes": "开放海域无尽深海、礁石池钻石与沉海古董（Sea / $sea / Rocks Diamond）"
+    },
+    "s1:file:overworld-underground/loc-cave/beach.twee": {
+      "presetIds": [
+        "yl_d05_beach_cave_treasure_and_map",
+        "yl_d05_beach_cave_giant_slug_escape",
+        "yl_d05_smuggler_pub_direct"
+      ],
+      "notes": "海滩走私洞穴深度 100 宝箱、藏宝图与 5 古董（Beach Cave / $cave / $pursuit）"
+    },
+    "s1:file:overworld-underground/loc-cave/events.twee": {
+      "presetIds": [
+        "yl_d05_beach_cave_treasure_and_map",
+        "yl_d05_beach_cave_giant_slug_escape",
+        "yl_d05_smuggler_pub_direct"
+      ],
+      "notes": "海滩走私洞穴深度 100 宝箱、藏宝图与 5 古董（Beach Cave / $cave / $pursuit）"
+    },
+    "s1:file:overworld-underground/loc-cave/passout.twee": {
+      "presetIds": [
+        "yl_d05_beach_cave_giant_slug_escape"
+      ],
+      "notes": "海滩洞穴巨蛞蝓四岔口逃生（Beach Slug Start / Abnormal Mollusc）"
+    },
+    "s1:file:overworld-underground/loc-cave/pub.twee": {
+      "presetIds": [
+        "yl_d05_smuggler_pub_direct",
+        "yl_d05_beach_cave_treasure_and_map"
+      ],
+      "notes": "地下走私酒馆密道与入口（Smuggler Pub / $smuggler_pub_known）"
+    },
+    "s1:file:overworld-underground/loc-cave/widgets.twee": {
+      "presetIds": [
+        "yl_d05_beach_cave_treasure_and_map",
+        "yl_d05_beach_cave_giant_slug_escape",
+        "yl_d05_smuggler_pub_direct"
+      ],
+      "notes": "海滩走私洞穴深度 100 宝箱、藏宝图与 5 古董（Beach Cave / $cave / $pursuit）"
+    },
+    "s1:file:overworld-underground/loc-sewers/main.twee": {
+      "presetIds": [
+        "yl_d05_old_sewers_antiques_and_safe",
+        "yl_d05_old_sewers_morgan_visit"
+      ],
+      "notes": "旧下水道深层探索、怀表保险箱与 5 古董（$sewersintro / $sewerswatchnumber / Sewers Morgan）"
+    },
+    "s1:file:overworld-underground/loc-sewers/morgan.twee": {
+      "presetIds": [
+        "yl_d05_old_sewers_morgan_visit",
+        "yl_d05_old_sewers_antiques_and_safe"
+      ],
+      "notes": "旧下水道摩根互动与 U 盘任务（Sewers Morgan / $sewerschased）"
+    },
+    "s1:file:overworld-underground/loc-sewers/old-sewers-events.twee": {
+      "presetIds": [
+        "yl_d05_old_sewers_antiques_and_safe",
+        "yl_d05_old_sewers_morgan_visit"
+      ],
+      "notes": "旧下水道深层探索、怀表保险箱与 5 古董（$sewersintro / $sewerswatchnumber / Sewers Morgan）"
+    },
+    "s1:file:overworld-underground/loc-sewers/old-sewers.twee": {
+      "presetIds": [
+        "yl_d05_old_sewers_antiques_and_safe",
+        "yl_d05_old_sewers_morgan_visit"
+      ],
+      "notes": "旧下水道深层探索、怀表保险箱与 5 古董（$sewersintro / $sewerswatchnumber / Sewers Morgan）"
+    },
+    "s1:file:overworld-underground/loc-sewers/widgets.twee": {
+      "presetIds": [
+        "yl_d05_old_sewers_antiques_and_safe",
+        "yl_d05_old_sewers_morgan_visit"
+      ],
+      "notes": "旧下水道深层探索、怀表保险箱与 5 古董（$sewersintro / $sewerswatchnumber / Sewers Morgan）"
+    },
+    "s2:journal:hopeless_cycle": {
+      "presetIds": [
+        "yl_d05_museum_painting_hopeless_cycle_unlock",
+        "yl_d05_museum_painting_hopeless_cycle_challenge",
+        "yl_d05_watcher_hopeless_cycle_endings"
+      ],
+      "notes": "日志区块 Hopeless Cycle：全结局监控与挑战词条入口（$hcEndings）"
+    },
+    "s2:journal:collectibles": {
+      "presetIds": [
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "日志区块 Collectibles：67 古董与双画作全图鉴收齐及监控（$museumAntiques）"
+    },
+    "s3:debug:Events:60:sea": {
+      "presetIds": [
+        "yl_d05_sea_endless_deep_and_antiques"
+      ],
+      "notes": "调试入口 Sea 对应开放海域探索直达（Sea / $sea）"
+    },
+    "s3:debug:Events:70:deep_forest": {
+      "presetIds": [
+        "yl_d05_forest_deep_visit",
+        "yl_d05_forest_deep_treasure_prep"
+      ],
+      "notes": "调试入口 Deep forest 对应森林深度 80 直达（Forest / $forest=80）"
+    },
+    "s3:debug:Events:89:museum": {
+      "presetIds": [
+        "yl_d05_museum_visit_hall",
+        "yl_d05_museum_all_67_antiques_collect"
+      ],
+      "notes": "调试入口 Museum 对应博物馆直达与全古董管理（Museum）"
+    },
+    "s3:debug:Events:90:beach_cave": {
+      "presetIds": [
+        "yl_d05_beach_cave_treasure_and_map"
+      ],
+      "notes": "调试入口 Beach Cave 对应海滩走私洞穴直达（Beach Cave / $cave）"
+    },
+    "s3:debug:Events:130:give_bleeding_ward_painting": {
+      "presetIds": [
+        "yl_d05_museum_painting_bleeding_ward_unlock",
+        "yl_d05_museum_painting_bleeding_ward_story"
+      ],
+      "notes": "调试入口 Give Bleeding Ward Painting（$museumAntiques.paintings.paintingward）"
+    },
+    "s3:debug:Events:131:give_hopeless_cycle_painting": {
+      "presetIds": [
+        "yl_d05_museum_painting_hopeless_cycle_unlock",
+        "yl_d05_museum_painting_hopeless_cycle_challenge"
+      ],
+      "notes": "调试入口 Give Hopeless Cycle Painting（$museumAntiques.paintings.paintingsnake）"
+    },
+    "s4:feat:it_belongs_in_a_museum": {
+      "presetIds": [
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "feats.js: museumCount === maxCount (67) -> It Belongs in a Museum"
+    },
+    "s4:feat:warmest_winter": {
+      "presetIds": [
+        "yl_d05_museum_painting_bleeding_ward_unlock",
+        "yl_d05_museum_painting_bleeding_ward_story"
+      ],
+      "notes": "painting-ward.twee [Bleeding Ward End] -> Warmest Winter"
+    },
+    "s4:feat:trials_of_faith": {
+      "presetIds": [
+        "yl_d05_museum_painting_hopeless_cycle_unlock",
+        "yl_d05_museum_painting_hopeless_cycle_challenge",
+        "yl_d05_watcher_hopeless_cycle_endings"
+      ],
+      "notes": "painting-snake.twee [Hopeless Cycle End] -> Trials of Faith"
+    },
+    "s4:feat:locked_in_gold": {
+      "presetIds": [
+        "yl_d05_lake_ruin_gold_chastity_box",
+        "yl_d05_lake_ruin_gold_chastity_wear"
+      ],
+      "notes": "underwater.twee [Lake Gold Chastity Belt] -> Locked In Gold"
+    },
+    "s4:feat:the_endless_deep": {
+      "presetIds": [
+        "yl_d05_sea_endless_deep_and_antiques"
+      ],
+      "notes": "loc-sea/main.twee [Sea] ($sea >= 100) -> The Endless Deep"
+    },
+    "s4:feat:wet_and_ruined": {
+      "presetIds": [
+        "yl_d05_moor_castle_quicksand_prep",
+        "yl_d05_moor_castle_treasure_dig",
+        "yl_d05_watcher_moor_depth"
+      ],
+      "notes": "loc-moor/main.twee [Moor] ($moor >= 100) -> Wet and Ruined"
+    },
+    "s4:feat:cornered_rogue": {
+      "presetIds": [
+        "yl_d05_meadow_fox_cornered_rogue"
+      ],
+      "notes": "loc-farm/meadow.twee [Meadow Cave 2] -> Cornered Rogue"
+    },
+    "s4:feat:pain_rider": {
+      "presetIds": [
+        "yl_d05_museum_bdsm_demos_prep",
+        "yl_d05_museum_bdsm_horse_trigger"
+      ],
+      "notes": "loc-museum/bdsm.twee [Museum Horse Extreme 3] -> Pain Rider"
+    },
+    "s4:feat:submerged": {
+      "presetIds": [
+        "yl_d05_museum_bdsm_demos_prep",
+        "yl_d05_museum_bdsm_duck_trigger"
+      ],
+      "notes": "loc-museum/bdsm.twee [Museum Duck Extreme 5] -> Submerged"
+    },
+    "s4:feat:spelunking": {
+      "presetIds": [
+        "yl_d05_sea_endless_deep_and_antiques",
+        "yl_d05_beach_cave_treasure_and_map"
+      ],
+      "notes": "loc-sea/main.twee [Rocks Diamond] -> Spelunking"
+    },
+    "s4:feat:x_marks_the_spot": {
+      "presetIds": [
+        "yl_d05_beach_cave_treasure_and_map"
+      ],
+      "notes": "loc-cave/beach.twee [Beach Cave Examine] -> X Marks the Spot"
+    },
+    "s4:feat:buried_treasure": {
+      "presetIds": [
+        "yl_d05_moor_castle_quicksand_prep",
+        "yl_d05_moor_castle_treasure_dig"
+      ],
+      "notes": "loc-moor/main.twee [Castle Treasure 3] -> Buried Treasure"
+    },
+    "s4:feat:abnormal_mollusc": {
+      "presetIds": [
+        "yl_d05_beach_cave_giant_slug_escape"
+      ],
+      "notes": "loc-cave/passout.twee [Beach Slug Escape] -> Abnormal Mollusc"
+    },
+    "s4:feat:in_red_light": {
+      "presetIds": [
+        "yl_d05_forest_blood_lemon_harvest",
+        "yl_d05_forest_deep_treasure_prep"
+      ],
+      "notes": "loc-forest/events.twee [Forest Blood Lemon Pick] -> In Red Light"
+    },
+    "s4:feat:oh_bother": {
+      "presetIds": [
+        "yl_d05_forest_honeycomb_harvest",
+        "yl_d05_forest_deep_treasure_prep"
+      ],
+      "notes": "loc-forest/events.twee [Forest Honey Pick] -> Oh Bother"
+    },
+    "s4:feat:not_like_the_movies": {
+      "presetIds": [
+        "yl_d05_moor_castle_quicksand_prep",
+        "yl_d05_guard_moor_forest_hunt_clear"
+      ],
+      "notes": "loc-moor/events.twee [Moor Quicksand] ($quicksand >= 5) -> Not Like the Movies"
+    },
+    "s4:feat:high_reflection": {
+      "presetIds": [
+        "yl_d05_bird_tower_mirror_ruin"
+      ],
+      "notes": "loc-bird/main.twee [Bird Tower Base Carry] -> High Reflection"
+    },
+    "s4:feat:schism": {
+      "presetIds": [
+        "yl_d05_lake_ruin_schism_flashback",
+        "yl_d05_lake_ruin_plinth_visit"
+      ],
+      "notes": "loc-lake/ivory/schism.twee [Schism End] -> Schism"
+    },
+    "s4:feat:free_booze": {
+      "presetIds": [
+        "yl_d05_moor_youths_free_booze"
+      ],
+      "notes": "loc-moor/events.twee [Moor Youths Rape Refuse] -> Free Booze"
+    },
+    "s4:feat:dark_delvings": {
+      "presetIds": [
+        "yl_d05_catacombs_prep_and_antiques",
+        "yl_d05_catacombs_white_crystal_scene",
+        "yl_d05_watcher_catacombs_torch"
+      ],
+      "notes": "loc-churchyard/catacombs.twee [Catacombs Crystal 2] -> Dark Delvings"
+    },
+    "s5:antique:antiquebox": {
+      "presetIds": [
+        "yl_d05_lake_ruin_relics_unlock",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Waterlogged Ivory Box ($museumAntiques.antiques.antiquebox)"
+    },
+    "s5:antique:antiquesilverring": {
+      "presetIds": [
+        "yl_d05_lake_ruin_relics_unlock",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Worn Silver Ring ($museumAntiques.antiques.antiquesilverring)"
+    },
+    "s5:antique:antiquegoldnecklace": {
+      "presetIds": [
+        "yl_d05_lake_ruin_relics_unlock",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Ornate Gold Necklace ($museumAntiques.antiques.antiquegoldnecklace)"
+    },
+    "s5:antique:antiqueivorynecklace": {
+      "presetIds": [
+        "yl_d05_lake_ruin_relics_unlock",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Immaculate Ivory Necklace ($museumAntiques.antiques.antiqueivorynecklace)"
+    },
+    "s5:antique:antiquecrystal": {
+      "presetIds": [
+        "yl_d05_old_sewers_antiques_and_safe",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Arousing Crystal ($museumAntiques.antiques.antiquecrystal)"
+    },
+    "s5:antique:antiquehorn": {
+      "presetIds": [
+        "yl_d05_old_sewers_antiques_and_safe",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Hunting Horn ($museumAntiques.antiques.antiquehorn)"
+    },
+    "s5:antique:antiquewatch": {
+      "presetIds": [
+        "yl_d05_old_sewers_antiques_and_safe",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Old Watch ($museumAntiques.antiques.antiquewatch)"
+    },
+    "s5:antique:antiquedildo": {
+      "presetIds": [
+        "yl_d05_old_sewers_antiques_and_safe",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Odd Medical Aid ($museumAntiques.antiques.antiquedildo)"
+    },
+    "s5:antique:antiquecandlestick": {
+      "presetIds": [
+        "yl_d05_old_sewers_antiques_and_safe",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Noble Candlestick ($museumAntiques.antiques.antiquecandlestick)"
+    },
+    "s5:antique:antiqueforestarrow": {
+      "presetIds": [
+        "yl_d05_forest_deep_treasure_prep",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Mossy Forest Arrow ($museumAntiques.antiques.antiqueforestarrow)"
+    },
+    "s5:antique:antiqueforestdagger": {
+      "presetIds": [
+        "yl_d05_forest_deep_treasure_prep",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Rusted Forest Dagger ($museumAntiques.antiques.antiqueforestdagger)"
+    },
+    "s5:antique:antiqueforestgem": {
+      "presetIds": [
+        "yl_d05_forest_deep_treasure_prep",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Pulsing Forest Gem ($museumAntiques.antiques.antiqueforestgem)"
+    },
+    "s5:antique:antiquesilverbrooch": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Silver Brooch ($museumAntiques.antiques.antiquesilverbrooch)"
+    },
+    "s5:antique:antiquetrashcup": {
+      "presetIds": [
+        "yl_d05_landfill_compactor_pink_gel",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Discarded Cup ($museumAntiques.antiques.antiquetrashcup)"
+    },
+    "s5:antique:antiquetrashburner": {
+      "presetIds": [
+        "yl_d05_landfill_compactor_pink_gel",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Incense Burner ($museumAntiques.antiques.antiquetrashburner)"
+    },
+    "s5:antique:antiquebrassstatuette": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Forgotten Brass Statuette ($museumAntiques.antiques.antiquebrassstatuette)"
+    },
+    "s5:antique:antiquegoldchastitybelt": {
+      "presetIds": [
+        "yl_d05_lake_ruin_relics_unlock",
+        "yl_d05_lake_ruin_gold_chastity_box",
+        "yl_d05_lake_ruin_gold_chastity_wear",
+        "yl_d05_watcher_lake_gold_chastity_attempts",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Golden Chastity Belt ($museumAntiques.antiques.antiquegoldchastitybelt)"
+    },
+    "s5:antique:antiquecoppercompass": {
+      "presetIds": [
+        "yl_d05_sea_endless_deep_and_antiques",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Copper Compass ($museumAntiques.antiques.antiquecoppercompass)"
+    },
+    "s5:antique:antiquegrenade": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Old Grenade ($museumAntiques.antiques.antiquegrenade)"
+    },
+    "s5:antique:antiquestonetalisman": {
+      "presetIds": [
+        "yl_d05_meadow_fox_cornered_rogue",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Stone Talisman ($museumAntiques.antiques.antiquestonetalisman)"
+    },
+    "s5:antique:antiquesilvermask": {
+      "presetIds": [
+        "yl_d05_museum_bdsm_demos_prep",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Silver Mask ($museumAntiques.antiques.antiquesilvermask)"
+    },
+    "s5:antique:antiquediamond": {
+      "presetIds": [
+        "yl_d05_sea_endless_deep_and_antiques",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Diamond ($museumAntiques.antiques.antiquediamond)"
+    },
+    "s5:antique:antiquesilvercompass": {
+      "presetIds": [
+        "yl_d05_beach_cave_treasure_and_map",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Silver Compass ($museumAntiques.antiques.antiquesilvercompass)"
+    },
+    "s5:antique:antiquesilverdagger": {
+      "presetIds": [
+        "yl_d05_beach_cave_treasure_and_map",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Silver Dagger ($museumAntiques.antiques.antiquesilverdagger)"
+    },
+    "s5:antique:antiquerustedcutlass": {
+      "presetIds": [
+        "yl_d05_beach_cave_treasure_and_map",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Rusted Cutlass ($museumAntiques.antiques.antiquerustedcutlass)"
+    },
+    "s5:antique:antiquecutlass": {
+      "presetIds": [
+        "yl_d05_beach_cave_treasure_and_map",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Cutlass ($museumAntiques.antiques.antiquecutlass)"
+    },
+    "s5:antique:antiqueleathermap": {
+      "presetIds": [
+        "yl_d05_beach_cave_treasure_and_map",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Leather Map ($museumAntiques.antiques.antiqueleathermap)"
+    },
+    "s5:antique:antiquebell": {
+      "presetIds": [
+        "yl_d05_moor_castle_quicksand_prep",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Sonorous Bell ($museumAntiques.antiques.antiquebell)"
+    },
+    "s5:antique:antiquebullet": {
+      "presetIds": [
+        "yl_d05_moor_castle_quicksand_prep",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Bullet ($museumAntiques.antiques.antiquebullet)"
+    },
+    "s5:antique:antiqueshell": {
+      "presetIds": [
+        "yl_d05_moor_castle_quicksand_prep",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Artillery Shell ($museumAntiques.antiques.antiqueshell)"
+    },
+    "s5:antique:antiquegoldring": {
+      "presetIds": [
+        "yl_d05_moor_castle_quicksand_prep",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Gold Ring ($museumAntiques.antiques.antiquegoldring)"
+    },
+    "s5:antique:antiquegoldbrooch": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Gold Brooch ($museumAntiques.antiques.antiquegoldbrooch)"
+    },
+    "s5:antique:antiquecoralring": {
+      "presetIds": [
+        "yl_d05_sea_endless_deep_and_antiques",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Coral Ring ($museumAntiques.antiques.antiquecoralring)"
+    },
+    "s5:antique:antiquehourglass": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Inscribed Hourglass ($museumAntiques.antiques.antiquehourglass)"
+    },
+    "s5:antique:antiquecoppercoin": {
+      "presetIds": [
+        "yl_d05_catacombs_prep_and_antiques",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Copper Coin ($museumAntiques.antiques.antiquecoppercoin)"
+    },
+    "s5:antique:antiquesilvercoin": {
+      "presetIds": [
+        "yl_d05_catacombs_prep_and_antiques",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Silver Coin ($museumAntiques.antiques.antiquesilvercoin)"
+    },
+    "s5:antique:antiquegoldcoin": {
+      "presetIds": [
+        "yl_d05_catacombs_prep_and_antiques",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Gold Coin ($museumAntiques.antiques.antiquegoldcoin)"
+    },
+    "s5:antique:antiquesilverblade": {
+      "presetIds": [
+        "yl_d05_catacombs_prep_and_antiques",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Silver Blade ($museumAntiques.antiques.antiquesilverblade)"
+    },
+    "s5:antique:antiqueivorystatuette": {
+      "presetIds": [
+        "yl_d05_catacombs_prep_and_antiques",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Ivory Statuette ($museumAntiques.antiques.antiqueivorystatuette)"
+    },
+    "s5:antique:antiquestrangefetish": {
+      "presetIds": [
+        "yl_d05_catacombs_prep_and_antiques",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Strange Fetish ($museumAntiques.antiques.antiquestrangefetish)"
+    },
+    "s5:antique:antiquesilvergoblet": {
+      "presetIds": [
+        "yl_d05_catacombs_prep_and_antiques",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Silver Goblet ($museumAntiques.antiques.antiquesilvergoblet)"
+    },
+    "s5:antique:antiquesilvercrown": {
+      "presetIds": [
+        "yl_d05_catacombs_prep_and_antiques",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Silver Crown ($museumAntiques.antiques.antiquesilvercrown)"
+    },
+    "s5:antique:antiquewhitecrystal": {
+      "presetIds": [
+        "yl_d05_catacombs_prep_and_antiques",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 White Crystal ($museumAntiques.antiques.antiquewhitecrystal)"
+    },
+    "s5:antique:antiqueminesign": {
+      "presetIds": [
+        "yl_d05_landfill_compactor_pink_gel",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Bailey Sign ($museumAntiques.antiques.antiqueminesign)"
+    },
+    "s5:antique:antiqueobsidiandisc": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_island_beach_expedition",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Obsidian Disc ($museumAntiques.antiques.antiqueobsidiandisc)"
+    },
+    "s5:antique:antiquewoodenmask": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_island_beach_expedition",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Wooden Mask ($museumAntiques.antiques.antiquewoodenmask)"
+    },
+    "s5:antique:antiquetrilobitefossil": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_island_beach_expedition",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Trilobite Fossil ($museumAntiques.antiques.antiquetrilobitefossil)"
+    },
+    "s5:antique:antiqueislandarrow": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_island_beach_expedition",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Islander Arrow ($museumAntiques.antiques.antiqueislandarrow)"
+    },
+    "s5:antique:antiquegoldcompass": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_pirate_treasure_search",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Gold Compass ($museumAntiques.antiques.antiquegoldcompass)"
+    },
+    "s5:antique:antiqueswordcane": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_pirate_treasure_search",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Sword Cane ($museumAntiques.antiques.antiqueswordcane)"
+    },
+    "s5:antique:antiquechocolate": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_pirate_treasure_search",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Chocolate ($museumAntiques.antiques.antiquechocolate)"
+    },
+    "s5:antique:antiqueteacaddy": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_pirate_treasure_search",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Tea Caddy ($museumAntiques.antiques.antiqueteacaddy)"
+    },
+    "s5:antique:antiquewoodenfigurine": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_pirate_treasure_search",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Wooden Figurine ($museumAntiques.antiques.antiquewoodenfigurine)"
+    },
+    "s5:antique:antiquecopperring": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_pirate_treasure_search",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Copper Ring ($museumAntiques.antiques.antiquecopperring)"
+    },
+    "s5:antique:antiquesilveramulet": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Silver Amulet ($museumAntiques.antiques.antiquesilveramulet)"
+    },
+    "s5:antique:antiquebucket": {
+      "presetIds": [
+        "yl_d05_maze_petrified_prep_and_antiques",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Bucket ($museumAntiques.antiques.antiquebucket)"
+    },
+    "s5:antique:antiquesilvermanacle": {
+      "presetIds": [
+        "yl_d05_maze_petrified_prep_and_antiques",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Silver Manacle ($museumAntiques.antiques.antiquesilvermanacle)"
+    },
+    "s5:antique:antiquesnuffer": {
+      "presetIds": [
+        "yl_d05_maze_petrified_prep_and_antiques",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Snuffer ($museumAntiques.antiques.antiquesnuffer)"
+    },
+    "s5:antique:antiquewhip": {
+      "presetIds": [
+        "yl_d05_maze_petrified_prep_and_antiques",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Whip ($museumAntiques.antiques.antiquewhip)"
+    },
+    "s5:antique:antiquehorn2": {
+      "presetIds": [
+        "yl_d05_maze_petrified_prep_and_antiques",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Intricate Horn ($museumAntiques.antiques.antiquehorn2)"
+    },
+    "s5:antique:antiquegolddagger": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Gold Dagger ($museumAntiques.antiques.antiquegolddagger)"
+    },
+    "s5:antique:antiquegoldamulet": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Gold Amulet ($museumAntiques.antiques.antiquegoldamulet)"
+    },
+    "s5:antique:antiquegoldmask": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Gold Mask ($museumAntiques.antiques.antiquegoldmask)"
+    },
+    "s5:antique:antiqueshovelhandle": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Shovel Handle ($museumAntiques.antiques.antiqueshovelhandle)"
+    },
+    "s5:antique:antiquerustypickaxe": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Rusty Pickaxe ($museumAntiques.antiques.antiquerustypickaxe)"
+    },
+    "s5:antique:antiquelantern": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Lantern ($museumAntiques.antiques.antiquelantern)"
+    },
+    "s5:antique:antiquepurplediamond": {
+      "presetIds": [
+        "yl_d05_pirate_island_mines_rare_treasures",
+        "yl_d05_museum_all_67_antiques_collect",
+        "yl_d05_museum_all_67_antiques_found",
+        "yl_d05_watcher_museum_count"
+      ],
+      "notes": "博物馆古董 Purple Diamond ($museumAntiques.antiques.antiquepurplediamond)"
+    },
+    "s5:painting:paintingward": {
+      "presetIds": [
+        "yl_d05_museum_painting_bleeding_ward_unlock",
+        "yl_d05_museum_painting_bleeding_ward_story"
+      ],
+      "notes": "博物馆画作 Bleeding Ward ($museumAntiques.paintings.paintingward)"
+    },
+    "s5:painting:paintingsnake": {
+      "presetIds": [
+        "yl_d05_museum_painting_hopeless_cycle_unlock",
+        "yl_d05_museum_painting_hopeless_cycle_challenge",
+        "yl_d05_maze_painting_shortcut",
+        "yl_d05_watcher_hopeless_cycle_endings"
+      ],
+      "notes": "博物馆画作 Hopeless Cycle ($museumAntiques.paintings.paintingsnake / Maze Painting)"
+    }
+  }
+}
