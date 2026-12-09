@@ -1341,6 +1341,177 @@ margin: 0;                /* 消除額外 margin */
     color: #f3f7fc;
 }
 
+/* Auto-Guard (自动守护) Status Capsule, Condition Builder & Cards */
+.CE-yanling-btn-guard {
+    border-color: rgba(152, 132, 240, 0.65);
+    color: #dfd8ff;
+}
+
+.CE-yanling-badge-kind-guard {
+    border-color: rgba(152, 132, 240, 0.6);
+    color: #cbbcff;
+}
+
+.CE-yanling-badge-guard-trigger {
+    border-color: rgba(117, 189, 240, 0.5);
+    color: #9ed4fa;
+}
+
+.CE-yanling-badge-guard-running {
+    border-color: rgba(112, 208, 112, 0.55);
+    color: #8ee08e;
+}
+
+.CE-yanling-badge-guard-paused {
+    border-color: rgba(216, 176, 74, 0.65);
+    color: #ffd75a;
+}
+
+.CE-yanling-badge-guard-disabled {
+    border-color: rgba(150, 162, 178, 0.45);
+    color: #9ba9bc;
+}
+
+.CE-yanling-card-disabled {
+    opacity: 0.72;
+}
+
+.CE-yanling-guard-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 11px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(152, 132, 240, 0.45);
+    background: rgba(152, 132, 240, 0.09);
+    font-size: 0.9em;
+}
+
+.CE-yanling-guard-status-active {
+    border-color: rgba(112, 208, 112, 0.5);
+    background: rgba(112, 208, 112, 0.09);
+    color: #d7f5d7;
+}
+
+.CE-yanling-guard-status-sandbox_paused,
+.CE-yanling-guard-status-global_paused {
+    border-color: rgba(216, 176, 74, 0.6);
+    background: rgba(216, 176, 74, 0.11);
+    color: #ffe39b;
+}
+
+.CE-yanling-guard-status-idle {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.03);
+    color: #c2d0e2;
+}
+
+.CE-yanling-guard-status-text {
+    font-weight: 600;
+}
+
+.CE-yanling-guard-policy-hint {
+    padding: 6px 9px;
+    border-radius: 5px;
+    border: 1px solid rgba(152, 132, 240, 0.4);
+    background: rgba(152, 132, 240, 0.08);
+    color: #dcd4ff;
+    font-size: 0.84em;
+}
+
+.CE-yanling-guard-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.CE-yanling-guard-cond-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.CE-yanling-guard-cond-row {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.CE-yanling-guard-cond-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.CE-yanling-guard-metric-select {
+    flex: 1 1 200px;
+    min-width: 150px;
+}
+
+.CE-yanling-guard-op-select {
+    flex: 0 0 auto;
+    min-width: 100px;
+}
+
+.CE-yanling-guard-val-input {
+    flex: 0 1 120px;
+    min-width: 84px;
+}
+
+.CE-yanling-guard-capsule {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 5px 7px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    border: 1px solid rgba(152, 132, 240, 0.45);
+    background: rgba(152, 132, 240, 0.09);
+    color: #e4ddff;
+}
+
+.CE-yanling-guard-capsule-active {
+    border-color: rgba(112, 208, 112, 0.5);
+    background: rgba(112, 208, 112, 0.09);
+    color: #d7f5d7;
+}
+
+.CE-yanling-guard-capsule-sandbox_paused,
+.CE-yanling-guard-capsule-global_paused {
+    border-color: rgba(216, 176, 74, 0.6);
+    background: rgba(216, 176, 74, 0.12);
+    color: #ffe39b;
+}
+
+.CE-yanling-guard-capsule-idle {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.04);
+    color: #b7c5d8;
+}
+
+.CE-yanling-guard-capsule-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1 1 auto;
+}
+
+.CE-yanling-guard-capsule-btn {
+    flex: 0 0 auto;
+}
+
 @media (max-width: 640px) {
     .CE-yanling-block-item {
         flex-direction: column;
@@ -1349,6 +1520,11 @@ margin: 0;                /* 消除額外 margin */
 
     .CE-yanling-picker-controls .CE-yanling-select,
     .CE-yanling-picker-controls .CE-yanling-search {
+        flex: 1 1 100%;
+    }
+
+    .CE-yanling-guard-cond-main .CE-yanling-select,
+    .CE-yanling-guard-cond-main .CE-yanling-input {
         flex: 1 1 100%;
     }
 }

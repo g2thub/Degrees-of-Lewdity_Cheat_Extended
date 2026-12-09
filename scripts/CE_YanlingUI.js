@@ -147,6 +147,88 @@
         }));
     }
 
+    function cloneConditions(conditions) {
+        if (!Array.isArray(conditions)) return [];
+        return conditions.map(c => {
+            const metricId = typeof c?.metric?.metricId === "string"
+                ? c.metric.metricId
+                : (typeof c?.metricId === "string" ? c.metricId : "pain");
+            const rawParams = c?.metric?.params && typeof c.metric.params === "object"
+                ? c.metric.params
+                : (c?.params && typeof c.params === "object" ? c.params : {});
+            return {
+                metricId: String(metricId || "pain"),
+                params: Object.assign({}, rawParams),
+                op: String(c?.op || ">="),
+                value: c?.value !== undefined && c?.value !== null ? c.value : 0,
+            };
+        });
+    }
+
+    function parseGuardThresholdInput(raw) {
+        const trimmed = String(raw ?? "").trim();
+        if (!trimmed) return "";
+        const num = Number(trimmed);
+        return Number.isFinite(num) ? num : trimmed;
+    }
+
+    function isGuardAllowedBlock(block, schema) {
+        if (!block || typeof block !== "object" || !block.id) return false;
+        if (block.executionKind === "scene-jump") return false;
+        if (schema && typeof schema.isForbiddenCodeStep === "function" && schema.isForbiddenCodeStep({ blockId: block.id })) {
+            return false;
+        }
+        const id = String(block.id).trim().toLowerCase();
+        if (
+            id === "code"
+            || id.startsWith("code_")
+            || id.startsWith("code:")
+            || id.includes("eval")
+            || id.startsWith("sugarcube")
+            || id.startsWith("script_")
+            || id === "script"
+            || id === "run_code"
+        ) {
+            return false;
+        }
+        return true;
+    }
+
+    function computeGuardStatus(deps) {
+        const { host, store, runtime } = deps || {};
+        if (runtime && typeof runtime.getGuardStatus === "function") {
+            return runtime.getGuardStatus(host, store);
+        }
+        const sandboxPaused = Boolean(host?.setup?.CEStorySandbox?.isActive?.());
+        const globalPaused = Boolean(store?.isGlobalGuardPaused?.());
+        const guards = store?.list?.({ kind: "guard" }) || [];
+        const total = guards.length;
+        const enabled = guards.filter(g => g.enabled !== false).length;
+        const active = (sandboxPaused || globalPaused) ? 0 : enabled;
+        let state = "idle";
+        if (sandboxPaused) state = "sandbox_paused";
+        else if (globalPaused) state = "global_paused";
+        else if (enabled > 0) state = "active";
+        return {
+            total,
+            enabled,
+            active,
+            globalPaused,
+            sandboxPaused,
+            state,
+            lastFired: null,
+        };
+    }
+
+    const GUARD_OPERATOR_OPTIONS = Object.freeze([
+        { value: ">", label: "> 大于" },
+        { value: ">=", label: ">= 大于等于" },
+        { value: "<", label: "< 小于" },
+        { value: "<=", label: "<= 小于等于" },
+        { value: "=", label: "= 等于" },
+        { value: "!=", label: "≠ 不等于" },
+    ]);
+
     function registerView(viewId, rendererFn) {
         if (typeof viewId === "string" && viewId.trim() && typeof rendererFn === "function") {
             customViews.set(viewId.trim(), rendererFn);
@@ -193,9 +275,21 @@
                 metric: { metricId: "pain", params: {} },
             },
             watcherNameTouched: false,
+            guardDraft: {
+                name: "",
+                description: "",
+                trigger: "passage",
+                logic: "and",
+                enabled: true,
+                conditions: [{ metricId: "pain", params: {}, op: ">=", value: 50 }],
+                steps: [],
+            },
             builderCategory: "all",
             blockQuery: "",
             blockComposing: false,
+            guardBlockCategory: "all",
+            guardBlockQuery: "",
+            guardBlockComposing: false,
             metricCategory: "all",
             metricQuery: "",
             metricComposing: false,
@@ -210,6 +304,7 @@
             bodyEl: makeEl(doc, "div", "CE-yanling-view-body"),
             // Persistent "mine" view sections so search inputs never unmount
             mineRootEl: makeEl(doc, "div", "CE-yanling-mine"),
+            guardStatusEl: makeEl(doc, "div", "CE-yanling-guard-status-slot"),
             mineToolbarEl: makeEl(doc, "div", "CE-yanling-toolbar"),
             mineHooksEl: makeEl(doc, "div", "CE-yanling-hooks-slot"),
             listSearchInput: makeEl(doc, "input", "CE-yanling-search"),
@@ -244,6 +339,24 @@
             watcherPreviewEl: makeEl(doc, "div", "CE-yanling-watcher-preview"),
             watcherErrorsEl: makeEl(doc, "div", "CE-yanling-errors"),
             watcherFooterEl: makeEl(doc, "div", "CE-yanling-builder-actions"),
+            // Auto-Guard Condition Builder shell (persistent inputs for IME safety)
+            guardShellEl: makeEl(doc, "div", "CE-yanling-builder CE-yanling-guard-builder"),
+            guardHeaderEl: makeEl(doc, "div", "CE-yanling-builder-header"),
+            guardMetaEl: makeEl(doc, "div", "CE-yanling-builder-meta"),
+            guardNameInput: makeEl(doc, "input", "CE-yanling-input"),
+            guardDescInput: makeEl(doc, "input", "CE-yanling-input"),
+            guardTriggerSelect: makeEl(doc, "select", "CE-yanling-select"),
+            guardLogicSelect: makeEl(doc, "select", "CE-yanling-select"),
+            guardEnabledCheckbox: makeEl(doc, "input", "CE-yanling-checkbox"),
+            guardConditionsWrapEl: makeEl(doc, "div", "CE-yanling-guard-cond-list"),
+            guardPickerBarEl: makeEl(doc, "div", "CE-yanling-picker-controls"),
+            guardCategorySelect: makeEl(doc, "select", "CE-yanling-select"),
+            guardBlockSearchInput: makeEl(doc, "input", "CE-yanling-search"),
+            guardBlockListEl: makeEl(doc, "div", "CE-yanling-block-list"),
+            guardStepsWrapEl: makeEl(doc, "div", "CE-yanling-steps"),
+            guardSummaryPreviewEl: makeEl(doc, "div", "CE-yanling-summary-preview"),
+            guardErrorsEl: makeEl(doc, "div", "CE-yanling-errors"),
+            guardFooterEl: makeEl(doc, "div", "CE-yanling-builder-actions"),
             cardsWrapEl: makeEl(doc, "div", "CE-yanling-cards"),
             advancedEl: makeEl(doc, "div", "CE-yanling-advanced-slot"),
             // Placeholder/custom view container
@@ -429,6 +542,156 @@
         state.watcherShellEl.appendChild(state.watcherErrorsEl);
         state.watcherShellEl.appendChild(state.watcherFooterEl);
 
+        // Configure persistent Auto-Guard Condition Builder inputs & DOM shell
+        state.guardNameInput.type = "text";
+        state.guardNameInput.placeholder = "给这条自动守护起个名称（例如：高痛自动止痛、湿身自动烘干）";
+        state.guardNameInput.setAttribute("data-field", "guard-name");
+        bindEvent(state.guardNameInput, "input", e => {
+            state.guardDraft.name = String(e?.target?.value ?? state.guardNameInput.value ?? "");
+            renderGuardSummaryPreview(state);
+        });
+
+        state.guardDescInput.type = "text";
+        state.guardDescInput.placeholder = "可选备注说明";
+        state.guardDescInput.setAttribute("data-field", "guard-description");
+        bindEvent(state.guardDescInput, "input", e => {
+            state.guardDraft.description = String(e?.target?.value ?? state.guardDescInput.value ?? "");
+        });
+
+        state.guardTriggerSelect.setAttribute("data-field", "guard-trigger");
+        for (const [val, label] of [
+            ["passage", "每次过场检查"],
+            ["day", "每日检查（新的一天）"],
+        ]) {
+            const opt = makeEl(doc, "option", "", label);
+            opt.value = val;
+            state.guardTriggerSelect.appendChild(opt);
+        }
+        state.guardTriggerSelect.value = "passage";
+        bindEvent(state.guardTriggerSelect, "change", e => {
+            state.guardDraft.trigger = String(e?.target?.value ?? state.guardTriggerSelect.value ?? "passage");
+            renderGuardSummaryPreview(state);
+        });
+
+        state.guardLogicSelect.setAttribute("data-field", "guard-logic");
+        for (const [val, label] of [
+            ["and", "全部条件满足 (AND)"],
+            ["or", "任一条件满足 (OR)"],
+        ]) {
+            const opt = makeEl(doc, "option", "", label);
+            opt.value = val;
+            state.guardLogicSelect.appendChild(opt);
+        }
+        state.guardLogicSelect.value = "and";
+        bindEvent(state.guardLogicSelect, "change", e => {
+            state.guardDraft.logic = String(e?.target?.value ?? state.guardLogicSelect.value ?? "and");
+            renderGuardSummaryPreview(state);
+        });
+
+        state.guardEnabledCheckbox.type = "checkbox";
+        state.guardEnabledCheckbox.checked = true;
+        state.guardEnabledCheckbox.setAttribute("data-field", "guard-enabled");
+        bindEvent(state.guardEnabledCheckbox, "change", e => {
+            state.guardDraft.enabled = Boolean(e?.target?.checked ?? state.guardEnabledCheckbox.checked);
+        });
+
+        state.guardCategorySelect.setAttribute("data-role", "guard-block-category");
+        bindEvent(state.guardCategorySelect, "change", e => {
+            state.guardBlockCategory = String(e?.target?.value ?? state.guardCategorySelect.value ?? "all");
+            renderGuardBlockPickerList(state);
+        });
+
+        state.guardBlockSearchInput.type = "text";
+        state.guardBlockSearchInput.placeholder = "搜索声明式即时动作积木（如：疼痛、烘干、修复、喷雾；不含高危代码与传送）";
+        state.guardBlockSearchInput.setAttribute("data-role", "guard-block-search");
+        bindEvent(state.guardBlockSearchInput, "compositionstart", () => { state.guardBlockComposing = true; });
+        bindEvent(state.guardBlockSearchInput, "compositionend", e => {
+            state.guardBlockComposing = false;
+            state.guardBlockQuery = String(e?.target?.value ?? state.guardBlockSearchInput.value ?? "");
+            renderGuardBlockPickerList(state);
+        });
+        bindEvent(state.guardBlockSearchInput, "input", e => {
+            state.guardBlockQuery = String(e?.target?.value ?? state.guardBlockSearchInput.value ?? "");
+            if (!state.guardBlockComposing) renderGuardBlockPickerList(state);
+        });
+
+        const gNameRow = makeEl(doc, "div", "CE-yanling-form-row");
+        gNameRow.appendChild(makeEl(doc, "label", "CE-yanling-form-label", "守护名称"));
+        gNameRow.appendChild(state.guardNameInput);
+
+        const gDescRow = makeEl(doc, "div", "CE-yanling-form-row");
+        gDescRow.appendChild(makeEl(doc, "label", "CE-yanling-form-label", "备注（可选）"));
+        gDescRow.appendChild(state.guardDescInput);
+
+        const gTriggerRow = makeEl(doc, "div", "CE-yanling-form-row");
+        gTriggerRow.appendChild(makeEl(doc, "label", "CE-yanling-form-label", "触发时机"));
+        gTriggerRow.appendChild(state.guardTriggerSelect);
+        gTriggerRow.appendChild(makeEl(doc, "label", "CE-yanling-form-label", "条件逻辑"));
+        gTriggerRow.appendChild(state.guardLogicSelect);
+
+        const gEnabledRow = makeEl(doc, "label", "CE-yanling-checkbox-label");
+        gEnabledRow.appendChild(state.guardEnabledCheckbox);
+        gEnabledRow.appendChild(makeEl(doc, "span", "CE-yanling-checkbox-text", "保存后立即启用此自动守护（沙盒试玩期间自动暂停）"));
+
+        state.guardMetaEl.appendChild(gNameRow);
+        state.guardMetaEl.appendChild(gDescRow);
+        state.guardMetaEl.appendChild(gTriggerRow);
+        state.guardMetaEl.appendChild(gEnabledRow);
+
+        const guardCondsSection = makeEl(doc, "div", "CE-yanling-guard-conds-section");
+        const guardCondsHead = makeEl(doc, "div", "CE-yanling-guard-section-head");
+        guardCondsHead.appendChild(makeEl(doc, "div", "CE-yanling-section-title", "1. 配置触发条件（复用共享可读指标库，支持 6 种比较符）"));
+        guardCondsHead.appendChild(
+            makeButton(
+                doc,
+                "+ 添加条件",
+                "CE-yanling-btn dol-btn tiny",
+                { "data-action": "guard-add-condition" },
+                () => {
+                    state.guardDraft.conditions.push({ metricId: "pain", params: {}, op: ">=", value: 50 });
+                    state.builderErrors = [];
+                    renderGuardConditionsList(state);
+                    renderGuardSummaryPreview(state);
+                    renderGuardErrors(state);
+                },
+            ),
+        );
+        guardCondsSection.appendChild(guardCondsHead);
+        guardCondsSection.appendChild(state.guardConditionsWrapEl);
+
+        state.guardPickerBarEl.appendChild(state.guardCategorySelect);
+        state.guardPickerBarEl.appendChild(state.guardBlockSearchInput);
+
+        const guardPickerSection = makeEl(doc, "div", "CE-yanling-block-picker");
+        guardPickerSection.appendChild(makeEl(doc, "div", "CE-yanling-section-title", "2. 选择满足条件后执行的声明式动作步骤（严格禁止高级代码）"));
+        guardPickerSection.appendChild(state.guardPickerBarEl);
+        guardPickerSection.appendChild(state.guardBlockListEl);
+
+        const guardStepsSection = makeEl(doc, "div", "CE-yanling-steps-section");
+        guardStepsSection.appendChild(makeEl(doc, "div", "CE-yanling-section-title", "3. 已添加的守护动作步骤"));
+        guardStepsSection.appendChild(state.guardStepsWrapEl);
+
+        const guardPreviewSection = makeEl(doc, "div", "CE-yanling-preview-section");
+        guardPreviewSection.appendChild(makeEl(doc, "div", "CE-yanling-section-title", "4. 中文人话规则摘要实时预览"));
+        guardPreviewSection.appendChild(state.guardSummaryPreviewEl);
+
+        state.guardShellEl.appendChild(state.guardHeaderEl);
+        state.guardShellEl.appendChild(
+            makeEl(
+                doc,
+                "div",
+                "CE-yanling-guard-policy-hint",
+                "安全边界：自动守护仅支持声明式即时动作，禁止挂载高级代码言灵；单次过场每条至多执行一次以防死循环，沙盒试玩期间自动暂停。",
+            ),
+        );
+        state.guardShellEl.appendChild(state.guardMetaEl);
+        state.guardShellEl.appendChild(guardCondsSection);
+        state.guardShellEl.appendChild(guardPickerSection);
+        state.guardShellEl.appendChild(guardStepsSection);
+        state.guardShellEl.appendChild(guardPreviewSection);
+        state.guardShellEl.appendChild(state.guardErrorsEl);
+        state.guardShellEl.appendChild(state.guardFooterEl);
+
         // Assemble toolbar & mine root
         const newBtn = makeButton(
             doc,
@@ -444,10 +707,19 @@
             { "data-action": "new-watcher" },
             () => openWatcherBuilderForNew(state),
         );
+        const newGuardBtn = makeButton(
+            doc,
+            "+ 新建自动守护",
+            "CE-yanling-btn CE-yanling-btn-guard dol-btn",
+            { "data-action": "new-guard" },
+            () => openGuardBuilderForNew(state),
+        );
         state.mineToolbarEl.appendChild(newBtn);
         state.mineToolbarEl.appendChild(newWatcherBtn);
+        state.mineToolbarEl.appendChild(newGuardBtn);
         state.mineToolbarEl.appendChild(state.listSearchInput);
 
+        state.mineRootEl.appendChild(state.guardStatusEl);
         state.mineRootEl.appendChild(state.mineToolbarEl);
         state.mineRootEl.appendChild(state.mineHooksEl);
         state.mineRootEl.appendChild(state.builderWrapEl);
@@ -486,6 +758,10 @@
         if (!item) return;
         if (item.kind === "watcher") {
             openWatcherBuilderForEdit(state, item);
+            return;
+        }
+        if (item.kind === "guard") {
+            openGuardBuilderForEdit(state, item);
             return;
         }
         state.builderOpen = true;
@@ -547,6 +823,58 @@
         state.watcherNameInput.value = state.watcherDraft.name;
         state.watcherDescInput.value = state.watcherDraft.description;
         state.watcherPinnedCheckbox.checked = state.watcherDraft.pinned;
+        renderBuilderSection(state);
+    }
+
+    function openGuardBuilderForNew(state) {
+        state.builderOpen = true;
+        state.builderMode = "guard";
+        state.editingId = null;
+        state.guardBlockCategory = "all";
+        state.guardBlockQuery = "";
+        state.guardBlockSearchInput.value = "";
+        state.guardDraft = {
+            name: "",
+            description: "",
+            trigger: "passage",
+            logic: "and",
+            enabled: true,
+            conditions: [{ metricId: "pain", params: {}, op: ">=", value: 50 }],
+            steps: [],
+        };
+        state.builderErrors = [];
+        state.guardNameInput.value = "";
+        state.guardDescInput.value = "";
+        state.guardTriggerSelect.value = "passage";
+        state.guardLogicSelect.value = "and";
+        state.guardEnabledCheckbox.checked = true;
+        renderBuilderSection(state);
+    }
+
+    function openGuardBuilderForEdit(state, item) {
+        if (!item) return;
+        const clonedConds = cloneConditions(item.conditions);
+        state.builderOpen = true;
+        state.builderMode = "guard";
+        state.editingId = item.id;
+        state.guardBlockCategory = "all";
+        state.guardBlockQuery = "";
+        state.guardBlockSearchInput.value = "";
+        state.guardDraft = {
+            name: item.name || "",
+            description: item.description || "",
+            trigger: item.trigger === "day" ? "day" : "passage",
+            logic: item.logic === "or" ? "or" : "and",
+            enabled: item.enabled !== false,
+            conditions: clonedConds.length > 0 ? clonedConds : [{ metricId: "pain", params: {}, op: ">=", value: 50 }],
+            steps: cloneSteps(item.steps),
+        };
+        state.builderErrors = [];
+        state.guardNameInput.value = state.guardDraft.name;
+        state.guardDescInput.value = state.guardDraft.description;
+        state.guardTriggerSelect.value = state.guardDraft.trigger;
+        state.guardLogicSelect.value = state.guardDraft.logic;
+        state.guardEnabledCheckbox.checked = state.guardDraft.enabled;
         renderBuilderSection(state);
     }
 
@@ -1234,6 +1562,391 @@
         refreshSidebars(state.host);
     }
 
+    function renderGuardStatusBar(state) {
+        const deps = resolveDeps(state.host);
+        const { doc, store } = deps;
+        clearChildren(state.guardStatusEl);
+
+        const status = computeGuardStatus(deps);
+        const bar = makeEl(
+            doc,
+            "div",
+            `CE-yanling-guard-status-bar CE-yanling-guard-status-${status.state}`,
+        );
+        bar.setAttribute("data-role", "guard-status-capsule");
+        bar.setAttribute("data-guard-state", status.state);
+
+        let statusText = "";
+        if (status.state === "sandbox_paused") {
+            statusText = status.total > 0
+                ? `自动守护：沙盒试玩中已自动暂停（已启用 ${status.enabled}/${status.total} 条，退出沙盒后自动恢复）`
+                : "自动守护：沙盒试玩中已自动暂停";
+        } else if (status.state === "global_paused") {
+            statusText = status.total > 0
+                ? `自动守护：已全局暂停（已启用 ${status.enabled}/${status.total} 条）`
+                : "自动守护：已全局暂停";
+        } else if (status.state === "active") {
+            statusText = `自动守护：运行中 (${status.active}/${status.total})`;
+        } else {
+            statusText = status.total > 0
+                ? `自动守护：待机中 (0/${status.total})`
+                : "自动守护：未配置 (0/0)";
+        }
+
+        const left = makeEl(doc, "div", "CE-yanling-guard-status-info");
+        left.appendChild(makeEl(doc, "span", "CE-yanling-guard-status-text", statusText));
+        bar.appendChild(left);
+
+        const controls = makeEl(doc, "div", "CE-yanling-guard-status-actions");
+        controls.appendChild(
+            makeButton(
+                doc,
+                status.globalPaused ? "恢复全部守护" : "暂停全部守护",
+                status.globalPaused
+                    ? "CE-yanling-btn CE-yanling-btn-guard dol-btn small"
+                    : "CE-yanling-btn dol-btn small",
+                { "data-action": "toggle-global-guard-pause" },
+                () => {
+                    if (!store || typeof store.setGlobalGuardPaused !== "function") return;
+                    const nextPaused = !store.isGlobalGuardPaused();
+                    store.setGlobalGuardPaused(nextPaused);
+                    state.feedback = {
+                        ok: true,
+                        executionKind: "instant",
+                        summary: nextPaused ? "已全局暂停全部自动守护" : "已恢复自动守护运行",
+                    };
+                    renderGuardStatusBar(state);
+                    renderFeedbackBar(state);
+                    renderCardsList(state);
+                    refreshSidebars(state.host);
+                },
+            ),
+        );
+        bar.appendChild(controls);
+        state.guardStatusEl.appendChild(bar);
+    }
+
+    function renderGuardConditionsList(state) {
+        const deps = resolveDeps(state.host);
+        const { doc, registry } = deps;
+        clearChildren(state.guardConditionsWrapEl);
+
+        const metrics = registry?.getMetrics?.() || [];
+        const catTitleById = new Map((registry?.getMetricCategories?.() || []).map(c => [c.id, c.title]));
+
+        if (state.guardDraft.conditions.length === 0) {
+            state.guardConditionsWrapEl.appendChild(
+                makeEl(doc, "div", "CE-yanling-empty", "尚未添加条件，请点击「+ 添加条件」。"),
+            );
+            return;
+        }
+
+        state.guardDraft.conditions.forEach((cond, idx) => {
+            const row = makeEl(doc, "div", "CE-yanling-guard-cond-row");
+            row.setAttribute("data-cond-index", String(idx));
+
+            const mainLine = makeEl(doc, "div", "CE-yanling-guard-cond-main");
+            mainLine.appendChild(makeEl(doc, "span", "CE-yanling-step-index", `条件 ${idx + 1}`));
+
+            const metricSel = makeEl(doc, "select", "CE-yanling-select CE-yanling-guard-metric-select");
+            metricSel.setAttribute("data-cond-field", "metricId");
+            for (const m of metrics) {
+                const catName = catTitleById.get(m.category);
+                const label = catName ? `[${catName}] ${m.label}` : m.label;
+                const opt = makeEl(doc, "option", "", label);
+                opt.value = m.id;
+                metricSel.appendChild(opt);
+            }
+            metricSel.value = cond.metricId || (metrics[0]?.id || "pain");
+            bindEvent(metricSel, "change", e => {
+                const nextId = String(e?.target?.value ?? metricSel.value ?? "pain");
+                cond.metricId = nextId;
+                cond.params = registry?.getDefaultMetricParams?.(nextId) || {};
+                state.builderErrors = [];
+                renderGuardConditionsList(state);
+                renderGuardSummaryPreview(state);
+                renderGuardErrors(state);
+            });
+            mainLine.appendChild(metricSel);
+
+            const opSel = makeEl(doc, "select", "CE-yanling-select CE-yanling-guard-op-select");
+            opSel.setAttribute("data-cond-field", "op");
+            for (const optDef of GUARD_OPERATOR_OPTIONS) {
+                const opt = makeEl(doc, "option", "", optDef.label);
+                opt.value = optDef.value;
+                opSel.appendChild(opt);
+            }
+            opSel.value = GUARD_OPERATOR_OPTIONS.some(o => o.value === cond.op) ? cond.op : ">=";
+            bindEvent(opSel, "change", e => {
+                cond.op = String(e?.target?.value ?? opSel.value ?? ">=");
+                state.builderErrors = [];
+                renderGuardSummaryPreview(state);
+                renderGuardErrors(state);
+            });
+            mainLine.appendChild(opSel);
+
+            const valInput = makeEl(doc, "input", "CE-yanling-input CE-yanling-guard-val-input");
+            valInput.type = "text";
+            valInput.placeholder = "阈值（数字或文本）";
+            valInput.value = cond.value !== undefined && cond.value !== null ? String(cond.value) : "";
+            valInput.setAttribute("data-cond-field", "value");
+            const syncVal = e => {
+                const raw = String(e?.target?.value ?? valInput.value ?? "");
+                cond.value = parseGuardThresholdInput(raw);
+                state.builderErrors = [];
+                renderGuardSummaryPreview(state);
+                renderGuardErrors(state);
+            };
+            bindEvent(valInput, "input", syncVal);
+            bindEvent(valInput, "change", syncVal);
+            mainLine.appendChild(valInput);
+
+            const delBtn = makeButton(
+                doc,
+                "删除",
+                "CE-yanling-btn CE-yanling-btn-danger dol-btn tiny",
+                { "data-action": "guard-remove-condition" },
+                () => {
+                    if (state.guardDraft.conditions.length <= 1) return;
+                    state.guardDraft.conditions.splice(idx, 1);
+                    renderGuardConditionsList(state);
+                    renderGuardSummaryPreview(state);
+                },
+            );
+            delBtn.disabled = state.guardDraft.conditions.length <= 1;
+            mainLine.appendChild(delBtn);
+
+            row.appendChild(mainLine);
+
+            // Render metric parameter controls if selected metric takes params (e.g. NPC, fame, custom_path)
+            const metricDef = registry?.getMetric?.(cond.metricId);
+            if (metricDef && Array.isArray(metricDef.params) && metricDef.params.length > 0) {
+                const paramsRow = makeEl(doc, "div", "CE-yanling-step-params CE-yanling-guard-cond-params");
+                for (const pDef of metricDef.params) {
+                    paramsRow.appendChild(
+                        renderMetricParamControl(doc, pDef, cond, () => {
+                            state.builderErrors = [];
+                            renderGuardSummaryPreview(state);
+                            renderGuardErrors(state);
+                        }),
+                    );
+                }
+                row.appendChild(paramsRow);
+            }
+
+            state.guardConditionsWrapEl.appendChild(row);
+        });
+    }
+
+    function syncGuardCategoryOptions(state) {
+        const deps = resolveDeps(state.host);
+        const { doc, registry, schema } = deps;
+        clearChildren(state.guardCategorySelect);
+        const allOpt = makeEl(doc, "option", "", "全部即时动作分类");
+        allOpt.value = "all";
+        state.guardCategorySelect.appendChild(allOpt);
+        const cats = registry?.getActionCategories?.() || [];
+        for (const cat of cats) {
+            const catBlocks = (registry?.getActionBlocksByCategory?.(cat.id) || []).filter(b => isGuardAllowedBlock(b, schema));
+            if (catBlocks.length === 0) continue;
+            const opt = makeEl(doc, "option", "", cat.title);
+            opt.value = cat.id;
+            state.guardCategorySelect.appendChild(opt);
+        }
+        state.guardCategorySelect.value = state.guardBlockCategory;
+    }
+
+    function renderGuardBlockPickerList(state) {
+        const deps = resolveDeps(state.host);
+        const { doc, registry, schema } = deps;
+        clearChildren(state.guardBlockListEl);
+        if (!registry) {
+            state.guardBlockListEl.appendChild(makeEl(doc, "div", "CE-yanling-empty", "积木注册表未就绪"));
+            return;
+        }
+        const blocks = (registry.searchActionBlocks(state.guardBlockQuery, { categoryId: state.guardBlockCategory }) || [])
+            .filter(b => isGuardAllowedBlock(b, schema));
+        if (blocks.length === 0) {
+            state.guardBlockListEl.appendChild(makeEl(doc, "div", "CE-yanling-empty", "未匹配到可用于自动守护的声明式即时动作积木"));
+            return;
+        }
+        const catTitleById = new Map((registry.getActionCategories() || []).map(c => [c.id, c.title]));
+        for (const block of blocks) {
+            const row = makeEl(doc, "div", "CE-yanling-block-item");
+            const info = makeEl(doc, "div", "CE-yanling-block-info");
+
+            const titleLine = makeEl(doc, "div", "CE-yanling-block-title-row");
+            titleLine.appendChild(makeEl(doc, "span", "CE-yanling-block-title", block.title));
+            titleLine.appendChild(makeEl(doc, "span", "CE-yanling-badge CE-yanling-badge-cat", catTitleById.get(block.category) || block.category));
+            titleLine.appendChild(makeEl(doc, "span", "CE-yanling-badge CE-yanling-badge-instant", "即时生效"));
+            info.appendChild(titleLine);
+
+            if (block.description) {
+                info.appendChild(makeEl(doc, "div", "CE-yanling-block-desc", block.description));
+            }
+            row.appendChild(info);
+
+            row.appendChild(
+                makeButton(
+                    doc,
+                    "+ 添加步骤",
+                    "CE-yanling-btn dol-btn small",
+                    { "data-action": "guard-add-step", "data-block-id": block.id },
+                    () => {
+                        const defaultParams = registry.getDefaultParams ? registry.getDefaultParams(block.id) : {};
+                        state.guardDraft.steps.push({ blockId: block.id, params: defaultParams });
+                        state.builderErrors = [];
+                        renderGuardStepsList(state);
+                        renderGuardSummaryPreview(state);
+                        renderGuardErrors(state);
+                    },
+                ),
+            );
+            state.guardBlockListEl.appendChild(row);
+        }
+    }
+
+    function renderGuardStepsList(state) {
+        const deps = resolveDeps(state.host);
+        const { doc, registry } = deps;
+        clearChildren(state.guardStepsWrapEl);
+
+        if (state.guardDraft.steps.length === 0) {
+            state.guardStepsWrapEl.appendChild(
+                makeEl(doc, "div", "CE-yanling-empty", "尚未添加守护动作步骤，请在上方积木库中点击「+ 添加步骤」。"),
+            );
+            return;
+        }
+
+        state.guardDraft.steps.forEach((step, idx) => {
+            const block = registry?.getActionBlock?.(step.blockId);
+            const row = makeEl(doc, "div", "CE-yanling-step-card");
+            row.setAttribute("data-guard-step-index", String(idx));
+
+            const head = makeEl(doc, "div", "CE-yanling-step-head");
+            head.appendChild(makeEl(doc, "span", "CE-yanling-step-index", `步骤 ${idx + 1}`));
+            head.appendChild(makeEl(doc, "span", "CE-yanling-step-title", block?.title || step.blockId));
+
+            const controls = makeEl(doc, "div", "CE-yanling-step-controls");
+            const upBtn = makeButton(doc, "上移", "CE-yanling-btn dol-btn tiny", { "data-action": "guard-step-up" }, () => {
+                if (idx <= 0) return;
+                const tmp = state.guardDraft.steps[idx - 1];
+                state.guardDraft.steps[idx - 1] = state.guardDraft.steps[idx];
+                state.guardDraft.steps[idx] = tmp;
+                renderGuardStepsList(state);
+                renderGuardSummaryPreview(state);
+            });
+            upBtn.disabled = idx === 0;
+
+            const downBtn = makeButton(doc, "下移", "CE-yanling-btn dol-btn tiny", { "data-action": "guard-step-down" }, () => {
+                if (idx >= state.guardDraft.steps.length - 1) return;
+                const tmp = state.guardDraft.steps[idx + 1];
+                state.guardDraft.steps[idx + 1] = state.guardDraft.steps[idx];
+                state.guardDraft.steps[idx] = tmp;
+                renderGuardStepsList(state);
+                renderGuardSummaryPreview(state);
+            });
+            downBtn.disabled = idx === state.guardDraft.steps.length - 1;
+
+            const delBtn = makeButton(doc, "移除", "CE-yanling-btn CE-yanling-btn-danger dol-btn tiny", { "data-action": "guard-step-remove" }, () => {
+                state.guardDraft.steps.splice(idx, 1);
+                renderGuardStepsList(state);
+                renderGuardSummaryPreview(state);
+            });
+
+            controls.appendChild(upBtn);
+            controls.appendChild(downBtn);
+            controls.appendChild(delBtn);
+            head.appendChild(controls);
+            row.appendChild(head);
+
+            if (block && Array.isArray(block.params) && block.params.length > 0) {
+                const paramsRow = makeEl(doc, "div", "CE-yanling-step-params");
+                for (const paramDef of block.params) {
+                    paramsRow.appendChild(renderParamControl(doc, paramDef, step, () => renderGuardSummaryPreview(state)));
+                }
+                row.appendChild(paramsRow);
+            }
+
+            state.guardStepsWrapEl.appendChild(row);
+        });
+    }
+
+    function renderGuardSummaryPreview(state) {
+        const deps = resolveDeps(state.host);
+        const { doc, schema, registry } = deps;
+        clearChildren(state.guardSummaryPreviewEl);
+
+        const draftGuard = {
+            kind: "guard",
+            name: state.guardDraft.name,
+            trigger: state.guardDraft.trigger,
+            logic: state.guardDraft.logic,
+            conditions: state.guardDraft.conditions,
+            steps: state.guardDraft.steps,
+        };
+        const badge = makeEl(
+            doc,
+            "span",
+            "CE-yanling-badge CE-yanling-badge-kind-guard",
+            state.guardDraft.trigger === "day" ? "每日检查" : "每次过场",
+        );
+        const text = schema?.summarizeYanling
+            ? schema.summarizeYanling(draftGuard, registry)
+            : "尚未配置完整规则";
+
+        state.guardSummaryPreviewEl.appendChild(badge);
+        state.guardSummaryPreviewEl.appendChild(makeEl(doc, "span", "CE-yanling-summary-text", text));
+    }
+
+    function renderGuardErrors(state) {
+        const deps = resolveDeps(state.host);
+        const { doc } = deps;
+        clearChildren(state.guardErrorsEl);
+        if (!state.builderErrors || state.builderErrors.length === 0) return;
+        for (const err of state.builderErrors) {
+            state.guardErrorsEl.appendChild(makeEl(doc, "div", "CE-yanling-error-item", err));
+        }
+    }
+
+    function saveGuardDraft(state) {
+        const deps = resolveDeps(state.host);
+        const { store } = deps;
+        if (!store) return;
+
+        const payload = {
+            name: state.guardDraft.name,
+            description: state.guardDraft.description,
+            kind: "guard",
+            pinned: false,
+            enabled: Boolean(state.guardDraft.enabled),
+            trigger: state.guardDraft.trigger === "day" ? "day" : "passage",
+            logic: state.guardDraft.logic === "or" ? "or" : "and",
+            conditions: cloneConditions(state.guardDraft.conditions),
+            steps: cloneSteps(state.guardDraft.steps),
+        };
+        const res = state.editingId
+            ? store.update(state.editingId, payload)
+            : store.create(payload);
+
+        if (!res.ok) {
+            state.builderErrors = Array.isArray(res.errors) && res.errors.length > 0 ? res.errors : ["保存失败，请检查自动守护规则"];
+            renderGuardErrors(state);
+            return;
+        }
+
+        state.feedback = {
+            ok: true,
+            executionKind: "instant",
+            summary: state.editingId ? `已保存自动守护修改：「${res.item.name}」` : `已新建自动守护：「${res.item.name}」`,
+        };
+        closeBuilder(state);
+        renderGuardStatusBar(state);
+        renderFeedbackBar(state);
+        renderCardsList(state);
+        refreshSidebars(state.host);
+    }
+
     function renderBuilderSection(state) {
         const deps = resolveDeps(state.host);
         const { doc } = deps;
@@ -1273,6 +1986,43 @@
             renderWatcherErrors(state);
 
             state.builderWrapEl.appendChild(state.watcherShellEl);
+            return;
+        }
+
+        if (state.builderMode === "guard") {
+            clearChildren(state.guardHeaderEl);
+            state.guardHeaderEl.appendChild(
+                makeEl(doc, "span", "CE-yanling-builder-title", state.editingId ? "编辑自动守护" : "新建自动守护（零代码条件构建器）"),
+            );
+
+            clearChildren(state.guardFooterEl);
+            state.guardFooterEl.appendChild(
+                makeButton(
+                    doc,
+                    state.editingId ? "保存修改" : "保存守护",
+                    "CE-yanling-btn CE-yanling-btn-guard dol-btn",
+                    { "data-action": "save-guard-builder" },
+                    () => saveGuardDraft(state),
+                ),
+            );
+            state.guardFooterEl.appendChild(
+                makeButton(
+                    doc,
+                    "取消",
+                    "CE-yanling-btn dol-btn",
+                    { "data-action": "cancel-guard-builder" },
+                    () => closeBuilder(state),
+                ),
+            );
+
+            renderGuardConditionsList(state);
+            syncGuardCategoryOptions(state);
+            renderGuardBlockPickerList(state);
+            renderGuardStepsList(state);
+            renderGuardSummaryPreview(state);
+            renderGuardErrors(state);
+
+            state.builderWrapEl.appendChild(state.guardShellEl);
             return;
         }
 
@@ -1418,6 +2168,15 @@
                     () => openWatcherBuilderForNew(state),
                 ),
             );
+            emptyActions.appendChild(
+                makeButton(
+                    doc,
+                    "+ 新建第一条自动守护",
+                    "CE-yanling-btn CE-yanling-btn-guard dol-btn",
+                    { "data-action": "new-guard-empty" },
+                    () => openGuardBuilderForNew(state),
+                ),
+            );
             emptyBox.appendChild(emptyActions);
             state.cardsWrapEl.appendChild(emptyBox);
             return;
@@ -1428,8 +2187,13 @@
             return;
         }
 
+        const guardStatus = computeGuardStatus(deps);
+
         filtered.forEach((item, visibleIdx) => {
-            const card = makeEl(doc, "div", "CE-yanling-card");
+            const cardCls = item.kind === "guard" && item.enabled === false
+                ? "CE-yanling-card CE-yanling-card-disabled"
+                : "CE-yanling-card";
+            const card = makeEl(doc, "div", cardCls);
             card.setAttribute("data-yanling-id", item.id);
             card.setAttribute("data-yanling-kind", item.kind);
 
@@ -1450,8 +2214,31 @@
                         isJump ? "触发场景" : "即时生效",
                     ),
                 );
+            } else if (item.kind === "guard") {
+                const triggerBadge = makeEl(
+                    doc,
+                    "span",
+                    "CE-yanling-badge CE-yanling-badge-guard-trigger",
+                    item.trigger === "day" ? "每日" : "过场",
+                );
+                triggerBadge.setAttribute("data-badge", "guard-trigger");
+                badges.appendChild(triggerBadge);
+
+                let stateLabel = "运行中";
+                let stateCls = "CE-yanling-badge CE-yanling-badge-guard-running";
+                if (item.enabled === false) {
+                    stateLabel = "已停用";
+                    stateCls = "CE-yanling-badge CE-yanling-badge-guard-disabled";
+                } else if (guardStatus.sandboxPaused) {
+                    stateLabel = "沙盒暂停";
+                    stateCls = "CE-yanling-badge CE-yanling-badge-guard-paused";
+                } else if (guardStatus.globalPaused) {
+                    stateLabel = "全局暂停";
+                    stateCls = "CE-yanling-badge CE-yanling-badge-guard-paused";
+                }
+                badges.appendChild(makeEl(doc, "span", stateCls, stateLabel));
             }
-            if (item.pinned) {
+            if (item.pinned && item.kind !== "guard") {
                 badges.appendChild(makeEl(doc, "span", "CE-yanling-badge CE-yanling-badge-pinned", "已钉选"));
             }
             top.appendChild(badges);
@@ -1531,6 +2318,23 @@
                         },
                     ),
                 );
+            } else if (item.kind === "guard") {
+                actions.appendChild(
+                    makeButton(
+                        doc,
+                        item.enabled === false ? "启用" : "停用",
+                        item.enabled === false
+                            ? "CE-yanling-btn CE-yanling-btn-guard dol-btn small"
+                            : "CE-yanling-btn dol-btn small",
+                        { "data-action": "toggle-enabled" },
+                        () => {
+                            store.toggleEnabled(item.id);
+                            renderGuardStatusBar(state);
+                            renderCardsList(state);
+                            refreshSidebars(state.host);
+                        },
+                    ),
+                );
             } else if (item.kind === "code") {
                 actions.appendChild(
                     makeButton(
@@ -1543,19 +2347,21 @@
                 );
             }
 
-            actions.appendChild(
-                makeButton(
-                    doc,
-                    item.pinned ? "取消钉选" : "钉选到侧边栏",
-                    "CE-yanling-btn dol-btn small",
-                    { "data-action": "toggle-pin" },
-                    () => {
-                        store.togglePin(item.id);
-                        renderCardsList(state);
-                        refreshSidebars(state.host);
-                    },
-                ),
-            );
+            if (item.kind !== "guard") {
+                actions.appendChild(
+                    makeButton(
+                        doc,
+                        item.pinned ? "取消钉选" : "钉选到侧边栏",
+                        "CE-yanling-btn dol-btn small",
+                        { "data-action": "toggle-pin" },
+                        () => {
+                            store.togglePin(item.id);
+                            renderCardsList(state);
+                            refreshSidebars(state.host);
+                        },
+                    ),
+                );
+            }
 
             const upBtn = makeButton(
                 doc,
@@ -1593,12 +2399,14 @@
                     { "data-action": "duplicate" },
                     () => {
                         store.duplicate(item.id);
+                        renderGuardStatusBar(state);
                         renderCardsList(state);
+                        refreshSidebars(state.host);
                     },
                 ),
             );
 
-            if (item.kind === "action" || item.kind === "watcher") {
+            if (item.kind === "action" || item.kind === "watcher" || item.kind === "guard") {
                 actions.appendChild(
                     makeButton(
                         doc,
@@ -1632,6 +2440,7 @@
                         if (item.kind === "code") {
                             deps.codeRunner?.notifyItemDeleted?.(state.advancedEl, item.id, buildCodePanelCtx(state, state.advancedEl));
                         }
+                        renderGuardStatusBar(state);
                         renderCardsList(state);
                         renderMigrationBanner(state);
                         refreshSidebars(state.host);
@@ -1676,6 +2485,7 @@
                 clearChildren(state.bodyEl);
                 state.bodyEl.appendChild(state.mineRootEl);
             }
+            renderGuardStatusBar(state);
             renderMainPanelHooks(state);
             renderBuilderSection(state);
             renderCardsList(state);
@@ -1788,6 +2598,57 @@
     }
 
     registerSidebarSection("watchers", renderPinnedWatchersSidebarSection);
+
+    // =========================================================================
+    // Built-in Sidebar Section: Compact Auto-Guard Status Capsule (Ticket #6)
+    // =========================================================================
+    function renderAutoGuardSidebarSection(ctx) {
+        const { container, host, doc, store, runtime } = ctx || {};
+        if (!container || !doc || !store) return false;
+
+        const status = computeGuardStatus({ host, store, runtime });
+        if (status.total === 0 && !status.globalPaused) return false;
+
+        const capsule = makeEl(
+            doc,
+            "div",
+            `CE-yanling-guard-capsule CE-yanling-guard-capsule-${status.state}`,
+        );
+        capsule.setAttribute("data-role", "sidebar-guard-capsule");
+        capsule.setAttribute("data-guard-state", status.state);
+
+        let text = "";
+        if (status.state === "sandbox_paused") {
+            text = "自动守护：沙盒试玩自动暂停";
+        } else if (status.state === "global_paused") {
+            text = `自动守护：已暂停 (${status.enabled}/${status.total})`;
+        } else if (status.state === "active") {
+            text = `自动守护：运行中 (${status.active}/${status.total})`;
+        } else {
+            text = `自动守护：已停用 (0/${status.total})`;
+        }
+
+        capsule.appendChild(makeEl(doc, "span", "CE-yanling-guard-capsule-text", text));
+        capsule.appendChild(
+            makeButton(
+                doc,
+                status.globalPaused ? "恢复" : "暂停",
+                status.globalPaused
+                    ? "CE-yanling-guard-capsule-btn CE-yanling-btn-guard dol-btn tiny"
+                    : "CE-yanling-guard-capsule-btn dol-btn tiny",
+                { "data-action": "sidebar-toggle-global-guard-pause" },
+                () => {
+                    if (typeof store.setGlobalGuardPaused !== "function") return;
+                    store.setGlobalGuardPaused(!store.isGlobalGuardPaused());
+                    refreshAll(host);
+                },
+            ),
+        );
+        container.appendChild(capsule);
+        return true;
+    }
+
+    registerSidebarSection("guards", renderAutoGuardSidebarSection);
 
     function ensureRuntimeSync(host) {
         const h = resolveHost(host);
@@ -2012,6 +2873,7 @@
             renderMigrationBanner(state);
             renderFeedbackBar(state);
             if (state.activeView === "mine") {
+                renderGuardStatusBar(state);
                 renderCardsList(state);
                 if (state.builderOpen && state.builderMode === "watcher") {
                     renderWatcherPreview(state);

@@ -43,6 +43,31 @@
         builderCategory: "all",
     });
 
+    function isForbiddenCodeStep(step) {
+        if (!step || typeof step !== "object") return false;
+        if (step.kind === "code" || step.codeMode !== undefined || step.source !== undefined || step.highRisk === true) return true;
+        const blockId = typeof step.blockId === "string" ? step.blockId.trim().toLowerCase() : "";
+        if (!blockId) return false;
+        return blockId === "code"
+            || blockId.startsWith("code_")
+            || blockId.startsWith("code:")
+            || blockId.includes("eval")
+            || blockId.startsWith("sugarcube")
+            || blockId.startsWith("script_")
+            || blockId === "script"
+            || blockId === "run_code";
+    }
+
+    function hasForbiddenGuardCode(item, schema, registry) {
+        if (!item || typeof item !== "object" || item.kind !== "guard") return false;
+        if (item.source !== undefined || item.codeMode !== undefined || item.highRisk === true) return true;
+        if (Array.isArray(item.steps) && item.steps.some(isForbiddenCodeStep)) return true;
+        if (schema && typeof schema.canUseInAutoGuard === "function" && !schema.canUseInAutoGuard(item, registry)) {
+            return true;
+        }
+        return false;
+    }
+
     function clonePlain(value) {
         if (value === null || value === undefined || typeof value !== "object") return value;
         try {
@@ -192,10 +217,9 @@
                     continue;
                 }
                 if (norm.kind === "guard") {
-                    const hasForbiddenCode = rawItem.source !== undefined
-                        || rawItem.codeMode !== undefined
-                        || rawItem.highRisk === true
-                        || (schema && typeof schema.canUseInAutoGuard === "function" && !schema.canUseInAutoGuard(norm));
+                    const registry = resolveRegistry();
+                    const hasForbiddenCode = hasForbiddenGuardCode(rawItem, schema, registry)
+                        || hasForbiddenGuardCode(norm, schema, registry);
                     if (hasForbiddenCode) {
                         droppedAny = true;
                         continue;
@@ -270,6 +294,9 @@
         function create(rawItem) {
             const schema = resolveSchema();
             const registry = resolveRegistry();
+            if (hasForbiddenGuardCode(rawItem, schema, registry)) {
+                return { ok: false, errors: ["自动守护禁止挂载高级代码言灵或脚本源码"], item: null };
+            }
             const candidate = Object.assign({}, rawItem, {
                 order: items.length,
                 createdAt: Date.now(),
@@ -311,6 +338,9 @@
                 createdAt: existing.createdAt,
                 updatedAt: Date.now(),
             });
+            if (hasForbiddenGuardCode(merged, schema, registry)) {
+                return { ok: false, errors: ["自动守护禁止挂载高级代码言灵或脚本源码"], item: null };
+            }
             let nextItem = merged;
             if (schema && typeof schema.validateYanling === "function") {
                 const check = schema.validateYanling(merged, registry);

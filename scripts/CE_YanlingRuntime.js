@@ -18,10 +18,12 @@
             instance ||= pluginApi.createRuntime({ host: target });
             target.setup.CEYanlingRuntime = Object.assign(instance, {
                 createRuntime: pluginApi.createRuntime,
+                compareValues: pluginApi.compareValues,
                 cloneValue: pluginApi.cloneValue,
                 readDotPath: pluginApi.readDotPath,
                 restoreDotPath: pluginApi.restoreDotPath,
             });
+            instance.installGuardHooks(target);
             installed = true;
             return true;
         };
@@ -38,6 +40,88 @@
     "use strict";
 
     const FORBIDDEN_SEGMENTS = new Set(["__proto__", "constructor", "prototype"]);
+    const VALID_GUARD_OPS = new Set([">", ">=", "<", "<=", "=", "!="]);
+    const GUARD_OP_ALIASES = Object.freeze({
+        "==": "=",
+        "===": "=",
+        "≠": "!=",
+        "!==": "!=",
+        "<>": "!=",
+        "≥": ">=",
+        "≤": "<=",
+    });
+
+    function normalizeOp(rawOp, schema) {
+        if (schema && typeof schema.normalizeConditionOperator === "function") {
+            return schema.normalizeConditionOperator(rawOp);
+        }
+        if (typeof rawOp !== "string") return "";
+        const trimmed = rawOp.trim();
+        if (!trimmed) return "";
+        const mapped = Object.prototype.hasOwnProperty.call(GUARD_OP_ALIASES, trimmed)
+            ? GUARD_OP_ALIASES[trimmed]
+            : trimmed;
+        return VALID_GUARD_OPS.has(mapped) ? mapped : "";
+    }
+
+    function toComparableNumber(val) {
+        if (typeof val === "number") return Number.isFinite(val) ? val : null;
+        if (typeof val === "boolean") return val ? 1 : 0;
+        if (typeof val === "string") {
+            const trimmed = val.trim();
+            if (!trimmed) return null;
+            const num = Number(trimmed);
+            return Number.isFinite(num) ? num : null;
+        }
+        return null;
+    }
+
+    function compareValues(actual, rawOp, expected, schema) {
+        const op = normalizeOp(rawOp, schema);
+        if (!op) return false;
+        if (actual === undefined || actual === null || expected === undefined || expected === null) {
+            return false;
+        }
+        const aNum = toComparableNumber(actual);
+        const eNum = toComparableNumber(expected);
+        if (aNum !== null && eNum !== null) {
+            if (op === ">") return aNum > eNum;
+            if (op === ">=") return aNum >= eNum;
+            if (op === "<") return aNum < eNum;
+            if (op === "<=") return aNum <= eNum;
+            if (op === "=") return aNum === eNum;
+            if (op === "!=") return aNum !== eNum;
+            return false;
+        }
+        // If one side is numeric and the other is a non-numeric string, only equality/inequality apply safely
+        const aStr = String(actual).trim();
+        const eStr = String(expected).trim();
+        if (op === "=") return aStr === eStr;
+        if (op === "!=") return aStr !== eStr;
+        if (aNum !== null || eNum !== null) return false;
+        if (op === ">") return aStr > eStr;
+        if (op === ">=") return aStr >= eStr;
+        if (op === "<") return aStr < eStr;
+        if (op === "<=") return aStr <= eStr;
+        return false;
+    }
+
+    function extractConditionMetric(cond, schema) {
+        if (schema && typeof schema.extractConditionMetricRef === "function") {
+            return schema.extractConditionMetricRef(cond);
+        }
+        if (!cond || typeof cond !== "object") return { metricId: "", params: {} };
+        if (cond.metric && typeof cond.metric === "object") {
+            return {
+                metricId: typeof cond.metric.metricId === "string" ? cond.metric.metricId.trim() : "",
+                params: cond.metric.params && typeof cond.metric.params === "object" ? cond.metric.params : {},
+            };
+        }
+        return {
+            metricId: typeof cond.metricId === "string" ? cond.metricId.trim() : "",
+            params: cond.params && typeof cond.params === "object" ? cond.params : {},
+        };
+    }
 
     function getHostVars(host) {
         if (!host || typeof host !== "object") return null;
@@ -143,6 +227,14 @@
         let lastResult = null;
         const listeners = new Set();
 
+        // Auto-Guard scheduler state
+        let passageTurnId = 0;
+        const firedInPassage = new Set();
+        let guardRunInFlight = false;
+        let lastGuardFired = null;
+        let dailyHookRegistered = false;
+        const registeredDailyHosts = new WeakSet();
+
         function resolveHost(overrideHost) {
             return overrideHost || defaultHost;
         }
@@ -159,23 +251,439 @@
             return options.codeRunner || host?.setup?.CEYanlingCodeRunner || null;
         }
 
+        function resolveStore(host, overrideStore) {
+            return overrideStore || options.store || host?.setup?.CEYanlingStore || null;
+        }
+
+        function isSandboxActive(host) {
+            return Boolean(host?.setup?.CEStorySandbox?.isActive?.());
+        }
+
         function canRegisterGuard(item, overrideHost) {
             const host = resolveHost(overrideHost);
             const schema = resolveSchema(host);
+            const registry = resolveRegistry(host);
             const codeRunner = resolveCodeRunner(host);
             if (!item || typeof item !== "object" || item.kind !== "guard") return false;
             if (item.source !== undefined || item.codeMode !== undefined || item.highRisk === true) return false;
-            if (schema && typeof schema.canUseInAutoGuard === "function" && !schema.canUseInAutoGuard(item)) {
+            if (schema && typeof schema.canUseInAutoGuard === "function" && !schema.canUseInAutoGuard(item, registry)) {
                 return false;
             }
             if (codeRunner && typeof codeRunner.canUseInAutoGuard === "function" && !codeRunner.canUseInAutoGuard(item)) {
                 return false;
             }
             if (schema && typeof schema.validateYanling === "function") {
-                const check = schema.validateYanling(item, resolveRegistry(host));
+                const check = schema.validateYanling(item, registry);
                 if (!check.ok) return false;
             }
             return true;
+        }
+
+        function evaluateCondition(cond, overrideHost) {
+            const host = resolveHost(overrideHost);
+            const schema = resolveSchema(host);
+            const registry = resolveRegistry(host);
+            const op = normalizeOp(cond?.op, schema);
+            const metricRef = extractConditionMetric(cond, schema);
+            if (!cond || typeof cond !== "object" || !metricRef.metricId || !op) {
+                return {
+                    ok: false,
+                    matched: false,
+                    missing: true,
+                    metricId: metricRef.metricId,
+                    op,
+                    actual: undefined,
+                    display: "—",
+                    expected: cond?.value,
+                    error: "条件配置无效",
+                };
+            }
+            if (!registry || typeof registry.readMetric !== "function") {
+                return {
+                    ok: false,
+                    matched: false,
+                    missing: true,
+                    metricId: metricRef.metricId,
+                    op,
+                    actual: undefined,
+                    display: "—",
+                    expected: cond.value,
+                    error: "可读指标注册表未就绪",
+                };
+            }
+            let reading = null;
+            try {
+                reading = registry.readMetric(metricRef, host);
+            } catch (err) {
+                return {
+                    ok: false,
+                    matched: false,
+                    missing: true,
+                    metricId: metricRef.metricId,
+                    op,
+                    actual: undefined,
+                    display: "—",
+                    expected: cond.value,
+                    error: String(err?.message || err || "指标读取异常"),
+                };
+            }
+            if (!reading || reading.ok === false || reading.missing) {
+                const out = {
+                    ok: Boolean(reading && reading.ok !== false),
+                    matched: false,
+                    missing: true,
+                    metricId: metricRef.metricId,
+                    op,
+                    actual: undefined,
+                    display: reading?.display ?? "—",
+                    expected: cond.value,
+                };
+                if (reading?.error) out.error = reading.error;
+                return out;
+            }
+            const matched = compareValues(reading.value, op, cond.value, schema);
+            return {
+                ok: true,
+                matched,
+                missing: false,
+                metricId: metricRef.metricId,
+                op,
+                actual: reading.value,
+                display: reading.display,
+                expected: cond.value,
+            };
+        }
+
+        function evaluateGuard(rule, overrideHost) {
+            const host = resolveHost(overrideHost);
+            const logic = rule?.logic === "or" ? "or" : "and";
+            if (!canRegisterGuard(rule, host)) {
+                return {
+                    ok: false,
+                    matched: false,
+                    logic,
+                    conditionResults: [],
+                    reason: "invalid_or_forbidden_guard",
+                };
+            }
+            const conditions = Array.isArray(rule.conditions) ? rule.conditions : [];
+            if (conditions.length === 0) {
+                return {
+                    ok: true,
+                    matched: false,
+                    logic,
+                    conditionResults: [],
+                };
+            }
+            const conditionResults = conditions.map(c => evaluateCondition(c, host));
+            const matched = logic === "or"
+                ? conditionResults.some(r => r.matched)
+                : conditionResults.every(r => r.matched);
+            return {
+                ok: true,
+                matched,
+                logic,
+                conditionResults,
+            };
+        }
+
+        function resetPassageGuardState() {
+            if (guardRunInFlight) return false;
+            passageTurnId += 1;
+            firedInPassage.clear();
+            return true;
+        }
+
+        function executeGuardSteps(rule, host, registry, schema) {
+            const steps = Array.isArray(rule.steps) ? rule.steps : [];
+            const changes = [];
+            const stepResults = [];
+            let failedError = null;
+            for (let i = 0; i < steps.length; i++) {
+                const step = steps[i];
+                if (schema && typeof schema.isForbiddenCodeStep === "function" && schema.isForbiddenCodeStep(step)) {
+                    failedError = `自动守护步骤 ${i + 1} 禁止包含高级代码`;
+                    stepResults.push({ stepIndex: i, blockId: step?.blockId || "", ok: false, error: failedError });
+                    break;
+                }
+                const block = registry.getActionBlock(step?.blockId);
+                if (!block) {
+                    failedError = `步骤 ${i + 1} 引用了未注册积木：${String(step?.blockId || "")}`;
+                    stepResults.push({ stepIndex: i, blockId: step?.blockId || "", ok: false, error: failedError });
+                    break;
+                }
+                if (block.executionKind === "scene-jump" || (typeof block.isSceneJump === "function" && block.isSceneJump(step))) {
+                    failedError = `步骤 ${i + 1} 包含场景跳转，自动守护已拦截`;
+                    stepResults.push({ stepIndex: i, blockId: step.blockId, ok: false, error: failedError });
+                    break;
+                }
+                try {
+                    const stepRes = block.execute(step, host) || { ok: true, changes: [] };
+                    stepResults.push({ stepIndex: i, blockId: step.blockId, ...stepRes });
+                    if (Array.isArray(stepRes.changes)) {
+                        for (const c of stepRes.changes) {
+                            if (c) changes.push(String(c));
+                        }
+                    }
+                    if (stepRes.ok === false) {
+                        failedError = stepRes.error || `步骤 ${i + 1} 执行失败`;
+                        break;
+                    }
+                } catch (err) {
+                    failedError = `步骤 ${i + 1} 异常：${String(err?.message || err || "未知错误")}`;
+                    stepResults.push({ stepIndex: i, blockId: step.blockId, ok: false, error: failedError });
+                    break;
+                }
+            }
+            const changeText = changes.length > 0 ? changes.join("；") : "已完成执行";
+            return {
+                ok: !failedError,
+                id: rule.id || "",
+                name: rule.name || "未命名自动守护",
+                changes,
+                stepResults,
+                error: failedError,
+                summary: failedError
+                    ? `自动守护「${rule.name || "未命名"}」中断：${failedError}`
+                    : `自动守护「${rule.name || "未命名"}」已触发：${changeText}`,
+            };
+        }
+
+        function runGuards(trigger, opts = {}) {
+            const normalizedTrigger = trigger === "day" ? "day" : (trigger === "passage" ? "passage" : "");
+            const host = resolveHost(opts.host);
+            const store = resolveStore(host, opts.store);
+            const schema = resolveSchema(host);
+            const registry = resolveRegistry(host);
+            const now = Date.now();
+
+            if (!normalizedTrigger) {
+                return {
+                    ok: false,
+                    trigger: String(trigger || ""),
+                    skipped: true,
+                    reason: "invalid_trigger",
+                    evaluated: 0,
+                    fired: [],
+                    rejected: [],
+                    skippedDedup: [],
+                    timestamp: now,
+                };
+            }
+
+            // Re-entrancy protection: prevent nested synchronous recursion
+            if (guardRunInFlight) {
+                return {
+                    ok: true,
+                    trigger: normalizedTrigger,
+                    skipped: true,
+                    reason: "reentrant",
+                    evaluated: 0,
+                    fired: [],
+                    rejected: [],
+                    skippedDedup: [],
+                    timestamp: now,
+                };
+            }
+
+            // Priority #1: Synchronous Scene Sandbox auto-pause (zero mutations)
+            if (isSandboxActive(host)) {
+                return {
+                    ok: true,
+                    trigger: normalizedTrigger,
+                    skipped: true,
+                    reason: "sandbox_paused",
+                    evaluated: 0,
+                    fired: [],
+                    rejected: [],
+                    skippedDedup: [],
+                    timestamp: now,
+                };
+            }
+
+            // Priority #2: Global master pause switch
+            if (store && typeof store.isGlobalGuardPaused === "function" && store.isGlobalGuardPaused()) {
+                return {
+                    ok: true,
+                    trigger: normalizedTrigger,
+                    skipped: true,
+                    reason: "global_paused",
+                    evaluated: 0,
+                    fired: [],
+                    rejected: [],
+                    skippedDedup: [],
+                    timestamp: now,
+                };
+            }
+
+            if (!registry || typeof registry.getActionBlock !== "function") {
+                return {
+                    ok: false,
+                    trigger: normalizedTrigger,
+                    skipped: true,
+                    reason: "registry_unavailable",
+                    evaluated: 0,
+                    fired: [],
+                    rejected: [],
+                    skippedDedup: [],
+                    timestamp: now,
+                };
+            }
+
+            const candidates = Array.isArray(opts.rules)
+                ? opts.rules
+                : (store && typeof store.list === "function" ? store.list() : []);
+
+            const fired = [];
+            const rejected = [];
+            const skippedDedup = [];
+            let evaluated = 0;
+
+            guardRunInFlight = true;
+            try {
+                for (const item of candidates) {
+                    if (!item || typeof item !== "object") continue;
+                    if (item.kind !== "guard") {
+                        if (item.kind === "code" && Array.isArray(opts.rules)) {
+                            rejected.push({ id: item.id || "", name: item.name || "", reason: "code_forbidden" });
+                        }
+                        continue;
+                    }
+                    if (!canRegisterGuard(item, host)) {
+                        rejected.push({ id: item.id || "", name: item.name || "", reason: "invalid_or_forbidden_guard" });
+                        continue;
+                    }
+                    if (item.enabled === false) continue;
+                    const ruleTrigger = item.trigger === "day" ? "day" : "passage";
+                    if (ruleTrigger !== normalizedTrigger) continue;
+
+                    const ruleKey = item.id || `${item.name}:${ruleTrigger}`;
+                    if (normalizedTrigger === "passage" && firedInPassage.has(ruleKey)) {
+                        skippedDedup.push(ruleKey);
+                        continue;
+                    }
+
+                    evaluated += 1;
+                    const evalRes = evaluateGuard(item, host);
+                    if (!evalRes.ok || !evalRes.matched) continue;
+
+                    // Record dedup token BEFORE executing steps so any re-entrant event cannot double-fire
+                    if (normalizedTrigger === "passage") {
+                        firedInPassage.add(ruleKey);
+                    }
+
+                    const execRes = executeGuardSteps(item, host, registry, schema);
+                    fired.push(execRes);
+                }
+            } finally {
+                guardRunInFlight = false;
+            }
+
+            const runResult = {
+                ok: true,
+                trigger: normalizedTrigger,
+                skipped: false,
+                reason: null,
+                passageTurnId,
+                evaluated,
+                fired,
+                rejected,
+                skippedDedup,
+                timestamp: now,
+            };
+
+            if (fired.length > 0) {
+                lastGuardFired = {
+                    timestamp: now,
+                    trigger: normalizedTrigger,
+                    firedCount: fired.length,
+                    fired: fired.map(f => ({
+                        id: f.id,
+                        name: f.name,
+                        ok: f.ok,
+                        changes: f.changes.slice(),
+                        summary: f.summary,
+                    })),
+                };
+                // Notify subscribers (without setting ev.result so manual Action feedback & Undo remain untouched!)
+                notify({ type: "guard-run", trigger: normalizedTrigger, fired: lastGuardFired.fired, guardResult: runResult });
+            }
+
+            return runResult;
+        }
+
+        function getGuardStatus(overrideHost, overrideStore) {
+            const host = resolveHost(overrideHost);
+            const store = resolveStore(host, overrideStore);
+            const sandboxPaused = isSandboxActive(host);
+            const globalPaused = Boolean(store && typeof store.isGlobalGuardPaused === "function" && store.isGlobalGuardPaused());
+            const guards = store && typeof store.list === "function"
+                ? store.list({ kind: "guard" })
+                : [];
+            const total = guards.length;
+            const enabled = guards.filter(g => g.enabled !== false).length;
+            const active = (sandboxPaused || globalPaused) ? 0 : enabled;
+
+            let state = "idle";
+            if (sandboxPaused) state = "sandbox_paused";
+            else if (globalPaused) state = "global_paused";
+            else if (enabled > 0) state = "active";
+
+            return {
+                total,
+                enabled,
+                active,
+                globalPaused,
+                sandboxPaused,
+                state,
+                lastFired: lastGuardFired ? cloneValue(lastGuardFired) : null,
+            };
+        }
+
+        function installGuardHooks(overrideHost, overrideStore) {
+            const host = resolveHost(overrideHost);
+            let passageInstalled = false;
+            let dailyInstalled = false;
+
+            if (host && host.document && typeof host.jQuery === "function") {
+                const ns = ".CEYanlingAutoGuard";
+                host.jQuery(host.document)
+                    .off(":passagedisplay" + ns)
+                    .on(":passagedisplay" + ns, () => {
+                        if (guardRunInFlight) return;
+                        passageTurnId += 1;
+                        firedInPassage.clear();
+                        runGuards("passage", { host, store: overrideStore });
+                    });
+                passageInstalled = true;
+            }
+
+            if (host && typeof host.registerCE_genericTimeEvent === "function") {
+                const alreadyRegistered = (typeof host === "object" && registeredDailyHosts.has(host)) || dailyHookRegistered;
+                if (!alreadyRegistered) {
+                    host.registerCE_genericTimeEvent("onDay", "CE_言灵自动守护每日检查", () => {
+                        runGuards("day", { host, store: overrideStore });
+                    });
+                    dailyHookRegistered = true;
+                    if (typeof host === "object") registeredDailyHosts.add(host);
+                    dailyInstalled = true;
+                }
+            }
+
+            return {
+                passageInstalled,
+                dailyInstalled,
+                dailyRegistered: dailyHookRegistered,
+            };
+        }
+
+        function uninstallGuardHooks(overrideHost) {
+            const host = resolveHost(overrideHost);
+            if (host && host.document && typeof host.jQuery === "function") {
+                host.jQuery(host.document).off(":passagedisplay.CEYanlingAutoGuard");
+                return true;
+            }
+            return false;
         }
 
         function executeCode(rawItem, execOpts = {}) {
@@ -548,6 +1056,14 @@
             executeAction,
             executeCode,
             canRegisterGuard,
+            compareValues,
+            evaluateCondition,
+            evaluateGuard,
+            runGuards,
+            getGuardStatus,
+            resetPassageGuardState,
+            installGuardHooks,
+            uninstallGuardHooks,
             canUndo,
             getUndoMeta,
             clearUndo,
@@ -559,6 +1075,7 @@
 
     return {
         createRuntime,
+        compareValues,
         cloneValue,
         readDotPath,
         restoreDotPath,
