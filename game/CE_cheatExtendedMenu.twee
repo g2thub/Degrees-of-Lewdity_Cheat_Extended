@@ -38,17 +38,9 @@
                 
             <<quick_swich>>
             <<if $swich_teleportation>><hr><</if>>
-    	    <<teleportation>>
-    	    <<if $swich_yanling>><hr><</if>>
-    	    <<yanling_mini_ui left>>
-            <<if $CE_YL_leftui_enable is true>>
-                <<yanling_ui_hide>>			    
-    		    <<if $yanling_ui_hide is 0>>
-    		        <<yanling left>>
-    		        <<yanling_unset left>>
-    		        <<yanling_move>>
-    		    <</if>>
-            <</if>>
+            <<teleportation>>
+            <<if $swich_yanling>><hr><</if>>
+            <<yanling_mini_ui left>>
         </div>
         <hr>
     <</if>>  
@@ -123,7 +115,7 @@
             </label>
             <mouse class="tooltip linkBlue">(?)
                 <span class="red">
-                    左側言靈集面板、左側快捷及空間節點功能勾選後將失去操作介面          
+                    左側言灵面板、左側快捷及空間節點功能勾選後將失去操作介面
                 </span>
             </mouse>
             <hr>
