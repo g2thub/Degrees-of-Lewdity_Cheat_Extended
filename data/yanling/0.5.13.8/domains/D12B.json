@@ -1,0 +1,1541 @@
+{
+  "schemaVersion": 1,
+  "dolVersion": "0.5.13.8",
+  "domainId": "D12B",
+  "presetFile": "scripts/CE_YanlingPresets_D12B.js",
+  "bindings": {
+    "s1:dir:overworld-town/special-alex": {
+      "presetIds": [
+        "yl_d12b_alex_farm_cohabitation_prep",
+        "yl_d12b_alex_farm_work_scene",
+        "yl_d12b_unlock_all_10_love_interests"
+      ],
+      "notes": "艾利克斯农庄同居（$farm_stage / $alex_greenhouse / Farm Work）"
+    },
+    "s1:dir:overworld-town/special-avery": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_avery_calm_or_enrage_control",
+        "yl_d12b_avery_date_dinner_scene",
+        "yl_d12b_avery_skyscraper_climax_scene",
+        "yl_d12b_avery_card_recovery_scene",
+        "yl_d12b_watcher_avery_rage",
+        "yl_d12b_guard_avery_rage_calm"
+      ],
+      "notes": "艾弗里约会、豪宅晚餐、卡牌挽回、棕狐与摩天大楼全线（$avery_mansion / $avery_tower）"
+    },
+    "s1:dir:overworld-town/special-doren": {
+      "presetIds": [
+        "yl_d12b_school_faculty_quests_prep",
+        "yl_d12b_doren_apartment_scene"
+      ],
+      "notes": "多伦公寓拜访与英语老师好感前置（$dorenintro / Doren Intro）"
+    },
+    "s1:dir:overworld-town/special-eden": {
+      "presetIds": [
+        "yl_d12b_eden_cabin_freedom_and_gifts_prep",
+        "yl_d12b_eden_asylum_rescue_scene",
+        "yl_d12b_guard_whitney_eden_love_keeper"
+      ],
+      "notes": "伊甸森林小屋自由进出、送礼与精神病院营救（$syndromeeden / $edenfreedom / Eden Asylum Rescue）"
+    },
+    "s1:dir:overworld-town/special-kylar": {
+      "presetIds": [
+        "yl_d12b_kylar_parents_tape_prep",
+        "yl_d12b_kylar_parents_tape_scene",
+        "yl_d12b_kylar_abduction_stockholm_scene",
+        "yl_d12b_crossover_kylar_whitney_halloween",
+        "yl_d12b_watcher_kylar_jealousy",
+        "yl_d12b_watcher_kylar_altar_progress",
+        "yl_d12b_guard_kylar_jealousy_calm"
+      ],
+      "notes": "凯拉尔嫉妒管理、0.5.13 父母录像带调查、劫持囚禁与万圣节联动（$kylar_altar_research / Manor Tape）"
+    },
+    "s1:dir:overworld-town/special-leighton": {
+      "presetIds": [
+        "yl_d12b_school_faculty_quests_prep",
+        "yl_d12b_crossover_sydney_leighton_sirris"
+      ],
+      "notes": "莱顿校长好感、清除勒索把柄与校园三方对峙（$headblackmailed / Sydney Leighton Intervene）"
+    },
+    "s1:dir:overworld-town/special-robin": {
+      "presetIds": [
+        "yl_d12b_robin_romance_stall_cd_prep",
+        "yl_d12b_robin_pillory_crowd_distract",
+        "yl_d12b_robin_missing_rescue_pillory",
+        "yl_d12b_robin_lemonade_stall_scene",
+        "yl_d12b_robin_bed_romance_scene",
+        "yl_d12b_watcher_robin_trauma",
+        "yl_d12b_guard_robin_trauma_shield"
+      ],
+      "notes": "罗宾恋爱、游戏机、女装、摆摊、失踪枷台营救与创伤守护（$robinromance / $robinmissing / $robinPillory）"
+    },
+    "s1:dir:overworld-town/special-sam": {
+      "presetIds": [
+        "yl_d12b_town_bosses_quests_prep",
+        "yl_d12b_sam_park_ducks_scene"
+      ],
+      "notes": "萨姆咖啡馆主厨线与公园散步（$chef_state / Sam Park Talk 2）"
+    },
+    "s1:dir:overworld-town/special-sydney": {
+      "presetIds": [
+        "yl_d12b_sydney_pure_path_locket_prep",
+        "yl_d12b_sydney_corrupt_path_prep",
+        "yl_d12b_sydney_temple_pure_scene",
+        "yl_d12b_sydney_temple_corrupt_scene",
+        "yl_d12b_watcher_sydney_purity"
+      ],
+      "notes": "悉尼圣殿纯洁/堕落双线、恋爱吊坠与情趣店值班（$sydneyromance / $sydney / C.npc.Sydney.purity）"
+    },
+    "s1:dir:overworld-town/special-whitney": {
+      "presetIds": [
+        "yl_d12b_whitney_romance_dom_control",
+        "yl_d12b_whitney_docks_fishing_bet",
+        "yl_d12b_whitney_home_secret_scene",
+        "yl_d12b_whitney_maths_class_antics",
+        "yl_d12b_watcher_whitney_dom",
+        "yl_d12b_guard_whitney_eden_love_keeper"
+      ],
+      "notes": "惠特尼恋爱/支配度、周末家访秘密收藏、码头钓鱼打赌与课堂联动（$whitneyromance / Fishing Whitney Pier Bet）"
+    },
+    "s1:dir:overworld-underground/special-wren": {
+      "presetIds": [
+        "yl_d12b_underworld_antagonists_quests_prep",
+        "yl_d12b_wren_heist_smuggler_scene"
+      ],
+      "notes": "雷恩地下劫案、纵火与走私交易线（$wrenHeist / Wren Heist Intro）"
+    },
+    "s1:file:03-JavaScript/named-npc.js": {
+      "presetIds": [
+        "yl_d12b_unlock_all_10_love_interests",
+        "yl_d12b_banish_recovery_all_npcs",
+        "yl_d12b_all_named_npcs_max_bond"
+      ],
+      "notes": "32 位具名 NPC 属性同步（V.NPCName 与 C.npc）、活跃状态与恋爱判定"
+    },
+    "s1:file:04-Variables/npcList.twee": {
+      "presetIds": [
+        "yl_d12b_persistent_prison_six_npcs_max",
+        "yl_d12b_persistent_mickey_and_manager_prep",
+        "yl_d12b_persistent_mickey_intro_scene",
+        "yl_d12b_watcher_mickey_tasks",
+        "yl_d12b_watcher_manager_love",
+        "yl_d12b_watcher_prison_anxious_guard"
+      ],
+      "notes": "8 位持久化半具名 NPC 关系安全维护（$prison.* / $managerLove / $pubfame，避免污染未生成 $per_npc）"
+    },
+    "s1:file:04-Variables/npcNamed.twee": {
+      "presetIds": [
+        "yl_d12b_unlock_all_10_love_interests",
+        "yl_d12b_banish_recovery_all_npcs",
+        "yl_d12b_all_named_npcs_max_bond"
+      ],
+      "notes": "32 位具名 NPC 属性同步（V.NPCName 与 C.npc）、活跃状态与恋爱判定"
+    },
+    "s1:file:base-system/named-npcs.twee": {
+      "presetIds": [
+        "yl_d12b_unlock_all_10_love_interests",
+        "yl_d12b_banish_recovery_all_npcs",
+        "yl_d12b_all_named_npcs_max_bond"
+      ],
+      "notes": "32 位具名 NPC 属性同步（V.NPCName 与 C.npc）、活跃状态与恋爱判定"
+    },
+    "s1:file:base-system/overlays/social.twee": {
+      "presetIds": [
+        "yl_d12b_watcher_kylar_jealousy",
+        "yl_d12b_watcher_avery_rage",
+        "yl_d12b_watcher_robin_trauma",
+        "yl_d12b_watcher_sydney_purity",
+        "yl_d12b_watcher_gwylan_yearning",
+        "yl_d12b_watcher_whitney_dom"
+      ],
+      "notes": "社交关系总览核心具名与持久化角色实时监控指标"
+    },
+    "s1:file:base-system/persistent-npcs.twee": {
+      "presetIds": [
+        "yl_d12b_persistent_prison_six_npcs_max",
+        "yl_d12b_persistent_mickey_and_manager_prep",
+        "yl_d12b_persistent_mickey_intro_scene",
+        "yl_d12b_watcher_mickey_tasks",
+        "yl_d12b_watcher_manager_love",
+        "yl_d12b_watcher_prison_anxious_guard"
+      ],
+      "notes": "8 位持久化半具名 NPC 关系安全维护（$prison.* / $managerLove / $pubfame，避免污染未生成 $per_npc）"
+    },
+    "s1:file:overworld-forest/loc-forestshop/gifts.twee": {
+      "presetIds": [
+        "yl_d12b_gwylan_quests_rituals_hypnosis_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "格威兰送礼与梅子布丁（plum_pudding / Coven Comforts）"
+    },
+    "s1:file:overworld-forest/loc-forestshop/gwylan-events.twee": {
+      "presetIds": [
+        "yl_d12b_gwylan_quests_rituals_hypnosis_prep",
+        "yl_d12b_gwylan_hypnosis_therapy_scene",
+        "yl_d12b_crossover_gwylan_robin_cafe",
+        "yl_d12b_watcher_gwylan_yearning",
+        "yl_d12b_guard_gwylan_wary_clear"
+      ],
+      "notes": "格威兰委托、思慕进度、催眠疗法与戒备清零守护（$gwylan / Gwylan Hypnosis Start）"
+    },
+    "s1:file:overworld-forest/loc-forestshop/gwylan-functions.js": {
+      "presetIds": [
+        "yl_d12b_gwylan_quests_rituals_hypnosis_prep",
+        "yl_d12b_gwylan_hypnosis_therapy_scene",
+        "yl_d12b_crossover_gwylan_robin_cafe",
+        "yl_d12b_watcher_gwylan_yearning",
+        "yl_d12b_guard_gwylan_wary_clear"
+      ],
+      "notes": "格威兰委托、思慕进度、催眠疗法与戒备清零守护（$gwylan / Gwylan Hypnosis Start）"
+    },
+    "s1:file:overworld-forest/loc-forestshop/gwylan-requests.twee": {
+      "presetIds": [
+        "yl_d12b_gwylan_quests_rituals_hypnosis_prep",
+        "yl_d12b_gwylan_hypnosis_therapy_scene",
+        "yl_d12b_crossover_gwylan_robin_cafe",
+        "yl_d12b_watcher_gwylan_yearning",
+        "yl_d12b_guard_gwylan_wary_clear"
+      ],
+      "notes": "格威兰委托、思慕进度、催眠疗法与戒备清零守护（$gwylan / Gwylan Hypnosis Start）"
+    },
+    "s1:file:overworld-forest/loc-forestshop/gwylan-ritual-beast.twee": {
+      "presetIds": [
+        "yl_d12b_gwylan_quests_rituals_hypnosis_prep",
+        "yl_d12b_gwylan_forest_ritual_scene",
+        "yl_d12b_watcher_gwylan_yearning"
+      ],
+      "notes": "格威兰森林双净化仪式（First Verse / Wildsong / Gwylan Ritual Select）"
+    },
+    "s1:file:overworld-forest/loc-forestshop/gwylan-ritual-sex.twee": {
+      "presetIds": [
+        "yl_d12b_gwylan_quests_rituals_hypnosis_prep",
+        "yl_d12b_gwylan_forest_ritual_scene",
+        "yl_d12b_watcher_gwylan_yearning"
+      ],
+      "notes": "格威兰森林双净化仪式（First Verse / Wildsong / Gwylan Ritual Select）"
+    },
+    "s1:file:overworld-forest/loc-lake/mason.twee": {
+      "presetIds": [
+        "yl_d12b_school_faculty_quests_prep"
+      ],
+      "notes": "梅森湖畔事件、泉水支线与贞操钥匙（$mason_count / $mason_pond / chastityKeyCarried）"
+    },
+    "s1:file:overworld-forest/loc-wolfpack/gifts.twee": {
+      "presetIds": [
+        "yl_d12b_black_wolf_alpha_pack_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "黑狼肉食牛排送礼（steak / Encroaching Civilisation）"
+    },
+    "s1:file:overworld-plains/loc-bird/gifts.twee": {
+      "presetIds": [
+        "yl_d12b_great_hawk_spouse_hunt_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "巨鹰肉食牛排送礼（steak / Return the Favour）"
+    },
+    "s1:file:overworld-plains/loc-farm/gifts.twee": {
+      "presetIds": [
+        "yl_d12b_alex_farm_cohabitation_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "艾利克斯英式早餐与苹果酥送礼（full_english_breakfast / Home Cooking）"
+    },
+    "s1:file:overworld-town/loc-park/robin.twee": {
+      "presetIds": [
+        "yl_d12b_robin_romance_stall_cd_prep",
+        "yl_d12b_robin_lemonade_stall_scene"
+      ],
+      "notes": "罗宾摆摊与公园热可可/柠檬水互动（$robinmoney / Robin's Lemonade）"
+    },
+    "s1:file:overworld-town/special-alex/main.twee": {
+      "presetIds": [
+        "yl_d12b_alex_farm_cohabitation_prep",
+        "yl_d12b_alex_farm_work_scene"
+      ],
+      "notes": "艾利克斯专属互动与农庄同居（$farm_stage / Farm Work）"
+    },
+    "s1:file:overworld-town/special-avery/avery-functions.js": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_avery_calm_or_enrage_control",
+        "yl_d12b_avery_date_dinner_scene",
+        "yl_d12b_watcher_avery_rage",
+        "yl_d12b_guard_avery_rage_calm"
+      ],
+      "notes": "艾弗里约会、豪宅家务、派对、写字楼与怒气管理（$avery_mansion / Avery Date）"
+    },
+    "s1:file:overworld-town/special-avery/cards.twee": {
+      "presetIds": [
+        "yl_d12b_avery_card_recovery_scene",
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep"
+      ],
+      "notes": "艾弗里 × 兰德里酒馆高阶卡牌局与挽回（Avery Card / Backroom Deals）"
+    },
+    "s1:file:overworld-town/special-avery/gifts.twee": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "艾弗里豪宅晚餐菜品与舒芙蕾/意面/牛排送礼（Haute Cuisine）"
+    },
+    "s1:file:overworld-town/special-avery/main.twee": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_avery_calm_or_enrage_control",
+        "yl_d12b_avery_date_dinner_scene",
+        "yl_d12b_watcher_avery_rage",
+        "yl_d12b_guard_avery_rage_calm"
+      ],
+      "notes": "艾弗里约会、豪宅家务、派对、写字楼与怒气管理（$avery_mansion / Avery Date）"
+    },
+    "s1:file:overworld-town/special-avery/mansion chase.twee": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_avery_calm_or_enrage_control",
+        "yl_d12b_avery_date_dinner_scene",
+        "yl_d12b_watcher_avery_rage",
+        "yl_d12b_guard_avery_rage_calm"
+      ],
+      "notes": "艾弗里约会、豪宅家务、派对、写字楼与怒气管理（$avery_mansion / Avery Date）"
+    },
+    "s1:file:overworld-town/special-avery/mansion housework.twee": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_avery_calm_or_enrage_control",
+        "yl_d12b_avery_date_dinner_scene",
+        "yl_d12b_watcher_avery_rage",
+        "yl_d12b_guard_avery_rage_calm"
+      ],
+      "notes": "艾弗里约会、豪宅家务、派对、写字楼与怒气管理（$avery_mansion / Avery Date）"
+    },
+    "s1:file:overworld-town/special-avery/mansion intro.twee": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_crossover_avery_bailey_mansion"
+      ],
+      "notes": "艾弗里豪宅搬入与贝利赎身冲突（Mansion Intro Orphanage Avery / Kept）"
+    },
+    "s1:file:overworld-town/special-avery/mansion return.twee": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_avery_calm_or_enrage_control",
+        "yl_d12b_avery_date_dinner_scene",
+        "yl_d12b_watcher_avery_rage",
+        "yl_d12b_guard_avery_rage_calm"
+      ],
+      "notes": "艾弗里约会、豪宅家务、派对、写字楼与怒气管理（$avery_mansion / Avery Date）"
+    },
+    "s1:file:overworld-town/special-avery/mansion.twee": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_avery_calm_or_enrage_control",
+        "yl_d12b_avery_date_dinner_scene",
+        "yl_d12b_watcher_avery_rage",
+        "yl_d12b_guard_avery_rage_calm"
+      ],
+      "notes": "艾弗里约会、豪宅家务、派对、写字楼与怒气管理（$avery_mansion / Avery Date）"
+    },
+    "s1:file:overworld-town/special-avery/office.twee": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_avery_calm_or_enrage_control",
+        "yl_d12b_avery_date_dinner_scene",
+        "yl_d12b_watcher_avery_rage",
+        "yl_d12b_guard_avery_rage_calm"
+      ],
+      "notes": "艾弗里约会、豪宅家务、派对、写字楼与怒气管理（$avery_mansion / Avery Date）"
+    },
+    "s1:file:overworld-town/special-avery/party.twee": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_avery_calm_or_enrage_control",
+        "yl_d12b_avery_date_dinner_scene",
+        "yl_d12b_watcher_avery_rage",
+        "yl_d12b_guard_avery_rage_calm"
+      ],
+      "notes": "艾弗里约会、豪宅家务、派对、写字楼与怒气管理（$avery_mansion / Avery Date）"
+    },
+    "s1:file:overworld-town/special-avery/passout.twee": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_avery_calm_or_enrage_control",
+        "yl_d12b_avery_date_dinner_scene",
+        "yl_d12b_watcher_avery_rage",
+        "yl_d12b_guard_avery_rage_calm"
+      ],
+      "notes": "艾弗里约会、豪宅家务、派对、写字楼与怒气管理（$avery_mansion / Avery Date）"
+    },
+    "s1:file:overworld-town/special-avery/skyscraper.twee": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_avery_skyscraper_climax_scene"
+      ],
+      "notes": "艾弗里摩天大楼进度 100% 与血月落成终局（$avery_tower / Skyscraper Foundation Avery）"
+    },
+    "s1:file:overworld-town/special-avery/widgets mansion.twee": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_avery_calm_or_enrage_control",
+        "yl_d12b_avery_date_dinner_scene",
+        "yl_d12b_watcher_avery_rage",
+        "yl_d12b_guard_avery_rage_calm"
+      ],
+      "notes": "艾弗里约会、豪宅家务、派对、写字楼与怒气管理（$avery_mansion / Avery Date）"
+    },
+    "s1:file:overworld-town/special-avery/widgets.twee": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_avery_calm_or_enrage_control",
+        "yl_d12b_avery_date_dinner_scene",
+        "yl_d12b_watcher_avery_rage",
+        "yl_d12b_guard_avery_rage_calm"
+      ],
+      "notes": "艾弗里约会、豪宅家务、派对、写字楼与怒气管理（$avery_mansion / Avery Date）"
+    },
+    "s1:file:overworld-town/special-doren/main.twee": {
+      "presetIds": [
+        "yl_d12b_school_faculty_quests_prep",
+        "yl_d12b_doren_apartment_scene"
+      ],
+      "notes": "多伦课后公寓拜访专属支线（$dorenintro / Doren Intro）"
+    },
+    "s1:file:overworld-town/special-eden/gifts.twee": {
+      "presetIds": [
+        "yl_d12b_eden_cabin_freedom_and_gifts_prep",
+        "yl_d12b_eden_asylum_rescue_scene",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "伊甸森林小屋自由外出、送礼与疯人院营救（$syndromeeden / Eden Asylum Rescue）"
+    },
+    "s1:file:overworld-town/special-eden/main.twee": {
+      "presetIds": [
+        "yl_d12b_eden_cabin_freedom_and_gifts_prep",
+        "yl_d12b_eden_asylum_rescue_scene",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "伊甸森林小屋自由外出、送礼与疯人院营救（$syndromeeden / Eden Asylum Rescue）"
+    },
+    "s1:file:overworld-town/special-kylar/gifts.twee": {
+      "presetIds": [
+        "yl_d12b_kylar_parents_tape_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "凯拉尔辣肉酱与贝克韦尔塔最爱送礼（Not for Rats）"
+    },
+    "s1:file:overworld-town/special-kylar/kylar-functions.js": {
+      "presetIds": [
+        "yl_d12b_kylar_parents_tape_prep",
+        "yl_d12b_crossover_kylar_whitney_halloween",
+        "yl_d12b_watcher_kylar_jealousy",
+        "yl_d12b_guard_kylar_jealousy_calm"
+      ],
+      "notes": "凯拉尔好感/嫉妒管理、日程与万圣节庄园联动（$kylarenglish / Kylar Halloween）"
+    },
+    "s1:file:overworld-town/special-kylar/main.twee": {
+      "presetIds": [
+        "yl_d12b_kylar_parents_tape_prep",
+        "yl_d12b_crossover_kylar_whitney_halloween",
+        "yl_d12b_watcher_kylar_jealousy",
+        "yl_d12b_guard_kylar_jealousy_calm"
+      ],
+      "notes": "凯拉尔好感/嫉妒管理、日程与万圣节庄园联动（$kylarenglish / Kylar Halloween）"
+    },
+    "s1:file:overworld-town/special-kylar/manor.twee": {
+      "presetIds": [
+        "yl_d12b_kylar_parents_tape_prep",
+        "yl_d12b_kylar_parents_tape_scene",
+        "yl_d12b_watcher_kylar_altar_progress"
+      ],
+      "notes": "凯拉尔庄园秘史与 0.5.13 父母录像带调查（$kylar_altar_research / Manor Tape / Pagan Rite）"
+    },
+    "s1:file:overworld-town/special-kylar/stockholm.twee": {
+      "presetIds": [
+        "yl_d12b_kylar_abduction_stockholm_scene",
+        "yl_d12b_watcher_kylar_jealousy",
+        "yl_d12b_guard_kylar_jealousy_calm"
+      ],
+      "notes": "凯拉尔高嫉妒劫持与斯德哥尔摩线（Kylar Abduction Intro / C.npc.Kylar.rage）"
+    },
+    "s1:file:overworld-town/special-leighton/main.twee": {
+      "presetIds": [
+        "yl_d12b_school_faculty_quests_prep",
+        "yl_d12b_crossover_sydney_leighton_sirris"
+      ],
+      "notes": "莱顿校长勒索清除与图书馆三方对峙（$headblackmailed）"
+    },
+    "s1:file:overworld-town/special-robin/console.twee": {
+      "presetIds": [
+        "yl_d12b_robin_romance_stall_cd_prep",
+        "yl_d12b_robin_pillory_crowd_distract",
+        "yl_d12b_robin_missing_rescue_pillory",
+        "yl_d12b_robin_bed_romance_scene",
+        "yl_d12b_crossover_robin_whitney_canteen",
+        "yl_d12b_watcher_robin_trauma",
+        "yl_d12b_guard_robin_trauma_shield"
+      ],
+      "notes": "罗宾游戏机、女装、约会、失踪枷台营救与创伤守护（$robinromance / $robinconsole / $robinPillory）"
+    },
+    "s1:file:overworld-town/special-robin/crossdressing.twee": {
+      "presetIds": [
+        "yl_d12b_robin_romance_stall_cd_prep",
+        "yl_d12b_robin_pillory_crowd_distract",
+        "yl_d12b_robin_missing_rescue_pillory",
+        "yl_d12b_robin_bed_romance_scene",
+        "yl_d12b_crossover_robin_whitney_canteen",
+        "yl_d12b_watcher_robin_trauma",
+        "yl_d12b_guard_robin_trauma_shield"
+      ],
+      "notes": "罗宾游戏机、女装、约会、失踪枷台营救与创伤守护（$robinromance / $robinconsole / $robinPillory）"
+    },
+    "s1:file:overworld-town/special-robin/flirt.twee": {
+      "presetIds": [
+        "yl_d12b_robin_romance_stall_cd_prep",
+        "yl_d12b_robin_pillory_crowd_distract",
+        "yl_d12b_robin_missing_rescue_pillory",
+        "yl_d12b_robin_bed_romance_scene",
+        "yl_d12b_crossover_robin_whitney_canteen",
+        "yl_d12b_watcher_robin_trauma",
+        "yl_d12b_guard_robin_trauma_shield"
+      ],
+      "notes": "罗宾游戏机、女装、约会、失踪枷台营救与创伤守护（$robinromance / $robinconsole / $robinPillory）"
+    },
+    "s1:file:overworld-town/special-robin/gifts.twee": {
+      "presetIds": [
+        "yl_d12b_robin_romance_stall_cd_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "罗宾粘太妃布丁送礼（sticky_toffee_pudding / Hungry Orphan）"
+    },
+    "s1:file:overworld-town/special-robin/lemonade.twee": {
+      "presetIds": [
+        "yl_d12b_robin_romance_stall_cd_prep",
+        "yl_d12b_robin_lemonade_stall_scene"
+      ],
+      "notes": "罗宾海滩柠檬水摊位营业与资金（$robinmoney / Robin's Lemonade）"
+    },
+    "s1:file:overworld-town/special-robin/main.twee": {
+      "presetIds": [
+        "yl_d12b_robin_romance_stall_cd_prep",
+        "yl_d12b_robin_pillory_crowd_distract",
+        "yl_d12b_robin_missing_rescue_pillory",
+        "yl_d12b_robin_bed_romance_scene",
+        "yl_d12b_crossover_robin_whitney_canteen",
+        "yl_d12b_watcher_robin_trauma",
+        "yl_d12b_guard_robin_trauma_shield"
+      ],
+      "notes": "罗宾游戏机、女装、约会、失踪枷台营救与创伤守护（$robinromance / $robinconsole / $robinPillory）"
+    },
+    "s1:file:overworld-town/special-robin/walk.twee": {
+      "presetIds": [
+        "yl_d12b_robin_romance_stall_cd_prep",
+        "yl_d12b_robin_pillory_crowd_distract",
+        "yl_d12b_robin_missing_rescue_pillory",
+        "yl_d12b_robin_bed_romance_scene",
+        "yl_d12b_crossover_robin_whitney_canteen",
+        "yl_d12b_watcher_robin_trauma",
+        "yl_d12b_guard_robin_trauma_shield"
+      ],
+      "notes": "罗宾游戏机、女装、约会、失踪枷台营救与创伤守护（$robinromance / $robinconsole / $robinPillory）"
+    },
+    "s1:file:overworld-town/special-robin/widgets.twee": {
+      "presetIds": [
+        "yl_d12b_robin_romance_stall_cd_prep",
+        "yl_d12b_robin_pillory_crowd_distract",
+        "yl_d12b_robin_missing_rescue_pillory",
+        "yl_d12b_robin_bed_romance_scene",
+        "yl_d12b_crossover_robin_whitney_canteen",
+        "yl_d12b_watcher_robin_trauma",
+        "yl_d12b_guard_robin_trauma_shield"
+      ],
+      "notes": "罗宾游戏机、女装、约会、失踪枷台营救与创伤守护（$robinromance / $robinconsole / $robinPillory）"
+    },
+    "s1:file:overworld-town/special-sam/main.twee": {
+      "presetIds": [
+        "yl_d12b_town_bosses_quests_prep",
+        "yl_d12b_sam_park_ducks_scene"
+      ],
+      "notes": "萨姆咖啡馆主厨线与公园散步喂鸭子（$chef_state / Sam Park Talk 2）"
+    },
+    "s1:file:overworld-town/special-sam/widgets.twee": {
+      "presetIds": [
+        "yl_d12b_town_bosses_quests_prep",
+        "yl_d12b_sam_park_ducks_scene"
+      ],
+      "notes": "萨姆咖啡馆主厨线与公园散步喂鸭子（$chef_state / Sam Park Talk 2）"
+    },
+    "s1:file:overworld-town/special-sydney/gifts.twee": {
+      "presetIds": [
+        "yl_d12b_sydney_pure_path_locket_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "悉尼苹果酥最爱送礼（apple_crumble / Communion）"
+    },
+    "s1:file:overworld-town/special-sydney/main.twee": {
+      "presetIds": [
+        "yl_d12b_sydney_pure_path_locket_prep",
+        "yl_d12b_sydney_corrupt_path_prep",
+        "yl_d12b_crossover_whitney_sydney_adultshop",
+        "yl_d12b_crossover_sydney_leighton_sirris",
+        "yl_d12b_watcher_sydney_purity"
+      ],
+      "notes": "悉尼纯洁/堕落双轨、恋爱吊坠、情趣店与多角色冲突（$sydneyromance / $sydneySeen）"
+    },
+    "s1:file:overworld-town/special-sydney/sydney-functions.js": {
+      "presetIds": [
+        "yl_d12b_sydney_pure_path_locket_prep",
+        "yl_d12b_sydney_corrupt_path_prep",
+        "yl_d12b_crossover_whitney_sydney_adultshop",
+        "yl_d12b_crossover_sydney_leighton_sirris",
+        "yl_d12b_watcher_sydney_purity"
+      ],
+      "notes": "悉尼纯洁/堕落双轨、恋爱吊坠、情趣店与多角色冲突（$sydneyromance / $sydneySeen）"
+    },
+    "s1:file:overworld-town/special-sydney/temple.twee": {
+      "presetIds": [
+        "yl_d12b_sydney_pure_path_locket_prep",
+        "yl_d12b_sydney_corrupt_path_prep",
+        "yl_d12b_sydney_temple_pure_scene",
+        "yl_d12b_sydney_temple_corrupt_scene"
+      ],
+      "notes": "悉尼圣殿纯洁守誓与堕落夜潜双轨剧情（Sydney Temple Pure / Corrupt）"
+    },
+    "s1:file:overworld-town/special-sydney/walk.twee": {
+      "presetIds": [
+        "yl_d12b_sydney_pure_path_locket_prep",
+        "yl_d12b_sydney_corrupt_path_prep",
+        "yl_d12b_crossover_whitney_sydney_adultshop",
+        "yl_d12b_crossover_sydney_leighton_sirris",
+        "yl_d12b_watcher_sydney_purity"
+      ],
+      "notes": "悉尼纯洁/堕落双轨、恋爱吊坠、情趣店与多角色冲突（$sydneyromance / $sydneySeen）"
+    },
+    "s1:file:overworld-town/special-sydney/widgets.twee": {
+      "presetIds": [
+        "yl_d12b_sydney_pure_path_locket_prep",
+        "yl_d12b_sydney_corrupt_path_prep",
+        "yl_d12b_crossover_whitney_sydney_adultshop",
+        "yl_d12b_crossover_sydney_leighton_sirris",
+        "yl_d12b_watcher_sydney_purity"
+      ],
+      "notes": "悉尼纯洁/堕落双轨、恋爱吊坠、情趣店与多角色冲突（$sydneyromance / $sydneySeen）"
+    },
+    "s1:file:overworld-town/special-whitney/gifts.twee": {
+      "presetIds": [
+        "yl_d12b_whitney_romance_dom_control",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "惠特尼披萨与咖喱鸡最爱送礼（The Bully's Tithe）"
+    },
+    "s1:file:overworld-town/special-whitney/home.twee": {
+      "presetIds": [
+        "yl_d12b_whitney_romance_dom_control",
+        "yl_d12b_whitney_home_secret_scene"
+      ],
+      "notes": "惠特尼周末家访与翻找秘密收藏（Whitney's Secret / $whitney_home_timer）"
+    },
+    "s1:file:overworld-town/special-whitney/main.twee": {
+      "presetIds": [
+        "yl_d12b_whitney_romance_dom_control",
+        "yl_d12b_whitney_docks_fishing_bet",
+        "yl_d12b_whitney_maths_class_antics",
+        "yl_d12b_crossover_robin_whitney_canteen",
+        "yl_d12b_watcher_whitney_dom",
+        "yl_d12b_guard_whitney_eden_love_keeper"
+      ],
+      "notes": "惠特尼恋爱支配度、公园/街道事件、码头钓鱼打赌与多角色冲突"
+    },
+    "s1:file:overworld-town/special-whitney/park.twee": {
+      "presetIds": [
+        "yl_d12b_whitney_romance_dom_control",
+        "yl_d12b_whitney_docks_fishing_bet",
+        "yl_d12b_whitney_maths_class_antics",
+        "yl_d12b_crossover_robin_whitney_canteen",
+        "yl_d12b_watcher_whitney_dom",
+        "yl_d12b_guard_whitney_eden_love_keeper"
+      ],
+      "notes": "惠特尼恋爱支配度、公园/街道事件、码头钓鱼打赌与多角色冲突"
+    },
+    "s1:file:overworld-town/special-whitney/street.twee": {
+      "presetIds": [
+        "yl_d12b_whitney_romance_dom_control",
+        "yl_d12b_whitney_docks_fishing_bet",
+        "yl_d12b_whitney_maths_class_antics",
+        "yl_d12b_crossover_robin_whitney_canteen",
+        "yl_d12b_watcher_whitney_dom",
+        "yl_d12b_guard_whitney_eden_love_keeper"
+      ],
+      "notes": "惠特尼恋爱支配度、公园/街道事件、码头钓鱼打赌与多角色冲突"
+    },
+    "s1:file:overworld-town/special-whitney/widgets.twee": {
+      "presetIds": [
+        "yl_d12b_whitney_romance_dom_control",
+        "yl_d12b_whitney_docks_fishing_bet",
+        "yl_d12b_whitney_maths_class_antics",
+        "yl_d12b_crossover_robin_whitney_canteen",
+        "yl_d12b_watcher_whitney_dom",
+        "yl_d12b_guard_whitney_eden_love_keeper"
+      ],
+      "notes": "惠特尼恋爱支配度、公园/街道事件、码头钓鱼打赌与多角色冲突"
+    },
+    "s1:file:overworld-underground/special-wren/main.twee": {
+      "presetIds": [
+        "yl_d12b_underworld_antagonists_quests_prep",
+        "yl_d12b_wren_heist_smuggler_scene"
+      ],
+      "notes": "雷恩地下劫案、走私与纵火任务线（$wrenHeist / Wren Heist Intro）"
+    },
+    "s1:file:overworld-underground/special-wren/widgets.twee": {
+      "presetIds": [
+        "yl_d12b_underworld_antagonists_quests_prep",
+        "yl_d12b_wren_heist_smuggler_scene"
+      ],
+      "notes": "雷恩地下劫案、走私与纵火任务线（$wrenHeist / Wren Heist Intro）"
+    },
+    "s2:journal:avery_s_demands": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_watcher_avery_rage",
+        "yl_d12b_guard_avery_rage_calm"
+      ],
+      "notes": "Avery's Demands：每日晚餐菜谱、清洁度、周日派对、棕狐任务与摩天大楼监控"
+    },
+    "s2:journal:investigate_the_forest_altar": {
+      "presetIds": [
+        "yl_d12b_kylar_parents_tape_prep",
+        "yl_d12b_kylar_parents_tape_scene",
+        "yl_d12b_watcher_kylar_altar_progress"
+      ],
+      "notes": "Investigate the forest altar：图书馆进度 100、圣殿残页与庄园录像带（$kylar_altar_research）"
+    },
+    "s2:quest:avery_date": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_avery_date_dinner_scene"
+      ],
+      "notes": "周六 20:00 艾弗里约会与 2 月 14 日情人节专属约会前置直达（$averydate / Avery Date）"
+    },
+    "s2:quest:avery_valentines_date": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_avery_date_dinner_scene"
+      ],
+      "notes": "周六 20:00 艾弗里约会与 2 月 14 日情人节专属约会前置直达（$averydate / Avery Date）"
+    },
+    "s3:debug:Main:2:enrage_avery": {
+      "presetIds": [
+        "yl_d12b_avery_calm_or_enrage_control",
+        "yl_d12b_watcher_avery_rage",
+        "yl_d12b_guard_avery_rage_calm"
+      ],
+      "notes": "艾弗里激怒与平息怒火（C.npc.Avery.rage / $averyragerevealed）"
+    },
+    "s3:debug:Main:3:calm_avery": {
+      "presetIds": [
+        "yl_d12b_avery_calm_or_enrage_control",
+        "yl_d12b_watcher_avery_rage",
+        "yl_d12b_guard_avery_rage_calm"
+      ],
+      "notes": "艾弗里激怒与平息怒火（C.npc.Avery.rage / $averyragerevealed）"
+    },
+    "s3:debug:Main:19:unlock_all_love_interests": {
+      "presetIds": [
+        "yl_d12b_unlock_all_10_love_interests"
+      ],
+      "notes": "等价于 <<debugUnlockAllLoveInterests>>：一键解锁全 10 位核心可攻略角色"
+    },
+    "s3:debug:Events:3:start_robin_event": {
+      "presetIds": [
+        "yl_d12b_robin_pillory_crowd_distract",
+        "yl_d12b_robin_missing_rescue_pillory"
+      ],
+      "notes": "罗宾欠款危机与枷台驱散围观人群前置（$robindebt / $robinPillory.distracted）"
+    },
+    "s3:debug:Events:37:kylar_sex": {
+      "presetIds": [
+        "yl_d12b_kylar_parents_tape_prep",
+        "yl_d12b_kylar_abduction_stockholm_scene"
+      ],
+      "notes": "凯拉尔高好感性欲与专属亲密/监禁线触发"
+    },
+    "s3:debug:Events:38:robin_sex_start": {
+      "presetIds": [
+        "yl_d12b_robin_bed_romance_scene",
+        "yl_d12b_robin_romance_stall_cd_prep"
+      ],
+      "notes": "罗宾卧室亲密依恋触发（Bed Robin Sex）"
+    },
+    "s3:debug:Events:40:distract_robin_crowd": {
+      "presetIds": [
+        "yl_d12b_robin_pillory_crowd_distract",
+        "yl_d12b_robin_missing_rescue_pillory"
+      ],
+      "notes": "罗宾欠款危机与枷台驱散围观人群前置（$robindebt / $robinPillory.distracted）"
+    },
+    "s3:debug:Events:44:avery_date": {
+      "presetIds": [
+        "yl_d12b_avery_date_dinner_scene",
+        "yl_d12b_avery_calm_or_enrage_control",
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep"
+      ],
+      "notes": "艾弗里约会、车内/酒店互动与情绪失控前置（Avery Date / $averydate）"
+    },
+    "s3:debug:Events:45:avery_sex_me_in_the_car": {
+      "presetIds": [
+        "yl_d12b_avery_date_dinner_scene",
+        "yl_d12b_avery_calm_or_enrage_control",
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep"
+      ],
+      "notes": "艾弗里约会、车内/酒店互动与情绪失控前置（Avery Date / $averydate）"
+    },
+    "s3:debug:Events:46:avery_sex_me_at_the_hotel": {
+      "presetIds": [
+        "yl_d12b_avery_date_dinner_scene",
+        "yl_d12b_avery_calm_or_enrage_control",
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep"
+      ],
+      "notes": "艾弗里约会、车内/酒店互动与情绪失控前置（Avery Date / $averydate）"
+    },
+    "s3:debug:Events:47:avery_rape_me_in_the_car": {
+      "presetIds": [
+        "yl_d12b_avery_date_dinner_scene",
+        "yl_d12b_avery_calm_or_enrage_control",
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep"
+      ],
+      "notes": "艾弗里约会、车内/酒店互动与情绪失控前置（Avery Date / $averydate）"
+    },
+    "s3:debug:Events:48:black_wolf_forced": {
+      "presetIds": [
+        "yl_d12b_black_wolf_alpha_pack_prep",
+        "yl_d12b_black_wolf_cave_scene"
+      ],
+      "notes": "黑狼狼群路线与狼洞直达（$syndromewolves / Wolf Cave）"
+    },
+    "s3:debug:Events:69:harper_appointment": {
+      "presetIds": [
+        "yl_d12b_harper_friday_appointment_scene",
+        "yl_d12b_underworld_antagonists_quests_prep"
+      ],
+      "notes": "哈珀医生周五 16:00 心理诊室预约直达（Doctor Harper's Office）"
+    },
+    "s3:debug:Character:81:robin_love": {
+      "presetIds": [
+        "yl_d12b_robin_romance_stall_cd_prep"
+      ],
+      "notes": "罗宾好感/留条/恋爱旗标一键到位（$robinnote / $robinromance）"
+    },
+    "s3:debug:Character:82:robin_note": {
+      "presetIds": [
+        "yl_d12b_robin_romance_stall_cd_prep"
+      ],
+      "notes": "罗宾好感/留条/恋爱旗标一键到位（$robinnote / $robinromance）"
+    },
+    "s3:debug:Character:83:robin_romance": {
+      "presetIds": [
+        "yl_d12b_robin_romance_stall_cd_prep"
+      ],
+      "notes": "罗宾好感/留条/恋爱旗标一键到位（$robinnote / $robinromance）"
+    },
+    "s3:debug:Character:123:whitney_lower_dominance": {
+      "presetIds": [
+        "yl_d12b_whitney_romance_dom_control",
+        "yl_d12b_watcher_whitney_dom"
+      ],
+      "notes": "惠特尼好感、支配度升降与恋爱旗标调控（$whitneyromance / C.npc.Whitney.dom）"
+    },
+    "s3:debug:Character:124:whitney_raise_dominance": {
+      "presetIds": [
+        "yl_d12b_whitney_romance_dom_control",
+        "yl_d12b_watcher_whitney_dom"
+      ],
+      "notes": "惠特尼好感、支配度升降与恋爱旗标调控（$whitneyromance / C.npc.Whitney.dom）"
+    },
+    "s3:debug:Character:125:whitney_love": {
+      "presetIds": [
+        "yl_d12b_whitney_romance_dom_control",
+        "yl_d12b_watcher_whitney_dom"
+      ],
+      "notes": "惠特尼好感、支配度升降与恋爱旗标调控（$whitneyromance / C.npc.Whitney.dom）"
+    },
+    "s3:debug:Character:126:whitney_romance": {
+      "presetIds": [
+        "yl_d12b_whitney_romance_dom_control",
+        "yl_d12b_watcher_whitney_dom"
+      ],
+      "notes": "惠特尼好感、支配度升降与恋爱旗标调控（$whitneyromance / C.npc.Whitney.dom）"
+    },
+    "s3:cheat:cheats_npcs:npcs_npc_virginity_relationships": {
+      "presetIds": [
+        "yl_d12b_unlock_all_10_love_interests",
+        "yl_d12b_love_locket_and_virginity_prep",
+        "yl_d12b_all_named_npcs_max_bond"
+      ],
+      "notes": "全具名 NPC 贞洁、爱意/欲望/支配/嫉妒/纯洁堕落全调节"
+    },
+    "s4:feat:robin_the_lover": {
+      "presetIds": [
+        "yl_d12b_love_locket_and_virginity_prep",
+        "yl_d12b_robin_romance_stall_cd_prep",
+        "yl_d12b_robin_bed_romance_scene"
+      ],
+      "notes": "成就 Robin the Lover：恢复贞洁并直达罗宾卧室亲密"
+    },
+    "s4:feat:hungry_orphan": {
+      "presetIds": [
+        "yl_d12b_robin_romance_stall_cd_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 Hungry Orphan：备齐罗宾最爱粘太妃布丁（sticky_toffee_pudding）"
+    },
+    "s4:feat:robin_s_song": {
+      "presetIds": [
+        "yl_d12b_robin_romance_stall_cd_prep"
+      ],
+      "notes": "成就 Robin's Song：罗宾女装支线前置（cdquest=1 / crossdressing=5）"
+    },
+    "s4:feat:whitney_the_tsundere": {
+      "presetIds": [
+        "yl_d12b_love_locket_and_virginity_prep",
+        "yl_d12b_whitney_romance_dom_control"
+      ],
+      "notes": "成就 Whitney the Bully：恢复贞洁并解锁惠特尼恋爱线"
+    },
+    "s4:feat:the_bully_s_tithe": {
+      "presetIds": [
+        "yl_d12b_whitney_romance_dom_control",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 The Bully's Tithe：备齐惠特尼最爱披萨/咖喱鸡"
+    },
+    "s4:feat:delinquent_antics": {
+      "presetIds": [
+        "yl_d12b_whitney_maths_class_antics",
+        "yl_d12b_whitney_romance_dom_control"
+      ],
+      "notes": "成就 Delinquent Antics：数学课惠特尼联动直达"
+    },
+    "s4:feat:giddy_up": {
+      "presetIds": [
+        "yl_d12b_whitney_romance_dom_control",
+        "yl_d12b_watcher_whitney_dom"
+      ],
+      "notes": "成就 Giddy Up：惠特尼公园/泳池支配度路线调控"
+    },
+    "s4:feat:whitney_s_secret": {
+      "presetIds": [
+        "yl_d12b_whitney_home_secret_scene"
+      ],
+      "notes": "成就 Whitney's Secret：池内点播翻找惠特尼房间秘密玩偶"
+    },
+    "s4:feat:kylar_the_obsessed": {
+      "presetIds": [
+        "yl_d12b_love_locket_and_virginity_prep",
+        "yl_d12b_kylar_parents_tape_prep"
+      ],
+      "notes": "成就 Kylar the Obsessed：恢复贞洁并拉满凯拉尔恋爱前置"
+    },
+    "s4:feat:not_for_rats": {
+      "presetIds": [
+        "yl_d12b_kylar_parents_tape_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 Not for Rats：备齐凯拉尔最爱辣肉酱/贝克韦尔塔"
+    },
+    "s4:feat:eden_the_lonely": {
+      "presetIds": [
+        "yl_d12b_love_locket_and_virginity_prep",
+        "yl_d12b_eden_cabin_freedom_and_gifts_prep"
+      ],
+      "notes": "成就 Eden the Lonely：恢复贞洁并拉满伊甸小屋恋爱前置"
+    },
+    "s4:feat:sweet_and_tender": {
+      "presetIds": [
+        "yl_d12b_eden_cabin_freedom_and_gifts_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 Sweet and Tender：备齐伊甸最爱牛排/粘太妃布丁"
+    },
+    "s4:feat:avery_the_moneybags": {
+      "presetIds": [
+        "yl_d12b_love_locket_and_virginity_prep",
+        "yl_d12b_avery_date_dinner_scene"
+      ],
+      "notes": "成就 Avery the Moneybags：恢复贞洁并直达艾弗里晚宴约会"
+    },
+    "s4:feat:kept": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_crossover_avery_bailey_mansion"
+      ],
+      "notes": "成就 Kept：艾弗里豪宅搬入前置与赎身冲突直达"
+    },
+    "s4:feat:what_goes_around": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_avery_calm_or_enrage_control"
+      ],
+      "notes": "成就 What Goes Around：艾弗里豪宅地牢与怒火控制前置"
+    },
+    "s4:feat:pride_cometh": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_avery_skyscraper_climax_scene"
+      ],
+      "notes": "成就 Pride Cometh：摩天大楼 100% 进度与地基终局直达"
+    },
+    "s4:feat:haute_cuisine": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 Haute Cuisine：备齐艾弗里最爱舒芙蕾/意面/牛排"
+    },
+    "s4:feat:leighton_the_shady": {
+      "presetIds": [
+        "yl_d12b_school_faculty_quests_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 Leighton the Shady / Leighton's Nightmare：莱顿校长关系与贞洁前置"
+    },
+    "s4:feat:alex_the_robust": {
+      "presetIds": [
+        "yl_d12b_alex_farm_cohabitation_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 Alex the Robust / Alex's Partner：艾利克斯农庄恋爱与贞洁前置"
+    },
+    "s4:feat:home_cooking": {
+      "presetIds": [
+        "yl_d12b_alex_farm_cohabitation_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 Home Cooking：备齐艾利克斯最爱英式早餐/苹果酥/牛排"
+    },
+    "s4:feat:great_hawk_the_terror": {
+      "presetIds": [
+        "yl_d12b_great_hawk_spouse_hunt_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 Great Hawk the Terror：巨鹰配偶路线与贞洁前置"
+    },
+    "s4:feat:return_the_favour": {
+      "presetIds": [
+        "yl_d12b_great_hawk_spouse_hunt_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 Return the Favour：备齐巨鹰最爱肉食牛排"
+    },
+    "s4:feat:feather_trick": {
+      "presetIds": [
+        "yl_d12b_great_hawk_spouse_hunt_prep",
+        "yl_d12b_great_hawk_hunt_scene"
+      ],
+      "notes": "成就 Feather Trick：巨鹰共同空中狩猎起飞直达"
+    },
+    "s4:feat:wren_the_sly": {
+      "presetIds": [
+        "yl_d12b_underworld_antagonists_quests_prep",
+        "yl_d12b_wren_heist_smuggler_scene",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 Wren the Sly / Playing with Fire / Firestarter：雷恩关系与地下劫案直达"
+    },
+    "s4:feat:great_wolf_the_alpha": {
+      "presetIds": [
+        "yl_d12b_black_wolf_alpha_pack_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 Black Wolf the Alpha：黑狼狼群首领路线与贞洁前置"
+    },
+    "s4:feat:encroaching_civilisation": {
+      "presetIds": [
+        "yl_d12b_black_wolf_alpha_pack_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 Encroaching Civilisation：备齐黑狼最爱肉食牛排"
+    },
+    "s4:feat:sydney_the_pure_hearted": {
+      "presetIds": [
+        "yl_d12b_sydney_pure_path_locket_prep",
+        "yl_d12b_love_locket_and_virginity_prep",
+        "yl_d12b_sydney_temple_pure_scene"
+      ],
+      "notes": "成就 Sydney the Pure-Hearted：悉尼纯洁路线与圣殿誓约直达"
+    },
+    "s4:feat:communion": {
+      "presetIds": [
+        "yl_d12b_sydney_pure_path_locket_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 Communion：备齐悉尼最爱苹果酥"
+    },
+    "s4:feat:harper_the_hypnotist": {
+      "presetIds": [
+        "yl_d12b_underworld_antagonists_quests_prep",
+        "yl_d12b_harper_friday_appointment_scene",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 Harper the Hypnotist / Harper's Bane：哈珀周五心理诊室预约直达"
+    },
+    "s4:feat:morgan_the_lost": {
+      "presetIds": [
+        "yl_d12b_underworld_antagonists_quests_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 Morgan the Lost：摩根满好感与旧下水道初遇前置"
+    },
+    "s4:feat:gwylan_the_bewitching": {
+      "presetIds": [
+        "yl_d12b_gwylan_quests_rituals_hypnosis_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 Gwylan the Bewitching：格威兰伴侣路线与贞洁前置"
+    },
+    "s4:feat:coven_comforts": {
+      "presetIds": [
+        "yl_d12b_gwylan_quests_rituals_hypnosis_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 Coven Comforts：备齐格威兰最爱梅子布丁"
+    },
+    "s4:feat:love_triangles": {
+      "presetIds": [
+        "yl_d12b_unlock_all_10_love_interests"
+      ],
+      "notes": "成就 Love Triangles / Love Trapezoids：全 10 攻略角色与 3 恋爱槽位解锁"
+    },
+    "s4:feat:love_trapezoids": {
+      "presetIds": [
+        "yl_d12b_unlock_all_10_love_interests"
+      ],
+      "notes": "成就 Love Triangles / Love Trapezoids：全 10 攻略角色与 3 恋爱槽位解锁"
+    },
+    "s4:feat:ballroom_show_off": {
+      "presetIds": [
+        "yl_d12b_avery_date_dinner_scene",
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep"
+      ],
+      "notes": "成就 Ballroom Show-off：艾弗里舞会约会直达"
+    },
+    "s4:feat:under_the_table": {
+      "presetIds": [
+        "yl_d12b_underworld_antagonists_quests_prep"
+      ],
+      "notes": "成就 Under the Table：码头满声望与拼酒前置（$docks.status=100）"
+    },
+    "s4:feat:mason_s_secret": {
+      "presetIds": [
+        "yl_d12b_school_faculty_quests_prep"
+      ],
+      "notes": "成就 Mason's Secret / Mason's Shame：梅森湖畔泉水与高性欲前置"
+    },
+    "s4:feat:mason_s_shame": {
+      "presetIds": [
+        "yl_d12b_school_faculty_quests_prep"
+      ],
+      "notes": "成就 Mason's Secret / Mason's Shame：梅森湖畔泉水与高性欲前置"
+    },
+    "s4:feat:i_spy": {
+      "presetIds": [
+        "yl_d12b_alex_farm_cohabitation_prep",
+        "yl_d12b_alex_farm_work_scene"
+      ],
+      "notes": "成就 I Spy：艾利克斯农庄阶段 12 同居与小屋互动直达"
+    },
+    "s4:feat:first_kiss": {
+      "presetIds": [
+        "yl_d12b_love_locket_and_virginity_prep",
+        "yl_d12b_unlock_all_10_love_interests"
+      ],
+      "notes": "成就 First Kiss：恢复初吻贞洁并备齐全部 10 位攻略角色"
+    },
+    "s4:feat:pagan_rite": {
+      "presetIds": [
+        "yl_d12b_kylar_parents_tape_prep",
+        "yl_d12b_kylar_parents_tape_scene"
+      ],
+      "notes": "成就 Pagan Rite：0.5.13 凯拉尔父母秘密录像带调查全前置与直达"
+    },
+    "s4:feat:first_verse": {
+      "presetIds": [
+        "yl_d12b_gwylan_quests_rituals_hypnosis_prep",
+        "yl_d12b_gwylan_forest_ritual_scene"
+      ],
+      "notes": "成就 First Verse / Wildsong：格威兰森林双净化仪式前置与直达"
+    },
+    "s4:feat:wildsong": {
+      "presetIds": [
+        "yl_d12b_gwylan_quests_rituals_hypnosis_prep",
+        "yl_d12b_gwylan_forest_ritual_scene"
+      ],
+      "notes": "成就 First Verse / Wildsong：格威兰森林双净化仪式前置与直达"
+    },
+    "s4:feat:bailey_s_trouble_maker": {
+      "presetIds": [
+        "yl_d12b_town_bosses_quests_prep",
+        "yl_d12b_crossover_avery_bailey_mansion"
+      ],
+      "notes": "成就 Bailey's Trouble Maker：贝利关系与孤儿院冲突前置"
+    },
+    "s4:feat:leighton_s_nightmare": {
+      "presetIds": [
+        "yl_d12b_school_faculty_quests_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 Leighton the Shady / Leighton's Nightmare：莱顿校长关系与贞洁前置"
+    },
+    "s4:feat:alex_s_partner": {
+      "presetIds": [
+        "yl_d12b_alex_farm_cohabitation_prep",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 Alex the Robust / Alex's Partner：艾利克斯农庄恋爱与贞洁前置"
+    },
+    "s4:feat:harper_s_bane": {
+      "presetIds": [
+        "yl_d12b_underworld_antagonists_quests_prep",
+        "yl_d12b_harper_friday_appointment_scene",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 Harper the Hypnotist / Harper's Bane：哈珀周五心理诊室预约直达"
+    },
+    "s4:feat:playing_with_fire": {
+      "presetIds": [
+        "yl_d12b_underworld_antagonists_quests_prep",
+        "yl_d12b_wren_heist_smuggler_scene",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 Wren the Sly / Playing with Fire / Firestarter：雷恩关系与地下劫案直达"
+    },
+    "s4:feat:firestarter": {
+      "presetIds": [
+        "yl_d12b_underworld_antagonists_quests_prep",
+        "yl_d12b_wren_heist_smuggler_scene",
+        "yl_d12b_love_locket_and_virginity_prep"
+      ],
+      "notes": "成就 Wren the Sly / Playing with Fire / Firestarter：雷恩关系与地下劫案直达"
+    },
+    "s4:feat:backroom_deals": {
+      "presetIds": [
+        "yl_d12b_avery_card_recovery_scene",
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep"
+      ],
+      "notes": "成就 Backroom Deals：艾弗里 × 兰德里高阶牌局直达"
+    },
+    "s5:npc:named:avery": {
+      "presetIds": [
+        "yl_d12b_avery_mansion_dinner_skyscraper_prep",
+        "yl_d12b_avery_calm_or_enrage_control",
+        "yl_d12b_avery_date_dinner_scene",
+        "yl_d12b_avery_skyscraper_climax_scene",
+        "yl_d12b_watcher_avery_rage",
+        "yl_d12b_guard_avery_rage_calm"
+      ],
+      "notes": "具名 NPC Avery（10 核心攻略角色）：豪宅晚餐、约会、摩天大楼与怒气平息守护"
+    },
+    "s5:npc:named:bailey": {
+      "presetIds": [
+        "yl_d12b_town_bosses_quests_prep",
+        "yl_d12b_all_named_npcs_max_bond",
+        "yl_d12b_crossover_avery_bailey_mansion"
+      ],
+      "notes": "城镇具名 NPC「bailey」关系调控与专属支线前置"
+    },
+    "s5:npc:named:briar": {
+      "presetIds": [
+        "yl_d12b_underworld_antagonists_quests_prep",
+        "yl_d12b_all_named_npcs_max_bond"
+      ],
+      "notes": "地下/反派具名 NPC「briar」关系调控与专属支线前置"
+    },
+    "s5:npc:named:charlie": {
+      "presetIds": [
+        "yl_d12b_town_bosses_quests_prep",
+        "yl_d12b_all_named_npcs_max_bond"
+      ],
+      "notes": "城镇具名 NPC「charlie」关系调控与专属支线前置"
+    },
+    "s5:npc:named:darryl": {
+      "presetIds": [
+        "yl_d12b_town_bosses_quests_prep",
+        "yl_d12b_all_named_npcs_max_bond"
+      ],
+      "notes": "城镇具名 NPC「darryl」关系调控与专属支线前置"
+    },
+    "s5:npc:named:doren": {
+      "presetIds": [
+        "yl_d12b_school_faculty_quests_prep",
+        "yl_d12b_all_named_npcs_max_bond",
+        "yl_d12b_doren_apartment_scene"
+      ],
+      "notes": "校园具名 NPC「doren」关系调控与专属支线前置"
+    },
+    "s5:npc:named:eden": {
+      "presetIds": [
+        "yl_d12b_eden_cabin_freedom_and_gifts_prep",
+        "yl_d12b_eden_asylum_rescue_scene",
+        "yl_d12b_guard_whitney_eden_love_keeper"
+      ],
+      "notes": "具名 NPC Eden（10 核心攻略角色）：森林小屋自由进出、精神病院营救与好感守护"
+    },
+    "s5:npc:named:gwylan": {
+      "presetIds": [
+        "yl_d12b_gwylan_quests_rituals_hypnosis_prep",
+        "yl_d12b_gwylan_hypnosis_therapy_scene",
+        "yl_d12b_gwylan_forest_ritual_scene",
+        "yl_d12b_watcher_gwylan_yearning",
+        "yl_d12b_guard_gwylan_wary_clear"
+      ],
+      "notes": "具名 NPC Gwylan（10 核心攻略角色）：委托、森林双仪式、催眠疗法与戒备守护"
+    },
+    "s5:npc:named:harper": {
+      "presetIds": [
+        "yl_d12b_underworld_antagonists_quests_prep",
+        "yl_d12b_all_named_npcs_max_bond",
+        "yl_d12b_harper_friday_appointment_scene"
+      ],
+      "notes": "地下/反派具名 NPC「harper」关系调控与专属支线前置"
+    },
+    "s5:npc:named:jordan": {
+      "presetIds": [
+        "yl_d12b_town_bosses_quests_prep",
+        "yl_d12b_all_named_npcs_max_bond"
+      ],
+      "notes": "城镇具名 NPC「jordan」关系调控与专属支线前置"
+    },
+    "s5:npc:named:kylar": {
+      "presetIds": [
+        "yl_d12b_kylar_parents_tape_prep",
+        "yl_d12b_kylar_parents_tape_scene",
+        "yl_d12b_kylar_abduction_stockholm_scene",
+        "yl_d12b_watcher_kylar_jealousy",
+        "yl_d12b_guard_kylar_jealousy_calm"
+      ],
+      "notes": "具名 NPC Kylar（10 核心攻略角色）：嫉妒安抚守护、0.5.13 父母录像带与斯德哥尔摩线"
+    },
+    "s5:npc:named:landry": {
+      "presetIds": [
+        "yl_d12b_underworld_antagonists_quests_prep",
+        "yl_d12b_all_named_npcs_max_bond",
+        "yl_d12b_avery_card_recovery_scene",
+        "yl_d12b_persistent_mickey_intro_scene"
+      ],
+      "notes": "地下/反派具名 NPC「landry」关系调控与专属支线前置"
+    },
+    "s5:npc:named:leighton": {
+      "presetIds": [
+        "yl_d12b_school_faculty_quests_prep",
+        "yl_d12b_all_named_npcs_max_bond",
+        "yl_d12b_crossover_sydney_leighton_sirris"
+      ],
+      "notes": "校园具名 NPC「leighton」关系调控与专属支线前置"
+    },
+    "s5:npc:named:mason": {
+      "presetIds": [
+        "yl_d12b_school_faculty_quests_prep",
+        "yl_d12b_all_named_npcs_max_bond"
+      ],
+      "notes": "校园具名 NPC「mason」关系调控与专属支线前置"
+    },
+    "s5:npc:named:morgan": {
+      "presetIds": [
+        "yl_d12b_underworld_antagonists_quests_prep",
+        "yl_d12b_all_named_npcs_max_bond"
+      ],
+      "notes": "地下/反派具名 NPC「morgan」关系调控与专属支线前置"
+    },
+    "s5:npc:named:river": {
+      "presetIds": [
+        "yl_d12b_school_faculty_quests_prep",
+        "yl_d12b_all_named_npcs_max_bond",
+        "yl_d12b_whitney_maths_class_antics"
+      ],
+      "notes": "校园具名 NPC「river」关系调控与专属支线前置"
+    },
+    "s5:npc:named:robin": {
+      "presetIds": [
+        "yl_d12b_robin_romance_stall_cd_prep",
+        "yl_d12b_robin_missing_rescue_pillory",
+        "yl_d12b_robin_lemonade_stall_scene",
+        "yl_d12b_watcher_robin_trauma",
+        "yl_d12b_guard_robin_trauma_shield"
+      ],
+      "notes": "具名 NPC Robin（10 核心攻略角色）：好感、恋爱、摆摊、女装、枷台营救与创伤守护"
+    },
+    "s5:npc:named:sam": {
+      "presetIds": [
+        "yl_d12b_town_bosses_quests_prep",
+        "yl_d12b_all_named_npcs_max_bond",
+        "yl_d12b_sam_park_ducks_scene"
+      ],
+      "notes": "城镇具名 NPC「sam」关系调控与专属支线前置"
+    },
+    "s5:npc:named:sirris": {
+      "presetIds": [
+        "yl_d12b_school_faculty_quests_prep",
+        "yl_d12b_all_named_npcs_max_bond",
+        "yl_d12b_crossover_sydney_leighton_sirris"
+      ],
+      "notes": "校园具名 NPC「sirris」关系调控与专属支线前置"
+    },
+    "s5:npc:named:whitney": {
+      "presetIds": [
+        "yl_d12b_whitney_romance_dom_control",
+        "yl_d12b_whitney_docks_fishing_bet",
+        "yl_d12b_whitney_home_secret_scene",
+        "yl_d12b_watcher_whitney_dom",
+        "yl_d12b_guard_whitney_eden_love_keeper"
+      ],
+      "notes": "具名 NPC Whitney（10 核心攻略角色）：支配度、家访、码头钓鱼打赌与防衰减守护"
+    },
+    "s5:npc:named:winter": {
+      "presetIds": [
+        "yl_d12b_school_faculty_quests_prep",
+        "yl_d12b_all_named_npcs_max_bond"
+      ],
+      "notes": "校园具名 NPC「winter」关系调控与专属支线前置"
+    },
+    "s5:npc:named:black_wolf": {
+      "presetIds": [
+        "yl_d12b_black_wolf_alpha_pack_prep",
+        "yl_d12b_black_wolf_cave_scene",
+        "yl_d12b_unlock_all_10_love_interests"
+      ],
+      "notes": "具名 NPC Black Wolf（10 核心攻略角色）：狼群首领路线、声望与狼洞直达"
+    },
+    "s5:npc:named:niki": {
+      "presetIds": [
+        "yl_d12b_town_bosses_quests_prep",
+        "yl_d12b_all_named_npcs_max_bond"
+      ],
+      "notes": "城镇具名 NPC「niki」关系调控与专属支线前置"
+    },
+    "s5:npc:named:quinn": {
+      "presetIds": [
+        "yl_d12b_town_bosses_quests_prep",
+        "yl_d12b_all_named_npcs_max_bond"
+      ],
+      "notes": "城镇具名 NPC「quinn」关系调控与专属支线前置"
+    },
+    "s5:npc:named:remy": {
+      "presetIds": [
+        "yl_d12b_underworld_antagonists_quests_prep",
+        "yl_d12b_all_named_npcs_max_bond"
+      ],
+      "notes": "地下/反派具名 NPC「remy」关系调控与专属支线前置"
+    },
+    "s5:npc:named:alex": {
+      "presetIds": [
+        "yl_d12b_alex_farm_cohabitation_prep",
+        "yl_d12b_alex_farm_work_scene",
+        "yl_d12b_unlock_all_10_love_interests"
+      ],
+      "notes": "具名 NPC Alex（10 核心攻略角色）：农庄阶段 12 同居、温室与日常互动"
+    },
+    "s5:npc:named:great_hawk": {
+      "presetIds": [
+        "yl_d12b_great_hawk_spouse_hunt_prep",
+        "yl_d12b_great_hawk_hunt_scene",
+        "yl_d12b_unlock_all_10_love_interests"
+      ],
+      "notes": "具名 NPC Great Hawk（10 核心攻略角色）：高塔配偶路线与空中狩猎直达"
+    },
+    "s5:npc:named:wren": {
+      "presetIds": [
+        "yl_d12b_underworld_antagonists_quests_prep",
+        "yl_d12b_all_named_npcs_max_bond",
+        "yl_d12b_wren_heist_smuggler_scene"
+      ],
+      "notes": "地下/反派具名 NPC「wren」关系调控与专属支线前置"
+    },
+    "s5:npc:named:sydney": {
+      "presetIds": [
+        "yl_d12b_sydney_pure_path_locket_prep",
+        "yl_d12b_sydney_corrupt_path_prep",
+        "yl_d12b_sydney_temple_pure_scene",
+        "yl_d12b_sydney_temple_corrupt_scene",
+        "yl_d12b_watcher_sydney_purity"
+      ],
+      "notes": "具名 NPC Sydney（10 核心攻略角色）：圣殿纯洁/堕落双线、恋爱吊坠与情趣店联动"
+    },
+    "s5:npc:named:ivory_wraith": {
+      "presetIds": [
+        "yl_d12b_supernatural_pirate_npcs_prep",
+        "yl_d12b_all_named_npcs_max_bond"
+      ],
+      "notes": "超自然/海域具名 NPC「ivory_wraith」关系调控与专属前置"
+    },
+    "s5:npc:named:zephyr": {
+      "presetIds": [
+        "yl_d12b_supernatural_pirate_npcs_prep",
+        "yl_d12b_all_named_npcs_max_bond"
+      ],
+      "notes": "超自然/海域具名 NPC「zephyr」关系调控与专属前置"
+    },
+    "s5:npc:named:night_monster": {
+      "presetIds": [
+        "yl_d12b_supernatural_pirate_npcs_prep",
+        "yl_d12b_all_named_npcs_max_bond"
+      ],
+      "notes": "超自然/海域具名 NPC「night_monster」关系调控与专属前置"
+    },
+    "s5:npc:persistent:anxious_guard": {
+      "presetIds": [
+        "yl_d12b_persistent_prison_six_npcs_max",
+        "yl_d12b_watcher_prison_anxious_guard"
+      ],
+      "notes": "监狱持久化 NPC「anxious_guard」信任/好感满值维护（$prison.*）"
+    },
+    "s5:npc:persistent:hacker": {
+      "presetIds": [
+        "yl_d12b_persistent_mickey_and_manager_prep",
+        "yl_d12b_persistent_mickey_intro_scene",
+        "yl_d12b_watcher_mickey_tasks"
+      ],
+      "notes": "持久化 NPC 黑客米奇（hacker / Mickey）：名声操控委托立即可接、初遇直达与进度监控"
+    },
+    "s5:npc:persistent:manager": {
+      "presetIds": [
+        "yl_d12b_persistent_mickey_and_manager_prep",
+        "yl_d12b_watcher_manager_love"
+      ],
+      "notes": "持久化 NPC 写字楼职场主管（manager / $managerLove）：满好感、零投诉与好感监控"
+    },
+    "s5:npc:persistent:methodical_guard": {
+      "presetIds": [
+        "yl_d12b_persistent_prison_six_npcs_max",
+        "yl_d12b_watcher_prison_anxious_guard"
+      ],
+      "notes": "监狱持久化 NPC「methodical_guard」信任/好感满值维护（$prison.*）"
+    },
+    "s5:npc:persistent:relaxed_guard": {
+      "presetIds": [
+        "yl_d12b_persistent_prison_six_npcs_max",
+        "yl_d12b_watcher_prison_anxious_guard"
+      ],
+      "notes": "监狱持久化 NPC「relaxed_guard」信任/好感满值维护（$prison.*）"
+    },
+    "s5:npc:persistent:scarred_inmate": {
+      "presetIds": [
+        "yl_d12b_persistent_prison_six_npcs_max",
+        "yl_d12b_watcher_prison_anxious_guard"
+      ],
+      "notes": "监狱持久化 NPC「scarred_inmate」信任/好感满值维护（$prison.*）"
+    },
+    "s5:npc:persistent:tattooed_inmate": {
+      "presetIds": [
+        "yl_d12b_persistent_prison_six_npcs_max",
+        "yl_d12b_watcher_prison_anxious_guard"
+      ],
+      "notes": "监狱持久化 NPC「tattooed_inmate」信任/好感满值维护（$prison.*）"
+    },
+    "s5:npc:persistent:veteran_guard": {
+      "presetIds": [
+        "yl_d12b_persistent_prison_six_npcs_max",
+        "yl_d12b_watcher_prison_anxious_guard"
+      ],
+      "notes": "监狱持久化 NPC「veteran_guard」信任/好感满值维护（$prison.*）"
+    }
+  }
+}
