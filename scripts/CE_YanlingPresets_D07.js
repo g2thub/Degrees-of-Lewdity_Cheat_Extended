@@ -775,27 +775,16 @@
             id: "yl_d07_scene_flats_hookah",
             domainId: DOMAIN_ID,
             title: "直达巴布街水烟馆（继承经营 / 触手异界入口）",
-            description: "确保水烟馆处于归属经营状态（阶段 3，满烟液与潜伏者）后通过启动器直达 Flats Hookah（触发场景跳转）。",
+            description: "通过剧情事件启动器沙盒直达 Flats Hookah（初档自动走水烟馆主初次引荐以正确初始化持久 NPC，已继承档保留自有水烟馆经营，触发场景跳转）。",
             kind: "action",
             executionKind: "scene-jump",
             tags: ["巴布街公寓", "水烟馆", "Hookah", "触手异界", "场景跳转"],
             steps: [
                 {
-                    blockId: "set_vars",
-                    params: {
-                        assignments: [
-                            { path: "V.hookah_state", value: 3, label: "水烟馆继承阶段", valueLabel: "阶段 3" },
-                            { path: "V.hookah.juice", value: 50, label: "水烟液储量", valueLabel: "50" },
-                            { path: "V.hookah.lurkers", value: 5, label: "冰箱潜伏者", valueLabel: "5" },
-                        ],
-                        summaryLabel: "备妥自有水烟馆经营状态",
-                    },
-                },
-                {
                     blockId: "trigger_event_entry",
                     params: {
                         eventId: "dol-0.5.13.8:passage:flats-hookah",
-                        mode: "live",
+                        mode: "sandbox",
                         label: "巴布街水烟馆",
                     },
                 },

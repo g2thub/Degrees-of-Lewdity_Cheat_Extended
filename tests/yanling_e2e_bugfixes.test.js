@@ -634,3 +634,43 @@ test('Bug #5: yl_d12b_underworld_antagonists_quests_prep and every preset across
     }
   }
 });
+
+test('Deep multi-step scene-jump regressions: D07 Flats Hookah, D08 Temple Confessor Intro 2 ($sydneySeen), and D10 Docks Sneak ($bus="S")', () => {
+  // 1. D07 yl_d07_scene_flats_hookah must NOT force V.hookah_state = 3 before sandbox launch on Day-1 saves lacking $per_npc.hookah
+  const d07 = loadFresh('scripts/CE_YanlingPresets_D07.js');
+  const hookahPreset = d07.presets.find(p => p.id === 'yl_d07_scene_flats_hookah');
+  assert.ok(hookahPreset, 'yl_d07_scene_flats_hookah must exist');
+  const hookahTrigger = hookahPreset.steps.find(s => s.blockId === 'trigger_event_entry');
+  assert.ok(hookahTrigger, 'yl_d07_scene_flats_hookah must trigger flats-hookah');
+  assert.equal(hookahTrigger.params.eventId, 'dol-0.5.13.8:passage:flats-hookah');
+  assert.equal(hookahTrigger.params.mode, 'sandbox');
+  assert.equal(
+    hookahPreset.steps.some(s => s.blockId === 'set_vars'),
+    false,
+    'yl_d07_scene_flats_hookah must not prematurely set V.hookah_state = 3 without $per_npc.hookah',
+  );
+
+  // 2. D08 yl_d08_temple_bishop_confession_truth_trigger must initialize V.sydneySeen as array for Temple Confessor Intro 2
+  const d08 = loadFresh('scripts/CE_YanlingPresets_D08.js');
+  const confessorPreset = d08.presets.find(p => p.id === 'yl_d08_temple_bishop_confession_truth_trigger');
+  assert.ok(confessorPreset, 'yl_d08_temple_bishop_confession_truth_trigger must exist');
+  {
+    const { host, V, runtime } = createDay1SaveHost();
+    host.SugarCube = { Story: { has: () => true }, Engine: { play: () => {} }, State: { variables: V, temporary: {}, passage: 'Bedroom' } };
+    const res = runtime.executeAction(
+      { id: confessorPreset.id, name: confessorPreset.title, kind: 'action', steps: confessorPreset.steps },
+      { host, confirmed: true },
+    );
+    assert.equal(res.ok, true, `D08 confessor trigger failed: ${res.error}`);
+    assert.ok(Array.isArray(V.sydneySeen), 'V.sydneySeen must be an Array so Temple Confessor Intro 2 $sydneySeen.includes("corruptroom") succeeds');
+    assert.doesNotThrow(() => V.sydneySeen.includes('corruptroom'));
+  }
+
+  // 3. D10 yl_d10_skul_docks_sneak_scene must set V.bus = "S" (valid dock sector for Docks Sneak $skul_dock[$bus].state)
+  const d10 = loadFresh('scripts/CE_YanlingPresets_D10.js');
+  const docksPreset = d10.presets.find(p => p.id === 'yl_d10_skul_docks_sneak_scene');
+  assert.ok(docksPreset, 'yl_d10_skul_docks_sneak_scene must exist');
+  const docksJump = docksPreset.steps.find(s => s.blockId === 'play_scene_passage');
+  assert.ok(docksJump, 'yl_d10_skul_docks_sneak_scene must have play_scene_passage');
+  assert.equal(docksJump.params.preSetup.vars['V.bus'], 'S', 'Docks Sneak Start requires V.bus === "S" per DoL 0.5.13.8 loc-docks/main.twee:77');
+});

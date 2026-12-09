@@ -938,6 +938,7 @@
                             { path: "V.grace", value: 100, label: "满额恩典" },
                             { path: "V.confessionsTaken", value: 12, label: "累计听忏次数" },
                             { path: "V.daily.confessed", value: 0, label: "清除今日忏悔冷却" },
+                            { path: "V.sydneySeen", value: [], label: "悉尼历史记录初始化" },
                         ],
                         summaryLabel: "备妥圣殿忏悔室听忏与主教密会前置",
                     },

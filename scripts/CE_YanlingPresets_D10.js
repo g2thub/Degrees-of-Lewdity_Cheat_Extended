@@ -1400,7 +1400,7 @@
                     params: {
                         passage: "Docks Sneak Start",
                         label: "码头夜间潜入侧门",
-                        preSetup: { location: "docks", vars: { "V.bus": "mer" } },
+                        preSetup: { location: "docks", vars: { "V.bus": "S" } },
                     },
                 },
             ],
