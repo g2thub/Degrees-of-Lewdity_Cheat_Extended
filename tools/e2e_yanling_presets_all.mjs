@@ -21,6 +21,8 @@ import { RAW_ERROR_TEXT_RE, selectShardItems } from "./e2e_story_teleport_all.mj
 const require = createRequire(import.meta.url);
 
 export const REBOOT_EVERY_RUNS = 80;
+export const DEFAULT_DEEP_STEPS = 3;
+export const NON_NAV_LINK_TEXT_RE = /^(?:random name|save|load|settings|options|restart)$/i;
 export const CANONICAL_DOMAIN_IDS = Object.freeze([
   "D01",
   "D02",
@@ -114,6 +116,12 @@ export function parseArgs(argv) {
     throw new Error(`Invalid --shard-index: ${args["shard-index"]} (shardCount=${shardCount})`);
   }
   const domains = parseDomainFilter(args.domain);
+  const deepSteps = args["deep-steps"] !== undefined
+    ? Number.parseInt(args["deep-steps"], 10)
+    : DEFAULT_DEEP_STEPS;
+  if (!Number.isInteger(deepSteps) || deepSteps < 1) {
+    throw new Error(`Invalid --deep-steps: ${args["deep-steps"]} (expected integer >= 1)`);
+  }
   return {
     hostHtml: args["host-html"],
     maplebirchZip: args["maplebirch-zip"],
@@ -124,15 +132,145 @@ export function parseArgs(argv) {
     shardCount,
     domains,
     includeStarters: parseBoolFlag(args["include-starters"], false),
+    deepSteps,
   };
+}
+
+function deepCandidateClickKey(candidate = {}) {
+  const tag = String(candidate.tag || "").toUpperCase();
+  const text = String(candidate.text || "").trim();
+  const dataPassage = String(candidate.dataPassage || "").trim();
+  if (!text && !dataPassage) {
+    return `${tag}|#${candidate.index ?? ""}`;
+  }
+  return `${tag}|${text}|${dataPassage}`;
+}
+
+export function isUsableDeepLinkCandidate(candidate) {
+  if (!candidate || typeof candidate !== "object") return false;
+  if (candidate.disabled || candidate.hidden || candidate.isNoNumberify) return false;
+  const text = String(candidate.text || "").trim();
+  const dataPassage = String(candidate.dataPassage || "").trim();
+  if (NON_NAV_LINK_TEXT_RE.test(text)) return false;
+  if (!text && !dataPassage && !candidate.inNextContainer) return false;
+  return true;
+}
+
+export function pickNextDeepStepLink(candidates = [], context = {}) {
+  if (!Array.isArray(candidates) || candidates.length === 0) return null;
+  const currentPassage = typeof context.currentPassage === "string" ? context.currentPassage : "";
+  const visitedPassages = context.visitedPassages instanceof Set
+    ? context.visitedPassages
+    : new Set(Array.isArray(context.visitedPassages) ? context.visitedPassages : []);
+  const clickedKeys = context.clickedKeys instanceof Set
+    ? context.clickedKeys
+    : new Set(Array.isArray(context.clickedKeys) ? context.clickedKeys : []);
+
+  const usable = candidates.filter(isUsableDeepLinkCandidate);
+  if (usable.length === 0) return null;
+
+  const notClicked = c => !clickedKeys.has(deepCandidateClickKey(c));
+  const isDiffPassage = c => typeof c.dataPassage === "string" && c.dataPassage.trim() !== "" && c.dataPassage.trim() !== currentPassage;
+
+  // 1. Prefer unvisited links whose data-passage differs from currentPassage
+  const unvisitedDiff = usable.filter(c => isDiffPassage(c) && !visitedPassages.has(c.dataPassage.trim()));
+  if (unvisitedDiff.length > 0) {
+    return unvisitedDiff.find(notClicked) || unvisitedDiff[0];
+  }
+
+  // 2. Otherwise any link whose data-passage differs from currentPassage
+  const anyDiff = usable.filter(isDiffPassage);
+  if (anyDiff.length > 0) {
+    return anyDiff.find(notClicked) || anyDiff[0];
+  }
+
+  // 3. Fall back to first usable interactive link (preferring unclicked links first)
+  return usable.find(notClicked) || usable[0];
+}
+
+export function formatPresetProgressLine({
+  shardIndex = 0,
+  completed = 0,
+  total = 0,
+  passed = 0,
+  failed = 0,
+  deepStepsCompleted = 0,
+  postMutationChecksPassed = 0,
+} = {}) {
+  return `[shard ${shardIndex}] ${completed}/${total} (pass=${passed}, fail=${failed}, deepSteps=${deepStepsCompleted}, postMutationOk=${postMutationChecksPassed})`;
+}
+
+export function formatPresetFailureLog(shardIndex, result = {}) {
+  const domErrors = [
+    ...(Array.isArray(result.domErrors) ? result.domErrors : []),
+    ...(Array.isArray(result.postMutationDomErrors) ? result.postMutationDomErrors : []),
+  ];
+  const dolErrorsLog = [
+    ...(Array.isArray(result.dolErrorsLog) ? result.dolErrorsLog : []),
+    ...(Array.isArray(result.postMutationDolErrorsLog) ? result.postMutationDolErrorsLog : []),
+  ];
+  const deepStepErrors = Array.isArray(result.deepStepErrors) ? result.deepStepErrors : [];
+  const execError = result.execError
+    || result.readError
+    || result.evalReason
+    || result.stepsExecError
+    || result.watcherRenderError
+    || result.postMutationReExecError
+    || null;
+  const passage = result.currentPassage || result.postMutationPassage || null;
+  const reasons = Array.isArray(result.reasons) ? result.reasons : [];
+  return `[shard ${shardIndex}] FAIL ${result.presetId || "unknown"} (${result.domainId || "UNKNOWN"} ${result.kind || "unknown"}/${result.executionKind || "instant"}): reasons=${JSON.stringify(reasons)} passage=${JSON.stringify(passage)} execError=${JSON.stringify(execError)} domErrors=${JSON.stringify(domErrors)} dolErrorsLog=${JSON.stringify(dolErrorsLog)} deepStepErrors=${JSON.stringify(deepStepErrors)}`;
+}
+
+function evaluatePostMutationProbe(probe, reasons) {
+  if (probe.postMutationPassageOk !== true) {
+    reasons.push(`post-mutation-passage-failed:${probe.postMutationPassage || "none"}`);
+  }
+  if (Array.isArray(probe.postMutationDomErrors) && probe.postMutationDomErrors.length > 0) {
+    reasons.push("post-mutation-dom-error");
+  }
+  if (Array.isArray(probe.postMutationDolErrorsLog) && probe.postMutationDolErrorsLog.length > 0) {
+    reasons.push("post-mutation-dol-errors-log");
+  }
+  if (probe.postMutationEndEventError) {
+    reasons.push("post-mutation-endeventerror");
+  }
+  if (probe.postMutationHasRawErrorText) {
+    reasons.push("post-mutation-raw-error-text");
+  }
+  if (Array.isArray(probe.postMutationPageErrors) && probe.postMutationPageErrors.length > 0) {
+    reasons.push("post-mutation-pageerror");
+  }
+  if (Array.isArray(probe.postMutationBlockingConsoleErrors) && probe.postMutationBlockingConsoleErrors.length > 0) {
+    reasons.push("post-mutation-blocking-console-error");
+  }
+  if (Array.isArray(probe.postMutationHttpErrors) && probe.postMutationHttpErrors.length > 0) {
+    reasons.push("post-mutation-http-error");
+  }
+  if (Array.isArray(probe.postMutationRequestFailures) && probe.postMutationRequestFailures.length > 0) {
+    reasons.push("post-mutation-request-failed");
+  }
+}
+
+function isPostMutationProbePassed(row) {
+  if (!row || row.postMutationPassageOk !== true) return false;
+  if (Array.isArray(row.postMutationDomErrors) && row.postMutationDomErrors.length > 0) return false;
+  if (Array.isArray(row.postMutationDolErrorsLog) && row.postMutationDolErrorsLog.length > 0) return false;
+  if (row.postMutationEndEventError) return false;
+  if (row.postMutationHasRawErrorText) return false;
+  if (Array.isArray(row.postMutationPageErrors) && row.postMutationPageErrors.length > 0) return false;
+  if (Array.isArray(row.postMutationBlockingConsoleErrors) && row.postMutationBlockingConsoleErrors.length > 0) return false;
+  if (Array.isArray(row.postMutationHttpErrors) && row.postMutationHttpErrors.length > 0) return false;
+  if (Array.isArray(row.postMutationRequestFailures) && row.postMutationRequestFailures.length > 0) return false;
+  return true;
 }
 
 /**
  * Strictly evaluate a single Yanling preset browser probe result across all 4 preset shapes:
- * - action (instant)
- * - action (scene-jump)
- * - watcher
- * - guard
+ * - action (instant + undo + post-mutation passage & time-tick survival)
+ * - action (scene-jump + deep multi-step interactive playthrough + sandbox exit)
+ * - watcher (readMetric + real DOM render via CEYanlingUI.renderSidebar + 0 injected <img>)
+ * - guard (sandbox auto-pause + steps exec/undo + post-mutation passage & time-tick survival)
  */
 export function evaluatePresetProbeResult(probe = {}) {
   const reasons = [];
@@ -172,6 +310,15 @@ export function evaluatePresetProbeResult(probe = {}) {
     if (typeof probe.display !== "string" || probe.display.trim().length === 0) {
       reasons.push("watcher-empty-display");
     }
+    if (probe.watcherRenderOk !== true) {
+      reasons.push(`watcher-render-failed:${probe.watcherRenderError || "unknown"}`);
+    }
+    if (typeof probe.watcherRenderedValue !== "string" || probe.watcherRenderedValue.trim().length === 0) {
+      reasons.push("watcher-rendered-empty");
+    }
+    if (Number(probe.watcherInjectedImgCount || 0) > 0) {
+      reasons.push("watcher-injected-img");
+    }
   } else if (kind === "guard") {
     if (probe.canRegister !== true) {
       reasons.push("guard-cannot-register");
@@ -191,6 +338,7 @@ export function evaluatePresetProbeResult(probe = {}) {
     if (probe.stepsUndoOk !== undefined && probe.stepsUndoOk !== null && probe.stepsUndoOk !== true) {
       reasons.push("guard-steps-undo-failed");
     }
+    evaluatePostMutationProbe(probe, reasons);
   } else if (kind === "action" && executionKind === "instant") {
     if (probe.execOk !== true) {
       reasons.push(`instant-exec-failed:${probe.execError || "unknown"}`);
@@ -213,6 +361,7 @@ export function evaluatePresetProbeResult(probe = {}) {
         reasons.push(`instant-undo-failed:${probe.undoError || "unknown"}`);
       }
     }
+    evaluatePostMutationProbe(probe, reasons);
   } else if (kind === "action" && executionKind === "scene-jump") {
     if (probe.execOk !== true) {
       reasons.push(`scene-jump-exec-failed:${probe.execError || "unknown"}`);
@@ -225,6 +374,15 @@ export function evaluatePresetProbeResult(probe = {}) {
     }
     if (probe.pendingRuntimeAfter === true) {
       reasons.push("pending-runtime-not-settled");
+    }
+    if (!(Number(probe.initialLinkCount || 0) >= 1)) {
+      reasons.push("scene-jump-zero-initial-links");
+    }
+    if (!(Number(probe.deepStepsCompleted || 0) >= 1)) {
+      reasons.push("scene-jump-zero-deep-steps");
+    }
+    if (Array.isArray(probe.deepStepErrors) && probe.deepStepErrors.length > 0) {
+      reasons.push("scene-jump-deep-step-error");
     }
     if (probe.sandboxActivated === true) {
       if (probe.sandboxExitOk !== true) {
@@ -284,6 +442,9 @@ export function summarizePresetShardReport({
   const byDomain = {};
   const failures = [];
   let passedCount = 0;
+  let deepStepsCompleted = 0;
+  let postMutationChecksTotal = 0;
+  let postMutationChecksPassed = 0;
 
   for (const row of results) {
     const bucket = classifyPresetBucket(row);
@@ -293,6 +454,14 @@ export function summarizePresetShardReport({
       byDomain[domId] = { total: 0, passed: 0, failed: 0 };
     }
     byDomain[domId].total += 1;
+
+    deepStepsCompleted += Number(row?.deepStepsCompleted || 0);
+    if (bucket === "actionInstant" || bucket === "guard" || row?.postMutationPassageOk !== undefined) {
+      postMutationChecksTotal += 1;
+      if (isPostMutationProbePassed(row)) {
+        postMutationChecksPassed += 1;
+      }
+    }
 
     if (row?.ok === true) {
       passedCount += 1;
@@ -307,11 +476,24 @@ export function summarizePresetShardReport({
         kind: row?.kind || "unknown",
         executionKind: row?.executionKind || "instant",
         reasons: Array.isArray(row?.reasons) ? row.reasons : ["unknown-failure"],
-        execError: row?.execError || row?.readError || row?.evalReason || null,
-        currentPassage: row?.currentPassage || null,
+        execError: row?.execError
+          || row?.readError
+          || row?.evalReason
+          || row?.stepsExecError
+          || row?.watcherRenderError
+          || row?.postMutationReExecError
+          || null,
+        currentPassage: row?.currentPassage || row?.postMutationPassage || null,
         domErrors: row?.domErrors || [],
         dolErrorsLog: row?.dolErrorsLog || [],
         pageErrors: row?.pageErrors || [],
+        postMutationPassage: row?.postMutationPassage || null,
+        postMutationDomErrors: row?.postMutationDomErrors || [],
+        postMutationDolErrorsLog: row?.postMutationDolErrorsLog || [],
+        initialLinkCount: row?.initialLinkCount ?? null,
+        deepStepsCompleted: row?.deepStepsCompleted ?? 0,
+        visitedPassages: row?.visitedPassages || [],
+        deepStepErrors: row?.deepStepErrors || [],
       });
     }
   }
@@ -322,13 +504,16 @@ export function summarizePresetShardReport({
     total,
     passed: passedCount,
     failed,
+    deepStepsCompleted,
+    postMutationChecksPassed,
+    postMutationChecksTotal,
     byKind,
     byDomain,
   };
   const passed = total > 0 && failed === 0 && blockedRequests.length === 0;
 
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     shardIndex,
     shardCount,
     domains,
@@ -350,10 +535,12 @@ export function formatPresetShardMarkdown(report) {
     "",
     `- **Result**: ${report.passed ? "PASSED" : "FAILED"} (${c.passed}/${c.total} passed, ${c.failed} failed, blockedOutbound=${report.blockedRequests?.length ?? 0})`,
     `- **Catalog Total**: ${report.totalCatalogPresets ?? 0}${Array.isArray(report.domains) && report.domains.length > 0 ? ` (domain filter: ${report.domains.join(",")})` : ""}`,
-    `- **Action (Instant + Undo)**: ${k.actionInstant.passed}/${k.actionInstant.total} passed (${k.actionInstant.failed} failed)`,
-    `- **Action (Scene-Jump)**: ${k.actionSceneJump.passed}/${k.actionSceneJump.total} passed (${k.actionSceneJump.failed} failed)`,
-    `- **State Watcher**: ${k.watcher.passed}/${k.watcher.total} passed (${k.watcher.failed} failed)`,
-    `- **Auto-Guard**: ${k.guard.passed}/${k.guard.total} passed (${k.guard.failed} failed)`,
+    `- **Deep Interactive Steps Completed**: ${c.deepStepsCompleted ?? 0}`,
+    `- **Post-Mutation Survival Checks Passed**: ${c.postMutationChecksPassed ?? 0}/${c.postMutationChecksTotal ?? 0}`,
+    `- **Action (Instant + Undo + Post-Mutation)**: ${k.actionInstant.passed}/${k.actionInstant.total} passed (${k.actionInstant.failed} failed)`,
+    `- **Action (Scene-Jump + Deep Playthrough)**: ${k.actionSceneJump.passed}/${k.actionSceneJump.total} passed (${k.actionSceneJump.failed} failed)`,
+    `- **State Watcher (Read + DOM Render)**: ${k.watcher.passed}/${k.watcher.total} passed (${k.watcher.failed} failed)`,
+    `- **Auto-Guard (Sandbox + Post-Mutation)**: ${k.guard.passed}/${k.guard.total} passed (${k.guard.failed} failed)`,
   ];
   if (Array.isArray(report.failures) && report.failures.length > 0) {
     lines.push("", "### Failures (first 30)");
@@ -629,7 +816,7 @@ async function readDomRuntimeProbe(page) {
     const runtime = window.setup?.CEStoryRuntime;
     const errNodes = Array.from(
       document.querySelectorAll(
-        "#passages .error, #passages .error-view, #passages .error-source, #error-reporter .error-view, #customOverlay .error, #customOverlay .error-view, #customOverlay .error-source",
+        "#passages .error, #passages .error-view, #passages .error-source, #error-reporter .error-view, #customOverlay .error, #customOverlay .error-view, #customOverlay .error-source, #story-caption .error, #story-caption .error-view, #story-caption .error-source",
       ),
     );
     const domErrors = errNodes
@@ -646,6 +833,75 @@ async function readDomRuntimeProbe(page) {
       : [];
     const passageContainer = document.querySelector("#passages .passage") || document.querySelector("#passages");
     const passageText = String(passageContainer?.innerText ?? passageContainer?.textContent ?? "").trim();
+
+    const storyCaption = document.getElementById("story-caption");
+    const sidebarOk = Boolean(
+      storyCaption
+        && String(storyCaption.textContent || "").trim().length > 0
+        && storyCaption.querySelectorAll(".error, .error-view, .error-source").length === 0,
+    );
+
+    const EXCLUDE_ANCESTORS = "#exportWarning, #customOverlayContainer, #debugOverlay, #CE-story-sandbox-bar, .hidden, .no-numberify, #ui-bar, #ui-dialog";
+    const NON_NAV_RE = /^(?:random name|save|load|settings|options|restart)$/i;
+    const rawLinks = passageContainer
+      ? Array.from(passageContainer.querySelectorAll('a, button, input[type="button"], input[type="submit"], .link-internal'))
+      : [];
+    const visibleEls = [];
+    const candidates = [];
+    const seenEls = new Set();
+    for (const el of rawLinks) {
+      if (!el || seenEls.has(el)) continue;
+      if (el.closest(EXCLUDE_ANCESTORS)) continue;
+      if (el.matches('a.link-external, [disabled], [aria-hidden="true"]') || el.disabled) continue;
+      const tag = (el.tagName || "").toUpperCase();
+      if (tag !== "A" && tag !== "BUTTON" && tag !== "INPUT") {
+        if (!el.classList.contains("link-internal") || el.querySelector("a, button, input")) continue;
+      }
+      if (tag === "A") {
+        const hasAction = el.hasAttribute("data-passage")
+          || el.hasAttribute("href")
+          || el.hasAttribute("onclick")
+          || el.classList.contains("link-internal")
+          || el.classList.contains("macro-link");
+        if (!hasAction) continue;
+      }
+      let cur = el;
+      let isVisible = true;
+      while (cur && cur !== document.body) {
+        if (cur.classList?.contains("hidden")) {
+          isVisible = false;
+          break;
+        }
+        const cs = window.getComputedStyle(cur);
+        if (!cs || cs.display === "none" || cs.visibility === "hidden") {
+          isVisible = false;
+          break;
+        }
+        cur = cur.parentElement;
+      }
+      if (!isVisible) continue;
+      const text = tag === "INPUT"
+        ? String(el.value || "").trim()
+        : String(el.innerText ?? el.textContent ?? "").trim();
+      if (NON_NAV_RE.test(text)) continue;
+      const dataPassage = String(el.getAttribute("data-passage") || "").trim();
+      const inNextContainer = Boolean(el.closest("#next"));
+      if (!text && !dataPassage && !inNextContainer) continue;
+      seenEls.add(el);
+      const index = visibleEls.length;
+      visibleEls.push(el);
+      candidates.push({
+        index,
+        tag,
+        text: text.slice(0, 120),
+        dataPassage,
+        inNextContainer,
+        isInternalLink: el.classList.contains("link-internal") || el.classList.contains("macro-link") || Boolean(dataPassage),
+        isNoNumberify: Boolean(el.closest(".no-numberify")),
+      });
+    }
+    window.__ceYanlingDeepClickables = visibleEls;
+
     return {
       currentPassage: state?.passage || null,
       sandboxActive: Boolean(sandbox?.isActive?.()),
@@ -654,6 +910,9 @@ async function readDomRuntimeProbe(page) {
       dolErrorsLog,
       endEventError: vars.endeventerror ?? null,
       passageText,
+      sidebarOk,
+      linkCount: visibleEls.length,
+      candidates,
     };
   });
 
@@ -673,29 +932,218 @@ async function readDomRuntimeProbe(page) {
   };
 }
 
+/**
+ * Phase 2 deep verification for instant actions and guards:
+ * Re-execute mutation cleanly -> advance 15 minutes (<<pass 15>> / Time.pass) -> navigate to "Bedroom"
+ * -> wait idle + 2 rAFs -> assert clean Bedroom render, usable links, clean sidebar, and 0 errors.
+ */
+async function runPostMutationSurvivalCheck(session, { presetId, mode = "instant" }) {
+  resetCollectors(session.collectors);
+
+  const reExecInfo = await session.page.evaluate(({ targetPresetId, execMode }) => {
+    const sc = window.SugarCube || {};
+    const state = sc.State || window.State;
+    const engine = sc.Engine || window.Engine;
+    const wikifier = sc.Wikifier || window.Wikifier;
+    const macroApi = sc.Macro || window.Macro;
+    if (Array.isArray(window.Errors?.log)) window.Errors.log.length = 0;
+    if (state?.variables) delete state.variables.endeventerror;
+
+    const presetsApi = window.setup?.CEYanlingPresets;
+    const runtime = window.setup?.CEYanlingRuntime;
+    const store = window.setup?.CEYanlingStore;
+    const presetObj = presetsApi?.getById?.(targetPresetId);
+    if (!presetObj) {
+      return { reExecOk: false, reExecError: "preset-not-found", passFragmentErrors: [] };
+    }
+
+    const passFragmentErrors = [];
+    try {
+      let res;
+      if (execMode === "guard") {
+        const stepAction = {
+          id: `${presetObj.id}__guard_post_mutation_probe`,
+          name: presetObj.title,
+          kind: "action",
+          steps: presetObj.steps,
+        };
+        res = runtime.executeAction(stepAction, { host: window });
+      } else {
+        res = presetsApi.executeOrEnablePreset(presetObj, { host: window, runtime, store });
+        const isOverlayAction = Array.isArray(presetObj.steps)
+          && presetObj.steps.some(s => s?.blockId === "item_open_wardrobe");
+        if (isOverlayAction) {
+          const wardrobe = window.setup?.CEPortableWardrobe;
+          if (wardrobe?.active && typeof wardrobe.close === "function") {
+            try { wardrobe.close(); } catch {}
+          } else if (typeof window.closeOverlay === "function") {
+            try { window.closeOverlay(); } catch {}
+          }
+          const overlay = document.getElementById("customOverlay");
+          if (overlay) {
+            overlay.classList.add("hidden");
+            overlay.parentElement?.classList?.add("hidden");
+          }
+        }
+      }
+
+      if (!res?.ok) {
+        return { reExecOk: false, reExecError: res?.error || "re-exec-failed", passFragmentErrors };
+      }
+
+      // Advance 15 minutes via native <<pass 15>> (or guarded Time.pass fallback)
+      if (typeof wikifier?.wikifyEval === "function" && (typeof macroApi?.has !== "function" || macroApi.has("pass"))) {
+        const frag = wikifier.wikifyEval("<<pass 15>>");
+        if (frag && typeof frag.querySelectorAll === "function") {
+          for (const el of frag.querySelectorAll(".error, .error-view, .error-source")) {
+            const txt = String(el.textContent || "").trim();
+            if (txt) passFragmentErrors.push(txt);
+          }
+        }
+      } else if (typeof window.Time?.pass === "function") {
+        window.Time.pass(15);
+      } else if (typeof window.Time?.set === "function" && Number.isFinite(Number(state?.variables?.timeStamp))) {
+        window.Time.set(Number(state.variables.timeStamp) + 15 * 60);
+      }
+
+      engine.play("Bedroom");
+      return { reExecOk: true, reExecError: null, passFragmentErrors };
+    } catch (err) {
+      return {
+        reExecOk: false,
+        reExecError: err?.stack || err?.message || String(err),
+        passFragmentErrors,
+      };
+    }
+  }, { targetPresetId: presetId, execMode: mode });
+
+  await waitForEngineIdle(session.page, 5000);
+  await waitTwoRafs(session.page);
+
+  const postDom = await readDomRuntimeProbe(session.page);
+  const postNet = snapshotCollectorErrors(session.collectors);
+  const postMutationDomErrors = [
+    ...(Array.isArray(reExecInfo.passFragmentErrors) ? reExecInfo.passFragmentErrors : []),
+    ...postDom.domErrors,
+  ];
+  const postMutationPassageOk = Boolean(
+    reExecInfo.reExecOk
+      && postDom.currentPassage === "Bedroom"
+      && !postDom.passageEmpty
+      && postDom.linkCount >= 1
+      && postDom.sidebarOk,
+  );
+
+  return {
+    postMutationReExecError: reExecInfo.reExecError || null,
+    postMutationPassage: postDom.currentPassage,
+    postMutationPassageOk,
+    postMutationLinkCount: postDom.linkCount,
+    postMutationSidebarOk: postDom.sidebarOk,
+    postMutationDomErrors,
+    postMutationDolErrorsLog: postDom.dolErrorsLog,
+    postMutationEndEventError: postDom.endEventError,
+    postMutationHasRawErrorText: postDom.hasRawErrorText,
+    postMutationRawErrorTextMatch: postDom.rawErrorTextMatch,
+    postMutationPageErrors: postNet.pageErrors,
+    postMutationBlockingConsoleErrors: postNet.blockingConsoleErrors,
+    postMutationHttpErrors: postNet.httpErrors,
+    postMutationRequestFailures: postNet.requestFailures,
+  };
+}
+
 async function probeWatcherPreset(session, preset) {
   resetCollectors(session.collectors);
   const evalRes = await session.page.evaluate(presetId => {
     if (Array.isArray(window.Errors?.log)) window.Errors.log.length = 0;
-    const presetObj = window.setup.CEYanlingPresets.getById(presetId);
+    const presetsApi = window.setup?.CEYanlingPresets;
+    const registry = window.setup?.CEYanlingRegistry;
+    const store = window.setup?.CEYanlingStore;
+    const ui = window.setup?.CEYanlingUI;
+    const presetObj = presetsApi?.getById?.(presetId);
     if (!presetObj) {
-      return { readOk: false, display: "", readError: "preset-not-found" };
-    }
-    try {
-      const reading = window.setup.CEYanlingRegistry.readMetric(presetObj.metric, window);
-      return {
-        readOk: Boolean(reading && reading.ok === true),
-        missing: Boolean(reading?.missing),
-        display: String(reading?.display ?? ""),
-        readError: reading?.error || null,
-      };
-    } catch (err) {
       return {
         readOk: false,
         display: "",
-        readError: err?.stack || err?.message || String(err),
+        readError: "preset-not-found",
+        watcherRenderOk: false,
+        watcherRenderedValue: "",
+        watcherInjectedImgCount: 0,
+        watcherRenderError: "preset-not-found",
       };
     }
+
+    let readOk = false;
+    let missing = false;
+    let display = "";
+    let readError = null;
+    try {
+      const reading = registry.readMetric(presetObj.metric, window);
+      readOk = Boolean(reading && reading.ok === true);
+      missing = Boolean(reading?.missing);
+      display = String(reading?.display ?? "");
+      readError = reading?.error || null;
+    } catch (err) {
+      readOk = false;
+      readError = err?.stack || err?.message || String(err);
+    }
+
+    // Also render watcher inside a real DOM container via CEYanlingUI.renderSidebar
+    let watcherRenderOk = false;
+    let watcherRenderedValue = "";
+    let watcherInjectedImgCount = 0;
+    let watcherRenderError = null;
+    let renderDomErrors = [];
+    let createdId = null;
+    try {
+      const payload = presetsApi.toYanlingPayload(presetObj, { pinned: true, enabled: true });
+      const created = store.create(payload);
+      if (!created?.ok || !created?.item?.id) {
+        watcherRenderError = Array.isArray(created?.errors) ? created.errors.join("; ") : "watcher-pin-create-failed";
+      } else {
+        createdId = created.item.id;
+        const probeContainer = document.createElement("div");
+        const rendered = ui?.renderSidebar?.(probeContainer, window);
+        const row = probeContainer.querySelector(`.CE-yanling-watcher-row[data-yanling-id="${createdId}"]`)
+          || probeContainer.querySelector(".CE-yanling-watcher-row");
+        const valEl = row?.querySelector(".CE-yanling-watcher-value");
+        watcherRenderedValue = String(valEl?.textContent || "").trim();
+        watcherInjectedImgCount = probeContainer.querySelectorAll("img").length;
+        renderDomErrors = Array.from(probeContainer.querySelectorAll(".error, .error-view, .error-source"))
+          .map(el => String(el.textContent || "").trim())
+          .filter(Boolean);
+        watcherRenderOk = Boolean(
+          rendered !== false
+            && watcherRenderedValue.length > 0
+            && watcherInjectedImgCount === 0
+            && renderDomErrors.length === 0,
+        );
+        if (!watcherRenderOk && !watcherRenderError) {
+          watcherRenderError = renderDomErrors.length > 0
+            ? renderDomErrors.join("; ")
+            : (watcherInjectedImgCount > 0 ? "injected-img" : "empty-watcher-value");
+        }
+      }
+    } catch (err) {
+      watcherRenderOk = false;
+      watcherRenderError = err?.stack || err?.message || String(err);
+    } finally {
+      if (createdId) {
+        try { store.remove(createdId); } catch {}
+      }
+    }
+
+    return {
+      readOk,
+      missing,
+      display,
+      readError,
+      watcherRenderOk,
+      watcherRenderedValue,
+      watcherInjectedImgCount,
+      watcherRenderError,
+      renderDomErrors,
+    };
   }, preset.id);
 
   const domProbe = await readDomRuntimeProbe(session.page);
@@ -706,7 +1154,7 @@ async function probeWatcherPreset(session, preset) {
     kind: "watcher",
     executionKind: "instant",
     ...evalRes,
-    domErrors: domProbe.domErrors,
+    domErrors: [...(evalRes.renderDomErrors || []), ...domProbe.domErrors],
     dolErrorsLog: domProbe.dolErrorsLog,
     endEventError: domProbe.endEventError,
     hasRawErrorText: false,
@@ -720,6 +1168,7 @@ async function probeInstantActionPreset(session, browser, readyUrl, blockedReque
   session.runsOnPage += 1;
   resetCollectors(session.collectors);
 
+  // Phase 1: Execute preset + verify changes + Undo (or overlay open/close)
   const execInfo = await session.page.evaluate(presetId => {
     if (Array.isArray(window.Errors?.log)) window.Errors.log.length = 0;
     const state = window.SugarCube?.State || window.State;
@@ -794,6 +1243,12 @@ async function probeInstantActionPreset(session, browser, readyUrl, blockedReque
   const domProbe = await readDomRuntimeProbe(session.page);
   const net = snapshotCollectorErrors(session.collectors);
 
+  // Phase 2: Post-Mutation Real Passage & Time-Tick Survival (re-execute -> <<pass 15>> -> Bedroom)
+  const postMutation = await runPostMutationSurvivalCheck(session, {
+    presetId: preset.id,
+    mode: "instant",
+  });
+
   const probe = {
     presetId: preset.id,
     domainId: preset.domainId,
@@ -805,16 +1260,19 @@ async function probeInstantActionPreset(session, browser, readyUrl, blockedReque
     endEventError: domProbe.endEventError,
     hasRawErrorText: domProbe.hasRawErrorText,
     ...net,
+    ...postMutation,
   };
   const verdict = evaluatePresetProbeResult(probe);
 
-  const needsReset = !verdict.ok
-    || execInfo.isOverlayAction
-    || net.pageErrors.length > 0
-    || session.runsOnPage >= REBOOT_EVERY_RUNS;
-  const nextSession = needsReset
-    ? await restoreCleanBedroom(session, browser, readyUrl, blockedRequests, net.pageErrors.length > 0)
-    : session;
+  // Always restore clean Bedroom snapshot after Phase 2 mutation + time tick so next preset starts spotless
+  const hasPageError = net.pageErrors.length > 0 || postMutation.postMutationPageErrors.length > 0;
+  const nextSession = await restoreCleanBedroom(
+    session,
+    browser,
+    readyUrl,
+    blockedRequests,
+    hasPageError || !verdict.ok,
+  );
 
   return {
     session: nextSession,
@@ -822,7 +1280,7 @@ async function probeInstantActionPreset(session, browser, readyUrl, blockedReque
   };
 }
 
-async function probeSceneJumpPreset(sessionState, browser, readyUrl, blockedRequests, preset) {
+async function probeSceneJumpPreset(sessionState, browser, readyUrl, blockedRequests, preset, deepSteps = DEFAULT_DEEP_STEPS) {
   let session = await restoreCleanBedroom(sessionState, browser, readyUrl, blockedRequests, false);
   session.runsOnPage += 1;
   resetCollectors(session.collectors);
@@ -920,8 +1378,113 @@ async function probeSceneJumpPreset(sessionState, browser, readyUrl, blockedRequ
     }
   }
 
+  // Deep Multi-Step Interactive Playthrough (up to deepSteps consecutive real clicks inside jumped scene)
+  const initialLinkCount = domProbe.linkCount;
+  const visitedPassages = domProbe.currentPassage ? [domProbe.currentPassage] : [];
+  const visitedSet = new Set(visitedPassages);
+  const clickedKeys = new Set();
+  let deepStepsCompleted = 0;
+  const deepStepErrors = [];
+  let curDom = domProbe;
+  let hadStepPageError = false;
+
+  if (execInfo.execOk && !domProbe.passageEmpty && initialLinkCount >= 1) {
+    for (let stepIdx = 1; stepIdx <= deepSteps; stepIdx += 1) {
+      const chosen = pickNextDeepStepLink(curDom.candidates, {
+        currentPassage: curDom.currentPassage,
+        visitedPassages: visitedSet,
+        clickedKeys,
+      });
+      if (!chosen) {
+        if (stepIdx > 1 && curDom.linkCount === 0) {
+          deepStepErrors.push({
+            step: stepIdx,
+            fromPassage: curDom.currentPassage,
+            currentPassage: curDom.currentPassage,
+            reasons: ["step-zero-links"],
+          });
+        }
+        break;
+      }
+
+      clickedKeys.add(deepCandidateClickKey(chosen));
+      const fromPassage = curDom.currentPassage;
+      resetCollectors(session.collectors);
+
+      let clickRes;
+      try {
+        clickRes = await session.page.evaluate(index => {
+          const sc = window.SugarCube || {};
+          const state = sc.State || window.State;
+          if (Array.isArray(window.Errors?.log)) window.Errors.log.length = 0;
+          if (state?.variables) delete state.variables.endeventerror;
+          const els = window.__ceYanlingDeepClickables;
+          const target = Array.isArray(els) ? els[index] : null;
+          if (!target || !target.isConnected) {
+            return { clicked: false, reason: "stale-or-missing-element" };
+          }
+          target.click();
+          return { clicked: true, reason: null };
+        }, chosen.index);
+      } catch (err) {
+        clickRes = { clicked: false, reason: err?.message || String(err) };
+      }
+
+      if (clickRes.clicked) {
+        await waitForEngineIdle(session.page, 8000);
+        await waitTwoRafs(session.page);
+      }
+
+      const stepDom = await readDomRuntimeProbe(session.page);
+      const stepNet = snapshotCollectorErrors(session.collectors);
+      if (stepDom.currentPassage) {
+        visitedPassages.push(stepDom.currentPassage);
+        visitedSet.add(stepDom.currentPassage);
+      }
+      if (stepNet.pageErrors.length > 0) {
+        hadStepPageError = true;
+      }
+
+      const stepReasons = [];
+      if (!clickRes.clicked) stepReasons.push(`step-click-failed:${clickRes.reason || "unknown"}`);
+      if (stepDom.passageEmpty) stepReasons.push("step-empty-passage");
+      if (stepDom.domErrors.length > 0) stepReasons.push("step-dom-error");
+      if (stepDom.dolErrorsLog.length > 0) stepReasons.push("step-dol-errors-log");
+      if (stepDom.endEventError) stepReasons.push("step-endeventerror");
+      if (stepDom.hasRawErrorText) stepReasons.push("step-raw-error-text");
+      if (stepNet.pageErrors.length > 0) stepReasons.push("step-pageerror");
+      if (stepNet.blockingConsoleErrors.length > 0) stepReasons.push("step-blocking-console-error");
+      if (stepNet.httpErrors.length > 0) stepReasons.push("step-http-error");
+      if (stepNet.requestFailures.length > 0) stepReasons.push("step-request-failed");
+
+      if (stepReasons.length > 0) {
+        deepStepErrors.push({
+          step: stepIdx,
+          fromPassage,
+          clickedText: chosen.text,
+          clickedDataPassage: chosen.dataPassage || null,
+          currentPassage: stepDom.currentPassage,
+          reasons: stepReasons,
+          domErrors: stepDom.domErrors,
+          dolErrorsLog: stepDom.dolErrorsLog,
+          endEventError: stepDom.endEventError,
+          hasRawErrorText: stepDom.hasRawErrorText,
+          rawErrorTextMatch: stepDom.rawErrorTextMatch,
+          pageErrors: stepNet.pageErrors,
+          blockingConsoleErrors: stepNet.blockingConsoleErrors,
+        });
+        break;
+      }
+
+      deepStepsCompleted += 1;
+      curDom = stepDom;
+    }
+  }
+
+  // If sandbox was activated, exit sandbox AFTER completing the multi-step playthrough
+  const sandboxActivated = Boolean(domProbe.sandboxActive || curDom.sandboxActive);
   let exitProbe = {
-    sandboxActivated: domProbe.sandboxActive,
+    sandboxActivated,
     sandboxExitOk: null,
     sandboxActiveAfterExit: null,
     restoredPassage: null,
@@ -931,13 +1494,15 @@ async function probeSceneJumpPreset(sessionState, browser, readyUrl, blockedRequ
     exitBlockingConsoleErrors: [],
   };
 
-  if (domProbe.sandboxActive) {
+  if (sandboxActivated) {
     resetCollectors(session.collectors);
     let exitRes = { ok: false };
     try {
       exitRes = await session.page.evaluate(() => {
         if (Array.isArray(window.Errors?.log)) window.Errors.log.length = 0;
-        const res = window.setup.CEStorySandbox.exit();
+        const sandbox = window.setup?.CEStorySandbox;
+        if (!sandbox?.isActive?.()) return { ok: true };
+        const res = sandbox.exit();
         return { ok: Boolean(res?.ok) };
       });
       await waitForEngineIdle(session.page, 5000);
@@ -971,6 +1536,10 @@ async function probeSceneJumpPreset(sessionState, browser, readyUrl, blockedRequ
     targetReached,
     passageEmpty: domProbe.passageEmpty,
     pendingRuntimeAfter: domProbe.pendingRuntime,
+    initialLinkCount,
+    deepStepsCompleted,
+    visitedPassages,
+    deepStepErrors,
     domErrors: domProbe.domErrors,
     dolErrorsLog: domProbe.dolErrorsLog,
     endEventError: domProbe.endEventError,
@@ -987,7 +1556,7 @@ async function probeSceneJumpPreset(sessionState, browser, readyUrl, blockedRequ
     browser,
     readyUrl,
     blockedRequests,
-    net.pageErrors.length > 0 || !verdict.ok,
+    net.pageErrors.length > 0 || hadStepPageError || !verdict.ok,
   );
 
   return {
@@ -996,7 +1565,7 @@ async function probeSceneJumpPreset(sessionState, browser, readyUrl, blockedRequ
   };
 }
 
-async function probeGuardPresetsBatch(sessionState, browser, readyUrl, blockedRequests, guardPresets) {
+async function probeGuardPresetsBatch(sessionState, browser, readyUrl, blockedRequests, guardPresets, onResult = null) {
   if (!Array.isArray(guardPresets) || guardPresets.length === 0) {
     return { session: sessionState, results: [] };
   }
@@ -1047,7 +1616,7 @@ async function probeGuardPresetsBatch(sessionState, browser, readyUrl, blockedRe
 
   session = await restoreCleanBedroom(session, browser, readyUrl, blockedRequests, sbNet.pageErrors.length > 0);
 
-  // Step 2: Evaluate each guard condition & verify its declarative steps + Undo cleanly
+  // Step 2: Evaluate each guard condition, execute steps + Undo, AND verify post-mutation Bedroom + 15-min tick survival
   for (const preset of guardPresets) {
     session.runsOnPage += 1;
     resetCollectors(session.collectors);
@@ -1112,6 +1681,12 @@ async function probeGuardPresetsBatch(sessionState, browser, readyUrl, blockedRe
       sandboxFiredCount: 0,
     };
 
+    // Phase 2: Re-execute guard declarative steps + 15-min tick + Bedroom navigation survival
+    const postMutation = await runPostMutationSurvivalCheck(session, {
+      presetId: preset.id,
+      mode: "guard",
+    });
+
     const probe = {
       presetId: preset.id,
       domainId: preset.domainId,
@@ -1128,13 +1703,21 @@ async function probeGuardPresetsBatch(sessionState, browser, readyUrl, blockedRe
       blockingConsoleErrors: [...sbNet.blockingConsoleErrors, ...net.blockingConsoleErrors],
       httpErrors: [...sbNet.httpErrors, ...net.httpErrors],
       requestFailures: [...sbNet.requestFailures, ...net.requestFailures],
+      ...postMutation,
     };
     const verdict = evaluatePresetProbeResult(probe);
-    results.push({ ...probe, ok: verdict.ok, reasons: verdict.reasons });
+    const row = { ...probe, ok: verdict.ok, reasons: verdict.reasons };
+    results.push(row);
+    if (typeof onResult === "function") onResult(row);
 
-    if (!verdict.ok || net.pageErrors.length > 0 || session.runsOnPage >= REBOOT_EVERY_RUNS) {
-      session = await restoreCleanBedroom(session, browser, readyUrl, blockedRequests, net.pageErrors.length > 0);
-    }
+    const hasPageError = net.pageErrors.length > 0 || postMutation.postMutationPageErrors.length > 0;
+    session = await restoreCleanBedroom(
+      session,
+      browser,
+      readyUrl,
+      blockedRequests,
+      hasPageError || !verdict.ok,
+    );
   }
 
   return { session, results };
@@ -1180,25 +1763,56 @@ async function run() {
     const sceneJumps = shardPresets.filter(p => p.kind === "action" && p.executionKind === "scene-jump");
 
     const results = [];
+    const totalShardPresets = shardPresets.length;
+    let passedSoFar = 0;
+    let failedSoFar = 0;
+    let deepStepsSoFar = 0;
+    let postMutationOkSoFar = 0;
+
+    const recordResult = row => {
+      results.push(row);
+      if (row.ok) {
+        passedSoFar += 1;
+      } else {
+        failedSoFar += 1;
+        process.stderr.write(`${formatPresetFailureLog(args.shardIndex, row)}\n`);
+      }
+      deepStepsSoFar += Number(row.deepStepsCompleted || 0);
+      if (isPostMutationProbePassed(row)) {
+        postMutationOkSoFar += 1;
+      }
+      if (results.length % 10 === 0 || results.length === totalShardPresets) {
+        process.stderr.write(
+          `${formatPresetProgressLine({
+            shardIndex: args.shardIndex,
+            completed: results.length,
+            total: totalShardPresets,
+            passed: passedSoFar,
+            failed: failedSoFar,
+            deepStepsCompleted: deepStepsSoFar,
+            postMutationChecksPassed: postMutationOkSoFar,
+          })}\n`,
+        );
+      }
+    };
 
     for (const preset of watchers) {
-      results.push(await probeWatcherPreset(session, preset));
+      recordResult(await probeWatcherPreset(session, preset));
     }
 
     for (const preset of instantActions) {
       const out = await probeInstantActionPreset(session, browser, ready.url, blockedRequests, preset);
       session = out.session;
-      results.push(out.result);
+      recordResult(out.result);
     }
 
-    const guardBatch = await probeGuardPresetsBatch(session, browser, ready.url, blockedRequests, guards);
+    const guardBatch = await probeGuardPresetsBatch(session, browser, ready.url, blockedRequests, guards, recordResult);
     session = guardBatch.session;
-    results.push(...guardBatch.results);
 
     for (const preset of sceneJumps) {
-      const out = await probeSceneJumpPreset(session, browser, ready.url, blockedRequests, preset);
+      const out = await probeSceneJumpPreset(session, browser, ready.url, blockedRequests, preset, args.deepSteps);
       session = out.session;
-      results.push(out.result);
+      recordResult(out.result);
     }
 
     report = summarizePresetShardReport({
