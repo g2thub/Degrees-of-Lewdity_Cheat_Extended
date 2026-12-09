@@ -44,6 +44,9 @@ jobs:
       - name: Run Story Launcher pre-E2E static checks
         run: node tools/pre-e2e-checks.js
 
+      - name: Run 5-source zero-omission strict Yanling audit
+        run: node tools/audit_yanling_5source.js --strict
+
       - name: Run runtime fingerprint collector smoke test
         run: node tools/test_capture_runtime_story_fingerprint.js
 

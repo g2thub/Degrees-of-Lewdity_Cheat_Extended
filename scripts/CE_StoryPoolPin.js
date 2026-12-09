@@ -269,18 +269,55 @@
         return `<<${widgetName}>>`;
     }
 
+    function collectWikifierRefs(host, primary) {
+        const list = [];
+        const add = ref => {
+            if (!ref || (typeof ref !== "function" && typeof ref !== "object")) return;
+            if (!list.includes(ref)) list.push(ref);
+        };
+        add(primary);
+        add(host?.SugarCube?.Wikifier);
+        add(host?.Wikifier);
+        return list;
+    }
+
+    function withRestoredStopWikify(host, primaryWikifier, fn) {
+        const refs = collectWikifierRefs(host, primaryWikifier);
+        const saved = [];
+        for (const ref of refs) {
+            const prevStop = ref.stopWikify;
+            saved.push({ ref, prevStop });
+            try {
+                ref.stopWikify = 0;
+            } catch (_) { /* ignore non-writable mock */ }
+        }
+        try {
+            return fn();
+        } finally {
+            for (const { ref, prevStop } of saved) {
+                try {
+                    ref.stopWikify = prevStop === undefined ? 0 : prevStop;
+                } catch (_) { /* ignore non-writable mock */ }
+            }
+        }
+    }
+
     function wikifyText(host, text, outputEl) {
         const wikifier = resolveWikifier(host);
         if (typeof wikifier === "function") {
-            new wikifier(outputEl, text);
-            return outputEl;
+            return withRestoredStopWikify(host, wikifier, () => {
+                new wikifier(outputEl, text);
+                return outputEl;
+            });
         }
         if (typeof wikifier?.wikifyEval === "function") {
-            const frag = wikifier.wikifyEval(text);
-            if (outputEl && frag && typeof outputEl.appendChild === "function") {
-                outputEl.appendChild(frag);
-            }
-            return outputEl || frag;
+            return withRestoredStopWikify(host, wikifier, () => {
+                const frag = wikifier.wikifyEval(text);
+                if (outputEl && frag && typeof outputEl.appendChild === "function") {
+                    outputEl.appendChild(frag);
+                }
+                return outputEl || frag;
+            });
         }
         throw new Error("wikifier-unavailable");
     }

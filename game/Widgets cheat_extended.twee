@@ -552,18 +552,17 @@
 
 <</widget>>
 
-<<widget "quick_yanling">>
+<<widget "CE_traitGuardSwitches">>
 <div class="dol-settings dol-shadow">
 
     <!-- 標題 -->
     <div class="dol-header">
-        <span class="dol-title gold">快速言靈/其他</span>
+        <span class="dol-title gold">特质与守护开关</span>
     </div>
 
     <!-- 主體 -->
     <div class="dol-body">
-        <div class="dol-title gold">其他功能：</div>
-        <div class ="settingsToggleItem">
+        <div class="settingsToggleItem">
             <div class="small-description">
                 蜜癮者/植物愛好者特質鎖定
             </div>
@@ -635,149 +634,11 @@
             </mouse><br>
 
         </div>
-        <hr>
-
-        <div class="dol-title gold">一鍵執行各種言靈：</div>
-        <br>
-
-        <!-- 衣物與身體 -->
-        <details>
-            <summary>衣物 / 身體</summary>
-            <br>
-            <span class="dol-link">
-                [[一键烘干衣服|$passage][$upperwet to 0, $lowerwet to 0, $underlowerwet to 0, $underupperwet to 0]]
-            </span>
-            <br>
-            <span class="dol-link">
-                [[pc缝衣服中…|$passage][$worn.upper.integrity += 1000,$worn.lower.integrity += 1000,$worn.under_lower.integrity += 1000,$worn.under_upper.integrity += 1000]]
-            </span>
-            <br>
-        </details>
-
-        <!-- 狀態 / 性 -->
-        <details>
-            <summary>狀態 / 性</summary>
-            <br>
-            <span class="dol-link">
-                [[状态全恢复|$passage][$pain = 0,$arousal = 0,$tiredness = 0,$stress = 0,$trauma = 0,$control = 1000,$drunk = 0,$drugged = 0,$hallucinogen = 0]]
-            </span>
-            <br>
-            <span class="dol-link">
-                [[PC立马高潮|$passage][$semen_amount = $semen_volume,$semen_volume += 1000,$arousal = 10000]]
-            </span>
-            <br>
-        </details>
-
-        <!-- 噴霧與道具 -->
-        <details>
-            <summary>防狼噴霧 / 道具</summary>
-            <br>
-            <span class="dol-link">
-                [[防狼噴霧+1|$passage][$spray +=1]]
-            </span>
-            <br>
-            <span class="dol-link">
-                [[防狼噴霧上限+1|$passage][$spraymax +=1]]
-            </span>
-            <br>
-            <span class="dol-link">
-                [[防狼噴霧上限-1|$passage][$spraymax +=-1]]
-            </span>
-            <br>
-            <span class="dol-link">
-                [[防狼噴霧補滿|$passage][$spray = $spraymax]]
-            </span>
-            <br>
-            <span class="dol-link">
-                <!-- 难度归零保证 skulduggerycheck 必成，eventPoolOverride 跳过箱内权重随机 -->
-                [[金贞操带|Lake Ruin Box][$skulduggerydifficulty = 0, $temple_burden = 0, $eventPoolOverride = "gold chastity belt"]]
-            </span>
-            <br>
-        </details>
-
-        <!-- 變化 / 轉化 -->
-        <details>
-            <summary>變化 / 轉化特性</summary>
-            <br>
-            <span class="dol-link">
-                [[pc长翅膀|$passage][$harpy to 100,$birdFly to 1]]
-            </span>
-            <br>
-            <span class="dol-link">
-                [[去踏🐴的神殿 一键恢复贞洁誓言特质|$passage][$player.virginity.temple to true]]
-            </span>
-            <br>
-            <span class="dol-link">
-                [[去除催眠暗示|$passage][$hypnosis to 0]]
-            </span>
-            <br>
-            <span class="dol-link">
-                [[去除渴望特质|$passage][$hypnosis_traits.scream to 0]]
-            </span>
-            <br>
-            <span class="dol-link">
-                [[去除炫耀特质|$passage][$hypnosis_traits.cover to 0]]
-            </span>
-            <br>
-            <span class="dol-link">
-                [[去除异种癖特质|$passage][$hypnosis_traits.deviancy to 0]]
-            </span>
-            <br>
-            <span class="dol-link">
-                [[一键恢复全童真|$passage][$player.virginity.vaginal to true,$player.virginity.penile to true,$player.virginity.anal to true,$player.virginity.oral to true,$player.virginity.handholding to true,$player.virginity.kiss to true]]
-            </span>
-            <br>
-            <span class="dol-link">
-                [[增加🥛量+50000|$passage][$milk_volume to 50000]]
-            </span>
-            <br>
-            <span class="dol-link">
-                [[🥛量上限+50000|$passage][$milk_max to 50000]]
-            </span>
-            <br>
-            <span class="dol-link">
-                [[天使放逐次數上限(50)|$passage][$angelBanishMax to 50, $angelBanish to 50]]
-            </span>
-            <br>
-            <span class="dol-link">
-                [[吃媚药|$passage][$drugged += 1000]]
-            </span>
-            <br>
-        </details>
-
-        <!-- 動物 / 轉化 -->
-        <details>
-            <summary>動物化特性</summary>
-            <br>
-            <span class="dol-link">
-                [[猫化特性|$passage][$cat = 6]]
-            </span>
-            <br>
-            <span class="dol-link">
-                [[牛化特性|$passage][$cow = 6]]
-            </span>
-            <br>
-            <span class="dol-link">
-                [[鸟化特性|$passage][$harpy = 6, $birdFly=1]]
-            </span>
-            <br>
-            <span class="dol-link">
-                [[狼化特性|$passage][$wolfgirl = 6]]
-            </span>
-            <br>
-            <span class="dol-link">
-                [[狐化特性|$passage][$fox = 6]]
-            </span>
-            <br>
-            <span class="dol-link">
-                [[长獠牙|$passage][$transformationParts.traits.fangs to "default"]]
-            </span>
-            <br>
-        </details>
-
     </div>
 </div>
 <</widget>>
+
+<<widget "quick_yanling">><<CE_traitGuardSwitches>><</widget>>
 
 <<widget "Times_jumps">>
 

@@ -1,0 +1,626 @@
+{
+  "schemaVersion": 1,
+  "dolVersion": "0.5.13.8",
+  "domainId": "D10",
+  "presetFile": "scripts/CE_YanlingPresets_D10.js",
+  "bindings": {
+    "s1:dir:overworld-plains/loc-estate": {
+      "presetIds": [
+        "yl_d10_estate_blackjack_master_prep",
+        "yl_d10_estate_chaos_sabotage_prep",
+        "yl_d10_estate_cards_scene",
+        "yl_d10_estate_grounds_scene",
+        "yl_d10_watcher_estate_win_streak",
+        "yl_d10_guard_auto_clear_blackjack_suspicion"
+      ],
+      "notes": "雷米庄园围栏破口、混乱度、黑杰克牌局与伦恩纵火/破坏全套控制（$estate / $estatePersistent）"
+    },
+    "s1:dir:overworld-plains/loc-manors": {
+      "presetIds": [
+        "yl_d10_pub_landry_blackbox_fence_prep",
+        "yl_d10_skul_farmland_manor_usb_scene",
+        "yl_d10_watcher_blackmoney"
+      ],
+      "notes": "农田庄园潜入窃盗与兰德里敏感 U 盘（$farm_manors_usb / Farmland Manors 4）"
+    },
+    "s1:dir:overworld-town/loc-compound": {
+      "presetIds": [
+        "yl_d10_compound_infiltration_prep",
+        "yl_d10_compound_scene",
+        "yl_d10_mickey_fame_hospital_niki_compound_prep",
+        "yl_d10_watcher_compound_alarm",
+        "yl_d10_guard_auto_suppress_compound_alarm"
+      ],
+      "notes": "麋鹿街秘密基地门禁卡、警戒清零、4 摄像头任务、催情药剂出售与审讯线（$compound.* / Elk Compound）"
+    },
+    "s1:dir:overworld-town/loc-police": {
+      "presetIds": [
+        "yl_d10_crime_clear_all",
+        "yl_d10_crime_raise_wanted",
+        "yl_d10_police_computer_hack_prep",
+        "yl_d10_police_back_office_scene",
+        "yl_d10_police_community_clear",
+        "yl_d10_police_community_bent_copper_prep",
+        "yl_d10_police_station_scene",
+        "yl_d10_pillory_clear_all",
+        "yl_d10_watcher_crime_current",
+        "yl_d10_watcher_community_service",
+        "yl_d10_guard_auto_clear_wanted_crime"
+      ],
+      "notes": "巴布街警察局 10 类犯罪证据、后台电脑黑客、社区劳动与颈手枷全套系统（$crime / $police_hack / $community_service / $pillory）"
+    },
+    "s1:dir:overworld-town/loc-pub": {
+      "presetIds": [
+        "yl_d10_pub_landry_blackbox_fence_prep",
+        "yl_d10_mickey_unlock_and_ready",
+        "yl_d10_fame_all_13_cleanse_negative",
+        "yl_d10_fame_all_13_boost_positive",
+        "yl_d10_mickey_all_favors_complete_ready",
+        "yl_d10_pub_landry_scene",
+        "yl_d10_mickey_orphanage_intro_scene",
+        "yl_d10_watcher_mickey_progress",
+        "yl_d10_watcher_blackmoney",
+        "yl_d10_guard_auto_clear_community_service"
+      ],
+      "notes": "收获街酒吧兰德里销赃/黑匣子/许愿石掉包与后屋黑客 Mickey 13 项名声操控体系（$pubfame / $fame.* / $blackmoney）"
+    },
+    "s1:dir:overworld-town/skul-connudatus": {
+      "presetIds": [
+        "yl_d10_skul_connudatus_pickpocket_scene",
+        "yl_d10_watcher_blackmoney"
+      ],
+      "notes": "康努达图斯街扒窃钱包、相机与夜间醉汉偷窃（Connudatus Street Thievery）"
+    },
+    "s1:dir:overworld-town/skul-shops": {
+      "presetIds": [
+        "yl_d10_skul_shops_reset_all_registers",
+        "yl_d10_skul_shop_register_scene",
+        "yl_d10_watcher_crime_current"
+      ],
+      "notes": "全城 15 处商铺深夜撬收银机冷却重置与实景撬锁（$weekly.theft.*）"
+    },
+    "s1:dir:overworld-underground/special-smuggler": {
+      "presetIds": [
+        "yl_d10_smuggler_4routes_window_prep",
+        "yl_d10_smuggler_forest_steal_scene",
+        "yl_d10_smuggler_beach_rocks_scene",
+        "yl_d10_smuggler_bus_station_scene",
+        "yl_d10_smuggler_sewers_algae_scene",
+        "yl_d10_smuggler_den_scene",
+        "yl_d10_watcher_smuggler_route"
+      ],
+      "notes": "全地图 4 路走私者截胡窗口、最低难度重置与四路线直达（$smuggler_location / $smuggler_timer / $smuggler_stolen_stat）"
+    },
+    "s1:file:overworld-plains/loc-estate/cards.twee": {
+      "presetIds": [
+        "yl_d10_estate_blackjack_master_prep",
+        "yl_d10_estate_cards_scene",
+        "yl_d10_watcher_estate_win_streak",
+        "yl_d10_guard_auto_clear_blackjack_suspicion"
+      ],
+      "notes": "荒原庄园小屋伦恩 Blackjack 牌局、加注模式与连胜控制（Estate Cards Intro）"
+    },
+    "s1:file:overworld-plains/loc-estate/cards_widgets.twee": {
+      "presetIds": [
+        "yl_d10_estate_blackjack_master_prep",
+        "yl_d10_watcher_estate_win_streak",
+        "yl_d10_guard_auto_clear_blackjack_suspicion"
+      ],
+      "notes": "$estatePersistent 连胜、出千怀疑度与加注标记核验（initEstatePersistent / Five in a Row）"
+    },
+    "s1:file:overworld-plains/loc-estate/main.twee": {
+      "presetIds": [
+        "yl_d10_estate_chaos_sabotage_prep",
+        "yl_d10_estate_grounds_scene"
+      ],
+      "notes": "雷米庄园大院、石屋地下通道与混乱度机制（Estate / $estate.chaos）"
+    },
+    "s1:file:overworld-plains/loc-estate/manor.twee": {
+      "presetIds": [
+        "yl_d10_estate_chaos_sabotage_prep",
+        "yl_d10_estate_grounds_scene"
+      ],
+      "notes": "雷米庄园主宅潜入与护卫警戒调控（Estate Manor / $estate.security）"
+    },
+    "s1:file:overworld-plains/loc-estate/sabotage.twee": {
+      "presetIds": [
+        "yl_d10_estate_chaos_sabotage_prep",
+        "yl_d10_estate_blackjack_master_prep",
+        "yl_d10_estate_cards_scene"
+      ],
+      "notes": "伦恩牌局赌注纵火、放牛与扰乱马群破坏线（$estate.cards.fire / $estate.cards.cattle）"
+    },
+    "s1:file:overworld-plains/loc-estate/widgets.twee": {
+      "presetIds": [
+        "yl_d10_estate_chaos_sabotage_prep",
+        "yl_d10_estate_blackjack_master_prep"
+      ],
+      "notes": "estate_init 与 estate_chaos 完整字段结构核验"
+    },
+    "s1:file:overworld-plains/loc-manors/skulduggery.twee": {
+      "presetIds": [
+        "yl_d10_skul_farmland_manor_usb_scene",
+        "yl_d10_pub_landry_blackbox_fence_prep"
+      ],
+      "notes": "农田庄园潜撬事件池与地下室笔记本/U 盘（Farmland Manors Sneak / farmland_manors_4）"
+    },
+    "s1:file:overworld-plains/loc-manors/widgets.twee": {
+      "presetIds": [
+        "yl_d10_skul_farmland_manor_usb_scene",
+        "yl_d10_pub_landry_blackbox_fence_prep"
+      ],
+      "notes": "农田庄园潜入辅助与赃物结算（$blackmoney / $farm_manors_usb）"
+    },
+    "s1:file:overworld-town/loc-bus/thug.twee": {
+      "presetIds": [
+        "yl_d10_bailey_thug_calm_and_clear_traps",
+        "yl_d10_bailey_make_rent_due_and_max_thug",
+        "yl_d10_bailey_bus_thug_scene",
+        "yl_d10_guard_auto_calm_bailey_thugs"
+      ],
+      "notes": "0.5.13 贝利打手公交截击盘查与 $rentThug.anger 控制（Bus Thug Inspection Leave）"
+    },
+    "s1:file:overworld-town/loc-compound/famequest.twee": {
+      "presetIds": [
+        "yl_d10_mickey_all_favors_complete_ready",
+        "yl_d10_mickey_fame_hospital_niki_compound_prep",
+        "yl_d10_compound_scene"
+      ],
+      "notes": "Mickey 麋鹿基地 4 处伪装岩石摄像头布设任务（$pubfame.compound.cameras）"
+    },
+    "s1:file:overworld-town/loc-compound/main.twee": {
+      "presetIds": [
+        "yl_d10_compound_infiltration_prep",
+        "yl_d10_compound_scene",
+        "yl_d10_watcher_compound_alarm",
+        "yl_d10_guard_auto_suppress_compound_alarm"
+      ],
+      "notes": "麋鹿街基地潜入、药池、烟雾建筑、售卖催情药剂与地下审讯（Elk Compound / $compound.*）"
+    },
+    "s1:file:overworld-town/loc-danube-homes/skulduggery.twee": {
+      "presetIds": [
+        "yl_d10_skul_danube_manor_scene"
+      ],
+      "notes": "多瑙河街富人豪宅撬锁潜行窃盗（Danube House Sneak）"
+    },
+    "s1:file:overworld-town/loc-docks/skulduggery.twee": {
+      "presetIds": [
+        "yl_d10_docks_gold_shipment_prep",
+        "yl_d10_skul_docks_sneak_scene",
+        "yl_d10_watcher_blackmoney"
+      ],
+      "notes": "码头夜间集装箱偷盗金条任务线与 9 区货柜标记（$skul_dock / Docks Sneak Start）"
+    },
+    "s1:file:overworld-town/loc-domus-homes/skulduggery.twee": {
+      "presetIds": [
+        "yl_d10_skul_domus_lock_scene"
+      ],
+      "notes": "宅邸街（Domus）住宅夜间撬锁潜行窃盗（Domus House Lock）"
+    },
+    "s1:file:overworld-town/loc-flats/skulduggery.twee": {
+      "presetIds": [
+        "yl_d10_skul_flats_panic_room_prep",
+        "yl_d10_skul_flats_lock_scene"
+      ],
+      "notes": "巴布街公寓入室盗窃与安保密室警报逃脱（Flats Lock / flats_sneak_5 / Panic Room）"
+    },
+    "s1:file:overworld-town/loc-hospital/famequest.twee": {
+      "presetIds": [
+        "yl_d10_mickey_fame_hospital_niki_compound_prep",
+        "yl_d10_mickey_all_favors_complete_ready"
+      ],
+      "notes": "Mickey 医院前台窃取门禁卡与疯人院高阶门禁卡彩蛋（$pubfame.hospital / $asylumkeycard）"
+    },
+    "s1:file:overworld-town/loc-photography/famequest.twee": {
+      "presetIds": [
+        "yl_d10_mickey_fame_hospital_niki_compound_prep",
+        "yl_d10_mickey_niki_photo_scene",
+        "yl_d10_mickey_all_favors_complete_ready"
+      ],
+      "notes": "Mickey 潜入尼基摄影工作室取回指定模特私密照片（Photo Examine / $pubfame.niki）"
+    },
+    "s1:file:overworld-town/loc-police/arrest.twee": {
+      "presetIds": [
+        "yl_d10_crime_clear_all",
+        "yl_d10_crime_raise_wanted",
+        "yl_d10_street_police_extreme_scene",
+        "yl_d10_watcher_crime_current",
+        "yl_d10_guard_auto_clear_wanted_crime"
+      ],
+      "notes": "高通缉警方逮捕与医院/街头拘捕流程控制（$crime.*）"
+    },
+    "s1:file:overworld-town/loc-police/community.twee": {
+      "presetIds": [
+        "yl_d10_police_community_clear",
+        "yl_d10_police_community_bent_copper_prep",
+        "yl_d10_police_station_scene",
+        "yl_d10_watcher_community_service",
+        "yl_d10_guard_auto_clear_community_service"
+      ],
+      "notes": "警察局每日社区劳动与涂鸦线腐败警察揭发（$community_service / $police_graffiti）"
+    },
+    "s1:file:overworld-town/loc-police/main.twee": {
+      "presetIds": [
+        "yl_d10_police_computer_hack_prep",
+        "yl_d10_police_back_office_scene",
+        "yl_d10_police_station_scene"
+      ],
+      "notes": "警察局大厅、交出莱顿 U 盘、后台电脑登录与栽赃流程（Police Station / Police Back Office / $police_hack）"
+    },
+    "s1:file:overworld-town/loc-police/pillory.twee": {
+      "presetIds": [
+        "yl_d10_pillory_frame_whitney",
+        "yl_d10_pillory_frame_leighton",
+        "yl_d10_pillory_clear_all",
+        "yl_d10_pillory_player_start_scene",
+        "yl_d10_pillory_random_npc_scene"
+      ],
+      "notes": "悬崖街颈手枷玩家受刑、具名/随机 NPC 示众与释放控制（Police Pillory Start / $pillory.tenant）"
+    },
+    "s1:file:overworld-town/loc-police/widgets.twee": {
+      "presetIds": [
+        "yl_d10_crime_clear_all",
+        "yl_d10_police_computer_hack_prep",
+        "yl_d10_police_back_office_scene",
+        "yl_d10_watcher_blackmoney"
+      ],
+      "notes": "警局电脑消案/栽赃判定（police_computer_action）与搜身没收黑钱（seize_stolen_goods）"
+    },
+    "s1:file:overworld-town/loc-pub/fame.twee": {
+      "presetIds": [
+        "yl_d10_mickey_unlock_and_ready",
+        "yl_d10_fame_all_13_cleanse_negative",
+        "yl_d10_fame_all_13_boost_positive",
+        "yl_d10_mickey_all_favors_complete_ready",
+        "yl_d10_mickey_fame_hospital_niki_compound_prep",
+        "yl_d10_mickey_bailey_backdoor_prep",
+        "yl_d10_watcher_mickey_progress"
+      ],
+      "notes": "黑客 Mickey 全部 13 项名声增减与 12 项名声操控委托核心逻辑（$pubfame / $fame.* / $fameDecay）"
+    },
+    "s1:file:overworld-town/loc-pub/main.twee": {
+      "presetIds": [
+        "yl_d10_pub_landry_blackbox_fence_prep",
+        "yl_d10_mickey_unlock_and_ready",
+        "yl_d10_pub_landry_scene",
+        "yl_d10_mickey_orphanage_intro_scene",
+        "yl_d10_watcher_blackmoney"
+      ],
+      "notes": "酒吧主场景、兰德里黑匣子消案、销赃、警方密码、庄园破口与艾弗里许愿石线（Pub Landry）"
+    },
+    "s1:file:overworld-town/loc-pub/seduction.twee": {
+      "presetIds": [
+        "yl_d10_pub_landry_blackbox_fence_prep",
+        "yl_d10_pub_landry_scene",
+        "yl_d10_fame_all_13_cleanse_negative"
+      ],
+      "notes": "酒吧搭讪私娼追踪清零（$pubwhore / $pubattack）与名声洗白"
+    },
+    "s1:file:overworld-town/loc-shop/stolenClothes.twee": {
+      "presetIds": [
+        "yl_d10_crime_clear_all",
+        "yl_d10_skul_shops_reset_all_registers"
+      ],
+      "notes": "服装店顺手牵羊/夜潜被抓封禁天数与警觉重置（$clothingShop.ban / banExtension / spotted）"
+    },
+    "s1:file:overworld-town/loc-temple/bailey.twee": {
+      "presetIds": [
+        "yl_d10_bailey_thug_calm_and_clear_traps",
+        "yl_d10_bailey_temple_conflict_scene",
+        "yl_d10_guard_auto_calm_bailey_thugs"
+      ],
+      "notes": "圣殿贝利讨债对峙与拒付欠款清理（Temple Bailey Intro Nod / $temple_bailey_known / $baileyRefusedToPay）"
+    },
+    "s1:file:overworld-town/skul-connudatus/main.twee": {
+      "presetIds": [
+        "yl_d10_skul_connudatus_pickpocket_scene",
+        "yl_d10_watcher_blackmoney"
+      ],
+      "notes": "康努达图斯街钱包/相机/醉汉偷窃完整事件入口（Connudatus Street Thievery）"
+    },
+    "s1:file:overworld-town/skul-shops/main.twee": {
+      "presetIds": [
+        "yl_d10_skul_shops_reset_all_registers",
+        "yl_d10_skul_shop_register_scene"
+      ],
+      "notes": "全部 15 家商铺夜间撬收银机本周冷却重置与实景撬锁（$weekly.theft.*）"
+    },
+    "s1:file:overworld-town/skul-shops/widgets.twee": {
+      "presetIds": [
+        "yl_d10_skul_shops_reset_all_registers",
+        "yl_d10_crime_clear_all"
+      ],
+      "notes": "商铺撬收银机夜巡保安拦截后置消案与诡术准备（skulshopevents）"
+    },
+    "s1:file:overworld-underground/special-smuggler/main.twee": {
+      "presetIds": [
+        "yl_d10_smuggler_4routes_window_prep",
+        "yl_d10_smuggler_forest_steal_scene",
+        "yl_d10_smuggler_beach_rocks_scene",
+        "yl_d10_smuggler_bus_station_scene",
+        "yl_d10_smuggler_sewers_algae_scene",
+        "yl_d10_watcher_smuggler_route"
+      ],
+      "notes": "走私者森林/海滩/公交/下水道四路截胡窃取发光金属管（Smuggler Forest / Smuggler Steal）"
+    },
+    "s1:file:overworld-underground/special-smuggler/widgets.twee": {
+      "presetIds": [
+        "yl_d10_smuggler_4routes_window_prep",
+        "yl_d10_watcher_smuggler_route"
+      ],
+      "notes": "走私者护卫人数/诡术难度重置与发光管赃物机制（$smuggler_stolen_stat / $blackmoney）"
+    },
+    "s2:quest:community_service": {
+      "presetIds": [
+        "yl_d10_police_community_clear",
+        "yl_d10_police_community_bent_copper_prep",
+        "yl_d10_watcher_community_service",
+        "yl_d10_guard_auto_clear_community_service"
+      ],
+      "notes": "questmarkers.js community service（6:00-20:00）定时提醒的清理、收官与按日守护"
+    },
+    "s2:quest:wren_heist": {
+      "presetIds": [
+        "yl_d10_wren_danube_heist_prep",
+        "yl_d10_wren_danube_heist_scene"
+      ],
+      "notes": "questmarkers.js wren heist（19:00-21:00 多瑙河街集合）一键就绪与接单直达（$wrenHeist / $wrenHeistDance）"
+    },
+    "s2:quest:smugglers": {
+      "presetIds": [
+        "yl_d10_smuggler_4routes_window_prep",
+        "yl_d10_smuggler_forest_steal_scene",
+        "yl_d10_smuggler_beach_rocks_scene",
+        "yl_d10_smuggler_bus_station_scene",
+        "yl_d10_smuggler_sewers_algae_scene",
+        "yl_d10_watcher_smuggler_route"
+      ],
+      "notes": "questmarkers.js smugglers（21:00-24:00 货运窗口）四路激活与路线监控"
+    },
+    "s3:debug:Main:24:make_rent_due": {
+      "presetIds": [
+        "yl_d10_bailey_make_rent_due_and_max_thug",
+        "yl_d10_bailey_thug_calm_and_clear_traps"
+      ],
+      "notes": "debug-menu.js Make Rent Due（$rentTime=-1）正向触发与反向清零"
+    },
+    "s3:debug:Main:25:max_thug_anger": {
+      "presetIds": [
+        "yl_d10_bailey_make_rent_due_and_max_thug",
+        "yl_d10_bailey_thug_calm_and_clear_traps",
+        "yl_d10_watcher_bailey_thug_anger",
+        "yl_d10_guard_auto_calm_bailey_thugs"
+      ],
+      "notes": "debug-menu.js Max Thug Anger（$rentThug={anger:5,angerCountdown:0,traps:[]}）调控、监控与守护"
+    },
+    "s3:debug:Events:32:bailey_test": {
+      "presetIds": [
+        "yl_d10_bailey_rent_intro_scene",
+        "yl_d10_bailey_bus_thug_scene"
+      ],
+      "notes": "debug-menu.js Bailey Test 关联贝利每周讨租与公交打手拦截直达"
+    },
+    "s3:debug:Events:39:robin_pillory_watch": {
+      "presetIds": [
+        "yl_d10_pillory_robin_watch_scene",
+        "yl_d10_pillory_clear_all"
+      ],
+      "notes": "debug-menu.js Robin Pillory Watch 罗宾颈手枷围观营救直达与释放"
+    },
+    "s3:debug:Events:50:police_pillory_start": {
+      "presetIds": [
+        "yl_d10_pillory_player_start_scene"
+      ],
+      "notes": "debug-menu.js Police Pillory Start 玩家押送颈手枷起始场景直达"
+    },
+    "s3:debug:Events:51:put_whitney_in_the_pillory": {
+      "presetIds": [
+        "yl_d10_pillory_frame_whitney"
+      ],
+      "notes": "debug-menu.js Put Whitney in the Pillory（$framed='whitney' / 校门逮捕入枷前置）"
+    },
+    "s3:debug:Events:52:put_leighton_in_the_pillory": {
+      "presetIds": [
+        "yl_d10_pillory_frame_leighton"
+      ],
+      "notes": "debug-menu.js Put Leighton in the Pillory（$framed='leighton' / $headpolice=1 校门逮捕入枷前置）"
+    },
+    "s3:debug:Events:53:clear_the_pillory": {
+      "presetIds": [
+        "yl_d10_pillory_clear_all"
+      ],
+      "notes": "debug-menu.js Clear the Pillory 清空悬崖街颈手枷并释放具名/随机 NPC 与罗宾"
+    },
+    "s3:debug:Events:54:put_random_npc_in_the_pillory": {
+      "presetIds": [
+        "yl_d10_pillory_random_npc_scene"
+      ],
+      "notes": "debug-menu.js Put random NPC in the Pillory 随机 NPC 颈手枷示众围观直达"
+    },
+    "s3:debug:Events:71:street_police_extreme": {
+      "presetIds": [
+        "yl_d10_street_police_extreme_scene",
+        "yl_d10_crime_raise_wanted"
+      ],
+      "notes": "debug-menu.js Street Police Extreme 高通缉街头警察极端盘查直达"
+    },
+    "s3:debug:Events:77:history_class_pillory": {
+      "presetIds": [
+        "yl_d10_pillory_history_class_scene"
+      ],
+      "notes": "debug-menu.js History Class Pillory 历史课颈手枷事件直达"
+    },
+    "s3:debug:Events:92:estate": {
+      "presetIds": [
+        "yl_d10_estate_chaos_sabotage_prep",
+        "yl_d10_estate_grounds_scene"
+      ],
+      "notes": "debug-menu.js Estate 荒原雷米庄园大院整备与直达"
+    },
+    "s3:debug:Events:95:bailey_selling_robin": {
+      "presetIds": [
+        "yl_d10_bailey_selling_robin_prep",
+        "yl_d10_bailey_rent_intro_scene"
+      ],
+      "notes": "debug-menu.js Bailey selling Robin（$baileydefeatedchain=3 / $robinpaid=1 / $robinromance=1）精确复刻"
+    },
+    "s3:debug:Character:38:crime_up": {
+      "presetIds": [
+        "yl_d10_crime_raise_wanted",
+        "yl_d10_watcher_crime_current"
+      ],
+      "notes": "debug-menu.js Crime Up 拉高通缉犯罪证据至 6500"
+    },
+    "s3:debug:Character:39:crime_down": {
+      "presetIds": [
+        "yl_d10_crime_clear_all",
+        "yl_d10_guard_auto_clear_wanted_crime"
+      ],
+      "notes": "debug-menu.js Crime Down 全 10 类犯罪证据清零与防通缉守护"
+    },
+    "s3:cheat:cheats_characterstats:fame_crime_crime_events": {
+      "presetIds": [
+        "yl_d10_crime_clear_all",
+        "yl_d10_fame_all_13_cleanse_negative",
+        "yl_d10_fame_all_13_boost_positive",
+        "yl_d10_watcher_crime_current",
+        "yl_d10_guard_auto_clear_wanted_crime"
+      ],
+      "notes": "cheats.twee 全 10 类犯罪度清零、通缉事件清空与全 13 项名声操控"
+    },
+    "s4:feat:five_in_a_row": {
+      "presetIds": [
+        "yl_d10_estate_blackjack_master_prep",
+        "yl_d10_estate_cards_scene",
+        "yl_d10_watcher_estate_win_streak"
+      ],
+      "notes": "成就「Five in a Row」：$estatePersistent.winStreak=4 听牌与庄园 Blackjack 牌局直达"
+    },
+    "s4:feat:laughingstock": {
+      "presetIds": [
+        "yl_d10_police_computer_hack_prep",
+        "yl_d10_police_back_office_scene",
+        "yl_d10_pillory_frame_whitney",
+        "yl_d10_pillory_frame_leighton"
+      ],
+      "notes": "成就「Laughingstock」：警局后台电脑栽赃惠特尼/莱顿入枷全流程"
+    },
+    "s4:feat:you_re_the_laughingstock": {
+      "presetIds": [
+        "yl_d10_pillory_player_start_scene"
+      ],
+      "notes": "成就「You're the Laughingstock」：玩家被押送悬崖街颈手枷直达"
+    },
+    "s4:feat:illicit_science": {
+      "presetIds": [
+        "yl_d10_compound_infiltration_prep",
+        "yl_d10_compound_scene"
+      ],
+      "notes": "成就「Illicit Science」：发现并潜入麋鹿街秘密基地（$compound.discovered / Elk Compound）"
+    },
+    "s4:feat:mouth_sealed_shut": {
+      "presetIds": [
+        "yl_d10_compound_infiltration_prep",
+        "yl_d10_compound_scene"
+      ],
+      "notes": "成就「Mouth Sealed Shut」：麋鹿街秘密基地地下审讯脱身前置（诡术 600 + 基地直达）"
+    },
+    "s4:feat:neck_deep": {
+      "presetIds": [
+        "yl_d10_compound_infiltration_prep",
+        "yl_d10_compound_scene"
+      ],
+      "notes": "成就「Neck Deep」：麋鹿街催情药剂工坊与药池潜伏线"
+    },
+    "s4:feat:sour_dealing": {
+      "presetIds": [
+        "yl_d10_bailey_selling_robin_prep",
+        "yl_d10_bailey_rent_intro_scene"
+      ],
+      "notes": "成就「Sour Dealing」：解锁兴奋剂毒贩帮派与贝利讨债营救线（$stimdealerknown=1）"
+    },
+    "s4:feat:leverage": {
+      "presetIds": [
+        "yl_d10_smuggler_den_scene"
+      ],
+      "notes": "成就「Leverage」：走私者岩洞地下酒馆持刀威慑脱身直达（Smuggler Pub Intro）"
+    },
+    "s4:feat:employee_benefits": {
+      "presetIds": [
+        "yl_d10_docks_gold_shipment_prep",
+        "yl_d10_skul_docks_sneak_scene"
+      ],
+      "notes": "成就「Employee Benefits」：全 9 区标明已知金条货柜（$skul_dock[区]={contents:'gold',state:'known'}）+ 码头夜潜直达"
+    },
+    "s4:feat:slippery": {
+      "presetIds": [
+        "yl_d10_estate_chaos_sabotage_prep",
+        "yl_d10_moor_remy_goons_scene"
+      ],
+      "notes": "成就「Slippery」：荒原雷米打手围追脱逃直达（Moor Abduction）"
+    },
+    "s4:feat:trading_dignity": {
+      "presetIds": [
+        "yl_d10_estate_blackjack_master_prep",
+        "yl_d10_estate_cards_scene"
+      ],
+      "notes": "成就「Trading Dignity」：荒原庄园牌局小屋伦恩及其手下开局直达"
+    },
+    "s4:feat:into_the_sunset": {
+      "presetIds": [
+        "yl_d10_estate_chaos_sabotage_prep",
+        "yl_d10_moor_remy_goons_scene"
+      ],
+      "notes": "成就「Into the Sunset」：备妥农路骑马击退雷米打手满额体格/手艺/照料检定"
+    },
+    "s4:feat:bent_copper": {
+      "presetIds": [
+        "yl_d10_police_community_bent_copper_prep",
+        "yl_d10_police_station_scene"
+      ],
+      "notes": "成就「Bent Copper」：社区劳动刷墙线受贿事件阶段（$police_graffiti=3）+ 诡术 500 / 意识 250 前置"
+    },
+    "s4:feat:social_contract": {
+      "presetIds": [
+        "yl_d10_police_community_bent_copper_prep",
+        "yl_d10_police_community_clear",
+        "yl_d10_watcher_community_service"
+      ],
+      "notes": "成就「Social Contract」：社区劳动设为最后 1 天即刻收官（$community_service=1）与天数监控"
+    },
+    "s4:feat:slip_through_the_backdoor": {
+      "presetIds": [
+        "yl_d10_mickey_bailey_backdoor_prep"
+      ],
+      "notes": "成就「Slip Through the Backdoor」：Mickey 清空贝利名单并激活收获街打手脱身战（$pubfame.bailey.fight='ready'）"
+    },
+    "s4:feat:thugged_it_out": {
+      "presetIds": [
+        "yl_d10_bailey_make_rent_due_and_max_thug",
+        "yl_d10_bailey_thug_confront_scene",
+        "yl_d10_watcher_bailey_thug_anger"
+      ],
+      "notes": "成就「Thugged It Out」：0.5.13 贝利打手怒火 Lv.5 与街头多小队当面围堵直达（thugconfront）"
+    },
+    "s4:feat:sins_of_the_past": {
+      "presetIds": [
+        "yl_d10_mayor_secret_computer_scene"
+      ],
+      "notes": "成就「Sins of the Past」：直达市政厅镇长奎因电脑揭露黑麋鹿与贝利交易邮件（Town Hall Computer）"
+    },
+    "s4:feat:panic_room": {
+      "presetIds": [
+        "yl_d10_skul_flats_panic_room_prep",
+        "yl_d10_skul_flats_lock_scene"
+      ],
+      "notes": "成就「Panic Room」：巴布街公寓安保铁闸陷阱触发与窗台绳降逃脱前置及直达（Flats Lock）"
+    },
+    "s4:feat:player_of_the_match": {
+      "presetIds": [
+        "yl_d10_wren_danube_heist_prep",
+        "yl_d10_wren_danube_heist_scene"
+      ],
+      "notes": "成就「Player of the Match」：伦恩多瑙河街豪宅劫案 19:00 就绪与窃取签名板球（$wrenHeist / $wrenHeistCricketBall）"
+    }
+  }
+}

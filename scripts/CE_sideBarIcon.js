@@ -436,7 +436,7 @@ Macro.add('CE_CheatExtendedVersion', {
         { id: 'quickTab', title: '左側快捷', onClick: () => CE_renderSettings('<<swich>>') },
         { id: 'teleport', title: '空間節點', onClick: () => CE_renderSettings('<<swich_teleportation>>') },
         { id: 'fullMapTeleport', title: '全圖傳送', onClick: () => CE_renderSettings('<<CE_fullMapTeleportPanel>>') },
-        { id: 'yanling', title: '言靈集', onClick: () => CE_renderSettings('<<swich_yanling>>') },
+        { id: 'yanling', title: '言灵', onClick: () => CE_renderSettings('<<swich_yanling>>') },
         { id: 'statControl', title: '狀態控制', onClick: () => CE_renderSettings('<<CE_statControlPanel>>') },
         { id: 'purity', title: '純潔永駐', onClick: () => CE_renderSettings('<<CE_purityControl>>') },
         { id: 'damage', title: '傷害倍數', onClick: () => CE_renderSettings('<<CE_damageMultiplier>>') },
@@ -462,7 +462,7 @@ Macro.add('CE_CheatExtendedVersion', {
         { id: 'pcPreg', title: 'PC懷孕', onClick: () => CE_renderSettings('<<CE_Pregnancy>>') },
         { id: 'parasitePreg', title: '寄生物懷孕控制', onClick: () => CE_renderSettings('<<CE_parasiteControl>>') },
         { id: 'autoWarm', title: '自動調溫', onClick: () => CE_renderSettings('<<auto_clothes_Warmth>>') },
-        { id: 'quickYanling', title: '快速言靈', onClick: () => CE_renderSettings('<<quick_yanling>>') },
+        { id: 'traitGuardSwitches', title: '特质与守护开关', onClick: () => CE_renderSettings('<<CE_traitGuardSwitches>>') },
         { id: 'farmCheat', title: '农场助手', onClick: () => CE_renderSettings(`<<CE_farmCheatPanel>>`) },
         { id: 'featUnlocker', title: '成就解锁器', onClick: () => CE_renderSettings(`<<CE_FeatUnlockerPanel>>`) },
 
