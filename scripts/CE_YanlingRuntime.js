@@ -39,7 +39,15 @@
 })(typeof window !== "undefined" ? window : globalThis, function () {
     "use strict";
 
-    const FORBIDDEN_SEGMENTS = new Set(["__proto__", "constructor", "prototype"]);
+    const FORBIDDEN_SEGMENTS = new Set([
+        "__proto__",
+        "constructor",
+        "prototype",
+        "__defineGetter__",
+        "__defineSetter__",
+        "__lookupGetter__",
+        "__lookupSetter__",
+    ]);
     const VALID_GUARD_OPS = new Set([">", ">=", "<", "<=", "=", "!="]);
     const GUARD_OP_ALIASES = Object.freeze({
         "==": "=",
@@ -843,36 +851,67 @@
                 : steps.some(s => registry.getActionBlock(s.blockId)?.executionKind === "scene-jump");
             const executionKind = isSceneJump ? "scene-jump" : "instant";
 
-            // Scene-jump guardrail during combat or active Scene Sandbox
-            const inCombat = Number(V?.combat) === 1;
+            // Scene-jump guardrail during combat or active Scene Sandbox (never calls native window.confirm)
+            const inCombat = V?.combat === true || Number(V?.combat) === 1;
             const inSandbox = Boolean(host?.setup?.CEStorySandbox?.isActive?.());
             if (isSceneJump && (inCombat || inSandbox) && execOpts.confirmed !== true) {
+                const confirmReason = inCombat && inSandbox
+                    ? "combat_and_sandbox"
+                    : (inCombat ? "combat" : "sandbox");
                 const contextLabel = inCombat && inSandbox
-                    ? "战斗且沙盒试玩中"
-                    : (inCombat ? "战斗中" : "沙盒试玩中");
-                const promptText = `当前正处于${contextLabel}，执行「${item.name}」会触发场景跳转且无法单步撤销。确定继续吗？`;
-                let confirmed = false;
+                    ? "战斗且沙盒试玩状态"
+                    : (inCombat ? "战斗状态" : "沙盒试玩状态");
+                const confirmMessage = `当前处于${contextLabel}，触发「${item.name}」将发生场景跳转，可能导致状态切换且无法单步撤销，是否继续？`;
+
                 if (typeof execOpts.confirmSceneJump === "function") {
-                    confirmed = execOpts.confirmSceneJump({ item, prompt: promptText, inCombat, inSandbox }) === true;
-                } else if (typeof host?.confirm === "function") {
-                    confirmed = host.confirm(promptText) === true;
-                }
-                if (!confirmed) {
-                    const cancelRes = {
+                    const confirmed = execOpts.confirmSceneJump({
+                        item,
+                        prompt: confirmMessage,
+                        confirmMessage,
+                        confirmReason,
+                        inCombat,
+                        inSandbox,
+                    }) === true;
+                    if (!confirmed) {
+                        const cancelRes = {
+                            ok: false,
+                            cancelled: true,
+                            needsConfirmation: true,
+                            confirmReason,
+                            confirmMessage,
+                            inCombat,
+                            inSandbox,
+                            executionKind,
+                            undoable: false,
+                            actionId: item.id || "",
+                            actionName: item.name || "未命名言灵",
+                            changes: [],
+                            stepResults: [],
+                            summary: `已取消执行「${item.name}」（${contextLabel}）`,
+                            timestamp: Date.now(),
+                        };
+                        lastResult = cancelRes;
+                        notify({ type: "cancel", result: cancelRes });
+                        return cancelRes;
+                    }
+                } else {
+                    return {
                         ok: false,
-                        cancelled: true,
+                        cancelled: false,
+                        needsConfirmation: true,
+                        confirmReason,
+                        confirmMessage,
+                        inCombat,
+                        inSandbox,
                         executionKind,
                         undoable: false,
                         actionId: item.id || "",
                         actionName: item.name || "未命名言灵",
                         changes: [],
                         stepResults: [],
-                        summary: `已取消执行「${item.name}」（${contextLabel}）`,
+                        summary: confirmMessage,
                         timestamp: Date.now(),
                     };
-                    lastResult = cancelRes;
-                    notify({ type: "cancel", result: cancelRes });
-                    return cancelRes;
                 }
             }
 
