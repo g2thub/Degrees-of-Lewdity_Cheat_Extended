@@ -1512,6 +1512,344 @@ margin: 0;                /* 消除額外 margin */
     flex: 0 0 auto;
 }
 
+/* ==========================================================================
+   Yanling Share Code Export/Import, Security Review & Local Library Reset
+   ========================================================================== */
+
+.CE-yanling-share-view {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.CE-yanling-share-section {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.CE-yanling-share-section-title {
+    font-weight: 700;
+    font-size: 1em;
+    color: #f0f4fa;
+}
+
+.CE-yanling-share-hint {
+    font-size: 0.86em;
+    color: #b7c5d8;
+    line-height: 1.45;
+}
+
+.CE-yanling-share-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.CE-yanling-share-export-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.CE-yanling-share-export-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.16);
+}
+
+.CE-yanling-share-item-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    flex: 1 1 auto;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.CE-yanling-share-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.CE-yanling-share-item-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.CE-yanling-share-item-name {
+    font-weight: 600;
+    color: #f2f6fc;
+    word-break: break-word;
+}
+
+.CE-yanling-share-item-summary {
+    font-size: 0.82em;
+    color: #aebcd0;
+    word-break: break-word;
+}
+
+.CE-yanling-share-empty {
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px dashed rgba(255, 255, 255, 0.16);
+    color: #aebcd0;
+    font-size: 0.88em;
+}
+
+.CE-yanling-share-textarea {
+    width: 100%;
+    min-height: 76px;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.32);
+    color: #e6eef9;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82em;
+    resize: vertical;
+}
+
+.CE-yanling-share-quick-textarea {
+    min-height: 56px;
+}
+
+.CE-yanling-share-export-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.CE-yanling-share-status {
+    font-size: 0.85em;
+    color: #bfe8bf;
+}
+
+.CE-yanling-share-status-error {
+    color: #ff9c9c;
+}
+
+.CE-yanling-share-error {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(235, 92, 92, 0.65);
+    background: rgba(235, 92, 92, 0.14);
+    color: #ffd0d0;
+    font-size: 0.88em;
+    line-height: 1.45;
+}
+
+.CE-yanling-share-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(110, 168, 254, 0.4);
+    background: rgba(18, 28, 44, 0.55);
+}
+
+.CE-yanling-share-preview-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.CE-yanling-share-preview-summary-ok {
+    font-size: 0.88em;
+    font-weight: 600;
+    color: #cbe8ff;
+}
+
+.CE-yanling-share-preview-summary-warn {
+    font-size: 0.88em;
+    font-weight: 600;
+    color: #ffbbbb;
+}
+
+.CE-yanling-share-conflict-control {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.CE-yanling-share-preview-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.CE-yanling-share-preview-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 9px 11px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.CE-yanling-share-high-risk {
+    border: 1px solid rgba(235, 78, 78, 0.85);
+    background: rgba(220, 48, 48, 0.14);
+}
+
+.CE-yanling-share-preview-item-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.CE-yanling-share-preview-name {
+    font-weight: 700;
+    color: #f4f7fc;
+    word-break: break-word;
+}
+
+.CE-yanling-share-preview-summary {
+    font-size: 0.86em;
+    color: #cad6e6;
+    line-height: 1.45;
+    word-break: break-word;
+}
+
+.CE-yanling-share-conflict-notice {
+    padding: 5px 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(235, 190, 74, 0.55);
+    background: rgba(235, 190, 74, 0.12);
+    color: #ffe6a3;
+    font-size: 0.83em;
+}
+
+.CE-yanling-share-conflict-overwrite {
+    border-color: rgba(235, 108, 74, 0.72);
+    background: rgba(235, 108, 74, 0.16);
+    color: #ffc5b3;
+}
+
+.CE-yanling-share-high-risk-warning {
+    padding: 6px 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(240, 86, 86, 0.75);
+    background: rgba(240, 64, 64, 0.18);
+    color: #ffd3d3;
+    font-size: 0.84em;
+    font-weight: 600;
+}
+
+.CE-yanling-share-source {
+    margin: 0;
+    padding: 8px 10px;
+    border-radius: 5px;
+    border: 1px solid rgba(240, 96, 96, 0.5);
+    background: rgba(12, 8, 12, 0.72);
+    color: #ffe2e2;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82em;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.CE-yanling-share-preview-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.CE-yanling-share-quickbar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.CE-yanling-share-quickbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.CE-yanling-share-quick-select {
+    flex: 1 1 180px;
+    min-width: 140px;
+}
+
+.CE-yanling-share-quick-output {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.CE-yanling-reset-section {
+    border-color: rgba(235, 92, 92, 0.45);
+    background: rgba(235, 72, 72, 0.06);
+}
+
+.CE-yanling-reset-confirm {
+    margin-top: 6px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(240, 86, 86, 0.8);
+    background: rgba(220, 44, 44, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.CE-yanling-reset-confirm-text {
+    color: #ffd5d5;
+    font-size: 0.88em;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.CE-yanling-reset-confirm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+@media (max-width: 640px) {
+    .CE-yanling-share-export-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .CE-yanling-share-quickbar-row .CE-yanling-share-quick-select {
+        flex: 1 1 100%;
+    }
+}
+
 /* Scene-Jump Inline Confirmation Banner (Main Panel & Sidebar) */
 .CE-yanling-confirm-banner {
     display: flex;
