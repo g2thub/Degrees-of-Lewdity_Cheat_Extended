@@ -72,6 +72,7 @@
     "scripts/CE_YanlingPresets.js",
     "scripts/CE_YanlingPresets_D01.js",
     "scripts/CE_YanlingPresets_D05.js",
+    "scripts/CE_YanlingPresets_D08.js",
     "scripts/CE_YanlingUI.js"
   ],
   "tweeFileList": [
