@@ -1,0 +1,1073 @@
+{
+  "schemaVersion": 1,
+  "dolVersion": "0.5.13.8",
+  "domainId": "D03",
+  "presetFile": "scripts/CE_YanlingPresets_D03.js",
+  "bindings": {
+    "s1:dir:base-clothing": {
+      "presetIds": [
+        "yl_d03_clothes_dry_and_repair",
+        "yl_d03_wardrobe_open_portable",
+        "yl_d03_wardrobe_unlock_all_and_max_space",
+        "yl_d03_portal_panties_activate",
+        "yl_d03_forest_shop_unlock_all_special_clothes",
+        "yl_d03_watcher_clothing_wetness",
+        "yl_d03_watcher_clothing_integrity",
+        "yl_d03_guard_auto_dry_and_repair"
+      ],
+      "notes": "base-clothing 全槽位服装耐久/湿透、衣柜、传送内裤与特殊服装解锁综合控制与守护"
+    },
+    "s1:dir:overworld-forest/loc-forestshop": {
+      "presetIds": [
+        "yl_d03_forest_shop_unlock_all_special_clothes",
+        "yl_d03_forest_shop_visit",
+        "yl_d03_forest_shop_hunt_trial",
+        "yl_d03_gwylan_chastity_removal_scene",
+        "yl_d03_watcher_gwylan_love"
+      ],
+      "notes": "森林商店 136 件特殊服装全解锁、柜台选购、寻钥试炼、贞操带摘除与格威兰好感监控"
+    },
+    "s1:dir:overworld-town/loc-adultshop": {
+      "presetIds": [
+        "yl_d03_adult_shop_unlock_and_progress",
+        "yl_d03_adult_shop_opening_event",
+        "yl_d03_adult_shop_visit",
+        "yl_d03_sextoys_unlock_all",
+        "yl_d03_sextoys_open_inventory",
+        "yl_d03_strapon_gift_pack_for_lis",
+        "yl_d03_watcher_adult_shop_progress",
+        "yl_d03_watcher_lube_stock"
+      ],
+      "notes": "情趣商店翻新进度、盛大开业、22 种情趣玩具背包全解锁与穿戴式假阳具赠礼"
+    },
+    "s1:dir:overworld-town/loc-shop": {
+      "presetIds": [
+        "yl_d03_shop_clothing_centre",
+        "yl_d03_shop_hairdressers",
+        "yl_d03_shop_cosmetics_store",
+        "yl_d03_shop_tattoo_parlour",
+        "yl_d03_shop_furniture",
+        "yl_d03_shop_tailor",
+        "yl_d03_shop_pet",
+        "yl_d03_shop_toy",
+        "yl_d03_shop_supermarket",
+        "yl_d03_shop_clear_bans_and_stolen",
+        "yl_d03_watcher_furniture_owned"
+      ],
+      "notes": "购物中心全 9 大子店铺直达、失窃/封禁解除与家具收藏监控"
+    },
+    "s1:file:03-JavaScript/base-clothing.js": {
+      "presetIds": [
+        "yl_d03_clothes_dry_and_repair",
+        "yl_d03_clothes_soak_wet",
+        "yl_d03_clothes_damage_test",
+        "yl_d03_watcher_clothing_wetness",
+        "yl_d03_watcher_clothing_integrity",
+        "yl_d03_guard_auto_dry_and_repair"
+      ],
+      "notes": "核验 $worn.*.integrity 与湿透变量 ($upperwet/$lowerwet/$overupperwet 等) 控制与自动修复守护"
+    },
+    "s1:file:03-JavaScript/clothing-shop-v2.js": {
+      "presetIds": [
+        "yl_d03_shop_clothing_centre",
+        "yl_d03_wardrobe_unlock_all_and_max_space"
+      ],
+      "notes": "新版服装店直达与 V.wardrobes.*.shopSend 跨衣柜直发解锁"
+    },
+    "s1:file:03-JavaScript/eyes-related.js": {
+      "presetIds": [
+        "yl_d03_appearance_hair_eyes_makeup_pubic",
+        "yl_d03_shop_cosmetics_store",
+        "yl_d03_mirror_quick_open",
+        "yl_d03_watcher_allure"
+      ],
+      "notes": "核验 V.leftEyeColour / V.rightEyeColour 瞳色与化妆品店美瞳选购"
+    },
+    "s1:file:03-JavaScript/furniture.js": {
+      "presetIds": [
+        "yl_d03_furniture_bedroom_deluxe",
+        "yl_d03_shop_furniture",
+        "yl_d03_watcher_furniture_owned"
+      ],
+      "notes": "核验 setup.furniture 合法 ID 写入 V.furniture.bedroom.* 与 V.furnitureLog，同步 V.wardrobe.space"
+    },
+    "s1:file:03-JavaScript/sexShopMenu.js": {
+      "presetIds": [
+        "yl_d03_sextoys_unlock_all",
+        "yl_d03_strapon_gift_pack_for_lis",
+        "yl_d03_adult_shop_visit"
+      ],
+      "notes": "严格按 sexShopOnBuyClick / sexShopOnGiftClick 结构补齐 22 种情趣玩具与 6 位 NPC 假阳具赠礼"
+    },
+    "s1:file:03-JavaScript/sexToysInventory.js": {
+      "presetIds": [
+        "yl_d03_sextoys_unlock_all",
+        "yl_d03_sextoys_open_inventory",
+        "yl_d03_watcher_lube_stock"
+      ],
+      "notes": "V.player.inventory.sextoys 背包直达 (Sextoys Inventory) 与润滑剂存量监控"
+    },
+    "s1:file:03-JavaScript/sextoys.js": {
+      "presetIds": [
+        "yl_d03_sextoys_unlock_all",
+        "yl_d03_strapon_gift_pack_for_lis",
+        "yl_d03_watcher_lube_stock"
+      ],
+      "notes": "覆盖情趣玩具与穿戴式假阳具基础定义与随身存量监控"
+    },
+    "s1:file:03-JavaScript/skin.js": {
+      "presetIds": [
+        "yl_d03_tanning_sunscreen_and_freckles",
+        "yl_d03_beach_tanning_scene",
+        "yl_d03_watcher_allure"
+      ],
+      "notes": "核验 V.options.tanLines、V.settings.tanningDifficulty、V.player.skin.tanningBonus/sunscreen/freckles"
+    },
+    "s1:file:04-Variables/hair-defs.js": {
+      "presetIds": [
+        "yl_d03_appearance_hair_eyes_makeup_pubic",
+        "yl_d03_shop_hairdressers",
+        "yl_d03_watcher_allure"
+      ],
+      "notes": "核验 V.hairlength / V.fringelength / V.hairColourStyle / V.hairFringeColourStyle"
+    },
+    "s1:file:04-Variables/hair-styles.twee": {
+      "presetIds": [
+        "yl_d03_appearance_hair_eyes_makeup_pubic",
+        "yl_d03_shop_hairdressers",
+        "yl_d03_mirror_quick_open"
+      ],
+      "notes": "发型长度设置、理发店直达与镜子造型整理"
+    },
+    "s1:file:04-Variables/shop.js": {
+      "presetIds": [
+        "yl_d03_shop_clothing_centre",
+        "yl_d03_shop_clear_bans_and_stolen",
+        "yl_d03_adult_shop_unlock_and_progress",
+        "yl_d03_watcher_adult_shop_progress"
+      ],
+      "notes": "全商店营业时段切换、封禁清零与情趣商店解锁状态"
+    },
+    "s1:file:base-clothing/ClothesItem.js": {
+      "presetIds": [
+        "yl_d03_clothes_dry_and_repair",
+        "yl_d03_clothes_damage_test",
+        "yl_d03_watcher_clothing_integrity",
+        "yl_d03_guard_auto_dry_and_repair"
+      ],
+      "notes": "遵循 ClothesItem 对象契约，仅安全操作标量 integrity / cursed 与 type 数组"
+    },
+    "s1:file:base-clothing/captiontext.twee": {
+      "presetIds": [
+        "yl_d03_clothes_dry_and_repair",
+        "yl_d03_watcher_clothing_wetness",
+        "yl_d03_watcher_clothing_integrity",
+        "yl_d03_guard_auto_dry_and_repair"
+      ],
+      "notes": "侧边栏服装湿透与耐久状态实时监控及自动烘干修复守护"
+    },
+    "s1:file:base-clothing/clothing-face.js": {
+      "presetIds": [
+        "yl_d03_restraints_unbind_all",
+        "yl_d03_clothes_dry_and_repair",
+        "yl_d03_guard_auto_unbind_and_unlock_chastity"
+      ],
+      "notes": "面部槽位（口球/眼罩）耐久修复与 V.worn.face.cursed 安全解除"
+    },
+    "s1:file:base-clothing/clothing-feet.js": {
+      "presetIds": [
+        "yl_d03_restraints_unbind_all",
+        "yl_d03_clothes_dry_and_repair",
+        "yl_d03_guard_auto_unbind_and_unlock_chastity"
+      ],
+      "notes": "鞋履与脚镣槽位耐久修复、V.feetuse 解绑及 V.worn.feet.cursed 解除"
+    },
+    "s1:file:base-clothing/clothing-genitals.js": {
+      "presetIds": [
+        "yl_d03_restraints_unbind_all",
+        "yl_d03_chastity_weaken_integrity",
+        "yl_d03_temple_chastity_service_scene",
+        "yl_d03_gwylan_chastity_removal_scene",
+        "yl_d03_guard_auto_unbind_and_unlock_chastity"
+      ],
+      "notes": "贞操带/贞操笼安全解锁 (trait_chastity_unlock)、耐久削弱与神殿/格威兰原生佩戴摘除"
+    },
+    "s1:file:base-clothing/clothing-handheld.js": {
+      "presetIds": [
+        "yl_d03_wardrobe_open_portable",
+        "yl_d03_wardrobe_visit_passage",
+        "yl_d03_shop_clothing_centre"
+      ],
+      "notes": "手持饰品/雨伞道具通过便携衣柜、卧室衣柜与服装店管理"
+    },
+    "s1:file:base-clothing/clothing-hands.js": {
+      "presetIds": [
+        "yl_d03_clothes_dry_and_repair",
+        "yl_d03_wardrobe_open_portable",
+        "yl_d03_guard_auto_dry_and_repair"
+      ],
+      "notes": "手部手套槽位修复、衣柜更换与自动修复守护"
+    },
+    "s1:file:base-clothing/clothing-head.js": {
+      "presetIds": [
+        "yl_d03_clothes_dry_and_repair",
+        "yl_d03_forest_shop_unlock_all_special_clothes",
+        "yl_d03_wardrobe_open_portable"
+      ],
+      "notes": "头部帽饰槽位修复与森林商店特殊帽饰全解锁"
+    },
+    "s1:file:base-clothing/clothing-legs.js": {
+      "presetIds": [
+        "yl_d03_clothes_dry_and_repair",
+        "yl_d03_wardrobe_open_portable",
+        "yl_d03_guard_auto_dry_and_repair"
+      ],
+      "notes": "袜子/腿部槽位耐久修复与自动守护"
+    },
+    "s1:file:base-clothing/clothing-lower.js": {
+      "presetIds": [
+        "yl_d03_clothes_dry_and_repair",
+        "yl_d03_clothes_soak_wet",
+        "yl_d03_clothes_damage_test",
+        "yl_d03_watcher_clothing_integrity",
+        "yl_d03_guard_auto_dry_and_repair"
+      ],
+      "notes": "下装槽位耐久修复/受损模拟、湿度监控与自动守护"
+    },
+    "s1:file:base-clothing/clothing-neck.js": {
+      "presetIds": [
+        "yl_d03_restraints_unbind_all",
+        "yl_d03_shop_pet",
+        "yl_d03_guard_auto_unbind_and_unlock_chastity"
+      ],
+      "notes": "颈部项圈槽位 V.worn.neck.cursed 安全解除与宠物店项圈选购"
+    },
+    "s1:file:base-clothing/clothing-over-head.js": {
+      "presetIds": [
+        "yl_d03_clothes_dry_and_repair",
+        "yl_d03_wardrobe_open_portable",
+        "yl_d03_guard_auto_dry_and_repair"
+      ],
+      "notes": "外层头罩槽位耐久修复与换装管理"
+    },
+    "s1:file:base-clothing/clothing-over-lower.js": {
+      "presetIds": [
+        "yl_d03_clothes_dry_and_repair",
+        "yl_d03_clothes_soak_wet",
+        "yl_d03_guard_auto_dry_and_repair"
+      ],
+      "notes": "外套下装 V.overlowerwet / V.overlowerwetstage 烘干与湿透控制"
+    },
+    "s1:file:base-clothing/clothing-over-upper.js": {
+      "presetIds": [
+        "yl_d03_clothes_dry_and_repair",
+        "yl_d03_clothes_soak_wet",
+        "yl_d03_guard_auto_dry_and_repair"
+      ],
+      "notes": "外套上装 V.overupperwet / V.overupperwetstage 烘干与湿透控制"
+    },
+    "s1:file:base-clothing/clothing-props.js": {
+      "presetIds": [
+        "yl_d03_wardrobe_open_portable",
+        "yl_d03_shop_supermarket"
+      ],
+      "notes": "临时手持道具通过衣柜与购物中心商店交互管理"
+    },
+    "s1:file:base-clothing/clothing-sets.twee": {
+      "presetIds": [
+        "yl_d03_wardrobe_open_portable",
+        "yl_d03_wardrobe_visit_passage",
+        "yl_d03_wardrobe_unlock_all_and_max_space"
+      ],
+      "notes": "服装套装一键换装、卧室衣柜直达与全区域衣柜解锁"
+    },
+    "s1:file:base-clothing/clothing-special.js": {
+      "presetIds": [
+        "yl_d03_forest_shop_unlock_all_special_clothes",
+        "yl_d03_forest_shop_visit",
+        "yl_d03_watcher_gwylan_love"
+      ],
+      "notes": "核验 setup.specialClothes 全部 136 件限定服装写入 V.specialClothes (unlocked=3)"
+    },
+    "s1:file:base-clothing/clothing-under-lower.js": {
+      "presetIds": [
+        "yl_d03_portal_panties_activate",
+        "yl_d03_portal_panties_clear",
+        "yl_d03_clothes_dry_and_repair",
+        "yl_d03_clothes_damage_test",
+        "yl_d03_guard_auto_dry_and_repair"
+      ],
+      "notes": "内裤槽位安全维护、Portal 标签注入/移除与自动烘干修复"
+    },
+    "s1:file:base-clothing/clothing-under-upper.js": {
+      "presetIds": [
+        "yl_d03_clothes_dry_and_repair",
+        "yl_d03_clothes_soak_wet",
+        "yl_d03_clothes_damage_test",
+        "yl_d03_guard_auto_dry_and_repair"
+      ],
+      "notes": "内衣上装槽位湿透、耐久修复与自动守护"
+    },
+    "s1:file:base-clothing/clothing-upper.js": {
+      "presetIds": [
+        "yl_d03_clothes_dry_and_repair",
+        "yl_d03_clothes_soak_wet",
+        "yl_d03_clothes_damage_test",
+        "yl_d03_watcher_clothing_integrity",
+        "yl_d03_guard_auto_dry_and_repair"
+      ],
+      "notes": "上衣槽位湿透、耐久修复、监控与自动守护"
+    },
+    "s1:file:base-clothing/init.js": {
+      "presetIds": [
+        "yl_d03_wardrobe_unlock_all_and_max_space",
+        "yl_d03_clothes_dry_and_repair",
+        "yl_d03_forest_shop_unlock_all_special_clothes"
+      ],
+      "notes": "服装与多衣柜初始化状态维护及全区域衣柜解锁"
+    },
+    "s1:file:base-clothing/portalPanties.twee": {
+      "presetIds": [
+        "yl_d03_portal_panties_activate",
+        "yl_d03_portal_panties_clear",
+        "yl_d03_watcher_portal_panties_cooldown"
+      ],
+      "notes": "核验 V.worn.under_lower.type 注入/移除 Portal 与完整 V.portalPanties 冷却/通道状态控制及监控"
+    },
+    "s1:file:base-clothing/school-shop.twee": {
+      "presetIds": [
+        "yl_d03_shop_school_library",
+        "yl_d03_special_clothes_lustful_progress"
+      ],
+      "notes": "直达 School Library Shop 与校服/学校泳装补给"
+    },
+    "s1:file:base-clothing/special-clothing.js": {
+      "presetIds": [
+        "yl_d03_special_clothes_lustful_progress",
+        "yl_d03_forest_shop_unlock_all_special_clothes"
+      ],
+      "notes": "核验 V.specialClothesEffects.bimbo.total / pimp.total 进度推进"
+    },
+    "s1:file:base-clothing/storeActions.twee": {
+      "presetIds": [
+        "yl_d03_wardrobe_open_portable",
+        "yl_d03_wardrobe_visit_passage",
+        "yl_d03_wardrobe_unlock_all_and_max_space"
+      ],
+      "notes": "衣物存放、取出与跨衣柜转移解锁"
+    },
+    "s1:file:base-clothing/wardrobes.twee": {
+      "presetIds": [
+        "yl_d03_wardrobe_open_portable",
+        "yl_d03_wardrobe_visit_passage",
+        "yl_d03_wardrobe_unlock_all_and_max_space"
+      ],
+      "notes": "直达 Wardrobe 场景、呼出便携衣柜与全 10 区域衣柜解锁扩容"
+    },
+    "s1:file:base-clothing/widgets.twee": {
+      "presetIds": [
+        "yl_d03_clothes_dry_and_repair",
+        "yl_d03_clothes_soak_wet",
+        "yl_d03_watcher_clothing_wetness",
+        "yl_d03_watcher_clothing_integrity",
+        "yl_d03_guard_auto_dry_and_repair"
+      ],
+      "notes": "服装湿透、耐久修复与过场自动守护闭环"
+    },
+    "s1:file:base-system/bdsm.twee": {
+      "presetIds": [
+        "yl_d03_restraints_unbind_all",
+        "yl_d03_restraints_bind_arms_legs",
+        "yl_d03_chastity_weaken_integrity",
+        "yl_d03_temple_chastity_service_scene",
+        "yl_d03_guard_auto_unbind_and_unlock_chastity"
+      ],
+      "notes": "核验双臂/双腿/头部束缚态、贞操解锁与过场自动解绑守护"
+    },
+    "s1:file:base-system/bodywriting-objects.twee": {
+      "presetIds": [
+        "yl_d03_bodywriting_billboard_and_canvas",
+        "yl_d03_bodywriting_clear_all"
+      ],
+      "notes": "严格使用 setup.bodywriting.five_pound_whore 与 unicorn 标准对象结构"
+    },
+    "s1:file:base-system/bodywriting.twee": {
+      "presetIds": [
+        "yl_d03_bodywriting_clear_all",
+        "yl_d03_bodywriting_billboard_and_canvas",
+        "yl_d03_shop_tattoo_parlour"
+      ],
+      "notes": "核验全 12 处 setup.bodyparts 涂鸦清洗、成套彩绘与纹身店直达"
+    },
+    "s1:file:base-system/mirror.twee": {
+      "presetIds": [
+        "yl_d03_mirror_quick_open",
+        "yl_d03_appearance_hair_eyes_makeup_pubic",
+        "yl_d03_watcher_allure"
+      ],
+      "notes": "卧室镜子直达、妆容/美瞳/发型打理与魅力监控"
+    },
+    "s1:file:base-system/pubic-hair.twee": {
+      "presetIds": [
+        "yl_d03_appearance_hair_eyes_makeup_pubic",
+        "yl_d03_mirror_quick_open"
+      ],
+      "notes": "核验 V.pblevel / V.pbgrowth / V.pblevelballs / V.pbgrowthballs / V.pbstrip 修剪控制"
+    },
+    "s1:file:flavour-text-generators/body-comments.twee": {
+      "presetIds": [
+        "yl_d03_watcher_allure",
+        "yl_d03_appearance_body_proportions",
+        "yl_d03_appearance_clear_insecurity"
+      ],
+      "notes": "通过魅力值监控、体型尺寸调节与身材焦虑清零掌控路人评价影响"
+    },
+    "s1:file:overworld-forest/loc-forestshop/gwylan-clothes.twee": {
+      "presetIds": [
+        "yl_d03_forest_shop_unlock_all_special_clothes",
+        "yl_d03_forest_shop_visit",
+        "yl_d03_watcher_gwylan_love"
+      ],
+      "notes": "解锁格威兰全部特殊服装对话前提并直达森林商店"
+    },
+    "s1:file:overworld-forest/loc-forestshop/shop-events.twee": {
+      "presetIds": [
+        "yl_d03_forest_shop_visit",
+        "yl_d03_gwylan_chastity_removal_scene",
+        "yl_d03_watcher_gwylan_love"
+      ],
+      "notes": "森林商店日常事件与格威兰摘除贞操带专属剧情入口"
+    },
+    "s1:file:overworld-forest/loc-forestshop/shop-hunt-functions.js": {
+      "presetIds": [
+        "yl_d03_forest_shop_hunt_trial",
+        "yl_d03_forest_shop_visit"
+      ],
+      "notes": "森林商店人偶寻钥试炼机制事件直达"
+    },
+    "s1:file:overworld-forest/loc-forestshop/shop-hunt.twee": {
+      "presetIds": [
+        "yl_d03_forest_shop_hunt_trial"
+      ],
+      "notes": "联动 CE_StoryCatalog dol-0.5.13.8:passage:forest-shop-hunt-intro 直达试炼"
+    },
+    "s1:file:overworld-forest/loc-forestshop/shop.twee": {
+      "presetIds": [
+        "yl_d03_forest_shop_visit",
+        "yl_d03_forest_shop_unlock_all_special_clothes",
+        "yl_d03_watcher_gwylan_love"
+      ],
+      "notes": "联动 dol-0.5.13.8:passage:forest-shop 与 V.forest_shop_intro 解锁"
+    },
+    "s1:file:overworld-forest/loc-forestshop/widgets.twee": {
+      "presetIds": [
+        "yl_d03_forest_shop_unlock_all_special_clothes",
+        "yl_d03_forest_shop_visit",
+        "yl_d03_watcher_gwylan_love"
+      ],
+      "notes": "森林商店组件状态与格威兰好感度监控"
+    },
+    "s1:file:overworld-town/loc-adultshop/adultshop.twee": {
+      "presetIds": [
+        "yl_d03_adult_shop_unlock_and_progress",
+        "yl_d03_adult_shop_visit",
+        "yl_d03_watcher_adult_shop_progress"
+      ],
+      "notes": "情趣商店大厅 Adult Shop 直达与解锁/翻新进度控制"
+    },
+    "s1:file:overworld-town/loc-adultshop/beast-phallus-project.twee": {
+      "presetIds": [
+        "yl_d03_sextoys_unlock_all",
+        "yl_d03_adult_shop_visit"
+      ],
+      "notes": "情趣玩具背包全解锁包含全部野兽/幻想系列假阳具与穿戴式款式"
+    },
+    "s1:file:overworld-town/loc-adultshop/events.twee": {
+      "presetIds": [
+        "yl_d03_adult_shop_visit",
+        "yl_d03_adult_shop_unlock_and_progress"
+      ],
+      "notes": "情趣商店店员资格 V.adultshopclerk 与大厅事件直达"
+    },
+    "s1:file:overworld-town/loc-adultshop/gift-strap-ons.twee": {
+      "presetIds": [
+        "yl_d03_strapon_gift_pack_for_lis",
+        "yl_d03_sextoys_unlock_all"
+      ],
+      "notes": "为 Sydney/Robin/Alex/Eden/Kylar/Gwylan 六位可赠角色配置 gift_state=held 假阳具礼物"
+    },
+    "s1:file:overworld-town/loc-adultshop/intro.twee": {
+      "presetIds": [
+        "yl_d03_adult_shop_unlock_and_progress",
+        "yl_d03_adult_shop_opening_event",
+        "yl_d03_watcher_adult_shop_progress"
+      ],
+      "notes": "破旧店面翻新进度与 V.adultshopintro / V.adultshopcontribution 推进"
+    },
+    "s1:file:overworld-town/loc-adultshop/opening.twee": {
+      "presetIds": [
+        "yl_d03_adult_shop_opening_event",
+        "yl_d03_adult_shop_unlock_and_progress"
+      ],
+      "notes": "联动 dol-0.5.13.8:passage:adult-shop-opening 直达盛大开业"
+    },
+    "s1:file:overworld-town/loc-adultshop/sex-shop-menu.twee": {
+      "presetIds": [
+        "yl_d03_sextoys_unlock_all",
+        "yl_d03_sextoys_open_inventory",
+        "yl_d03_adult_shop_visit"
+      ],
+      "notes": "直达 Sextoys Inventory 与全套 22 种情趣商品解锁"
+    },
+    "s1:file:overworld-town/loc-adultshop/shop.twee": {
+      "presetIds": [
+        "yl_d03_adult_shop_visit",
+        "yl_d03_shop_clear_bans_and_stolen"
+      ],
+      "notes": "情趣店货架入口与 V.adultShop 禁入/失窃记录清零"
+    },
+    "s1:file:overworld-town/loc-adultshop/widgets.twee": {
+      "presetIds": [
+        "yl_d03_adult_shop_unlock_and_progress",
+        "yl_d03_watcher_adult_shop_progress",
+        "yl_d03_watcher_lube_stock"
+      ],
+      "notes": "情趣商店营业状态、翻新进度与润滑剂存量监控"
+    },
+    "s1:file:overworld-town/loc-beach/tanning.twee": {
+      "presetIds": [
+        "yl_d03_tanning_sunscreen_and_freckles",
+        "yl_d03_beach_tanning_scene",
+        "yl_d03_watcher_allure"
+      ],
+      "notes": "联动 dol-0.5.13.8:passage:tanning 海滩日光浴与极速晒痕参数设置"
+    },
+    "s1:file:overworld-town/loc-home/mirror.twee": {
+      "presetIds": [
+        "yl_d03_mirror_quick_open"
+      ],
+      "notes": "卧室镜子 Mirror 快捷场景直达"
+    },
+    "s1:file:overworld-town/loc-shop/clothing-v2.twee": {
+      "presetIds": [
+        "yl_d03_shop_clothing_centre",
+        "yl_d03_wardrobe_unlock_all_and_max_space"
+      ],
+      "notes": "新版服装店直达与跨区域衣柜直发"
+    },
+    "s1:file:overworld-town/loc-shop/clothing.twee": {
+      "presetIds": [
+        "yl_d03_shop_clothing_centre",
+        "yl_d03_shop_clear_bans_and_stolen",
+        "yl_d03_wardrobe_unlock_all_and_max_space"
+      ],
+      "notes": "服装店直达、V.clothingrebuy 自动重购开启与禁入清零"
+    },
+    "s1:file:overworld-town/loc-shop/clothingCategories-v2.twee": {
+      "presetIds": [
+        "yl_d03_shop_clothing_centre"
+      ],
+      "notes": "服装店分类目录直达选购"
+    },
+    "s1:file:overworld-town/loc-shop/cosmetics.twee": {
+      "presetIds": [
+        "yl_d03_shop_cosmetics_store",
+        "yl_d03_appearance_hair_eyes_makeup_pubic"
+      ],
+      "notes": "直达 Cosmetics Store 化妆品店与妆容/美瞳仪容打理"
+    },
+    "s1:file:overworld-town/loc-shop/furniture.twee": {
+      "presetIds": [
+        "yl_d03_shop_furniture",
+        "yl_d03_furniture_bedroom_deluxe",
+        "yl_d03_watcher_furniture_owned"
+      ],
+      "notes": "直达 Furniture Shop 家具店与卧室满配家具一键升级"
+    },
+    "s1:file:overworld-town/loc-shop/hairDressers.twee": {
+      "presetIds": [
+        "yl_d03_shop_hairdressers",
+        "yl_d03_appearance_hair_eyes_makeup_pubic"
+      ],
+      "notes": "直达 Hairdressers 理发店与发长/发色打理"
+    },
+    "s1:file:overworld-town/loc-shop/main.twee": {
+      "presetIds": [
+        "yl_d03_shop_clothing_centre",
+        "yl_d03_shop_supermarket",
+        "yl_d03_shop_clear_bans_and_stolen"
+      ],
+      "notes": "购物中心大厅各子店铺日间直达与封禁清零"
+    },
+    "s1:file:overworld-town/loc-shop/petShop.twee": {
+      "presetIds": [
+        "yl_d03_shop_pet"
+      ],
+      "notes": "直达 Pet Shop 宠物店"
+    },
+    "s1:file:overworld-town/loc-shop/tailor.twee": {
+      "presetIds": [
+        "yl_d03_shop_tailor"
+      ],
+      "notes": "直达 Tailor Shop 裁缝店"
+    },
+    "s1:file:overworld-town/loc-shop/tattoo.twee": {
+      "presetIds": [
+        "yl_d03_shop_tattoo_parlour",
+        "yl_d03_bodywriting_billboard_and_canvas",
+        "yl_d03_bodywriting_clear_all"
+      ],
+      "notes": "直达 Tattoo Parlour 纹身店与身体涂鸦管理"
+    },
+    "s1:file:overworld-town/loc-shop/toyShop.twee": {
+      "presetIds": [
+        "yl_d03_shop_toy"
+      ],
+      "notes": "直达 Toy Shop 玩具店"
+    },
+    "s1:file:overworld-town/loc-shop/tryOn.twee": {
+      "presetIds": [
+        "yl_d03_shop_clothing_centre",
+        "yl_d03_wardrobe_open_portable"
+      ],
+      "notes": "服装店试穿与随身便携衣柜换装"
+    },
+    "s1:file:overworld-town/loc-shop/widgets.twee": {
+      "presetIds": [
+        "yl_d03_shop_clothing_centre",
+        "yl_d03_shop_clear_bans_and_stolen",
+        "yl_d03_shop_supermarket"
+      ],
+      "notes": "购物中心商店状态、封禁清零与超市入口"
+    },
+    "s1:file:overworld-town/loc-street/bondage-events.twee": {
+      "presetIds": [
+        "yl_d03_street_bondage_encounter",
+        "yl_d03_restraints_unbind_all",
+        "yl_d03_guard_auto_unbind_and_unlock_chastity"
+      ],
+      "notes": "街头束缚态池内点播遭遇、一键解绑与自动解绑守护"
+    },
+    "s1:file:overworld-town/loc-street/bondage-widgets.twee": {
+      "presetIds": [
+        "yl_d03_restraints_bind_arms_legs",
+        "yl_d03_restraints_unbind_all"
+      ],
+      "notes": "街头束缚态判定变量 (V.leftarm/rightarm/leftleg/rightleg/feetuse) 切换"
+    },
+    "s1:file:overworld-town/loc-street/bondage.twee": {
+      "presetIds": [
+        "yl_d03_restraints_bind_arms_legs",
+        "yl_d03_restraints_unbind_all",
+        "yl_d03_street_bondage_encounter"
+      ],
+      "notes": "街头束缚态模拟、遭遇触发与安全脱身"
+    },
+    "s2:quest:adult_shop_help": {
+      "presetIds": [
+        "yl_d03_adult_shop_unlock_and_progress",
+        "yl_d03_adult_shop_opening_event",
+        "yl_d03_watcher_adult_shop_progress"
+      ],
+      "notes": "周五 16:00-19:00 麋鹿街情趣店翻新协助悉尼任务进度推进、盛大开业直达与进度监控"
+    },
+    "s3:debug:Main:14:wardrobe": {
+      "presetIds": [
+        "yl_d03_wardrobe_open_portable",
+        "yl_d03_wardrobe_visit_passage"
+      ],
+      "notes": "对应 Debug Wardrobe：便携衣柜与卧室衣柜直达"
+    },
+    "s3:debug:Main:20:strip": {
+      "presetIds": [
+        "yl_d03_wardrobe_open_portable",
+        "yl_d03_wardrobe_visit_passage"
+      ],
+      "notes": "对应 Debug Strip：通过安全衣柜界面自由脱卸服装，避免破坏 $worn 对象"
+    },
+    "s3:debug:Main:21:strip_to_undies": {
+      "presetIds": [
+        "yl_d03_wardrobe_open_portable",
+        "yl_d03_wardrobe_visit_passage"
+      ],
+      "notes": "对应 Debug Strip to undies：通过衣柜安全切换仅留内衣"
+    },
+    "s3:debug:Main:22:strip_all": {
+      "presetIds": [
+        "yl_d03_wardrobe_open_portable",
+        "yl_d03_wardrobe_visit_passage"
+      ],
+      "notes": "对应 Debug Strip all：通过衣柜安全脱去全部服装"
+    },
+    "s3:debug:Main:50:wear_sundress": {
+      "presetIds": [
+        "yl_d03_wardrobe_open_portable",
+        "yl_d03_shop_clothing_centre"
+      ],
+      "notes": "对应 Debug Wear sundress：便携衣柜与服装店安全穿戴连衣裙"
+    },
+    "s3:debug:Main:51:wear_swimsuit": {
+      "presetIds": [
+        "yl_d03_shop_school_library",
+        "yl_d03_special_clothes_lustful_progress",
+        "yl_d03_wardrobe_open_portable"
+      ],
+      "notes": "对应 Debug Wear swimsuit：校园商店泳装直达、校泳装库存补齐与便携衣柜换装"
+    },
+    "s3:debug:Main:56:unlock_forest_shop_clothing": {
+      "presetIds": [
+        "yl_d03_forest_shop_unlock_all_special_clothes"
+      ],
+      "notes": "对应 Debug Unlock forest shop clothing：全 136 件森林商店特殊服装满级解锁"
+    },
+    "s3:debug:Events:0:sex_shop": {
+      "presetIds": [
+        "yl_d03_adult_shop_visit",
+        "yl_d03_adult_shop_unlock_and_progress"
+      ],
+      "notes": "对应 Debug Sex Shop：情趣商店解锁与大厅直达"
+    },
+    "s3:debug:Events:1:sextoys_inventory": {
+      "presetIds": [
+        "yl_d03_sextoys_open_inventory",
+        "yl_d03_sextoys_unlock_all"
+      ],
+      "notes": "对应 Debug Sextoys Inventory：情趣玩具全解锁与背包界面直达"
+    },
+    "s3:debug:Events:15:npc_clothing_select": {
+      "presetIds": [
+        "yl_d03_wardrobe_visit_passage",
+        "yl_d03_shop_clothing_centre"
+      ],
+      "notes": "对应 Debug NPC clothing select：服装与衣柜搭配选购入口"
+    },
+    "s3:debug:Events:16:nnpc_strapon_test": {
+      "presetIds": [
+        "yl_d03_strapon_gift_pack_for_lis",
+        "yl_d03_sextoys_unlock_all"
+      ],
+      "notes": "对应 Debug NNPC Strapon test：全攻略角色穿戴式假阳具赠礼与全套玩具解锁"
+    },
+    "s3:debug:Events:58:clothing_shop": {
+      "presetIds": [
+        "yl_d03_shop_clothing_centre"
+      ],
+      "notes": "对应 Debug Clothing Shop：直达日间营业购物中心服装店"
+    },
+    "s3:debug:Events:59:forest_shop": {
+      "presetIds": [
+        "yl_d03_forest_shop_visit"
+      ],
+      "notes": "对应 Debug Forest Shop：直达森林商店柜台"
+    },
+    "s3:debug:Character:43:chastity_belt": {
+      "presetIds": [
+        "yl_d03_temple_chastity_service_scene",
+        "yl_d03_restraints_unbind_all"
+      ],
+      "notes": "对应 Debug Chastity Belt：神殿原生安全佩戴贞操带与一键安全解锁"
+    },
+    "s3:debug:Character:44:chastity_cage": {
+      "presetIds": [
+        "yl_d03_temple_chastity_service_scene",
+        "yl_d03_restraints_unbind_all"
+      ],
+      "notes": "对应 Debug Chastity Cage：神殿原生安全佩戴男性贞操笼与一键安全解锁"
+    },
+    "s3:debug:Character:45:collar": {
+      "presetIds": [
+        "yl_d03_restraints_unbind_all",
+        "yl_d03_shop_pet",
+        "yl_d03_guard_auto_unbind_and_unlock_chastity"
+      ],
+      "notes": "对应 Debug Collar：解除项圈诅咒锁与宠物店项圈入口"
+    },
+    "s3:debug:Character:46:bind": {
+      "presetIds": [
+        "yl_d03_restraints_bind_arms_legs"
+      ],
+      "notes": "对应 Debug Bind：施加双臂与双腿绳索束缚态"
+    },
+    "s3:debug:Character:47:unbind": {
+      "presetIds": [
+        "yl_d03_restraints_unbind_all",
+        "yl_d03_guard_auto_unbind_and_unlock_chastity"
+      ],
+      "notes": "对应 Debug UnBind：一键全解绑与过场自动解绑守护"
+    },
+    "s3:debug:Character:49:breasts_up": {
+      "presetIds": [
+        "yl_d03_appearance_body_proportions"
+      ],
+      "notes": "对应 Debug Breasts Up：调节 V.player.breastsize (0-12)"
+    },
+    "s3:debug:Character:50:breasts_down": {
+      "presetIds": [
+        "yl_d03_appearance_body_proportions"
+      ],
+      "notes": "对应 Debug Breasts Down：调节 V.player.breastsize (0-12)"
+    },
+    "s3:debug:Character:51:butt_up": {
+      "presetIds": [
+        "yl_d03_appearance_body_proportions"
+      ],
+      "notes": "对应 Debug Butt Up：调节 V.player.bottomsize (0-8)"
+    },
+    "s3:debug:Character:52:butt_down": {
+      "presetIds": [
+        "yl_d03_appearance_body_proportions"
+      ],
+      "notes": "对应 Debug Butt Down：调节 V.player.bottomsize (0-8)"
+    },
+    "s3:debug:Character:53:penis_up": {
+      "presetIds": [
+        "yl_d03_appearance_body_proportions"
+      ],
+      "notes": "对应 Debug Penis Up：调节 V.player.penissize (0-6)"
+    },
+    "s3:debug:Character:54:penis_down": {
+      "presetIds": [
+        "yl_d03_appearance_body_proportions"
+      ],
+      "notes": "对应 Debug Penis Down：调节 V.player.penissize (0-6)"
+    },
+    "s3:debug:Character:55:balls_up": {
+      "presetIds": [
+        "yl_d03_appearance_body_proportions"
+      ],
+      "notes": "对应 Debug Balls Up：调节 V.ballssize (0-6)"
+    },
+    "s3:debug:Character:56:balls_down": {
+      "presetIds": [
+        "yl_d03_appearance_body_proportions"
+      ],
+      "notes": "对应 Debug Balls Down：调节 V.ballssize (0-6)"
+    },
+    "s3:debug:Character:59:grow_hair": {
+      "presetIds": [
+        "yl_d03_appearance_hair_eyes_makeup_pubic"
+      ],
+      "notes": "对应 Debug Grow hair：调节 V.hairlength (0-1000)"
+    },
+    "s3:debug:Character:60:grow_fringe": {
+      "presetIds": [
+        "yl_d03_appearance_hair_eyes_makeup_pubic"
+      ],
+      "notes": "对应 Debug Grow fringe：调节 V.fringelength (0-1000)"
+    },
+    "s3:debug:Character:75:destroy_swimming_outfits": {
+      "presetIds": [
+        "yl_d03_special_clothes_lustful_progress",
+        "yl_d03_shop_school_library"
+      ],
+      "notes": "对应 Debug Destroy Swimming Outfits：管理 V.upperschoolswimsuitno / lowerschoolswimsuitno / schoolswimshortsno"
+    },
+    "s3:debug:Character:76:towels": {
+      "presetIds": [
+        "yl_d03_wardrobe_visit_passage",
+        "yl_d03_wardrobe_open_portable"
+      ],
+      "notes": "对应 Debug Towels：经衣柜界面安全切换毛巾遮体状态"
+    },
+    "s3:debug:Character:77:towels_please": {
+      "presetIds": [
+        "yl_d03_wardrobe_visit_passage",
+        "yl_d03_wardrobe_open_portable"
+      ],
+      "notes": "对应 Debug Towels Please：经衣柜界面安全切换毛巾装扮"
+    },
+    "s3:debug:Character:87:almost_destroy_lowerclothes": {
+      "presetIds": [
+        "yl_d03_clothes_damage_test",
+        "yl_d03_clothes_dry_and_repair"
+      ],
+      "notes": "对应 Debug Almost Destroy Lowerclothes：安全下调 V.worn.lower.integrity 并支持修复与撤销"
+    },
+    "s3:debug:Character:88:almost_destroy_upperclothes": {
+      "presetIds": [
+        "yl_d03_clothes_damage_test",
+        "yl_d03_clothes_dry_and_repair"
+      ],
+      "notes": "对应 Debug Almost Destroy Upperclothes：安全下调 V.worn.upper.integrity 并支持修复与撤销"
+    },
+    "s3:debug:Character:89:almost_destroy_underclothes": {
+      "presetIds": [
+        "yl_d03_clothes_damage_test",
+        "yl_d03_clothes_dry_and_repair"
+      ],
+      "notes": "对应 Debug Almost Destroy Underclothes：安全下调 V.worn.under_lower.integrity 并支持修复与撤销"
+    },
+    "s3:debug:Character:90:almost_destroy_underupperclothes": {
+      "presetIds": [
+        "yl_d03_clothes_damage_test",
+        "yl_d03_clothes_dry_and_repair"
+      ],
+      "notes": "对应 Debug Almost Destroy Underupperclothes：安全下调 V.worn.under_upper.integrity 并支持修复与撤销"
+    },
+    "s3:debug:Character:91:damage_lowerclothes": {
+      "presetIds": [
+        "yl_d03_clothes_damage_test",
+        "yl_d03_watcher_clothing_integrity"
+      ],
+      "notes": "对应 Debug Damage Lowerclothes：下装受损模拟与耐久监控"
+    },
+    "s3:debug:Character:92:damage_upperclothes": {
+      "presetIds": [
+        "yl_d03_clothes_damage_test",
+        "yl_d03_watcher_clothing_integrity"
+      ],
+      "notes": "对应 Debug Damage Upperclothes：上衣受损模拟与耐久监控"
+    },
+    "s3:debug:Character:93:damage_underupperclothes": {
+      "presetIds": [
+        "yl_d03_clothes_damage_test",
+        "yl_d03_watcher_clothing_integrity"
+      ],
+      "notes": "对应 Debug Damage Underupperclothes：内衣上装受损模拟与耐久监控"
+    },
+    "s3:debug:Character:94:damage_underclothes": {
+      "presetIds": [
+        "yl_d03_clothes_damage_test",
+        "yl_d03_watcher_clothing_integrity"
+      ],
+      "notes": "对应 Debug Damage Underclothes：内裤受损模拟与耐久监控"
+    },
+    "s3:debug:Character:95:damage_chastity": {
+      "presetIds": [
+        "yl_d03_chastity_weaken_integrity"
+      ],
+      "notes": "对应 Debug Damage Chastity：安全下调 V.worn.genitals.integrity 并解除诅咒锁"
+    },
+    "s3:debug:Character:117:drench_me": {
+      "presetIds": [
+        "yl_d03_clothes_soak_wet",
+        "yl_d03_clothes_dry_and_repair"
+      ],
+      "notes": "对应 Debug Drench me：全槽位湿透模拟与一键烘干"
+    },
+    "s3:debug:Character:118:drench_over_outfit_only": {
+      "presetIds": [
+        "yl_d03_clothes_soak_wet",
+        "yl_d03_clothes_dry_and_repair"
+      ],
+      "notes": "对应 Debug Drench over-outfit only：外套湿透变量控制"
+    },
+    "s3:debug:Character:119:drench_middle_outfit_only": {
+      "presetIds": [
+        "yl_d03_clothes_soak_wet",
+        "yl_d03_clothes_dry_and_repair"
+      ],
+      "notes": "对应 Debug Drench middle-outfit only：常规上下装湿透变量控制"
+    },
+    "s3:debug:Character:120:drench_under_outfit_only": {
+      "presetIds": [
+        "yl_d03_clothes_soak_wet",
+        "yl_d03_clothes_dry_and_repair"
+      ],
+      "notes": "对应 Debug Drench under-outfit only：内衣上下装湿透变量控制"
+    },
+    "s3:debug:Character:121:soak_me_in_water": {
+      "presetIds": [
+        "yl_d03_clothes_soak_wet",
+        "yl_d03_clothes_dry_and_repair",
+        "yl_d03_watcher_clothing_wetness"
+      ],
+      "notes": "对应 Debug Soak me in water：全槽位浸水湿透模拟、湿度监控与一键烘干"
+    },
+    "s3:cheat:cheats_characterstats:player_body": {
+      "presetIds": [
+        "yl_d03_appearance_body_proportions",
+        "yl_d03_appearance_clear_insecurity",
+        "yl_d03_watcher_allure",
+        "yl_d03_guard_clear_body_insecurity"
+      ],
+      "notes": "对应作弊面板 player_body：体型、身高体格、面容仪态、身材焦虑清零与魅力监控"
+    },
+    "s3:cheat:cheats_characterstats:clothes_integrity_wetness_special_unlock": {
+      "presetIds": [
+        "yl_d03_clothes_dry_and_repair",
+        "yl_d03_wardrobe_unlock_all_and_max_space",
+        "yl_d03_forest_shop_unlock_all_special_clothes",
+        "yl_d03_watcher_clothing_wetness",
+        "yl_d03_watcher_clothing_integrity",
+        "yl_d03_guard_auto_dry_and_repair"
+      ],
+      "notes": "对应作弊面板 clothes_integrity_wetness_special_unlock：耐久/湿透/自动修衣与 136 件特殊服装全解锁"
+    },
+    "s3:cheat:cheats_characterstats:clothes_bindings": {
+      "presetIds": [
+        "yl_d03_restraints_unbind_all",
+        "yl_d03_restraints_bind_arms_legs",
+        "yl_d03_chastity_weaken_integrity",
+        "yl_d03_guard_auto_unbind_and_unlock_chastity"
+      ],
+      "notes": "对应作弊面板 clothes_bindings：束缚状态切换、全解绑与过场自动脱身守护"
+    },
+    "s3:cheat:cheats_charactervisual:visual_hair_eyes_freckles_body_sizes": {
+      "presetIds": [
+        "yl_d03_appearance_hair_eyes_makeup_pubic",
+        "yl_d03_appearance_body_proportions",
+        "yl_d03_appearance_sensitivity",
+        "yl_d03_tanning_sunscreen_and_freckles",
+        "yl_d03_watcher_allure"
+      ],
+      "notes": "对应作弊面板 visual_hair_eyes_freckles_body_sizes：发长、瞳色、雀斑、胸臀尺寸与部位敏感度全套调节"
+    },
+    "s4:feat:billboard": {
+      "presetIds": [
+        "yl_d03_bodywriting_billboard_and_canvas",
+        "yl_d03_bodywriting_clear_all",
+        "yl_d03_watcher_allure"
+      ],
+      "notes": "成就「Billboard」：胸部写入 five_pound_whore (special=prostitution, degree=500) 揽客涂鸦"
+    },
+    "s4:feat:a_living_canvas": {
+      "presetIds": [
+        "yl_d03_bodywriting_billboard_and_canvas",
+        "yl_d03_bodywriting_clear_all",
+        "yl_d03_shop_tattoo_parlour"
+      ],
+      "notes": "成就「A Living Canvas」：覆写 feats.js 判定所需的全部 10 处身体部位彩绘与纹身店直达"
+    },
+    "s4:feat:50_shades_of_tan": {
+      "presetIds": [
+        "yl_d03_tanning_sunscreen_and_freckles",
+        "yl_d03_beach_tanning_scene",
+        "yl_d03_watcher_allure"
+      ],
+      "notes": "成就「50 Shades of Tan」：开启 tanLines、极速晒黑难度 0 与海滩日光浴直达"
+    },
+    "s4:feat:opened_pandoras_box": {
+      "presetIds": [
+        "yl_d03_adult_shop_unlock_and_progress",
+        "yl_d03_adult_shop_opening_event",
+        "yl_d03_watcher_adult_shop_progress"
+      ],
+      "notes": "成就「Opened Pandora's Box」：情趣商店翻新贡献度 >= 1 与盛大开业推进"
+    },
+    "s4:feat:opened_pandoras_cocks": {
+      "presetIds": [
+        "yl_d03_adult_shop_unlock_and_progress",
+        "yl_d03_adult_shop_opening_event",
+        "yl_d03_watcher_adult_shop_progress"
+      ],
+      "notes": "成就「Opened Pandora's Cocks」：情趣商店翻新贡献度推满至 12 与盛大开业推进"
+    },
+    "s4:feat:curious_attire": {
+      "presetIds": [
+        "yl_d03_forest_shop_unlock_all_special_clothes",
+        "yl_d03_forest_shop_visit",
+        "yl_d03_watcher_gwylan_love"
+      ],
+      "notes": "成就「Curious Attire」：解锁森林商店半数以上特殊服装套装 (unlocked=3)"
+    },
+    "s4:feat:wicked_wardrobe": {
+      "presetIds": [
+        "yl_d03_forest_shop_unlock_all_special_clothes",
+        "yl_d03_forest_shop_visit",
+        "yl_d03_watcher_gwylan_love"
+      ],
+      "notes": "成就「Wicked Wardrobe」：解锁森林商店全部 136 件特殊服装套装 (unlocked=3)"
+    }
+  }
+}

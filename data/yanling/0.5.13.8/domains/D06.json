@@ -1,0 +1,1259 @@
+{
+  "schemaVersion": 1,
+  "dolVersion": "0.5.13.8",
+  "domainId": "D06",
+  "presetFile": "scripts/CE_YanlingPresets_D06.js",
+  "bindings": {
+    "s1:dir:overworld-plains": {
+      "presetIds": [
+        "yl_d06_scene_farmland_hub",
+        "yl_d06_farm_unlock_stage12_9_fields",
+        "yl_d06_riding_school_and_livestock_pride",
+        "yl_d06_watcher_farm_stage"
+      ],
+      "notes": "荒原农田总区 (Farmland)：覆盖艾利克斯农庄、马术学校、牧场与乡道入口"
+    },
+    "s1:dir:overworld-plains/loc-farm": {
+      "presetIds": [
+        "yl_d06_farm_unlock_stage12_9_fields",
+        "yl_d06_farm_max_all_16_upgrades",
+        "yl_d06_farm_beasts_respect_and_stock",
+        "yl_d06_farm_remy_pacify_and_security_s",
+        "yl_d06_farm_remy_assault_tonight_prep",
+        "yl_d06_scene_farmland_hub",
+        "yl_d06_scene_farm_intro_live",
+        "yl_d06_scene_farm_hire_tower_guard",
+        "yl_d06_watcher_farm_aggro",
+        "yl_d06_watcher_farm_attack_timer",
+        "yl_d06_watcher_farm_stage",
+        "yl_d06_guard_farm_aggro_auto_calm",
+        "yl_d06_guard_remy_assault_auto_defer"
+      ],
+      "notes": "艾利克斯农庄全目录：9 块大田、16 项基建、牲畜敬意、保安招募、雷米侵扰与夜袭防卫"
+    },
+    "s1:dir:overworld-plains/loc-riding": {
+      "presetIds": [
+        "yl_d06_riding_school_and_livestock_pride",
+        "yl_d06_scene_riding_school_lesson",
+        "yl_d06_scene_farmland_hub",
+        "yl_d06_watcher_farm_stage"
+      ],
+      "notes": "雷米马术学校 (Riding School / Riding School Lesson)：大腿骑乘技能 $thighskill、护理与课程入口"
+    },
+    "s1:dir:overworld-town/loc-baitshop": {
+      "presetIds": [
+        "yl_d06_fishing_baitshop_bounty_ready",
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_scene_bait_shop",
+        "yl_d06_scene_bait_shop_request",
+        "yl_d06_watcher_baitshop_bounty"
+      ],
+      "notes": "渔具店 (Bait Shop / Bait Shop Request / Bait Shop Give Fish)：红虫采购、每日鲜鱼悬赏与鱼类食谱"
+    },
+    "s1:dir:overworld-town/loc-farmers-centre": {
+      "presetIds": [
+        "yl_d06_market_and_farmers_centre_tycoon",
+        "yl_d06_scene_farmers_centre",
+        "yl_d06_watcher_farm_stage"
+      ],
+      "notes": "收获街农夫中心 (Farmers Centre)：$farmersProduce 批量寄售加工与每日正午货款领取"
+    },
+    "s1:dir:overworld-town/loc-market": {
+      "presetIds": [
+        "yl_d06_market_and_farmers_centre_tycoon",
+        "yl_d06_scene_market_stall_rent",
+        "yl_d06_watcher_seeds_collected"
+      ],
+      "notes": "康努达图斯街晨间市场摆摊 (Stall Rent / Stall)：$produce_sold 与高价农产品销售"
+    },
+    "s1:dir:overworld-town/loc-pier": {
+      "presetIds": [
+        "yl_d06_scene_fishing_pier",
+        "yl_d06_scene_bait_shop",
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "码头栈桥 (Mer Pier)：直通栈桥垂钓点与码头渔具店"
+    },
+    "s1:dir:special-fishing": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_pier_bite_pin",
+        "yl_d06_watcher_fishing_record_count",
+        "yl_d06_guard_fishing_fatigue_and_bait_keep"
+      ],
+      "notes": "0.5.12/0.5.13 垂钓系统总目录：$fishing.record 16 种鱼图鉴、29 种鱼饵、5 大钓点与搏鱼小游戏"
+    },
+    "s1:dir:special-fishing/beach": {
+      "presetIds": [
+        "yl_d06_scene_fishing_beach",
+        "yl_d06_firepit_campfire_cooking_prep",
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "海滩钓点 (Fishing Beach Wait)：海滩鱼群、海滨篝火烤鱼邀请与海滩钓客事件"
+    },
+    "s1:dir:special-fishing/coast-path": {
+      "presetIds": [
+        "yl_d06_scene_fishing_coast_path",
+        "yl_d06_scene_fishing_special_clothing_catch",
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "海岸小径悬崖钓点 (Fishing Coast Path Wait)：三文鱼/鳕鱼鱼群与泳装打捞"
+    },
+    "s1:dir:special-fishing/forest-lake": {
+      "presetIds": [
+        "yl_d06_scene_fishing_forest_lake",
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "森林湖泊钓点 (Fishing Forest Lake Wait)：淡水鱼群、破冰状态与林湖遭遇"
+    },
+    "s1:dir:special-fishing/moor": {
+      "presetIds": [
+        "yl_d06_scene_fishing_moor",
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "荒原湿地钓点 (Fishing Moor Wait)：独家鳗鱼、雅罗鱼、狐狸与徒步者篝火"
+    },
+    "s1:dir:special-fishing/pier": {
+      "presetIds": [
+        "yl_d06_scene_fishing_pier",
+        "yl_d06_scene_fishing_pier_bite_pin",
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "栈桥钓点 (Fishing Pier Wait)：黑线鳕/鲈鱼/鳕鱼主钓点及惠特尼与老渔夫事件"
+    },
+    "s1:dir:special-fishing/shared": {
+      "presetIds": [
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_scene_fishing_special_clothing_catch",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "全钓点共享鱼饵系统 ($fishing.currentBait / autoRebait)、海鸥抢鱼与衣物/杂物打捞"
+    },
+    "s1:file:03-JavaScript/firepit.js": {
+      "presetIds": [
+        "yl_d06_firepit_campfire_cooking_prep",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "Cooker 野外篝火/火堆烹饪引擎 ($bird.firepit / $bird.upgrades.firepit / rack / wood)"
+    },
+    "s1:file:03-JavaScript/tending.js": {
+      "presetIds": [
+        "yl_d06_seeds_unlock_all_28",
+        "yl_d06_gardens_five_plots_all_mature",
+        "yl_d06_gardening_mastery_greenhouse_fertiliser",
+        "yl_d06_watcher_seeds_collected",
+        "yl_d06_guard_fertiliser_auto_restock"
+      ],
+      "notes": "unlockAllSeeds / tendingInstaGrow / plantSeedsInPlot 园艺地块核心逻辑 ($plots / $plants_known)"
+    },
+    "s1:file:04-Variables/foodstuff.js": {
+      "presetIds": [
+        "yl_d06_seeds_unlock_all_28",
+        "yl_d06_kitchen_learn_all_84_recipes",
+        "yl_d06_foodstuff_give_20_all_170",
+        "yl_d06_supermarket_pantry_restock",
+        "yl_d06_watcher_seeds_collected"
+      ],
+      "notes": "全部 170 种 setup.foodstuff 静态目录（28 种子、84 食谱、23 超市原料、29 鱼饵、16 鱼获）"
+    },
+    "s1:file:04-Variables/tending-config.js": {
+      "presetIds": [
+        "yl_d06_gardens_five_plots_all_mature",
+        "yl_d06_gardening_mastery_greenhouse_fertiliser",
+        "yl_d06_watcher_seeds_collected"
+      ],
+      "notes": "setup.tending.plot_base（plant/stage/days/water/till/bed/quality/size）完整地块配置"
+    },
+    "s1:file:base-system/kitchen.twee": {
+      "presetIds": [
+        "yl_d06_kitchen_learn_all_84_recipes",
+        "yl_d06_foodstuff_give_20_all_170",
+        "yl_d06_scene_kitchen_orphanage",
+        "yl_d06_watcher_seeds_collected"
+      ],
+      "notes": "厨房烹饪界面 <<kitchenDisplay>>、<<learn_recipe_all>> 与 <<give_all_foodstuff>>"
+    },
+    "s1:file:base-system/tending.twee": {
+      "presetIds": [
+        "yl_d06_gardens_five_plots_all_mature",
+        "yl_d06_gardening_mastery_greenhouse_fertiliser",
+        "yl_d06_scene_orphanage_garden",
+        "yl_d06_scene_asylum_garden_sandbox",
+        "yl_d06_watcher_seeds_collected",
+        "yl_d06_guard_fertiliser_auto_restock"
+      ],
+      "notes": "<<display_plot>> / <<tending_harvest>> / greenthumb 特质 / 化肥与温室系统"
+    },
+    "s1:file:overworld-plains/loc-farm/assault.twee": {
+      "presetIds": [
+        "yl_d06_farm_remy_pacify_and_security_s",
+        "yl_d06_farm_remy_assault_tonight_prep",
+        "yl_d06_watcher_farm_attack_timer",
+        "yl_d06_guard_remy_assault_auto_defer"
+      ],
+      "notes": "Farm Assault 雷米夜袭农庄防卫战与 Heroic Victory 零损防卫判定"
+    },
+    "s1:file:overworld-plains/loc-farm/cottage.twee": {
+      "presetIds": [
+        "yl_d06_farm_max_all_16_upgrades",
+        "yl_d06_farm_beasts_respect_and_stock",
+        "yl_d06_kitchen_learn_all_84_recipes",
+        "yl_d06_watcher_farm_stage",
+        "yl_d06_guard_farm_aggro_auto_calm"
+      ],
+      "notes": "Farm Cottage / Farm Kitchen / 农舍育儿房 ($cottage_nursery_prep) 与冷库库存 ($farm.stock)"
+    },
+    "s1:file:overworld-plains/loc-farm/events.twee": {
+      "presetIds": [
+        "yl_d06_seeds_unlock_all_28",
+        "yl_d06_farm_remy_pacify_and_security_s",
+        "yl_d06_farm_remy_assault_tonight_prep",
+        "yl_d06_watcher_farm_aggro",
+        "yl_d06_guard_farm_aggro_auto_calm"
+      ],
+      "notes": "农庄日常事件（含向日葵种子事件与雷米打手入侵防卫触发 Farm Protector）"
+    },
+    "s1:file:overworld-plains/loc-farm/events_road.twee": {
+      "presetIds": [
+        "yl_d06_scene_farmland_hub",
+        "yl_d06_farm_remy_pacify_and_security_s",
+        "yl_d06_watcher_farm_aggro",
+        "yl_d06_guard_farm_aggro_auto_calm"
+      ],
+      "notes": "农田乡道与搭便车事件群，安全直达 Farmland 总枢"
+    },
+    "s1:file:overworld-plains/loc-farm/fields.twee": {
+      "presetIds": [
+        "yl_d06_gardens_five_plots_all_mature",
+        "yl_d06_farm_unlock_stage12_9_fields",
+        "yl_d06_farm_remy_pacify_and_security_s",
+        "yl_d06_scene_farm_hire_tower_guard",
+        "yl_d06_watcher_farm_attack_timer",
+        "yl_d06_guard_remy_assault_auto_defer"
+      ],
+      "notes": "Farm Fields 9 块大型农田 ($plots.farm) 与 Farm Tower 瞭望塔守卫薪资/保安等级"
+    },
+    "s1:file:overworld-plains/loc-farm/kennel.twee": {
+      "presetIds": [
+        "yl_d06_farm_max_all_16_upgrades",
+        "yl_d06_farm_beasts_respect_and_stock",
+        "yl_d06_watcher_farm_aggro",
+        "yl_d06_guard_farm_aggro_auto_calm"
+      ],
+      "notes": "Farm Kennel 猎犬训练所 ($farm.kennel = 1) 与猎犬敬意 ($farm.beasts.dogs)"
+    },
+    "s1:file:overworld-plains/loc-farm/main.twee": {
+      "presetIds": [
+        "yl_d06_farm_unlock_stage12_9_fields",
+        "yl_d06_farm_beasts_respect_and_stock",
+        "yl_d06_scene_farmland_hub",
+        "yl_d06_scene_farm_intro_live",
+        "yl_d06_watcher_farm_stage",
+        "yl_d06_guard_farm_aggro_auto_calm"
+      ],
+      "notes": "Farmland / Farm Intro / Farm Stage 8-12 扩田 / Farm Stock 冷库与催情药瓶 ($phials_held)"
+    },
+    "s1:file:overworld-plains/loc-farm/meadow.twee": {
+      "presetIds": [
+        "yl_d06_scene_farmland_hub",
+        "yl_d06_seeds_unlock_all_28",
+        "yl_d06_watcher_seeds_collected",
+        "yl_d06_guard_fertiliser_auto_restock"
+      ],
+      "notes": "Meadow 农田牧草地探索与野生种子采集"
+    },
+    "s1:file:overworld-plains/loc-farm/road-widgets.twee": {
+      "presetIds": [
+        "yl_d06_scene_farmland_hub",
+        "yl_d06_farm_max_all_16_upgrades",
+        "yl_d06_watcher_farm_stage",
+        "yl_d06_guard_farm_aggro_auto_calm"
+      ],
+      "notes": "农田乡道往返组件与扩建马厩 ($farm.stable = 1) 骑马往返加速"
+    },
+    "s1:file:overworld-plains/loc-farm/road.twee": {
+      "presetIds": [
+        "yl_d06_scene_farmland_hub",
+        "yl_d06_farm_max_all_16_upgrades",
+        "yl_d06_watcher_farm_stage",
+        "yl_d06_guard_farm_aggro_auto_calm"
+      ],
+      "notes": "Farm Road 1-6 城镇往返农庄乡道与马厩捷径"
+    },
+    "s1:file:overworld-plains/loc-farm/upgrades.twee": {
+      "presetIds": [
+        "yl_d06_farm_max_all_16_upgrades",
+        "yl_d06_gardening_mastery_greenhouse_fertiliser",
+        "yl_d06_watcher_farm_stage",
+        "yl_d06_guard_remy_assault_auto_defer"
+      ],
+      "notes": "Farm Upgrades 全 16 项基建（围墙/塔/林地/犬舍/马厩/牛棚/鸡舍/灌溉/寄生虫棚/育儿房）与孤儿院温室图纸"
+    },
+    "s1:file:overworld-plains/loc-farm/widgets.twee": {
+      "presetIds": [
+        "yl_d06_farm_unlock_stage12_9_fields",
+        "yl_d06_farm_max_all_16_upgrades",
+        "yl_d06_farm_beasts_respect_and_stock",
+        "yl_d06_farm_remy_pacify_and_security_s",
+        "yl_d06_watcher_farm_aggro",
+        "yl_d06_guard_farm_aggro_auto_calm"
+      ],
+      "notes": "farm_init / farm_build_day / farm_upgrades_status / farm_aggro / farm_attack_auto 核心引擎"
+    },
+    "s1:file:overworld-plains/loc-farm/woodland.twee": {
+      "presetIds": [
+        "yl_d06_farm_max_all_16_upgrades",
+        "yl_d06_farm_beasts_respect_and_stock",
+        "yl_d06_seeds_unlock_all_28",
+        "yl_d06_watcher_farm_stage",
+        "yl_d06_guard_farm_aggro_auto_calm"
+      ],
+      "notes": "Farm Woodland 附庸林地 Lv.3 ($farm.woodland = 3)、松露拱土与林地采摘"
+    },
+    "s1:file:overworld-plains/loc-farm/work.twee": {
+      "presetIds": [
+        "yl_d06_farm_unlock_stage12_9_fields",
+        "yl_d06_farm_beasts_respect_and_stock",
+        "yl_d06_farm_remy_pacify_and_security_s",
+        "yl_d06_scene_farm_intro_live",
+        "yl_d06_watcher_farm_stage",
+        "yl_d06_guard_farm_aggro_auto_calm"
+      ],
+      "notes": "Farm Work 农庄作业主循环、Stage 1-12 进阶事件与全日班次 ($farm_work.recent_shift)"
+    },
+    "s1:file:overworld-plains/loc-riding/main.twee": {
+      "presetIds": [
+        "yl_d06_riding_school_and_livestock_pride",
+        "yl_d06_scene_riding_school_lesson",
+        "yl_d06_watcher_farm_stage"
+      ],
+      "notes": "Riding School & Riding School Lesson 雷米马术学校课程与骑乘检定"
+    },
+    "s1:file:overworld-plains/loc-riding/widgets.twee": {
+      "presetIds": [
+        "yl_d06_riding_school_and_livestock_pride",
+        "yl_d06_scene_riding_school_lesson",
+        "yl_d06_watcher_farm_stage"
+      ],
+      "notes": "马术学校马匹/半人马坐骑文本与控马技能辅助组件"
+    },
+    "s1:file:overworld-town/loc-baitshop/main.twee": {
+      "presetIds": [
+        "yl_d06_fishing_baitshop_bounty_ready",
+        "yl_d06_scene_bait_shop",
+        "yl_d06_scene_bait_shop_request",
+        "yl_d06_watcher_baitshop_bounty"
+      ],
+      "notes": "Bait Shop / Bait Shop Request / Bait Shop Give Fish / Bait Shop Teach Dish 完整渔具店流程"
+    },
+    "s1:file:overworld-town/loc-farmers-centre/main.twee": {
+      "presetIds": [
+        "yl_d06_market_and_farmers_centre_tycoon",
+        "yl_d06_scene_farmers_centre",
+        "yl_d06_watcher_farm_stage"
+      ],
+      "notes": "Farmers Centre / dailySellProduce 250 件批量寄售与商业名声 6× 出货倍率"
+    },
+    "s1:file:overworld-town/loc-market/main.twee": {
+      "presetIds": [
+        "yl_d06_market_and_farmers_centre_tycoon",
+        "yl_d06_scene_market_stall_rent",
+        "yl_d06_watcher_seeds_collected"
+      ],
+      "notes": "Stall Rent / Stall / Stall Manage 康努达图斯街晨间摆摊销售系统"
+    },
+    "s1:file:overworld-town/loc-market/widgets.twee": {
+      "presetIds": [
+        "yl_d06_market_and_farmers_centre_tycoon",
+        "yl_d06_scene_market_stall_rent",
+        "yl_d06_watcher_seeds_collected"
+      ],
+      "notes": "市场摆摊库存展示、顾客成交与 $produce_sold 累计销量组件"
+    },
+    "s1:file:overworld-town/loc-pier/main.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_pier",
+        "yl_d06_scene_bait_shop",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "Mer Pier 码头栈桥主入口，连接栈桥垂钓与渔具店"
+    },
+    "s1:file:overworld-town/loc-shop/supermarket.twee": {
+      "presetIds": [
+        "yl_d06_supermarket_pantry_restock",
+        "yl_d06_foodstuff_give_20_all_170",
+        "yl_d06_scene_supermarket_visit",
+        "yl_d06_watcher_seeds_collected"
+      ],
+      "notes": "Supermarket 购物中心超市 23 种专售生鲜与烘焙调料采购"
+    },
+    "s1:file:special-fishing/beach/campfire-cook-offer.twee": {
+      "presetIds": [
+        "yl_d06_firepit_campfire_cooking_prep",
+        "yl_d06_scene_fishing_beach",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "Beach Party Fish Cook 海滩派对篝火现场烤鱼互动"
+    },
+    "s1:file:special-fishing/beach/catch-clothing.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_beach",
+        "yl_d06_scene_fishing_special_clothing_catch",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "海滩钓点特殊泳装打捞事件"
+    },
+    "s1:file:special-fishing/beach/catch-fish.twee": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_scene_fishing_beach",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "海滩钓点捕获鲭鱼/比目鱼/鲱鱼/鲈鱼/饵鱼结算"
+    },
+    "s1:file:special-fishing/beach/catch-trash.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_beach",
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "海滩钓点打捞海草/贝壳/海滨杂物事件"
+    },
+    "s1:file:special-fishing/beach/classmates.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_beach",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "海滩垂钓同学围观互动事件"
+    },
+    "s1:file:special-fishing/beach/fisher.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_beach",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "海滩老渔夫来访与海岸悬崖密点情报事件"
+    },
+    "s1:file:special-fishing/beach/main.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_beach",
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "Fishing Beach Wait 海滩钓点主循环与鱼群密度"
+    },
+    "s1:file:special-fishing/beach/minigame.twee": {
+      "presetIds": [
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_beach",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "海滩钓点搏鱼小游戏与一键降难收线"
+    },
+    "s1:file:special-fishing/beach/molestation.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_beach",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "海滩垂钓骚扰/夜钓遭遇事件"
+    },
+    "s1:file:special-fishing/beach/tentacles.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_beach",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "海滩夜钓深海触手袭击事件"
+    },
+    "s1:file:special-fishing/beach/wave.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_beach",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "海滩垂钓巨浪拍岸事件"
+    },
+    "s1:file:special-fishing/coast-path/catch-clothing.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_special_clothing_catch",
+        "yl_d06_scene_fishing_coast_path",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "海岸小径钓点泳装衣物打捞（支持池内点播）"
+    },
+    "s1:file:special-fishing/coast-path/catch-fish.twee": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_scene_fishing_coast_path",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "海岸小径捕获三文鱼/鳕鱼/鲈鱼结算"
+    },
+    "s1:file:special-fishing/coast-path/catch-trash.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_coast_path",
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "海岸小径打捞杂物与海洋贝类事件"
+    },
+    "s1:file:special-fishing/coast-path/main.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_coast_path",
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "Fishing Coast Path Wait 海岸悬崖密点主循环"
+    },
+    "s1:file:special-fishing/coast-path/minigame.twee": {
+      "presetIds": [
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_coast_path",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "海岸小径搏鱼小游戏与一键降难收线"
+    },
+    "s1:file:special-fishing/debug.twee": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_pier_bite_pin",
+        "yl_d06_watcher_fishing_record_count",
+        "yl_d06_guard_fishing_fatigue_and_bait_keep"
+      ],
+      "notes": "垂钓调试面板入口（含 15 鱼种搏鱼调试与事件调试）"
+    },
+    "s1:file:special-fishing/fish-config.js": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_watcher_fishing_record_count",
+        "yl_d06_guard_fishing_fatigue_and_bait_keep"
+      ],
+      "notes": "setup.fishing.lootTables.fish 全部 16 种鱼体型上限/偏好季节/钓点/诱饵静态表"
+    },
+    "s1:file:special-fishing/fishing-minigame.css": {
+      "presetIds": [
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_pier_bite_pin",
+        "yl_d06_watcher_fishing_record_count",
+        "yl_d06_guard_fishing_fatigue_and_bait_keep"
+      ],
+      "notes": "垂钓搏鱼小游戏界面样式，对应搏鱼降难与守护预设"
+    },
+    "s1:file:special-fishing/fishing-minigame.js": {
+      "presetIds": [
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_pier_bite_pin",
+        "yl_d06_watcher_fishing_record_count",
+        "yl_d06_guard_fishing_fatigue_and_bait_keep"
+      ],
+      "notes": "fishingMinigameStart / fishingMinigameState 六大鱼类行为机与手臂疲劳/体力/距离控制"
+    },
+    "s1:file:special-fishing/fishing-minigame.twee": {
+      "presetIds": [
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_pier_bite_pin",
+        "yl_d06_watcher_fishing_record_count",
+        "yl_d06_guard_fishing_fatigue_and_bait_keep"
+      ],
+      "notes": "搏鱼小游戏 UI 与收线结算组件"
+    },
+    "s1:file:special-fishing/fishing-text.twee": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_scene_fishing_pier_bite_pin",
+        "yl_d06_watcher_fishing_record_count",
+        "yl_d06_guard_fishing_fatigue_and_bait_keep"
+      ],
+      "notes": "鱼获尺寸描述、破纪录提示与垂钓文本组件"
+    },
+    "s1:file:special-fishing/fishing.js": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_fishing_baitshop_bounty_ready",
+        "yl_d06_watcher_fishing_record_count",
+        "yl_d06_guard_fishing_fatigue_and_bait_keep"
+      ],
+      "notes": "updateFishRecord / debugDiscoverAllFishing / rollFish / baitShopRequestFish 垂钓核心引擎"
+    },
+    "s1:file:special-fishing/forest-lake/bear.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_forest_lake",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "森林湖泊垂钓棕熊遭遇事件"
+    },
+    "s1:file:special-fishing/forest-lake/boar.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_forest_lake",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "森林湖泊垂钓野猪袭击事件"
+    },
+    "s1:file:special-fishing/forest-lake/catch-fish.twee": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_scene_fishing_forest_lake",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "森林湖泊捕获鳟鱼/拟鲤/河鲈/茴鱼/狗鱼结算"
+    },
+    "s1:file:special-fishing/forest-lake/catch-trash.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_forest_lake",
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "森林湖泊水草/浮萍/睡莲叶杂物打捞"
+    },
+    "s1:file:special-fishing/forest-lake/main.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_forest_lake",
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "Fishing Forest Lake Wait 森林湖主循环与冬日冰洞 ($lake_fishing_ice_broken)"
+    },
+    "s1:file:special-fishing/forest-lake/minigame.twee": {
+      "presetIds": [
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_forest_lake",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "森林湖泊搏鱼小游戏与一键降难收线"
+    },
+    "s1:file:special-fishing/forest-lake/plant-kiss.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_forest_lake",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "森林湖泊垂钓植物人亲吻互动事件"
+    },
+    "s1:file:special-fishing/forest-lake/plant.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_forest_lake",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "森林湖泊垂钓藤蔓袭击事件"
+    },
+    "s1:file:special-fishing/forest-lake/swarm.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_forest_lake",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "森林湖泊垂钓虫群袭击事件"
+    },
+    "s1:file:special-fishing/forest-lake/wolf.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_forest_lake",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "森林湖泊垂钓野狼遭遇事件"
+    },
+    "s1:file:special-fishing/moor/cat.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_moor",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "荒原垂钓野猫袭击事件"
+    },
+    "s1:file:special-fishing/moor/catch-fish.twee": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_scene_fishing_moor",
+        "yl_d06_firepit_campfire_cooking_prep",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "荒原垂钓捕获鳗鱼/雅罗鱼/鳟鱼与荒原徒步者篝火烤鱼"
+    },
+    "s1:file:special-fishing/moor/catch-trash.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_moor",
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "荒原湿地垂钓水草杂物打捞"
+    },
+    "s1:file:special-fishing/moor/fox.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_moor",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "荒原垂钓野狐围观偷鱼事件"
+    },
+    "s1:file:special-fishing/moor/hikers.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_moor",
+        "yl_d06_firepit_campfire_cooking_prep",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "荒原垂钓徒步者营火烤鱼与赠饮事件"
+    },
+    "s1:file:special-fishing/moor/hunt.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_moor",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "荒原垂钓巨鹰俯冲猎食事件"
+    },
+    "s1:file:special-fishing/moor/lurkers.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_moor",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "荒原垂钓水下潜伏者袭击事件"
+    },
+    "s1:file:special-fishing/moor/main.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_moor",
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "Fishing Moor Wait 荒原湿地钓点主循环"
+    },
+    "s1:file:special-fishing/moor/minigame.twee": {
+      "presetIds": [
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_moor",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "荒原湿地搏鱼小游戏与一键降难收线"
+    },
+    "s1:file:special-fishing/pier/catch-clothing.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_pier",
+        "yl_d06_scene_fishing_special_clothing_catch",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "码头栈桥特殊衣物打捞事件"
+    },
+    "s1:file:special-fishing/pier/catch-fish.twee": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_scene_fishing_pier",
+        "yl_d06_scene_fishing_pier_bite_pin",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "码头栈桥捕获黑线鳕/鲱鱼/牙鳕/比目鱼/鲈鱼/鳕鱼结算"
+    },
+    "s1:file:special-fishing/pier/catch-trash.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_pier",
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "码头栈桥打捞海洋杂物事件"
+    },
+    "s1:file:special-fishing/pier/fisher.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_pier",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "码头栈桥老渔夫互动与悬崖密点提示事件"
+    },
+    "s1:file:special-fishing/pier/main.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_pier",
+        "yl_d06_scene_fishing_pier_bite_pin",
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "Fishing Pier Wait 码头栈桥垂钓主循环与池内点播上钩"
+    },
+    "s1:file:special-fishing/pier/minigame.twee": {
+      "presetIds": [
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_pier_bite_pin",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "Fishing Pier Minigame Loop 栈桥搏鱼小游戏与降难收线"
+    },
+    "s1:file:special-fishing/pier/swarm.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_pier",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "码头栈桥海虫群袭击事件"
+    },
+    "s1:file:special-fishing/pier/tentacles.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_pier",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "码头栈桥水下触手袭击事件"
+    },
+    "s1:file:special-fishing/pier/wave.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_pier",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "码头栈桥巨浪拍击事件"
+    },
+    "s1:file:special-fishing/pier/whitney.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_pier",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "码头栈桥惠特尼垂钓打赌、请喝苹果酒与霸凌渔夫事件"
+    },
+    "s1:file:special-fishing/pier/wind.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_pier",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "码头栈桥强风事件"
+    },
+    "s1:file:special-fishing/shared/bait.css": {
+      "presetIds": [
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "鱼饵选择浮层样式，对应全 29 种鱼饵与自动换饵预设"
+    },
+    "s1:file:special-fishing/shared/bait.twee": {
+      "presetIds": [
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "全钓点共享鱼饵切换面板 ($fishing.currentBait / $fishing.autoRebait)"
+    },
+    "s1:file:special-fishing/shared/catch-clothing.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_special_clothing_catch",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "全钓点共享泳装衣物打捞结算逻辑"
+    },
+    "s1:file:special-fishing/shared/catch-trash.twee": {
+      "presetIds": [
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_scene_fishing_pier",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "全钓点共享杂物/贝类/水草打捞逻辑"
+    },
+    "s1:file:special-fishing/shared/seagull.twee": {
+      "presetIds": [
+        "yl_d06_scene_fishing_pier",
+        "yl_d06_scene_fishing_beach",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "海滨钓点共享海鸥抢夺鱼获互动事件"
+    },
+    "s2:journal:fishing": {
+      "presetIds": [
+        "yl_d06_fishing_baitshop_bounty_ready",
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_scene_bait_shop",
+        "yl_d06_watcher_baitshop_bounty",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "日志「Fishing」分区：渔具店每日鲜鱼悬赏状态 ($daily.fishing.baitShopRequest) 与 16 鱼图鉴"
+    },
+    "s2:journal:gardens": {
+      "presetIds": [
+        "yl_d06_gardens_five_plots_all_mature",
+        "yl_d06_gardening_mastery_greenhouse_fertiliser",
+        "yl_d06_scene_orphanage_garden",
+        "yl_d06_scene_asylum_garden_sandbox",
+        "yl_d06_watcher_seeds_collected",
+        "yl_d06_guard_fertiliser_auto_restock"
+      ],
+      "notes": "日志「Gardens」分区：5 处种植园 (garden/farm/wolf/eden/asylum) 缺水与成熟采收状态"
+    },
+    "s2:quest:remy_attacc": {
+      "presetIds": [
+        "yl_d06_farm_remy_pacify_and_security_s",
+        "yl_d06_farm_remy_assault_tonight_prep",
+        "yl_d06_watcher_farm_attack_timer",
+        "yl_d06_guard_remy_assault_auto_defer"
+      ],
+      "notes": "questmarkers.js 定时提醒 remy attacc：$farm_stage >= 7 && $farm_attack_timer === 0 (21:00–24:00)"
+    },
+    "s3:debug:Main:17:learn_all_recipes": {
+      "presetIds": [
+        "yl_d06_kitchen_learn_all_84_recipes",
+        "yl_d06_watcher_seeds_collected"
+      ],
+      "notes": "调试入口 Learn all recipes：逐条解锁全部 84 道烹饪食谱"
+    },
+    "s3:debug:Main:18:give_20_of_each_foodstuff": {
+      "presetIds": [
+        "yl_d06_foodstuff_give_20_all_170",
+        "yl_d06_watcher_seeds_collected"
+      ],
+      "notes": "调试入口 Give 20 of each foodstuff：全部 170 种 setup.foodstuff 库存补至 20"
+    },
+    "s3:debug:Events:88:farmlands": {
+      "presetIds": [
+        "yl_d06_scene_farmland_hub",
+        "yl_d06_watcher_farm_stage"
+      ],
+      "notes": "调试入口 Farmlands：安全传送至 Farmland 荒原农田总枢"
+    },
+    "s3:debug:Events:91:stall_rent": {
+      "presetIds": [
+        "yl_d06_scene_market_stall_rent",
+        "yl_d06_market_and_farmers_centre_tycoon",
+        "yl_d06_watcher_seeds_collected"
+      ],
+      "notes": "调试入口 Stall Rent：06:00 备妥货品与租金直达康努达图斯街市场摆摊"
+    },
+    "s3:debug:Events:98:bait_shop_fish_request": {
+      "presetIds": [
+        "yl_d06_scene_bait_shop_request",
+        "yl_d06_fishing_baitshop_bounty_ready",
+        "yl_d06_watcher_baitshop_bounty"
+      ],
+      "notes": "调试入口 Bait Shop Fish Request：立即触发渔具店每日鲜鱼悬赏委托"
+    },
+    "s3:debug:Events:142:fish_haddock_runner": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_pier_bite_pin",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "鱼种 ① Haddock (runner · maxSize 90cm · 码头/海岸小径)：图鉴满尺寸、搏鱼降难与栈桥点播"
+    },
+    "s3:debug:Events:143:fish_salmon_panicked": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_coast_path",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "鱼种 ② Salmon (panicked · maxSize 120cm · 海岸小径/码头/森林湖)：图鉴满尺寸、搏鱼降难与钓点直达"
+    },
+    "s3:debug:Events:144:fish_trout_darter": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_forest_lake",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "鱼种 ③ Trout (darter · maxSize 80cm · 森林湖/荒原)：图鉴满尺寸、搏鱼降难与钓点直达"
+    },
+    "s3:debug:Events:145:fish_herring_panicked": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_pier",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "鱼种 ④ Herring (panicked · maxSize 45cm · 码头/海滩/海岸小径)：图鉴满尺寸与搏鱼降难"
+    },
+    "s3:debug:Events:146:fish_whiting_runner": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_pier",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "鱼种 ⑤ Whiting (runner · maxSize 60cm · 码头/海滩/海岸小径)：图鉴满尺寸与搏鱼降难"
+    },
+    "s3:debug:Events:147:fish_mackerel_panicked": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_beach",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "鱼种 ⑥ Mackerel (panicked · maxSize 50cm · 海滩/码头/海岸小径)：图鉴满尺寸与海滩钓点直达"
+    },
+    "s3:debug:Events:148:fish_flounder_runner": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_beach",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "鱼种 ⑦ Flounder (runner · maxSize 60cm · 海滩/码头/海岸小径)：图鉴满尺寸与搏鱼降难"
+    },
+    "s3:debug:Events:149:fish_bass_darter": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_pier_bite_pin",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "鱼种 ⑧ Bass (darter · maxSize 95cm · 码头/海岸小径/海滩)：图鉴满尺寸与 Nice Bass 成就"
+    },
+    "s3:debug:Events:150:fish_roach_darter": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_forest_lake",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "鱼种 ⑨ Roach (darter · maxSize 45cm · 森林湖/荒原)：图鉴满尺寸与林湖钓点直达"
+    },
+    "s3:debug:Events:151:fish_perch_panicked": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_forest_lake",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "鱼种 ⑩ Perch (panicked · maxSize 60cm · 森林湖/荒原)：图鉴满尺寸与搏鱼降难"
+    },
+    "s3:debug:Events:152:fish_chub_runner": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_moor",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "鱼种 ⑪ Chub (runner · maxSize 80cm · 荒原/森林湖)：图鉴满尺寸与荒原钓点直达"
+    },
+    "s3:debug:Events:153:fish_grayling_darter": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_forest_lake",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "鱼种 ⑫ Grayling (darter · maxSize 60cm · 森林湖冬季)：图鉴满尺寸与破冰直达"
+    },
+    "s3:debug:Events:154:fish_cod_anchor": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_coast_path",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "鱼种 ⑬ Cod (anchor · maxSize 140cm · 需活饵鱼 · 海岸小径/码头/海滩)：活饵鱼补给、满尺寸图鉴与降难"
+    },
+    "s3:debug:Events:155:fish_pike_thrasher": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_forest_lake",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "鱼种 ⑭ Pike (thrasher · maxSize 130cm · 需活饵鱼 · 森林湖)：活饵鱼补给、满尺寸图鉴与降难"
+    },
+    "s3:debug:Events:156:fish_eel_slipper": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_fishing_baits_and_teeming_waters",
+        "yl_d06_fishing_minigame_easy_reel",
+        "yl_d06_scene_fishing_moor",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "鱼种 ⑮ Eel (slipper · maxSize 120cm · 需活饵鱼 · 荒原)：活饵鱼补给、满尺寸图鉴与荒原直达"
+    },
+    "s3:debug:Character:131:unlock_all_seeds": {
+      "presetIds": [
+        "yl_d06_seeds_unlock_all_28",
+        "yl_d06_watcher_seeds_collected"
+      ],
+      "notes": "调试入口 Unlock all seeds：向 $plants_known 解锁全部 28 种可种植种子"
+    },
+    "s3:debug:Character:132:complete_fishing_journal": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "调试入口 Complete fishing journal：解锁 5 大钓点并填满全部 16 种鱼图鉴"
+    },
+    "s3:cheat:cheats_npcs:reputation_regional_reputation_farm": {
+      "presetIds": [
+        "yl_d06_farm_beasts_respect_and_stock",
+        "yl_d06_farm_unlock_stage12_9_fields",
+        "yl_d06_farm_remy_pacify_and_security_s",
+        "yl_d06_watcher_farm_aggro",
+        "yl_d06_watcher_farm_stage"
+      ],
+      "notes": "cheats.twee 区域声望① 农场：四类牲畜敬意 ($farm.beasts.*)、$farm_stage 与雷米侵扰度 ($farm.aggro)"
+    },
+    "s4:feat:farmhand": {
+      "presetIds": [
+        "yl_d06_farm_unlock_stage12_9_fields",
+        "yl_d06_watcher_farm_stage"
+      ],
+      "notes": "成就 Farmhand：帮助艾利克斯扩建农庄 ($farm_stage >= 4, $farm.clearing = 0)"
+    },
+    "s4:feat:farmer": {
+      "presetIds": [
+        "yl_d06_farm_unlock_stage12_9_fields",
+        "yl_d06_watcher_farm_stage"
+      ],
+      "notes": "成就 Farmer：令农庄重现昔日荣光 ($farm_stage >= 6, $farm.clearing = 0)"
+    },
+    "s4:feat:cultivator": {
+      "presetIds": [
+        "yl_d06_farm_unlock_stage12_9_fields",
+        "yl_d06_gardens_five_plots_all_mature",
+        "yl_d06_watcher_farm_stage"
+      ],
+      "notes": "成就 Cultivator：开垦艾利克斯农庄全部 9 块田地 ($farm_stage = 12, $plots.farm.length = 9)"
+    },
+    "s4:feat:the_rival_farm": {
+      "presetIds": [
+        "yl_d06_farm_max_all_16_upgrades",
+        "yl_d06_watcher_farm_stage"
+      ],
+      "notes": "成就 The Rival Farm：将至少 1 项农庄基建升至满级 (_upgrade_count >= 1)"
+    },
+    "s4:feat:the_rival_estate": {
+      "presetIds": [
+        "yl_d06_farm_max_all_16_upgrades",
+        "yl_d06_watcher_farm_stage"
+      ],
+      "notes": "成就 The Rival Estate：竣工全部 8 条农庄扩建线共 16 项基建 (_upgrade_count === 8)"
+    },
+    "s4:feat:heroic_victory": {
+      "presetIds": [
+        "yl_d06_farm_remy_assault_tonight_prep",
+        "yl_d06_farm_remy_pacify_and_security_s",
+        "yl_d06_watcher_farm_attack_timer"
+      ],
+      "notes": "成就 Heroic Victory：9 块农田 ($farm_stage = 12) 零损击退雷米夜袭并解锁稻草人套装"
+    },
+    "s4:feat:chef_de_tournant": {
+      "presetIds": [
+        "yl_d06_kitchen_learn_all_84_recipes",
+        "yl_d06_watcher_seeds_collected"
+      ],
+      "notes": "成就 Chef de Tournant：学会 5 道烹饪食谱（全 84 食谱解锁覆盖）"
+    },
+    "s4:feat:chef_de_partie": {
+      "presetIds": [
+        "yl_d06_kitchen_learn_all_84_recipes",
+        "yl_d06_watcher_seeds_collected"
+      ],
+      "notes": "成就 Chef de Partie：学会 20 道烹饪食谱（全 84 食谱解锁覆盖）"
+    },
+    "s4:feat:sous_chef": {
+      "presetIds": [
+        "yl_d06_kitchen_learn_all_84_recipes",
+        "yl_d06_watcher_seeds_collected"
+      ],
+      "notes": "成就 Sous Chef：学会 50 道烹饪食谱（全 84 食谱解锁覆盖）"
+    },
+    "s4:feat:hawker": {
+      "presetIds": [
+        "yl_d06_market_and_farmers_centre_tycoon",
+        "yl_d06_scene_market_stall_rent",
+        "yl_d06_watcher_seeds_collected"
+      ],
+      "notes": "成就 Hawker：市场农产品累计销量 $produce_sold >= 100"
+    },
+    "s4:feat:vendor": {
+      "presetIds": [
+        "yl_d06_market_and_farmers_centre_tycoon",
+        "yl_d06_scene_market_stall_rent",
+        "yl_d06_watcher_seeds_collected"
+      ],
+      "notes": "成就 Vendor：市场农产品累计销量 $produce_sold >= 1000"
+    },
+    "s4:feat:merchant": {
+      "presetIds": [
+        "yl_d06_market_and_farmers_centre_tycoon",
+        "yl_d06_scene_market_stall_rent",
+        "yl_d06_watcher_seeds_collected"
+      ],
+      "notes": "成就 Merchant：市场农产品累计销量 $produce_sold >= 5000"
+    },
+    "s4:feat:animal_tender": {
+      "presetIds": [
+        "yl_d06_farm_beasts_respect_and_stock",
+        "yl_d06_watcher_farm_stage"
+      ],
+      "notes": "成就 Animal Tender：马/牛/犬/猪四类农庄牲畜敬意均 >= 20（预设拉满 30）"
+    },
+    "s4:feat:seedy": {
+      "presetIds": [
+        "yl_d06_seeds_unlock_all_28",
+        "yl_d06_watcher_seeds_collected"
+      ],
+      "notes": "成就 Seedy：发现半数可种植种子 ($plants_known.length >= 14)"
+    },
+    "s4:feat:breedy": {
+      "presetIds": [
+        "yl_d06_seeds_unlock_all_28",
+        "yl_d06_watcher_seeds_collected"
+      ],
+      "notes": "成就 Breedy：发现全部 28 种可种植种子 ($plants_known.length === 28)"
+    },
+    "s4:feat:wet_rod": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "成就 Wet Rod：捕获全部 16 种鱼类各至少 1 条 ($fishing.record[k].numCaught > 0)"
+    },
+    "s4:feat:master_baiter": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "成就 Master Baiter：全部 16 种鱼类最大钓获尺寸均达官方 maxSize"
+    },
+    "s4:feat:nice_bass": {
+      "presetIds": [
+        "yl_d06_fishing_complete_journal_all_16",
+        "yl_d06_scene_fishing_pier_bite_pin",
+        "yl_d06_watcher_fishing_record_count"
+      ],
+      "notes": "成就 Nice Bass：成功钓获海鲈鱼 ($fishing.record.bass)"
+    },
+    "s4:feat:pride_of_the_farm": {
+      "presetIds": [
+        "yl_d06_riding_school_and_livestock_pride",
+        "yl_d06_watcher_farm_stage"
+      ],
+      "notes": "成就 Pride of the Farm：畜牧场产奶与产精总量 $livestock.milk + $livestock.semen >= 3500"
+    },
+    "s4:feat:dawn_to_dusk": {
+      "presetIds": [
+        "yl_d06_farm_beasts_respect_and_stock",
+        "yl_d06_watcher_farm_stage"
+      ],
+      "notes": "成就 Dawn to Dusk：单日农庄工作时长 $farm_work.recent_shift >= 660 分钟"
+    },
+    "s4:feat:farm_protector": {
+      "presetIds": [
+        "yl_d06_farm_remy_assault_tonight_prep",
+        "yl_d06_farm_remy_pacify_and_security_s",
+        "yl_d06_watcher_farm_aggro"
+      ],
+      "notes": "成就 Farm Protector：击退入侵农田的雷米打手"
+    },
+    "s4:feat:dealing": {
+      "presetIds": [
+        "yl_d06_farm_beasts_respect_and_stock",
+        "yl_d06_watcher_farm_stage"
+      ],
+      "notes": "成就 Dealing：持有农庄自产催情剂药瓶 ($phials_held) 前往麋鹿街大院出售"
+    },
+    "s4:feat:to_watch_the_fields": {
+      "presetIds": [
+        "yl_d06_scene_farm_hire_tower_guard",
+        "yl_d06_farm_max_all_16_upgrades",
+        "yl_d06_watcher_farm_attack_timer"
+      ],
+      "notes": "成就 To Watch the Fields：建好瞭望塔后前往酒馆 (Pub Guard) 雇佣农庄保安"
+    },
+    "s4:feat:reliable_employer": {
+      "presetIds": [
+        "yl_d06_farm_remy_pacify_and_security_s",
+        "yl_d06_scene_farm_hire_tower_guard",
+        "yl_d06_watcher_farm_attack_timer"
+      ],
+      "notes": "成就 Reliable Employer：将瞭望塔守卫保安技能培养至 S 级 ($farm.tower_guard_skill >= 1000) 并结清工资"
+    }
+  }
+}
