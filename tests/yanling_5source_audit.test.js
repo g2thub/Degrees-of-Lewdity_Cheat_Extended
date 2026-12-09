@@ -581,19 +581,38 @@ test("auditStrict enforces 100% coverage across all 13 domains and global preset
     }
 });
 
-test("CLI supports default --ledger-only mode (passes), --domain mode, and --strict mode (fails until all 13 domains land)", () => {
+test("CLI supports default --ledger-only mode (passes), --domain mode, and --strict mode (fails when domains are missing)", () => {
     const passOut = execFileSync(process.execPath, [AUDITOR_PATH], { encoding: "utf8" });
     assert.match(passOut, /PASS.*ledger/i);
 
-    const strictProc = spawnSync(process.execPath, [AUDITOR_PATH, "--strict"], { encoding: "utf8" });
-    assert.notEqual(strictProc.status, 0);
-    assert.match(strictProc.stdout + strictProc.stderr, /D01/);
-    assert.match(strictProc.stdout + strictProc.stderr, /D12B/);
+    const realD01Out = execFileSync(process.execPath, [AUDITOR_PATH, "--domain", "D01"], { encoding: "utf8" });
+    assert.match(realD01Out, /PASS \[domain D01\]: 100% coverage/);
 
-    // Verify CLI --domain mode passes against a valid temporary domain fixture
     const ledger = createMiniValidLedger();
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ce-yanling-cli-domain-"));
     try {
+        // Verify CLI --strict mode fails in an isolated fixture with missing domains
+        const emptyDomainsDir = path.join(tmpDir, "empty-domains");
+        const emptyScriptsDir = path.join(tmpDir, "empty-scripts");
+        fs.mkdirSync(emptyDomainsDir, { recursive: true });
+        fs.mkdirSync(emptyScriptsDir, { recursive: true });
+        const strictProc = spawnSync(
+            process.execPath,
+            [
+                AUDITOR_PATH,
+                "--strict",
+                "--domains-dir",
+                emptyDomainsDir,
+                "--scripts-dir",
+                emptyScriptsDir,
+            ],
+            { encoding: "utf8" }
+        );
+        assert.notEqual(strictProc.status, 0);
+        assert.match(strictProc.stdout + strictProc.stderr, /D01/);
+        assert.match(strictProc.stdout + strictProc.stderr, /D12B/);
+
+        // Verify CLI --domain mode passes against a valid temporary domain fixture
         const tmpLedgerPath = path.join(tmpDir, "ledger.json");
         fs.writeFileSync(tmpLedgerPath, JSON.stringify(ledger, null, 2) + "\n", "utf8");
         const { domainsDir, scriptsDir } = writeDomainFixture(tmpDir, ledger, "D05");

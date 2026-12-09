@@ -1,0 +1,777 @@
+{
+  "schemaVersion": 1,
+  "dolVersion": "0.5.13.8",
+  "domainId": "D01",
+  "presetFile": "scripts/CE_YanlingPresets_D01.js",
+  "bindings": {
+    "s1:dir:03-JavaScript": {
+      "presetIds": [
+        "yl_d01_pills_unlock_all_15",
+        "yl_d01_full_emergency_recovery",
+        "yl_d01_watch_ironman_mode",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "Covers bedroom-pills.js ($sexStats.pills), clamp.js, ironman.js ($ironmanmode), player.js ($player.virginity / bodyTemperature)"
+    },
+    "s1:dir:04-Variables": {
+      "presetIds": [
+        "yl_d01_core_characteristics_max",
+        "yl_d01_feats_bypass_and_normal_mode",
+        "yl_d01_watch_gamemode_status",
+        "yl_d01_watch_survival_days"
+      ],
+      "notes": "Covers variables-start.twee, variables-start2.twee, variables-static.twee, presets.twee, and feats.js core state"
+    },
+    "s1:dir:base-system": {
+      "presetIds": [
+        "yl_d01_full_emergency_recovery",
+        "yl_d01_full_prep_combo",
+        "yl_d01_watch_body_temperature",
+        "yl_d01_guard_body_temperature"
+      ],
+      "notes": "Covers clamp.twee, effect.js, effects.twee, orgasm.twee, physicalAdjustments.twee, sleep.twee, stat-changes.js"
+    },
+    "s1:dir:base-system/overlays": {
+      "presetIds": [
+        "yl_d01_core_characteristics_max",
+        "yl_d01_feats_bypass_and_normal_mode",
+        "yl_d01_watch_rent_countdown",
+        "yl_d01_watch_core_trauma"
+      ],
+      "notes": "Covers characteristics.twee, cheats.twee, feats-ui.twee, journal.twee, statistics.twee overlays"
+    },
+    "s1:dir:overworld-town/loc-hospital": {
+      "presetIds": [
+        "yl_d01_scene_hospital_foyer",
+        "yl_d01_scene_hospital_pharmacy",
+        "yl_d01_scene_harper_friday_appointment",
+        "yl_d01_scene_ambulance_hospital_rescue",
+        "yl_d01_prep_hospital_keycard_quest",
+        "yl_d01_watch_harper_appointment",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "Covers Hospital Foyer, Pharmacy, Doctor Harper's Office, Ambulance rescue, and hospital keycard quest ($pubfame)"
+    },
+    "s1:file:01-config/start.twee": {
+      "presetIds": [
+        "yl_d01_feats_bypass_and_normal_mode",
+        "yl_d01_gamemode_soft_relief",
+        "yl_d01_core_characteristics_max"
+      ],
+      "notes": "Start config: $gamemode (normal/soft), $feats.locked / $feats.soft, $featsBoosts.pointsUsed, starting core stats"
+    },
+    "s1:file:03-JavaScript/bedroom-pills.js": {
+      "presetIds": [
+        "yl_d01_pills_unlock_all_15",
+        "yl_d01_pills_growth_hair_regime",
+        "yl_d01_pills_reduction_blocker_regime",
+        "yl_d01_pills_contraceptive_parasite_shield",
+        "yl_d01_pills_fertility_booster_active",
+        "yl_d01_pills_harper_asylum_rx_reset",
+        "yl_d01_watch_pills_contraceptive",
+        "yl_d01_guard_daily_pills_and_supplies"
+      ],
+      "notes": "All 15 setup.pills entries in $sexStats.pills.pills (owned, doseTaken, autoTake, overdose, lastTaken, mostTaken)"
+    },
+    "s1:file:03-JavaScript/clamp.js": {
+      "presetIds": [
+        "yl_d01_full_emergency_recovery",
+        "yl_d01_core_characteristics_max",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "Respects verified DoL 0.5.13.8 clamping boundaries across core physiological/psychological stats"
+    },
+    "s1:file:03-JavaScript/ironman.js": {
+      "presetIds": [
+        "yl_d01_watch_ironman_mode",
+        "yl_d01_watch_gamemode_status"
+      ],
+      "notes": "Read-only watcher on $ironmanmode and $gamemode (respects IronMan save-signature lock)"
+    },
+    "s1:file:03-JavaScript/player.js": {
+      "presetIds": [
+        "yl_d01_virginity_restore_all",
+        "yl_d01_temperature_passout_rescue",
+        "yl_d01_watch_body_temperature"
+      ],
+      "notes": "Covers $player.virginity, $player.bodyTemperature, and $player.bodyliquid helpers"
+    },
+    "s1:file:04-Variables/feats.js": {
+      "presetIds": [
+        "yl_d01_feats_bypass_and_normal_mode",
+        "yl_d01_watch_passout_count",
+        "yl_d01_watch_survival_days"
+      ],
+      "notes": "Covers $CE_featBypass, $feats.locked, $feats.soft, $featsBoosts.pointsUsed, and D01 earnHourlyFeats thresholds"
+    },
+    "s1:file:04-Variables/presets.twee": {
+      "presetIds": [
+        "yl_d01_core_characteristics_max",
+        "yl_d01_feats_bypass_and_normal_mode"
+      ],
+      "notes": "Initial character baseline stat template ($beauty, $physique, $willpower, $purity, $gamemode)"
+    },
+    "s1:file:04-Variables/variables-start.twee": {
+      "presetIds": [
+        "yl_d01_full_emergency_recovery",
+        "yl_d01_feats_bypass_and_normal_mode",
+        "yl_d01_watch_gamemode_status",
+        "yl_d01_watch_money_balance"
+      ],
+      "notes": "Core initialized variables ($gamemode, $ironmanmode, $player, $money, $spray, $spraymax, $infinitespray, $passoutstat)"
+    },
+    "s1:file:04-Variables/variables-start2.twee": {
+      "presetIds": [
+        "yl_d01_core_characteristics_max",
+        "yl_d01_awareness_most_aware",
+        "yl_d01_watch_harper_appointment"
+      ],
+      "notes": "Start2 variables ($harper_appointments, $awarelevel, $breastgrowthtimer, $physique, $beauty)"
+    },
+    "s1:file:04-Variables/variables-static.twee": {
+      "presetIds": [
+        "yl_d01_watch_body_liquid_total",
+        "yl_d01_watch_gamemode_status"
+      ],
+      "notes": "Static definitions verified verbatim: setup.bodyliquid (15 bodyparts x 3 liquids), setup.pharmacyItems"
+    },
+    "s1:file:base-system/clamp.twee": {
+      "presetIds": [
+        "yl_d01_full_emergency_recovery",
+        "yl_d01_gamemode_soft_relief",
+        "yl_d01_watch_core_trauma",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "Exact <<clamp>> bounds: pain 0-200, stress 0-10000, trauma 0-5000, control 0-1000, awareness -200..1000, wet 0-200, gamemode soft"
+    },
+    "s1:file:base-system/effect.js": {
+      "presetIds": [
+        "yl_d01_temperature_passout_rescue",
+        "yl_d01_watch_body_temperature",
+        "yl_d01_guard_body_temperature"
+      ],
+      "notes": "Weather.bodyTemperature hypothermia (<33°C) / heatstroke (>41°C) warning and passout rescue ($player.bodyTemperature, $passout)"
+    },
+    "s1:file:base-system/effects.twee": {
+      "presetIds": [
+        "yl_d01_full_emergency_recovery",
+        "yl_d01_detox_sober_clear",
+        "yl_d01_watch_clothing_wetness_max",
+        "yl_d01_guard_clothing_dry_repair"
+      ],
+      "notes": "Core physiological effects: wetness, intoxication ($drunk/$drugged/$hallucinogen), stress/pain recovery"
+    },
+    "s1:file:base-system/location.twee": {
+      "presetIds": [
+        "yl_d01_scene_bedroom_home",
+        "yl_d01_scene_hospital_foyer",
+        "yl_d01_watch_body_temperature",
+        "yl_d01_guard_body_temperature"
+      ],
+      "notes": "Safe location transitions (Bedroom, Hospital Foyer) and ambient temperature/wetness rescue"
+    },
+    "s1:file:base-system/orgasm.twee": {
+      "presetIds": [
+        "yl_d01_arousal_orgasm_clear",
+        "yl_d01_arousal_peak_setup",
+        "yl_d01_fluids_lactation_full",
+        "yl_d01_watch_body_liquid_total",
+        "yl_d01_guard_body_liquids_clean"
+      ],
+      "notes": "Orgasm/arousal mechanics ($arousal, $orgasmcount, $orgasmdown, $semen_amount, $milk_amount, $lactating)"
+    },
+    "s1:file:base-system/overlays/characteristics.twee": {
+      "presetIds": [
+        "yl_d01_core_characteristics_max",
+        "yl_d01_awareness_most_aware",
+        "yl_d01_watch_core_awareness"
+      ],
+      "notes": "Core characteristics display ($purity, $beauty, $physique, $willpower, $awareness, $awarelevel)"
+    },
+    "s1:file:base-system/overlays/cheats.twee": {
+      "presetIds": [
+        "yl_d01_full_emergency_recovery",
+        "yl_d01_wash_body_liquids_all",
+        "yl_d01_virginity_restore_all",
+        "yl_d01_fluids_lactation_full",
+        "yl_d01_watch_money_balance"
+      ],
+      "notes": "Official Cheats overlay player state, virginity, fluids/lactating, money, spray, pheromones, and body liquids"
+    },
+    "s1:file:base-system/overlays/feats-ui.twee": {
+      "presetIds": [
+        "yl_d01_feats_bypass_and_normal_mode",
+        "yl_d01_watch_survival_days",
+        "yl_d01_watch_passout_count"
+      ],
+      "notes": "FeatsUI lock checks ($feats.locked, $feats.soft, $CE_featBypass) and survival/passout progress"
+    },
+    "s1:file:base-system/overlays/journal.twee": {
+      "presetIds": [
+        "yl_d01_money_and_supplies_pack",
+        "yl_d01_watch_rent_countdown",
+        "yl_d01_watch_harper_appointment"
+      ],
+      "notes": "Journal Time-Sensitive ($rentTime, $harper_appointments.enabled) and Inventory ($milkshake, $popcorn, $money)"
+    },
+    "s1:file:base-system/overlays/statistics.twee": {
+      "presetIds": [
+        "yl_d01_temperature_passout_rescue",
+        "yl_d01_watch_passout_count",
+        "yl_d01_watch_survival_days"
+      ],
+      "notes": "Statistics tracking for $passoutstat, survival days, and gamemode display"
+    },
+    "s1:file:base-system/physicalAdjustments.twee": {
+      "presetIds": [
+        "yl_d01_pills_unlock_all_15",
+        "yl_d01_pills_growth_hair_regime",
+        "yl_d01_pills_reduction_blocker_regime",
+        "yl_d01_watch_pills_contraceptive",
+        "yl_d01_guard_daily_pills_and_supplies"
+      ],
+      "notes": "physicalAdjustmentsInit ($sexStats.pills) & growth timers ($breastgrowthtimer, $bottomgrowthtimer, $penisgrowthtimer)"
+    },
+    "s1:file:base-system/sleep.twee": {
+      "presetIds": [
+        "yl_d01_temperature_passout_rescue",
+        "yl_d01_full_emergency_recovery",
+        "yl_d01_watch_survival_days",
+        "yl_d01_guard_daily_pills_and_supplies"
+      ],
+      "notes": "Sleep fatigue recovery ($tiredness, $sleephour) and daily fatigue/pill guard"
+    },
+    "s1:file:base-system/stat-changes.js": {
+      "presetIds": [
+        "yl_d01_full_emergency_recovery",
+        "yl_d01_money_and_supplies_pack",
+        "yl_d01_watch_core_trauma",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "Core stat & money change helpers ($pain, $stress, $trauma, $money, $control)"
+    },
+    "s1:file:overworld-town/loc-home/pills.twee": {
+      "presetIds": [
+        "yl_d01_pills_unlock_all_15",
+        "yl_d01_scene_medicine_drawer",
+        "yl_d01_watch_pills_contraceptive"
+      ],
+      "notes": "PillCollection medicine drawer passage ($pillsExitPassage = 'Bedroom', $sexStats.pills.boughtOnce)"
+    },
+    "s1:file:overworld-town/loc-hospital/appointments.twee": {
+      "presetIds": [
+        "yl_d01_scene_harper_friday_appointment",
+        "yl_d01_pills_harper_asylum_rx_reset",
+        "yl_d01_watch_harper_appointment",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "Doctor Harper's Office Friday appointment ($harper_appointments.enabled, $daily.harperVisit, Dr Harper's prescription)"
+    },
+    "s1:file:overworld-town/loc-hospital/main.twee": {
+      "presetIds": [
+        "yl_d01_scene_hospital_foyer",
+        "yl_d01_scene_ambulance_hospital_rescue",
+        "yl_d01_prep_hospital_keycard_quest",
+        "yl_d01_watch_core_trauma",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "Hospital Foyer, Ambulance rescue -> Hospital Bed, parasite removal, and keycard quest ($pubfame.task = 'hospital')"
+    },
+    "s1:file:overworld-town/loc-hospital/pharmacy.twee": {
+      "presetIds": [
+        "yl_d01_scene_hospital_pharmacy",
+        "yl_d01_pills_unlock_all_15",
+        "yl_d01_pills_contraceptive_parasite_shield",
+        "yl_d01_watch_pills_contraceptive",
+        "yl_d01_guard_daily_pills_and_supplies"
+      ],
+      "notes": "Pharmacy passage ($daily.pharm.closed = 0), pills, condoms, pregnancy tests, anti-parasite cream, lenses"
+    },
+    "s1:file:overworld-town/loc-hospital/widgets.twee": {
+      "presetIds": [
+        "yl_d01_scene_harper_friday_appointment",
+        "yl_d01_money_and_supplies_pack",
+        "yl_d01_watch_harper_appointment",
+        "yl_d01_guard_daily_pills_and_supplies"
+      ],
+      "notes": "harper_intro and Pharmacy Condoms Price widgets ($condoms, $harper_appointments)"
+    },
+    "s2:journal:time_sensitive": {
+      "presetIds": [
+        "yl_d01_watch_rent_countdown",
+        "yl_d01_watch_harper_appointment",
+        "yl_d01_guard_daily_pills_and_supplies"
+      ],
+      "notes": "Journal Time-Sensitive section monitoring ($rentTime, $harper_appointments.enabled) & daily guard"
+    },
+    "s2:journal:inventory": {
+      "presetIds": [
+        "yl_d01_money_and_supplies_pack",
+        "yl_d01_watch_money_balance",
+        "yl_d01_watch_spray_charges"
+      ],
+      "notes": "Journal Inventory everyday consumables ($condoms, lube, $pregnancyTest, $milkshake, $popcorn, $spray)"
+    },
+    "s2:quest:harper_appointment": {
+      "presetIds": [
+        "yl_d01_scene_harper_friday_appointment",
+        "yl_d01_watch_harper_appointment"
+      ],
+      "notes": "Friday Dr. Harper hospital appointment reminder ($harper_appointments.enabled -> Doctor Harper's Office)"
+    },
+    "s3:debug:Main:0:home": {
+      "presetIds": [
+        "yl_d01_scene_bedroom_home",
+        "yl_d01_watch_survival_days"
+      ],
+      "notes": "debug-menu Main Home -> safe teleport to Bedroom"
+    },
+    "s3:debug:Main:55:earn_all_feats": {
+      "presetIds": [
+        "yl_d01_feats_bypass_and_normal_mode",
+        "yl_d01_watch_survival_days"
+      ],
+      "notes": "debug-menu Earn all Feats -> safe feat bypass & unlock protection ($CE_featBypass, $feats.locked = false)"
+    },
+    "s3:debug:Events:21:virginity_show_test": {
+      "presetIds": [
+        "yl_d01_virginity_restore_all",
+        "yl_d01_watch_core_awareness"
+      ],
+      "notes": "debug-menu Virginity Show Test -> restores all 7 $player.virginity flags cleanly for release builds"
+    },
+    "s3:debug:Events:61:hospital": {
+      "presetIds": [
+        "yl_d01_scene_hospital_foyer",
+        "yl_d01_watch_harper_appointment"
+      ],
+      "notes": "debug-menu Hospital -> verified Story Catalog entry dol-0.5.13.8:passage:hospital-foyer (Hospital Foyer)"
+    },
+    "s3:debug:Events:68:ambulance_rescue_wakeup": {
+      "presetIds": [
+        "yl_d01_scene_ambulance_hospital_rescue",
+        "yl_d01_temperature_passout_rescue",
+        "yl_d01_watch_passout_count"
+      ],
+      "notes": "debug-menu Ambulance Rescue Wakeup -> verified passage 'Ambulance rescue' -> Hospital Bed"
+    },
+    "s3:debug:Character:8:timer_down": {
+      "presetIds": [
+        "yl_d01_timer_and_pheromones_debug",
+        "yl_d01_watch_rent_countdown"
+      ],
+      "notes": "debug-menu Timer Down -> $timer -= 60 (clamped min 0)"
+    },
+    "s3:debug:Character:13:beauty": {
+      "presetIds": [
+        "yl_d01_core_characteristics_max",
+        "yl_d01_watch_core_awareness",
+        "yl_d01_guard_body_liquids_clean"
+      ],
+      "notes": "debug-menu Beauty -> $beauty = 10000 ($beautymax)"
+    },
+    "s3:debug:Character:14:physique": {
+      "presetIds": [
+        "yl_d01_core_characteristics_max",
+        "yl_d01_watch_survival_days",
+        "yl_d01_guard_daily_pills_and_supplies"
+      ],
+      "notes": "debug-menu Physique -> $physique = 15000"
+    },
+    "s3:debug:Character:15:awareness_up": {
+      "presetIds": [
+        "yl_d01_awareness_most_aware",
+        "yl_d01_watch_core_awareness",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "debug-menu Awareness up -> $awareness = 600, $awarelevel = 4"
+    },
+    "s3:debug:Character:16:awareness_down": {
+      "presetIds": [
+        "yl_d01_awareness_most_innocent",
+        "yl_d01_watch_core_awareness",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "debug-menu Awareness down -> $awareness = -200, $awarelevel = -1"
+    },
+    "s3:debug:Character:17:purity_up": {
+      "presetIds": [
+        "yl_d01_core_characteristics_max",
+        "yl_d01_virginity_restore_all",
+        "yl_d01_watch_core_awareness",
+        "yl_d01_guard_body_liquids_clean"
+      ],
+      "notes": "debug-menu Purity Up -> $purity = 1000"
+    },
+    "s3:debug:Character:18:purity_down": {
+      "presetIds": [
+        "yl_d01_purity_fallen_debug",
+        "yl_d01_watch_core_awareness",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "debug-menu Purity Down -> $purity -= 500 (clamped 0..1000)"
+    },
+    "s3:debug:Character:20:pain_up": {
+      "presetIds": [
+        "yl_d01_debug_status_spike",
+        "yl_d01_watch_core_trauma",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "debug-menu Pain Up -> $pain += 50"
+    },
+    "s3:debug:Character:21:pain_down": {
+      "presetIds": [
+        "yl_d01_full_emergency_recovery",
+        "yl_d01_gamemode_soft_relief",
+        "yl_d01_watch_core_trauma",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "debug-menu Pain Down -> $pain = 0 via emergency recovery or soft mode"
+    },
+    "s3:debug:Character:22:stress_up": {
+      "presetIds": [
+        "yl_d01_debug_status_spike",
+        "yl_d01_watch_passout_count",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "debug-menu Stress Up -> $stress += 5000"
+    },
+    "s3:debug:Character:23:stress_down": {
+      "presetIds": [
+        "yl_d01_full_emergency_recovery",
+        "yl_d01_temperature_passout_rescue",
+        "yl_d01_watch_passout_count",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "debug-menu Stress Down -> $stress = 0 with passout guard"
+    },
+    "s3:debug:Character:24:trauma_way_up": {
+      "presetIds": [
+        "yl_d01_debug_status_spike",
+        "yl_d01_watch_core_trauma",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "debug-menu Trauma Way Up -> $trauma += 2000"
+    },
+    "s3:debug:Character:25:trauma_way_down": {
+      "presetIds": [
+        "yl_d01_full_emergency_recovery",
+        "yl_d01_watch_core_trauma",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "debug-menu Trauma Way Down -> $trauma = 0 with trauma watcher & guard"
+    },
+    "s3:debug:Character:26:arousal_max": {
+      "presetIds": [
+        "yl_d01_arousal_peak_setup",
+        "yl_d01_watch_body_liquid_total",
+        "yl_d01_guard_body_liquids_clean"
+      ],
+      "notes": "debug-menu Arousal max -> $arousal = 10000 ($arousalmax)"
+    },
+    "s3:debug:Character:27:arousal_zero": {
+      "presetIds": [
+        "yl_d01_arousal_orgasm_clear",
+        "yl_d01_watch_core_trauma",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "debug-menu Arousal zero -> $arousal = 0, $orgasmcount = 0, $orgasmdown = 0"
+    },
+    "s3:debug:Character:28:booze": {
+      "presetIds": [
+        "yl_d01_debug_status_spike",
+        "yl_d01_detox_sober_clear",
+        "yl_d01_watch_core_trauma",
+        "yl_d01_guard_daily_pills_and_supplies"
+      ],
+      "notes": "debug-menu Booze -> $drunk += 60 and detox clear ($drunk = 0)"
+    },
+    "s3:debug:Character:29:drugged": {
+      "presetIds": [
+        "yl_d01_debug_status_spike",
+        "yl_d01_detox_sober_clear",
+        "yl_d01_watch_core_trauma",
+        "yl_d01_guard_daily_pills_and_supplies"
+      ],
+      "notes": "debug-menu Drugged -> $drugged += 600 and detox clear ($drugged = 0)"
+    },
+    "s3:debug:Character:30:hallucinogen": {
+      "presetIds": [
+        "yl_d01_debug_status_spike",
+        "yl_d01_detox_sober_clear",
+        "yl_d01_watch_core_trauma",
+        "yl_d01_guard_daily_pills_and_supplies"
+      ],
+      "notes": "debug-menu Hallucinogen -> $hallucinogen += 600 and detox clear ($hallucinogen = 0)"
+    },
+    "s3:debug:Character:32:wash": {
+      "presetIds": [
+        "yl_d01_wash_body_liquids_all",
+        "yl_d01_watch_body_liquid_total",
+        "yl_d01_guard_body_liquids_clean"
+      ],
+      "notes": "debug-menu Wash -> clears all 15 $player.bodyliquid parts, $hygiene, and liquid counters"
+    },
+    "s3:debug:Character:58:money": {
+      "presetIds": [
+        "yl_d01_money_and_supplies_pack",
+        "yl_d01_money_millionaire_fund",
+        "yl_d01_watch_money_balance",
+        "yl_d01_guard_daily_pills_and_supplies"
+      ],
+      "notes": "debug-menu Money -> +£5,000 boost and £1,000,000 millionaire preset ($money)"
+    },
+    "s3:debug:Character:115:goo_me": {
+      "presetIds": [
+        "yl_d01_drench_body_liquids_max",
+        "yl_d01_watch_body_liquid_total"
+      ],
+      "notes": "debug-menu Goo Me -> drench all 15 $player.bodyliquid parts with semen+goo level 5"
+    },
+    "s3:debug:Character:116:goo_me_small": {
+      "presetIds": [
+        "yl_d01_drench_body_liquids_light",
+        "yl_d01_watch_body_liquid_total"
+      ],
+      "notes": "debug-menu Goo Me Small -> drench all 15 $player.bodyliquid parts with semen+goo level 1"
+    },
+    "s3:debug:Character:129:full_spray": {
+      "presetIds": [
+        "yl_d01_spray_max_and_infinite",
+        "yl_d01_watch_spray_charges",
+        "yl_d01_guard_daily_pills_and_supplies"
+      ],
+      "notes": "debug-menu Full Spray -> $spray/$spraymax refilled to 8 + $infinitespray = 1"
+    },
+    "s3:debug:Character:134:unlock_all_pills": {
+      "presetIds": [
+        "yl_d01_pills_unlock_all_15",
+        "yl_d01_watch_pills_contraceptive"
+      ],
+      "notes": "debug-menu Unlock all pills -> window.getAllPills() equivalent: all 15 $sexStats.pills.pills entries owned = 14"
+    },
+    "s3:cheat:cheats_characterstats:player_miscellaneous": {
+      "presetIds": [
+        "yl_d01_money_and_supplies_pack",
+        "yl_d01_spray_max_and_infinite",
+        "yl_d01_timer_and_pheromones_debug",
+        "yl_d01_watch_money_balance",
+        "yl_d01_watch_spray_charges"
+      ],
+      "notes": "cheats.twee Miscellaneous: $money, $infinitespray, $spray, $alluretest"
+    },
+    "s3:cheat:cheats_characterstats:player_virginity": {
+      "presetIds": [
+        "yl_d01_virginity_restore_all",
+        "yl_d01_watch_core_awareness"
+      ],
+      "notes": "cheats.twee Virginity: restores vaginal/penile/anal/oral/kiss/handholding/temple in $player.virginity"
+    },
+    "s3:cheat:cheats_characterstats:player_state": {
+      "presetIds": [
+        "yl_d01_full_emergency_recovery",
+        "yl_d01_detox_sober_clear",
+        "yl_d01_dry_and_repair_all_clothes",
+        "yl_d01_soak_all_clothes",
+        "yl_d01_watch_core_trauma",
+        "yl_d01_watch_clothing_wetness_max",
+        "yl_d01_guard_stress_trauma_passout",
+        "yl_d01_guard_clothing_dry_repair"
+      ],
+      "notes": "cheats.twee State & Clothes wetness/integrity: full refresh, detox, dry/soak, repair, and guards"
+    },
+    "s3:cheat:cheats_characterstats:player_fluids_lactating": {
+      "presetIds": [
+        "yl_d01_fluids_lactation_full",
+        "yl_d01_fluids_empty_and_stop_lactation",
+        "yl_d01_watch_body_liquid_total"
+      ],
+      "notes": "cheats.twee Fluids/Lactating: $lactating, $lactation_pressure, $milk_volume/$milk_amount, $semen_volume/$semen_amount"
+    },
+    "s3:cheat:cheats_characterstats:characteristics_core_characteristics": {
+      "presetIds": [
+        "yl_d01_core_characteristics_max",
+        "yl_d01_awareness_most_aware",
+        "yl_d01_awareness_most_innocent",
+        "yl_d01_watch_core_awareness"
+      ],
+      "notes": "cheats.twee Core Characteristics: $purity, $beauty, $physique, $willpower, $awareness"
+    },
+    "s3:cheat:cheats_charactervisual:fluids_body_liquids": {
+      "presetIds": [
+        "yl_d01_wash_body_liquids_all",
+        "yl_d01_drench_body_liquids_max",
+        "yl_d01_guard_body_liquids_clean"
+      ],
+      "notes": "cheats.twee cheatBodyLiquid: all 15 $player.bodyliquid bodyparts (semen/goo/nectar) wash, drench, and auto-clean guard"
+    },
+    "s4:feat:pocket_change": {
+      "presetIds": [
+        "yl_d01_money_and_supplies_pack",
+        "yl_d01_watch_money_balance",
+        "yl_d01_guard_daily_pills_and_supplies"
+      ],
+      "notes": "feats.js line 2560: V.money >= 100000 (£1,000)"
+    },
+    "s4:feat:money_maker": {
+      "presetIds": [
+        "yl_d01_money_millionaire_fund",
+        "yl_d01_watch_money_balance",
+        "yl_d01_guard_daily_pills_and_supplies"
+      ],
+      "notes": "feats.js line 2561: V.money >= 1000000 (£10,000)"
+    },
+    "s4:feat:tycoon": {
+      "presetIds": [
+        "yl_d01_money_millionaire_fund",
+        "yl_d01_watch_money_balance",
+        "yl_d01_guard_daily_pills_and_supplies"
+      ],
+      "notes": "feats.js line 2562: V.money >= 10000000 (£100,000)"
+    },
+    "s4:feat:millionaire": {
+      "presetIds": [
+        "yl_d01_money_millionaire_fund",
+        "yl_d01_watch_money_balance",
+        "yl_d01_guard_daily_pills_and_supplies"
+      ],
+      "notes": "feats.js line 2563: V.money >= 100000000 (£1,000,000)"
+    },
+    "s4:feat:fully_covered": {
+      "presetIds": [
+        "yl_d01_drench_body_liquids_max",
+        "yl_d01_watch_body_liquid_total",
+        "yl_d01_guard_body_liquids_clean"
+      ],
+      "notes": "feats.js line 2566: V.liquidoutsidecount >= 100 & combined(anus/vagina/mouth) >= 5"
+    },
+    "s4:feat:being_a_boy": {
+      "presetIds": [
+        "yl_d01_full_emergency_recovery",
+        "yl_d01_watch_survival_days",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "feats.js line 2415: Time.days >= 50 with $player.sex === 'm' — survival protection & day watcher"
+    },
+    "s4:feat:being_a_girl": {
+      "presetIds": [
+        "yl_d01_full_emergency_recovery",
+        "yl_d01_watch_survival_days",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "feats.js line 2418: Time.days >= 50 with $player.sex === 'f' — survival protection & day watcher"
+    },
+    "s4:feat:being_a_hermaphrodite": {
+      "presetIds": [
+        "yl_d01_full_emergency_recovery",
+        "yl_d01_watch_survival_days",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "feats.js line 2421: Time.days >= 50 with $player.sex === 'h' — survival protection & day watcher"
+    },
+    "s4:feat:being_an_orphan": {
+      "presetIds": [
+        "yl_d01_full_emergency_recovery",
+        "yl_d01_watch_survival_days",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "feats.js line 2425: Time.days >= 150 — survival protection & day watcher"
+    },
+    "s4:feat:stressful_challenge": {
+      "presetIds": [
+        "yl_d01_temperature_passout_rescue",
+        "yl_d01_watch_passout_count",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "feats.js line 2428: Time.days >= 50 && !V.passoutstat — passout reset, watcher, and stress/trauma guard"
+    },
+    "s4:feat:long_stressful_challenge": {
+      "presetIds": [
+        "yl_d01_temperature_passout_rescue",
+        "yl_d01_watch_passout_count",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "feats.js line 2429: Time.days >= 150 && !V.passoutstat — passout reset, watcher, and stress/trauma guard"
+    },
+    "s4:feat:most_aware": {
+      "presetIds": [
+        "yl_d01_awareness_most_aware",
+        "yl_d01_watch_core_awareness",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "feats.js line 2433: V.awareness >= 500"
+    },
+    "s4:feat:most_innocent": {
+      "presetIds": [
+        "yl_d01_awareness_most_innocent",
+        "yl_d01_watch_core_awareness",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "feats.js line 2434: V.awareness <= -199"
+    },
+    "s4:feat:producer_of_lewd_fluids": {
+      "presetIds": [
+        "yl_d01_fluids_lactation_full",
+        "yl_d01_watch_body_liquid_total",
+        "yl_d01_guard_body_liquids_clean"
+      ],
+      "notes": "special-masturbation/widgets.twee line 69: high fluid capacity & arousal/orgasm management"
+    },
+    "s4:feat:literally_buckets": {
+      "presetIds": [
+        "yl_d01_fluids_lactation_full",
+        "yl_d01_watch_body_liquid_total",
+        "yl_d01_guard_body_liquids_clean"
+      ],
+      "notes": "special-masturbation/widgets.twee line 72: 3000ml milk/semen volume & full reserves for bowl collection"
+    },
+    "s4:feat:feeling_full": {
+      "presetIds": [
+        "yl_d01_fluids_lactation_full",
+        "yl_d01_watch_body_liquid_total",
+        "yl_d01_guard_daily_pills_and_supplies"
+      ],
+      "notes": "feats.js line 2495: (semen_volume >= 2000 && full) || (milk_volume >= 2000 && full)"
+    },
+    "s4:feat:max_those_shots": {
+      "presetIds": [
+        "yl_d01_spray_max_and_infinite",
+        "yl_d01_watch_spray_charges",
+        "yl_d01_guard_daily_pills_and_supplies"
+      ],
+      "notes": "feats.js line 2493: V.spraymax >= 8"
+    },
+    "s4:feat:a_new_life": {
+      "presetIds": [
+        "yl_d01_feats_bypass_and_normal_mode",
+        "yl_d01_watch_gamemode_status",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "feats.js line 2881: V.featsBoosts.pointsUsed > 0"
+    },
+    "s4:feat:negotiator": {
+      "presetIds": [
+        "yl_d01_money_millionaire_fund",
+        "yl_d01_watch_money_balance",
+        "yl_d01_guard_daily_pills_and_supplies"
+      ],
+      "notes": "base-system/widgets.twee line 2703: $tip >= 50000 (£500) boosted via $tipmod = 10"
+    },
+    "s4:feat:my_collection_of_feats": {
+      "presetIds": [
+        "yl_d01_feats_bypass_and_normal_mode",
+        "yl_d01_watch_survival_days",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "feats.js line 2594: V.feats.allSaves.points >= 50% max — protected via $CE_featBypass & $feats.locked = false"
+    },
+    "s4:feat:my_timeless_collection_of_feats": {
+      "presetIds": [
+        "yl_d01_feats_bypass_and_normal_mode",
+        "yl_d01_watch_survival_days",
+        "yl_d01_guard_stress_trauma_passout"
+      ],
+      "notes": "feats.js line 2595: V.feats.allSaves.points >= 95% max — protected via $CE_featBypass & $feats.locked = false"
+    }
+  }
+}
