@@ -472,14 +472,81 @@ export async function runYanlingInteractiveChecks(
         );
       };
 
-  // Start clean in Bedroom with empty localStorage["CE_Yanling_v1"]
+  // Reset any stale Dialog / overlay state from Check 4j and ensure current passage is "Bedroom"
+  const prepState = await page.evaluate(() => {
+    const sc = window.SugarCube || {};
+    const state = sc.State || window.State;
+    const engine = sc.Engine || window.Engine;
+    const story = sc.Story || window.Story;
+    const dialog = sc.Dialog || window.Dialog;
+
+    if (dialog?.isOpen?.()) {
+      try { dialog.close(); } catch {}
+    }
+    if (typeof window.closeOverlay === "function") {
+      try { window.closeOverlay(); } catch {}
+    }
+    if (state?.temporary) {
+      delete state.temporary.currentOverlay;
+    }
+    if (window.T && typeof window.T === "object") {
+      delete window.T.currentOverlay;
+    }
+    const overlay = document.getElementById("customOverlay");
+    if (overlay) {
+      overlay.classList.add("hidden");
+      overlay.removeAttribute("data-overlay");
+      overlay.parentElement?.classList?.add("hidden");
+    }
+
+    const needBedroom = state?.passage !== "Bedroom" && Boolean(story?.has?.("Bedroom"));
+    if (needBedroom) {
+      engine.play("Bedroom");
+    }
+    return { needBedroom, passageBefore: state?.passage || null };
+  });
+
+  if (prepState.needBedroom) {
+    await page.waitForFunction(
+      () => (window.SugarCube?.State || window.State)?.passage === "Bedroom",
+      null,
+      { timeout: 10000 },
+    );
+  }
+  await idle();
+  await twoRafs();
+
+  // Start clean in Bedroom with empty localStorage["CE_Yanling_v1"] and guaranteed-clean overlay state
   await page.evaluate(() => {
+    const sc = window.SugarCube || {};
+    const state = sc.State || window.State;
+    const dialog = sc.Dialog || window.Dialog;
+
+    if (dialog?.isOpen?.()) {
+      try { dialog.close(); } catch {}
+    }
+    if (typeof window.closeOverlay === "function") {
+      try { window.closeOverlay(); } catch {}
+    }
+    if (state?.temporary) {
+      delete state.temporary.currentOverlay;
+    }
+    if (window.T && typeof window.T === "object") {
+      delete window.T.currentOverlay;
+    }
+    const overlay = document.getElementById("customOverlay");
+    if (overlay) {
+      overlay.classList.add("hidden");
+      overlay.removeAttribute("data-overlay");
+      overlay.parentElement?.classList?.add("hidden");
+    }
+
     try {
       window.localStorage.removeItem("CE_Yanling_v1");
     } catch {}
     window.setup?.CEYanlingStore?.reload?.();
     window.setup?.CEYanlingRuntime?.clearUndo?.();
-    const vars = (window.SugarCube?.State || window.State)?.variables;
+    const vars = state?.variables;
     if (vars) {
       vars.CE_nectarKeeperEnabled = false;
       vars.swich_extraStatusRestore = false;
@@ -491,7 +558,43 @@ export async function runYanlingInteractiveChecks(
     }
     window.CEiconClicked();
   });
-  await page.waitForSelector('#cheat_extended_options button[data-tab-id="yanling"]', { timeout: 10000 });
+  await twoRafs();
+
+  try {
+    await page.waitForSelector('#cheat_extended_options button[data-tab-id="yanling"]', {
+      state: "visible",
+      timeout: 10000,
+    });
+  } catch (waitErr) {
+    const domSnap = await page.evaluate(() => {
+      const sc = window.SugarCube || {};
+      const state = sc.State || window.State;
+      const dialog = sc.Dialog || window.Dialog;
+      const overlay = document.getElementById("customOverlay");
+      const titleEl = document.getElementById("customOverlayTitle");
+      const optsEl = document.getElementById("cheat_extended_options");
+      const tabButtons = optsEl
+        ? Array.from(optsEl.querySelectorAll("button")).map(b => ({
+            tabId: b.dataset?.tabId || b.getAttribute?.("data-tab-id") || null,
+            text: String(b.textContent || "").trim(),
+            className: b.className || "",
+          }))
+        : [];
+      return {
+        passage: state?.passage || null,
+        dialogOpen: Boolean(dialog?.isOpen?.()),
+        currentOverlay: state?.temporary?.currentOverlay ?? window.T?.currentOverlay ?? null,
+        overlayClassName: overlay ? overlay.className : null,
+        overlayDataOverlay: overlay ? overlay.getAttribute("data-overlay") : null,
+        parentClassName: overlay?.parentElement ? overlay.parentElement.className : null,
+        customOverlayTitleHtml: titleEl ? String(titleEl.innerHTML || "").slice(0, 1200) : null,
+        tabButtons,
+      };
+    });
+    throw new Error(
+      `Check 4k failed waiting for visible #cheat_extended_options button[data-tab-id="yanling"]: ${waitErr?.message || waitErr}\nDOM snapshot: ${JSON.stringify(domSnap)}`,
+    );
+  }
   await page.waitForFunction(
     () => Boolean(document.querySelector("#cheat_extended_options button.CEtabSelected")),
     null,
@@ -511,6 +614,10 @@ export async function runYanlingInteractiveChecks(
     };
   });
 
+  await page.evaluate(() => {
+    const btn = document.querySelector('#cheat_extended_options button[data-tab-id="traitGuardSwitches"]');
+    btn?.scrollIntoView?.({ inline: "center", block: "nearest" });
+  });
   await page.click('#cheat_extended_options button[data-tab-id="traitGuardSwitches"]');
   await page.waitForFunction(
     () => {
@@ -573,6 +680,10 @@ export async function runYanlingInteractiveChecks(
   };
 
   // (b) Empty-state onboarding hero & Preset Library (Try + Pin Action / Watcher / Guard)
+  await page.evaluate(() => {
+    const btn = document.querySelector('#cheat_extended_options button[data-tab-id="yanling"]');
+    btn?.scrollIntoView?.({ inline: "center", block: "nearest" });
+  });
   await page.click('#cheat_extended_options button[data-tab-id="yanling"]');
   await page.waitForSelector('#CE-yanling-panel-root [data-role="onboarding-hero"]', { timeout: 10000 });
   const onboardingAndPresets = await page.evaluate(() => {

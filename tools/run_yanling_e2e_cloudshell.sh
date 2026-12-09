@@ -25,6 +25,7 @@ PRESETS_ONLY=false
 SHARD_INDEX="0"
 SHARD_COUNT="1"
 DOMAIN_FILTER=""
+DEEP_STEPS=""
 KEEP_CACHE=false
 
 usage() {
@@ -40,6 +41,7 @@ Options:
   --shard-index N        Shard index for preset runner (default: 0)
   --shard-count M        Total shard count for preset runner (default: 1)
   --domain DXX[,DYY]     Optional domain filter for preset runner (e.g. D05 or D01,D12B)
+  --deep-steps K         Consecutive interactive clicks per scene-jump preset (default: 3)
   --keep-cache           Keep built host cache, Playwright, and Chromium under TMP_ROOT
   -h, --help             Show this help message and exit
 EOF
@@ -68,6 +70,11 @@ while [ "$#" -gt 0 ]; do
     --domain)
       [ "$#" -ge 2 ] || { echo "ERROR: Missing value for --domain" >&2; exit 2; }
       DOMAIN_FILTER="$2"
+      shift 2
+      ;;
+    --deep-steps)
+      [ "$#" -ge 2 ] || { echo "ERROR: Missing value for --deep-steps" >&2; exit 2; }
+      DEEP_STEPS="$2"
       shift 2
       ;;
     --keep-cache)
@@ -122,6 +129,7 @@ HOST_CACHE_DIR="$ABS_TMP_ROOT/host-cache"
 PW_DIR="$ABS_TMP_ROOT/pw"
 ARTIFACT_DIR="$ABS_TMP_ROOT/artifacts"
 export PLAYWRIGHT_BROWSERS_PATH="$ABS_TMP_ROOT/ms-playwright"
+export PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT=120000
 export npm_config_cache="$ABS_TMP_ROOT/npm-cache"
 
 mkdir -p "$HOST_CACHE_DIR" "$PW_DIR" "$ARTIFACT_DIR" "$PLAYWRIGHT_BROWSERS_PATH" "$npm_config_cache"
@@ -209,6 +217,9 @@ if [ "$SMOKE_ONLY" != "true" ]; then
   )
   if [ -n "$DOMAIN_FILTER" ]; then
     PRESET_ARGS+=(--domain "$DOMAIN_FILTER")
+  fi
+  if [ -n "$DEEP_STEPS" ]; then
+    PRESET_ARGS+=(--deep-steps "$DEEP_STEPS")
   fi
   NODE_PATH="$PW_DIR/node_modules" node "$REPO_ROOT/tools/e2e_yanling_presets_all.mjs" "${PRESET_ARGS[@]}"
 fi
