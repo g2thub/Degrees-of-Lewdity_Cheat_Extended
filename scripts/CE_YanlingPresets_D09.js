@@ -1099,7 +1099,7 @@
                     params: {
                         passage: "Docks Sneak Start",
                         label: "码头夜间潜行盗窃入口 (Docks Sneak Start)",
-                        preSetup: { location: { location: "docks", outside: 1 } },
+                        preSetup: { location: { location: "docks", outside: 1 }, vars: { "V.bus": "S" } },
                     },
                 },
             ],

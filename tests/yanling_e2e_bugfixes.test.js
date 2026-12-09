@@ -666,11 +666,22 @@ test('Deep multi-step scene-jump regressions: D07 Flats Hookah, D08 Temple Confe
     assert.doesNotThrow(() => V.sydneySeen.includes('corruptroom'));
   }
 
-  // 3. D10 yl_d10_skul_docks_sneak_scene must set V.bus = "S" (valid dock sector for Docks Sneak $skul_dock[$bus].state)
-  const d10 = loadFresh('scripts/CE_YanlingPresets_D10.js');
-  const docksPreset = d10.presets.find(p => p.id === 'yl_d10_skul_docks_sneak_scene');
-  assert.ok(docksPreset, 'yl_d10_skul_docks_sneak_scene must exist');
-  const docksJump = docksPreset.steps.find(s => s.blockId === 'play_scene_passage');
-  assert.ok(docksJump, 'yl_d10_skul_docks_sneak_scene must have play_scene_passage');
-  assert.equal(docksJump.params.preSetup.vars['V.bus'], 'S', 'Docks Sneak Start requires V.bus === "S" per DoL 0.5.13.8 loc-docks/main.twee:77');
+  // 3. Every preset targeting "Docks Sneak Start" across all 13 domains must set V.bus = "S" (valid dock sector for Docks Sneak $skul_dock[$bus].state)
+  let docksSneakCount = 0;
+  for (const rel of ALL_DOMAIN_FILES) {
+    const mod = loadFresh(rel);
+    for (const preset of mod.presets) {
+      for (const step of preset.steps || []) {
+        if (step.blockId === 'play_scene_passage' && step.params?.passage === 'Docks Sneak Start') {
+          docksSneakCount += 1;
+          assert.equal(
+            step.params?.preSetup?.vars?.['V.bus'] ?? step.params?.preSetup?.vars?.bus,
+            'S',
+            `${mod.domainId}/${preset.id}: Docks Sneak Start requires V.bus === "S" per DoL 0.5.13.8 loc-docks/main.twee:77`,
+          );
+        }
+      }
+    }
+  }
+  assert.ok(docksSneakCount >= 2, 'Expected both D09 and D10 Docks Sneak Start presets to be guarded');
 });
