@@ -155,6 +155,57 @@
             return options.registry || host?.setup?.CEYanlingRegistry || null;
         }
 
+        function resolveCodeRunner(host) {
+            return options.codeRunner || host?.setup?.CEYanlingCodeRunner || null;
+        }
+
+        function canRegisterGuard(item, overrideHost) {
+            const host = resolveHost(overrideHost);
+            const schema = resolveSchema(host);
+            const codeRunner = resolveCodeRunner(host);
+            if (!item || typeof item !== "object" || item.kind !== "guard") return false;
+            if (item.source !== undefined || item.codeMode !== undefined || item.highRisk === true) return false;
+            if (schema && typeof schema.canUseInAutoGuard === "function" && !schema.canUseInAutoGuard(item)) {
+                return false;
+            }
+            if (codeRunner && typeof codeRunner.canUseInAutoGuard === "function" && !codeRunner.canUseInAutoGuard(item)) {
+                return false;
+            }
+            if (schema && typeof schema.validateYanling === "function") {
+                const check = schema.validateYanling(item, resolveRegistry(host));
+                if (!check.ok) return false;
+            }
+            return true;
+        }
+
+        function executeCode(rawItem, execOpts = {}) {
+            const host = resolveHost(execOpts.host);
+            const codeRunner = resolveCodeRunner(host);
+            if (!codeRunner || typeof codeRunner.executeCodeYanling !== "function") {
+                const errRes = {
+                    ok: false,
+                    kind: "code",
+                    undoable: false,
+                    highRisk: true,
+                    actionId: rawItem?.id || "",
+                    actionName: rawItem?.name || "未命名代码言灵",
+                    error: "高级代码言灵执行器未就绪",
+                    summary: "执行失败：高级代码言灵执行器未就绪",
+                    timestamp: Date.now(),
+                };
+                lastResult = errRes;
+                notify({ type: "execute-code", result: errRes });
+                return errRes;
+            }
+            const res = codeRunner.executeCodeYanling(rawItem, host, execOpts);
+            if (res.ok) {
+                undoBuffer = null;
+            }
+            lastResult = res;
+            notify({ type: "execute-code", result: res });
+            return res;
+        }
+
         function notify(eventPayload) {
             for (const fn of Array.from(listeners)) {
                 try {
@@ -495,6 +546,8 @@
 
         return {
             executeAction,
+            executeCode,
+            canRegisterGuard,
             canUndo,
             getUndoMeta,
             clearUndo,

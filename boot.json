@@ -65,6 +65,7 @@
     "scripts/CE_StoryEventsTab.js",
     "scripts/CE_YanlingSchema.js",
     "scripts/CE_YanlingRegistry.js",
+    "scripts/CE_YanlingCodeRunner.js",
     "scripts/CE_YanlingRuntime.js",
     "scripts/CE_YanlingStore.js",
     "scripts/CE_YanlingUI.js"

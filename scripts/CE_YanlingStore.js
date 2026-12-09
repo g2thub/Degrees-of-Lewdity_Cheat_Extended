@@ -191,6 +191,16 @@
                     droppedAny = true;
                     continue;
                 }
+                if (norm.kind === "guard") {
+                    const hasForbiddenCode = rawItem.source !== undefined
+                        || rawItem.codeMode !== undefined
+                        || rawItem.highRisk === true
+                        || (schema && typeof schema.canUseInAutoGuard === "function" && !schema.canUseInAutoGuard(norm));
+                    if (hasForbiddenCode) {
+                        droppedAny = true;
+                        continue;
+                    }
+                }
                 if (seenIds.has(norm.id)) {
                     norm.id = schema?.generateId ? schema.generateId("yl") : `${norm.id}_${recoveredItems.length}`;
                 }
@@ -291,6 +301,9 @@
                 return { ok: false, errors: ["未找到指定的言灵条目"], item: null };
             }
             const existing = items[idx];
+            if (existing.kind === "code" && patch && patch.kind === "guard") {
+                return { ok: false, errors: ["高级代码言灵严格禁止转为自动守护规则"], item: null };
+            }
             const schema = resolveSchema();
             const registry = resolveRegistry();
             const merged = Object.assign({}, clonePlain(existing), clonePlain(patch || {}), {
