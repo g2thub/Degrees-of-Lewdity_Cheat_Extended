@@ -16,12 +16,15 @@ on:
       - 'boot.json'
       - 'story-events.json'
       - 'data/story/0.5.13.8/**'
+      - 'data/yanling/0.5.13.8/**'
       - 'tools/runtime_baseline_harness.py'
       - 'tools/extract_host_mod_inventory.py'
       - 'tools/capture_runtime_story_fingerprint.js'
       - 'tools/prepare_dol_0_5_13_8_host.py'
       - 'tools/e2e_browser_smoke.mjs'
       - 'tools/e2e_story_teleport_all.mjs'
+      - 'tools/e2e_yanling_presets_all.mjs'
+      - 'tools/run_yanling_e2e_cloudshell.sh'
       - '.github/workflows/e2e-browser.yml'
   workflow_dispatch:
     inputs:
@@ -294,5 +297,127 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: story-teleport-e2e-shard-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/ce-e2e-artifacts
+          retention-days: 14
+
+  yanling-presets-full-e2e:
+    name: Yanling Deep Presets Full E2E (Shard ${{ matrix.shard }})
+    needs: [cloud-e2e]
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+
+      - name: Determine host bundle cache mode
+        id: cache_cfg
+        env:
+          INPUT_HOST_URL: ${{ inputs.host_html_url }}
+          SECRET_HOST_URL: ${{ secrets.DOL_HOST_HTML_URL }}
+          INPUT_MB_URL: ${{ inputs.maplebirch_zip_url }}
+          SECRET_MB_URL: ${{ secrets.MAPLEBIRCH_ZIP_URL }}
+          INPUT_EXCLUDES: ${{ inputs.exclude_embedded_mods }}
+        run: |
+          if [ -n "$INPUT_HOST_URL" ] || [ -n "$SECRET_HOST_URL" ] || [ -n "$INPUT_MB_URL" ] || [ -n "$SECRET_MB_URL" ] || [ -n "$INPUT_EXCLUDES" ]; then
+            echo "use_cache=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "use_cache=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Cache built DoL 0.5.13.8 + ModLoader + MapleBirch host bundle
+        if: steps.cache_cfg.outputs.use_cache == 'true'
+        id: host_cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /tmp/ce-e2e-host-cache
+          key: dol-0.5.13.8-modloader-2.101.1-mb-5.6.7-${{ hashFiles('tools/prepare_dol_0_5_13_8_host.py', 'tools/extract_host_mod_inventory.py', '.github/workflows/e2e-browser.yml') }}-v3
+
+      - name: Fallback DoL 0.5.13.8 ModLoader host & MapleBirch ZIP preparation
+        if: steps.host_cache.outputs.cache-hit != 'true'
+        env:
+          INPUT_HOST_URL: ${{ inputs.host_html_url }}
+          SECRET_HOST_URL: ${{ secrets.DOL_HOST_HTML_URL }}
+          INPUT_MB_URL: ${{ inputs.maplebirch_zip_url }}
+          SECRET_MB_URL: ${{ secrets.MAPLEBIRCH_ZIP_URL }}
+          INPUT_EXCLUDES: ${{ inputs.exclude_embedded_mods }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOST_CACHE_DIR"
+          WORK_TMP="$(mktemp -d /tmp/dol-host-build-XXXXXX)"
+          trap 'rm -rf "$WORK_TMP"' EXIT
+
+          MB_URL="${INPUT_MB_URL:-${SECRET_MB_URL:-$DEFAULT_MAPLEBIRCH_ZIP_URL}}"
+          curl -fsSL --proto '=https' --proto-redir '=https' --tlsv1.2 --retry 3 -o "$WORK_TMP/maplebirch-0.5.13.8-v5.6.7.mod.zip" "$MB_URL"
+          if [ "$MB_URL" = "$DEFAULT_MAPLEBIRCH_ZIP_URL" ]; then
+            printf '%s  %s\n' "$DEFAULT_MAPLEBIRCH_ZIP_SHA256" "$WORK_TMP/maplebirch-0.5.13.8-v5.6.7.mod.zip" | sha256sum -c -
+          fi
+          mv "$WORK_TMP/maplebirch-0.5.13.8-v5.6.7.mod.zip" "$HOST_CACHE_DIR/maplebirch-0.5.13.8-v5.6.7.mod.zip"
+
+          CUSTOM_HOST_URL="${INPUT_HOST_URL:-${SECRET_HOST_URL:-}}"
+          if [ -n "$CUSTOM_HOST_URL" ]; then
+            curl -fsSL --proto '=https' --proto-redir '=https' --tlsv1.2 --retry 3 -o "$WORK_TMP/DoL-0.5.13.8-ModLoader.html" "$CUSTOM_HOST_URL"
+            mv "$WORK_TMP/DoL-0.5.13.8-ModLoader.html" "$HOST_CACHE_DIR/DoL-0.5.13.8-ModLoader.html"
+          else
+            git init "$WORK_TMP/dol"
+            git -C "$WORK_TMP/dol" remote add origin "$DOL_SOURCE_REPO"
+            git -C "$WORK_TMP/dol" fetch --depth 1 origin "$DOL_COMMIT"
+            git -C "$WORK_TMP/dol" checkout --detach "$DOL_COMMIT"
+            test "$(git -C "$WORK_TMP/dol" rev-parse HEAD)" = "$DOL_COMMIT"
+            chmod +x "$WORK_TMP/dol/compile.sh" "$WORK_TMP/dol/devTools/tweego/tweego_linux64"
+            (
+              cd "$WORK_TMP/dol"
+              FORCE_VERSION="$DOL_VERSION" ./compile.sh
+            )
+            curl -fsSL --proto '=https' --proto-redir '=https' --tlsv1.2 --retry 3 -o "$WORK_TMP/donor-modloader.zip" "$DONOR_MODLOADER_ZIP_URL"
+            printf '%s  %s\n' "$DONOR_MODLOADER_ZIP_SHA256" "$WORK_TMP/donor-modloader.zip" | sha256sum -c -
+            python3 tools/prepare_dol_0_5_13_8_host.py \
+              --vanilla-html "$WORK_TMP/dol/Degrees of Lewdity $DOL_VERSION.html" \
+              --donor-zip "$WORK_TMP/donor-modloader.zip" \
+              --exclude-embedded-mods "$INPUT_EXCLUDES" \
+              --output "$WORK_TMP/DoL-0.5.13.8-ModLoader.html"
+            mv "$WORK_TMP/DoL-0.5.13.8-ModLoader.html" "$HOST_CACHE_DIR/DoL-0.5.13.8-ModLoader.html"
+          fi
+
+      - name: Install Playwright & Chromium in isolated scratch directory
+        run: |
+          set -euo pipefail
+          mkdir -p "$PW_DIR"
+          npm install --prefix "$PW_DIR" --no-save "playwright@$PLAYWRIGHT_VERSION"
+          "$PW_DIR/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Run exhaustive Yanling deep presets E2E shard
+        run: |
+          set -euo pipefail
+          mkdir -p "$ARTIFACT_DIR"
+          NODE_PATH="$PW_DIR/node_modules" node tools/e2e_yanling_presets_all.mjs \
+            --host-html "$HOST_CACHE_DIR/DoL-0.5.13.8-ModLoader.html" \
+            --maplebirch-zip "$HOST_CACHE_DIR/maplebirch-0.5.13.8-v5.6.7.mod.zip" \
+            --ce-root "$PWD" \
+            --output-dir "$ARTIFACT_DIR" \
+            --shard-index "${{ matrix.shard }}" \
+            --shard-count 8 \
+            --summary-file "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Yanling Presets E2E shard artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: yanling-presets-e2e-shard-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: /tmp/ce-e2e-artifacts
           retention-days: 14
