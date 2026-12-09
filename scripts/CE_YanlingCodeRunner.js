@@ -66,18 +66,52 @@
         return host || (typeof window !== "undefined" ? window : globalThis);
     }
 
+    function getHostEngine(host) {
+        if (!host || typeof host !== "object") return null;
+        return host.SugarCube?.Engine || host.Engine || null;
+    }
+
+    function getHostStory(host) {
+        if (!host || typeof host !== "object") return null;
+        return host.SugarCube?.Story || host.Story || null;
+    }
+
+    function getHostState(host) {
+        if (!host || typeof host !== "object") return null;
+        return host.SugarCube?.State || host.State || null;
+    }
+
+    function getHostWikifier(host) {
+        if (!host || typeof host !== "object") return null;
+        return host.SugarCube?.Wikifier || host.Wikifier || null;
+    }
+
+    function getHostTime(host) {
+        if (!host || typeof host !== "object") return null;
+        return host.SugarCube?.Time || host.Time || null;
+    }
+
+    function getHostSetup(host) {
+        if (!host || typeof host !== "object") return null;
+        if (host.setup && typeof host.setup === "object") return host.setup;
+        if (host.SugarCube?.setup && typeof host.SugarCube.setup === "object") return host.SugarCube.setup;
+        return null;
+    }
+
     function getHostVars(host) {
         if (!host || typeof host !== "object") return null;
-        if (host.State && typeof host.State.variables === "object" && host.State.variables !== null) {
-            return host.State.variables;
+        const stateObj = getHostState(host);
+        if (stateObj && typeof stateObj.variables === "object" && stateObj.variables !== null) {
+            return stateObj.variables;
         }
         return host.V && typeof host.V === "object" ? host.V : null;
     }
 
     function getHostTemp(host) {
         if (!host || typeof host !== "object") return null;
-        if (host.State && typeof host.State.temporary === "object" && host.State.temporary !== null) {
-            return host.State.temporary;
+        const stateObj = getHostState(host);
+        if (stateObj && typeof stateObj.temporary === "object" && stateObj.temporary !== null) {
+            return stateObj.temporary;
         }
         return host.T && typeof host.T === "object" ? host.T : null;
     }
@@ -295,7 +329,7 @@
     function resolveLinkTarget(targetRaw, host) {
         const V = getHostVars(host);
         const T = getHostTemp(host);
-        const currentPassage = String(host?.State?.passage ?? V?.passage ?? "");
+        const currentPassage = String(getHostState(host)?.passage ?? V?.passage ?? "");
         const trimmed = String(targetRaw || "").trim();
         if (trimmed === "$passage") {
             return { targetPassage: currentPassage, isSamePassage: true };
@@ -349,8 +383,10 @@
         // Strategy A: Classic standalone [[label|Passage][setter]] wikilink
         const parsedLink = parseSugarCubeLink(raw);
         if (parsedLink) {
+            const storyObj = getHostStory(h);
+            const engineObj = getHostEngine(h);
             const { targetPassage, isSamePassage } = resolveLinkTarget(parsedLink.targetRaw, h);
-            if (!isSamePassage && targetPassage && typeof h?.Story?.has === "function" && !h.Story.has(targetPassage)) {
+            if (!isSamePassage && targetPassage && typeof storyObj?.has === "function" && !storyObj.has(targetPassage)) {
                 const msg = `目标场景不存在：${targetPassage}`;
                 return {
                     ok: false,
@@ -385,7 +421,7 @@
 
             let navigated = false;
             if (!isSamePassage && targetPassage) {
-                if (typeof h?.Engine?.play !== "function") {
+                if (typeof engineObj?.play !== "function") {
                     const msg = "当前宿主未提供 Engine.play，无法跳转到目标场景";
                     return {
                         ok: false,
@@ -400,7 +436,7 @@
                     };
                 }
                 try {
-                    h.Engine.play(targetPassage);
+                    engineObj.play(targetPassage);
                     navigated = true;
                 } catch (err) {
                     const detail = formatErrorMessage(err);
@@ -452,12 +488,23 @@
 
         // Strategy B: Detached offscreen Wikifier execution (NEVER mounted to live document/sidebar)
         const doc = h?.document || (typeof document !== "undefined" ? document : null);
-        if (typeof h?.Wikifier === "function" && doc && typeof doc.createElement === "function") {
+        const WikifierCtor = getHostWikifier(h);
+        if (typeof WikifierCtor === "function" && doc && typeof doc.createElement === "function") {
             const offscreen = doc.createElement("div");
-            const prevPassage = String(h?.State?.passage ?? getHostVars(h)?.passage ?? "");
+            const stateObj = getHostState(h);
+            const prevPassage = String(stateObj?.passage ?? getHostVars(h)?.passage ?? "");
             let clickedLink = false;
+            const wikifierRefs = [];
+            for (const candidate of [WikifierCtor, h?.SugarCube?.Wikifier, h?.Wikifier]) {
+                if (candidate && (typeof candidate === "function" || typeof candidate === "object") && !wikifierRefs.includes(candidate)) {
+                    wikifierRefs.push(candidate);
+                }
+            }
+            const savedStops = wikifierRefs.map(ref => ({ ref, prevStop: ref.stopWikify }));
             try {
-                const WikifierCtor = h.Wikifier;
+                for (const { ref } of savedStops) {
+                    try { ref.stopWikify = 0; } catch (_) { /* ignore non-writable mock */ }
+                }
                 const safeSourceText = raw;
                 new WikifierCtor(offscreen, safeSourceText);
 
@@ -502,7 +549,7 @@
                     }
                 }
 
-                const nextPassage = String(h?.State?.passage ?? getHostVars(h)?.passage ?? "");
+                const nextPassage = String(stateObj?.passage ?? getHostVars(h)?.passage ?? "");
                 const navigated = Boolean(nextPassage && nextPassage !== prevPassage);
                 return {
                     ok: true,
@@ -534,6 +581,9 @@
                     timestamp: Date.now(),
                 };
             } finally {
+                for (const { ref, prevStop } of savedStops) {
+                    try { ref.stopWikify = prevStop === undefined ? 0 : prevStop; } catch (_) { /* ignore non-writable mock */ }
+                }
                 disposeOffscreenNode(offscreen);
             }
         }
@@ -637,11 +687,11 @@
         const V = getHostVars(h);
         const T = getHostTemp(h);
         const C = h?.C;
-        const State = h?.State;
-        const Engine = h?.Engine;
-        const Story = h?.Story;
-        const setupObj = h?.setup;
-        const Time = h?.Time;
+        const State = getHostState(h);
+        const Engine = getHostEngine(h);
+        const Story = getHostStory(h);
+        const setupObj = getHostSetup(h);
+        const Time = getHostTime(h);
 
         try {
             const result = compiledFn.call(undefined, V, T, C, State, Engine, Story, setupObj, Time);
@@ -805,8 +855,9 @@
         if (!hostOrV || typeof hostOrV !== "object") {
             return getHostVars(resolveHost(null));
         }
-        if (hostOrV.State && typeof hostOrV.State.variables === "object" && hostOrV.State.variables !== null) {
-            return hostOrV.State.variables;
+        const stateObj = getHostState(hostOrV);
+        if (stateObj && typeof stateObj.variables === "object" && stateObj.variables !== null) {
+            return stateObj.variables;
         }
         if (hostOrV.V && typeof hostOrV.V === "object") {
             return hostOrV.V;

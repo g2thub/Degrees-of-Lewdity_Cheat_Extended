@@ -292,10 +292,41 @@
         { value: "Farmland", label: "农场 (Farmland)" },
     ]);
 
+    function getHostEngine(host) {
+        if (!host || typeof host !== "object") return null;
+        return host.SugarCube?.Engine || host.Engine || null;
+    }
+
+    function getHostStory(host) {
+        if (!host || typeof host !== "object") return null;
+        return host.SugarCube?.Story || host.Story || null;
+    }
+
+    function getHostState(host) {
+        if (!host || typeof host !== "object") return null;
+        return host.SugarCube?.State || host.State || null;
+    }
+
+    function getHostWikifier(host) {
+        if (!host || typeof host !== "object") return null;
+        return host.SugarCube?.Wikifier || host.Wikifier || null;
+    }
+
+    function getHostMacro(host) {
+        if (!host || typeof host !== "object") return null;
+        return host.SugarCube?.Macro || host.Macro || null;
+    }
+
+    function getHostTime(host) {
+        if (!host || typeof host !== "object") return null;
+        return host.SugarCube?.Time || host.Time || null;
+    }
+
     function getHostVars(host) {
         if (!host || typeof host !== "object") return null;
-        if (host.State && typeof host.State.variables === "object" && host.State.variables !== null) {
-            return host.State.variables;
+        const stateObj = getHostState(host);
+        if (stateObj && typeof stateObj.variables === "object" && stateObj.variables !== null) {
+            return stateObj.variables;
         }
         if (host.V && typeof host.V === "object") {
             return host.V;
@@ -305,7 +336,9 @@
 
     function getHostSetup(host) {
         if (!host || typeof host !== "object") return null;
-        return host.setup && typeof host.setup === "object" ? host.setup : null;
+        if (host.setup && typeof host.setup === "object") return host.setup;
+        if (host.SugarCube?.setup && typeof host.SugarCube.setup === "object") return host.SugarCube.setup;
+        return null;
     }
 
     function clampNum(val, min, max) {
@@ -670,8 +703,9 @@
                     delete V.timeStamp;
                     return;
                 }
-                if (host?.Time && typeof host.Time.set === "function") {
-                    host.Time.set(value);
+                const timeObj = getHostTime(host);
+                if (timeObj && typeof timeObj.set === "function") {
+                    timeObj.set(value);
                 }
                 V.timeStamp = value;
             },
@@ -1151,13 +1185,14 @@
                 const deltaSec = (h * 3600) + (m * 60);
                 const curTs = toFiniteNumber(V.timeStamp, 0);
                 const nextTs = curTs + deltaSec;
-                if (host?.Time && typeof host.Time.set === "function") {
-                    host.Time.set(nextTs);
+                const timeObj = getHostTime(host);
+                if (timeObj && typeof timeObj.set === "function") {
+                    timeObj.set(nextTs);
                 } else {
                     V.timeStamp = nextTs;
                 }
-                const hh = String(host?.Time?.hour ?? Math.floor((Math.max(0, V.timeStamp) / 3600) % 24)).padStart(2, "0");
-                const mm = String(host?.Time?.minute ?? Math.floor((Math.max(0, V.timeStamp) % 3600) / 60)).padStart(2, "0");
+                const hh = String(timeObj?.hour ?? Math.floor((Math.max(0, V.timeStamp) / 3600) % 24)).padStart(2, "0");
+                const mm = String(timeObj?.minute ?? Math.floor((Math.max(0, V.timeStamp) % 3600) / 60)).padStart(2, "0");
                 return {
                     ok: true,
                     changes: [`时间已调整至 ${hh}:${mm}`],
@@ -1190,8 +1225,9 @@
                 const p = step?.params || {};
                 const hour = clampNum(Math.trunc(toFiniteNumber(p.hour, 8)), 0, 23);
                 const minute = clampNum(Math.trunc(toFiniteNumber(p.minute, 0)), 0, 59);
-                if (host?.Time && typeof host.Time.setTime === "function") {
-                    host.Time.setTime(hour, minute);
+                const timeObj = getHostTime(host);
+                if (timeObj && typeof timeObj.setTime === "function") {
+                    timeObj.setTime(hour, minute);
                 } else {
                     const curTs = toFiniteNumber(V.timeStamp, 0);
                     const dayStart = Math.floor(curTs / 86400) * 86400;
@@ -1473,7 +1509,10 @@
                 const passage = String(step?.params?.passage || "Bedroom").trim();
                 const label = findOptionLabel(SAFE_LOCATION_OPTIONS, passage);
 
-                if (host?.Story && typeof host.Story.has === "function" && !host.Story.has(passage)) {
+                const storyObj = getHostStory(host);
+                const engineObj = getHostEngine(host);
+
+                if (storyObj && typeof storyObj.has === "function" && !storyObj.has(passage)) {
                     return { ok: false, error: `目标场景不存在：${passage}` };
                 }
 
@@ -1489,11 +1528,11 @@
                     return { ok: true, jumpedTo: passage, changes: [`已传送至 ${label}`] };
                 }
 
-                if (host?.Engine && typeof host.Engine.play === "function") {
+                if (engineObj && typeof engineObj.play === "function") {
                     try {
                         if (typeof host.closeOverlay === "function") host.closeOverlay();
                     } catch (_) { /* ignore */ }
-                    host.Engine.play(passage);
+                    engineObj.play(passage);
                     return { ok: true, jumpedTo: passage, changes: [`已传送至 ${label}`] };
                 }
 
@@ -1639,7 +1678,9 @@
                 }
 
                 // Verify passage existence BEFORE applying any preSetup mutations
-                if (targetPassage && host?.Story && typeof host.Story.has === "function" && !host.Story.has(targetPassage)) {
+                const storyObj = getHostStory(host);
+                const engineObj = getHostEngine(host);
+                if (targetPassage && storyObj && typeof storyObj.has === "function" && !storyObj.has(targetPassage)) {
                     return { ok: false, error: `目标场景不存在：${targetPassage}` };
                 }
 
@@ -1735,16 +1776,16 @@
                     }
                     // Safe fallback when Story Launcher pool-pin runtime is absent
                     if (V) V.eventPoolOverride = targetId;
-                    if (targetPassage && host?.Engine && typeof host.Engine.play === "function") {
-                        host.Engine.play(targetPassage);
+                    if (targetPassage && engineObj && typeof engineObj.play === "function") {
+                        engineObj.play(targetPassage);
                         return { ok: true, jumpedTo: targetPassage, changes: [`已进入场景：${displayLabel}`] };
                     }
                     return { ok: false, error: "当前环境缺少池内点播或场景跳转接口" };
                 }
 
-                if (host?.Engine && typeof host.Engine.play === "function") {
+                if (engineObj && typeof engineObj.play === "function") {
                     closeOverlayIfOpen(host);
-                    host.Engine.play(targetPassage);
+                    engineObj.play(targetPassage);
                     return { ok: true, jumpedTo: targetPassage, changes: [`已进入场景：${displayLabel}`] };
                 }
 
@@ -2300,8 +2341,9 @@
                             minute: timeSpec.minute ?? curr.minute ?? 0,
                             second: 0,
                         });
-                    } else if (!hasDate && host?.Time && typeof host.Time.setTime === "function") {
-                        host.Time.setTime(timeSpec.hour ?? host.Time.hour ?? 8, timeSpec.minute ?? host.Time.minute ?? 0);
+                    } else if (!hasDate && getHostTime(host) && typeof getHostTime(host).setTime === "function") {
+                        const timeObj = getHostTime(host);
+                        timeObj.setTime(timeSpec.hour ?? timeObj.hour ?? 8, timeSpec.minute ?? timeObj.minute ?? 0);
                     } else {
                         const curTs = toFiniteNumber(V.timeStamp, Math.floor(Date.UTC(2022, 8, 4, 8, 0, 0) / 1000));
                         const baseDate = new Date(curTs * 1000);
@@ -2311,8 +2353,9 @@
                         const h = timeSpec.hour ?? baseDate.getUTCHours();
                         const mi = timeSpec.minute ?? baseDate.getUTCMinutes();
                         const nextTs = Math.floor(Date.UTC(y, m - 1, d, h, mi, 0) / 1000);
-                        if (host?.Time && typeof host.Time.set === "function") {
-                            host.Time.set(nextTs);
+                        const timeObj = getHostTime(host);
+                        if (timeObj && typeof timeObj.set === "function") {
+                            timeObj.set(nextTs);
                         }
                         V.timeStamp = nextTs;
                     }
@@ -3584,7 +3627,8 @@
             params: [],
             read(host) {
                 const V = getHostVars(host);
-                const raw = (typeof host?.State?.passage === "string" && host.State.passage)
+                const stateObj = getHostState(host);
+                const raw = (typeof stateObj?.passage === "string" && stateObj.passage)
                     || (typeof V?.passage === "string" && V.passage)
                     || "";
                 if (!raw) return makeMissingReading();
@@ -3618,7 +3662,7 @@
             params: [],
             read(host) {
                 const V = getHostVars(host);
-                const tObj = host?.Time;
+                const tObj = getHostTime(host);
                 let hour = readFiniteNum(tObj?.hour);
                 let minute = readFiniteNum(tObj?.minute);
                 if (hour === null || minute === null) {
@@ -3652,7 +3696,7 @@
             params: [],
             read(host) {
                 const V = getHostVars(host);
-                let hour = readFiniteNum(host?.Time?.hour);
+                let hour = readFiniteNum(getHostTime(host)?.hour);
                 if (hour === null) {
                     const ts = readFiniteNum(V?.timeStamp);
                     if (ts === null) return makeMissingReading();
@@ -3672,7 +3716,7 @@
             keywords: ["日期", "天数", "星期", "日历", "date", "days"],
             params: [],
             read(host) {
-                const tObj = host?.Time;
+                const tObj = getHostTime(host);
                 const days = readFiniteNum(tObj?.days);
                 const month = readFiniteNum(tObj?.month);
                 const monthDay = readFiniteNum(tObj?.monthDay);
@@ -3697,7 +3741,7 @@
             params: [],
             read(host) {
                 const V = getHostVars(host);
-                const raw = String(host?.Time?.season || V?.season || "").trim().toLowerCase();
+                const raw = String(getHostTime(host)?.season || V?.season || "").trim().toLowerCase();
                 if (!raw) return makeMissingReading();
                 return makeReading(raw, SEASON_ZH_LABELS[raw] || raw);
             },
