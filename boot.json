@@ -70,6 +70,7 @@
     "scripts/CE_YanlingStore.js",
     "scripts/CE_YanlingShare.js",
     "scripts/CE_YanlingPresets.js",
+    "scripts/CE_YanlingPresets_D04.js",
     "scripts/CE_YanlingUI.js"
   ],
   "tweeFileList": [
