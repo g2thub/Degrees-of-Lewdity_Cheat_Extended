@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Sharded real-browser E2E verifier covering all 778 DoL 0.5.13.8 Deep Gameplay Yanling Presets (D01..D12B). */
+/** Sharded real-browser E2E verifier covering all 784 DoL 0.5.13.8 live UI Yanling Presets (778 domain D01..D12B + 6 starters). */
 
 import fs from "node:fs";
 import path from "node:path";
@@ -95,6 +95,10 @@ export function parseArgs(argv) {
       throw new Error(`Unexpected positional argument: ${token}`);
     }
     const key = token.slice(2);
+    if (key === "no-starters" || key === "exclude-starters") {
+      args["include-starters"] = "false";
+      continue;
+    }
     const value = argv[i + 1];
     if (!value || value.startsWith("--")) {
       throw new Error(`Missing value for --${key}`);
@@ -131,7 +135,7 @@ export function parseArgs(argv) {
     shardIndex,
     shardCount,
     domains,
-    includeStarters: parseBoolFlag(args["include-starters"], false),
+    includeStarters: parseBoolFlag(args["include-starters"], true),
     deepSteps,
   };
 }
@@ -222,47 +226,39 @@ export function formatPresetFailureLog(shardIndex, result = {}) {
   return `[shard ${shardIndex}] FAIL ${result.presetId || "unknown"} (${result.domainId || "UNKNOWN"} ${result.kind || "unknown"}/${result.executionKind || "instant"}): reasons=${JSON.stringify(reasons)} passage=${JSON.stringify(passage)} execError=${JSON.stringify(execError)} domErrors=${JSON.stringify(domErrors)} dolErrorsLog=${JSON.stringify(dolErrorsLog)} deepStepErrors=${JSON.stringify(deepStepErrors)}`;
 }
 
-function evaluatePostMutationProbe(probe, reasons) {
-  if (probe.postMutationPassageOk !== true) {
-    reasons.push(`post-mutation-passage-failed:${probe.postMutationPassage || "none"}`);
+function evaluatePostMutationProbe(probe, reasons = []) {
+  if (!probe || probe.postMutationPassageOk !== true) {
+    reasons.push(`post-mutation-passage-failed:${probe?.postMutationPassage || "none"}`);
   }
-  if (Array.isArray(probe.postMutationDomErrors) && probe.postMutationDomErrors.length > 0) {
+  if (Array.isArray(probe?.postMutationDomErrors) && probe.postMutationDomErrors.length > 0) {
     reasons.push("post-mutation-dom-error");
   }
-  if (Array.isArray(probe.postMutationDolErrorsLog) && probe.postMutationDolErrorsLog.length > 0) {
+  if (Array.isArray(probe?.postMutationDolErrorsLog) && probe.postMutationDolErrorsLog.length > 0) {
     reasons.push("post-mutation-dol-errors-log");
   }
-  if (probe.postMutationEndEventError) {
+  if (probe?.postMutationEndEventError) {
     reasons.push("post-mutation-endeventerror");
   }
-  if (probe.postMutationHasRawErrorText) {
+  if (probe?.postMutationHasRawErrorText) {
     reasons.push("post-mutation-raw-error-text");
   }
-  if (Array.isArray(probe.postMutationPageErrors) && probe.postMutationPageErrors.length > 0) {
+  if (Array.isArray(probe?.postMutationPageErrors) && probe.postMutationPageErrors.length > 0) {
     reasons.push("post-mutation-pageerror");
   }
-  if (Array.isArray(probe.postMutationBlockingConsoleErrors) && probe.postMutationBlockingConsoleErrors.length > 0) {
+  if (Array.isArray(probe?.postMutationBlockingConsoleErrors) && probe.postMutationBlockingConsoleErrors.length > 0) {
     reasons.push("post-mutation-blocking-console-error");
   }
-  if (Array.isArray(probe.postMutationHttpErrors) && probe.postMutationHttpErrors.length > 0) {
+  if (Array.isArray(probe?.postMutationHttpErrors) && probe.postMutationHttpErrors.length > 0) {
     reasons.push("post-mutation-http-error");
   }
-  if (Array.isArray(probe.postMutationRequestFailures) && probe.postMutationRequestFailures.length > 0) {
+  if (Array.isArray(probe?.postMutationRequestFailures) && probe.postMutationRequestFailures.length > 0) {
     reasons.push("post-mutation-request-failed");
   }
+  return reasons;
 }
 
 function isPostMutationProbePassed(row) {
-  if (!row || row.postMutationPassageOk !== true) return false;
-  if (Array.isArray(row.postMutationDomErrors) && row.postMutationDomErrors.length > 0) return false;
-  if (Array.isArray(row.postMutationDolErrorsLog) && row.postMutationDolErrorsLog.length > 0) return false;
-  if (row.postMutationEndEventError) return false;
-  if (row.postMutationHasRawErrorText) return false;
-  if (Array.isArray(row.postMutationPageErrors) && row.postMutationPageErrors.length > 0) return false;
-  if (Array.isArray(row.postMutationBlockingConsoleErrors) && row.postMutationBlockingConsoleErrors.length > 0) return false;
-  if (Array.isArray(row.postMutationHttpErrors) && row.postMutationHttpErrors.length > 0) return false;
-  if (Array.isArray(row.postMutationRequestFailures) && row.postMutationRequestFailures.length > 0) return false;
-  return true;
+  return Boolean(row) && evaluatePostMutationProbe(row).length === 0;
 }
 
 /**

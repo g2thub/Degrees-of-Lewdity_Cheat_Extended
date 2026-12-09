@@ -55,9 +55,27 @@ test("Slice 2a: e2e_yanling_presets_all.mjs passes node --check, parses CLI args
   assert.equal(parsed.shardIndex, 3);
   assert.equal(parsed.shardCount, 8);
   assert.deepEqual(parsed.domains, ["D05", "D12B"]);
-  assert.equal(parsed.includeStarters, false);
+  assert.equal(parsed.includeStarters, true);
   assert.equal(parsed.summaryFile, "/tmp/summary.md");
   assert.equal(parsed.deepSteps, 3);
+
+  const parsedNoStarters = runner.parseArgs([
+    "--host-html", "/tmp/host.html",
+    "--maplebirch-zip", "/tmp/mb.zip",
+    "--ce-root", ROOT,
+    "--output-dir", "/tmp/out",
+    "--no-starters",
+  ]);
+  assert.equal(parsedNoStarters.includeStarters, false);
+
+  const parsedExcludeStarters = runner.parseArgs([
+    "--host-html", "/tmp/host.html",
+    "--maplebirch-zip", "/tmp/mb.zip",
+    "--ce-root", ROOT,
+    "--output-dir", "/tmp/out",
+    "--exclude-starters",
+  ]);
+  assert.equal(parsedExcludeStarters.includeStarters, false);
 
   const parsedCustomSteps = runner.parseArgs([
     "--host-html", "/tmp/host.html",

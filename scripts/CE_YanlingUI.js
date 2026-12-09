@@ -20,6 +20,9 @@
             if (target.setup.CEYanlingPresets && typeof target.setup.CEYanlingPresets.installUI === "function") {
                 target.setup.CEYanlingPresets.installUI(pluginApi);
             }
+            if (target.setup.CEYanlingShare && typeof target.setup.CEYanlingShare.attachToUI === "function") {
+                target.setup.CEYanlingShare.attachToUI(pluginApi);
+            }
             installed = true;
             return true;
         };
@@ -262,7 +265,11 @@
     // =========================================================================
     function createMainPanelViewState(container, deps) {
         const { doc, store } = deps;
-        const initialView = store?.getPrefs?.()?.activeView || "mine";
+        const initialPrefs = store?.getPrefs?.() || {};
+        const initialView = initialPrefs.activeView || "mine";
+        const initialBuilderCategory = typeof initialPrefs.builderCategory === "string" && initialPrefs.builderCategory.trim()
+            ? initialPrefs.builderCategory.trim()
+            : "all";
 
         const state = {
             host: deps.host,
@@ -294,7 +301,7 @@
                 conditions: [{ metricId: "pain", params: {}, op: ">=", value: 50 }],
                 steps: [],
             },
-            builderCategory: "all",
+            builderCategory: initialBuilderCategory,
             blockQuery: "",
             blockComposing: false,
             guardBlockCategory: "all",
@@ -414,6 +421,7 @@
         state.categorySelect.setAttribute("data-role", "block-category");
         bindEvent(state.categorySelect, "change", e => {
             state.builderCategory = String(e?.target?.value ?? state.categorySelect.value ?? "all");
+            resolveDeps(state.host).store?.setPrefs?.({ builderCategory: state.builderCategory });
             renderBlockPickerList(state);
         });
 
@@ -1037,14 +1045,19 @@
         const deps = resolveDeps(state.host);
         const { doc, registry } = deps;
         clearChildren(state.categorySelect);
-        const allOpt = makeEl(doc, "option", "", "全部分类");
+        const allOpt = makeEl(doc, "option", "", "全部常用分类");
         allOpt.value = "all";
         state.categorySelect.appendChild(allOpt);
         const cats = registry?.getActionCategories?.() || [];
+        const validIds = new Set(["all"]);
         for (const cat of cats) {
             const opt = makeEl(doc, "option", "", cat.title);
             opt.value = cat.id;
+            validIds.add(cat.id);
             state.categorySelect.appendChild(opt);
+        }
+        if (!validIds.has(state.builderCategory)) {
+            state.builderCategory = "all";
         }
         state.categorySelect.value = state.builderCategory;
     }
@@ -1057,7 +1070,11 @@
             state.blockListEl.appendChild(makeEl(doc, "div", "CE-yanling-empty", "积木注册表未就绪"));
             return;
         }
-        const blocks = registry.searchActionBlocks(state.blockQuery, { categoryId: state.builderCategory });
+        const trimmedQuery = String(state.blockQuery || "").trim();
+        let blocks = registry.searchActionBlocks(state.blockQuery, { categoryId: state.builderCategory });
+        if (state.builderCategory === "all" && !trimmedQuery) {
+            blocks = blocks.filter(b => b.category !== "deep_primitives");
+        }
         if (blocks.length === 0) {
             state.blockListEl.appendChild(makeEl(doc, "div", "CE-yanling-empty", "未匹配到符合关键词的动作积木"));
             return;
@@ -1978,8 +1995,10 @@
             state.guardBlockListEl.appendChild(makeEl(doc, "div", "CE-yanling-empty", "积木注册表未就绪"));
             return;
         }
+        const trimmedGuardQuery = String(state.guardBlockQuery || "").trim();
         const blocks = (registry.searchActionBlocks(state.guardBlockQuery, { categoryId: state.guardBlockCategory }) || [])
-            .filter(b => isGuardAllowedBlock(b, schema));
+            .filter(b => isGuardAllowedBlock(b, schema))
+            .filter(b => !(state.guardBlockCategory === "all" && !trimmedGuardQuery && b.category === "deep_primitives"));
         if (blocks.length === 0) {
             state.guardBlockListEl.appendChild(makeEl(doc, "div", "CE-yanling-empty", "未匹配到可用于自动守护的声明式即时动作积木"));
             return;

@@ -21,41 +21,14 @@
             return true;
         };
 
-        const watchUiMount = () => {
-            if (!target.setup || (typeof target.setup !== "object" && typeof target.setup !== "function")) return;
-            if (target.setup.CEYanlingUI) {
-                attachUi(target.setup.CEYanlingUI);
-                return;
-            }
-            if (!Object.isExtensible(target.setup)) return;
-            const existingDesc = Object.getOwnPropertyDescriptor(target.setup, "CEYanlingUI");
-            if (existingDesc && !existingDesc.configurable) return;
-            let currentUi = undefined;
-            Object.defineProperty(target.setup, "CEYanlingUI", {
-                configurable: true,
-                enumerable: false,
-                get() {
-                    return currentUi;
-                },
-                set(nextUi) {
-                    currentUi = nextUi;
-                    Object.defineProperty(target.setup, "CEYanlingUI", {
-                        value: nextUi,
-                        writable: true,
-                        enumerable: true,
-                        configurable: true,
-                    });
-                    attachUi(nextUi);
-                },
-            });
-        };
-
         const mount = () => {
             if (!target.setup || (typeof target.setup !== "object" && typeof target.setup !== "function")) return false;
             if (!Object.isExtensible(target.setup)) return false;
             target.setup.CEYanlingShare = pluginApi;
             installed = true;
-            watchUiMount();
+            if (target.setup.CEYanlingUI) {
+                attachUi(target.setup.CEYanlingUI);
+            }
             return true;
         };
 

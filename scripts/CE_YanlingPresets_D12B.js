@@ -25,7 +25,8 @@
             presetsApi.registerDomain(pluginApi.domainId, pluginApi.presets);
             return true;
         };
-        if (mount() || !target?.document || typeof target?.jQuery !== "function") return mount();
+        const mounted = mount();
+        if (mounted || !target?.document || typeof target?.jQuery !== "function") return mounted;
         const ns = ".CEYanlingPresets_D12B";
         const retry = () => {
             if (!mount()) return;

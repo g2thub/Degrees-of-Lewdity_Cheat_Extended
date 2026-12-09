@@ -39,7 +39,7 @@
         Object.freeze({ id: "traits_transform", title: "特质转化与贞洁", description: "8 条转化点数、贞操解锁、獠牙切换、催眠清除与贞洁恢复" }),
         Object.freeze({ id: "safe_teleport", title: "安全地点传送", description: "一键传送至已核验的安全常见地点（触发场景跳转）" }),
         Object.freeze({ id: "teleport_event", title: "地点与联动触发", description: "单向联动剧情事件启动器事件入口（支持池内点播）与深层玩法场景跳转" }),
-        Object.freeze({ id: "deep_primitives", title: "深层机制原语", description: "面向全游戏深层玩法预设的安全变量写入、集合维护、NPC 标记、古董解锁与世界时间天气" }),
+        Object.freeze({ id: "deep_primitives", title: "深层机制原语（预设编辑）", advanced: true, description: "面向全游戏深层玩法预设的安全变量写入、集合维护、NPC 标记、古董解锁与世界时间天气" }),
     ]);
 
     const CORE_STAT_DEFS = Object.freeze([
@@ -435,7 +435,7 @@
         };
     }
 
-    const SAFE_VAR_FORBIDDEN_KEYS = new Set([
+    const FORBIDDEN_KEYS = new Set([
         "__proto__",
         "constructor",
         "prototype",
@@ -479,7 +479,7 @@
         const out = {};
         map.set(value, out);
         for (const key of Object.keys(value)) {
-            if (SAFE_VAR_FORBIDDEN_KEYS.has(key)) continue;
+            if (FORBIDDEN_KEYS.has(key)) continue;
             out[key] = deepCloneSafe(value[key], map);
         }
         return out;
@@ -503,7 +503,7 @@
         if (segments.length === 0 || segments.some(seg => !seg)) {
             return { ok: false, blocked: false, error: "变量路径包含空片段" };
         }
-        if (segments.some(seg => SAFE_VAR_FORBIDDEN_KEYS.has(seg))) {
+        if (segments.some(seg => FORBIDDEN_KEYS.has(seg))) {
             return { ok: false, blocked: true, error: "禁止写入原型链属性" };
         }
         if (segments.some(seg => !/^[A-Za-z0-9_$-]+$/.test(seg))) {
@@ -664,6 +664,77 @@
             if (matches.length >= limit) break;
         }
         return matches;
+    }
+
+    function buildStoryLaunchConfirmGuard({ mode, execOpts, setupObj, recipeRunner, entryDef, displayTitle }) {
+        const isConfirmed = mode === "sandbox" || execOpts?.confirmed === true;
+        let riskDeclined = false;
+        let riskMessage = "";
+        let chastityDeclined = false;
+        let chastityMessage = "";
+
+        const launchOpts = {
+            mode,
+            confirmRisk: isConfirmed
+                ? () => true
+                : (def, ctx) => {
+                    riskDeclined = true;
+                    if (typeof recipeRunner?.formatLiveRiskConfirmMessage === "function") {
+                        try {
+                            riskMessage = recipeRunner.formatLiveRiskConfirmMessage(def || entryDef, ctx) || "";
+                        } catch (_) { /* ignore */ }
+                    }
+                    return false;
+                },
+            confirmChastityEquip: isConfirmed
+                ? () => true
+                : info => {
+                    chastityDeclined = true;
+                    const chApi = setupObj?.CEStoryChastityOverride;
+                    if (typeof chApi?.formatChastityConfirmMessage === "function") {
+                        try {
+                            chastityMessage = chApi.formatChastityConfirmMessage(info) || "";
+                        } catch (_) { /* ignore */ }
+                    }
+                    return false;
+                },
+        };
+
+        function toNeedsConfirmation(launchRes) {
+            if (isConfirmed) return null;
+            const reason = launchRes?.detailReason || launchRes?.reason || "";
+            if (
+                reason === "chastity-confirmation-required"
+                || reason === "chastity-confirmation-declined"
+                || chastityDeclined
+            ) {
+                return {
+                    ok: false,
+                    needsConfirmation: true,
+                    confirmReason: "live_chastity",
+                    confirmMessage: chastityMessage
+                        || `事件入口「${displayTitle}」的就地触发需要为当前存档临时佩戴匹配贞操装备，确认继续？`,
+                    launchResult: launchRes,
+                };
+            }
+            if (
+                reason === "confirmation-required"
+                || reason === "risk-confirmation-declined"
+                || riskDeclined
+            ) {
+                return {
+                    ok: false,
+                    needsConfirmation: true,
+                    confirmReason: "live_risk",
+                    confirmMessage: riskMessage
+                        || `「${displayTitle}」属于高风险就地触发事件，会直接修改当前存档且无法单步撤销，确认继续？`,
+                    launchResult: launchRes,
+                };
+            }
+            return null;
+        }
+
+        return { isConfirmed, launchOpts, toNeedsConfirmation };
     }
 
     function formatStoryLaunchFailure(launchRes, fallbackLabel) {
@@ -1576,7 +1647,7 @@
                     || "未选择事件入口";
                 return `联动触发事件入口：${title}（${modeLabel}）`;
             },
-            execute(step, host) {
+            execute(step, host, execOpts = {}) {
                 const setupObj = getHostSetup(host);
                 const p = step?.params || {};
                 const eventId = String(p.eventId || "").trim();
@@ -1599,21 +1670,21 @@
                     || entryDef?.title
                     || eventId;
 
+                const confirmGuard = buildStoryLaunchConfirmGuard({
+                    mode,
+                    execOpts,
+                    setupObj,
+                    recipeRunner,
+                    entryDef,
+                    displayTitle,
+                });
+
                 let launchRes = null;
                 try {
-                    closeOverlayIfOpen(host);
                     if (hasRunner && entryDef) {
-                        launchRes = recipeRunner.launch(entryDef, {
-                            mode,
-                            confirmRisk: () => true,
-                            confirmChastityEquip: () => true,
-                        });
+                        launchRes = recipeRunner.launch(entryDef, confirmGuard.launchOpts);
                     } else if (hasFacade) {
-                        launchRes = storyEvents.launch(eventId, {
-                            mode,
-                            confirmRisk: () => true,
-                            confirmChastityEquip: () => true,
-                        });
+                        launchRes = storyEvents.launch(eventId, confirmGuard.launchOpts);
                     } else {
                         return { ok: false, error: `未在剧情事件目录中找到事件入口：${eventId}` };
                     }
@@ -1622,6 +1693,8 @@
                 }
 
                 if (!launchRes || launchRes.ok !== true) {
+                    const confirmNeeded = confirmGuard.toNeedsConfirmation(launchRes);
+                    if (confirmNeeded) return confirmNeeded;
                     return {
                         ok: false,
                         error: formatStoryLaunchFailure(launchRes, displayTitle),
@@ -1629,6 +1702,7 @@
                     };
                 }
 
+                closeOverlayIfOpen(host);
                 const modeText = mode === "sandbox" ? "沙盒试玩" : "就地触发";
                 return {
                     ok: true,
@@ -1665,7 +1739,7 @@
                     || "指定场景";
                 return p.poolPin?.targetId ? `直达场景并点播：${title}` : `直达场景：${title}`;
             },
-            execute(step, host) {
+            execute(step, host, execOpts = {}) {
                 const V = getHostVars(host);
                 const setupObj = getHostSetup(host);
                 const p = step?.params || {};
@@ -1684,6 +1758,17 @@
                     return { ok: false, error: `目标场景不存在：${targetPassage}` };
                 }
 
+                // Fail-closed Pool Pin guard BEFORE applying any preSetup mutations (ADR-0001)
+                const hasPoolPinTarget = Boolean(poolPin && typeof poolPin.targetId === "string" && poolPin.targetId.trim());
+                const hasRecipeRunner = Boolean(setupObj?.CEStoryRecipeRunner && typeof setupObj.CEStoryRecipeRunner.launch === "function");
+                const hasPoolPinRuntime = Boolean(setupObj?.CEStoryPoolPin && typeof setupObj.CEStoryPoolPin.createHandler === "function");
+                if (hasPoolPinTarget && !hasRecipeRunner && !hasPoolPinRuntime) {
+                    return {
+                        ok: false,
+                        error: "池内点播运行时未就绪（缺少 CEStoryPoolPin / CEStoryRecipeRunner），已中止以避免随机降级",
+                    };
+                }
+
                 // Pre-validate all preSetup.vars paths BEFORE mutating anything
                 const preSetup = p.preSetup && typeof p.preSetup === "object" ? p.preSetup : null;
                 const parsedVars = [];
@@ -1697,25 +1782,60 @@
                     }
                 }
 
+                // Snapshot preSetup targets when unconfirmed pool-pin via CEStoryRecipeRunner may request confirmation
+                const preSetupRollback = [];
+                const snapshotField = segs => {
+                    if (!V || !hasPoolPinTarget || !hasRecipeRunner || execOpts?.confirmed === true) return;
+                    const before = readVarSegments(V, segs);
+                    preSetupRollback.push({
+                        segs,
+                        existed: before.existed,
+                        value: deepCloneSafe(before.value),
+                    });
+                };
+                const rollbackPreSetup = () => {
+                    if (!V || preSetupRollback.length === 0) return;
+                    for (let idx = preSetupRollback.length - 1; idx >= 0; idx--) {
+                        const snap = preSetupRollback[idx];
+                        if (!snap.existed) {
+                            let cur = V;
+                            for (let k = 0; k < snap.segs.length - 1; k++) {
+                                if (!cur || typeof cur !== "object") { cur = null; break; }
+                                cur = cur[snap.segs[k]];
+                            }
+                            if (cur && typeof cur === "object") delete cur[snap.segs[snap.segs.length - 1]];
+                        } else {
+                            writeVarSegments(V, snap.segs, snap.value);
+                        }
+                    }
+                };
+
                 // Apply preSetup safely
                 if (V && preSetup) {
                     if (preSetup.endCombat === true) {
+                        snapshotField(["combat"]);
                         V.combat = 0;
-                        if (Object.prototype.hasOwnProperty.call(V, "enemyno")) V.enemyno = 0;
+                        if (Object.prototype.hasOwnProperty.call(V, "enemyno")) {
+                            snapshotField(["enemyno"]);
+                            V.enemyno = 0;
+                        }
                         if (typeof host?.endcombat === "function") {
                             try { host.endcombat(); } catch (_) { /* ignore */ }
                         }
                     }
                     if (typeof preSetup.location === "string" && preSetup.location.trim()) {
+                        snapshotField(["location"]);
                         V.location = preSetup.location.trim();
                     } else if (preSetup.location && typeof preSetup.location === "object") {
                         for (const field of ["location", "bus", "weather"]) {
                             if (typeof preSetup.location[field] === "string" && preSetup.location[field].trim()) {
+                                snapshotField([field]);
                                 V[field] = preSetup.location[field].trim();
                             }
                         }
                         for (const flagField of ["outside", "inwater"]) {
                             if (preSetup.location[flagField] !== undefined) {
+                                snapshotField([flagField]);
                                 V[flagField] = typeof preSetup.location[flagField] === "boolean"
                                     ? (preSetup.location[flagField] ? 1 : 0)
                                     : preSetup.location[flagField];
@@ -1723,9 +1843,11 @@
                         }
                     }
                     if (typeof preSetup.eventPoolOverride === "string" && preSetup.eventPoolOverride.trim()) {
+                        snapshotField(["eventPoolOverride"]);
                         V.eventPoolOverride = preSetup.eventPoolOverride.trim();
                     }
                     for (const entry of parsedVars) {
+                        snapshotField(entry.segments);
                         writeVarSegments(V, entry.segments, entry.value);
                     }
                 }
@@ -1754,33 +1876,40 @@
                         },
                         setup: poolPin.setup && typeof poolPin.setup === "object" ? deepCloneSafe(poolPin.setup) : {},
                     };
-                    closeOverlayIfOpen(host);
-                    if (setupObj?.CEStoryRecipeRunner && typeof setupObj.CEStoryRecipeRunner.launch === "function") {
-                        const res = setupObj.CEStoryRecipeRunner.launch(syntheticRecipe, {
+                    if (hasRecipeRunner) {
+                        const confirmGuard = buildStoryLaunchConfirmGuard({
                             mode: "live",
-                            confirmRisk: () => true,
-                            confirmChastityEquip: () => true,
+                            execOpts,
+                            setupObj,
+                            recipeRunner: setupObj.CEStoryRecipeRunner,
+                            entryDef: syntheticRecipe,
+                            displayTitle: displayLabel,
                         });
+                        const res = setupObj.CEStoryRecipeRunner.launch(syntheticRecipe, confirmGuard.launchOpts);
                         if (!res || res.ok !== true) {
+                            const confirmNeeded = confirmGuard.toNeedsConfirmation(res);
+                            if (confirmNeeded) {
+                                rollbackPreSetup();
+                                return confirmNeeded;
+                            }
                             return { ok: false, error: res?.error || res?.detailReason || res?.reason || `池内点播触发失败：${displayLabel}` };
                         }
+                        closeOverlayIfOpen(host);
                         return { ok: true, jumpedTo: res.targetPassage || targetPassage || targetId, changes: [`已触发池内点播场景：${displayLabel}`] };
                     }
-                    if (setupObj?.CEStoryPoolPin && typeof setupObj.CEStoryPoolPin.createHandler === "function") {
+                    if (hasPoolPinRuntime) {
                         const handler = setupObj.CEStoryPoolPin.createHandler(host);
                         const res = handler.execute({ recipe: syntheticRecipe, mode: "live", host, options: {} });
                         if (!res || res.ok !== true) {
                             return { ok: false, error: res?.reason || `池内点播触发失败：${displayLabel}` };
                         }
+                        closeOverlayIfOpen(host);
                         return { ok: true, jumpedTo: res.targetPassage || targetPassage || targetId, changes: [`已触发池内点播场景：${displayLabel}`] };
                     }
-                    // Safe fallback when Story Launcher pool-pin runtime is absent
-                    if (V) V.eventPoolOverride = targetId;
-                    if (targetPassage && engineObj && typeof engineObj.play === "function") {
-                        engineObj.play(targetPassage);
-                        return { ok: true, jumpedTo: targetPassage, changes: [`已进入场景：${displayLabel}`] };
-                    }
-                    return { ok: false, error: "当前环境缺少池内点播或场景跳转接口" };
+                    return {
+                        ok: false,
+                        error: "池内点播运行时未就绪（缺少 CEStoryPoolPin / CEStoryRecipeRunner），已中止以避免随机降级",
+                    };
                 }
 
                 if (engineObj && typeof engineObj.play === "function") {
@@ -2088,13 +2217,13 @@
                 const p = step?.params || {};
                 const npcName = String(p.npc || "").trim();
                 const stats = p.stats && typeof p.stats === "object" && !Array.isArray(p.stats) ? p.stats : null;
-                if (!npcName || SAFE_VAR_FORBIDDEN_KEYS.has(npcName) || !stats) return [];
+                if (!npcName || FORBIDDEN_KEYS.has(npcName) || !stats) return [];
                 const isPersistent = p.persistent === true
                     || (p.persistent !== false && PERSISTENT_NPC_OPTIONS.some(o => o.value === npcName));
                 if (isPersistent) {
                     return [`V.per_npc.${npcName}`];
                 }
-                const keys = Object.keys(stats).filter(k => !SAFE_VAR_FORBIDDEN_KEYS.has(k));
+                const keys = Object.keys(stats).filter(k => !FORBIDDEN_KEYS.has(k));
                 const descriptors = [];
                 const ref = resolveNamedNpcRef(host, npcName);
                 if (ref && ref.vPathPrefix) {
@@ -2134,7 +2263,7 @@
                 if (!V) return { ok: false, error: "当前游戏状态未就绪" };
                 const p = step?.params || {};
                 const npcName = String(p.npc || "").trim();
-                if (!npcName || SAFE_VAR_FORBIDDEN_KEYS.has(npcName)) {
+                if (!npcName || FORBIDDEN_KEYS.has(npcName)) {
                     return { ok: false, error: "目标 NPC 标识无效" };
                 }
                 const stats = p.stats && typeof p.stats === "object" && !Array.isArray(p.stats) ? p.stats : null;
@@ -2142,7 +2271,7 @@
                     return { ok: false, error: "NPC 属性配置 (stats) 不能为空" };
                 }
                 const keys = Object.keys(stats);
-                if (keys.some(k => SAFE_VAR_FORBIDDEN_KEYS.has(k))) {
+                if (keys.some(k => FORBIDDEN_KEYS.has(k))) {
                     return { ok: false, error: "NPC 属性包含非法原型链键名" };
                 }
                 const isPersistent = p.persistent === true
@@ -2219,7 +2348,7 @@
                 if (ids.length === 0) {
                     return { ok: false, error: "请指定至少 1 个古董或画作 ID" };
                 }
-                if (ids.some(id => SAFE_VAR_FORBIDDEN_KEYS.has(id) || !/^[A-Za-z0-9_$-]+$/.test(id))) {
+                if (ids.some(id => FORBIDDEN_KEYS.has(id) || !/^[A-Za-z0-9_$-]+$/.test(id))) {
                     return { ok: false, error: "古董 / 画作 ID 包含非法字符" };
                 }
 
@@ -2506,15 +2635,6 @@
     // Shared Readable Metrics Library (Ticket #5 — single source of truth for #5 & #6)
     // =========================================================================
     const MISSING_PLACEHOLDER = "—";
-    const FORBIDDEN_PATH_SEGMENTS = new Set([
-        "__proto__",
-        "constructor",
-        "prototype",
-        "__defineGetter__",
-        "__defineSetter__",
-        "__lookupGetter__",
-        "__lookupSetter__",
-    ]);
 
     const EXTRA_CORE_STAT_DEFS = Object.freeze([
         { value: "allure", label: "魅惑 / 吸引力", min: 0, maxVar: null, maxDefault: 8000, keywords: ["魅惑", "吸引力", "魅力", "allure"] },
@@ -2732,7 +2852,7 @@
         if (segments.length === 0 || segments.some(seg => !seg)) {
             return { ok: false, blocked: false, error: "变量路径包含空片段" };
         }
-        if (segments.some(seg => FORBIDDEN_PATH_SEGMENTS.has(seg))) {
+        if (segments.some(seg => FORBIDDEN_KEYS.has(seg))) {
             return { ok: false, blocked: true, error: "禁止访问原型链属性" };
         }
         if (segments.some(seg => !/^[A-Za-z0-9_$-]+$/.test(seg))) {

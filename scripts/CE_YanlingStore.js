@@ -41,7 +41,37 @@
         activeView: "mine",
         globalGuardPaused: false,
         builderCategory: "all",
+        presetDomainId: "all",
+        presetKind: "all",
+        presetExecutionKind: "all",
+        presetTag: "all",
     });
+
+    const ALLOWED_PRESET_KINDS = new Set(["all", "action", "watcher", "guard"]);
+    const ALLOWED_PRESET_EXECUTION_KINDS = new Set(["all", "instant", "scene-jump"]);
+
+    function normalizePrefString(value, fallback, maxLen = 64) {
+        if (typeof value !== "string") return fallback;
+        const trimmed = value.trim();
+        return trimmed ? trimmed.slice(0, maxLen) : fallback;
+    }
+
+    function normalizePrefs(rawPrefs) {
+        const src = rawPrefs && typeof rawPrefs === "object" ? rawPrefs : {};
+        const presetKind = normalizePrefString(src.presetKind, DEFAULT_PREFS.presetKind, 24);
+        const presetExecutionKind = normalizePrefString(src.presetExecutionKind, DEFAULT_PREFS.presetExecutionKind, 24);
+        return {
+            activeView: normalizePrefString(src.activeView, DEFAULT_PREFS.activeView, 32),
+            globalGuardPaused: Boolean(src.globalGuardPaused),
+            builderCategory: normalizePrefString(src.builderCategory, DEFAULT_PREFS.builderCategory, 64),
+            presetDomainId: normalizePrefString(src.presetDomainId, DEFAULT_PREFS.presetDomainId, 32),
+            presetKind: ALLOWED_PRESET_KINDS.has(presetKind) ? presetKind : DEFAULT_PREFS.presetKind,
+            presetExecutionKind: ALLOWED_PRESET_EXECUTION_KINDS.has(presetExecutionKind)
+                ? presetExecutionKind
+                : DEFAULT_PREFS.presetExecutionKind,
+            presetTag: normalizePrefString(src.presetTag, DEFAULT_PREFS.presetTag, 64),
+        };
+    }
 
     function isForbiddenCodeStep(step) {
         if (!step || typeof step !== "object") return false;
@@ -240,12 +270,7 @@
             items = recoveredItems;
             reindex();
 
-            const rawPrefs = parsed.prefs && typeof parsed.prefs === "object" ? parsed.prefs : {};
-            prefs = Object.assign({}, DEFAULT_PREFS, {
-                activeView: typeof rawPrefs.activeView === "string" ? rawPrefs.activeView : DEFAULT_PREFS.activeView,
-                globalGuardPaused: Boolean(rawPrefs.globalGuardPaused),
-                builderCategory: typeof rawPrefs.builderCategory === "string" ? rawPrefs.builderCategory : DEFAULT_PREFS.builderCategory,
-            });
+            prefs = normalizePrefs(parsed.prefs);
             return list();
         }
 
@@ -445,7 +470,7 @@
 
         function setPrefs(patch) {
             if (!patch || typeof patch !== "object") return getPrefs();
-            prefs = Object.assign({}, prefs, clonePlain(patch));
+            prefs = normalizePrefs(Object.assign({}, prefs, clonePlain(patch)));
             persist();
             const out = getPrefs();
             notify("prefs", out);

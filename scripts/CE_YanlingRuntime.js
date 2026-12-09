@@ -767,6 +767,22 @@
             }
         }
 
+        function restoreCapturedEntries(entries, targetHost) {
+            let restoredCount = 0;
+            for (let idx = entries.length - 1; idx >= 0; idx--) {
+                const entry = entries[idx];
+                if (entry.kind === "dot-path") {
+                    if (restoreDotPath(targetHost, entry.key, entry.snapshot)) {
+                        restoredCount += 1;
+                    }
+                } else if (entry.kind === "custom" && typeof entry.restore === "function") {
+                    entry.restore(targetHost, entry.existed, cloneValue(entry.value));
+                    restoredCount += 1;
+                }
+            }
+            return restoredCount;
+        }
+
         function executeAction(rawItem, execOpts = {}) {
             const host = resolveHost(execOpts.host);
             const schema = resolveSchema(host);
@@ -921,9 +937,9 @@
                 }
             }
 
-            // Capture lightweight pre-execution snapshots for instant actions
+            // Capture lightweight pre-execution snapshots for instant actions (and unconfirmed scene-jumps for rollback on needsConfirmation)
             const capturedMap = new Map();
-            if (!isSceneJump) {
+            if (!isSceneJump || execOpts.confirmed !== true) {
                 for (const step of steps) {
                     const block = registry.getActionBlock(step.blockId);
                     if (block && typeof block.capturePaths === "function") {
@@ -939,6 +955,7 @@
             const allChanges = [];
             const stepResults = [];
             let failedError = null;
+            let stepExecOpts = { confirmed: execOpts.confirmed === true };
             for (let i = 0; i < steps.length; i++) {
                 const step = steps[i];
                 const block = registry.getActionBlock(step.blockId);
@@ -948,7 +965,66 @@
                     break;
                 }
                 try {
-                    const stepRes = block.execute(step, host) || { ok: true, changes: [] };
+                    let stepRes = block.execute(step, host, stepExecOpts) || { ok: true, changes: [] };
+                    if (stepRes.ok === false && stepRes.needsConfirmation === true && stepExecOpts.confirmed !== true) {
+                        const confirmReason = stepRes.confirmReason || "live_risk";
+                        const confirmMessage = stepRes.confirmMessage || `触发「${item.name}」的就地事件需要二次确认，是否继续？`;
+                        if (typeof execOpts.confirmSceneJump === "function") {
+                            const confirmed = execOpts.confirmSceneJump({
+                                item,
+                                prompt: confirmMessage,
+                                confirmMessage,
+                                confirmReason,
+                                inCombat,
+                                inSandbox,
+                            }) === true;
+                            if (confirmed) {
+                                stepExecOpts = { confirmed: true };
+                                stepRes = block.execute(step, host, stepExecOpts) || { ok: true, changes: [] };
+                            } else {
+                                restoreCapturedEntries(Array.from(capturedMap.values()), host);
+                                const cancelRes = {
+                                    ok: false,
+                                    cancelled: true,
+                                    needsConfirmation: true,
+                                    confirmReason,
+                                    confirmMessage,
+                                    inCombat,
+                                    inSandbox,
+                                    executionKind,
+                                    undoable: false,
+                                    actionId: item.id || "",
+                                    actionName: item.name || "未命名言灵",
+                                    changes: [],
+                                    stepResults: stepResults.concat([{ stepIndex: i, blockId: step.blockId, ...stepRes }]),
+                                    summary: `已取消执行「${item.name}」`,
+                                    timestamp: Date.now(),
+                                };
+                                lastResult = cancelRes;
+                                notify({ type: "cancel", result: cancelRes });
+                                return cancelRes;
+                            }
+                        } else {
+                            restoreCapturedEntries(Array.from(capturedMap.values()), host);
+                            return {
+                                ok: false,
+                                cancelled: false,
+                                needsConfirmation: true,
+                                confirmReason,
+                                confirmMessage,
+                                inCombat,
+                                inSandbox,
+                                executionKind,
+                                undoable: false,
+                                actionId: item.id || "",
+                                actionName: item.name || "未命名言灵",
+                                changes: [],
+                                stepResults: stepResults.concat([{ stepIndex: i, blockId: step.blockId, ...stepRes }]),
+                                summary: confirmMessage,
+                                timestamp: Date.now(),
+                            };
+                        }
+                    }
                     stepResults.push({ stepIndex: i, blockId: step.blockId, ...stepRes });
                     if (Array.isArray(stepRes.changes)) {
                         for (const c of stepRes.changes) {
@@ -1065,18 +1141,7 @@
                 };
             }
             const record = undoBuffer;
-            let restoredCount = 0;
-            for (let i = record.entries.length - 1; i >= 0; i--) {
-                const entry = record.entries[i];
-                if (entry.kind === "dot-path") {
-                    if (restoreDotPath(host, entry.key, entry.snapshot)) {
-                        restoredCount += 1;
-                    }
-                } else if (entry.kind === "custom" && typeof entry.restore === "function") {
-                    entry.restore(host, entry.existed, cloneValue(entry.value));
-                    restoredCount += 1;
-                }
-            }
+            const restoredCount = restoreCapturedEntries(record.entries, host);
             undoBuffer = null;
             const undoRes = {
                 ok: true,
