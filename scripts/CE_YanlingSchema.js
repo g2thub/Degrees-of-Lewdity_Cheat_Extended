@@ -114,10 +114,25 @@
 
     function isForbiddenCodeStep(step) {
         if (!step || typeof step !== "object") return false;
-        if (step.kind === "code" || step.codeMode !== undefined || step.source !== undefined) return true;
+        if (step.kind === "code" || step.codeMode !== undefined || step.source !== undefined || step.highRisk === true) return true;
         const blockId = typeof step.blockId === "string" ? step.blockId.trim().toLowerCase() : "";
         if (!blockId) return false;
-        return blockId === "code" || blockId.startsWith("code_") || blockId.startsWith("code:") || blockId.includes("eval");
+        return blockId === "code"
+            || blockId.startsWith("code_")
+            || blockId.startsWith("code:")
+            || blockId.includes("eval")
+            || blockId.startsWith("sugarcube")
+            || blockId.startsWith("script_")
+            || blockId === "script"
+            || blockId === "run_code";
+    }
+
+    function canUseInAutoGuard(item) {
+        if (!item || typeof item !== "object") return false;
+        if (item.kind === "code") return false;
+        if (item.source !== undefined || item.codeMode !== undefined || item.highRisk === true) return false;
+        if (Array.isArray(item.steps) && item.steps.some(isForbiddenCodeStep)) return false;
+        return item.kind === "guard";
     }
 
     function resolveRegistry(registry) {
@@ -348,9 +363,15 @@
             // Preserve invalid code markers for explicit rejection in validateYanling
             if (src.source !== undefined) base.source = src.source;
             if (src.codeMode !== undefined) base.codeMode = src.codeMode;
+            if (src.highRisk === true) base.highRisk = true;
         } else if (kind === "code") {
             base.codeMode = CODE_MODES.includes(src.codeMode) ? src.codeMode : "js";
             base.source = typeof src.source === "string" ? src.source : "";
+            base.highRisk = true;
+            base.migratedFromLegacy = Boolean(src.migratedFromLegacy);
+            if (typeof src.legacyIndex === "number" && Number.isInteger(src.legacyIndex) && src.legacyIndex >= 0) {
+                base.legacyIndex = src.legacyIndex;
+            }
         }
 
         return base;
@@ -395,7 +416,7 @@
             }
             item.metric = metricCheck.metric;
         } else if (item.kind === "guard") {
-            if (item.source !== undefined || item.codeMode !== undefined) {
+            if (item.source !== undefined || item.codeMode !== undefined || item.highRisk === true) {
                 errors.push("自动守护禁止挂载高级代码言灵或脚本源码");
             }
             if (rawItem.trigger !== undefined && !GUARD_TRIGGERS.includes(rawItem.trigger)) {
@@ -430,9 +451,10 @@
             }
             delete item.source;
             delete item.codeMode;
+            delete item.highRisk;
         } else if (item.kind === "code") {
-            if (!CODE_MODES.includes(item.codeMode)) {
-                errors.push(`不支持的代码模式：${String(item.codeMode)}`);
+            if (rawItem.codeMode !== undefined && !CODE_MODES.includes(rawItem.codeMode)) {
+                errors.push(`不支持的代码模式：${String(rawItem.codeMode)}`);
             }
             if (!item.source || !item.source.trim()) {
                 errors.push("高级代码言灵源码不能为空");
@@ -549,6 +571,7 @@
         validateMetricRef,
         normalizeYanling,
         validateYanling,
+        canUseInAutoGuard,
         isStepSceneJump,
         isSceneJump,
         getExecutionKind,

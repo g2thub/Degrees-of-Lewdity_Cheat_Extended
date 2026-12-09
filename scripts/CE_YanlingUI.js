@@ -68,6 +68,7 @@
             doc: h?.document || (typeof document !== "undefined" ? document : null),
             schema: setupObj.CEYanlingSchema || null,
             registry: setupObj.CEYanlingRegistry || null,
+            codeRunner: setupObj.CEYanlingCodeRunner || null,
             runtime: setupObj.CEYanlingRuntime || null,
             store: setupObj.CEYanlingStore || null,
         };
@@ -204,6 +205,7 @@
             rootEl: makeEl(doc, "div", "CE-yanling-workbench"),
             navEl: makeEl(doc, "div", "CE-yanling-nav"),
             healthEl: makeEl(doc, "div", "CE-yanling-health-slot"),
+            migrationEl: makeEl(doc, "div", "CE-yanling-migration-slot"),
             feedbackEl: makeEl(doc, "div", "CE-yanling-feedback-slot"),
             bodyEl: makeEl(doc, "div", "CE-yanling-view-body"),
             // Persistent "mine" view sections so search inputs never unmount
@@ -243,6 +245,7 @@
             watcherErrorsEl: makeEl(doc, "div", "CE-yanling-errors"),
             watcherFooterEl: makeEl(doc, "div", "CE-yanling-builder-actions"),
             cardsWrapEl: makeEl(doc, "div", "CE-yanling-cards"),
+            advancedEl: makeEl(doc, "div", "CE-yanling-advanced-slot"),
             // Placeholder/custom view container
             otherViewEl: makeEl(doc, "div", "CE-yanling-other-view"),
         };
@@ -449,9 +452,11 @@
         state.mineRootEl.appendChild(state.mineHooksEl);
         state.mineRootEl.appendChild(state.builderWrapEl);
         state.mineRootEl.appendChild(state.cardsWrapEl);
+        state.mineRootEl.appendChild(state.advancedEl);
 
         state.rootEl.appendChild(state.navEl);
         state.rootEl.appendChild(state.healthEl);
+        state.rootEl.appendChild(state.migrationEl);
         state.rootEl.appendChild(state.feedbackEl);
         state.rootEl.appendChild(state.bodyEl);
 
@@ -1305,6 +1310,57 @@
         state.builderWrapEl.appendChild(state.builderShellEl);
     }
 
+    function buildCodePanelCtx(state, container) {
+        const deps = resolveDeps(state.host);
+        return {
+            container,
+            host: deps.host,
+            doc: deps.doc,
+            store: deps.store,
+            runtime: deps.runtime,
+            schema: deps.schema,
+            registry: deps.registry,
+            showFeedback: res => {
+                state.feedback = res;
+                renderFeedbackBar(state);
+            },
+            refreshAll: () => refreshAll(state.host),
+        };
+    }
+
+    function renderMigrationBanner(state) {
+        const deps = resolveDeps(state.host);
+        if (!deps.codeRunner || typeof deps.codeRunner.renderLegacyMigrationBanner !== "function") {
+            clearChildren(state.migrationEl);
+            return;
+        }
+        deps.codeRunner.renderLegacyMigrationBanner(buildCodePanelCtx(state, state.migrationEl));
+    }
+
+    function renderAdvancedSection(state) {
+        const deps = resolveDeps(state.host);
+        if (!deps.codeRunner || typeof deps.codeRunner.renderAdvancedModePanel !== "function") {
+            clearChildren(state.advancedEl);
+            return;
+        }
+        deps.codeRunner.renderAdvancedModePanel(buildCodePanelCtx(state, state.advancedEl));
+    }
+
+    function executeCardCode(state, item) {
+        const deps = resolveDeps(state.host);
+        const { runtime, codeRunner } = deps;
+        let res = null;
+        if (runtime && typeof runtime.executeCode === "function") {
+            res = runtime.executeCode(item, { host: state.host });
+        } else if (codeRunner && typeof codeRunner.executeCodeYanling === "function") {
+            res = codeRunner.executeCodeYanling(item, state.host);
+        }
+        if (!res) return;
+        state.feedback = res;
+        renderFeedbackBar(state);
+        refreshSidebars(state.host);
+    }
+
     function executeCardAction(state, item) {
         const deps = resolveDeps(state.host);
         const { runtime } = deps;
@@ -1429,6 +1485,16 @@
                 card.appendChild(makeEl(doc, "div", "CE-yanling-card-desc", item.description));
             }
 
+            if (item.kind === "code") {
+                if (deps.codeRunner && typeof deps.codeRunner.renderCodeCardExtras === "function") {
+                    deps.codeRunner.renderCodeCardExtras({ card, badges, item, doc });
+                } else {
+                    const riskBadge = makeEl(doc, "span", "CE-yanling-badge CE-yanling-badge-high-risk", "高危代码");
+                    riskBadge.setAttribute("data-badge", "high-risk");
+                    badges.appendChild(riskBadge);
+                }
+            }
+
             const actions = makeEl(doc, "div", "CE-yanling-card-actions");
 
             if (item.kind === "action") {
@@ -1463,6 +1529,16 @@
                             renderCardsList(state);
                             refreshSidebars(state.host);
                         },
+                    ),
+                );
+            } else if (item.kind === "code") {
+                actions.appendChild(
+                    makeButton(
+                        doc,
+                        "执行",
+                        "CE-yanling-btn CE-yanling-btn-danger dol-btn small",
+                        { "data-action": "execute" },
+                        () => executeCardCode(state, item),
                     ),
                 );
             }
@@ -1532,6 +1608,16 @@
                         () => openBuilderForEdit(state, item),
                     ),
                 );
+            } else if (item.kind === "code" && deps.codeRunner && typeof deps.codeRunner.openCodeEditor === "function") {
+                actions.appendChild(
+                    makeButton(
+                        doc,
+                        "编辑",
+                        "CE-yanling-btn dol-btn tiny",
+                        { "data-action": "edit" },
+                        () => deps.codeRunner.openCodeEditor(state.advancedEl, item, buildCodePanelCtx(state, state.advancedEl)),
+                    ),
+                );
             }
 
             actions.appendChild(
@@ -1543,7 +1629,11 @@
                     () => {
                         if (state.editingId === item.id) closeBuilder(state);
                         store.remove(item.id);
+                        if (item.kind === "code") {
+                            deps.codeRunner?.notifyItemDeleted?.(state.advancedEl, item.id, buildCodePanelCtx(state, state.advancedEl));
+                        }
                         renderCardsList(state);
+                        renderMigrationBanner(state);
                         refreshSidebars(state.host);
                     },
                 ),
@@ -1589,6 +1679,7 @@
             renderMainPanelHooks(state);
             renderBuilderSection(state);
             renderCardsList(state);
+            renderAdvancedSection(state);
             return;
         }
 
@@ -1652,6 +1743,7 @@
 
         renderNav(state);
         renderHealthNotice(state);
+        renderMigrationBanner(state);
         renderFeedbackBar(state);
         renderActiveView(state);
         return true;
@@ -1765,8 +1857,10 @@
             } catch (_) { /* isolate section errors */ }
         }
 
-        // Pinned Action Yanling clickable buttons
-        const pinnedActions = (store?.list?.({ kind: "action", pinned: true }) || []);
+        // Pinned Action & Code Yanling clickable buttons (strictly controlled UI, zero auto-exec)
+        const pinnedActions = (store?.list?.({ pinned: true }) || []).filter(
+            item => item.kind === "action" || item.kind === "code",
+        );
         const listWrap = makeEl(doc, "div", "CE-yanling-sidebar-list");
 
         if (pinnedActions.length === 0) {
@@ -1783,6 +1877,37 @@
             }
         } else {
             for (const item of pinnedActions) {
+                if (item.kind === "code") {
+                    const btn = makeButton(
+                        doc,
+                        "",
+                        "CE-yanling-sidebar-btn CE-yanling-sidebar-btn-code dol-btn fit",
+                        {
+                            "data-yanling-id": item.id,
+                            "data-yanling-kind": "code",
+                            "data-code-mode": item.codeMode || "js",
+                            title: schema?.summarizeYanling?.(item, registry) || item.name,
+                        },
+                        () => {
+                            let res = null;
+                            if (runtime && typeof runtime.executeCode === "function") {
+                                res = runtime.executeCode(item, { host: deps.host });
+                            } else if (deps.codeRunner && typeof deps.codeRunner.executeCodeYanling === "function") {
+                                res = deps.codeRunner.executeCodeYanling(item, deps.host);
+                            }
+                            if (!res) return;
+                            sState.feedback = res;
+                            renderSidebar(container, deps.host);
+                            refreshMainPanels(deps.host);
+                        },
+                    );
+                    btn.appendChild(makeEl(doc, "span", "CE-yanling-sidebar-btn-label", item.name));
+                    const riskBadge = makeEl(doc, "span", "CE-yanling-badge CE-yanling-badge-high-risk", "高危代码");
+                    riskBadge.setAttribute("data-badge", "high-risk");
+                    btn.appendChild(riskBadge);
+                    listWrap.appendChild(btn);
+                    continue;
+                }
                 const isJump = schema?.isSceneJump?.(item, registry) === true;
                 const btn = makeButton(
                     doc,
@@ -1884,12 +2009,14 @@
             const state = mainPanelStates.get(container);
             if (!state) continue;
             state.host = h;
+            renderMigrationBanner(state);
             renderFeedbackBar(state);
             if (state.activeView === "mine") {
                 renderCardsList(state);
                 if (state.builderOpen && state.builderMode === "watcher") {
                     renderWatcherPreview(state);
                 }
+                renderAdvancedSection(state);
             }
         }
     }
