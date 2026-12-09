@@ -1852,6 +1852,14 @@
                     }
                 }
 
+                // Parity with CE_StoryRecipeRunner: vanilla DoL 0.5.13.8 variables-start.twee leaves $index undefined until
+                // <<endevent>>/<<person1>> runs, causing <<beastNEWinit>> + <<stateman>> <<He>> ($NPCList[$index].intro) to crash
+                // on fresh saves when jumping directly into passages like Domus House Lock -> Domus House Sneak -> Domus House Dog.
+                if (V && (V.index === undefined || V.index === null) && Array.isArray(V.NPCList)) {
+                    snapshotField(["index"]);
+                    V.index = 0;
+                }
+
                 // Pool-pin path when poolPin.targetId is specified
                 if (poolPin && typeof poolPin.targetId === "string" && poolPin.targetId.trim()) {
                     const targetId = poolPin.targetId.trim();

@@ -712,3 +712,72 @@ test('Deep multi-step scene-jump regressions: D07 Flats Hookah, D08 Temple Confe
   }
   assert.ok(docksSneakCount >= 2, 'Expected both D09 and D10 Docks Sneak Start presets to be guarded');
 });
+
+test('play_scene_passage initializes V.index = 0 when undefined/null and V.NPCList is an Array (Domus House Dog <<He>> crash guard)', () => {
+  const Registry = loadFresh('scripts/CE_YanlingRegistry.js');
+  const playBlock = Registry.getActionBlock('play_scene_passage');
+
+  // 1. Fresh Day-1 save: V.NPCList is Array, V.index is undefined (vanilla DoL 0.5.13.8 variables-start.twee omits $index)
+  {
+    const V = { NPCList: [{ intro: 1, pronoun: 'i' }], location: 'home' };
+    let indexAtPlay = 'UNSET';
+    const host = {
+      setup: {},
+      SugarCube: {
+        State: { variables: V, temporary: {}, passage: 'Bedroom' },
+        Story: { has: name => name === 'Domus House Lock' },
+        Engine: {
+          play(title) {
+            indexAtPlay = V.index;
+            host.SugarCube.State.passage = title;
+          },
+        },
+      },
+    };
+    const res = playBlock.execute(
+      { blockId: 'play_scene_passage', params: { passage: 'Domus House Lock', preSetup: { location: 'town' } } },
+      host,
+    );
+    assert.equal(res.ok, true, `play_scene_passage failed: ${res.error}`);
+    assert.equal(indexAtPlay, 0, 'V.index must be initialized to 0 BEFORE Engine.play so <<beastNEWinit>> + <<stateman>> <<He>> never reads $NPCList[undefined].intro');
+    assert.equal(V.index, 0);
+  }
+
+  // 2. Existing numeric V.index must be preserved untouched
+  {
+    const V = { NPCList: [{ intro: 0 }, { intro: 0 }, { intro: 1 }], index: 2 };
+    const host = {
+      setup: {},
+      SugarCube: {
+        State: { variables: V, temporary: {}, passage: 'Bedroom' },
+        Story: { has: () => true },
+        Engine: { play() {} },
+      },
+    };
+    const res = playBlock.execute(
+      { blockId: 'play_scene_passage', params: { passage: 'Domus House Lock' } },
+      host,
+    );
+    assert.equal(res.ok, true);
+    assert.equal(V.index, 2, 'Existing numeric V.index must not be overwritten');
+  }
+
+  // 3. Minimal host without V.NPCList Array leaves V.index untouched
+  {
+    const V = { location: 'home' };
+    const host = {
+      setup: {},
+      SugarCube: {
+        State: { variables: V, temporary: {}, passage: 'Bedroom' },
+        Story: { has: () => true },
+        Engine: { play() {} },
+      },
+    };
+    const res = playBlock.execute(
+      { blockId: 'play_scene_passage', params: { passage: 'Domus House Lock' } },
+      host,
+    );
+    assert.equal(res.ok, true);
+    assert.equal(V.index, undefined);
+  }
+});
