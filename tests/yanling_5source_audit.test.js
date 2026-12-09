@@ -581,12 +581,53 @@ test("auditStrict enforces 100% coverage across all 13 domains and global preset
     }
 });
 
-test("CLI supports default --ledger-only mode (passes), --domain mode, and --strict mode (fails when domains are missing)", () => {
+test("real 0.5.13.8 repository passes global 100% strict 5-source audit across all 13 domains and 778 presets", () => {
+    const ledger = JSON.parse(fs.readFileSync(LEDGER_PATH, "utf8"));
+    const strictRes = auditor.auditStrict(ledger, { enforceOfficialCounts: true });
+    assert.equal(strictRes.ok, true, `Unexpected strict audit errors:\n${strictRes.errors.join("\n")}`);
+    assert.equal(strictRes.errors.length, 0);
+    assert.equal(strictRes.domainsChecked, 13);
+    assert.equal(strictRes.totalUniquePresets, 778);
+
+    for (const domainId of auditor.CANONICAL_DOMAIN_IDS) {
+        const domRes = strictRes.domainResults[domainId];
+        assert.ok(domRes, `Missing domain result for ${domainId}`);
+        assert.equal(domRes.ok, true, `Domain ${domainId} failed strict audit: ${domRes.errors.join("; ")}`);
+        assert.equal(domRes.uncoveredAssetIds.length, 0, `${domainId} has uncovered assets`);
+        assert.equal(domRes.danglingPresetIds.length, 0, `${domainId} has dangling preset IDs`);
+        assert.ok(domRes.ownedAssetCount > 0, `${domainId} must own >= 1 ledger asset`);
+        assert.ok(domRes.boundPresetCount > 0, `${domainId} must export >= 1 preset`);
+    }
+
+    const cliStrictOut = execFileSync(process.execPath, [AUDITOR_PATH, "--strict"], { encoding: "utf8" });
+    assert.match(
+        cliStrictOut,
+        /PASS \[strict 100%\]: all 13 domains covered \(0 uncovered assets, 778 unique presets\)/,
+    );
+
+    // Cross-check runtime preset registry matches strict audit preset count with zero duplicates or rejections
+    const presetsApi = require(path.join(REPO_ROOT, "scripts", "CE_YanlingPresets.js"));
+    presetsApi.resetToStarters();
+    const loaded = presetsApi.loadRegisteredDomainsFromDisk({ scriptsDir: path.join(REPO_ROOT, "scripts") });
+    assert.equal(loaded.length, 13);
+    for (const entry of loaded) {
+        assert.equal(entry.ok, true, `${entry.file} failed registration: ${JSON.stringify(entry)}`);
+        assert.deepEqual(entry.skippedDuplicates, []);
+        assert.deepEqual(entry.rejected, []);
+    }
+    const domainPresets = presetsApi.getAll().filter(p => !p.isStarter);
+    assert.equal(domainPresets.length, strictRes.totalUniquePresets);
+});
+
+test("CLI supports default --ledger-only mode (passes), --domain mode, --strict mode on real repo, and --strict fail-closed on missing domains", () => {
     const passOut = execFileSync(process.execPath, [AUDITOR_PATH], { encoding: "utf8" });
     assert.match(passOut, /PASS.*ledger/i);
 
     const realD01Out = execFileSync(process.execPath, [AUDITOR_PATH, "--domain", "D01"], { encoding: "utf8" });
     assert.match(realD01Out, /PASS \[domain D01\]: 100% coverage/);
+
+    const realStrictOut = execFileSync(process.execPath, [AUDITOR_PATH, "--strict"], { encoding: "utf8" });
+    assert.match(realStrictOut, /PASS \[strict 100%\]: all 13 domains covered \(0 uncovered assets, 778 unique presets\)/);
 
     const ledger = createMiniValidLedger();
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ce-yanling-cli-domain-"));

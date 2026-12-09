@@ -345,6 +345,793 @@ export function evaluateAdditionalSmokeGates({
   };
 }
 
+export function evaluateYanlingInteractiveGates(evidence = {}) {
+  const reasons = [];
+
+  const ms = evidence.menuAndSwitches;
+  if (
+    !ms?.ok ||
+    !ms?.hasYanlingTab ||
+    !ms?.hasTraitGuardTab ||
+    ms?.hasLegacyQuickYanlingTab !== false ||
+    ms?.legacyDetailsCount !== 0 ||
+    ms?.checkboxCount !== 5 ||
+    !ms?.allFiveToggledOn ||
+    !ms?.allFiveRestoredOff ||
+    ms?.domErrorCount !== 0
+  ) {
+    reasons.push(`Yanling menu consolidation / 5 switches gate failed: ${JSON.stringify(ms)}`);
+  }
+
+  const ob = evidence.onboardingAndPresets;
+  if (
+    !ob?.ok ||
+    !ob?.heroVisible ||
+    !ob?.hasActionStarter ||
+    !ob?.hasWatcherStarter ||
+    !ob?.hasGuardStarter ||
+    !ob?.tryActionMutated ||
+    !ob?.pinnedFromHero ||
+    !(ob?.presetDomainButtonCount >= 13) ||
+    !(ob?.presetDomainTotalCount >= 778) ||
+    !ob?.watcherAndGuardPinned
+  ) {
+    reasons.push(`Yanling onboarding hero / preset library gate failed: ${JSON.stringify(ob)}`);
+  }
+
+  const bu = evidence.builderAndUndo;
+  if (
+    !bu?.ok ||
+    !(bu?.stepCount >= 3) ||
+    !bu?.hasInstantBadge ||
+    !bu?.savedCardFound ||
+    !bu?.feedbackOk ||
+    !bu?.mutatedState ||
+    !bu?.undoButtonPresent ||
+    !bu?.restoredExactState ||
+    !bu?.undoClearedAfter
+  ) {
+    reasons.push(`Yanling multi-step block builder / Undo gate failed: ${JSON.stringify(bu)}`);
+  }
+
+  const sb = evidence.sidebarLightView;
+  if (
+    !sb?.ok ||
+    !sb?.sidebarRootPresent ||
+    !sb?.watcherRendered ||
+    !sb?.actionButtonWithBadge ||
+    !sb?.guardCapsuleActive ||
+    !sb?.manageButtonPresent ||
+    !sb?.sidebarClickMutated ||
+    !sb?.watcherRefreshed
+  ) {
+    reasons.push(`Yanling sidebar light view gate failed: ${JSON.stringify(sb)}`);
+  }
+
+  const ag = evidence.autoGuardLifecycle;
+  if (
+    !ag?.ok ||
+    !ag?.passageGuardFired ||
+    !ag?.sandboxEntered ||
+    !ag?.sandboxGuardStatePaused ||
+    !ag?.sidebarCapsuleSandboxPaused ||
+    !ag?.zeroMutationInSandbox ||
+    !ag?.sandboxExited ||
+    !ag?.postSandboxResumedAndFired
+  ) {
+    reasons.push(`Yanling Auto-Guard + Scene Sandbox lifecycle gate failed: ${JSON.stringify(ag)}`);
+  }
+
+  const sc = evidence.shareAndCode;
+  if (
+    !sc?.ok ||
+    !sc?.manageBtnOpenedYanlingTab ||
+    !sc?.advancedInitiallyCollapsed ||
+    !sc?.codeCardCreatedWithRiskBadge ||
+    !sc?.exportedPrefixValid ||
+    !sc?.previewCodeUncheckedByDefault ||
+    !sc?.previewHasHighRiskWarning ||
+    !sc?.previewShowsExpandedSource ||
+    !sc?.suffixImportPreservedBoth ||
+    !sc?.codeNotDuplicatedWhenUnchecked ||
+    !sc?.jsExecOk ||
+    !sc?.sugarcubeExecOk ||
+    !sc?.badScriptHandledGracefully ||
+    !sc?.xssBlockedAndZeroInjectedImg
+  ) {
+    reasons.push(`Yanling share-code / isolated Code Yanling / XSS gate failed: ${JSON.stringify(sc)}`);
+  }
+
+  return {
+    passed: reasons.length === 0,
+    reasons,
+  };
+}
+
+export async function runYanlingInteractiveChecks(
+  page,
+  { outputDir = null, waitForEngineIdle, waitTwoRafs } = {},
+) {
+  const idle = typeof waitForEngineIdle === "function"
+    ? waitForEngineIdle
+    : async () => {
+        await page.waitForFunction(
+          () => {
+            const eng = window.SugarCube?.Engine || window.Engine;
+            return typeof eng?.isIdle !== "function" || eng.isIdle();
+          },
+          null,
+          { timeout: 5000 },
+        );
+      };
+  const twoRafs = typeof waitTwoRafs === "function"
+    ? waitTwoRafs
+    : async () => {
+        await page.evaluate(
+          () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+        );
+      };
+
+  // Start clean in Bedroom with empty localStorage["CE_Yanling_v1"]
+  await page.evaluate(() => {
+    try {
+      window.localStorage.removeItem("CE_Yanling_v1");
+    } catch {}
+    window.setup?.CEYanlingStore?.reload?.();
+    window.setup?.CEYanlingRuntime?.clearUndo?.();
+    const vars = (window.SugarCube?.State || window.State)?.variables;
+    if (vars) {
+      vars.CE_nectarKeeperEnabled = false;
+      vars.swich_extraStatusRestore = false;
+      vars.CE_VarHook_enable = false;
+      vars.CE_noAngelBanishLoss = false;
+      vars.CE_lockOxygenEnabled = false;
+      vars.swich_yanling = 0;
+      vars.CE_Toggle = 0;
+    }
+    window.CEiconClicked();
+  });
+  await page.waitForSelector('#cheat_extended_options button[data-tab-id="yanling"]', { timeout: 10000 });
+  await page.waitForFunction(
+    () => Boolean(document.querySelector("#cheat_extended_options button.CEtabSelected")),
+    null,
+    { timeout: 10000 },
+  );
+  await twoRafs();
+
+  // (a) Menu consolidation & independent「特质与守护开关」tab (all 5 permanent switches)
+  const tabAudit = await page.evaluate(() => {
+    const yanlingBtn = document.querySelector('#cheat_extended_options button[data-tab-id="yanling"]');
+    const traitBtn = document.querySelector('#cheat_extended_options button[data-tab-id="traitGuardSwitches"]');
+    const legacyBtn = document.querySelector('#cheat_extended_options button[data-tab-id="quickYanling"]');
+    return {
+      hasYanlingTab: Boolean(yanlingBtn && (yanlingBtn.textContent || "").includes("言灵")),
+      hasTraitGuardTab: Boolean(traitBtn && (traitBtn.textContent || "").includes("特质与守护开关")),
+      hasLegacyQuickYanlingTab: Boolean(legacyBtn),
+    };
+  });
+
+  await page.click('#cheat_extended_options button[data-tab-id="traitGuardSwitches"]');
+  await page.waitForFunction(
+    () => {
+      const div = document.getElementById("CE_settingsDiv");
+      return Boolean(div && (div.textContent || "").includes("特质与守护开关") && div.querySelectorAll('input[type="checkbox"]').length === 5);
+    },
+    null,
+    { timeout: 10000 },
+  );
+  const switchesRes = await page.evaluate(() => {
+    const div = document.getElementById("CE_settingsDiv");
+    const vars = (window.SugarCube?.State || window.State)?.variables || {};
+    const text = String(div?.textContent || "");
+    const legacyDetailsCount = div ? div.querySelectorAll("details").length : -1;
+    const hasLegacyQuickLinks = text.includes("金贞操带") || text.includes("长獠牙");
+    const checkboxes = div ? Array.from(div.querySelectorAll('input[type="checkbox"]')) : [];
+    const expectedVars = [
+      "CE_nectarKeeperEnabled",
+      "swich_extraStatusRestore",
+      "CE_VarHook_enable",
+      "CE_noAngelBanishLoss",
+      "CE_lockOxygenEnabled",
+    ];
+    for (const cb of checkboxes) {
+      if (!cb.checked) cb.click();
+    }
+    const onValues = Object.fromEntries(expectedVars.map(k => [k, vars[k] === true]));
+    const allFiveToggledOn = expectedVars.every(k => vars[k] === true);
+    for (const cb of checkboxes) {
+      if (cb.checked) cb.click();
+    }
+    const offValues = Object.fromEntries(expectedVars.map(k => [k, vars[k] === false]));
+    const allFiveRestoredOff = expectedVars.every(k => vars[k] === false);
+    const domErrorCount = div ? div.querySelectorAll(".error, .error-view").length : 1;
+    return {
+      legacyDetailsCount,
+      hasLegacyQuickLinks,
+      checkboxCount: checkboxes.length,
+      onValues,
+      allFiveToggledOn,
+      offValues,
+      allFiveRestoredOff,
+      domErrorCount,
+    };
+  });
+  const menuAndSwitches = {
+    ...tabAudit,
+    ...switchesRes,
+    ok: Boolean(
+      tabAudit.hasYanlingTab &&
+        tabAudit.hasTraitGuardTab &&
+        !tabAudit.hasLegacyQuickYanlingTab &&
+        switchesRes.legacyDetailsCount === 0 &&
+        !switchesRes.hasLegacyQuickLinks &&
+        switchesRes.checkboxCount === 5 &&
+        switchesRes.allFiveToggledOn &&
+        switchesRes.allFiveRestoredOff &&
+        switchesRes.domErrorCount === 0,
+    ),
+  };
+
+  // (b) Empty-state onboarding hero & Preset Library (Try + Pin Action / Watcher / Guard)
+  await page.click('#cheat_extended_options button[data-tab-id="yanling"]');
+  await page.waitForSelector('#CE-yanling-panel-root [data-role="onboarding-hero"]', { timeout: 10000 });
+  const onboardingAndPresets = await page.evaluate(() => {
+    const root = document.getElementById("CE-yanling-panel-root");
+    const vars = (window.SugarCube?.State || window.State)?.variables;
+    const store = window.setup?.CEYanlingStore;
+    const presetsApi = window.setup?.CEYanlingPresets;
+    const hero = root?.querySelector('[data-role="onboarding-hero"]');
+    const hasActionStarter = Boolean(hero?.querySelector('[data-starter-id="starter_d01_full_emergency_prep"]'));
+    const hasWatcherStarter = Boolean(hero?.querySelector('[data-starter-id="starter_d01_watcher_core_stress"]'));
+    const hasGuardStarter = Boolean(hero?.querySelector('[data-starter-id="starter_d01_guard_pain_wet_rescue"]'));
+
+    vars.pain = 75;
+    vars.stress = 2500;
+    vars.upperwet = 120;
+    const tryActionBtn = hero?.querySelector('[data-action="onboarding-try"][data-preset-id="starter_d01_full_emergency_prep"]');
+    if (tryActionBtn) tryActionBtn.click();
+    const tryActionMutated = vars.pain === 0 && vars.stress === 0 && vars.upperwet === 0;
+
+    // Re-query from live DOM since onboarding-try refreshes the panel
+    const pinActionBtn = root?.querySelector('[data-role="onboarding-hero"] [data-action="onboarding-pin"][data-preset-id="starter_d01_full_emergency_prep"]');
+    if (pinActionBtn) pinActionBtn.click();
+    const pinnedFromHero = Boolean(store?.list?.().some(it => it.sourcePresetId === "starter_d01_full_emergency_prep" && it.pinned));
+
+    // Switch to Preset Library view and pin recommended Watcher & enable Guard
+    const presetsNavBtn = root?.querySelector('button[data-view="presets"]');
+    if (presetsNavBtn) presetsNavBtn.click();
+    const domainButtons = root
+      ? Array.from(root.querySelectorAll('.CE-yanling-preset-domain-btn[data-domain-id]:not([data-domain-id="all"])'))
+      : [];
+    const presetDomainTotalCount = presetsApi ? presetsApi.getAll().filter(p => !p.isStarter).length : 0;
+
+    const pinWatcherBtn = root?.querySelector('[data-action="preset-pin"][data-preset-id="starter_d01_watcher_core_stress"]');
+    if (pinWatcherBtn) pinWatcherBtn.click();
+    const pinGuardBtn = root?.querySelector('[data-action="preset-pin"][data-preset-id="starter_d01_guard_pain_wet_rescue"]');
+    if (pinGuardBtn) pinGuardBtn.click();
+
+    const listAfter = store?.list?.() || [];
+    const watcherAndGuardPinned = Boolean(
+      listAfter.some(it => it.kind === "watcher" && it.pinned && it.sourcePresetId === "starter_d01_watcher_core_stress") &&
+        listAfter.some(it => it.kind === "guard" && it.enabled !== false && it.sourcePresetId === "starter_d01_guard_pain_wet_rescue"),
+    );
+
+    const mineNavBtn = root?.querySelector('button[data-view="mine"]');
+    if (mineNavBtn) mineNavBtn.click();
+
+    return {
+      ok: Boolean(
+        hero &&
+          hasActionStarter &&
+          hasWatcherStarter &&
+          hasGuardStarter &&
+          tryActionMutated &&
+          pinnedFromHero &&
+          domainButtons.length === 13 &&
+          presetDomainTotalCount >= 778 &&
+          watcherAndGuardPinned,
+      ),
+      heroVisible: Boolean(hero),
+      hasActionStarter,
+      hasWatcherStarter,
+      hasGuardStarter,
+      tryActionMutated,
+      pinnedFromHero,
+      presetDomainButtonCount: domainButtons.length,
+      presetDomainTotalCount,
+      watcherAndGuardPinned,
+    };
+  });
+
+  // (c) Visual multi-step Block Builder + Execute + Feedback Toast + Exact Undo
+  const builderAndUndo = await page.evaluate(() => {
+    const root = document.getElementById("CE-yanling-panel-root");
+    const vars = (window.SugarCube?.State || window.State)?.variables;
+    const runtime = window.setup?.CEYanlingRuntime;
+
+    const newActionBtn = root?.querySelector('button[data-action="new-action"]');
+    if (newActionBtn) newActionBtn.click();
+
+    const nameInput = root?.querySelector('input[data-field="name"]');
+    if (nameInput) {
+      nameInput.value = "E2E战前连招";
+      nameInput.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    const pinCb = root?.querySelector('input[data-field="pinned"]');
+    if (pinCb) {
+      pinCb.checked = true;
+      pinCb.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    for (const blockId of ["core_full_recovery", "clothing_dry_all", "item_refill_spray"]) {
+      const addBtn = root?.querySelector(`button[data-action="add-step"][data-block-id="${blockId}"]`);
+      if (addBtn) addBtn.click();
+    }
+
+    const stepCount = root ? root.querySelectorAll(".CE-yanling-step-card").length : 0;
+    const hasInstantBadge = Boolean(root?.querySelector('.CE-yanling-summary-preview [data-badge="instant"]'));
+
+    const saveBtn = root?.querySelector('button[data-action="save-builder"]');
+    if (saveBtn) saveBtn.click();
+
+    const cards = root ? Array.from(root.querySelectorAll(".CE-yanling-card")) : [];
+    const comboCard = cards.find(c => (c.querySelector(".CE-yanling-card-title")?.textContent || "").trim() === "E2E战前连招");
+
+    vars.pain = 65;
+    vars.stress = 3200;
+    vars.upperwet = 140;
+    vars.spray = 0;
+    vars.spraymax = 3;
+
+    const execBtn = comboCard?.querySelector('button[data-action="execute"]');
+    if (execBtn) execBtn.click();
+
+    const feedbackOk = Boolean(root?.querySelector(".CE-yanling-feedback-ok"));
+    const mutatedState = vars.pain === 0 && vars.stress === 0 && vars.upperwet === 0 && vars.spray >= 3;
+    const undoBtn = root?.querySelector('button[data-action="undo"]');
+    const undoButtonPresent = Boolean(undoBtn);
+    if (undoBtn) undoBtn.click();
+
+    const restoredExactState = vars.pain === 65 && vars.stress === 3200 && vars.upperwet === 140 && vars.spray === 0;
+    const undoClearedAfter = !runtime?.canUndo?.();
+
+    return {
+      ok: Boolean(
+        stepCount === 3 &&
+          hasInstantBadge &&
+          comboCard &&
+          feedbackOk &&
+          mutatedState &&
+          undoButtonPresent &&
+          restoredExactState &&
+          undoClearedAfter,
+      ),
+      stepCount,
+      hasInstantBadge,
+      savedCardFound: Boolean(comboCard),
+      feedbackOk,
+      mutatedState,
+      undoButtonPresent,
+      restoredExactState,
+      undoClearedAfter,
+    };
+  });
+
+  if (outputDir) {
+    await page.screenshot({ path: path.join(outputDir, "05-yanling-workbench.png") });
+  }
+
+  // (d) Sidebar Light View ($swich_yanling = 1, #CE_Toggle open)
+  await page.evaluate(() => {
+    const vars = (window.SugarCube?.State || window.State)?.variables;
+    const div = document.getElementById("CE_settingsDiv");
+    if (vars && vars.swich_yanling !== 1 && div) {
+      const toggleBtn = Array.from(div.querySelectorAll("button")).find(b => (b.textContent || "").includes("侧边栏言灵开关"));
+      if (toggleBtn) toggleBtn.click();
+    }
+    if (typeof window.closeOverlay === "function") {
+      window.closeOverlay();
+    } else {
+      const overlay = document.getElementById("customOverlay");
+      if (overlay) overlay.classList.add("hidden");
+    }
+    if (vars && !vars.CE_Toggle) {
+      const ceToggleBtn = document.querySelector("#CE_Toggle button");
+      if (ceToggleBtn) ceToggleBtn.click();
+    }
+  });
+  await page.waitForSelector("#CE-yanling-sidebar-root", { state: "attached", timeout: 10000 });
+  await twoRafs();
+
+  const sidebarLightView = await page.evaluate(() => {
+    const sbRoot = document.getElementById("CE-yanling-sidebar-root");
+    const vars = (window.SugarCube?.State || window.State)?.variables || {};
+    const watcherBeforeText = sbRoot?.querySelector('.CE-yanling-watcher-row[data-metric-id="stress"] .CE-yanling-watcher-value')?.textContent?.trim() || "";
+    const watcherRendered = watcherBeforeText.includes("3200");
+
+    const actionBtns = sbRoot ? Array.from(sbRoot.querySelectorAll(".CE-yanling-sidebar-btn")) : [];
+    const comboBtn = actionBtns.find(b => (b.querySelector(".CE-yanling-sidebar-btn-label")?.textContent || "").trim() === "E2E战前连招");
+    const actionButtonWithBadge = Boolean(comboBtn && comboBtn.querySelector('[data-badge="instant"]'));
+
+    const capsule = sbRoot?.querySelector('[data-role="sidebar-guard-capsule"]');
+    const guardCapsuleActive = capsule?.getAttribute("data-guard-state") === "active";
+
+    const manageBtn = document.querySelector(".CE-yanling-sidebar .CE-yanling-sidebar-actions button");
+    const manageButtonPresent = Boolean(manageBtn && (manageBtn.textContent || "").includes("管理言灵"));
+
+    if (comboBtn) comboBtn.click();
+    const sidebarClickMutated = vars.stress === 0 && vars.pain === 0 && vars.upperwet === 0;
+    const watcherAfterText = sbRoot?.querySelector('.CE-yanling-watcher-row[data-metric-id="stress"] .CE-yanling-watcher-value')?.textContent?.trim() || "";
+    const watcherRefreshed = watcherAfterText !== watcherBeforeText && watcherAfterText.includes("0") && !watcherAfterText.includes("3200");
+
+    return {
+      ok: Boolean(
+        sbRoot &&
+          watcherRendered &&
+          actionButtonWithBadge &&
+          guardCapsuleActive &&
+          manageButtonPresent &&
+          sidebarClickMutated &&
+          watcherRefreshed,
+      ),
+      sidebarRootPresent: Boolean(sbRoot),
+      watcherBeforeText,
+      watcherAfterText,
+      watcherRendered,
+      actionButtonWithBadge,
+      guardCapsuleActive,
+      manageButtonPresent,
+      sidebarClickMutated,
+      watcherRefreshed,
+    };
+  });
+
+  // (e) Auto-Guard lifecycle: real passage navigation, Scene Sandbox auto-pause, post-sandbox auto-resume
+  await page.evaluate(() => {
+    const sc = window.SugarCube || {};
+    const vars = (sc.State || window.State)?.variables;
+    const engine = sc.Engine || window.Engine;
+    vars.pain = 95;
+    vars.upperwet = 150;
+    engine.play("Bedroom");
+  });
+  await idle();
+  await twoRafs();
+
+  const guardStep1 = await page.evaluate(() => {
+    const vars = (window.SugarCube?.State || window.State)?.variables;
+    const status = window.setup?.CEYanlingRuntime?.getGuardStatus?.();
+    return {
+      passageGuardFired: vars.pain === 0 && vars.upperwet === 0 && Boolean(status?.lastFired?.firedCount >= 1),
+      painAfter: vars.pain,
+      wetAfter: vars.upperwet,
+    };
+  });
+
+  // Enter Scene Sandbox and verify Auto-Guard auto-pauses with zero mutations
+  const guardStep2 = await page.evaluate(() => {
+    const runner = window.setup.CEStoryRecipeRunner;
+    const sandbox = window.setup.CEStorySandbox;
+    const catalog = window.setup.CEStoryCatalog.EVENTS || [];
+    const recipe = catalog.find(
+      e => e.eventId === "dol-0.5.13.8:chastity:passage:gwylan-chastity-removal-gold-3",
+    ) || catalog.find(e => e.trigger?.kind === "passage" && e.playabilityTier === "L2");
+    const launchRes = recipe ? runner.launch(recipe, { mode: "sandbox" }) : { ok: false };
+    return { launchOk: Boolean(launchRes?.ok), sandboxEntered: Boolean(sandbox?.isActive?.()) };
+  });
+  await idle();
+  await twoRafs();
+
+  const guardStep3 = await page.evaluate(() => {
+    const sc = window.SugarCube || {};
+    const vars = (sc.State || window.State)?.variables;
+    const runtime = window.setup?.CEYanlingRuntime;
+    const status = runtime?.getGuardStatus?.();
+    const capsule = document.querySelector('#CE-yanling-sidebar-root [data-role="sidebar-guard-capsule"]');
+    const sidebarCapsuleSandboxPaused = capsule
+      ? capsule.getAttribute("data-guard-state") === "sandbox_paused"
+      : status?.state === "sandbox_paused";
+
+    vars.pain = 95;
+    vars.upperwet = 150;
+    if (typeof window.jQuery === "function") {
+      window.jQuery(document).trigger(":passagedisplay");
+    }
+    const directRun = runtime?.runGuards?.("passage", { host: window });
+    const zeroMutationInSandbox =
+      vars.pain === 95 &&
+      vars.upperwet === 150 &&
+      directRun?.skipped === true &&
+      directRun?.reason === "sandbox_paused";
+
+    const exitRes = window.setup?.CEStorySandbox?.exit?.();
+    return {
+      sandboxGuardStatePaused: status?.state === "sandbox_paused",
+      sidebarCapsuleSandboxPaused,
+      zeroMutationInSandbox,
+      sandboxExited: Boolean(exitRes?.ok && !window.setup?.CEStorySandbox?.isActive?.()),
+    };
+  });
+  await idle();
+  await twoRafs();
+
+  // Verify Auto-Guard auto-resumes after exiting Scene Sandbox
+  await page.evaluate(() => {
+    const sc = window.SugarCube || {};
+    const vars = (sc.State || window.State)?.variables;
+    const engine = sc.Engine || window.Engine;
+    vars.pain = 90;
+    vars.upperwet = 130;
+    engine.play("Bedroom");
+  });
+  await idle();
+  await twoRafs();
+
+  const guardStep4 = await page.evaluate(() => {
+    const vars = (window.SugarCube?.State || window.State)?.variables;
+    const status = window.setup?.CEYanlingRuntime?.getGuardStatus?.();
+    return {
+      postSandboxResumedAndFired: status?.state === "active" && vars.pain === 0 && vars.upperwet === 0,
+      statusAfterExit: status?.state || null,
+    };
+  });
+
+  const autoGuardLifecycle = {
+    ...guardStep1,
+    ...guardStep2,
+    ...guardStep3,
+    ...guardStep4,
+    ok: Boolean(
+      guardStep1.passageGuardFired &&
+        guardStep2.sandboxEntered &&
+        guardStep3.sandboxGuardStatePaused &&
+        guardStep3.sidebarCapsuleSandboxPaused &&
+        guardStep3.zeroMutationInSandbox &&
+        guardStep3.sandboxExited &&
+        guardStep4.postSandboxResumedAndFired,
+    ),
+  };
+
+  // (f) Sidebar「管理言灵」-> Collapsed Advanced Mode Code Yanling -> Share-Code Round-Trip -> Isolated Execution + XSS
+  await page.evaluate(() => {
+    const manageBtn = document.querySelector(".CE-yanling-sidebar .CE-yanling-sidebar-actions button");
+    if (manageBtn) manageBtn.click();
+    else {
+      const vars = (window.SugarCube?.State || window.State)?.variables;
+      if (vars) vars.CE_LastTab = "yanling";
+      window.CEiconClicked();
+    }
+  });
+  await page.waitForSelector("#CE-yanling-panel-root .CE-yanling-workbench", { timeout: 10000 });
+  await page.waitForFunction(
+    () => Boolean(document.querySelector('#cheat_extended_options button[data-tab-id="yanling"].CEtabSelected')),
+    null,
+    { timeout: 10000 },
+  );
+  await twoRafs();
+
+  const shareAndCode = await page.evaluate(() => {
+    const root = document.getElementById("CE-yanling-panel-root");
+    const vars = (window.SugarCube?.State || window.State)?.variables;
+    const store = window.setup?.CEYanlingStore;
+    const runtime = window.setup?.CEYanlingRuntime;
+
+    const manageBtnOpenedYanlingTab = Boolean(
+      root && document.querySelector('#cheat_extended_options button[data-tab-id="yanling"].CEtabSelected'),
+    );
+
+    const advWrap = root?.querySelector('[data-role="advanced-mode"]');
+    const advancedInitiallyCollapsed = advWrap?.getAttribute("data-expanded") === "false";
+    const advToggle = advWrap?.querySelector('button[data-action="toggle-advanced"]');
+    if (advToggle) advToggle.click();
+
+    const codeName = root?.querySelector('input[data-field="code-name"]');
+    const codeMode = root?.querySelector('select[data-field="code-mode"]');
+    const codeSrc = root?.querySelector('textarea[data-field="code-source"]');
+    if (codeName) {
+      codeName.value = "E2E测试代码言灵";
+      codeName.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    if (codeMode) {
+      codeMode.value = "js";
+      codeMode.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    if (codeSrc) {
+      codeSrc.value = "V.__ceYanlingE2eCodeFlag = 42;";
+      codeSrc.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    const saveCodeBtn = root?.querySelector('button[data-action="save-code"]');
+    if (saveCodeBtn) saveCodeBtn.click();
+
+    const codeCard = root?.querySelector('.CE-yanling-card[data-yanling-kind="code"]');
+    const codeCardCreatedWithRiskBadge = Boolean(codeCard && codeCard.querySelector('[data-badge="high-risk"]'));
+
+    // Export bundle & parse preview in「导入 / 导出」
+    const shareNavBtn = root?.querySelector('button[data-view="share"]');
+    if (shareNavBtn) shareNavBtn.click();
+
+    const exportAllBtn = root?.querySelector('button[data-action="share-export-all"]');
+    if (exportAllBtn) exportAllBtn.click();
+    const exportedCode = root?.querySelector('textarea[data-role="share-export-output"]')?.value || "";
+    const exportedPrefixValid = exportedCode.startsWith("CEYL1:");
+
+    const importInput = root?.querySelector('textarea[data-role="share-import-input"]');
+    if (importInput) {
+      importInput.value = exportedCode;
+      importInput.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    const parseBtn = root?.querySelector('button[data-action="share-parse-preview"]');
+    if (parseBtn) parseBtn.click();
+
+    const previewBox = root?.querySelector('[data-role="share-import-preview"]');
+    const highRiskRow = previewBox?.querySelector('.CE-yanling-share-preview-item[data-high-risk="true"]');
+    const highRiskCb = highRiskRow?.querySelector('input[data-action="share-toggle-import-item"]');
+    const previewCodeUncheckedByDefault = Boolean(highRiskRow && highRiskCb && highRiskCb.checked === false);
+    const previewHasHighRiskWarning = Boolean(highRiskRow?.querySelector(".CE-yanling-share-high-risk-warning"));
+    const previewShowsExpandedSource = Boolean(
+      (highRiskRow?.querySelector('pre[data-role="share-source-code"]')?.textContent || "").includes("V.__ceYanlingE2eCodeFlag = 42;"),
+    );
+
+    const codeCountBefore = (store?.list?.({ kind: "code" }) || []).length;
+    const confirmImportBtn = previewBox?.querySelector('button[data-action="share-confirm-import"]');
+    if (confirmImportBtn) confirmImportBtn.click();
+
+    const allAfterImport = store?.list?.() || [];
+    const codeCountAfter = allAfterImport.filter(it => it.kind === "code").length;
+    const suffixImportPreservedBoth = Boolean(
+      allAfterImport.some(it => it.name === "E2E战前连招") &&
+        allAfterImport.some(it => it.name === "E2E战前连招 (导入)"),
+    );
+    const codeNotDuplicatedWhenUnchecked = codeCountAfter === codeCountBefore;
+
+    // Switch back to mine view and test isolated JS, classic SugarCube compat, bad script & XSS
+    const mineNavBtn = root?.querySelector('button[data-view="mine"]');
+    if (mineNavBtn) mineNavBtn.click();
+    delete vars.__ceYanlingE2eCodeFlag;
+    const liveCodeExecBtn = root?.querySelector('.CE-yanling-card[data-yanling-kind="code"] button[data-action="execute"]');
+    if (liveCodeExecBtn) liveCodeExecBtn.click();
+    const jsExecOk = vars.__ceYanlingE2eCodeFlag === 42;
+
+    vars.pain = 55;
+    const scRes = runtime.executeCode(
+      {
+        id: "e2e_sc_compat",
+        name: "E2E SugarCube 兼容",
+        kind: "code",
+        codeMode: "sugarcube",
+        source: "[[止痛|$passage][$pain = 0]]",
+        highRisk: true,
+      },
+      { host: window },
+    );
+    const sugarcubeExecOk = Boolean(scRes?.ok === true && vars.pain === 0);
+
+    const badRuntimeRes = runtime.executeCode(
+      {
+        id: "e2e_bad_js",
+        name: "E2E 异常脚本",
+        kind: "code",
+        codeMode: "js",
+        source: "throw new Error('intentional-yanling-e2e-error');",
+        highRisk: true,
+      },
+      { host: window },
+    );
+    const badSyntaxRes = runtime.executeCode(
+      {
+        id: "e2e_bad_syntax",
+        name: "E2E 语法错误脚本",
+        kind: "code",
+        codeMode: "js",
+        source: "function broken( {{{",
+        highRisk: true,
+      },
+      { host: window },
+    );
+    const badScriptHandledGracefully = Boolean(
+      badRuntimeRes?.ok === false &&
+        badSyntaxRes?.ok === false &&
+        String(badRuntimeRes?.summary || "").includes("intentional-yanling-e2e-error"),
+    );
+
+    delete window.__ceYanlingXssFired;
+    const xssPayload = '<img src=x onerror="window.__ceYanlingXssFired=1">';
+    store.create({
+      name: xssPayload,
+      kind: "action",
+      pinned: true,
+      steps: [{ blockId: "clothing_dry_all", params: {} }],
+    });
+    window.setup?.CEYanlingUI?.refreshAll?.(window);
+    const xssScRes = runtime.executeCode(
+      {
+        id: "e2e_xss_sc",
+        name: "E2E XSS 拦截",
+        kind: "code",
+        codeMode: "sugarcube",
+        source: xssPayload,
+        highRisk: true,
+      },
+      { host: window },
+    );
+    const injectedImgs = document.querySelectorAll("#CE-yanling-panel-root img, #CE-yanling-sidebar-root img").length;
+    const xssBlockedAndZeroInjectedImg = Boolean(
+      window.__ceYanlingXssFired === undefined &&
+        xssScRes?.ok === false &&
+        xssScRes?.errorType === "security" &&
+        injectedImgs === 0,
+    );
+
+    return {
+      ok: Boolean(
+        manageBtnOpenedYanlingTab &&
+          advancedInitiallyCollapsed &&
+          codeCardCreatedWithRiskBadge &&
+          exportedPrefixValid &&
+          previewCodeUncheckedByDefault &&
+          previewHasHighRiskWarning &&
+          previewShowsExpandedSource &&
+          suffixImportPreservedBoth &&
+          codeNotDuplicatedWhenUnchecked &&
+          jsExecOk &&
+          sugarcubeExecOk &&
+          badScriptHandledGracefully &&
+          xssBlockedAndZeroInjectedImg,
+      ),
+      manageBtnOpenedYanlingTab,
+      advancedInitiallyCollapsed,
+      codeCardCreatedWithRiskBadge,
+      exportedPrefixValid,
+      previewCodeUncheckedByDefault,
+      previewHasHighRiskWarning,
+      previewShowsExpandedSource,
+      suffixImportPreservedBoth,
+      codeNotDuplicatedWhenUnchecked,
+      jsExecOk,
+      sugarcubeExecOk,
+      badScriptHandledGracefully,
+      xssBlockedAndZeroInjectedImg,
+    };
+  });
+
+  // Final cleanup so host state stays spotless
+  await page.evaluate(() => {
+    const vars = (window.SugarCube?.State || window.State)?.variables;
+    if (vars) {
+      delete vars.__ceYanlingE2eCodeFlag;
+      vars.swich_yanling = 0;
+      vars.CE_Toggle = 0;
+    }
+    window.setup?.CEYanlingStore?.resetAll?.();
+    try {
+      window.localStorage.removeItem("CE_Yanling_v1");
+    } catch {}
+    window.setup?.CEYanlingRuntime?.clearUndo?.();
+    if (typeof window.closeOverlay === "function") {
+      try { window.closeOverlay(); } catch {}
+    } else {
+      const overlay = document.getElementById("customOverlay");
+      if (overlay) overlay.classList.add("hidden");
+    }
+  });
+  await idle();
+  await twoRafs();
+
+  const evidence = {
+    menuAndSwitches,
+    onboardingAndPresets,
+    builderAndUndo,
+    sidebarLightView,
+    autoGuardLifecycle,
+    shareAndCode,
+  };
+  const gate = evaluateYanlingInteractiveGates(evidence);
+  return {
+    ...evidence,
+    passed: gate.passed,
+    reasons: gate.reasons,
+  };
+}
+
 function parseArgs(argv) {
   const args = {};
   for (let i = 0; i < argv.length; i += 1) {
@@ -555,6 +1342,7 @@ async function run() {
     badgeTransitions: [],
     playthroughs: {},
     clothingShopBlock: null,
+    yanlingInteractive: null,
     console: null,
     network: {
       blockedCount: 0,
@@ -633,6 +1421,14 @@ async function run() {
         "CEStoryRecipeRunner",
         "CEStoryEvents",
         "CEStoryRuntime",
+        "CEYanlingSchema",
+        "CEYanlingRegistry",
+        "CEYanlingCodeRunner",
+        "CEYanlingRuntime",
+        "CEYanlingStore",
+        "CEYanlingShare",
+        "CEYanlingPresets",
+        "CEYanlingUI",
       ];
       const mountedApis = expectedApis.filter(name => Boolean(setup[name]));
       const missingApis = expectedApis.filter(name => !setup[name]);
@@ -1634,6 +2430,24 @@ async function run() {
       name: "4i. Singleton #CE-cheatExtended-version Badge Across Transitions",
       passed: badgeSingletonOk,
       detail: badgeTransitions.map(s => `${s.stage}:${s.count}`).join(", "),
+    });
+
+    // 4k. Full Interactive Yanling E2E (Menu consolidation, 5 Switches, Onboarding, Builder+Undo, Sidebar, Auto-Guard+Sandbox, Share+Code+XSS)
+    const yanlingInteractive = await runYanlingInteractiveChecks(page, {
+      outputDir,
+      waitForEngineIdle,
+      waitTwoRafs,
+    });
+    report.yanlingInteractive = yanlingInteractive;
+    const yanlingOk = assertCondition(
+      yanlingInteractive.passed,
+      `Yanling interactive E2E gate failed: ${JSON.stringify(yanlingInteractive.reasons)}`,
+      failures,
+    );
+    checks.push({
+      name: "4k. Yanling Unified Workbench, Sidebar, Auto-Guard & 5 Switches",
+      passed: yanlingOk,
+      detail: `switches=${yanlingInteractive.menuAndSwitches?.checkboxCount}, presets=${yanlingInteractive.onboardingAndPresets?.presetDomainTotalCount}, builderUndo=${yanlingInteractive.builderAndUndo?.restoredExactState}, sidebarRefresh=${yanlingInteractive.sidebarLightView?.watcherRefreshed}, guardSandboxPause=${yanlingInteractive.autoGuardLifecycle?.zeroMutationInSandbox}, shareCodeXss=${yanlingInteractive.shareAndCode?.xssBlockedAndZeroInjectedImg}`,
     });
 
     // Check 5: Console, HTTP Error & PageError gate
