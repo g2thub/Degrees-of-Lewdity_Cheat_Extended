@@ -17,6 +17,9 @@
             if (!Object.isExtensible(target.setup)) return false;
             target.setup.CEYanlingUI = pluginApi;
             pluginApi.installPassageSync(target);
+            if (target.setup.CEYanlingPresets && typeof target.setup.CEYanlingPresets.installUI === "function") {
+                target.setup.CEYanlingPresets.installUI(pluginApi);
+            }
             installed = true;
             return true;
         };
@@ -71,6 +74,7 @@
             codeRunner: setupObj.CEYanlingCodeRunner || null,
             runtime: setupObj.CEYanlingRuntime || null,
             store: setupObj.CEYanlingStore || null,
+            presets: setupObj.CEYanlingPresets || null,
         };
     }
 
@@ -295,6 +299,8 @@
             metricComposing: false,
             builderErrors: [],
             feedback: null,
+            pendingConfirm: null,
+            renderedOtherViewId: null,
             // Persistent shell elements
             rootEl: makeEl(doc, "div", "CE-yanling-workbench"),
             navEl: makeEl(doc, "div", "CE-yanling-nav"),
@@ -937,6 +943,59 @@
         const deps = resolveDeps(state.host);
         const { doc, runtime } = deps;
         clearChildren(state.feedbackEl);
+
+        if (state.pendingConfirm) {
+            const pending = state.pendingConfirm;
+            const confirmBox = makeEl(doc, "div", "CE-yanling-confirm-banner");
+            confirmBox.setAttribute("data-role", "scene-jump-confirm");
+            if (pending.confirmReason) confirmBox.setAttribute("data-confirm-reason", pending.confirmReason);
+            confirmBox.appendChild(
+                makeEl(
+                    doc,
+                    "div",
+                    "CE-yanling-confirm-text",
+                    pending.confirmMessage || "当前处于高风险状态，触发场景跳转将无法单步撤销，是否继续？",
+                ),
+            );
+            const btnRow = makeEl(doc, "div", "CE-yanling-confirm-actions");
+            btnRow.appendChild(
+                makeButton(
+                    doc,
+                    "确认触发场景",
+                    "CE-yanling-btn CE-yanling-btn-danger dol-btn small",
+                    { "data-action": "confirm-scene-jump" },
+                    () => {
+                        const actionToRun = state.pendingConfirm;
+                        state.pendingConfirm = null;
+                        if (actionToRun && typeof actionToRun.onConfirm === "function") {
+                            actionToRun.onConfirm();
+                        }
+                    },
+                ),
+            );
+            btnRow.appendChild(
+                makeButton(
+                    doc,
+                    "取消",
+                    "CE-yanling-btn dol-btn small",
+                    { "data-action": "cancel-scene-jump" },
+                    () => {
+                        const cancelledName = state.pendingConfirm?.itemName || "场景跳转";
+                        state.pendingConfirm = null;
+                        state.feedback = {
+                            ok: false,
+                            cancelled: true,
+                            executionKind: "scene-jump",
+                            summary: `已取消触发「${cancelledName}」`,
+                        };
+                        renderFeedbackBar(state);
+                    },
+                ),
+            );
+            confirmBox.appendChild(btnRow);
+            state.feedbackEl.appendChild(confirmBox);
+        }
+
         const res = state.feedback || runtime?.getLastResult?.();
         if (!res) return;
 
@@ -1041,7 +1100,125 @@
         }
     }
 
-    function renderParamControl(doc, paramDef, step, onUpdated) {
+    const EVENT_TRIGGER_KIND_LABELS = Object.freeze({
+        "pool-pin": "池内点播",
+        passage: "直达场景",
+        widget: "组件触发",
+        chain: "连环剧情",
+    });
+
+    function renderEventEntryControl(doc, paramDef, step, onUpdated, deps) {
+        const host = deps?.host;
+        const registry = deps?.registry;
+        const wrap = makeEl(doc, "div", "CE-yanling-param-field CE-yanling-event-picker");
+        wrap.appendChild(makeEl(doc, "span", "CE-yanling-param-label", paramDef.label));
+
+        const currentVal = step.params[paramDef.key] !== undefined ? String(step.params[paramDef.key] || "") : "";
+        const selectedHint = makeEl(
+            doc,
+            "div",
+            "CE-yanling-event-picker-selected",
+            currentVal ? `当前已选：${step.params.label || currentVal}` : "尚未选择剧情事件入口",
+        );
+        wrap.appendChild(selectedHint);
+
+        const directInput = makeEl(doc, "input", "CE-yanling-input");
+        directInput.type = "text";
+        directInput.placeholder = paramDef.placeholder || "输入或通过下方搜索选择 eventId";
+        directInput.value = currentVal;
+        directInput.setAttribute("data-param-key", paramDef.key);
+        bindEvent(directInput, "input", e => {
+            const val = String(e?.target?.value ?? directInput.value ?? "").trim();
+            step.params[paramDef.key] = val;
+            selectedHint.textContent = val ? `当前已选：${step.params.label || val}` : "尚未选择剧情事件入口";
+            onUpdated();
+        });
+        wrap.appendChild(directInput);
+
+        const hasCatalog = Boolean(Array.isArray(host?.setup?.CEStoryCatalog?.EVENTS) && host.setup.CEStoryCatalog.EVENTS.length > 0);
+        if (!hasCatalog || typeof registry?.searchStoryEventEntries !== "function") {
+            wrap.appendChild(
+                makeEl(
+                    doc,
+                    "div",
+                    "CE-yanling-event-picker-hint",
+                    "剧情事件启动器目录未挂载，可直接填写事件入口 ID；启动器就绪后将自动提供全目录中文搜索。",
+                ),
+            );
+            return wrap;
+        }
+
+        const searchInput = makeEl(doc, "input", "CE-yanling-search CE-yanling-event-picker-search");
+        searchInput.type = "text";
+        searchInput.placeholder = "搜索剧情事件启动器目录（中文名、角色名、池内点播或 eventId）";
+        searchInput.setAttribute("data-role", "event-entry-search");
+        const resultsEl = makeEl(doc, "div", "CE-yanling-event-picker-results");
+        let composing = false;
+
+        const renderMatches = queryText => {
+            clearChildren(resultsEl);
+            const matches = registry.searchStoryEventEntries(host, queryText, { limit: 8 });
+            if (matches.length === 0) {
+                resultsEl.appendChild(makeEl(doc, "div", "CE-yanling-empty", "未找到匹配的剧情事件入口"));
+                return;
+            }
+            for (const ev of matches) {
+                const row = makeEl(doc, "div", "CE-yanling-event-picker-row");
+                const info = makeEl(doc, "div", "CE-yanling-event-picker-info");
+                const title = ev.titleZhCN || ev.title || ev.eventId;
+                info.appendChild(makeEl(doc, "span", "CE-yanling-event-picker-title", title));
+                const trigKind = ev.trigger?.kind || "passage";
+                info.appendChild(
+                    makeEl(
+                        doc,
+                        "span",
+                        "CE-yanling-badge CE-yanling-badge-cat",
+                        EVENT_TRIGGER_KIND_LABELS[trigKind] || trigKind,
+                    ),
+                );
+                row.appendChild(info);
+                row.appendChild(
+                    makeButton(
+                        doc,
+                        step.params[paramDef.key] === ev.eventId ? "已选" : "选择",
+                        step.params[paramDef.key] === ev.eventId
+                            ? "CE-yanling-btn CE-yanling-btn-primary dol-btn tiny"
+                            : "CE-yanling-btn dol-btn tiny",
+                        { "data-action": "pick-event-entry", "data-event-id": ev.eventId },
+                        () => {
+                            step.params[paramDef.key] = ev.eventId;
+                            step.params.label = title;
+                            directInput.value = ev.eventId;
+                            selectedHint.textContent = `当前已选：${title}`;
+                            renderMatches(searchInput.value);
+                            onUpdated();
+                        },
+                    ),
+                );
+                resultsEl.appendChild(row);
+            }
+        };
+
+        bindEvent(searchInput, "compositionstart", () => { composing = true; });
+        bindEvent(searchInput, "compositionend", e => {
+            composing = false;
+            renderMatches(String(e?.target?.value ?? searchInput.value ?? ""));
+        });
+        bindEvent(searchInput, "input", e => {
+            if (!composing) renderMatches(String(e?.target?.value ?? searchInput.value ?? ""));
+        });
+
+        wrap.appendChild(searchInput);
+        wrap.appendChild(resultsEl);
+        renderMatches(currentVal ? "" : "");
+        return wrap;
+    }
+
+    function renderParamControl(doc, paramDef, step, onUpdated, deps) {
+        if (paramDef.type === "event_entry") {
+            return renderEventEntryControl(doc, paramDef, step, onUpdated, deps);
+        }
+
         const wrap = makeEl(doc, "label", "CE-yanling-param-field");
         wrap.appendChild(makeEl(doc, "span", "CE-yanling-param-label", paramDef.label));
 
@@ -1092,9 +1269,39 @@
             bindEvent(inp, "input", syncNumber);
             bindEvent(inp, "change", syncNumber);
             wrap.appendChild(inp);
+        } else if (paramDef.type === "json") {
+            const inp = makeEl(doc, "input", "CE-yanling-input");
+            inp.type = "text";
+            inp.value = currentVal === undefined
+                ? ""
+                : (typeof currentVal === "string" ? currentVal : JSON.stringify(currentVal));
+            inp.setAttribute("data-param-key", paramDef.key);
+            const syncJson = e => {
+                const raw = String(e?.target?.value ?? inp.value ?? "");
+                const trimmed = raw.trim();
+                if (!trimmed) {
+                    if (paramDef.key === "value" || paramDef.key === "item") step.params[paramDef.key] = "";
+                    else delete step.params[paramDef.key];
+                    onUpdated();
+                    return;
+                }
+                try {
+                    step.params[paramDef.key] = JSON.parse(trimmed);
+                    onUpdated();
+                } catch (_) {
+                    if (paramDef.key === "value" || paramDef.key === "item") {
+                        step.params[paramDef.key] = raw;
+                        onUpdated();
+                    }
+                }
+            };
+            bindEvent(inp, "input", syncJson);
+            bindEvent(inp, "change", syncJson);
+            wrap.appendChild(inp);
         } else {
             const inp = makeEl(doc, "input", "CE-yanling-input");
             inp.type = "text";
+            if (paramDef.placeholder) inp.placeholder = paramDef.placeholder;
             inp.value = currentVal !== undefined ? String(currentVal) : "";
             inp.setAttribute("data-param-key", paramDef.key);
             bindEvent(inp, "input", e => {
@@ -1164,7 +1371,7 @@
             if (block && Array.isArray(block.params) && block.params.length > 0) {
                 const paramsRow = makeEl(doc, "div", "CE-yanling-step-params");
                 for (const paramDef of block.params) {
-                    paramsRow.appendChild(renderParamControl(doc, paramDef, step, () => renderSummaryPreview(state)));
+                    paramsRow.appendChild(renderParamControl(doc, paramDef, step, () => renderSummaryPreview(state), deps));
                 }
                 row.appendChild(paramsRow);
             }
@@ -1190,6 +1397,7 @@
             isJump ? "CE-yanling-badge CE-yanling-badge-scene-jump" : "CE-yanling-badge CE-yanling-badge-instant",
             isJump ? "触发场景" : "即时生效",
         );
+        badge.setAttribute("data-badge", isJump ? "scene-jump" : "instant");
         const text = schema?.summarizeYanling
             ? schema.summarizeYanling(draftItem, registry)
             : state.draft.steps.map(s => registry?.summarizeStep?.(s) || s.blockId).join(" → ");
@@ -1863,7 +2071,7 @@
             if (block && Array.isArray(block.params) && block.params.length > 0) {
                 const paramsRow = makeEl(doc, "div", "CE-yanling-step-params");
                 for (const paramDef of block.params) {
-                    paramsRow.appendChild(renderParamControl(doc, paramDef, step, () => renderGuardSummaryPreview(state)));
+                    paramsRow.appendChild(renderParamControl(doc, paramDef, step, () => renderGuardSummaryPreview(state), deps));
                 }
                 row.appendChild(paramsRow);
             }
@@ -2111,16 +2319,30 @@
         refreshSidebars(state.host);
     }
 
-    function executeCardAction(state, item) {
+    function executeCardAction(state, item, opts = {}) {
         const deps = resolveDeps(state.host);
         const { runtime } = deps;
-        if (!runtime) return;
-        const res = runtime.executeAction(item, { host: state.host });
+        if (!runtime) return null;
+        const res = runtime.executeAction(item, { host: state.host, confirmed: opts.confirmed === true });
+        if (res && res.needsConfirmation === true && opts.confirmed !== true) {
+            state.pendingConfirm = {
+                itemName: item?.name || "未命名言灵",
+                confirmReason: res.confirmReason || "combat",
+                confirmMessage: res.confirmMessage,
+                onConfirm: () => executeCardAction(state, item, { confirmed: true }),
+            };
+            renderFeedbackBar(state);
+            return res;
+        }
+        state.pendingConfirm = null;
         state.feedback = res;
         renderFeedbackBar(state);
-        renderCardsList(state);
-        if (state.builderOpen && state.builderMode === "watcher") renderWatcherPreview(state);
+        if (state.activeView === "mine") {
+            renderCardsList(state);
+            if (state.builderOpen && state.builderMode === "watcher") renderWatcherPreview(state);
+        }
         refreshSidebars(state.host);
+        return res;
     }
 
     function renderCardsList(state) {
@@ -2139,6 +2361,38 @@
             : allItems;
 
         if (allItems.length === 0) {
+            if (deps.presets && typeof deps.presets.renderOnboardingHero === "function") {
+                deps.presets.renderOnboardingHero({
+                    container: state.cardsWrapEl,
+                    host: deps.host,
+                    doc,
+                    store,
+                    runtime: deps.runtime,
+                    schema,
+                    registry,
+                    switchView: nextView => {
+                        state.activeView = nextView;
+                        store?.setPrefs?.({ activeView: nextView });
+                        renderNav(state);
+                        renderActiveView(state);
+                    },
+                    requestSceneJumpConfirm: pending => {
+                        state.pendingConfirm = pending;
+                        renderFeedbackBar(state);
+                    },
+                    showFeedback: res => {
+                        state.pendingConfirm = null;
+                        state.feedback = res;
+                        renderFeedbackBar(state);
+                        refreshSidebars(state.host);
+                    },
+                    refreshAll: () => refreshAll(state.host),
+                    openNewAction: () => openBuilderForNew(state),
+                    openNewWatcher: () => openWatcherBuilderForNew(state),
+                    openNewGuard: () => openGuardBuilderForNew(state),
+                });
+                return;
+            }
             const emptyBox = makeEl(doc, "div", "CE-yanling-empty-onboarding");
             emptyBox.appendChild(makeEl(doc, "div", "CE-yanling-empty-title", "还没有自定义言灵"));
             emptyBox.appendChild(
@@ -2206,14 +2460,14 @@
 
             if (item.kind === "action") {
                 const isJump = schema?.isSceneJump?.(item, registry) === true;
-                badges.appendChild(
-                    makeEl(
-                        doc,
-                        "span",
-                        isJump ? "CE-yanling-badge CE-yanling-badge-scene-jump" : "CE-yanling-badge CE-yanling-badge-instant",
-                        isJump ? "触发场景" : "即时生效",
-                    ),
+                const execBadge = makeEl(
+                    doc,
+                    "span",
+                    isJump ? "CE-yanling-badge CE-yanling-badge-scene-jump" : "CE-yanling-badge CE-yanling-badge-instant",
+                    isJump ? "触发场景" : "即时生效",
                 );
+                execBadge.setAttribute("data-badge", isJump ? "scene-jump" : "instant");
+                badges.appendChild(execBadge);
             } else if (item.kind === "guard") {
                 const triggerBadge = makeEl(
                     doc,
@@ -2493,11 +2747,17 @@
             return;
         }
 
-        clearChildren(state.bodyEl);
-        clearChildren(state.otherViewEl);
-        state.bodyEl.appendChild(state.otherViewEl);
+        if (state.bodyEl.firstChild !== state.otherViewEl) {
+            clearChildren(state.bodyEl);
+            state.bodyEl.appendChild(state.otherViewEl);
+        }
+        if (state.renderedOtherViewId !== state.activeView) {
+            clearChildren(state.otherViewEl);
+            state.renderedOtherViewId = state.activeView;
+        }
 
-        const customRenderer = customViews.get(state.activeView);
+        const customRenderer = customViews.get(state.activeView)
+            || (state.activeView === "presets" ? deps.presets?.renderPresetsView : null);
         if (typeof customRenderer === "function") {
             customRenderer({
                 container: state.otherViewEl,
@@ -2507,12 +2767,26 @@
                 runtime: deps.runtime,
                 schema: deps.schema,
                 registry: deps.registry,
+                presets: deps.presets,
                 switchView: nextView => {
                     state.activeView = nextView;
+                    deps.store?.setPrefs?.({ activeView: nextView });
                     renderNav(state);
                     renderActiveView(state);
                 },
+                openItemEditor: item => {
+                    state.activeView = "mine";
+                    deps.store?.setPrefs?.({ activeView: "mine" });
+                    openBuilderForEdit(state, item);
+                    renderNav(state);
+                    renderActiveView(state);
+                },
+                requestSceneJumpConfirm: pending => {
+                    state.pendingConfirm = pending;
+                    renderFeedbackBar(state);
+                },
                 showFeedback: res => {
+                    state.pendingConfirm = null;
                     state.feedback = res;
                     renderFeedbackBar(state);
                     refreshSidebars(state.host);
@@ -2522,6 +2796,7 @@
             return;
         }
 
+        clearChildren(state.otherViewEl);
         const placeholderTitle = state.activeView === "presets"
             ? "预设言灵库（12 大全游戏玩法领域）"
             : "言灵导入 / 导出分享码";
@@ -2684,7 +2959,7 @@
 
         let sState = sidebarStates.get(container);
         if (!sState) {
-            sState = { host: deps.host, feedback: null };
+            sState = { host: deps.host, feedback: null, pendingConfirm: null };
             sidebarStates.set(container, sState);
         } else {
             sState.host = deps.host;
@@ -2772,7 +3047,7 @@
                 const isJump = schema?.isSceneJump?.(item, registry) === true;
                 const btn = makeButton(
                     doc,
-                    item.name,
+                    "",
                     isJump
                         ? "CE-yanling-sidebar-btn CE-yanling-sidebar-btn-jump dol-btn fit"
                         : "CE-yanling-sidebar-btn dol-btn fit",
@@ -2784,14 +3059,89 @@
                     () => {
                         if (!runtime) return;
                         const res = runtime.executeAction(item, { host: deps.host });
+                        if (res && res.needsConfirmation === true) {
+                            sState.pendingConfirm = {
+                                item,
+                                confirmReason: res.confirmReason || "combat",
+                                confirmMessage: res.confirmMessage,
+                            };
+                            renderSidebar(container, deps.host);
+                            return;
+                        }
+                        sState.pendingConfirm = null;
                         sState.feedback = res;
                         renderSidebar(container, deps.host);
                         refreshMainPanels(deps.host);
                     },
                 );
+                btn.appendChild(makeEl(doc, "span", "CE-yanling-sidebar-btn-label", item.name));
+                const execBadge = makeEl(
+                    doc,
+                    "span",
+                    isJump ? "CE-yanling-badge CE-yanling-badge-scene-jump" : "CE-yanling-badge CE-yanling-badge-instant",
+                    isJump ? "触发场景" : "即时生效",
+                );
+                execBadge.setAttribute("data-badge", isJump ? "scene-jump" : "instant");
+                btn.appendChild(execBadge);
                 listWrap.appendChild(btn);
             }
             container.appendChild(listWrap);
+        }
+
+        // Inline controlled confirmation banner for high-risk sidebar scene-jump
+        if (sState.pendingConfirm) {
+            const pending = sState.pendingConfirm;
+            const confirmBox = makeEl(doc, "div", "CE-yanling-confirm-banner CE-yanling-sidebar-confirm");
+            confirmBox.setAttribute("data-role", "sidebar-scene-jump-confirm");
+            if (pending.confirmReason) confirmBox.setAttribute("data-confirm-reason", pending.confirmReason);
+            confirmBox.appendChild(
+                makeEl(
+                    doc,
+                    "div",
+                    "CE-yanling-confirm-text",
+                    pending.confirmMessage || "当前处于战斗或沙盒状态，触发场景跳转无法单步撤销，是否继续？",
+                ),
+            );
+            const btnRow = makeEl(doc, "div", "CE-yanling-confirm-actions");
+            btnRow.appendChild(
+                makeButton(
+                    doc,
+                    "确认触发场景",
+                    "CE-yanling-btn CE-yanling-btn-danger dol-btn tiny",
+                    { "data-action": "sidebar-confirm-scene-jump" },
+                    () => {
+                        const targetItem = sState.pendingConfirm?.item;
+                        sState.pendingConfirm = null;
+                        if (targetItem && runtime) {
+                            const res = runtime.executeAction(targetItem, { host: deps.host, confirmed: true });
+                            sState.feedback = res;
+                        }
+                        renderSidebar(container, deps.host);
+                        refreshMainPanels(deps.host);
+                    },
+                ),
+            );
+            btnRow.appendChild(
+                makeButton(
+                    doc,
+                    "取消",
+                    "CE-yanling-btn dol-btn tiny",
+                    { "data-action": "sidebar-cancel-scene-jump" },
+                    () => {
+                        const itemName = sState.pendingConfirm?.item?.name || "场景跳转";
+                        sState.pendingConfirm = null;
+                        sState.feedback = {
+                            ok: false,
+                            cancelled: true,
+                            executionKind: "scene-jump",
+                            summary: `已取消触发「${itemName}」`,
+                        };
+                        renderSidebar(container, deps.host);
+                    },
+                ),
+            );
+            confirmBox.appendChild(btnRow);
+            container.appendChild(confirmBox);
         }
 
         // Compact sidebar execution feedback + quick Undo

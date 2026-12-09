@@ -155,10 +155,10 @@ test('Slice 1: CE_YanlingSchema normalizes, validates, summarizes declarative Ac
 test('Slice 2: CE_YanlingRegistry provides 6 categories of DoL 0.5.13.8 action blocks, Chinese keyword search, and extension points', () => {
   const Registry = loadModule('scripts/CE_YanlingRegistry.js');
 
-  // 1. All 6 categories exist
+  // 1. All 6 core categories exist in canonical order (with downstream #9 categories appended)
   const categories = Registry.getActionCategories();
   assert.deepEqual(
-    categories.map(c => c.id),
+    categories.slice(0, 6).map(c => c.id),
     [
       'core_stats',
       'clothing_items',

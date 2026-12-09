@@ -38,6 +38,8 @@
         Object.freeze({ id: "npc_relations", title: "NPC 关系", description: "调整具名 NPC 的好感、性欲、支配度、愤怒、信任、嫉妒与创伤" }),
         Object.freeze({ id: "traits_transform", title: "特质转化与贞洁", description: "8 条转化点数、贞操解锁、獠牙切换、催眠清除与贞洁恢复" }),
         Object.freeze({ id: "safe_teleport", title: "安全地点传送", description: "一键传送至已核验的安全常见地点（触发场景跳转）" }),
+        Object.freeze({ id: "teleport_event", title: "地点与联动触发", description: "单向联动剧情事件启动器事件入口（支持池内点播）与深层玩法场景跳转" }),
+        Object.freeze({ id: "deep_primitives", title: "深层机制原语", description: "面向全游戏深层玩法预设的安全变量写入、集合维护、NPC 标记、古董解锁与世界时间天气" }),
     ]);
 
     const CORE_STAT_DEFS = Object.freeze([
@@ -398,6 +400,259 @@
             description: "naked",
             cursed: 0,
         };
+    }
+
+    const SAFE_VAR_FORBIDDEN_KEYS = new Set([
+        "__proto__",
+        "constructor",
+        "prototype",
+        "__defineGetter__",
+        "__defineSetter__",
+        "__lookupGetter__",
+        "__lookupSetter__",
+    ]);
+
+    const ANTIQUE_STATUS_OPTIONS = Object.freeze([
+        { value: "found", label: "已发现 (found · 可交给温特)" },
+        { value: "talk", label: "已告知温特 (talk)" },
+        { value: "museum", label: "已入藏博物馆 (museum)" },
+        { value: "recovered", label: "失窃已追回 (recovered)" },
+        { value: "stolen", label: "失窃状态 (stolen)" },
+        { value: "notFound", label: "重置未发现 (notFound)" },
+    ]);
+
+    const ANTIQUE_STATUS_ZH = Object.freeze({
+        found: "已发现",
+        talk: "已告知温特",
+        museum: "已入藏博物馆",
+        recovered: "已追回",
+        stolen: "失窃",
+        notFound: "未发现",
+    });
+
+    function deepCloneSafe(value, seen) {
+        if (value === null || value === undefined || typeof value !== "object") return value;
+        const map = seen instanceof WeakMap ? seen : new WeakMap();
+        if (map.has(value)) return map.get(value);
+        if (value instanceof Date) return new Date(value.getTime());
+        if (Array.isArray(value)) {
+            const arr = [];
+            map.set(value, arr);
+            for (let i = 0; i < value.length; i++) {
+                arr[i] = deepCloneSafe(value[i], map);
+            }
+            return arr;
+        }
+        const out = {};
+        map.set(value, out);
+        for (const key of Object.keys(value)) {
+            if (SAFE_VAR_FORBIDDEN_KEYS.has(key)) continue;
+            out[key] = deepCloneSafe(value[key], map);
+        }
+        return out;
+    }
+
+    function parseSafeVarPath(rawPath) {
+        if (typeof rawPath !== "string" || !rawPath.trim()) {
+            return { ok: false, blocked: false, error: "变量路径不能为空" };
+        }
+        let cleaned = rawPath.trim();
+        if (cleaned.startsWith("V.")) cleaned = cleaned.slice(2);
+        else if (cleaned.startsWith("$")) cleaned = cleaned.slice(1);
+        if (!cleaned || /\s/.test(cleaned)) {
+            return { ok: false, blocked: false, error: "变量路径格式无效" };
+        }
+        const normalized = cleaned.replace(/\[(?:'([^']+)'|"([^"]+)"|(\d+))\]/g, (_, sq, dq, idx) => `.${sq ?? dq ?? idx}`);
+        if (normalized.includes("[") || normalized.includes("]")) {
+            return { ok: false, blocked: false, error: "变量路径不支持复杂括号表达式" };
+        }
+        const segments = normalized.split(".");
+        if (segments.length === 0 || segments.some(seg => !seg)) {
+            return { ok: false, blocked: false, error: "变量路径包含空片段" };
+        }
+        if (segments.some(seg => SAFE_VAR_FORBIDDEN_KEYS.has(seg))) {
+            return { ok: false, blocked: true, error: "禁止写入原型链属性" };
+        }
+        if (segments.some(seg => !/^[A-Za-z0-9_$-]+$/.test(seg))) {
+            return { ok: false, blocked: false, error: "变量路径包含非法字符" };
+        }
+        return { ok: true, blocked: false, segments, dotPath: `V.${segments.join(".")}` };
+    }
+
+    function readVarSegments(V, segments) {
+        if (!V || typeof V !== "object" || !Array.isArray(segments) || segments.length === 0) {
+            return { existed: false, value: undefined };
+        }
+        let cur = V;
+        for (let i = 0; i < segments.length; i++) {
+            const seg = segments[i];
+            if (cur === null || cur === undefined || typeof cur !== "object" || !Object.prototype.hasOwnProperty.call(cur, seg)) {
+                return { existed: false, value: undefined };
+            }
+            cur = cur[seg];
+        }
+        return { existed: true, value: cur };
+    }
+
+    function writeVarSegments(V, segments, value) {
+        let cur = V;
+        for (let i = 0; i < segments.length - 1; i++) {
+            const seg = segments[i];
+            const nextSeg = segments[i + 1];
+            if (!Object.prototype.hasOwnProperty.call(cur, seg) || cur[seg] === null || typeof cur[seg] !== "object") {
+                cur[seg] = /^\d+$/.test(nextSeg) ? [] : {};
+            }
+            cur = cur[seg];
+        }
+        cur[segments[segments.length - 1]] = deepCloneSafe(value);
+    }
+
+    function formatShortPath(rawPath) {
+        const cleaned = String(rawPath || "").trim().replace(/^V\./, "").replace(/^\$/, "");
+        return cleaned || "变量";
+    }
+
+    function formatValueBrief(val) {
+        if (val === undefined) return "未定义";
+        if (val === null) return "空(null)";
+        if (typeof val === "boolean") return val ? "是" : "否";
+        if (typeof val === "number") return Number.isFinite(val) ? String(val) : "0";
+        if (typeof val === "string") return val.length > 0 ? val : "（空文本）";
+        if (Array.isArray(val)) return `列表(${val.length}项)`;
+        if (typeof val === "object") return `对象(${Object.keys(val).length}键)`;
+        return String(val);
+    }
+
+    function valuesEqual(a, b) {
+        if (a === b) return true;
+        if (a && b && typeof a === "object" && typeof b === "object") {
+            try {
+                return JSON.stringify(a) === JSON.stringify(b);
+            } catch (_) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    function closeOverlayIfOpen(host) {
+        try {
+            if (typeof host?.closeOverlay === "function") {
+                host.closeOverlay();
+                return;
+            }
+            const overlay = host?.document?.getElementById?.("customOverlay");
+            if (overlay && overlay.classList && typeof overlay.classList.add === "function" && !overlay.classList.contains("hidden")) {
+                overlay.classList.add("hidden");
+            }
+        } catch (_) { /* ignore */ }
+    }
+
+    function makeBloodMoonSnapshotDescriptor() {
+        return {
+            key: "Weather.bloodMoon",
+            read(host) {
+                const w = host?.Weather;
+                if (!w || typeof w !== "object") return { existed: false, value: undefined };
+                const existed = Object.prototype.hasOwnProperty.call(w, "bloodMoon");
+                return { existed, value: existed ? w.bloodMoon : undefined };
+            },
+            restore(host, existed, value) {
+                const w = host?.Weather;
+                if (!w || typeof w !== "object") return;
+                try {
+                    if (existed) w.bloodMoon = value;
+                    else delete w.bloodMoon;
+                } catch (_) { /* getter-only in vanilla DoL */ }
+            },
+        };
+    }
+
+    function getStoryCatalogEvents(host) {
+        const events = getHostSetup(host)?.CEStoryCatalog?.EVENTS;
+        return Array.isArray(events) ? events : [];
+    }
+
+    function isStoryLauncherAvailable(host) {
+        const setupObj = getHostSetup(host);
+        return Boolean(
+            (setupObj?.CEStoryEvents && typeof setupObj.CEStoryEvents.launch === "function")
+            || (setupObj?.CEStoryRecipeRunner && typeof setupObj.CEStoryRecipeRunner.launch === "function"),
+        );
+    }
+
+    function findStoryEventEntry(host, eventId) {
+        const needle = String(eventId || "").trim();
+        if (!needle) return null;
+        const events = getStoryCatalogEvents(host);
+        if (events.length === 0) return null;
+        const exact = events.find(ev => ev && ev.eventId === needle);
+        if (exact) return exact;
+        return events.find(ev =>
+            ev && (
+                ev.legacyEventId === needle
+                || (Array.isArray(ev.legacyEventIds) && ev.legacyEventIds.includes(needle))
+                || (Array.isArray(ev.aliases) && ev.aliases.includes(needle))
+            ),
+        ) || null;
+    }
+
+    function searchStoryEventEntries(host, query, options = {}) {
+        const events = getStoryCatalogEvents(host);
+        if (events.length === 0) return [];
+        const limit = typeof options?.limit === "number" && options.limit > 0 ? Math.trunc(options.limit) : 20;
+        const triggerKindFilter = typeof options?.triggerKind === "string" && options.triggerKind !== "all"
+            ? options.triggerKind.trim()
+            : "";
+        const q = String(query || "").trim().toLowerCase();
+        const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+        const matches = [];
+        for (const ev of events) {
+            if (!ev || typeof ev !== "object") continue;
+            if (triggerKindFilter && ev.trigger?.kind !== triggerKindFilter) continue;
+            if (tokens.length > 0) {
+                const hay = [
+                    ev.eventId || "",
+                    ev.titleZhCN || "",
+                    ev.title || "",
+                    ev.groupTitleZhCN || "",
+                    ev.groupTitle || "",
+                    ev.interactionForm || "",
+                    ev.trigger?.kind || "",
+                    ev.trigger?.passage || "",
+                    ev.trigger?.pool || "",
+                    ev.trigger?.poolEventId || "",
+                    ev.trigger?.pinId || "",
+                    ...(Array.isArray(ev.tags) ? ev.tags : []),
+                ].join(" ").toLowerCase();
+                if (!tokens.every(tok => hay.includes(tok))) continue;
+            }
+            matches.push(ev);
+            if (matches.length >= limit) break;
+        }
+        return matches;
+    }
+
+    function formatStoryLaunchFailure(launchRes, fallbackLabel) {
+        if (!launchRes || typeof launchRes !== "object") {
+            return `触发事件入口「${fallbackLabel}」失败`;
+        }
+        if (typeof launchRes.error === "string" && launchRes.error.trim()) {
+            return launchRes.error.trim();
+        }
+        const reason = launchRes.detailReason || launchRes.reason || "";
+        if (reason === "event-not-found") return `未在剧情事件目录中找到事件入口：${fallbackLabel}`;
+        if (reason === "pool-pin-miss" || reason === "pool-pin-target-absent") {
+            return `池内点播未命中目标事件「${fallbackLabel}」（当前角色前置条件可能尚未满足）`;
+        }
+        if (reason === "sandbox-already-active") {
+            return "当前已处于沙盒试玩状态，请先退出当前沙盒后再联动触发新事件";
+        }
+        if (reason === "conditions-unresolved") {
+            return `事件入口「${fallbackLabel}」前置条件尚未满足，无法就地触发（可尝试切换沙盒试玩模式）`;
+        }
+        if (reason) return `触发事件入口「${fallbackLabel}」失败（${reason}）`;
+        return `触发事件入口「${fallbackLabel}」失败`;
     }
 
     function makeTimestampSnapshotDescriptor() {
@@ -1243,6 +1498,865 @@
                 }
 
                 return { ok: false, error: "当前环境缺少传送或场景跳转接口" };
+            },
+        },
+
+        // ============================================================
+        // Category 7: 地点与联动触发 (teleport_event)
+        // ============================================================
+        {
+            id: "trigger_event_entry",
+            category: "teleport_event",
+            title: "联动触发事件入口",
+            description: "单向联动剧情事件启动器，可搜索并触发目录中任意事件入口（支持就地触发 / 沙盒试玩与池内点播，可与前后置状态积木组合成连招）。",
+            keywords: ["剧情", "事件", "事件入口", "启动器", "联动", "池内点播", "沙盒", "场景", "trigger_event_entry", "story", "launcher", "pool-pin"],
+            executionKind: "scene-jump",
+            params: [
+                { key: "eventId", label: "剧情事件入口", type: "event_entry", default: "", required: true, placeholder: "搜索或输入事件入口 ID（如 dol-0.5.13.8:passage:farm-intro）" },
+                {
+                    key: "mode",
+                    label: "体验模式",
+                    type: "select",
+                    default: "live",
+                    required: false,
+                    options: [
+                        { value: "live", label: "就地触发 (live)" },
+                        { value: "sandbox", label: "沙盒试玩 (sandbox)" },
+                    ],
+                },
+                { key: "label", label: "显示名称（可选）", type: "text", default: "", required: false, placeholder: "自动使用事件入口中文名" },
+            ],
+            capturePaths() {
+                return [];
+            },
+            summarize(step) {
+                const p = step?.params || {};
+                const modeLabel = p.mode === "sandbox" ? "沙盒试玩" : "就地触发";
+                const title = (typeof p.label === "string" && p.label.trim())
+                    || (typeof p.eventId === "string" && p.eventId.trim())
+                    || "未选择事件入口";
+                return `联动触发事件入口：${title}（${modeLabel}）`;
+            },
+            execute(step, host) {
+                const setupObj = getHostSetup(host);
+                const p = step?.params || {};
+                const eventId = String(p.eventId || "").trim();
+                if (!eventId) {
+                    return { ok: false, error: "请选择或填写要联动的事件入口 ID" };
+                }
+                const mode = p.mode === "sandbox" ? "sandbox" : "live";
+                const recipeRunner = setupObj?.CEStoryRecipeRunner;
+                const storyEvents = setupObj?.CEStoryEvents;
+                const hasRunner = Boolean(recipeRunner && typeof recipeRunner.launch === "function");
+                const hasFacade = Boolean(storyEvents && typeof storyEvents.launch === "function");
+
+                if (!hasRunner && !hasFacade) {
+                    return { ok: false, error: "剧情事件启动器未就绪或未挂载，无法联动触发该事件入口" };
+                }
+
+                const entryDef = findStoryEventEntry(host, eventId);
+                const displayTitle = (typeof p.label === "string" && p.label.trim())
+                    || entryDef?.titleZhCN
+                    || entryDef?.title
+                    || eventId;
+
+                let launchRes = null;
+                try {
+                    closeOverlayIfOpen(host);
+                    if (hasRunner && entryDef) {
+                        launchRes = recipeRunner.launch(entryDef, {
+                            mode,
+                            confirmRisk: () => true,
+                            confirmChastityEquip: () => true,
+                        });
+                    } else if (hasFacade) {
+                        launchRes = storyEvents.launch(eventId, {
+                            mode,
+                            confirmRisk: () => true,
+                            confirmChastityEquip: () => true,
+                        });
+                    } else {
+                        return { ok: false, error: `未在剧情事件目录中找到事件入口：${eventId}` };
+                    }
+                } catch (err) {
+                    return { ok: false, error: `联动触发事件入口异常：${String(err?.message || err || "未知错误")}` };
+                }
+
+                if (!launchRes || launchRes.ok !== true) {
+                    return {
+                        ok: false,
+                        error: formatStoryLaunchFailure(launchRes, displayTitle),
+                        launchResult: launchRes,
+                    };
+                }
+
+                const modeText = mode === "sandbox" ? "沙盒试玩" : "就地触发";
+                return {
+                    ok: true,
+                    jumpedTo: launchRes.targetPassage || eventId,
+                    eventId,
+                    mode,
+                    launchResult: launchRes,
+                    changes: [`已通过剧情事件启动器（${modeText}）进入「${displayTitle}」`],
+                };
+            },
+        },
+        {
+            id: "play_scene_passage",
+            category: "teleport_event",
+            title: "深层玩法场景直达",
+            description: "校验目标场景存在后应用安全前置状态（含可选池内点播），关闭覆盖层并跳转至目标 Passage（触发场景，不可单步撤销）。",
+            keywords: ["场景", "直达", "跳转", "剧情", "池内点播", "深层", "passage", "play_scene_passage", "poolPin"],
+            executionKind: "scene-jump",
+            params: [
+                { key: "passage", label: "目标场景名 (Passage)", type: "text", default: "", required: false, placeholder: "例如：Lake Ruin Box" },
+                { key: "label", label: "中文场景说明（可选）", type: "text", default: "", required: false },
+                { key: "preSetup", label: "前置状态配置 (JSON，可选)", type: "json", required: false },
+                { key: "poolPin", label: "池内点播配置 (JSON，可选)", type: "json", required: false },
+            ],
+            capturePaths() {
+                return [];
+            },
+            summarize(step) {
+                const p = step?.params || {};
+                const title = (typeof p.label === "string" && p.label.trim())
+                    || (typeof p.passage === "string" && p.passage.trim())
+                    || (typeof p.poolPin?.passage === "string" && p.poolPin.passage.trim())
+                    || (typeof p.poolPin?.targetId === "string" && p.poolPin.targetId.trim())
+                    || "指定场景";
+                return p.poolPin?.targetId ? `直达场景并点播：${title}` : `直达场景：${title}`;
+            },
+            execute(step, host) {
+                const V = getHostVars(host);
+                const setupObj = getHostSetup(host);
+                const p = step?.params || {};
+                const poolPin = p.poolPin && typeof p.poolPin === "object" ? p.poolPin : null;
+                const targetPassage = String(p.passage || poolPin?.passage || "").trim();
+                const displayLabel = (typeof p.label === "string" && p.label.trim()) || targetPassage || String(poolPin?.targetId || "目标场景");
+
+                if (!targetPassage && !poolPin?.targetId) {
+                    return { ok: false, error: "缺少目标场景名称 (passage)" };
+                }
+
+                // Verify passage existence BEFORE applying any preSetup mutations
+                if (targetPassage && host?.Story && typeof host.Story.has === "function" && !host.Story.has(targetPassage)) {
+                    return { ok: false, error: `目标场景不存在：${targetPassage}` };
+                }
+
+                // Pre-validate all preSetup.vars paths BEFORE mutating anything
+                const preSetup = p.preSetup && typeof p.preSetup === "object" ? p.preSetup : null;
+                const parsedVars = [];
+                if (preSetup && preSetup.vars && typeof preSetup.vars === "object" && !Array.isArray(preSetup.vars)) {
+                    for (const [rawKey, val] of Object.entries(preSetup.vars)) {
+                        const parsed = parseSafeVarPath(rawKey);
+                        if (!parsed.ok) {
+                            return { ok: false, error: `前置变量路径无效（${rawKey}）：${parsed.error}` };
+                        }
+                        parsedVars.push({ segments: parsed.segments, value: val });
+                    }
+                }
+
+                // Apply preSetup safely
+                if (V && preSetup) {
+                    if (preSetup.endCombat === true) {
+                        V.combat = 0;
+                        if (Object.prototype.hasOwnProperty.call(V, "enemyno")) V.enemyno = 0;
+                        if (typeof host?.endcombat === "function") {
+                            try { host.endcombat(); } catch (_) { /* ignore */ }
+                        }
+                    }
+                    if (typeof preSetup.location === "string" && preSetup.location.trim()) {
+                        V.location = preSetup.location.trim();
+                    } else if (preSetup.location && typeof preSetup.location === "object") {
+                        for (const field of ["location", "bus", "weather"]) {
+                            if (typeof preSetup.location[field] === "string" && preSetup.location[field].trim()) {
+                                V[field] = preSetup.location[field].trim();
+                            }
+                        }
+                        for (const flagField of ["outside", "inwater"]) {
+                            if (preSetup.location[flagField] !== undefined) {
+                                V[flagField] = typeof preSetup.location[flagField] === "boolean"
+                                    ? (preSetup.location[flagField] ? 1 : 0)
+                                    : preSetup.location[flagField];
+                            }
+                        }
+                    }
+                    if (typeof preSetup.eventPoolOverride === "string" && preSetup.eventPoolOverride.trim()) {
+                        V.eventPoolOverride = preSetup.eventPoolOverride.trim();
+                    }
+                    for (const entry of parsedVars) {
+                        writeVarSegments(V, entry.segments, entry.value);
+                    }
+                }
+
+                // Pool-pin path when poolPin.targetId is specified
+                if (poolPin && typeof poolPin.targetId === "string" && poolPin.targetId.trim()) {
+                    const targetId = poolPin.targetId.trim();
+                    const syntheticRecipe = {
+                        schemaVersion: 2,
+                        eventId: `yanling:pool-pin:${targetId}`,
+                        title: displayLabel,
+                        titleZhCN: displayLabel,
+                        interactionForm: "storyline",
+                        groupId: "yanling:deep-preset",
+                        tags: [],
+                        playabilityTier: "L1",
+                        defaultMode: "live",
+                        riskLevel: "R1",
+                        allowCommit: true,
+                        trigger: {
+                            kind: "pool-pin",
+                            pinId: targetId,
+                            ...(targetPassage ? { poolPassage: targetPassage } : {}),
+                            ...(poolPin.pool ? { pool: String(poolPin.pool).trim() } : {}),
+                            ...(poolPin.poolWidget ? { poolWidget: String(poolPin.poolWidget).trim() } : {}),
+                        },
+                        setup: poolPin.setup && typeof poolPin.setup === "object" ? deepCloneSafe(poolPin.setup) : {},
+                    };
+                    closeOverlayIfOpen(host);
+                    if (setupObj?.CEStoryRecipeRunner && typeof setupObj.CEStoryRecipeRunner.launch === "function") {
+                        const res = setupObj.CEStoryRecipeRunner.launch(syntheticRecipe, {
+                            mode: "live",
+                            confirmRisk: () => true,
+                            confirmChastityEquip: () => true,
+                        });
+                        if (!res || res.ok !== true) {
+                            return { ok: false, error: res?.error || res?.detailReason || res?.reason || `池内点播触发失败：${displayLabel}` };
+                        }
+                        return { ok: true, jumpedTo: res.targetPassage || targetPassage || targetId, changes: [`已触发池内点播场景：${displayLabel}`] };
+                    }
+                    if (setupObj?.CEStoryPoolPin && typeof setupObj.CEStoryPoolPin.createHandler === "function") {
+                        const handler = setupObj.CEStoryPoolPin.createHandler(host);
+                        const res = handler.execute({ recipe: syntheticRecipe, mode: "live", host, options: {} });
+                        if (!res || res.ok !== true) {
+                            return { ok: false, error: res?.reason || `池内点播触发失败：${displayLabel}` };
+                        }
+                        return { ok: true, jumpedTo: res.targetPassage || targetPassage || targetId, changes: [`已触发池内点播场景：${displayLabel}`] };
+                    }
+                    // Safe fallback when Story Launcher pool-pin runtime is absent
+                    if (V) V.eventPoolOverride = targetId;
+                    if (targetPassage && host?.Engine && typeof host.Engine.play === "function") {
+                        host.Engine.play(targetPassage);
+                        return { ok: true, jumpedTo: targetPassage, changes: [`已进入场景：${displayLabel}`] };
+                    }
+                    return { ok: false, error: "当前环境缺少池内点播或场景跳转接口" };
+                }
+
+                if (host?.Engine && typeof host.Engine.play === "function") {
+                    closeOverlayIfOpen(host);
+                    host.Engine.play(targetPassage);
+                    return { ok: true, jumpedTo: targetPassage, changes: [`已进入场景：${displayLabel}`] };
+                }
+
+                return { ok: false, error: "当前环境缺少场景跳转接口 (Engine.play)" };
+            },
+        },
+
+        // ============================================================
+        // Category 8: 深层机制原语 (deep_primitives)
+        // ============================================================
+        {
+            id: "set_var",
+            category: "deep_primitives",
+            title: "设定存档变量值",
+            description: "安全写入单个游戏存档变量点路径（自动创建中间对象并深拷贝，拦截原型链路径，完整支持单步撤销）。",
+            keywords: ["变量", "设定", "写入", "深层", "路径", "set_var", "variable"],
+            executionKind: "instant",
+            params: [
+                { key: "path", label: "变量路径", type: "text", default: "", required: true, placeholder: "例如：V.town_projects.diving" },
+                { key: "value", label: "目标值", type: "json", default: 1, required: false },
+                { key: "label", label: "中文名称（可选）", type: "text", default: "", required: false },
+                { key: "valueLabel", label: "取值说明（可选）", type: "text", default: "", required: false },
+            ],
+            capturePaths(step) {
+                const parsed = parseSafeVarPath(step?.params?.path);
+                return parsed.ok ? [parsed.dotPath] : [];
+            },
+            summarize(step) {
+                const p = step?.params || {};
+                const name = (typeof p.label === "string" && p.label.trim()) || formatShortPath(p.path);
+                const valText = (typeof p.valueLabel === "string" && p.valueLabel.trim()) || formatValueBrief(p.value);
+                return `${name} 设为 ${valText}`;
+            },
+            execute(step, host) {
+                const V = getHostVars(host);
+                if (!V) return { ok: false, error: "当前游戏状态未就绪" };
+                const p = step?.params || {};
+                const parsed = parseSafeVarPath(p.path);
+                if (!parsed.ok) return { ok: false, error: parsed.error };
+                if (!Object.prototype.hasOwnProperty.call(p, "value") || p.value === undefined) {
+                    return { ok: false, error: "缺少要写入的目标值" };
+                }
+                const before = readVarSegments(V, parsed.segments);
+                writeVarSegments(V, parsed.segments, p.value);
+                const name = (typeof p.label === "string" && p.label.trim()) || formatShortPath(p.path);
+                const valText = (typeof p.valueLabel === "string" && p.valueLabel.trim()) || formatValueBrief(p.value);
+                const beforeText = before.existed ? formatValueBrief(before.value) : "未设定";
+                return {
+                    ok: true,
+                    changes: [`${name}：${beforeText} → ${valText}`],
+                };
+            },
+        },
+        {
+            id: "set_vars",
+            category: "deep_primitives",
+            title: "批量设定多个存档变量",
+            description: "在单一步骤内原子批量写入多个安全存档变量点路径，自动记录全部撤销快照并输出合并中文摘要。",
+            keywords: ["批量", "变量", "写入", "深层", "set_vars", "batch"],
+            executionKind: "instant",
+            params: [
+                { key: "assignments", label: "变量赋值列表 (JSON 数组)", type: "json", default: [], required: true },
+                { key: "summaryLabel", label: "中文摘要（可选）", type: "text", default: "", required: false },
+            ],
+            capturePaths(step) {
+                const list = Array.isArray(step?.params?.assignments) ? step.params.assignments : [];
+                const seen = new Set();
+                const out = [];
+                for (const entry of list) {
+                    const parsed = parseSafeVarPath(entry?.path);
+                    if (parsed.ok && !seen.has(parsed.dotPath)) {
+                        seen.add(parsed.dotPath);
+                        out.push(parsed.dotPath);
+                    }
+                }
+                return out;
+            },
+            summarize(step) {
+                const p = step?.params || {};
+                if (typeof p.summaryLabel === "string" && p.summaryLabel.trim()) {
+                    return p.summaryLabel.trim();
+                }
+                const list = Array.isArray(p.assignments) ? p.assignments : [];
+                if (list.length === 0) return "批量设定变量（未配置）";
+                const preview = list.slice(0, 3).map(entry => {
+                    const name = (typeof entry?.label === "string" && entry.label.trim()) || formatShortPath(entry?.path);
+                    const valText = (typeof entry?.valueLabel === "string" && entry.valueLabel.trim()) || formatValueBrief(entry?.value);
+                    return `${name}=${valText}`;
+                });
+                return list.length > 3
+                    ? `批量设定：${preview.join("、")} 等 ${list.length} 项`
+                    : `批量设定：${preview.join("、")}`;
+            },
+            execute(step, host) {
+                const V = getHostVars(host);
+                if (!V) return { ok: false, error: "当前游戏状态未就绪" };
+                const p = step?.params || {};
+                const list = Array.isArray(p.assignments) ? p.assignments : [];
+                if (list.length === 0) {
+                    return { ok: false, error: "批量赋值列表不能为空" };
+                }
+                const validated = [];
+                for (let i = 0; i < list.length; i++) {
+                    const entry = list[i];
+                    if (!entry || typeof entry !== "object") {
+                        return { ok: false, error: `第 ${i + 1} 项赋值配置无效` };
+                    }
+                    const parsed = parseSafeVarPath(entry.path);
+                    if (!parsed.ok) {
+                        return { ok: false, error: `第 ${i + 1} 项路径无效（${String(entry.path || "")}）：${parsed.error}` };
+                    }
+                    if (!Object.prototype.hasOwnProperty.call(entry, "value") || entry.value === undefined) {
+                        return { ok: false, error: `第 ${i + 1} 项缺少目标值` };
+                    }
+                    validated.push({ entry, parsed });
+                }
+                const perChanges = [];
+                for (const { entry, parsed } of validated) {
+                    writeVarSegments(V, parsed.segments, entry.value);
+                    const name = (typeof entry.label === "string" && entry.label.trim()) || formatShortPath(entry.path);
+                    const valText = (typeof entry.valueLabel === "string" && entry.valueLabel.trim()) || formatValueBrief(entry.value);
+                    perChanges.push(`${name} → ${valText}`);
+                }
+                const summaryLabel = typeof p.summaryLabel === "string" ? p.summaryLabel.trim() : "";
+                return {
+                    ok: true,
+                    changes: summaryLabel ? [summaryLabel] : perChanges,
+                };
+            },
+        },
+        {
+            id: "adjust_var",
+            category: "deep_primitives",
+            title: "增减存档数值变量",
+            description: "对任意安全数值变量点路径进行相对增减，支持可选上下限 [min, max] 钳制与单步撤销。",
+            keywords: ["增减", "加减", "数值", "变量", "adjust_var", "delta"],
+            executionKind: "instant",
+            params: [
+                { key: "path", label: "变量路径", type: "text", default: "", required: true, placeholder: "例如：V.farm.aggro" },
+                { key: "delta", label: "增减量", type: "number", default: 10, required: true },
+                { key: "min", label: "最小值下限（可选）", type: "number", required: false },
+                { key: "max", label: "最大值上限（可选）", type: "number", required: false },
+                { key: "label", label: "中文名称（可选）", type: "text", default: "", required: false },
+            ],
+            capturePaths(step) {
+                const parsed = parseSafeVarPath(step?.params?.path);
+                return parsed.ok ? [parsed.dotPath] : [];
+            },
+            summarize(step) {
+                const p = step?.params || {};
+                const name = (typeof p.label === "string" && p.label.trim()) || formatShortPath(p.path);
+                return `${name} ${formatSigned(p.delta)}`;
+            },
+            execute(step, host) {
+                const V = getHostVars(host);
+                if (!V) return { ok: false, error: "当前游戏状态未就绪" };
+                const p = step?.params || {};
+                const parsed = parseSafeVarPath(p.path);
+                if (!parsed.ok) return { ok: false, error: parsed.error };
+                const delta = Number(p.delta);
+                if (!Number.isFinite(delta)) return { ok: false, error: "增减量必须是有效数字" };
+                const before = readVarSegments(V, parsed.segments);
+                const cur = toFiniteNumber(before.existed ? before.value : 0, 0);
+                const minVal = typeof p.min === "number" && Number.isFinite(p.min) ? p.min : undefined;
+                const maxVal = typeof p.max === "number" && Number.isFinite(p.max) ? p.max : undefined;
+                const next = clampNum(cur + delta, minVal, maxVal);
+                writeVarSegments(V, parsed.segments, next);
+                const name = (typeof p.label === "string" && p.label.trim()) || formatShortPath(p.path);
+                return {
+                    ok: true,
+                    changes: [`${name}：${cur} → ${next}`],
+                };
+            },
+        },
+        {
+            id: "array_add_unique",
+            category: "deep_primitives",
+            title: "向数组变量添加不重复项",
+            description: "若目标数组不存在则自动初始化，并向其中去重添加指定元素（支持单元素 item 或批量 items），支持单步撤销。",
+            keywords: ["数组", "添加", "解锁", "集合", "去重", "array_add_unique", "plants_known", "unlockedClothes"],
+            executionKind: "instant",
+            params: [
+                { key: "path", label: "数组变量路径", type: "text", default: "", required: true, placeholder: "例如：V.plants_known" },
+                { key: "item", label: "添加元素", type: "json", required: false },
+                { key: "items", label: "批量添加数组（可选）", type: "json", required: false },
+                { key: "label", label: "中文说明（可选）", type: "text", default: "", required: false },
+            ],
+            capturePaths(step) {
+                const parsed = parseSafeVarPath(step?.params?.path);
+                return parsed.ok ? [parsed.dotPath] : [];
+            },
+            summarize(step) {
+                const p = step?.params || {};
+                if (typeof p.label === "string" && p.label.trim()) return p.label.trim();
+                const short = formatShortPath(p.path);
+                if (Array.isArray(p.items)) return `向 ${short} 添加 ${p.items.length} 项`;
+                return `向 ${short} 添加 ${formatValueBrief(p.item)}`;
+            },
+            execute(step, host) {
+                const V = getHostVars(host);
+                if (!V) return { ok: false, error: "当前游戏状态未就绪" };
+                const p = step?.params || {};
+                const parsed = parseSafeVarPath(p.path);
+                if (!parsed.ok) return { ok: false, error: parsed.error };
+                let toAdd = [];
+                if (Array.isArray(p.items) && p.items.length > 0) {
+                    toAdd = p.items;
+                } else if (Object.prototype.hasOwnProperty.call(p, "item") && p.item !== undefined) {
+                    toAdd = [p.item];
+                } else {
+                    return { ok: false, error: "缺少要添加的元素" };
+                }
+                const existing = readVarSegments(V, parsed.segments);
+                const arr = existing.existed && Array.isArray(existing.value) ? existing.value : [];
+                if (!existing.existed || !Array.isArray(existing.value)) {
+                    writeVarSegments(V, parsed.segments, arr);
+                }
+                const liveArr = readVarSegments(V, parsed.segments).value;
+                let added = 0;
+                for (const candidate of toAdd) {
+                    if (!liveArr.some(el => valuesEqual(el, candidate))) {
+                        liveArr.push(deepCloneSafe(candidate));
+                        added += 1;
+                    }
+                }
+                const name = (typeof p.label === "string" && p.label.trim()) || formatShortPath(p.path);
+                return {
+                    ok: true,
+                    changes: [added > 0 ? `${name}（新增 ${added} 项，共 ${liveArr.length} 项）` : `${name}（已存在，无需重复添加）`],
+                };
+            },
+        },
+        {
+            id: "array_remove",
+            category: "deep_primitives",
+            title: "从数组变量移除指定项",
+            description: "从目标数组变量中安全移除指定元素（支持单元素 item 或批量 items），支持单步撤销。",
+            keywords: ["数组", "移除", "删除", "集合", "array_remove"],
+            executionKind: "instant",
+            params: [
+                { key: "path", label: "数组变量路径", type: "text", default: "", required: true, placeholder: "例如：V.plants_known" },
+                { key: "item", label: "移除元素", type: "json", required: false },
+                { key: "items", label: "批量移除数组（可选）", type: "json", required: false },
+                { key: "label", label: "中文说明（可选）", type: "text", default: "", required: false },
+            ],
+            capturePaths(step) {
+                const parsed = parseSafeVarPath(step?.params?.path);
+                return parsed.ok ? [parsed.dotPath] : [];
+            },
+            summarize(step) {
+                const p = step?.params || {};
+                if (typeof p.label === "string" && p.label.trim()) return p.label.trim();
+                const short = formatShortPath(p.path);
+                if (Array.isArray(p.items)) return `从 ${short} 移除 ${p.items.length} 项`;
+                return `从 ${short} 移除 ${formatValueBrief(p.item)}`;
+            },
+            execute(step, host) {
+                const V = getHostVars(host);
+                if (!V) return { ok: false, error: "当前游戏状态未就绪" };
+                const p = step?.params || {};
+                const parsed = parseSafeVarPath(p.path);
+                if (!parsed.ok) return { ok: false, error: parsed.error };
+                let toRemove = [];
+                if (Array.isArray(p.items) && p.items.length > 0) {
+                    toRemove = p.items;
+                } else if (Object.prototype.hasOwnProperty.call(p, "item") && p.item !== undefined) {
+                    toRemove = [p.item];
+                } else {
+                    return { ok: false, error: "缺少要移除的元素" };
+                }
+                const name = (typeof p.label === "string" && p.label.trim()) || formatShortPath(p.path);
+                const existing = readVarSegments(V, parsed.segments);
+                if (!existing.existed || !Array.isArray(existing.value)) {
+                    return { ok: true, changes: [`${name}（目标列表未初始化，无需移除）`] };
+                }
+                const beforeLen = existing.value.length;
+                const nextArr = existing.value.filter(el => !toRemove.some(rem => valuesEqual(el, rem)));
+                writeVarSegments(V, parsed.segments, nextArr);
+                const removedCount = beforeLen - nextArr.length;
+                return {
+                    ok: true,
+                    changes: [removedCount > 0 ? `${name}（已移除 ${removedCount} 项）` : `${name}（未包含目标项）`],
+                };
+            },
+        },
+        {
+            id: "set_npc_flags",
+            category: "deep_primitives",
+            title: "设定 NPC 属性与支线标记",
+            description: "同步具名 NPC（V.NPCName 与 C.npc）或持久化角色（V.per_npc）的多项属性与剧情标记，支持单步撤销。",
+            keywords: ["NPC", "角色", "标记", "支线", "好感", "持久化", "per_npc", "NPCName", "set_npc_flags"],
+            executionKind: "instant",
+            params: [
+                { key: "npc", label: "目标 NPC 标识", type: "text", default: "Robin", required: true, placeholder: "例如：Robin、Sydney、hacker" },
+                { key: "persistent", label: "持久化 NPC (V.per_npc)", type: "boolean", default: false, required: false },
+                { key: "stats", label: "属性与标记对象 (JSON)", type: "json", default: {}, required: true },
+                { key: "label", label: "中文说明（可选）", type: "text", default: "", required: false },
+            ],
+            capturePaths(step, host) {
+                const p = step?.params || {};
+                const npcName = String(p.npc || "").trim();
+                const stats = p.stats && typeof p.stats === "object" && !Array.isArray(p.stats) ? p.stats : null;
+                if (!npcName || SAFE_VAR_FORBIDDEN_KEYS.has(npcName) || !stats) return [];
+                const isPersistent = p.persistent === true
+                    || (p.persistent !== false && PERSISTENT_NPC_OPTIONS.some(o => o.value === npcName));
+                if (isPersistent) {
+                    return [`V.per_npc.${npcName}`];
+                }
+                const keys = Object.keys(stats).filter(k => !SAFE_VAR_FORBIDDEN_KEYS.has(k));
+                const descriptors = [];
+                const ref = resolveNamedNpcRef(host, npcName);
+                if (ref && ref.vPathPrefix) {
+                    for (const k of keys) descriptors.push(`${ref.vPathPrefix}.${k}`);
+                }
+                const cNpc = host?.C?.npc?.[npcName];
+                if (cNpc && typeof cNpc === "object" && (!ref || cNpc !== ref.npcObj)) {
+                    for (const k of keys) {
+                        descriptors.push({
+                            key: `C.npc.${npcName}.${k}`,
+                            read(h) {
+                                const obj = h?.C?.npc?.[npcName];
+                                if (!obj || typeof obj !== "object") return { existed: false, value: undefined };
+                                const existed = Object.prototype.hasOwnProperty.call(obj, k);
+                                return { existed, value: existed ? obj[k] : undefined };
+                            },
+                            restore(h, existed, val) {
+                                const obj = h?.C?.npc?.[npcName];
+                                if (!obj || typeof obj !== "object") return;
+                                if (existed) obj[k] = val;
+                                else delete obj[k];
+                            },
+                        });
+                    }
+                }
+                return descriptors;
+            },
+            summarize(step) {
+                const p = step?.params || {};
+                if (typeof p.label === "string" && p.label.trim()) return p.label.trim();
+                const npcLabel = findOptionLabel(ALL_NPC_OPTIONS, String(p.npc || ""), String(p.npc || "NPC"));
+                const keys = p.stats && typeof p.stats === "object" ? Object.keys(p.stats) : [];
+                return keys.length > 0 ? `设定 ${npcLabel} 属性（${keys.slice(0, 3).join("、")}）` : `设定 ${npcLabel} 标记`;
+            },
+            execute(step, host) {
+                const V = getHostVars(host);
+                if (!V) return { ok: false, error: "当前游戏状态未就绪" };
+                const p = step?.params || {};
+                const npcName = String(p.npc || "").trim();
+                if (!npcName || SAFE_VAR_FORBIDDEN_KEYS.has(npcName)) {
+                    return { ok: false, error: "目标 NPC 标识无效" };
+                }
+                const stats = p.stats && typeof p.stats === "object" && !Array.isArray(p.stats) ? p.stats : null;
+                if (!stats || Object.keys(stats).length === 0) {
+                    return { ok: false, error: "NPC 属性配置 (stats) 不能为空" };
+                }
+                const keys = Object.keys(stats);
+                if (keys.some(k => SAFE_VAR_FORBIDDEN_KEYS.has(k))) {
+                    return { ok: false, error: "NPC 属性包含非法原型链键名" };
+                }
+                const isPersistent = p.persistent === true
+                    || (p.persistent !== false && PERSISTENT_NPC_OPTIONS.some(o => o.value === npcName));
+
+                const displayName = (typeof p.label === "string" && p.label.trim())
+                    || findOptionLabel(ALL_NPC_OPTIONS, npcName, npcName).split(" ")[0];
+
+                if (isPersistent) {
+                    if (!V.per_npc || typeof V.per_npc !== "object") V.per_npc = {};
+                    if (!V.per_npc[npcName] || typeof V.per_npc[npcName] !== "object") V.per_npc[npcName] = {};
+                    for (const k of keys) {
+                        V.per_npc[npcName][k] = deepCloneSafe(stats[k]);
+                    }
+                    return { ok: true, changes: [`${displayName} 已同步 ${keys.length} 项持久化属性`] };
+                }
+
+                const ref = resolveNamedNpcRef(host, npcName);
+                const cNpc = host?.C?.npc?.[npcName];
+                if (!ref?.npcObj && (!cNpc || typeof cNpc !== "object")) {
+                    return { ok: false, error: `当前存档中未找到具名 NPC：${npcName}` };
+                }
+                if (ref?.npcObj) {
+                    for (const k of keys) {
+                        ref.npcObj[k] = deepCloneSafe(stats[k]);
+                    }
+                }
+                if (cNpc && typeof cNpc === "object" && cNpc !== ref?.npcObj) {
+                    for (const k of keys) {
+                        cNpc[k] = deepCloneSafe(stats[k]);
+                    }
+                }
+                return { ok: true, changes: [`${displayName} 已同步 ${keys.length} 项属性`] };
+            },
+        },
+        {
+            id: "unlock_antique",
+            category: "deep_primitives",
+            title: "解锁博物馆古董 / 画作",
+            description: "安全初始化并设定 V.museumAntiques.antiques 或 paintings 状态（自动同步 museumCount 馆藏计数），支持单步撤销。",
+            keywords: ["博物馆", "古董", "画作", "收藏", "温特", "antique", "museum", "unlock_antique", "painting"],
+            executionKind: "instant",
+            params: [
+                { key: "antiqueId", label: "单个古董 / 画作 ID（可选）", type: "text", default: "", required: false, placeholder: "例如：antiquegoldchastitybelt" },
+                { key: "antiqueIds", label: "批量古董 / 画作 ID 列表 (JSON，可选)", type: "json", required: false },
+                { key: "status", label: "目标收藏状态", type: "select", default: "found", required: false, options: ANTIQUE_STATUS_OPTIONS },
+                { key: "label", label: "中文说明（可选）", type: "text", default: "", required: false },
+            ],
+            capturePaths() {
+                return ["V.museumAntiques"];
+            },
+            summarize(step) {
+                const p = step?.params || {};
+                if (typeof p.label === "string" && p.label.trim()) return p.label.trim();
+                const statusZh = ANTIQUE_STATUS_ZH[p.status || "found"] || String(p.status || "found");
+                if (Array.isArray(p.antiqueIds) && p.antiqueIds.length > 0) {
+                    return `博物馆收藏（${p.antiqueIds.length} 件）设为「${statusZh}」`;
+                }
+                return `博物馆收藏 ${String(p.antiqueId || "古董")} 设为「${statusZh}」`;
+            },
+            execute(step, host) {
+                const V = getHostVars(host);
+                if (!V) return { ok: false, error: "当前游戏状态未就绪" };
+                const p = step?.params || {};
+                const status = String(p.status || "found").trim();
+                const allowedStatuses = ANTIQUE_STATUS_OPTIONS.map(o => o.value);
+                if (!allowedStatuses.includes(status)) {
+                    return { ok: false, error: `无效的古董状态：${status}` };
+                }
+                const rawIds = [];
+                if (Array.isArray(p.antiqueIds)) rawIds.push(...p.antiqueIds);
+                if (typeof p.antiqueId === "string" && p.antiqueId.trim()) rawIds.push(p.antiqueId.trim());
+                const ids = Array.from(new Set(rawIds.map(x => String(x || "").trim()).filter(Boolean)));
+                if (ids.length === 0) {
+                    return { ok: false, error: "请指定至少 1 个古董或画作 ID" };
+                }
+                if (ids.some(id => SAFE_VAR_FORBIDDEN_KEYS.has(id) || !/^[A-Za-z0-9_$-]+$/.test(id))) {
+                    return { ok: false, error: "古董 / 画作 ID 包含非法字符" };
+                }
+
+                if (!V.museumAntiques || typeof V.museumAntiques !== "object") {
+                    V.museumAntiques = { antiques: {}, paintings: {}, museumCount: 0, maxCount: 67 };
+                }
+                if (!V.museumAntiques.antiques || typeof V.museumAntiques.antiques !== "object") {
+                    V.museumAntiques.antiques = {};
+                }
+                if (!V.museumAntiques.paintings || typeof V.museumAntiques.paintings !== "object") {
+                    V.museumAntiques.paintings = {};
+                }
+
+                let antiqueCount = 0;
+                let paintingCount = 0;
+                for (const id of ids) {
+                    const isPainting = id.startsWith("painting");
+                    if (isPainting) {
+                        V.museumAntiques.paintings[id] = status;
+                        paintingCount += 1;
+                    } else {
+                        const prev = V.museumAntiques.antiques[id];
+                        V.museumAntiques.antiques[id] = status;
+                        if (prev !== "museum" && status === "museum") {
+                            V.museumAntiques.museumCount = toFiniteNumber(V.museumAntiques.museumCount, 0) + 1;
+                        } else if (prev === "museum" && status !== "museum") {
+                            V.museumAntiques.museumCount = Math.max(0, toFiniteNumber(V.museumAntiques.museumCount, 0) - 1);
+                        }
+                        antiqueCount += 1;
+                    }
+                }
+                const statusZh = ANTIQUE_STATUS_ZH[status] || status;
+                const label = (typeof p.label === "string" && p.label.trim())
+                    || `博物馆收藏已更新（古董 ${antiqueCount} 件${paintingCount > 0 ? `，画作 ${paintingCount} 幅` : ""} → ${statusZh}）`;
+                return { ok: true, changes: [label] };
+            },
+        },
+        {
+            id: "set_world_time_weather",
+            category: "deep_primitives",
+            title: "设定世界日期、天气与月相",
+            description: "设定 DoL 0.5.13.8 的年月日时刻、天气类型与血月月相状态，完整支持单步撤销。",
+            keywords: ["时间", "日期", "季节", "天气", "血月", "月相", "万圣节", "圣诞节", "情人节", "weather", "moonstate", "bloodmoon", "set_world_time_weather"],
+            executionKind: "instant",
+            params: [
+                { key: "year", label: "年份（可选）", type: "number", required: false },
+                { key: "month", label: "月份 1-12（可选）", type: "number", min: 1, max: 12, required: false },
+                { key: "day", label: "日期 1-31（可选）", type: "number", min: 1, max: 31, required: false },
+                { key: "hour", label: "小时 0-23（可选）", type: "number", min: 0, max: 23, required: false },
+                { key: "minute", label: "分钟 0-59（可选）", type: "number", min: 0, max: 59, required: false },
+                { key: "weather", label: "天气（可选）", type: "text", default: "", required: false, placeholder: "clear / rain / snow / overcast / lightPrecipitation" },
+                { key: "moonstate", label: "月相状态（可选）", type: "text", default: "", required: false, placeholder: "evening / morning / 0" },
+                { key: "bloodmoon", label: "激活血月（可选）", type: "boolean", required: false },
+                { key: "label", label: "中文说明（可选）", type: "text", default: "", required: false },
+            ],
+            capturePaths() {
+                return [
+                    makeTimestampSnapshotDescriptor(),
+                    "V.weather",
+                    "V.moonstate",
+                    "V.moonEvent",
+                    makeBloodMoonSnapshotDescriptor(),
+                ];
+            },
+            summarize(step) {
+                const p = step?.params || {};
+                if (typeof p.label === "string" && p.label.trim()) return p.label.trim();
+                const parts = [];
+                if (p.month !== undefined || p.day !== undefined || p.monthDay !== undefined) {
+                    parts.push(`${p.month ?? "?"}月${p.day ?? p.monthDay ?? "?"}日`);
+                }
+                if (p.hour !== undefined || p.minute !== undefined) {
+                    const hh = String(clampNum(Math.trunc(toFiniteNumber(p.hour, 0)), 0, 23)).padStart(2, "0");
+                    const mm = String(clampNum(Math.trunc(toFiniteNumber(p.minute, 0)), 0, 59)).padStart(2, "0");
+                    parts.push(`${hh}:${mm}`);
+                }
+                if (typeof p.weather === "string" && p.weather.trim()) {
+                    parts.push(`天气:${WEATHER_ZH_LABELS[p.weather.trim()] || p.weather.trim()}`);
+                }
+                if (p.bloodmoon === true) parts.push("血月激活");
+                else if (p.bloodmoon === false) parts.push("关闭血月");
+                else if (p.moonstate !== undefined && p.moonstate !== "") parts.push(`月相:${String(p.moonstate)}`);
+                return parts.length > 0 ? `设定世界环境（${parts.join(" · ")}）` : "设定世界时间与天气";
+            },
+            execute(step, host) {
+                const V = getHostVars(host);
+                if (!V) return { ok: false, error: "当前游戏状态未就绪" };
+                const setupObj = getHostSetup(host);
+                const p = step?.params || {};
+                const changes = [];
+
+                const dayVal = p.day !== undefined ? p.day : p.monthDay;
+                const hasDate = p.year !== undefined || p.month !== undefined || dayVal !== undefined;
+                const hasClock = p.hour !== undefined || p.minute !== undefined;
+
+                if (hasDate || hasClock) {
+                    const timeSpec = {};
+                    if (p.year !== undefined && Number.isFinite(Number(p.year))) timeSpec.year = Math.trunc(Number(p.year));
+                    if (p.month !== undefined && Number.isFinite(Number(p.month))) timeSpec.month = clampNum(Math.trunc(Number(p.month)), 1, 12);
+                    if (dayVal !== undefined && Number.isFinite(Number(dayVal))) {
+                        timeSpec.monthDay = clampNum(Math.trunc(Number(dayVal)), 1, 31);
+                        timeSpec.day = timeSpec.monthDay;
+                    }
+                    if (p.hour !== undefined && Number.isFinite(Number(p.hour))) timeSpec.hour = clampNum(Math.trunc(Number(p.hour)), 0, 23);
+                    if (p.minute !== undefined && Number.isFinite(Number(p.minute))) timeSpec.minute = clampNum(Math.trunc(Number(p.minute)), 0, 59);
+
+                    const widgetTrigger = setupObj?.CEStoryWidgetTrigger;
+                    if (widgetTrigger && typeof widgetTrigger.applyTimePreset === "function") {
+                        widgetTrigger.applyTimePreset(timeSpec, { host, vars: V });
+                    } else if (host?.TimeTravelAdapter && typeof host.TimeTravelAdapter.absolute === "function") {
+                        const curr = typeof host.TimeTravelAdapter._readCurrentTime === "function"
+                            ? (host.TimeTravelAdapter._readCurrentTime() || {})
+                            : {};
+                        host.TimeTravelAdapter.absolute({
+                            year: timeSpec.year ?? curr.year ?? 2022,
+                            month: timeSpec.month ?? curr.month ?? 9,
+                            day: timeSpec.day ?? curr.day ?? 4,
+                            hour: timeSpec.hour ?? curr.hour ?? 8,
+                            minute: timeSpec.minute ?? curr.minute ?? 0,
+                            second: 0,
+                        });
+                    } else if (!hasDate && host?.Time && typeof host.Time.setTime === "function") {
+                        host.Time.setTime(timeSpec.hour ?? host.Time.hour ?? 8, timeSpec.minute ?? host.Time.minute ?? 0);
+                    } else {
+                        const curTs = toFiniteNumber(V.timeStamp, Math.floor(Date.UTC(2022, 8, 4, 8, 0, 0) / 1000));
+                        const baseDate = new Date(curTs * 1000);
+                        const y = timeSpec.year ?? baseDate.getUTCFullYear();
+                        const m = timeSpec.month ?? (baseDate.getUTCMonth() + 1);
+                        const d = timeSpec.day ?? baseDate.getUTCDate();
+                        const h = timeSpec.hour ?? baseDate.getUTCHours();
+                        const mi = timeSpec.minute ?? baseDate.getUTCMinutes();
+                        const nextTs = Math.floor(Date.UTC(y, m - 1, d, h, mi, 0) / 1000);
+                        if (host?.Time && typeof host.Time.set === "function") {
+                            host.Time.set(nextTs);
+                        }
+                        V.timeStamp = nextTs;
+                    }
+                    changes.push("时间已更新");
+                }
+
+                if (typeof p.weather === "string" && p.weather.trim()) {
+                    const weatherName = p.weather.trim();
+                    const widgetTrigger = setupObj?.CEStoryWidgetTrigger;
+                    if (widgetTrigger && typeof widgetTrigger.applyWeather === "function") {
+                        widgetTrigger.applyWeather(host, V, weatherName);
+                    } else {
+                        V.weather = weatherName;
+                        if (typeof host?.setWeather === "function") {
+                            try { host.setWeather(weatherName, true); } catch (_) { /* ignore */ }
+                        }
+                    }
+                    changes.push(`天气设为 ${WEATHER_ZH_LABELS[weatherName] || weatherName}`);
+                }
+
+                if (p.bloodmoon === true) {
+                    V.moonstate = (typeof p.moonstate === "string" && p.moonstate.trim()) ? p.moonstate.trim() : "evening";
+                    V.moonEvent = true;
+                    if (host?.Weather && typeof host.Weather === "object") {
+                        try { host.Weather.bloodMoon = true; } catch (_) { /* ignore */ }
+                    }
+                    changes.push("血月已激活");
+                } else if (p.bloodmoon === false) {
+                    V.moonstate = p.moonstate !== undefined && p.moonstate !== "" ? p.moonstate : 0;
+                    V.moonEvent = false;
+                    if (host?.Weather && typeof host.Weather === "object") {
+                        try { host.Weather.bloodMoon = false; } catch (_) { /* ignore */ }
+                    }
+                    changes.push("已关闭血月");
+                } else if (p.moonstate !== undefined && p.moonstate !== "") {
+                    V.moonstate = p.moonstate;
+                    changes.push(`月相设为 ${String(p.moonstate)}`);
+                }
+
+                const customLabel = typeof p.label === "string" ? p.label.trim() : "";
+                return {
+                    ok: true,
+                    changes: customLabel ? [customLabel] : (changes.length > 0 ? changes : ["世界环境保持不变"]),
+                };
             },
         },
     ];
@@ -2912,5 +4026,8 @@
         readCustomDotPath,
         readMetric,
         formatMetricValue,
+        isStoryLauncherAvailable,
+        findStoryEventEntry,
+        searchStoryEventEntries,
     };
 });

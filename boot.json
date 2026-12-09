@@ -68,6 +68,7 @@
     "scripts/CE_YanlingCodeRunner.js",
     "scripts/CE_YanlingRuntime.js",
     "scripts/CE_YanlingStore.js",
+    "scripts/CE_YanlingPresets.js",
     "scripts/CE_YanlingUI.js"
   ],
   "tweeFileList": [

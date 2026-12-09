@@ -1512,6 +1512,236 @@ margin: 0;                /* 消除額外 margin */
     flex: 0 0 auto;
 }
 
+/* Scene-Jump Inline Confirmation Banner (Main Panel & Sidebar) */
+.CE-yanling-confirm-banner {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 9px 11px;
+    border-radius: 6px;
+    border: 1px solid rgba(235, 168, 72, 0.72);
+    background: rgba(96, 56, 12, 0.28);
+    color: #ffe7b8;
+    margin-bottom: 6px;
+}
+
+.CE-yanling-confirm-text {
+    font-size: 0.9em;
+    line-height: 1.45;
+}
+
+.CE-yanling-confirm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.CE-yanling-sidebar-confirm {
+    padding: 6px 8px;
+    font-size: 0.8em;
+    margin-bottom: 0;
+}
+
+.CE-yanling-sidebar-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.CE-yanling-sidebar-btn-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1 1 auto;
+}
+
+/* Preset Library View (预设言灵库) */
+.CE-yanling-presets-view {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.CE-yanling-preset-domains {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.CE-yanling-preset-domain-btn {
+    font-size: 0.8em;
+    padding: 3px 8px;
+}
+
+.CE-yanling-preset-domain-btn.active {
+    border-color: rgba(117, 189, 240, 0.85);
+    background: rgba(117, 189, 240, 0.18);
+    color: #e4f3ff;
+}
+
+.CE-yanling-preset-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.CE-yanling-preset-search {
+    flex: 2 1 220px;
+    min-width: 160px;
+}
+
+.CE-yanling-preset-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.CE-yanling-preset-tag-chip,
+.CE-yanling-preset-tag-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.04);
+    color: #c2d2e6;
+    font-size: 0.78em;
+    cursor: pointer;
+}
+
+.CE-yanling-preset-tag-chip.active {
+    border-color: rgba(117, 189, 240, 0.8);
+    background: rgba(117, 189, 240, 0.2);
+    color: #e6f4ff;
+}
+
+.CE-yanling-preset-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.CE-yanling-preset-domain-heading {
+    font-weight: 700;
+    color: #ffd75a;
+    font-size: 0.96em;
+}
+
+.CE-yanling-preset-domain-sub,
+.CE-yanling-preset-count {
+    font-size: 0.82em;
+    color: #a6b8ce;
+}
+
+.CE-yanling-preset-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.CE-yanling-preset-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+/* Empty-State 10-Second Onboarding Hero */
+.CE-yanling-onboarding-hero {
+    border-style: solid;
+    border-color: rgba(117, 189, 240, 0.42);
+    background: rgba(36, 56, 84, 0.18);
+    gap: 10px;
+}
+
+.CE-yanling-onboarding-title {
+    font-size: 1.05em;
+    font-weight: 700;
+    color: #ffd75a;
+}
+
+.CE-yanling-onboarding-intro {
+    font-size: 0.9em;
+    color: #d6e4f4;
+    line-height: 1.45;
+}
+
+.CE-yanling-onboarding-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 8px;
+}
+
+.CE-yanling-onboarding-card {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.CE-yanling-onboarding-footer {
+    padding-top: 4px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+/* Inline Story Event Launcher Catalog Picker (trigger_event_entry) */
+.CE-yanling-event-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.CE-yanling-event-picker-selected {
+    font-size: 0.84em;
+    color: #b7e2ff;
+    font-weight: 600;
+}
+
+.CE-yanling-event-picker-hint {
+    font-size: 0.8em;
+    color: #a6b8ce;
+}
+
+.CE-yanling-event-picker-results {
+    max-height: 180px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 5px;
+    padding: 5px;
+    background: rgba(0, 0, 0, 0.18);
+}
+
+.CE-yanling-event-picker-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 3px 5px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.CE-yanling-event-picker-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    flex: 1 1 auto;
+}
+
+.CE-yanling-event-picker-title {
+    font-size: 0.84em;
+    color: #dce9f8;
+}
+
 @media (max-width: 640px) {
     .CE-yanling-block-item {
         flex-direction: column;
@@ -1525,6 +1755,11 @@ margin: 0;                /* 消除額外 margin */
 
     .CE-yanling-guard-cond-main .CE-yanling-select,
     .CE-yanling-guard-cond-main .CE-yanling-input {
+        flex: 1 1 100%;
+    }
+
+    .CE-yanling-preset-filters .CE-yanling-select,
+    .CE-yanling-preset-filters .CE-yanling-search {
         flex: 1 1 100%;
     }
 }
