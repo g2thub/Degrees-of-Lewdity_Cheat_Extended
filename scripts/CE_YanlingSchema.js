@@ -38,7 +38,15 @@
     const GUARD_TRIGGERS = Object.freeze(["passage", "day"]);
     const CODE_MODES = Object.freeze(["js", "sugarcube"]);
 
-    const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+    const FORBIDDEN_KEYS = new Set([
+        "__proto__",
+        "constructor",
+        "prototype",
+        "__defineGetter__",
+        "__defineSetter__",
+        "__lookupGetter__",
+        "__lookupSetter__",
+    ]);
     const MAX_NAME_LENGTH = 80;
     const MAX_DESC_LENGTH = 240;
 
@@ -237,6 +245,77 @@
         };
     }
 
+    function validateCustomMetricPath(rawPath) {
+        if (typeof rawPath !== "string" || !rawPath.trim()) {
+            return "自定义变量路径不能为空";
+        }
+        let cleaned = rawPath.trim();
+        if (cleaned.startsWith("V.")) cleaned = cleaned.slice(2);
+        else if (cleaned.startsWith("$")) cleaned = cleaned.slice(1);
+        if (!cleaned || /\s/.test(cleaned)) {
+            return "自定义变量路径格式无效";
+        }
+        const normalized = cleaned.replace(/\[(?:'([^']+)'|"([^"]+)"|(\d+))\]/g, (_, sq, dq, idx) => `.${sq ?? dq ?? idx}`);
+        if (normalized.includes("[") || normalized.includes("]")) {
+            return "自定义变量路径不支持复杂括号表达式";
+        }
+        const segments = normalized.split(".");
+        if (segments.length === 0 || segments.some(seg => !seg)) {
+            return "自定义变量路径包含空片段";
+        }
+        if (segments.some(seg => FORBIDDEN_KEYS.has(seg))) {
+            return "自定义变量路径禁止访问原型链属性";
+        }
+        if (segments.some(seg => !/^[A-Za-z0-9_$-]+$/.test(seg))) {
+            return "自定义变量路径包含非法字符";
+        }
+        return null;
+    }
+
+    function validateMetricRef(rawMetric, registry) {
+        const errors = [];
+        const metric = normalizeMetricRef(rawMetric);
+        if (!metric.metricId) {
+            errors.push("状态监控必须选择一个可读指标");
+            return { ok: false, errors, metric };
+        }
+        if (metric.metricId === "custom_path") {
+            const pathErr = validateCustomMetricPath(metric.params?.path);
+            if (pathErr) errors.push(pathErr);
+        }
+        const reg = resolveRegistry(registry);
+        if (reg && typeof reg.getMetric === "function") {
+            const def = reg.getMetric(metric.metricId);
+            if (!def) {
+                errors.push(`未注册的监控指标：${metric.metricId}`);
+            } else if (Array.isArray(def.params)) {
+                for (const paramDef of def.params) {
+                    const val = metric.params[paramDef.key];
+                    if (val === undefined || val === null || val === "") {
+                        if (paramDef.required && metric.metricId !== "custom_path") {
+                            errors.push(`指标「${def.label}」缺少必填参数「${paramDef.label}」`);
+                        }
+                        continue;
+                    }
+                    if (paramDef.type === "number") {
+                        const num = Number(val);
+                        if (!Number.isFinite(num)) {
+                            errors.push(`指标参数「${paramDef.label}」必须是有效数字`);
+                        }
+                    } else if (paramDef.type === "select" && Array.isArray(paramDef.options) && paramDef.options.length > 0) {
+                        const allowed = paramDef.options.map(opt => (typeof opt === "object" ? opt.value : opt));
+                        if (!allowed.includes(val)) {
+                            errors.push(`指标参数「${paramDef.label}」取值无效：${String(val)}`);
+                        }
+                    } else if (paramDef.type === "boolean" && typeof val !== "boolean") {
+                        errors.push(`指标参数「${paramDef.label}」必须是布尔值`);
+                    }
+                }
+            }
+        }
+        return { ok: errors.length === 0, errors, metric };
+    }
+
     function normalizeYanling(rawItem) {
         const src = rawItem && typeof rawItem === "object" ? rawItem : {};
         const now = Date.now();
@@ -331,9 +410,11 @@
                 item.steps = cleanSteps;
             }
         } else if (item.kind === "watcher") {
-            if (!item.metric || !item.metric.metricId) {
-                errors.push("状态监控必须选择一个可读指标");
+            const metricCheck = validateMetricRef(item.metric, registry);
+            if (!metricCheck.ok) {
+                metricCheck.errors.forEach(err => errors.push(err));
             }
+            item.metric = metricCheck.metric;
         } else if (item.kind === "guard") {
             if (item.source !== undefined || item.codeMode !== undefined || item.highRisk === true) {
                 errors.push("自动守护禁止挂载高级代码言灵或脚本源码");
@@ -427,11 +508,19 @@
         return step.blockId ? `执行动作（${step.blockId}）` : "未配置步骤";
     }
 
+    function summarizeMetricLabel(metricRef, registry) {
+        const reg = resolveRegistry(registry);
+        const metricId = typeof metricRef === "string" ? metricRef : metricRef?.metricId || "";
+        if (reg && typeof reg.summarizeMetric === "function" && metricId) {
+            return reg.summarizeMetric(metricRef);
+        }
+        const metric = reg?.getMetric?.(metricId);
+        return metric?.label || metricId || "指标";
+    }
+
     function summarizeCondition(cond, registry) {
         if (!cond || typeof cond !== "object") return "未配置条件";
-        const reg = resolveRegistry(registry);
-        const metric = reg?.getMetric?.(cond.metricId);
-        const metricLabel = metric?.label || cond.metricId || "指标";
+        const metricLabel = summarizeMetricLabel({ metricId: cond.metricId, params: cond.params }, registry);
         const opLabel = OPERATOR_LABELS[cond.op] || cond.op || "=";
         return `${metricLabel} ${opLabel} ${cond.value}`;
     }
@@ -444,10 +533,9 @@
             return steps.map(step => summarizeStep(step, registry)).join(" → ");
         }
         if (item.kind === "watcher") {
-            const reg = resolveRegistry(registry);
             const metricId = item.metric?.metricId || "";
-            const metric = reg?.getMetric?.(metricId);
-            return `实时监控：${metric?.label || metricId || "未选择指标"}`;
+            if (!metricId) return "实时监控：未选择指标";
+            return `实时监控：${summarizeMetricLabel(item.metric, registry)}`;
         }
         if (item.kind === "guard") {
             const triggerLabel = item.trigger === "day" ? "每日检查" : "每次过场";
@@ -480,6 +568,7 @@
         validateStep,
         normalizeCondition,
         normalizeMetricRef,
+        validateMetricRef,
         normalizeYanling,
         validateYanling,
         canUseInAutoGuard,

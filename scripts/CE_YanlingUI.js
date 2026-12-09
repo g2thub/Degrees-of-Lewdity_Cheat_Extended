@@ -46,6 +46,7 @@
     const customViews = new Map();
     const customMainPanelHooks = new Map();
     const customSidebarSections = new Map();
+    const subscribedRuntimes = new WeakSet();
 
     function getHostVars(host) {
         if (!host || typeof host !== "object") return null;
@@ -177,6 +178,7 @@
             listQuery: "",
             listComposing: false,
             builderOpen: false,
+            builderMode: "action",
             editingId: null,
             draft: {
                 name: "",
@@ -184,9 +186,19 @@
                 pinned: false,
                 steps: [],
             },
+            watcherDraft: {
+                name: "",
+                description: "",
+                pinned: true,
+                metric: { metricId: "pain", params: {} },
+            },
+            watcherNameTouched: false,
             builderCategory: "all",
             blockQuery: "",
             blockComposing: false,
+            metricCategory: "all",
+            metricQuery: "",
+            metricComposing: false,
             builderErrors: [],
             feedback: null,
             // Persistent shell elements
@@ -202,6 +214,7 @@
             mineHooksEl: makeEl(doc, "div", "CE-yanling-hooks-slot"),
             listSearchInput: makeEl(doc, "input", "CE-yanling-search"),
             builderWrapEl: makeEl(doc, "div", "CE-yanling-builder-slot"),
+            // Action builder shell
             builderShellEl: makeEl(doc, "div", "CE-yanling-builder"),
             builderHeaderEl: makeEl(doc, "div", "CE-yanling-builder-header"),
             builderMetaEl: makeEl(doc, "div", "CE-yanling-builder-meta"),
@@ -216,6 +229,21 @@
             summaryPreviewEl: makeEl(doc, "div", "CE-yanling-summary-preview"),
             builderErrorsEl: makeEl(doc, "div", "CE-yanling-errors"),
             builderFooterEl: makeEl(doc, "div", "CE-yanling-builder-actions"),
+            // State Watcher builder shell (persistent inputs for IME safety)
+            watcherShellEl: makeEl(doc, "div", "CE-yanling-builder CE-yanling-watcher-builder"),
+            watcherHeaderEl: makeEl(doc, "div", "CE-yanling-builder-header"),
+            watcherMetaEl: makeEl(doc, "div", "CE-yanling-builder-meta"),
+            watcherNameInput: makeEl(doc, "input", "CE-yanling-input"),
+            watcherDescInput: makeEl(doc, "input", "CE-yanling-input"),
+            watcherPinnedCheckbox: makeEl(doc, "input", "CE-yanling-checkbox"),
+            watcherPickerBarEl: makeEl(doc, "div", "CE-yanling-picker-controls"),
+            metricCategorySelect: makeEl(doc, "select", "CE-yanling-select"),
+            metricSearchInput: makeEl(doc, "input", "CE-yanling-search"),
+            metricListEl: makeEl(doc, "div", "CE-yanling-watcher-metric-list"),
+            watcherParamsEl: makeEl(doc, "div", "CE-yanling-watcher-params"),
+            watcherPreviewEl: makeEl(doc, "div", "CE-yanling-watcher-preview"),
+            watcherErrorsEl: makeEl(doc, "div", "CE-yanling-errors"),
+            watcherFooterEl: makeEl(doc, "div", "CE-yanling-builder-actions"),
             cardsWrapEl: makeEl(doc, "div", "CE-yanling-cards"),
             advancedEl: makeEl(doc, "div", "CE-yanling-advanced-slot"),
             // Placeholder/custom view container
@@ -319,6 +347,88 @@
         state.builderShellEl.appendChild(state.builderErrorsEl);
         state.builderShellEl.appendChild(state.builderFooterEl);
 
+        // Configure persistent State Watcher builder inputs & DOM shell
+        state.watcherNameInput.type = "text";
+        state.watcherNameInput.placeholder = "监控显示名称（例如：贝利打手怒火、罗宾好感）";
+        state.watcherNameInput.setAttribute("data-field", "watcher-name");
+        bindEvent(state.watcherNameInput, "input", e => {
+            state.watcherNameTouched = true;
+            state.watcherDraft.name = String(e?.target?.value ?? state.watcherNameInput.value ?? "");
+        });
+
+        state.watcherDescInput.type = "text";
+        state.watcherDescInput.placeholder = "可选备注说明";
+        state.watcherDescInput.setAttribute("data-field", "watcher-description");
+        bindEvent(state.watcherDescInput, "input", e => {
+            state.watcherDraft.description = String(e?.target?.value ?? state.watcherDescInput.value ?? "");
+        });
+
+        state.watcherPinnedCheckbox.type = "checkbox";
+        state.watcherPinnedCheckbox.setAttribute("data-field", "watcher-pinned");
+        bindEvent(state.watcherPinnedCheckbox, "change", e => {
+            state.watcherDraft.pinned = Boolean(e?.target?.checked ?? state.watcherPinnedCheckbox.checked);
+        });
+
+        state.metricCategorySelect.setAttribute("data-role", "metric-category");
+        bindEvent(state.metricCategorySelect, "change", e => {
+            state.metricCategory = String(e?.target?.value ?? state.metricCategorySelect.value ?? "all");
+            renderMetricPickerList(state);
+        });
+
+        state.metricSearchInput.type = "text";
+        state.metricSearchInput.placeholder = "中文或英文搜索指标（如：疼痛、湿度、房租、打手、罗宾、焦虑狱警、天使、犯罪、孤儿院、血月）";
+        state.metricSearchInput.setAttribute("data-role", "metric-search");
+        bindEvent(state.metricSearchInput, "compositionstart", () => { state.metricComposing = true; });
+        bindEvent(state.metricSearchInput, "compositionend", e => {
+            state.metricComposing = false;
+            state.metricQuery = String(e?.target?.value ?? state.metricSearchInput.value ?? "");
+            renderMetricPickerList(state);
+        });
+        bindEvent(state.metricSearchInput, "input", e => {
+            state.metricQuery = String(e?.target?.value ?? state.metricSearchInput.value ?? "");
+            if (!state.metricComposing) renderMetricPickerList(state);
+        });
+
+        const wNameRow = makeEl(doc, "div", "CE-yanling-form-row");
+        wNameRow.appendChild(makeEl(doc, "label", "CE-yanling-form-label", "监控名称"));
+        wNameRow.appendChild(state.watcherNameInput);
+
+        const wDescRow = makeEl(doc, "div", "CE-yanling-form-row");
+        wDescRow.appendChild(makeEl(doc, "label", "CE-yanling-form-label", "备注（可选）"));
+        wDescRow.appendChild(state.watcherDescInput);
+
+        const wPinRow = makeEl(doc, "label", "CE-yanling-checkbox-label");
+        wPinRow.appendChild(state.watcherPinnedCheckbox);
+        wPinRow.appendChild(makeEl(doc, "span", "CE-yanling-checkbox-text", "钉选到左侧状态栏紧凑监控区"));
+
+        state.watcherMetaEl.appendChild(wNameRow);
+        state.watcherMetaEl.appendChild(wDescRow);
+        state.watcherMetaEl.appendChild(wPinRow);
+
+        state.watcherPickerBarEl.appendChild(state.metricCategorySelect);
+        state.watcherPickerBarEl.appendChild(state.metricSearchInput);
+
+        const metricPickerSection = makeEl(doc, "div", "CE-yanling-watcher-picker");
+        metricPickerSection.appendChild(makeEl(doc, "div", "CE-yanling-section-title", "1. 从共享中文指标库选择监控项（或选「自定义变量路径」）"));
+        metricPickerSection.appendChild(state.watcherPickerBarEl);
+        metricPickerSection.appendChild(state.metricListEl);
+
+        const metricParamsSection = makeEl(doc, "div", "CE-yanling-watcher-params-section");
+        metricParamsSection.appendChild(makeEl(doc, "div", "CE-yanling-section-title", "2. 配置监控参数"));
+        metricParamsSection.appendChild(state.watcherParamsEl);
+
+        const watcherPreviewSection = makeEl(doc, "div", "CE-yanling-watcher-preview-section");
+        watcherPreviewSection.appendChild(makeEl(doc, "div", "CE-yanling-section-title", "3. 实时读数预览"));
+        watcherPreviewSection.appendChild(state.watcherPreviewEl);
+
+        state.watcherShellEl.appendChild(state.watcherHeaderEl);
+        state.watcherShellEl.appendChild(state.watcherMetaEl);
+        state.watcherShellEl.appendChild(metricPickerSection);
+        state.watcherShellEl.appendChild(metricParamsSection);
+        state.watcherShellEl.appendChild(watcherPreviewSection);
+        state.watcherShellEl.appendChild(state.watcherErrorsEl);
+        state.watcherShellEl.appendChild(state.watcherFooterEl);
+
         // Assemble toolbar & mine root
         const newBtn = makeButton(
             doc,
@@ -327,7 +437,15 @@
             { "data-action": "new-action" },
             () => openBuilderForNew(state),
         );
+        const newWatcherBtn = makeButton(
+            doc,
+            "+ 新建状态监控",
+            "CE-yanling-btn CE-yanling-btn-watcher dol-btn",
+            { "data-action": "new-watcher" },
+            () => openWatcherBuilderForNew(state),
+        );
         state.mineToolbarEl.appendChild(newBtn);
+        state.mineToolbarEl.appendChild(newWatcherBtn);
         state.mineToolbarEl.appendChild(state.listSearchInput);
 
         state.mineRootEl.appendChild(state.mineToolbarEl);
@@ -349,6 +467,7 @@
 
     function openBuilderForNew(state) {
         state.builderOpen = true;
+        state.builderMode = "action";
         state.editingId = null;
         state.draft = {
             name: "",
@@ -365,7 +484,12 @@
 
     function openBuilderForEdit(state, item) {
         if (!item) return;
+        if (item.kind === "watcher") {
+            openWatcherBuilderForEdit(state, item);
+            return;
+        }
         state.builderOpen = true;
+        state.builderMode = "action";
         state.editingId = item.id;
         state.draft = {
             name: item.name || "",
@@ -377,6 +501,52 @@
         state.nameInput.value = state.draft.name;
         state.descInput.value = state.draft.description;
         state.pinnedCheckbox.checked = state.draft.pinned;
+        renderBuilderSection(state);
+    }
+
+    function openWatcherBuilderForNew(state) {
+        const deps = resolveDeps(state.host);
+        const defaultParams = deps.registry?.getDefaultMetricParams?.("pain") || {};
+        state.builderOpen = true;
+        state.builderMode = "watcher";
+        state.editingId = null;
+        state.watcherNameTouched = false;
+        state.metricCategory = "all";
+        state.metricQuery = "";
+        state.metricSearchInput.value = "";
+        state.watcherDraft = {
+            name: "",
+            description: "",
+            pinned: true,
+            metric: { metricId: "pain", params: defaultParams },
+        };
+        state.builderErrors = [];
+        state.watcherNameInput.value = "";
+        state.watcherDescInput.value = "";
+        state.watcherPinnedCheckbox.checked = true;
+        renderBuilderSection(state);
+    }
+
+    function openWatcherBuilderForEdit(state, item) {
+        if (!item) return;
+        const metricId = String(item.metric?.metricId || "pain");
+        const params = item.metric?.params && typeof item.metric.params === "object"
+            ? Object.assign({}, item.metric.params)
+            : {};
+        state.builderOpen = true;
+        state.builderMode = "watcher";
+        state.editingId = item.id;
+        state.watcherNameTouched = true;
+        state.watcherDraft = {
+            name: item.name || "",
+            description: item.description || "",
+            pinned: Boolean(item.pinned),
+            metric: { metricId, params },
+        };
+        state.builderErrors = [];
+        state.watcherNameInput.value = state.watcherDraft.name;
+        state.watcherDescInput.value = state.watcherDraft.description;
+        state.watcherPinnedCheckbox.checked = state.watcherDraft.pinned;
         renderBuilderSection(state);
     }
 
@@ -460,6 +630,8 @@
                     const undoRes = runtime.undoLastAction(state.host);
                     state.feedback = undoRes;
                     renderFeedbackBar(state);
+                    renderCardsList(state);
+                    if (state.builderOpen && state.builderMode === "watcher") renderWatcherPreview(state);
                     refreshSidebars(state.host);
                 },
             );
@@ -741,11 +913,368 @@
         refreshSidebars(state.host);
     }
 
+    function syncMetricCategoryOptions(state) {
+        const deps = resolveDeps(state.host);
+        const { doc, registry } = deps;
+        clearChildren(state.metricCategorySelect);
+        const allOpt = makeEl(doc, "option", "", "全部指标分类");
+        allOpt.value = "all";
+        state.metricCategorySelect.appendChild(allOpt);
+        const cats = registry?.getMetricCategories?.() || [];
+        for (const cat of cats) {
+            const opt = makeEl(doc, "option", "", cat.title);
+            opt.value = cat.id;
+            state.metricCategorySelect.appendChild(opt);
+        }
+        state.metricCategorySelect.value = state.metricCategory;
+    }
+
+    function applySmartSearchParamMatch(metricDef, params, query) {
+        const q = String(query || "").trim().toLowerCase();
+        if (!q || !metricDef || !Array.isArray(metricDef.params)) return params;
+        const next = Object.assign({}, params);
+        for (const pDef of metricDef.params) {
+            if (pDef.type !== "select" || !Array.isArray(pDef.options)) continue;
+            const matched = pDef.options.find(opt => {
+                const hay = (typeof opt === "object" ? `${opt.label} ${opt.value}` : String(opt)).toLowerCase();
+                return hay.includes(q);
+            });
+            if (matched) {
+                next[pDef.key] = typeof matched === "object" ? matched.value : matched;
+            }
+        }
+        return next;
+    }
+
+    function selectMetricInDraft(state, metricId) {
+        const deps = resolveDeps(state.host);
+        const { registry } = deps;
+        const def = registry?.getMetric?.(metricId);
+        const defaults = registry?.getDefaultMetricParams?.(metricId) || {};
+        const params = applySmartSearchParamMatch(def, defaults, state.metricQuery);
+        state.watcherDraft.metric = { metricId, params };
+        state.builderErrors = [];
+        if (!state.watcherNameTouched && registry?.summarizeMetric) {
+            const suggested = registry.summarizeMetric(state.watcherDraft.metric);
+            if (suggested && metricId !== "custom_path") {
+                state.watcherDraft.name = suggested;
+                state.watcherNameInput.value = suggested;
+            }
+        }
+        renderMetricPickerList(state);
+        renderWatcherParams(state);
+        renderWatcherPreview(state);
+        renderWatcherErrors(state);
+    }
+
+    function renderMetricPickerList(state) {
+        const deps = resolveDeps(state.host);
+        const { doc, registry } = deps;
+        clearChildren(state.metricListEl);
+        if (!registry || typeof registry.searchMetrics !== "function") {
+            state.metricListEl.appendChild(makeEl(doc, "div", "CE-yanling-empty", "共享可读指标库未就绪"));
+            return;
+        }
+        const metrics = registry.searchMetrics(state.metricQuery, { categoryId: state.metricCategory });
+        if (metrics.length === 0) {
+            state.metricListEl.appendChild(makeEl(doc, "div", "CE-yanling-empty", "未匹配到符合关键词的监控指标"));
+            return;
+        }
+        const catTitleById = new Map((registry.getMetricCategories?.() || []).map(c => [c.id, c.title]));
+        const selectedId = state.watcherDraft.metric?.metricId || "";
+
+        for (const metric of metrics) {
+            const isSelected = metric.id === selectedId;
+            const row = makeEl(
+                doc,
+                "div",
+                isSelected ? "CE-yanling-block-item CE-yanling-watcher-metric-selected" : "CE-yanling-block-item",
+            );
+            const info = makeEl(doc, "div", "CE-yanling-block-info");
+
+            const titleLine = makeEl(doc, "div", "CE-yanling-block-title-row");
+            titleLine.appendChild(makeEl(doc, "span", "CE-yanling-block-title", metric.label));
+            titleLine.appendChild(
+                makeEl(doc, "span", "CE-yanling-badge CE-yanling-badge-cat", catTitleById.get(metric.category) || metric.category),
+            );
+            if (metric.id !== "custom_path") {
+                const sampleParams = isSelected
+                    ? state.watcherDraft.metric.params
+                    : (registry.getDefaultMetricParams?.(metric.id) || {});
+                const sample = registry.readMetric?.({ metricId: metric.id, params: sampleParams }, state.host);
+                if (sample) {
+                    titleLine.appendChild(
+                        makeEl(
+                            doc,
+                            "span",
+                            sample.missing
+                                ? "CE-yanling-watcher-chip CE-yanling-watcher-value-missing"
+                                : "CE-yanling-watcher-chip",
+                            sample.display,
+                        ),
+                    );
+                }
+            }
+            info.appendChild(titleLine);
+
+            if (metric.description) {
+                info.appendChild(makeEl(doc, "div", "CE-yanling-block-desc", metric.description));
+            }
+            row.appendChild(info);
+
+            const pickBtn = makeButton(
+                doc,
+                isSelected ? "已选择" : "选择指标",
+                isSelected ? "CE-yanling-btn CE-yanling-btn-primary dol-btn small" : "CE-yanling-btn dol-btn small",
+                { "data-action": "select-metric", "data-metric-id": metric.id },
+                () => selectMetricInDraft(state, metric.id),
+            );
+            row.appendChild(pickBtn);
+            state.metricListEl.appendChild(row);
+        }
+    }
+
+    function renderMetricParamControl(doc, paramDef, metricRef, onUpdated) {
+        const wrap = makeEl(doc, "label", "CE-yanling-param-field");
+        wrap.appendChild(makeEl(doc, "span", "CE-yanling-param-label", paramDef.label));
+
+        const currentVal = metricRef.params[paramDef.key] !== undefined ? metricRef.params[paramDef.key] : paramDef.default;
+
+        if (paramDef.type === "select") {
+            const sel = makeEl(doc, "select", "CE-yanling-select");
+            sel.setAttribute("data-metric-param-key", paramDef.key);
+            const opts = Array.isArray(paramDef.options) ? paramDef.options : [];
+            for (const optDef of opts) {
+                const opt = makeEl(doc, "option", "", typeof optDef === "object" ? optDef.label : String(optDef));
+                opt.value = typeof optDef === "object" ? String(optDef.value) : String(optDef);
+                sel.appendChild(opt);
+            }
+            sel.value = currentVal !== undefined ? String(currentVal) : "";
+            bindEvent(sel, "change", e => {
+                metricRef.params[paramDef.key] = String(e?.target?.value ?? sel.value ?? "");
+                onUpdated();
+            });
+            wrap.appendChild(sel);
+        } else if (paramDef.type === "boolean") {
+            const cb = makeEl(doc, "input", "CE-yanling-checkbox");
+            cb.type = "checkbox";
+            cb.checked = Boolean(currentVal);
+            cb.setAttribute("data-metric-param-key", paramDef.key);
+            bindEvent(cb, "change", e => {
+                metricRef.params[paramDef.key] = Boolean(e?.target?.checked ?? cb.checked);
+                onUpdated();
+            });
+            wrap.appendChild(cb);
+        } else if (paramDef.type === "number") {
+            const inp = makeEl(doc, "input", "CE-yanling-number-input");
+            inp.type = "number";
+            inp.value = currentVal !== undefined ? String(currentVal) : "0";
+            inp.setAttribute("data-metric-param-key", paramDef.key);
+            const syncNum = e => {
+                const raw = String(e?.target?.value ?? inp.value ?? "").trim();
+                if (!raw) return;
+                const num = Number(raw);
+                if (Number.isFinite(num)) {
+                    metricRef.params[paramDef.key] = num;
+                    onUpdated();
+                }
+            };
+            bindEvent(inp, "input", syncNum);
+            bindEvent(inp, "change", syncNum);
+            wrap.appendChild(inp);
+        } else {
+            const inp = makeEl(doc, "input", "CE-yanling-input");
+            inp.type = "text";
+            if (paramDef.placeholder) inp.placeholder = paramDef.placeholder;
+            inp.value = currentVal !== undefined ? String(currentVal) : "";
+            inp.setAttribute("data-metric-param-key", paramDef.key);
+            bindEvent(inp, "input", e => {
+                metricRef.params[paramDef.key] = String(e?.target?.value ?? inp.value ?? "");
+                onUpdated();
+            });
+            wrap.appendChild(inp);
+        }
+        return wrap;
+    }
+
+    function renderWatcherParams(state) {
+        const deps = resolveDeps(state.host);
+        const { doc, registry } = deps;
+        clearChildren(state.watcherParamsEl);
+
+        const metricRef = state.watcherDraft.metric;
+        const def = registry?.getMetric?.(metricRef?.metricId);
+        if (!def) {
+            state.watcherParamsEl.appendChild(makeEl(doc, "div", "CE-yanling-empty", "请先在上方选择一个监控指标。"));
+            return;
+        }
+        if (!Array.isArray(def.params) || def.params.length === 0) {
+            state.watcherParamsEl.appendChild(
+                makeEl(doc, "div", "CE-yanling-watcher-no-params", `已选指标「${def.label}」无需额外参数，可直接保存。`),
+            );
+            return;
+        }
+
+        const paramsRow = makeEl(doc, "div", "CE-yanling-step-params");
+        for (const pDef of def.params) {
+            paramsRow.appendChild(
+                renderMetricParamControl(doc, pDef, metricRef, () => {
+                    state.builderErrors = [];
+                    if (!state.watcherNameTouched && metricRef.metricId !== "custom_path" && registry?.summarizeMetric) {
+                        const suggested = registry.summarizeMetric(metricRef);
+                        if (suggested) {
+                            state.watcherDraft.name = suggested;
+                            state.watcherNameInput.value = suggested;
+                        }
+                    }
+                    renderWatcherPreview(state);
+                    renderWatcherErrors(state);
+                }),
+            );
+        }
+        state.watcherParamsEl.appendChild(paramsRow);
+    }
+
+    function renderWatcherPreview(state) {
+        const deps = resolveDeps(state.host);
+        const { doc, schema, registry } = deps;
+        clearChildren(state.watcherPreviewEl);
+
+        const draftItem = {
+            kind: "watcher",
+            name: state.watcherDraft.name,
+            metric: state.watcherDraft.metric,
+        };
+        const summary = schema?.summarizeYanling?.(draftItem, registry)
+            || `实时监控：${registry?.summarizeMetric?.(state.watcherDraft.metric) || "未选择指标"}`;
+        const reading = registry?.readMetric?.(state.watcherDraft.metric, state.host) || {
+            ok: false,
+            missing: true,
+            value: undefined,
+            display: "—",
+        };
+
+        const summaryLine = makeEl(doc, "div", "CE-yanling-watcher-preview-line");
+        summaryLine.appendChild(makeEl(doc, "span", "CE-yanling-badge CE-yanling-badge-kind-watcher", "状态监控"));
+        summaryLine.appendChild(makeEl(doc, "span", "CE-yanling-summary-text", summary));
+        state.watcherPreviewEl.appendChild(summaryLine);
+
+        const valLine = makeEl(doc, "div", "CE-yanling-watcher-preview-reading");
+        valLine.appendChild(makeEl(doc, "span", "CE-yanling-watcher-preview-label", "当前实时读数："));
+        valLine.appendChild(
+            makeEl(
+                doc,
+                "span",
+                reading.missing
+                    ? "CE-yanling-watcher-live-value CE-yanling-watcher-value-missing"
+                    : "CE-yanling-watcher-live-value",
+                reading.display,
+            ),
+        );
+        if (reading.ok === false && reading.error) {
+            valLine.appendChild(makeEl(doc, "span", "CE-yanling-watcher-preview-hint CE-yanling-error-item", `（${reading.error}）`));
+        } else if (reading.missing) {
+            valLine.appendChild(makeEl(doc, "span", "CE-yanling-watcher-preview-hint", "（目标变量尚未初始化或当前场景不可用，将安全显示占位符）"));
+        }
+        valLine.appendChild(
+            makeButton(
+                doc,
+                "刷新预览",
+                "CE-yanling-btn dol-btn tiny",
+                { "data-action": "refresh-watcher-preview" },
+                () => renderWatcherPreview(state),
+            ),
+        );
+        state.watcherPreviewEl.appendChild(valLine);
+    }
+
+    function renderWatcherErrors(state) {
+        const deps = resolveDeps(state.host);
+        const { doc } = deps;
+        clearChildren(state.watcherErrorsEl);
+        if (!state.builderErrors || state.builderErrors.length === 0) return;
+        for (const err of state.builderErrors) {
+            state.watcherErrorsEl.appendChild(makeEl(doc, "div", "CE-yanling-error-item", err));
+        }
+    }
+
+    function saveWatcherDraft(state) {
+        const deps = resolveDeps(state.host);
+        const { store } = deps;
+        if (!store) return;
+
+        const payload = {
+            name: state.watcherDraft.name,
+            description: state.watcherDraft.description,
+            kind: "watcher",
+            pinned: state.watcherDraft.pinned,
+            metric: {
+                metricId: String(state.watcherDraft.metric?.metricId || ""),
+                params: Object.assign({}, state.watcherDraft.metric?.params || {}),
+            },
+        };
+        const res = state.editingId
+            ? store.update(state.editingId, payload)
+            : store.create(payload);
+
+        if (!res.ok) {
+            state.builderErrors = Array.isArray(res.errors) && res.errors.length > 0 ? res.errors : ["保存失败，请检查监控配置"];
+            renderWatcherErrors(state);
+            return;
+        }
+
+        state.feedback = {
+            ok: true,
+            executionKind: "instant",
+            summary: state.editingId ? `已保存状态监控修改：「${res.item.name}」` : `已新建状态监控：「${res.item.name}」`,
+        };
+        closeBuilder(state);
+        renderFeedbackBar(state);
+        renderCardsList(state);
+        refreshSidebars(state.host);
+    }
+
     function renderBuilderSection(state) {
         const deps = resolveDeps(state.host);
         const { doc } = deps;
         clearChildren(state.builderWrapEl);
         if (!state.builderOpen) return;
+
+        if (state.builderMode === "watcher") {
+            clearChildren(state.watcherHeaderEl);
+            state.watcherHeaderEl.appendChild(
+                makeEl(doc, "span", "CE-yanling-builder-title", state.editingId ? "编辑状态监控" : "新建状态监控（共享中文指标库）"),
+            );
+
+            clearChildren(state.watcherFooterEl);
+            state.watcherFooterEl.appendChild(
+                makeButton(
+                    doc,
+                    state.editingId ? "保存修改" : "保存监控",
+                    "CE-yanling-btn CE-yanling-btn-primary dol-btn",
+                    { "data-action": "save-watcher-builder" },
+                    () => saveWatcherDraft(state),
+                ),
+            );
+            state.watcherFooterEl.appendChild(
+                makeButton(
+                    doc,
+                    "取消",
+                    "CE-yanling-btn dol-btn",
+                    { "data-action": "cancel-watcher-builder" },
+                    () => closeBuilder(state),
+                ),
+            );
+
+            syncMetricCategoryOptions(state);
+            renderMetricPickerList(state);
+            renderWatcherParams(state);
+            renderWatcherPreview(state);
+            renderWatcherErrors(state);
+
+            state.builderWrapEl.appendChild(state.watcherShellEl);
+            return;
+        }
 
         clearChildren(state.builderHeaderEl);
         state.builderHeaderEl.appendChild(
@@ -839,6 +1368,8 @@
         const res = runtime.executeAction(item, { host: state.host });
         state.feedback = res;
         renderFeedbackBar(state);
+        renderCardsList(state);
+        if (state.builderOpen && state.builderMode === "watcher") renderWatcherPreview(state);
         refreshSidebars(state.host);
     }
 
@@ -868,7 +1399,8 @@
                     "言灵是跨存档保存的一键指令：无需编写任何代码，选择积木即可组合成多步连招，并可钉选到左侧状态栏随时触发。",
                 ),
             );
-            emptyBox.appendChild(
+            const emptyActions = makeEl(doc, "div", "CE-yanling-card-actions");
+            emptyActions.appendChild(
                 makeButton(
                     doc,
                     "+ 新建第一条动作言灵",
@@ -877,6 +1409,16 @@
                     () => openBuilderForNew(state),
                 ),
             );
+            emptyActions.appendChild(
+                makeButton(
+                    doc,
+                    "+ 新建第一条状态监控",
+                    "CE-yanling-btn CE-yanling-btn-watcher dol-btn",
+                    { "data-action": "new-watcher-empty" },
+                    () => openWatcherBuilderForNew(state),
+                ),
+            );
+            emptyBox.appendChild(emptyActions);
             state.cardsWrapEl.appendChild(emptyBox);
             return;
         }
@@ -918,6 +1460,27 @@
             const summaryText = schema?.summarizeYanling?.(item, registry) || "";
             card.appendChild(makeEl(doc, "div", "CE-yanling-card-summary", summaryText));
 
+            if (item.kind === "watcher") {
+                const reading = registry?.readMetric?.(item.metric, state.host) || {
+                    ok: false,
+                    missing: true,
+                    display: "—",
+                };
+                const liveRow = makeEl(doc, "div", "CE-yanling-watcher-card-reading");
+                liveRow.appendChild(makeEl(doc, "span", "CE-yanling-watcher-card-reading-label", "当前实时值："));
+                liveRow.appendChild(
+                    makeEl(
+                        doc,
+                        "span",
+                        reading.missing
+                            ? "CE-yanling-watcher-live-value CE-yanling-watcher-value-missing"
+                            : "CE-yanling-watcher-live-value",
+                        reading.display,
+                    ),
+                );
+                card.appendChild(liveRow);
+            }
+
             if (item.description) {
                 card.appendChild(makeEl(doc, "div", "CE-yanling-card-desc", item.description));
             }
@@ -942,6 +1505,30 @@
                         "CE-yanling-btn CE-yanling-btn-primary dol-btn small",
                         { "data-action": "execute" },
                         () => executeCardAction(state, item),
+                    ),
+                );
+            } else if (item.kind === "watcher") {
+                actions.appendChild(
+                    makeButton(
+                        doc,
+                        "刷新读数",
+                        "CE-yanling-btn CE-yanling-btn-watcher dol-btn small",
+                        { "data-action": "preview-watcher" },
+                        () => {
+                            const latest = registry?.readMetric?.(item.metric, state.host) || {
+                                ok: false,
+                                missing: true,
+                                display: "—",
+                            };
+                            state.feedback = {
+                                ok: latest.ok !== false,
+                                executionKind: "instant",
+                                summary: `「${item.name}」当前实时值：${latest.display}`,
+                            };
+                            renderFeedbackBar(state);
+                            renderCardsList(state);
+                            refreshSidebars(state.host);
+                        },
                     ),
                 );
             } else if (item.kind === "code") {
@@ -1011,7 +1598,7 @@
                 ),
             );
 
-            if (item.kind === "action") {
+            if (item.kind === "action" || item.kind === "watcher") {
                 actions.appendChild(
                     makeButton(
                         doc,
@@ -1141,6 +1728,7 @@
     function renderMainPanel(container, host) {
         const deps = resolveDeps(host);
         if (!container || !deps.doc) return false;
+        ensureRuntimeSync(deps.host);
         let state = mainPanelStates.get(container);
         if (!state || state.rootEl.parentNode !== container) {
             state = createMainPanelViewState(container, deps);
@@ -1162,12 +1750,76 @@
     }
 
     // =========================================================================
+    // Built-in Sidebar Section: Compact Pinned State Watchers Strip (Ticket #5)
+    // =========================================================================
+    function renderPinnedWatchersSidebarSection(ctx) {
+        const { container, host, doc, store, schema, registry } = ctx || {};
+        if (!container || !doc || !store) return false;
+        const pinnedWatchers = store.list?.({ kind: "watcher", pinned: true }) || [];
+        if (pinnedWatchers.length === 0) return false;
+
+        const strip = makeEl(doc, "div", "CE-yanling-watcher-strip");
+        for (const item of pinnedWatchers) {
+            const reading = registry?.readMetric?.(item.metric, host) || {
+                ok: false,
+                missing: true,
+                display: "—",
+            };
+            const row = makeEl(doc, "div", "CE-yanling-watcher-row");
+            row.setAttribute("data-yanling-id", item.id);
+            row.setAttribute("data-metric-id", String(item.metric?.metricId || ""));
+            row.setAttribute("title", schema?.summarizeYanling?.(item, registry) || item.name);
+
+            row.appendChild(makeEl(doc, "span", "CE-yanling-watcher-label", item.name));
+            row.appendChild(
+                makeEl(
+                    doc,
+                    "span",
+                    reading.missing
+                        ? "CE-yanling-watcher-value CE-yanling-watcher-value-missing"
+                        : "CE-yanling-watcher-value",
+                    reading.display,
+                ),
+            );
+            strip.appendChild(row);
+        }
+        container.appendChild(strip);
+        return true;
+    }
+
+    registerSidebarSection("watchers", renderPinnedWatchersSidebarSection);
+
+    function ensureRuntimeSync(host) {
+        const h = resolveHost(host);
+        const runtime = h?.setup?.CEYanlingRuntime;
+        if (!runtime || typeof runtime.subscribe !== "function" || subscribedRuntimes.has(runtime)) {
+            return false;
+        }
+        subscribedRuntimes.add(runtime);
+        runtime.subscribe(ev => {
+            if (ev && ev.result) {
+                for (const container of Array.from(mountedSidebarContainers)) {
+                    const sState = sidebarStates.get(container);
+                    if (sState) sState.feedback = ev.result;
+                }
+                for (const container of Array.from(mountedMainContainers)) {
+                    const mState = mainPanelStates.get(container);
+                    if (mState) mState.feedback = ev.result;
+                }
+            }
+            refreshAll(h);
+        });
+        return true;
+    }
+
+    // =========================================================================
     // Sidebar Light View Renderer
     // =========================================================================
     function renderSidebar(container, host) {
         const deps = resolveDeps(host);
         const { doc, store, runtime, schema, registry } = deps;
         if (!container || !doc) return false;
+        ensureRuntimeSync(deps.host);
 
         let sState = sidebarStates.get(container);
         if (!sState) {
@@ -1184,6 +1836,7 @@
         clearChildren(container);
 
         // Extension hook sections for #5 (pinned watchers) & #6 (auto-guard status capsule)
+        let renderedSectionsCount = 0;
         for (const [sectionId, sectionFn] of customSidebarSections.entries()) {
             const slot = makeEl(doc, "div", `CE-yanling-sidebar-section CE-yanling-sidebar-section-${sectionId}`);
             try {
@@ -1199,6 +1852,7 @@
                 });
                 if (rendered !== false && slot.children.length > 0) {
                     container.appendChild(slot);
+                    renderedSectionsCount += 1;
                 }
             } catch (_) { /* isolate section errors */ }
         }
@@ -1210,14 +1864,17 @@
         const listWrap = makeEl(doc, "div", "CE-yanling-sidebar-list");
 
         if (pinnedActions.length === 0) {
-            listWrap.appendChild(
-                makeEl(
-                    doc,
-                    "div",
-                    "CE-yanling-sidebar-empty small-description",
-                    "暂无已钉选的言灵，点击「管理言灵」前往主面板配置。",
-                ),
-            );
+            if (renderedSectionsCount === 0) {
+                listWrap.appendChild(
+                    makeEl(
+                        doc,
+                        "div",
+                        "CE-yanling-sidebar-empty small-description",
+                        "暂无已钉选的言灵，点击「管理言灵」前往主面板配置。",
+                    ),
+                );
+                container.appendChild(listWrap);
+            }
         } else {
             for (const item of pinnedActions) {
                 if (item.kind === "code") {
@@ -1273,8 +1930,8 @@
                 );
                 listWrap.appendChild(btn);
             }
+            container.appendChild(listWrap);
         }
-        container.appendChild(listWrap);
 
         // Compact sidebar execution feedback + quick Undo
         const lastFeedback = sState.feedback || runtime?.getLastResult?.();
@@ -1356,6 +2013,9 @@
             renderFeedbackBar(state);
             if (state.activeView === "mine") {
                 renderCardsList(state);
+                if (state.builderOpen && state.builderMode === "watcher") {
+                    renderWatcherPreview(state);
+                }
                 renderAdvancedSection(state);
             }
         }
@@ -1368,12 +2028,13 @@
 
     function installPassageSync(host) {
         const h = resolveHost(host);
+        ensureRuntimeSync(h);
         if (!h || !h.document || typeof h.jQuery !== "function") return false;
         const ns = ".CEYanlingUI";
         h.jQuery(h.document)
             .off(":passagedisplay" + ns)
             .on(":passagedisplay" + ns, () => {
-                refreshSidebars(h);
+                refreshAll(h);
             });
         return true;
     }

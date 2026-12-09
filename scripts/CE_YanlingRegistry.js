@@ -146,6 +146,86 @@
         { value: "Night Monster", label: "梦魇 (Night Monster)" },
     ]);
 
+    // All 8 canonical DoL 0.5.13.8 Persistent Semi-Named NPCs (from variables-static.twee setup.perName)
+    const PERSISTENT_NPC_OPTIONS = Object.freeze([
+        { value: "anxious_guard", label: "焦虑狱警 (Anxious Guard)", prisonKey: "anxious", defaultTitle: "焦虑狱警", loveAlias: "信任" },
+        { value: "hacker", label: "黑客米奇 (Mickey / Hacker)", prisonKey: null, defaultTitle: "黑客米奇", loveAlias: "委托进度" },
+        { value: "manager", label: "办公室经理 (Office Manager)", prisonKey: null, defaultTitle: "办公室经理", loveAlias: "好感" },
+        { value: "methodical_guard", label: "严谨狱警 (Methodical Guard)", prisonKey: "methodical", defaultTitle: "严谨狱警", loveAlias: "信任" },
+        { value: "relaxed_guard", label: "悠闲狱警 (Relaxed Guard)", prisonKey: "relaxed", defaultTitle: "悠闲狱警", loveAlias: "信任" },
+        { value: "scarred_inmate", label: "疤面囚犯 (Scarred Inmate)", prisonKey: "scarred", defaultTitle: "疤面囚犯", loveAlias: "好感" },
+        { value: "tattooed_inmate", label: "纹身囚犯 (Tattooed Inmate)", prisonKey: "tattooed", defaultTitle: "纹身囚犯", loveAlias: "兴趣" },
+        { value: "veteran_guard", label: "资深狱警 (Veteran Guard)", prisonKey: "veteran", defaultTitle: "资深狱警", loveAlias: "信任" },
+    ]);
+
+    const ALL_NPC_OPTIONS = Object.freeze([
+        ...NAMED_NPC_OPTIONS,
+        ...PERSISTENT_NPC_OPTIONS.map(p => ({ value: p.value, label: p.label })),
+    ]);
+
+    const METRIC_CATEGORIES = Object.freeze([
+        Object.freeze({ id: "core_stats", title: "核心状态与生理", description: "疼痛、压力、创伤、疲劳、兴奋、自控、纯洁、意识、醉酒药物、氧气与外貌体格" }),
+        Object.freeze({ id: "clothing_items", title: "衣物与随身道具", description: "四部位衣物湿度、全身穿戴耐久、防狼喷雾、避孕套与随身润滑剂" }),
+        Object.freeze({ id: "economy_bailey", title: "经济、房租与打手", description: "金钱、贝利本期房租、剩余交租天数、打手怒火与累计欠款" }),
+        Object.freeze({ id: "npc_relations", title: "全 40 位角色关系", description: "覆盖全部 32 位具名 NPC 与 8 位持久化角色的好感、信任、性欲、支配、愤怒等" }),
+        Object.freeze({ id: "transformations", title: "8 条转化等级", description: "天使、堕天使、恶魔、狼、猫、奶牛、哈比与狐狸的转化等级与点数" }),
+        Object.freeze({ id: "crime", title: "犯罪度与通缉", description: "当前总犯罪证据、历史档案及各罪名单项犯罪度" }),
+        Object.freeze({ id: "fame_reputation", title: "9 大区域声望与名声", description: "农场、狼群、校园、疯人院、监狱、码头、海盗、收容所、孤儿院与 13 项全镇名声" }),
+        Object.freeze({ id: "time_scene", title: "时间、天气与场景", description: "当前场景名、所在区域、时钟、日期季节、天气温度、血月与节日状态" }),
+        Object.freeze({ id: "custom", title: "自定义变量路径", description: "面向进阶玩家的只读变量路径监控（缺失自动占位，严格拦截原型链访问）" }),
+    ]);
+
+    const NPC_METRIC_STAT_OPTIONS = Object.freeze([
+        { value: "love", label: "好感 / 关系主值 (love)" },
+        { value: "lust", label: "性欲 (lust)" },
+        { value: "dom", label: "支配度 (dom)" },
+        { value: "rage", label: "愤怒 (rage)" },
+        { value: "trust", label: "信任 (trust)" },
+        { value: "jealousy", label: "嫉妒 (jealousy)" },
+        { value: "trauma", label: "创伤 (trauma)" },
+        { value: "purity", label: "纯洁度 (purity · 悉尼)" },
+        { value: "corruption", label: "堕落度 (corruption · 悉尼)" },
+    ]);
+
+    // All 10 canonical DoL 0.5.13.8 crime keys (from variables-static.twee setup.crimeNames)
+    const CRIME_TYPE_OPTIONS = Object.freeze([
+        { value: "thievery", label: "盗窃 (thievery)" },
+        { value: "petty", label: "小偷小摸 (petty)" },
+        { value: "assault", label: "袭击 (assault)" },
+        { value: "prostitution", label: "卖淫 (prostitution)" },
+        { value: "exposure", label: "猥亵暴露 (exposure)" },
+        { value: "resisting", label: "拒捕 (resisting)" },
+        { value: "trespassing", label: "非法入侵 (trespassing)" },
+        { value: "destruction", label: "破坏财产 (destruction)" },
+        { value: "coercion", label: "胁迫 (coercion)" },
+        { value: "obstruction", label: "妨碍司法 (obstruction)" },
+    ]);
+
+    const CRIME_FIELD_OPTIONS = Object.freeze([
+        { value: "current", label: "当前证据 (current)" },
+        { value: "history", label: "历史档案 (history)" },
+        { value: "count", label: "当前次数 (count)" },
+        { value: "daily", label: "今日增量 (daily)" },
+        { value: "countHistory", label: "历史次数 (countHistory)" },
+    ]);
+
+    // All 13 canonical DoL 0.5.13.8 V.fame keys (from variables-start.twee)
+    const FAME_TYPE_OPTIONS = Object.freeze([
+        { value: "sex", label: "性爱名声 (sex)" },
+        { value: "prostitution", label: "卖淫名声 (prostitution)" },
+        { value: "rape", label: "受侵名声 (rape)" },
+        { value: "bestiality", label: "兽交名声 (bestiality)" },
+        { value: "exhibitionism", label: "暴露名声 (exhibitionism)" },
+        { value: "pregnancy", label: "怀孕名声 (pregnancy)" },
+        { value: "impreg", label: "致孕名声 (impreg)" },
+        { value: "scrap", label: "格斗名声 (scrap)" },
+        { value: "good", label: "善良名声 (good)" },
+        { value: "business", label: "商业名声 (business)" },
+        { value: "pimp", label: "皮条名声 (pimp)" },
+        { value: "social", label: "社交名声 (social)" },
+        { value: "model", label: "模特名声 (model)" },
+    ]);
+
     const NPC_STAT_OPTIONS = Object.freeze([
         { value: "love", label: "好感 / 爱意 (love)", min: -100, max: 200 },
         { value: "lust", label: "性欲 (lust)", min: 0, max: 100 },
@@ -1265,7 +1345,1349 @@
         return block.title || block.id;
     }
 
-    // Extension seam for Ticket #5 (Shared Readable Metrics Library)
+    // =========================================================================
+    // Shared Readable Metrics Library (Ticket #5 — single source of truth for #5 & #6)
+    // =========================================================================
+    const MISSING_PLACEHOLDER = "—";
+    const FORBIDDEN_PATH_SEGMENTS = new Set([
+        "__proto__",
+        "constructor",
+        "prototype",
+        "__defineGetter__",
+        "__defineSetter__",
+        "__lookupGetter__",
+        "__lookupSetter__",
+    ]);
+
+    const EXTRA_CORE_STAT_DEFS = Object.freeze([
+        { value: "allure", label: "魅惑 / 吸引力", min: 0, maxVar: null, maxDefault: 8000, keywords: ["魅惑", "吸引力", "魅力", "allure"] },
+        { value: "physique", label: "体格", min: 0, maxVar: "physiquemax", maxDefault: 20000, keywords: ["体格", "体力", "强壮", "physique"] },
+        { value: "willpower", label: "意志力", min: 0, maxVar: "willpowermax", maxDefault: 1000, keywords: ["意志", "意志力", "willpower"] },
+        { value: "beauty", label: "容貌 / 美貌", min: 0, maxVar: "beautymax", maxDefault: 10000, keywords: ["容貌", "美貌", "颜值", "beauty"] },
+    ]);
+
+    const ALL_CORE_METRIC_DEFS = Object.freeze([
+        ...CORE_STAT_DEFS,
+        ...EXTRA_CORE_STAT_DEFS,
+    ]);
+
+    const WET_SLOT_METRIC_DEFS = Object.freeze([
+        { id: "upperwet", label: "上衣湿度", keywords: ["上衣", "外衣", "湿度", "湿身", "upperwet"] },
+        { id: "lowerwet", label: "下装湿度", keywords: ["下装", "裤子", "裙子", "湿度", "湿身", "lowerwet"] },
+        { id: "underupperwet", label: "上身内衣湿度", keywords: ["内衣", "胸衣", "湿度", "湿身", "underupperwet"] },
+        { id: "underlowerwet", label: "内裤湿度", keywords: ["内裤", "下着", "湿度", "湿身", "underlowerwet"] },
+    ]);
+
+    const WORN_INTEGRITY_SLOT_DEFS = Object.freeze([
+        { id: "worn_upper_integrity", slot: "upper", shortLabel: "上衣", label: "上衣耐久", keywords: ["上衣", "外衣", "耐久", "破损", "upper", "integrity"] },
+        { id: "worn_lower_integrity", slot: "lower", shortLabel: "下装", label: "下装耐久", keywords: ["下装", "裤子", "裙子", "耐久", "破损", "lower", "integrity"] },
+        { id: "worn_under_upper_integrity", slot: "under_upper", shortLabel: "上身内衣", label: "上身内衣耐久", keywords: ["内衣", "胸衣", "耐久", "破损", "under_upper", "integrity"] },
+        { id: "worn_under_lower_integrity", slot: "under_lower", shortLabel: "内裤", label: "内裤耐久", keywords: ["内裤", "下着", "耐久", "破损", "under_lower", "integrity"] },
+    ]);
+
+    const INTEGRITY_SCAN_SLOTS = Object.freeze([
+        { slot: "over_upper", label: "外套上装" },
+        { slot: "over_lower", label: "外套下装" },
+        { slot: "upper", label: "上衣" },
+        { slot: "lower", label: "下装" },
+        { slot: "under_upper", label: "上身内衣" },
+        { slot: "under_lower", label: "内裤" },
+    ]);
+
+    const THUG_ANGER_LABELS = Object.freeze({
+        0: "搜寻中",
+        1: "专注搜寻",
+        2: "烦躁",
+        3: "优先抓捕",
+        4: "结仇追踪",
+        5: "头号目标",
+    });
+
+    const TRANSFORM_METRIC_DEFS = Object.freeze([
+        { id: "transform_angel", label: "天使转化等级", levelVar: "angel", buildVar: "angelbuild", maxLevel: 6, keywords: ["天使", "转化", "光环", "翅膀", "angel"] },
+        { id: "transform_fallenangel", label: "堕天使转化等级", levelVar: "fallenangel", buildVar: "fallenbuild", maxLevel: 3, keywords: ["堕天使", "堕落天使", "转化", "fallen", "fallenangel"] },
+        { id: "transform_demon", label: "恶魔转化等级", levelVar: "demon", buildVar: "demonbuild", maxLevel: 6, keywords: ["恶魔", "转化", "犄角", "尾巴", "demon"] },
+        { id: "transform_wolf", label: "狼转化等级", levelVar: "wolfgirl", buildVar: "wolfbuild", maxLevel: 6, keywords: ["狼", "狼人", "狼耳", "转化", "wolf", "wolfgirl"] },
+        { id: "transform_cat", label: "猫转化等级", levelVar: "cat", buildVar: "catbuild", maxLevel: 6, keywords: ["猫", "猫娘", "猫耳", "转化", "cat"] },
+        { id: "transform_cow", label: "奶牛转化等级", levelVar: "cow", buildVar: "cowbuild", maxLevel: 6, keywords: ["奶牛", "牛角", "牛耳", "转化", "cow"] },
+        { id: "transform_bird", label: "哈比 / 鸟转化等级", levelVar: "harpy", buildVar: "birdbuild", maxLevel: 6, keywords: ["哈比", "鸟", "鸟人", "羽翼", "转化", "bird", "harpy"] },
+        { id: "transform_fox", label: "狐狸转化等级", levelVar: "fox", buildVar: "foxbuild", maxLevel: 6, keywords: ["狐狸", "狐耳", "狐尾", "转化", "fox"] },
+    ]);
+
+    const LOCATION_ZH_LABELS = Object.freeze({
+        town: "城镇",
+        home: "孤儿院",
+        school: "学校",
+        forest: "森林",
+        lake: "湖泊",
+        lake_ruin: "湖底遗迹",
+        prison: "监狱",
+        asylum: "疯人院",
+        moor: "荒原",
+        sea: "大海",
+        beach: "海滩",
+        alley: "小巷",
+        park: "公园",
+        farm: "农场",
+        alex_farm: "艾利克斯农场",
+        livestock: "畜牧场",
+        sewers: "下水道",
+        drain: "排水道",
+        temple: "圣殿",
+        brothel: "妓院",
+        strip_club: "脱衣舞俱乐部",
+        pub: "酒吧",
+        cafe: "咖啡馆",
+        docks: "码头",
+        hospital: "医院",
+        police_station: "警察局",
+        museum: "博物馆",
+        shopping_centre: "购物中心",
+        spa: "水疗中心",
+        office: "写字楼",
+        dance_studio: "舞蹈室",
+        arcade: "游戏厅",
+        cabin: "伊甸小屋",
+        wolf_cave: "狼穴",
+        tower: "鸟塔",
+        pirate_ship: "海盗船",
+        pound: "流浪狗收容所",
+        island: "孤岛",
+        tentworld: "触手异境",
+        underground: "地下室",
+        landfill: "垃圾场",
+        compound: "麋鹿大院",
+        estate: "庄园",
+        flats: "巴布街公寓",
+        banner: "主界面",
+    });
+
+    const SEASON_ZH_LABELS = Object.freeze({
+        spring: "春季",
+        summer: "夏季",
+        autumn: "秋季",
+        winter: "冬季",
+    });
+
+    const DAY_STATE_ZH_LABELS = Object.freeze({
+        dawn: "黎明",
+        day: "白天",
+        dusk: "黄昏",
+        night: "夜晚",
+    });
+
+    const WEEKDAY_ZH_LABELS = Object.freeze({
+        Sunday: "周日",
+        Monday: "周一",
+        Tuesday: "周二",
+        Wednesday: "周三",
+        Thursday: "周四",
+        Friday: "周五",
+        Saturday: "周六",
+    });
+
+    const WEATHER_ZH_LABELS = Object.freeze({
+        clear: "晴朗",
+        lightClouds: "少云",
+        heavyClouds: "多云 / 阴天",
+        overcast: "阴沉",
+        lightPrecipitation: "小雨 / 小雪",
+        heavyPrecipitation: "大雨 / 大雪",
+        thunderStorm: "雷暴",
+        rain: "下雨",
+        snow: "下雪",
+        bloodMoon: "血月",
+    });
+
+    function makeReading(value, display, extra) {
+        return Object.assign(
+            {
+                __isMetricReading: true,
+                ok: true,
+                missing: false,
+                value,
+                display: display === undefined || display === null ? String(value) : String(display),
+            },
+            extra || {},
+        );
+    }
+
+    function makeMissingReading(extra) {
+        return Object.assign(
+            {
+                __isMetricReading: true,
+                ok: true,
+                missing: true,
+                value: undefined,
+                display: MISSING_PLACEHOLDER,
+            },
+            extra || {},
+        );
+    }
+
+    function makeErrorReading(error, extra) {
+        return Object.assign(
+            {
+                __isMetricReading: true,
+                ok: false,
+                missing: true,
+                value: undefined,
+                display: MISSING_PLACEHOLDER,
+                error: String(error || "读取失败"),
+            },
+            extra || {},
+        );
+    }
+
+    function readFiniteNum(val) {
+        if (val === undefined || val === null || val === "") return null;
+        if (typeof val === "boolean") return null;
+        const num = Number(val);
+        return Number.isFinite(num) ? num : null;
+    }
+
+    function roundPoundsFromPence(pence) {
+        return Math.round(pence) / 100;
+    }
+
+    function parseCustomDotPath(rawPath) {
+        if (typeof rawPath !== "string") {
+            return { ok: false, blocked: false, error: "变量路径不能为空" };
+        }
+        let cleaned = rawPath.trim();
+        if (!cleaned) {
+            return { ok: false, blocked: false, error: "变量路径不能为空" };
+        }
+        if (cleaned.startsWith("V.")) cleaned = cleaned.slice(2);
+        else if (cleaned.startsWith("$")) cleaned = cleaned.slice(1);
+
+        if (!cleaned || /\s/.test(cleaned)) {
+            return { ok: false, blocked: false, error: "变量路径格式无效" };
+        }
+
+        // Convert simple bracket indices like foo[0].bar or foo['bar'] into dot segments
+        const normalized = cleaned.replace(/\[(?:'([^']+)'|"([^"]+)"|(\d+))\]/g, (_, sq, dq, idx) => `.${sq ?? dq ?? idx}`);
+        if (normalized.includes("[") || normalized.includes("]")) {
+            return { ok: false, blocked: false, error: "不支持复杂的括号表达式" };
+        }
+
+        const segments = normalized.split(".");
+        if (segments.length === 0 || segments.some(seg => !seg)) {
+            return { ok: false, blocked: false, error: "变量路径包含空片段" };
+        }
+        if (segments.some(seg => FORBIDDEN_PATH_SEGMENTS.has(seg))) {
+            return { ok: false, blocked: true, error: "禁止访问原型链属性" };
+        }
+        if (segments.some(seg => !/^[A-Za-z0-9_$-]+$/.test(seg))) {
+            return { ok: false, blocked: false, error: "变量路径包含非法字符" };
+        }
+        return { ok: true, blocked: false, segments };
+    }
+
+    function formatCustomValue(val) {
+        if (val === undefined || val === null) return MISSING_PLACEHOLDER;
+        const t = typeof val;
+        if (t === "boolean") return val ? "是" : "否";
+        if (t === "number") return Number.isFinite(val) ? String(val) : MISSING_PLACEHOLDER;
+        if (t === "string") return val.length > 0 ? val : "（空）";
+        if (Array.isArray(val)) {
+            if (val.length === 0) return "数组 (0 项)";
+            const allSimple = val.length <= 3 && val.every(x => x === null || ["string", "number", "boolean"].includes(typeof x));
+            return allSimple ? `[${val.map(x => String(x)).join(", ")}]` : `数组 (${val.length} 项)`;
+        }
+        if (t === "object") {
+            return `对象 (${Object.keys(val).length} 键)`;
+        }
+        return MISSING_PLACEHOLDER;
+    }
+
+    function readCustomDotPath(host, rawPath) {
+        const parsed = parseCustomDotPath(rawPath);
+        if (!parsed.ok) {
+            return makeErrorReading(parsed.error, { blocked: Boolean(parsed.blocked) });
+        }
+        const V = getHostVars(host);
+        if (!V || typeof V !== "object") {
+            return makeMissingReading();
+        }
+        let cur = V;
+        for (const seg of parsed.segments) {
+            if (cur === null || cur === undefined || typeof cur !== "object") {
+                return makeMissingReading();
+            }
+            if (!Object.prototype.hasOwnProperty.call(cur, seg)) {
+                return makeMissingReading();
+            }
+            cur = cur[seg];
+        }
+        if (cur === undefined || cur === null) {
+            return makeMissingReading();
+        }
+        if (typeof cur === "function") {
+            return makeErrorReading("不支持读取函数类型", { blocked: true });
+        }
+        if (typeof cur === "number" && !Number.isFinite(cur)) {
+            return makeMissingReading();
+        }
+        if (Array.isArray(cur)) {
+            return makeReading(cur.length, formatCustomValue(cur));
+        }
+        if (typeof cur === "object") {
+            return makeReading(Object.keys(cur).length, formatCustomValue(cur));
+        }
+        return makeReading(cur, formatCustomValue(cur));
+    }
+
+    function resolvePersistentNpcDef(npcKey) {
+        return PERSISTENT_NPC_OPTIONS.find(p => p.value === npcKey) || null;
+    }
+
+    function readPersistentNpcStat(host, npcKey, statKey) {
+        const V = getHostVars(host);
+        const def = resolvePersistentNpcDef(npcKey);
+        if (!V || !def) return makeMissingReading();
+        const perObj = V.per_npc && typeof V.per_npc === "object" ? V.per_npc[npcKey] : null;
+        const primaryStats = new Set(["love", "trust", "relation"]);
+
+        if (primaryStats.has(statKey)) {
+            if (def.prisonKey) {
+                const prisonVal = readFiniteNum(V.prison?.[def.prisonKey]);
+                if (prisonVal !== null) {
+                    return makeReading(prisonVal, `${prisonVal} / 100（${def.loveAlias}）`);
+                }
+            } else if (npcKey === "manager") {
+                const mgrLove = readFiniteNum(V.managerLove);
+                if (mgrLove !== null) {
+                    return makeReading(mgrLove, `${mgrLove}（${def.loveAlias}）`);
+                }
+            } else if (npcKey === "hacker") {
+                const directHacker = readFiniteNum(perObj?.[statKey]);
+                if (directHacker !== null) {
+                    return makeReading(directHacker, String(directHacker));
+                }
+                if (Array.isArray(V.pubfame?.tasksDone)) {
+                    const done = V.pubfame.tasksDone.length;
+                    const statusMap = {
+                        ready: "可接委托",
+                        accepted: "进行中",
+                        done: "可交付",
+                        finished: "冷却中",
+                        hiding: "躲藏中",
+                    };
+                    const statusLabel = statusMap[V.pubfame.status] || "";
+                    return makeReading(done, statusLabel ? `完成 ${done} 项（${statusLabel}）` : `完成 ${done} 项`);
+                }
+                const hackStage = readFiniteNum(V.pub_hack_job);
+                if (hackStage !== null) {
+                    return makeReading(hackStage, `阶段 ${hackStage}`);
+                }
+            }
+        }
+
+        if (perObj && typeof perObj === "object" && Object.prototype.hasOwnProperty.call(perObj, statKey)) {
+            const val = readFiniteNum(perObj[statKey]);
+            if (val !== null) return makeReading(val, String(val));
+            if (typeof perObj[statKey] === "string" && perObj[statKey]) {
+                return makeReading(perObj[statKey], perObj[statKey]);
+            }
+        }
+        return makeMissingReading();
+    }
+
+    function readCrimeSum(host, field) {
+        const V = getHostVars(host);
+        if (!V || !V.crime || typeof V.crime !== "object") return makeMissingReading();
+        let total = 0;
+        let foundAny = false;
+        for (const opt of CRIME_TYPE_OPTIONS) {
+            const entry = V.crime[opt.value];
+            if (entry && typeof entry === "object") {
+                const num = readFiniteNum(entry[field]);
+                if (num !== null) {
+                    total += num;
+                    foundAny = true;
+                }
+            }
+        }
+        if (!foundAny) return makeMissingReading();
+        const rounded = Math.round(total);
+        const suffix = field === "current" && rounded >= 1000 ? "（达到通缉线）" : "";
+        return makeReading(rounded, `${rounded}${suffix}`);
+    }
+
+    function getPassageZhLabel(host, passage) {
+        if (!passage) return "";
+        const map = host?.CE_LOCATION_LABELS_ZH_CN?.labels
+            || (typeof globalThis !== "undefined" ? globalThis.CE_LOCATION_LABELS_ZH_CN?.labels : null);
+        if (map && Object.prototype.hasOwnProperty.call(map, passage)) {
+            return map[passage];
+        }
+        return "";
+    }
+
+    function buildBuiltinMetrics() {
+        const list = [];
+
+        // 1. Core stats & physiology (16 metrics)
+        for (const def of ALL_CORE_METRIC_DEFS) {
+            list.push({
+                id: def.value,
+                category: "core_stats",
+                label: def.label,
+                description: `实时查看当前${def.label}数值（$${def.value}）。`,
+                keywords: ["核心", "状态", "生理", def.label, def.value, ...(def.keywords || [])],
+                params: [],
+                read(host) {
+                    const V = getHostVars(host);
+                    if (!V) return makeMissingReading();
+                    const val = readFiniteNum(V[def.value]);
+                    if (val === null) return makeMissingReading();
+                    const maxVal = def.maxVar ? readFiniteNum(V[def.maxVar]) ?? def.maxDefault : def.maxDefault;
+                    const display = maxVal ? `${Math.round(val)} / ${Math.round(maxVal)}` : String(Math.round(val));
+                    return makeReading(val, display);
+                },
+                format(val) {
+                    return def.maxDefault ? `${Math.round(val)} / ${def.maxDefault}` : String(val);
+                },
+            });
+        }
+
+        // 2. Clothing wetness, integrity & items
+        list.push({
+            id: "clothing_wetness_max",
+            category: "clothing_items",
+            label: "衣物最高湿度",
+            description: "汇总上衣、下装与上下内衣四部位的最高湿度（0–200，200 为完全湿透）。",
+            keywords: ["衣物", "湿度", "湿身", "湿透", "烘干", "wet", "wetness"],
+            params: [],
+            read(host) {
+                const V = getHostVars(host);
+                if (!V) return makeMissingReading();
+                const vals = WET_SLOT_METRIC_DEFS
+                    .map(d => ({ label: d.label.replace("湿度", ""), val: readFiniteNum(V[d.id]) }))
+                    .filter(item => item.val !== null);
+                if (vals.length === 0) return makeMissingReading();
+                vals.sort((a, b) => b.val - a.val);
+                const top = vals[0];
+                const pct = Math.round(clampNum((top.val / 200) * 100, 0, 100));
+                return makeReading(top.val, top.val > 0 ? `${Math.round(top.val)} / 200（${top.label} ${pct}%）` : "0 / 200（干燥）");
+            },
+            format: val => `${Math.round(val)} / 200`,
+        });
+
+        for (const slotDef of WET_SLOT_METRIC_DEFS) {
+            list.push({
+                id: slotDef.id,
+                category: "clothing_items",
+                label: slotDef.label,
+                description: `查看${slotDef.label}（$${slotDef.id}，范围 0–200）。`,
+                keywords: ["衣物", ...slotDef.keywords],
+                params: [],
+                read(host) {
+                    const V = getHostVars(host);
+                    if (!V) return makeMissingReading();
+                    const val = readFiniteNum(V[slotDef.id]);
+                    if (val === null) return makeMissingReading();
+                    return makeReading(val, `${Math.round(val)} / 200`);
+                },
+                format: val => `${Math.round(val)} / 200`,
+            });
+        }
+
+        list.push({
+            id: "clothing_integrity_min",
+            category: "clothing_items",
+            label: "穿戴衣物最低耐久",
+            description: "扫描当前身上所有已穿戴衣物，显示耐久度最低部位（便于判断是否需要修补）。",
+            keywords: ["衣物", "耐久", "破损", "修复", "修补", "最低", "integrity", "worn"],
+            params: [],
+            read(host) {
+                const V = getHostVars(host);
+                if (!V || !V.worn || typeof V.worn !== "object") return makeMissingReading();
+                let lowest = null;
+                for (const { slot, label } of INTEGRITY_SCAN_SLOTS) {
+                    const item = V.worn[slot];
+                    if (!item || typeof item !== "object") continue;
+                    if (item.variable === "naked" || item.name === "naked") continue;
+                    const cur = readFiniteNum(item.integrity);
+                    if (cur === null) continue;
+                    const max = readFiniteNum(item.integrity_max);
+                    if (!lowest || cur < lowest.cur) {
+                        lowest = { cur, max, label };
+                    }
+                }
+                if (!lowest) return makeMissingReading();
+                const display = lowest.max
+                    ? `${Math.round(lowest.cur)} / ${Math.round(lowest.max)}（${lowest.label}）`
+                    : `${Math.round(lowest.cur)}（${lowest.label}）`;
+                return makeReading(lowest.cur, display);
+            },
+            format: val => String(Math.round(val)),
+        });
+
+        for (const wornDef of WORN_INTEGRITY_SLOT_DEFS) {
+            list.push({
+                id: wornDef.id,
+                category: "clothing_items",
+                label: wornDef.label,
+                description: `查看当前穿戴${wornDef.shortLabel}的耐久度（$worn.${wornDef.slot}.integrity）。`,
+                keywords: ["衣物", ...wornDef.keywords],
+                params: [],
+                read(host) {
+                    const V = getHostVars(host);
+                    const item = V?.worn?.[wornDef.slot];
+                    if (!item || typeof item !== "object") return makeMissingReading();
+                    if (item.variable === "naked" || item.name === "naked") {
+                        return makeMissingReading();
+                    }
+                    const cur = readFiniteNum(item.integrity);
+                    if (cur === null) return makeMissingReading();
+                    const max = readFiniteNum(item.integrity_max);
+                    return makeReading(cur, max ? `${Math.round(cur)} / ${Math.round(max)}` : String(Math.round(cur)));
+                },
+                format: val => String(Math.round(val)),
+            });
+        }
+
+        list.push({
+            id: "spray",
+            category: "clothing_items",
+            label: "防狼喷雾次数",
+            description: "查看当前剩余防狼喷雾次数与上限（$spray / $spraymax）。",
+            keywords: ["喷雾", "防狼喷雾", "辣椒水", "道具", "spray", "spraymax"],
+            params: [],
+            read(host) {
+                const V = getHostVars(host);
+                if (!V) return makeMissingReading();
+                const cur = readFiniteNum(V.spray);
+                if (cur === null) return makeMissingReading();
+                const max = readFiniteNum(V.spraymax);
+                return makeReading(cur, max !== null ? `${Math.trunc(cur)} / ${Math.trunc(max)}` : String(Math.trunc(cur)));
+            },
+            format: val => `${Math.trunc(val)} 次`,
+        });
+
+        list.push({
+            id: "condoms",
+            category: "clothing_items",
+            label: "避孕套数量",
+            description: "查看随身携带的避孕套数量（$condoms）。",
+            keywords: ["避孕套", "安全套", "道具", "condom", "condoms"],
+            params: [],
+            read(host) {
+                const V = getHostVars(host);
+                if (!V) return makeMissingReading();
+                const cur = readFiniteNum(V.condoms);
+                if (cur === null) return makeMissingReading();
+                return makeReading(cur, `${Math.trunc(cur)} 个`);
+            },
+            format: val => `${Math.trunc(val)} 个`,
+        });
+
+        list.push({
+            id: "lube",
+            category: "clothing_items",
+            label: "随身润滑剂",
+            description: "统计随身情趣道具栏中的润滑剂瓶数与剩余可用次数（$player.inventory.sextoys.lube）。",
+            keywords: ["润滑剂", "润滑液", "道具", "lube", "sextoys"],
+            params: [],
+            read(host) {
+                const V = getHostVars(host);
+                const lubeArr = V?.player?.inventory?.sextoys?.lube;
+                if (!Array.isArray(lubeArr)) {
+                    if (V?.player?.inventory?.sextoys && typeof V.player.inventory.sextoys === "object") {
+                        return makeReading(0, "0 瓶");
+                    }
+                    return makeMissingReading();
+                }
+                const bottles = lubeArr.length;
+                const totalUses = lubeArr.reduce((sum, item) => sum + Math.max(0, Math.trunc(readFiniteNum(item?.uses) ?? 0)), 0);
+                return makeReading(bottles, bottles > 0 ? `${bottles} 瓶（余 ${totalUses} 次）` : "0 瓶");
+            },
+            format: val => `${Math.trunc(val)} 瓶`,
+        });
+
+        // 3. Economy, Bailey rent & thugs
+        list.push({
+            id: "money",
+            category: "economy_bailey",
+            label: "当前金钱 (£)",
+            description: "以英镑（£）为单位查看当前持有现金（自动由 $money 便士换算）。",
+            keywords: ["金钱", "钱", "现金", "英镑", "经济", "money", "cash"],
+            params: [],
+            read(host) {
+                const V = getHostVars(host);
+                const pence = readFiniteNum(V?.money);
+                if (pence === null) return makeMissingReading();
+                const pounds = roundPoundsFromPence(pence);
+                return makeReading(pounds, formatPounds(pence));
+            },
+            format: val => formatPounds(Number(val) * 100),
+        });
+
+        list.push({
+            id: "rent_money",
+            category: "economy_bailey",
+            label: "贝利本期房租 (£)",
+            description: "以英镑（£）为单位查看本期贝利索要房租金额（$rentMoney）。",
+            keywords: ["贝利", "房租", "租金", "经济", "bailey", "rent", "rentMoney"],
+            params: [],
+            read(host) {
+                const V = getHostVars(host);
+                const pence = readFiniteNum(V?.rentMoney);
+                if (pence === null) return makeMissingReading();
+                const pounds = roundPoundsFromPence(pence);
+                return makeReading(pounds, formatPounds(pence));
+            },
+            format: val => formatPounds(Number(val) * 100),
+        });
+
+        list.push({
+            id: "rent_time",
+            category: "economy_bailey",
+            label: "贝利交租剩余天数",
+            description: "查看距离贝利下次收租的剩余天数（$rentTime，≤0 表示已到期或逾期）。",
+            keywords: ["贝利", "房租", "天数", "到期", "逾期", "bailey", "rentTime"],
+            params: [],
+            read(host) {
+                const V = getHostVars(host);
+                const days = readFiniteNum(V?.rentTime);
+                if (days === null) return makeMissingReading();
+                const d = Math.trunc(days);
+                let display = `剩余 ${d} 天`;
+                if (d === 0) display = "今日到期 (0 天)";
+                else if (d < 0) display = `已逾期 ${Math.abs(d)} 天 (${d})`;
+                return makeReading(d, display);
+            },
+            format: val => `${Math.trunc(val)} 天`,
+        });
+
+        list.push({
+            id: "bailey_thug_anger",
+            category: "economy_bailey",
+            label: "贝利打手怒火等级",
+            description: "查看贝利打手搜捕怒火等级（$rentThug.anger，0–5 级，越高街头遇袭与埋伏风险越高）。",
+            keywords: ["贝利", "打手", "怒火", "追捕", "追债", "thug", "rentThug", "anger", "bailey"],
+            params: [],
+            read(host) {
+                const V = getHostVars(host);
+                const anger = readFiniteNum(V?.rentThug?.anger);
+                if (anger === null) return makeMissingReading();
+                const lvl = Math.trunc(anger);
+                const desc = THUG_ANGER_LABELS[lvl] || (lvl > 5 ? "极度危险" : "未知");
+                return makeReading(lvl, `${lvl} / 5（${desc}）`);
+            },
+            format: val => `${Math.trunc(val)} / 5`,
+        });
+
+        list.push({
+            id: "bailey_debt_total",
+            category: "economy_bailey",
+            label: "贝利累计拒付欠款 (£)",
+            description: "以英镑（£）查看累计拒付贝利房租总额（$baileyRefusedToPayTotal）。",
+            keywords: ["贝利", "欠款", "拒付", "债务", "bailey", "debt", "baileyRefusedToPayTotal"],
+            params: [],
+            read(host) {
+                const V = getHostVars(host);
+                const pence = readFiniteNum(V?.baileyRefusedToPayTotal);
+                if (pence === null) return makeMissingReading();
+                const pounds = roundPoundsFromPence(pence);
+                return makeReading(pounds, formatPounds(pence));
+            },
+            format: val => formatPounds(Number(val) * 100),
+        });
+
+        list.push({
+            id: "bailey_refused_to_pay",
+            category: "economy_bailey",
+            label: "贝利拒付追讨标记",
+            description: "查看当前是否处于拒付贝利房租后的追讨状态（$baileyRefusedToPay）。",
+            keywords: ["贝利", "拒付", "追讨", "房租", "baileyRefusedToPay"],
+            params: [],
+            read(host) {
+                const V = getHostVars(host);
+                const flag = readFiniteNum(V?.baileyRefusedToPay);
+                if (flag === null) return makeMissingReading();
+                const n = Math.trunc(flag);
+                return makeReading(n, n > 0 ? `追讨中 (${n})` : "未拒付 (0)");
+            },
+            format: val => (Number(val) > 0 ? `追讨中 (${val})` : "未拒付 (0)"),
+        });
+
+        // 4. All 40 Characters (32 Named + 8 Persistent)
+        list.push({
+            id: "npc_stat",
+            category: "npc_relations",
+            label: "角色关系指标（全部 40 位角色）",
+            description: "查看全部 32 位具名 NPC 与 8 位持久化角色（狱警、囚犯、办公室经理、黑客米奇）的关系数值。",
+            keywords: [
+                "NPC", "角色", "关系", "好感", "爱意", "信任", "性欲", "支配", "愤怒", "嫉妒", "创伤",
+                "具名", "持久化", "狱警", "囚犯", "经理", "米奇", "黑客",
+                ...ALL_NPC_OPTIONS.map(o => o.label),
+                ...ALL_NPC_OPTIONS.map(o => o.value),
+            ],
+            params: [
+                { key: "npc", label: "目标角色（40 位）", type: "select", default: "Robin", required: true, options: ALL_NPC_OPTIONS },
+                { key: "stat", label: "关系属性", type: "select", default: "love", required: true, options: NPC_METRIC_STAT_OPTIONS },
+            ],
+            summarize(params) {
+                const p = params || {};
+                const npcKey = p.npc || "Robin";
+                const statKey = p.stat || "love";
+                const npcLabel = findOptionLabel(ALL_NPC_OPTIONS, npcKey).split(" ")[0];
+                const perDef = resolvePersistentNpcDef(npcKey);
+                if (perDef && (statKey === "love" || statKey === "trust")) {
+                    return `${npcLabel} · ${perDef.loveAlias}`;
+                }
+                const statLabel = findOptionLabel(NPC_METRIC_STAT_OPTIONS, statKey).split(" ")[0];
+                return `${npcLabel} · ${statLabel}`;
+            },
+            read(host, params) {
+                const p = params || {};
+                const npcKey = p.npc || "Robin";
+                const statKey = p.stat || "love";
+                if (resolvePersistentNpcDef(npcKey)) {
+                    return readPersistentNpcStat(host, npcKey, statKey);
+                }
+                const ref = resolveNamedNpcRef(host, npcKey);
+                if (!ref || !ref.npcObj) return makeMissingReading();
+                const val = readFiniteNum(ref.npcObj[statKey]);
+                if (val === null) return makeMissingReading();
+                return makeReading(val, String(Math.round(val)));
+            },
+            format: val => String(Math.round(val)),
+        });
+
+        list.push({
+            id: "persistent_npc_presence",
+            category: "npc_relations",
+            label: "持久化角色出场与姓名",
+            description: "查看 8 位持久化角色（$per_npc）是否已在当前存档出场及已知姓名。",
+            keywords: [
+                "持久化", "半具名", "出场", "姓名", "per_npc",
+                ...PERSISTENT_NPC_OPTIONS.map(o => o.label),
+                ...PERSISTENT_NPC_OPTIONS.map(o => o.value),
+            ],
+            params: [
+                {
+                    key: "npc",
+                    label: "持久化角色（8 位）",
+                    type: "select",
+                    default: "anxious_guard",
+                    required: true,
+                    options: PERSISTENT_NPC_OPTIONS.map(o => ({ value: o.value, label: o.label })),
+                },
+            ],
+            summarize(params) {
+                const npcKey = params?.npc || "anxious_guard";
+                const label = findOptionLabel(PERSISTENT_NPC_OPTIONS, npcKey).split(" ")[0];
+                return `${label} · 出场状态`;
+            },
+            read(host, params) {
+                const V = getHostVars(host);
+                const npcKey = params?.npc || "anxious_guard";
+                const def = resolvePersistentNpcDef(npcKey);
+                if (!V || !def) return makeMissingReading();
+                const entry = V.per_npc?.[npcKey];
+                if (!entry || typeof entry !== "object") {
+                    return makeReading(0, "未出场");
+                }
+                const knownName = entry.name_known === 1
+                    ? (npcKey === "hacker" ? (V.mickeyName || entry.name || "Mickey") : (entry.name || def.defaultTitle))
+                    : (npcKey === "manager" && entry.name ? entry.name : def.defaultTitle);
+                return makeReading(1, `已出场（${knownName}）`);
+            },
+            format: val => (Number(val) > 0 ? "已出场" : "未出场"),
+        });
+
+        // 5. All 8 Transformations (level + build points)
+        for (const tf of TRANSFORM_METRIC_DEFS) {
+            list.push({
+                id: tf.id,
+                category: "transformations",
+                label: tf.label,
+                description: `查看${tf.label}（$${tf.levelVar}）与转化积累点数（$${tf.buildVar}）。`,
+                keywords: ["转化", "等级", "点数", tf.levelVar, tf.buildVar, ...tf.keywords],
+                params: [],
+                read(host) {
+                    const V = getHostVars(host);
+                    if (!V) return makeMissingReading();
+                    const level = readFiniteNum(V[tf.levelVar]);
+                    const build = readFiniteNum(V[tf.buildVar]);
+                    if (level === null && build === null) return makeMissingReading();
+                    const lv = Math.trunc(level ?? 0);
+                    const bp = build !== null ? Math.round(build) : null;
+                    const display = bp !== null
+                        ? `Lv.${lv} / ${tf.maxLevel}（点数 ${bp}）`
+                        : `Lv.${lv} / ${tf.maxLevel}`;
+                    return makeReading(lv, display);
+                },
+                format: val => `Lv.${Math.trunc(val)} / ${tf.maxLevel}`,
+            });
+        }
+
+        list.push({
+            id: "transform_build_points",
+            category: "transformations",
+            label: "转化积累点数（按种族）",
+            description: "读取指定转化路线的原始积累点数（0–100，适合用于自动守护阈值判断）。",
+            keywords: ["转化", "点数", "积累", "angelbuild", "demonbuild", "wolfbuild", "catbuild", "cowbuild", "birdbuild", "foxbuild", "fallenbuild"],
+            params: [
+                { key: "transform", label: "转化路线", type: "select", default: "angelbuild", required: true, options: TRANSFORM_OPTIONS },
+            ],
+            summarize(params) {
+                const key = params?.transform || "angelbuild";
+                return findOptionLabel(TRANSFORM_OPTIONS, key).split(" ")[0];
+            },
+            read(host, params) {
+                const V = getHostVars(host);
+                const key = params?.transform || "angelbuild";
+                const val = readFiniteNum(V?.[key]);
+                if (val === null) return makeMissingReading();
+                return makeReading(val, `${Math.round(val)} / 100`);
+            },
+            format: val => `${Math.round(val)} / 100`,
+        });
+
+        // 6. Crimes (total current, total history, and per-type across all DoL 0.5.13.8 crime categories)
+        list.push({
+            id: "crime_total_current",
+            category: "crime",
+            label: "当前总犯罪证据",
+            description: "汇总全部犯罪类型的当前证据值（同 crimeSumCurrent()，达到 1000 即触发警方通缉逮捕）。",
+            keywords: ["犯罪", "通缉", "警察", "证据", "逮捕", "crime", "wanted"],
+            params: [],
+            read: host => readCrimeSum(host, "current"),
+            format: val => String(Math.round(val)),
+        });
+
+        list.push({
+            id: "crime_total_history",
+            category: "crime",
+            label: "历史总犯罪档案",
+            description: "汇总全部犯罪类型的历史累计犯罪值（同 crimeSumHistory()）。",
+            keywords: ["犯罪", "历史", "档案", "警察", "crime", "history"],
+            params: [],
+            read: host => readCrimeSum(host, "history"),
+            format: val => String(Math.round(val)),
+        });
+
+        list.push({
+            id: "crime_by_type",
+            category: "crime",
+            label: "单项犯罪度（按罪名）",
+            description: "查看 DoL 0.5.13.8 各项罪名（盗窃、袭击、卖淫、暴露、拒捕、非法入侵等）的当前证据、历史档案或次数。",
+            keywords: [
+                "犯罪", "罪名", "通缉", "crime",
+                ...CRIME_TYPE_OPTIONS.map(o => o.label),
+                ...CRIME_TYPE_OPTIONS.map(o => o.value),
+            ],
+            params: [
+                { key: "crimeType", label: "犯罪类型", type: "select", default: "thievery", required: true, options: CRIME_TYPE_OPTIONS },
+                { key: "field", label: "统计维度", type: "select", default: "current", required: true, options: CRIME_FIELD_OPTIONS },
+            ],
+            summarize(params) {
+                const typeKey = params?.crimeType || "thievery";
+                const fieldKey = params?.field || "current";
+                const tLabel = findOptionLabel(CRIME_TYPE_OPTIONS, typeKey).split(" ")[0];
+                const fLabel = findOptionLabel(CRIME_FIELD_OPTIONS, fieldKey).split(" ")[0];
+                return `犯罪度 · ${tLabel}（${fLabel}）`;
+            },
+            read(host, params) {
+                const V = getHostVars(host);
+                const typeKey = params?.crimeType || "thievery";
+                const fieldKey = params?.field || "current";
+                const entry = V?.crime?.[typeKey];
+                if (!entry || typeof entry !== "object") return makeMissingReading();
+                const val = readFiniteNum(entry[fieldKey]);
+                if (val === null) return makeMissingReading();
+                return makeReading(val, String(Math.round(val)));
+            },
+            format: val => String(Math.round(val)),
+        });
+
+        // 7. 9 Regional Reputations (verified against cheats.twee) + 13 Town Fames (V.fame.*)
+        const FARM_STAT_OPTS = Object.freeze([
+            { value: "horses", label: "马匹敬意 (horses)" },
+            { value: "pigs", label: "猪群敬意 (pigs)" },
+            { value: "cattle", label: "牛群敬意 (cattle)" },
+            { value: "dogs", label: "猎犬敬意 (dogs)" },
+            { value: "aggro", label: "雷米侵扰度 (aggro)" },
+            { value: "stage", label: "农场开垦阶段 (farm_stage)" },
+        ]);
+        list.push({
+            id: "rep_farm",
+            category: "fame_reputation",
+            label: "区域声望 ①：农场",
+            description: "查看农场四类牲畜敬意、雷米侵扰度与开垦阶段（$farm / $farm_stage）。",
+            keywords: ["声望", "区域声望", "农场", "马匹", "猪群", "牛群", "猎犬", "雷米", "farm", "aggro"],
+            params: [{ key: "stat", label: "农场指标", type: "select", default: "aggro", required: true, options: FARM_STAT_OPTS }],
+            summarize: p => `农场声望 · ${findOptionLabel(FARM_STAT_OPTS, p?.stat || "aggro").split(" ")[0]}`,
+            read(host, p) {
+                const V = getHostVars(host);
+                const stat = p?.stat || "aggro";
+                if (!V) return makeMissingReading();
+                if (stat === "stage") {
+                    const val = readFiniteNum(V.farm_stage);
+                    return val === null ? makeMissingReading() : makeReading(val, `第 ${Math.trunc(val)} / 12 阶段`);
+                }
+                if (stat === "aggro") {
+                    const val = readFiniteNum(V.farm?.aggro);
+                    return val === null ? makeMissingReading() : makeReading(val, `${Math.round(val)} / 100`);
+                }
+                const val = readFiniteNum(V.farm?.beasts?.[stat]);
+                return val === null ? makeMissingReading() : makeReading(val, `${Math.round(val)} / 30`);
+            },
+        });
+
+        const WOLFPACK_STAT_OPTS = Object.freeze([
+            { value: "trust", label: "狼群信任 (wolfpacktrust)" },
+            { value: "fear", label: "狼群畏惧 (wolfpackfear)" },
+            { value: "harmony", label: "狼群和谐度 (wolfpackharmony)" },
+            { value: "ferocity", label: "狼群凶猛度 (wolfpackferocity)" },
+        ]);
+        list.push({
+            id: "rep_wolfpack",
+            category: "fame_reputation",
+            label: "区域声望 ②：狼群",
+            description: "查看狼群信任、畏惧、和谐度与凶猛度。",
+            keywords: ["声望", "区域声望", "狼群", "狼穴", "黑狼", "wolf", "wolfpack"],
+            params: [{ key: "stat", label: "狼群指标", type: "select", default: "trust", required: true, options: WOLFPACK_STAT_OPTS }],
+            summarize: p => `狼群声望 · ${findOptionLabel(WOLFPACK_STAT_OPTS, p?.stat || "trust").split(" ")[0]}`,
+            read(host, p) {
+                const V = getHostVars(host);
+                const stat = p?.stat || "trust";
+                const map = {
+                    trust: ["wolfpacktrust", 30],
+                    fear: ["wolfpackfear", 30],
+                    harmony: ["wolfpackharmony", 20],
+                    ferocity: ["wolfpackferocity", 20],
+                };
+                const cfg = map[stat] || map.trust;
+                const val = readFiniteNum(V?.[cfg[0]]);
+                return val === null ? makeMissingReading() : makeReading(val, `${Math.round(val)} / ${cfg[1]}`);
+            },
+        });
+
+        const SCHOOL_STAT_OPTS = Object.freeze([
+            { value: "cool", label: "校园人气 (cool)" },
+            { value: "delinquency", label: "违纪度 (delinquency)" },
+            { value: "detention", label: "留堂值 (detention)" },
+            { value: "crossdress", label: "异装传闻 (schoolrep.crossdress)" },
+            { value: "herm", label: "双性传闻 (schoolrep.herm)" },
+        ]);
+        list.push({
+            id: "rep_school",
+            category: "fame_reputation",
+            label: "区域声望 ③：校园",
+            description: "查看校园人气、违纪度、留堂值及校园流言传闻等级。",
+            keywords: ["声望", "区域声望", "校园", "学校", "人气", "违纪", "留堂", "传闻", "school", "cool", "delinquency"],
+            params: [{ key: "stat", label: "校园指标", type: "select", default: "cool", required: true, options: SCHOOL_STAT_OPTS }],
+            summarize: p => `校园声望 · ${findOptionLabel(SCHOOL_STAT_OPTS, p?.stat || "cool").split(" ")[0]}`,
+            read(host, p) {
+                const V = getHostVars(host);
+                if (!V) return makeMissingReading();
+                const stat = p?.stat || "cool";
+                if (stat === "cool") {
+                    const val = readFiniteNum(V.cool);
+                    const max = readFiniteNum(V.coolmax) ?? 400;
+                    return val === null ? makeMissingReading() : makeReading(val, `${Math.round(val)} / ${Math.round(max)}`);
+                }
+                if (stat === "delinquency") {
+                    const val = readFiniteNum(V.delinquency);
+                    return val === null ? makeMissingReading() : makeReading(val, `${Math.round(val)} / 1000`);
+                }
+                if (stat === "detention") {
+                    const val = readFiniteNum(V.detention);
+                    return val === null ? makeMissingReading() : makeReading(val, String(Math.round(val)));
+                }
+                if (stat === "crossdress" || stat === "herm") {
+                    const val = readFiniteNum(V.schoolrep?.[stat]);
+                    return val === null ? makeMissingReading() : makeReading(val, `${Math.trunc(val)} / 5`);
+                }
+                return makeMissingReading();
+            },
+        });
+
+        const ASYLUM_STAT_OPTS = Object.freeze([
+            { value: "status", label: "乖巧评估 (asylumstatus)" },
+            { value: "suspicion", label: "怀疑度 (asylumsuspicion)" },
+        ]);
+        list.push({
+            id: "rep_asylum",
+            category: "fame_reputation",
+            label: "区域声望 ④：疯人院",
+            description: "查看精神病院乖巧评估（$asylumstatus）与怀疑度（$asylumsuspicion）。",
+            keywords: ["声望", "区域声望", "疯人院", "精神病院", "怀疑", "asylum"],
+            params: [{ key: "stat", label: "疯人院指标", type: "select", default: "status", required: true, options: ASYLUM_STAT_OPTS }],
+            summarize: p => `疯人院声望 · ${findOptionLabel(ASYLUM_STAT_OPTS, p?.stat || "status").split(" ")[0]}`,
+            read(host, p) {
+                const V = getHostVars(host);
+                const key = p?.stat === "suspicion" ? "asylumsuspicion" : "asylumstatus";
+                const val = readFiniteNum(V?.[key]);
+                return val === null ? makeMissingReading() : makeReading(val, `${Math.round(val)} / 100`);
+            },
+        });
+
+        const PRISON_STAT_OPTS = Object.freeze([
+            { value: "guards", label: "狱警好感 (prison.guards)" },
+            { value: "inmates", label: "囚犯声望 (prison.inmates)" },
+            { value: "hope", label: "监狱希望 (prison.hope)" },
+            { value: "reb", label: "监狱反抗 (prison.reb)" },
+            { value: "attention", label: "监狱注目度 (prison.attention)" },
+        ]);
+        list.push({
+            id: "rep_prison",
+            category: "fame_reputation",
+            label: "区域声望 ⑤：监狱",
+            description: "查看监狱狱警好感、囚犯声望、牢狱希望、反抗与注目度（$prison.*）。",
+            keywords: ["声望", "区域声望", "监狱", "狱警", "囚犯", "prison"],
+            params: [{ key: "stat", label: "监狱指标", type: "select", default: "guards", required: true, options: PRISON_STAT_OPTS }],
+            summarize: p => `监狱声望 · ${findOptionLabel(PRISON_STAT_OPTS, p?.stat || "guards").split(" ")[0]}`,
+            read(host, p) {
+                const V = getHostVars(host);
+                const stat = p?.stat || "guards";
+                const val = readFiniteNum(V?.prison?.[stat]);
+                return val === null ? makeMissingReading() : makeReading(val, `${Math.round(val)} / 100`);
+            },
+        });
+
+        list.push({
+            id: "rep_docks",
+            category: "fame_reputation",
+            label: "区域声望 ⑥：码头",
+            description: "查看码头工友声望（$docks.status）。",
+            keywords: ["声望", "区域声望", "码头", "工友", "docks"],
+            params: [{ key: "stat", label: "码头指标", type: "select", default: "status", required: true, options: [{ value: "status", label: "工友声望 (docks.status)" }] }],
+            summarize: () => "码头声望 · 工友声望",
+            read(host) {
+                const V = getHostVars(host);
+                const val = readFiniteNum(V?.docks?.status);
+                return val === null ? makeMissingReading() : makeReading(val, `${Math.round(val)} / 100`);
+            },
+        });
+
+        const PIRATE_STAT_OPTS = Object.freeze([
+            { value: "status", label: "船员声望 (pirate_status)" },
+            { value: "rank", label: "海盗阶位 (pirate_rank)" },
+        ]);
+        list.push({
+            id: "rep_pirates",
+            category: "fame_reputation",
+            label: "区域声望 ⑦：海盗船",
+            description: "查看海盗船员声望（$pirate_status）与海盗阶位（$pirate_rank）。",
+            keywords: ["声望", "区域声望", "海盗", "海盗船", "泽菲尔", "pirate", "pirates"],
+            params: [{ key: "stat", label: "海盗指标", type: "select", default: "status", required: true, options: PIRATE_STAT_OPTS }],
+            summarize: p => `海盗船声望 · ${findOptionLabel(PIRATE_STAT_OPTS, p?.stat || "status").split(" ")[0]}`,
+            read(host, p) {
+                const V = getHostVars(host);
+                if (p?.stat === "rank") {
+                    const val = readFiniteNum(V?.pirate_rank);
+                    return val === null ? makeMissingReading() : makeReading(Math.trunc(val), `阶位 ${Math.trunc(val)}`);
+                }
+                const val = readFiniteNum(V?.pirate_status);
+                return val === null ? makeMissingReading() : makeReading(val, `${Math.round(val)} / 100`);
+            },
+        });
+
+        const POUND_STAT_OPTS = Object.freeze([
+            { value: "status", label: "犬群地位 (pound.status)" },
+            { value: "stray_happiness", label: "流浪狗满足度 (stray_happiness)" },
+        ]);
+        list.push({
+            id: "rep_pound",
+            category: "fame_reputation",
+            label: "区域声望 ⑧：流浪狗收容所",
+            description: "查看收容所犬群地位（$pound.status）与流浪狗满足度（$stray_happiness）。",
+            keywords: ["声望", "区域声望", "收容所", "流浪狗", "犬群", "pound", "stray"],
+            params: [{ key: "stat", label: "收容所指标", type: "select", default: "status", required: true, options: POUND_STAT_OPTS }],
+            summarize: p => `收容所声望 · ${findOptionLabel(POUND_STAT_OPTS, p?.stat || "status").split(" ")[0]}`,
+            read(host, p) {
+                const V = getHostVars(host);
+                if (p?.stat === "stray_happiness") {
+                    const val = readFiniteNum(V?.stray_happiness);
+                    return val === null ? makeMissingReading() : makeReading(val, `${Math.round(val)} / 100`);
+                }
+                const val = readFiniteNum(V?.pound?.status);
+                return val === null ? makeMissingReading() : makeReading(val, `${Math.round(val)} / 100`);
+            },
+        });
+
+        const ORPHANAGE_STAT_OPTS = Object.freeze([
+            { value: "hope", label: "孤儿院希望度 (orphan_hope)" },
+            { value: "reb", label: "孤儿院反抗度 (orphan_reb)" },
+        ]);
+        list.push({
+            id: "rep_orphanage",
+            category: "fame_reputation",
+            label: "区域声望 ⑨：孤儿院",
+            description: "查看孤儿院希望度（$orphan_hope）与反抗度（$orphan_reb）。",
+            keywords: ["声望", "区域声望", "孤儿院", "希望", "反抗", "orphan", "orphanage"],
+            params: [{ key: "stat", label: "孤儿院指标", type: "select", default: "hope", required: true, options: ORPHANAGE_STAT_OPTS }],
+            summarize: p => `孤儿院声望 · ${findOptionLabel(ORPHANAGE_STAT_OPTS, p?.stat || "hope").split(" ")[0]}`,
+            read(host, p) {
+                const V = getHostVars(host);
+                const key = p?.stat === "reb" ? "orphan_reb" : "orphan_hope";
+                const val = readFiniteNum(V?.[key]);
+                return val === null ? makeMissingReading() : makeReading(val, `${Math.round(val)} / 50`);
+            },
+        });
+
+        list.push({
+            id: "fame_stat",
+            category: "fame_reputation",
+            label: "全镇名声（13 项名声）",
+            description: "查看全镇 13 项名声数值（$fame.*，范围 0–2000，含性爱、暴露、格斗、善良、商业、模特等）。",
+            keywords: [
+                "名声", "声望", "fame", "米奇",
+                ...FAME_TYPE_OPTIONS.map(o => o.label),
+                ...FAME_TYPE_OPTIONS.map(o => o.value),
+            ],
+            params: [
+                { key: "fameType", label: "名声项目", type: "select", default: "exhibitionism", required: true, options: FAME_TYPE_OPTIONS },
+            ],
+            summarize(params) {
+                const key = params?.fameType || "exhibitionism";
+                return findOptionLabel(FAME_TYPE_OPTIONS, key).split(" ")[0];
+            },
+            read(host, params) {
+                const V = getHostVars(host);
+                const key = params?.fameType || "exhibitionism";
+                const val = readFiniteNum(V?.fame?.[key]);
+                if (val === null) return makeMissingReading();
+                return makeReading(val, `${Math.round(val)} / 2000`);
+            },
+            format: val => `${Math.round(val)} / 2000`,
+        });
+
+        // 8. Time, Weather, Blood Moon, Festival & Scene
+        list.push({
+            id: "scene_passage",
+            category: "time_scene",
+            label: "当前场景名 (Passage)",
+            description: "实时显示当前所处的游戏段落名（State.passage / $passage），自动匹配中文地名。",
+            keywords: ["场景", "当前场景", "段落", "位置", "地点", "passage", "scene"],
+            params: [],
+            read(host) {
+                const V = getHostVars(host);
+                const raw = (typeof host?.State?.passage === "string" && host.State.passage)
+                    || (typeof V?.passage === "string" && V.passage)
+                    || "";
+                if (!raw) return makeMissingReading();
+                const zh = getPassageZhLabel(host, raw);
+                return makeReading(raw, zh ? `${zh} (${raw})` : raw);
+            },
+        });
+
+        list.push({
+            id: "scene_location",
+            category: "time_scene",
+            label: "当前所在区域 ($location)",
+            description: "实时显示角色当前所属大区域（$location，如城镇、学校、森林、监狱等）。",
+            keywords: ["区域", "位置", "地点", "地图", "location"],
+            params: [],
+            read(host) {
+                const V = getHostVars(host);
+                const raw = typeof V?.location === "string" ? V.location.trim() : "";
+                if (!raw) return makeMissingReading();
+                const zh = LOCATION_ZH_LABELS[raw];
+                return makeReading(raw, zh ? `${zh} (${raw})` : raw);
+            },
+        });
+
+        list.push({
+            id: "game_clock",
+            category: "time_scene",
+            label: "当前时间与时段",
+            description: "显示当前游戏时钟（HH:MM）与昼夜时段；数值为当日零点起的分钟数（0–1439）。",
+            keywords: ["时间", "时钟", "几点", "白天", "夜晚", "昼夜", "clock", "time"],
+            params: [],
+            read(host) {
+                const V = getHostVars(host);
+                const tObj = host?.Time;
+                let hour = readFiniteNum(tObj?.hour);
+                let minute = readFiniteNum(tObj?.minute);
+                if (hour === null || minute === null) {
+                    const ts = readFiniteNum(V?.timeStamp);
+                    if (ts === null) return makeMissingReading();
+                    const secs = ((ts % 86400) + 86400) % 86400;
+                    hour = Math.floor(secs / 3600);
+                    minute = Math.floor((secs % 3600) / 60);
+                }
+                const h = Math.trunc(clampNum(hour, 0, 23));
+                const m = Math.trunc(clampNum(minute, 0, 59));
+                const hhmm = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+                const dayState = tObj?.dayState || V?.daystate || "";
+                const stateZh = DAY_STATE_ZH_LABELS[dayState] || "";
+                return makeReading((h * 60) + m, stateZh ? `${hhmm}（${stateZh}）` : hhmm);
+            },
+            format(val) {
+                const mins = Math.max(0, Math.trunc(Number(val) || 0));
+                const h = Math.floor(mins / 60) % 24;
+                const m = mins % 60;
+                return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+            },
+        });
+
+        list.push({
+            id: "game_hour",
+            category: "time_scene",
+            label: "当前小时 (0–23)",
+            description: "读取当前小时数（0–23），适合用于自动守护按时间段触发。",
+            keywords: ["小时", "时间", "时钟", "hour"],
+            params: [],
+            read(host) {
+                const V = getHostVars(host);
+                let hour = readFiniteNum(host?.Time?.hour);
+                if (hour === null) {
+                    const ts = readFiniteNum(V?.timeStamp);
+                    if (ts === null) return makeMissingReading();
+                    hour = Math.floor((((ts % 86400) + 86400) % 86400) / 3600);
+                }
+                const h = Math.trunc(clampNum(hour, 0, 23));
+                return makeReading(h, `${h} 时`);
+            },
+            format: val => `${Math.trunc(val)} 时`,
+        });
+
+        list.push({
+            id: "game_date",
+            category: "time_scene",
+            label: "游戏天数与日期",
+            description: "显示开局以来累计天数、月日与星期（原始值为累计天数 Time.days）。",
+            keywords: ["日期", "天数", "星期", "日历", "date", "days"],
+            params: [],
+            read(host) {
+                const tObj = host?.Time;
+                const days = readFiniteNum(tObj?.days);
+                const month = readFiniteNum(tObj?.month);
+                const monthDay = readFiniteNum(tObj?.monthDay);
+                const weekDayZh = WEEKDAY_ZH_LABELS[tObj?.weekDayName] || "";
+                if (days === null && month === null && monthDay === null) return makeMissingReading();
+                const parts = [];
+                if (days !== null) parts.push(`第 ${Math.trunc(days)} 天`);
+                if (month !== null && monthDay !== null) parts.push(`${Math.trunc(month)}月${Math.trunc(monthDay)}日`);
+                if (weekDayZh) parts.push(`（${weekDayZh}）`);
+                const val = days !== null ? Math.trunc(days) : `${Math.trunc(month)}-${Math.trunc(monthDay)}`;
+                return makeReading(val, parts.join(" · ").replace(" · （", "（"));
+            },
+            format: val => `第 ${val} 天`,
+        });
+
+        list.push({
+            id: "game_season",
+            category: "time_scene",
+            label: "当前季节",
+            description: "查看当前游戏季节（春季 / 夏季 / 秋季 / 冬季）。",
+            keywords: ["季节", "春夏秋冬", "season", "spring", "summer", "autumn", "winter"],
+            params: [],
+            read(host) {
+                const V = getHostVars(host);
+                const raw = String(host?.Time?.season || V?.season || "").trim().toLowerCase();
+                if (!raw) return makeMissingReading();
+                return makeReading(raw, SEASON_ZH_LABELS[raw] || raw);
+            },
+        });
+
+        list.push({
+            id: "game_weather",
+            category: "time_scene",
+            label: "当前天气与气温",
+            description: "查看当前室外天气状态与实时温度（Weather.name / Weather.temperature / $weather）。",
+            keywords: ["天气", "气温", "温度", "下雨", "下雪", "晴天", "weather", "temperature"],
+            params: [],
+            read(host) {
+                const V = getHostVars(host);
+                const wObj = host?.Weather;
+                const raw = String(wObj?.name || V?.weather || "").trim();
+                if (!raw) return makeMissingReading();
+                let label = WEATHER_ZH_LABELS[raw] || raw;
+                if (raw === "lightPrecipitation" && wObj?.precipitation === "rain") label = "小雨";
+                else if (raw === "lightPrecipitation" && wObj?.precipitation === "snow") label = "小雪";
+                else if (raw === "heavyPrecipitation" && wObj?.precipitation === "rain") label = "大雨";
+                else if (raw === "heavyPrecipitation" && wObj?.precipitation === "snow") label = "大雪";
+                const temp = readFiniteNum(wObj?.temperature);
+                const display = temp !== null ? `${label} · ${Math.round(temp)}°C` : label;
+                return makeReading(raw, display);
+            },
+        });
+
+        list.push({
+            id: "blood_moon_status",
+            category: "time_scene",
+            label: "血月 / 月相状态",
+            description: "检测当前是否处于血月或月末/月初特殊月相（Weather.bloodMoon / $moonstate；1=血月，0=正常）。",
+            keywords: ["血月", "月相", "满月", "幽灵", "bloodMoon", "moonstate"],
+            params: [],
+            read(host) {
+                const V = getHostVars(host);
+                const wObj = host?.Weather;
+                const hasWeatherFlag = typeof wObj?.bloodMoon === "boolean";
+                const moonstate = V?.moonstate;
+                const hasMoonState = moonstate !== undefined;
+                if (!hasWeatherFlag && !hasMoonState) return makeMissingReading();
+                const isBloodMoon = wObj?.bloodMoon === true || moonstate === "evening" || moonstate === "morning";
+                if (!isBloodMoon) return makeReading(0, "正常月相");
+                const detail = moonstate === "evening"
+                    ? "血月（入夜）"
+                    : (moonstate === "morning" ? "血月（清晨）" : "血月激活");
+                return makeReading(1, detail);
+            },
+            format: val => (Number(val) > 0 ? "血月激活" : "正常月相"),
+        });
+
+        list.push({
+            id: "festival_status",
+            category: "time_scene",
+            label: "当前节日状态",
+            description: "检测万圣节（$halloween）、圣诞节（$christmas）与情人节（$valentines）是否生效。",
+            keywords: ["节日", "万圣节", "圣诞节", "情人节", "festival", "halloween", "christmas", "valentines"],
+            params: [],
+            read(host) {
+                const V = getHostVars(host);
+                if (!V) return makeMissingReading();
+                const activeKeys = [];
+                const activeLabels = [];
+                if (V.halloween) { activeKeys.push("halloween"); activeLabels.push("万圣节"); }
+                if (V.christmas) { activeKeys.push("christmas"); activeLabels.push("圣诞节"); }
+                if (V.valentines) { activeKeys.push("valentines"); activeLabels.push("情人节"); }
+                if (activeKeys.length === 0) {
+                    return makeReading("none", "非节日");
+                }
+                return makeReading(activeKeys.join(","), activeLabels.join(" / "));
+            },
+        });
+
+        // 9. Safe read-only custom variable dot-path
+        list.push({
+            id: "custom_path",
+            category: "custom",
+            label: "自定义变量路径（只读）",
+            description: "进阶只读监控：输入任意存档变量路径（如 V.earSlime.growth、$farm.aggro），缺失自动显示占位符且绝不修改存档。",
+            keywords: ["自定义", "变量", "路径", "点路径", "高级", "只读", "custom", "path", "variable"],
+            params: [
+                {
+                    key: "path",
+                    label: "变量路径（支持 V.xxx / $xxx / xxx）",
+                    type: "text",
+                    default: "",
+                    placeholder: "例如：V.earSlime.growth 或 $farm.aggro",
+                    required: true,
+                },
+            ],
+            summarize(params) {
+                const raw = String(params?.path || "").trim();
+                return raw ? `自定义路径 (${raw})` : "自定义变量路径";
+            },
+            read(host, params) {
+                return readCustomDotPath(host, params?.path);
+            },
+            format: val => formatCustomValue(val),
+        });
+
+        return list;
+    }
+
     function registerMetric(metricDef) {
         if (!metricDef || typeof metricDef !== "object" || typeof metricDef.id !== "string" || !metricDef.id.trim()) {
             throw new Error("Metric definition requires a non-empty string id");
@@ -1280,7 +2702,7 @@
                 description: "",
                 keywords: [],
                 params: [],
-                format: val => (val === undefined || val === null ? "—" : String(val)),
+                format: val => (val === undefined || val === null ? MISSING_PLACEHOLDER : String(val)),
             },
             metricDef,
             { id: metricDef.id.trim() },
@@ -1298,6 +2720,13 @@
         return metricsMap.delete(String(id || ""));
     }
 
+    // Register all verified built-in DoL 0.5.13.8 metrics at module init
+    registerMetrics(buildBuiltinMetrics());
+
+    function getMetricCategories() {
+        return METRIC_CATEGORIES.slice();
+    }
+
     function getMetrics() {
         return Array.from(metricsMap.values());
     }
@@ -1306,40 +2735,132 @@
         return metricsMap.get(String(id || "")) || null;
     }
 
+    function getMetricsByCategory(categoryId) {
+        if (!categoryId || categoryId === "all") return getMetrics();
+        return getMetrics().filter(m => m.category === categoryId);
+    }
+
+    function getDefaultMetricParams(metricId) {
+        const def = getMetric(metricId);
+        if (!def || !Array.isArray(def.params)) return {};
+        const out = {};
+        for (const p of def.params) {
+            if (p.default !== undefined) out[p.key] = p.default;
+        }
+        return out;
+    }
+
+    function summarizeMetric(metricRef) {
+        const metricId = typeof metricRef === "string" ? metricRef.trim() : String(metricRef?.metricId || "").trim();
+        const params = typeof metricRef === "object" && metricRef && metricRef.params ? metricRef.params : {};
+        const def = getMetric(metricId);
+        if (!def) return metricId || "未选择指标";
+        if (typeof def.summarize === "function") {
+            try {
+                return String(def.summarize(params) || def.label || def.id);
+            } catch (_) {
+                return def.label || def.id;
+            }
+        }
+        return def.label || def.id;
+    }
+
     function searchMetrics(query, options = {}) {
         const categoryId = options?.categoryId || "all";
-        const list = categoryId === "all"
-            ? getMetrics()
-            : getMetrics().filter(m => m.category === categoryId);
+        const list = getMetricsByCategory(categoryId);
         const q = String(query || "").trim().toLowerCase();
         if (!q) return list;
         const tokens = q.split(/\s+/).filter(Boolean);
         return list.filter(metric => {
-            const hay = [
+            const hayParts = [
                 metric.id,
                 metric.label,
                 metric.description,
                 ...(Array.isArray(metric.keywords) ? metric.keywords : []),
-            ].join(" ").toLowerCase();
+            ];
+            if (Array.isArray(metric.params)) {
+                for (const param of metric.params) {
+                    hayParts.push(param.label || "");
+                    if (Array.isArray(param.options)) {
+                        for (const opt of param.options) {
+                            hayParts.push(typeof opt === "object" ? `${opt.label} ${opt.value}` : String(opt));
+                        }
+                    }
+                }
+            }
+            const hay = hayParts.join(" ").toLowerCase();
             return tokens.every(tok => hay.includes(tok));
         });
     }
 
     function readMetric(metricRef, host) {
-        const metricId = typeof metricRef === "string" ? metricRef : metricRef?.metricId;
-        const params = typeof metricRef === "object" && metricRef ? metricRef.params : {};
+        const metricId = typeof metricRef === "string" ? metricRef.trim() : String(metricRef?.metricId || "").trim();
+        const params = typeof metricRef === "object" && metricRef && metricRef.params ? metricRef.params : {};
         const def = getMetric(metricId);
-        if (!def) return undefined;
+        if (!def) {
+            return {
+                ok: false,
+                missing: true,
+                value: undefined,
+                display: MISSING_PLACEHOLDER,
+                metricId,
+                label: metricId || "未知指标",
+                error: metricId ? `未注册的监控指标：${metricId}` : "未选择监控指标",
+            };
+        }
+        const label = summarizeMetric({ metricId, params });
         try {
-            return def.read(host, params);
-        } catch (_) {
-            return undefined;
+            const raw = def.read(host, params);
+            if (raw && typeof raw === "object" && raw.__isMetricReading === true) {
+                const out = {
+                    ok: raw.ok !== false,
+                    missing: Boolean(raw.missing),
+                    value: raw.missing ? undefined : raw.value,
+                    display: raw.missing
+                        ? MISSING_PLACEHOLDER
+                        : (raw.display !== undefined && raw.display !== null ? String(raw.display) : formatMetricValue({ metricId, params }, raw.value)),
+                    metricId,
+                    label,
+                };
+                if (raw.error) out.error = String(raw.error);
+                if (raw.blocked) out.blocked = true;
+                return out;
+            }
+            if (raw === undefined || raw === null || (typeof raw === "number" && !Number.isFinite(raw))) {
+                return {
+                    ok: true,
+                    missing: true,
+                    value: undefined,
+                    display: MISSING_PLACEHOLDER,
+                    metricId,
+                    label,
+                };
+            }
+            const display = formatMetricValue({ metricId, params }, raw);
+            return {
+                ok: true,
+                missing: false,
+                value: raw,
+                display,
+                metricId,
+                label,
+            };
+        } catch (err) {
+            return {
+                ok: false,
+                missing: true,
+                value: undefined,
+                display: MISSING_PLACEHOLDER,
+                metricId,
+                label,
+                error: String(err?.message || err || "读取指标异常"),
+            };
         }
     }
 
     function formatMetricValue(metricRef, value) {
         if (value === undefined || value === null || (typeof value === "number" && !Number.isFinite(value))) {
-            return "—";
+            return MISSING_PLACEHOLDER;
         }
         const metricId = typeof metricRef === "string" ? metricRef : metricRef?.metricId;
         const params = typeof metricRef === "object" && metricRef ? metricRef.params : {};
@@ -1356,11 +2877,19 @@
 
     return {
         ACTION_CATEGORIES,
+        METRIC_CATEGORIES,
         CORE_STAT_DEFS,
         NAMED_NPC_OPTIONS,
+        PERSISTENT_NPC_OPTIONS,
+        ALL_NPC_OPTIONS,
         NPC_STAT_OPTIONS,
+        NPC_METRIC_STAT_OPTIONS,
         TRANSFORM_OPTIONS,
+        CRIME_TYPE_OPTIONS,
+        CRIME_FIELD_OPTIONS,
+        FAME_TYPE_OPTIONS,
         SAFE_LOCATION_OPTIONS,
+        MISSING_PLACEHOLDER,
         getActionCategories,
         getActionBlocks,
         getActionBlock,
@@ -1370,12 +2899,17 @@
         summarizeStep,
         registerActionBlock,
         unregisterActionBlock,
+        getMetricCategories,
         registerMetric,
         registerMetrics,
         unregisterMetric,
         getMetrics,
         getMetric,
+        getMetricsByCategory,
+        getDefaultMetricParams,
+        summarizeMetric,
         searchMetrics,
+        readCustomDotPath,
         readMetric,
         formatMetricValue,
     };

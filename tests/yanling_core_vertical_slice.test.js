@@ -385,7 +385,11 @@ test('Slice 2: CE_YanlingRegistry provides 6 categories of DoL 0.5.13.8 action b
     read: h => h.V.pain,
     format: val => `${val}/200`,
   });
-  assert.equal(Registry.readMetric({ metricId: 'test_pain_metric' }, host.context), 0);
+  const painReading = Registry.readMetric({ metricId: 'test_pain_metric' }, host.context);
+  assert.equal(painReading.ok, true);
+  assert.equal(painReading.missing, false);
+  assert.equal(painReading.value, 0);
+  assert.equal(painReading.display, '0/200');
   assert.equal(Registry.formatMetricValue({ metricId: 'test_pain_metric' }, 0), '0/200');
   Registry.unregisterMetric('test_pain_metric');
 
