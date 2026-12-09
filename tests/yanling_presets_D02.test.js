@@ -624,7 +624,7 @@ test('Slice 6: Every trigger_event_entry eventId exists verbatim in CE_StoryCata
   assert.ok(checkedPassages.length >= 3, 'Expected D02 to link verified play_scene_passage targets');
 
   // Verify every play_scene_passage verbatim against official DoL 0.5.13.8 .twee tree when present
-  const dolGameDir = '/Users/chen/.gemini/antigravity/brain/19826756-1b7e-439b-bf38-1ad9564b5360/scratch/dol-0.5.13.8/game';
+  const dolGameDir = process.env.DOL_GAME_DIR || process.env.DOL_SOURCE_DIR || '';
   if (fs.existsSync(dolGameDir)) {
     const passageNames = new Set();
     const walk = dir => {

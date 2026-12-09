@@ -10,7 +10,7 @@ const { execFileSync } = require('node:child_process');
 const { createFakeHost, createStorage, readJson } = require('./helpers/fake_host');
 
 const ROOT = path.resolve(__dirname, '..');
-const DOL_GAME_ROOT = '/Users/chen/.gemini/antigravity/brain/19826756-1b7e-439b-bf38-1ad9564b5360/scratch/dol-0.5.13.8/game';
+const DOL_GAME_ROOT = process.env.DOL_GAME_DIR || process.env.DOL_SOURCE_DIR || '';
 const PRESET_SCRIPT_REL = 'scripts/CE_YanlingPresets_D03.js';
 const DOMAIN_JSON_REL = 'data/yanling/0.5.13.8/domains/D03.json';
 

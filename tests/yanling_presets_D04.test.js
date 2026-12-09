@@ -9,8 +9,7 @@ const { execFileSync } = require('node:child_process');
 const { createFakeHost, createStorage, readJson } = require('./helpers/fake_host');
 
 const ROOT = path.resolve(__dirname, '..');
-const DOL_SOURCE_GAME_DIR = process.env.DOL_SOURCE_DIR
-  || '/Users/chen/.gemini/antigravity/brain/19826756-1b7e-439b-bf38-1ad9564b5360/scratch/dol-0.5.13.8/game';
+const DOL_SOURCE_GAME_DIR = process.env.DOL_GAME_DIR || process.env.DOL_SOURCE_DIR || '';
 
 const VERIFIED_D04_PASSAGES = new Set([
   'Demon Start',

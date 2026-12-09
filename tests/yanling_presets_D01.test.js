@@ -315,7 +315,7 @@ test('Slice 2: Every D01 action preset executes cleanly, instant actions Undo id
   const D01 = loadModule('scripts/CE_YanlingPresets_D01.js');
 
   const catalogById = new Map(StoryCatalog.EVENTS.map(ev => [ev.eventId, ev]));
-  const dolGameDir = '/Users/chen/.gemini/antigravity/brain/19826756-1b7e-439b-bf38-1ad9564b5360/scratch/dol-0.5.13.8/game';
+  const dolGameDir = process.env.DOL_GAME_DIR || process.env.DOL_SOURCE_DIR || '';
   const hasDolSource = fs.existsSync(dolGameDir);
   const dolPassages = hasDolSource ? collectDolPassages(dolGameDir) : null;
 

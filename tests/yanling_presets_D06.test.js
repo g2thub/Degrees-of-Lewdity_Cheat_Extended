@@ -9,7 +9,7 @@ const vm = require('node:vm');
 const { createFakeHost, createStorage } = require('./helpers/fake_host');
 
 const ROOT = path.resolve(__dirname, '..');
-const DOL_GAME_DIR = '/Users/chen/.gemini/antigravity/brain/19826756-1b7e-439b-bf38-1ad9564b5360/scratch/dol-0.5.13.8/game';
+const DOL_GAME_DIR = process.env.DOL_GAME_DIR || process.env.DOL_SOURCE_DIR || '';
 
 function loadModule(relPath) {
   const fullPath = path.join(ROOT, relPath);
