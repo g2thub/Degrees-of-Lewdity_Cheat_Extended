@@ -1,0 +1,703 @@
+{
+  "schemaVersion": 1,
+  "dolVersion": "0.5.13.8",
+  "domainId": "D07",
+  "presetFile": "scripts/CE_YanlingPresets_D07.js",
+  "bindings": {
+    "s1:dir:overworld-town": {
+      "presetIds": [
+        "yl_d07_town_projects_complete_all",
+        "yl_d07_scene_high_street_hub",
+        "yl_d07_scene_bus_transit",
+        "yl_d07_watch_current_location"
+      ],
+      "notes": "Covers overworld-town map overview, 13 streets & community hub quick-access ($location, $bus, $passage)"
+    },
+    "s1:dir:overworld-town/loc-alley": {
+      "presetIds": [
+        "yl_d07_scene_residential_alleys_thicket",
+        "yl_d07_scene_park_hub",
+        "yl_d07_watch_current_location",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": "Covers commercial, industrial, residential, and park alleyways ($location = 'alley', $town_projects.thicket)"
+    },
+    "s1:dir:overworld-town/loc-bus": {
+      "presetIds": [
+        "yl_d07_scene_bus_transit",
+        "yl_d07_bailey_rent_peace",
+        "yl_d07_watch_bailey_thug_anger",
+        "yl_d07_guard_bailey_rent_auto_extend"
+      ],
+      "notes": "Covers town bus transit across 13 streets & lake bus ($town_projects.road >= 4), chikan & Bailey thug ambushes ($rentThug.anger)"
+    },
+    "s1:dir:overworld-town/loc-bus-station": {
+      "presetIds": [
+        "yl_d07_scene_bus_station",
+        "yl_d07_scene_bus_transit",
+        "yl_d07_watch_current_location"
+      ],
+      "notes": "Covers Bus Station transit hub (Harvest Street / Industrial Alleyways connector)"
+    },
+    "s1:dir:overworld-town/loc-flats": {
+      "presetIds": [
+        "yl_d07_flats_unlock_work_and_hookah",
+        "yl_d07_flats_hookah_ready_clean",
+        "yl_d07_scene_flats_hub",
+        "yl_d07_scene_flats_hookah",
+        "yl_d07_scene_flats_canal",
+        "yl_d07_scene_flats_auction",
+        "yl_d07_scene_flats_security_escape",
+        "yl_d07_watch_hookah_juice"
+      ],
+      "notes": "Covers Barb Street Flats, superintendent/landlord, odd jobs, canal, Hookah Parlour ($hookah_state/$hookah), underground auction, and high-security alarm room escape"
+    },
+    "s1:dir:overworld-town/loc-home": {
+      "presetIds": [
+        "yl_d07_orphanage_hope_reb_max",
+        "yl_d07_orphanage_facilities_unlock_all",
+        "yl_d07_bailey_rent_peace",
+        "yl_d07_scene_bailey_reclaim_confiscated",
+        "yl_d07_scene_orphanage_loft",
+        "yl_d07_scene_orphanage_ward",
+        "yl_d07_scene_orphanage_garden",
+        "yl_d07_watch_rep_orphanage_hope",
+        "yl_d07_watch_rep_orphanage_reb",
+        "yl_d07_watch_bailey_rent_days",
+        "yl_d07_guard_bailey_rent_auto_extend",
+        "yl_d07_guard_orphanage_hope_shield"
+      ],
+      "notes": "Covers Orphanage hope/rebelliousness ($orphan_hope/$orphan_reb), $hoursGoneFromHome (legacy $home_gone), Loft upgrades, Ward, Mason hot spring, Alex greenhouse, and Bailey rent/confiscation reclaim"
+    },
+    "s1:dir:overworld-town/loc-park": {
+      "presetIds": [
+        "yl_d07_community_prep_all",
+        "yl_d07_scene_park_hub",
+        "yl_d07_watch_current_location"
+      ],
+      "notes": "Covers Park jogging ($park_fame, $park_run_seen_by), science lichen ($sciencelichenpark), Robin stand & community park interactions"
+    },
+    "s1:dir:overworld-town/loc-street": {
+      "presetIds": [
+        "yl_d07_town_projects_complete_all",
+        "yl_d07_high_street_brawl_prep",
+        "yl_d07_scene_high_street_hub",
+        "yl_d07_scene_barb_street_bridge",
+        "yl_d07_scene_residential_districts",
+        "yl_d07_scene_danube_mansions",
+        "yl_d07_scene_connudatus_markets",
+        "yl_d07_watch_current_location",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": "Covers all 13 main town streets, 3 residential districts, Quinn public works street triggers, and street safety guard"
+    },
+    "s1:dir:overworld-town/loc-town-hall": {
+      "presetIds": [
+        "yl_d07_town_projects_complete_all",
+        "yl_d07_town_projects_ready_for_feats",
+        "yl_d07_town_projects_propose_fund",
+        "yl_d07_scene_town_hall",
+        "yl_d07_scene_town_hall_mayor_secret",
+        "yl_d07_watch_town_projects_bridge"
+      ],
+      "notes": "Covers Town Hall Quinn 5 public works ($town_projects.*) and Mayor secret computer plot ($hookah_plot -> Town Hall Computer)"
+    },
+    "s1:dir:overworld-town/special-internet": {
+      "presetIds": [
+        "yl_d07_fame_clear_negative_and_internet",
+        "yl_d07_fame_shining_reputation",
+        "yl_d07_watch_fame_exhibitionism",
+        "yl_d07_guard_negative_fame_clean"
+      ],
+      "notes": "Covers $internet.photos and $internet.videos viral fame records and cleanup"
+    },
+    "s1:file:base-system/fame.twee": {
+      "presetIds": [
+        "yl_d07_fame_shining_reputation",
+        "yl_d07_fame_clear_negative_and_internet",
+        "yl_d07_fame_all_boost_debug",
+        "yl_d07_fame_sex_max_debug",
+        "yl_d07_watch_fame_good",
+        "yl_d07_watch_fame_exhibitionism",
+        "yl_d07_guard_negative_fame_clean"
+      ],
+      "notes": "All 13 canonical $fame keys (7 negative, 5 positive, pimp) clamped 0..2000 per base-system/fame.twee"
+    },
+    "s1:file:overworld-town/loc-alley/commercial.twee": {
+      "presetIds": [
+        "yl_d07_scene_high_street_hub",
+        "yl_d07_watch_current_location",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": "Commercial Alleyways hub linked from High Street / Connudatus / Cliff with travel safety guard"
+    },
+    "s1:file:overworld-town/loc-alley/events.twee": {
+      "presetIds": [
+        "yl_d07_scene_residential_alleys_thicket",
+        "yl_d07_watch_current_location",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": "Alleyways random encounters, drain rescue & passout prevention guard"
+    },
+    "s1:file:overworld-town/loc-alley/industrial.twee": {
+      "presetIds": [
+        "yl_d07_scene_bus_station",
+        "yl_d07_watch_current_location",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": "Industrial Alleyways linked directly from Bus Station & industrial streets"
+    },
+    "s1:file:overworld-town/loc-alley/park.twee": {
+      "presetIds": [
+        "yl_d07_community_prep_all",
+        "yl_d07_scene_park_hub",
+        "yl_d07_orphanage_facilities_unlock_all",
+        "yl_d07_watch_current_location"
+      ],
+      "notes": ":: Park main hub (jogging, $park_fame, $sciencelichenpark, Doren loft book drive, Robin stand, balloon stand)"
+    },
+    "s1:file:overworld-town/loc-alley/residential.twee": {
+      "presetIds": [
+        "yl_d07_town_projects_complete_all",
+        "yl_d07_town_projects_ready_for_feats",
+        "yl_d07_scene_residential_alleys_thicket",
+        "yl_d07_watch_town_projects_bridge"
+      ],
+      "notes": ":: Residential Alleyways & :: Residential Thicket ($town_projects.thicket stages 1..4 -> Concrete Woodland feat)"
+    },
+    "s1:file:overworld-town/loc-alley/widgets.twee": {
+      "presetIds": [
+        "yl_d07_scene_residential_alleys_thicket",
+        "yl_d07_watch_current_location",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": "Alleyway navigation, passoutalley & street safety helpers"
+    },
+    "s1:file:overworld-town/loc-bus-station/main.twee": {
+      "presetIds": [
+        "yl_d07_scene_bus_station",
+        "yl_d07_watch_current_location"
+      ],
+      "notes": ":: Bus Station main hub (day/night transit hub, Harvest Street & Industrial Alleyways links)"
+    },
+    "s1:file:overworld-town/loc-bus/chikan.twee": {
+      "presetIds": [
+        "yl_d07_scene_bus_transit",
+        "yl_d07_watch_current_location",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": "Bus chikan encounters during bus transit protected by arousal/stress travel guard"
+    },
+    "s1:file:overworld-town/loc-bus/main.twee": {
+      "presetIds": [
+        "yl_d07_scene_bus_transit",
+        "yl_d07_town_projects_complete_all",
+        "yl_d07_bailey_rent_peace",
+        "yl_d07_watch_bailey_thug_anger",
+        "yl_d07_guard_bailey_rent_auto_extend"
+      ],
+      "notes": ":: Bus & :: Bus seat — 13 street tickets + Forest lake bus ($town_projects.road >= 4) + Bailey thug check ($rentThug.anger)"
+    },
+    "s1:file:overworld-town/loc-bus/widgets.twee": {
+      "presetIds": [
+        "yl_d07_scene_bus_transit",
+        "yl_d07_watch_bailey_thug_anger",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": "Bus destination & bus-seat event widgets"
+    },
+    "s1:file:overworld-town/loc-flats/auction.twee": {
+      "presetIds": [
+        "yl_d07_scene_flats_auction",
+        "yl_d07_watch_fame_exhibitionism"
+      ],
+      "notes": ":: Flats Auction hidden underground masked auction triggered via StoryCatalog dol-0.5.13.8:passage:flats-auction"
+    },
+    "s1:file:overworld-town/loc-flats/canal.twee": {
+      "presetIds": [
+        "yl_d07_flats_unlock_work_and_hookah",
+        "yl_d07_scene_flats_canal",
+        "yl_d07_town_projects_complete_all",
+        "yl_d07_watch_town_projects_bridge",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": ":: Flats Canal drained canal passage ($flats_canal impatience meter) & Barb Street bridge bypass ($town_projects.bridge >= 4)"
+    },
+    "s1:file:overworld-town/loc-flats/events.twee": {
+      "presetIds": [
+        "yl_d07_flats_unlock_work_and_hookah",
+        "yl_d07_scene_flats_hub",
+        "yl_d07_watch_current_location"
+      ],
+      "notes": "Barb Street flats hallway encounters & $flats_progress cleaning events"
+    },
+    "s1:file:overworld-town/loc-flats/exhibitionism.twee": {
+      "presetIds": [
+        "yl_d07_scene_flats_hub",
+        "yl_d07_watch_fame_exhibitionism",
+        "yl_d07_guard_negative_fame_clean"
+      ],
+      "notes": "Flats exposed/exhibitionism encounters & negative exhibitionism fame guard"
+    },
+    "s1:file:overworld-town/loc-flats/hookah.twee": {
+      "presetIds": [
+        "yl_d07_flats_unlock_work_and_hookah",
+        "yl_d07_flats_hookah_ready_clean",
+        "yl_d07_scene_flats_hookah",
+        "yl_d07_watch_hookah_juice"
+      ],
+      "notes": ":: Flats Hookah inheritance ($hookah_state = 2/3, $hookah.juice, $hookah.lurkers, $daily.hookah, $hookah_plot)"
+    },
+    "s1:file:overworld-town/loc-flats/main.twee": {
+      "presetIds": [
+        "yl_d07_flats_unlock_work_and_hookah",
+        "yl_d07_scene_flats_hub",
+        "yl_d07_scene_flats_security_escape",
+        "yl_d07_watch_hookah_juice"
+      ],
+      "notes": ":: Flats hub, $flats_superintendent office, $flats_progress cleaner, $flats_window_init window cleaner, night lockpicking & Hookah access"
+    },
+    "s1:file:overworld-town/loc-flats/vents.twee": {
+      "presetIds": [
+        "yl_d07_flats_unlock_work_and_hookah",
+        "yl_d07_scene_flats_security_escape",
+        "yl_d07_watch_current_location"
+      ],
+      "notes": "Flats vents/terrace exploration ($flats_vents_init = 1) & high-security alarm room escape (Flats Sneak flats_sneak_5)"
+    },
+    "s1:file:overworld-town/loc-flats/widgets.twee": {
+      "presetIds": [
+        "yl_d07_flats_unlock_work_and_hookah",
+        "yl_d07_scene_flats_security_escape",
+        "yl_d07_scene_flats_auction",
+        "yl_d07_watch_hookah_juice"
+      ],
+      "notes": "hookah_juice, flats_canal, passout_flats -> Flats Auction, and flats_alarm_time 5-min alarm room widgets"
+    },
+    "s1:file:overworld-town/loc-home/event-widgets.twee": {
+      "presetIds": [
+        "yl_d07_orphanage_hope_reb_max",
+        "yl_d07_orphanage_facilities_unlock_all",
+        "yl_d07_watch_rep_orphanage_hope",
+        "yl_d07_watch_rep_orphanage_reb",
+        "yl_d07_guard_orphanage_hope_shield"
+      ],
+      "notes": "homeevent dispatcher driven by $orphan_hope, $orphan_reb, $loft_known/$loft_upgrade, $mason_pond, $alex_greenhouse"
+    },
+    "s1:file:overworld-town/loc-home/events.twee": {
+      "presetIds": [
+        "yl_d07_orphanage_hope_reb_max",
+        "yl_d07_orphanage_facilities_unlock_all",
+        "yl_d07_watch_rep_orphanage_hope",
+        "yl_d07_guard_orphanage_hope_shield"
+      ],
+      "notes": "Orphanage daily events, loft upgrade unlocks ($loft_kylar/$loft_river/$loft_doren/$loft_gh/$loft_sam/$loft_wren)"
+    },
+    "s1:file:overworld-town/loc-home/garden.twee": {
+      "presetIds": [
+        "yl_d07_orphanage_facilities_unlock_all",
+        "yl_d07_scene_orphanage_garden",
+        "yl_d07_watch_rep_orphanage_hope",
+        "yl_d07_guard_orphanage_hope_shield"
+      ],
+      "notes": ":: Garden — Mason hot spring ($mason_pond = 5), Alex greenhouse ($alex_greenhouse = 3), garden well ($loft_wren = 2), basking & anti-theft hope guard"
+    },
+    "s1:file:overworld-town/loc-home/loft.twee": {
+      "presetIds": [
+        "yl_d07_orphanage_facilities_unlock_all",
+        "yl_d07_scene_orphanage_loft",
+        "yl_d07_watch_rep_orphanage_hope",
+        "yl_d07_guard_orphanage_hope_shield"
+      ],
+      "notes": ":: Orphanage Loft — chemistry spray lab ($loft_kylar), secret kitchen ($loft_river + $loftIngredients), reading nook ($loft_doren), bay window ($loft_gh = 3), coffee pot ($loft_sam)"
+    },
+    "s1:file:overworld-town/loc-home/main.twee": {
+      "presetIds": [
+        "yl_d07_orphanage_hope_reb_max",
+        "yl_d07_orphanage_facilities_unlock_all",
+        "yl_d07_scene_orphanage_loft",
+        "yl_d07_scene_orphanage_ward",
+        "yl_d07_watch_rep_orphanage_hope",
+        "yl_d07_watch_bailey_rent_days",
+        "yl_d07_guard_bailey_rent_auto_extend"
+      ],
+      "notes": ":: Orphanage & :: Bedroom — $hoursGoneFromHome (legacy $home_gone), $loft_known, $ward_unlocked, Bailey confiscation notice & rent checks"
+    },
+    "s1:file:overworld-town/loc-home/rent.twee": {
+      "presetIds": [
+        "yl_d07_bailey_rent_peace",
+        "yl_d07_scene_bailey_reclaim_confiscated",
+        "yl_d07_watch_bailey_rent_days",
+        "yl_d07_watch_bailey_thug_anger",
+        "yl_d07_guard_bailey_rent_auto_extend"
+      ],
+      "notes": "Bailey weekly rent cycle ($rentMoney, $rentTime, $baileyRefusedToPay, $rentThug.anger) & :: Bailey Rent Reclaim (baileyConfiscationRestore)"
+    },
+    "s1:file:overworld-town/loc-home/widgets.twee": {
+      "presetIds": [
+        "yl_d07_orphanage_hope_reb_max",
+        "yl_d07_orphanage_facilities_unlock_all",
+        "yl_d07_scene_orphanage_ward",
+        "yl_d07_watch_rep_orphanage_hope",
+        "yl_d07_guard_orphanage_hope_shield"
+      ],
+      "notes": "orphanageWard ($ward_unlocked), home_effects ($hoursGoneFromHome reset) & orphanage loft/garden helper widgets"
+    },
+    "s1:file:overworld-town/loc-park/main.twee": {
+      "presetIds": [
+        "yl_d07_community_prep_all",
+        "yl_d07_scene_park_hub",
+        "yl_d07_watch_current_location"
+      ],
+      "notes": "Park encounters, passout park & community park hub access"
+    },
+    "s1:file:overworld-town/loc-park/run.twee": {
+      "presetIds": [
+        "yl_d07_community_prep_all",
+        "yl_d07_scene_park_hub",
+        "yl_d07_watch_current_location"
+      ],
+      "notes": "Park jogging & exposed run notoriety cleanup ($park_fame = 0, $park_run_seen_by = [])"
+    },
+    "s1:file:overworld-town/loc-park/widgets.twee": {
+      "presetIds": [
+        "yl_d07_community_prep_all",
+        "yl_d07_scene_park_hub",
+        "yl_d07_watch_current_location"
+      ],
+      "notes": "Park run & $park_fame helper widgets"
+    },
+    "s1:file:overworld-town/loc-street/barb.twee": {
+      "presetIds": [
+        "yl_d07_town_projects_complete_all",
+        "yl_d07_town_projects_ready_for_feats",
+        "yl_d07_scene_barb_street_bridge",
+        "yl_d07_watch_town_projects_bridge",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": ":: Barb Street — $town_projects.bridge (stages 1..4 -> Bridging the Past), Flats bridge/canal, Police Station & Dance Studio"
+    },
+    "s1:file:overworld-town/loc-street/cliff.twee": {
+      "presetIds": [
+        "yl_d07_community_prep_all",
+        "yl_d07_scene_town_hall",
+        "yl_d07_scene_beach_balloon_tan",
+        "yl_d07_watch_current_location",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": ":: Cliff Street — Town Hall, Ocean Breeze Cafe rework ($chef_rework = 0), Pillory & Beach access"
+    },
+    "s1:file:overworld-town/loc-street/connudatus.twee": {
+      "presetIds": [
+        "yl_d07_scene_connudatus_markets",
+        "yl_d07_watch_current_location",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": ":: Connudatus Street & :: Connudatus Markets — daytime market stalls & nightlife district"
+    },
+    "s1:file:overworld-town/loc-street/danube.twee": {
+      "presetIds": [
+        "yl_d07_scene_danube_mansions",
+        "yl_d07_scene_spa",
+        "yl_d07_watch_current_location",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": ":: Danube Street — wealthy residential mansions, Spa & Danube exhibitionism challenge"
+    },
+    "s1:file:overworld-town/loc-street/domus.twee": {
+      "presetIds": [
+        "yl_d07_scene_residential_districts",
+        "yl_d07_orphanage_hope_reb_max",
+        "yl_d07_watch_current_location",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": ":: Domus Street — Orphanage street, residential houses knock/lockpick & pumpkin decoration"
+    },
+    "s1:file:overworld-town/loc-street/elk.twee": {
+      "presetIds": [
+        "yl_d07_scene_bus_transit",
+        "yl_d07_watch_current_location",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": ":: Elk Street industrial road reachable via Bus transit & travel safety guard"
+    },
+    "s1:file:overworld-town/loc-street/events.twee": {
+      "presetIds": [
+        "yl_d07_scene_high_street_hub",
+        "yl_d07_orphanage_facilities_unlock_all",
+        "yl_d07_watch_current_location",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": "Street random events, loft kitchen deliveries ($loftIngredients) & street travel safety guard"
+    },
+    "s1:file:overworld-town/loc-street/harvest.twee": {
+      "presetIds": [
+        "yl_d07_scene_bus_station",
+        "yl_d07_scene_bus_transit",
+        "yl_d07_watch_current_location",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": ":: Harvest Street — Bus Station, Pub, Brothel & Farmland road gateway"
+    },
+    "s1:file:overworld-town/loc-street/high.twee": {
+      "presetIds": [
+        "yl_d07_high_street_brawl_prep",
+        "yl_d07_scene_high_street_hub",
+        "yl_d07_watch_current_location",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": ":: High Street — commercial hub, Shopping Centre, Office Building, $weekly.policeHigh brawl aftermath"
+    },
+    "s1:file:overworld-town/loc-street/main.twee": {
+      "presetIds": [
+        "yl_d07_scene_high_street_hub",
+        "yl_d07_watch_current_location",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": ":: Passout street prevention via stress/arousal street travel safety guard"
+    },
+    "s1:file:overworld-town/loc-street/mer.twee": {
+      "presetIds": [
+        "yl_d07_rep_town_civic_max",
+        "yl_d07_scene_bus_transit",
+        "yl_d07_watch_rep_docks",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": ":: Mer Street — Docks district ($docks.status), sea access & Pirates gateway"
+    },
+    "s1:file:overworld-town/loc-street/nightingale.twee": {
+      "presetIds": [
+        "yl_d07_hospital_friday_rx_prep",
+        "yl_d07_scene_hospital_community",
+        "yl_d07_watch_current_location",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": ":: Nightingale Street — Hospital Foyer, Pharmacy & Friday Dr. Harper appointments"
+    },
+    "s1:file:overworld-town/loc-street/oxford.twee": {
+      "presetIds": [
+        "yl_d07_town_projects_complete_all",
+        "yl_d07_scene_library_and_museum",
+        "yl_d07_scene_museum_and_hospital",
+        "yl_d07_watch_rep_school",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": ":: Oxford Street — School, Library, Museum, $town_projects.road & $town_projects.diving references"
+    },
+    "s1:file:overworld-town/loc-street/starfish.twee": {
+      "presetIds": [
+        "yl_d07_community_prep_all",
+        "yl_d07_scene_arcade",
+        "yl_d07_scene_beach_balloon_tan",
+        "yl_d07_scene_beach_tanning",
+        "yl_d07_watch_current_location",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": ":: Starfish Street — Arcade, Beach, Balloon Stand & Tanning community facilities"
+    },
+    "s1:file:overworld-town/loc-street/widgets.twee": {
+      "presetIds": [
+        "yl_d07_scene_high_street_hub",
+        "yl_d07_watch_current_location",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": "Street effects, buswait & street navigation widgets"
+    },
+    "s1:file:overworld-town/loc-street/wolf.twee": {
+      "presetIds": [
+        "yl_d07_community_prep_all",
+        "yl_d07_scene_soup_kitchen",
+        "yl_d07_watch_current_location",
+        "yl_d07_guard_street_travel_safety"
+      ],
+      "notes": ":: Wolf Street — Temple, Soup Kitchen ($soup_kitchen_known = 1) & Forest entrance"
+    },
+    "s1:file:overworld-town/loc-town-hall/main.twee": {
+      "presetIds": [
+        "yl_d07_town_projects_complete_all",
+        "yl_d07_town_projects_ready_for_feats",
+        "yl_d07_town_projects_propose_fund",
+        "yl_d07_scene_town_hall",
+        "yl_d07_scene_town_hall_mayor_secret",
+        "yl_d07_watch_town_projects_bridge"
+      ],
+      "notes": ":: Town Hall, :: Town Hall Wait, all 5 Quinn project purchase flows & :: Town Hall Computer (Sins of the Past)"
+    },
+    "s1:file:overworld-town/mapLocations.twee": {
+      "presetIds": [
+        "yl_d07_scene_high_street_hub",
+        "yl_d07_scene_residential_districts",
+        "yl_d07_scene_park_hub",
+        "yl_d07_scene_bus_transit",
+        "yl_d07_watch_current_location"
+      ],
+      "notes": "Town interactive map locations & displayLinks quick navigation"
+    },
+    "s1:file:overworld-town/special-internet/widgets.twee": {
+      "presetIds": [
+        "yl_d07_fame_clear_negative_and_internet",
+        "yl_d07_fame_shining_reputation",
+        "yl_d07_watch_fame_exhibitionism",
+        "yl_d07_guard_negative_fame_clean"
+      ],
+      "notes": "internet_photo & internet_video widgets recording into $internet.photos / $internet.videos"
+    },
+    "s2:journal:reminders": {
+      "presetIds": [
+        "yl_d07_watch_journal_reminders_task",
+        "yl_d07_watch_town_projects_bridge",
+        "yl_d07_watch_bailey_rent_days",
+        "yl_d07_watch_rep_farm"
+      ],
+      "notes": "Journal Reminders tracking Mickey fame task ($pubfame.task), town projects, Bailey rent & farm status"
+    },
+    "s3:debug:Character:6:all_fame_up": {
+      "presetIds": [
+        "yl_d07_fame_all_boost_debug",
+        "yl_d07_watch_fame_good",
+        "yl_d07_watch_fame_exhibitionism"
+      ],
+      "notes": "debug-menu All Fame Up -> +1000 across all 13 canonical $fame.* keys (clamped 0..2000)"
+    },
+    "s3:debug:Character:7:fame_sex_up": {
+      "presetIds": [
+        "yl_d07_fame_sex_max_debug",
+        "yl_d07_watch_fame_exhibitionism"
+      ],
+      "notes": "debug-menu Fame Sex Up -> $fame.sex = 2000"
+    },
+    "s3:cheat:cheats_characterstats:fame_negative_fame": {
+      "presetIds": [
+        "yl_d07_fame_clear_negative_and_internet",
+        "yl_d07_fame_shining_reputation",
+        "yl_d07_watch_fame_exhibitionism",
+        "yl_d07_guard_negative_fame_clean"
+      ],
+      "notes": "cheats.twee Negative Fame: clears all 7 negative fames (sex/prostitution/rape/bestiality/exhibitionism/pregnancy/impreg) + pimp & internet"
+    },
+    "s3:cheat:cheats_characterstats:fame_positive_fame": {
+      "presetIds": [
+        "yl_d07_fame_shining_reputation",
+        "yl_d07_fame_all_boost_debug",
+        "yl_d07_watch_fame_good"
+      ],
+      "notes": "cheats.twee Positive Fame: controls all 5 positive fames (scrap/good/business/social/model) 0..2000"
+    },
+    "s3:cheat:cheats_npcs:reputation_regional_reputation_orphanage": {
+      "presetIds": [
+        "yl_d07_orphanage_hope_reb_max",
+        "yl_d07_rep_all_9_regions_max",
+        "yl_d07_rep_town_civic_max",
+        "yl_d07_rep_outskirts_captivity_max",
+        "yl_d07_watch_rep_farm",
+        "yl_d07_watch_rep_wolfpack",
+        "yl_d07_watch_rep_school",
+        "yl_d07_watch_rep_asylum",
+        "yl_d07_watch_rep_prison",
+        "yl_d07_watch_rep_docks",
+        "yl_d07_watch_rep_pirates",
+        "yl_d07_watch_rep_pound",
+        "yl_d07_watch_rep_orphanage_hope",
+        "yl_d07_watch_rep_orphanage_reb",
+        "yl_d07_guard_orphanage_hope_shield"
+      ],
+      "notes": "cheats.twee Regional Reputation ⑨ Orphanage ($orphan_hope/$orphan_reb 0..50) plus full control & real-time watchers for ALL 9 regional reputations"
+    },
+    "s3:cheat:cheats_teleport:teleportation_town_outskirts_streets_underground": {
+      "presetIds": [
+        "yl_d07_scene_town_hall",
+        "yl_d07_scene_orphanage_loft",
+        "yl_d07_scene_orphanage_garden",
+        "yl_d07_scene_flats_hub",
+        "yl_d07_scene_park_hub",
+        "yl_d07_scene_soup_kitchen",
+        "yl_d07_scene_bus_transit",
+        "yl_d07_scene_bus_station",
+        "yl_d07_scene_beach_balloon_tan",
+        "yl_d07_scene_arcade",
+        "yl_d07_scene_spa",
+        "yl_d07_scene_library_and_museum",
+        "yl_d07_scene_museum_and_hospital",
+        "yl_d07_scene_hospital_community",
+        "yl_d07_scene_high_street_hub",
+        "yl_d07_scene_connudatus_markets",
+        "yl_d07_scene_barb_street_bridge",
+        "yl_d07_scene_residential_districts",
+        "yl_d07_scene_danube_mansions",
+        "yl_d07_scene_residential_alleys_thicket"
+      ],
+      "notes": "cheats.twee Teleportation across town facilities, 13 streets, bus hub, residential districts, and alleyways"
+    },
+    "s4:feat:shining_reputation": {
+      "presetIds": [
+        "yl_d07_fame_shining_reputation",
+        "yl_d07_watch_fame_good",
+        "yl_d07_watch_fame_exhibitionism",
+        "yl_d07_guard_negative_fame_clean"
+      ],
+      "notes": "feats.js:2534-2548: 5 positive fames >= 1000 & all 7 negative fames <= 29"
+    },
+    "s4:feat:a_thunderous_response": {
+      "presetIds": [
+        "yl_d07_high_street_brawl_prep",
+        "yl_d07_scene_high_street_hub",
+        "yl_d07_watch_current_location"
+      ],
+      "notes": "special-exhibition/main.twee:2770/2787/2855: High Street brawl ($weekly.policeHigh, $physique = 15000)"
+    },
+    "s4:feat:bridging_the_past": {
+      "presetIds": [
+        "yl_d07_town_projects_ready_for_feats",
+        "yl_d07_town_projects_complete_all",
+        "yl_d07_scene_barb_street_bridge",
+        "yl_d07_watch_town_projects_bridge"
+      ],
+      "notes": "loc-street/barb.twee:74-78: $town_projects.bridge = 3 -> visit Barb Street -> stage 4 + earnFeat 'Bridging the Past'"
+    },
+    "s4:feat:safe_trail": {
+      "presetIds": [
+        "yl_d07_town_projects_ready_for_feats",
+        "yl_d07_town_projects_complete_all",
+        "yl_d07_scene_bus_transit",
+        "yl_d07_watch_town_projects_bridge"
+      ],
+      "notes": "loc-forest/main.twee:98-106: $town_projects.road = 3 -> visit Forest -> stage 4 + earnFeat 'Safe Trail' & Lake bus"
+    },
+    "s4:feat:field_work": {
+      "presetIds": [
+        "yl_d07_town_projects_ready_for_feats",
+        "yl_d07_town_projects_complete_all",
+        "yl_d07_scene_museum_and_hospital",
+        "yl_d07_watch_town_projects_bridge"
+      ],
+      "notes": "loc-lake/main.twee:99-108: $town_projects.diving = 3 -> visit Lake Shore -> stage 4 + earnFeat 'Field Work'"
+    },
+    "s4:feat:concrete_woodland": {
+      "presetIds": [
+        "yl_d07_town_projects_ready_for_feats",
+        "yl_d07_town_projects_complete_all",
+        "yl_d07_scene_residential_alleys_thicket",
+        "yl_d07_watch_town_projects_bridge"
+      ],
+      "notes": "loc-alley/residential.twee:65-73: $town_projects.thicket = 3 -> visit Residential Alleyways -> stage 4 + earnFeat 'Concrete Woodland'"
+    },
+    "s4:feat:school_green": {
+      "presetIds": [
+        "yl_d07_town_projects_ready_for_feats",
+        "yl_d07_town_projects_complete_all",
+        "yl_d07_watch_rep_school",
+        "yl_d07_watch_town_projects_bridge"
+      ],
+      "notes": "loc-school/main.twee:177-181: $town_projects.green = 3 -> visit School Front Courtyard -> stage 4 + earnFeat 'School Green'"
+    },
+    "s4:feat:hookah_master": {
+      "presetIds": [
+        "yl_d07_flats_hookah_ready_clean",
+        "yl_d07_flats_unlock_work_and_hookah",
+        "yl_d07_scene_flats_hookah",
+        "yl_d07_watch_hookah_juice"
+      ],
+      "notes": "loc-tentacle-world/forest.twee:1233 & loc-flats/hookah.twee: inherit Hookah Parlour ($hookah_state = 2/3, $hookah.juice, $hookah.lurkers)"
+    }
+  }
+}
