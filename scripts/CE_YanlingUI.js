@@ -1,0 +1,1266 @@
+/**
+ * Controlled pure-DOM UI renderer for the unified Yanling (言灵) main panel
+ * and sidebar light view. Never uses raw innerHTML or Wikifier on user data.
+ * Uses WeakMap view state to keep search inputs mounted (preserving focus & IME).
+ */
+(function (root, factory) {
+    "use strict";
+    const api = factory();
+    api.register = target => register(target, api);
+    if (typeof module === "object" && module.exports) module.exports = api;
+    if (typeof window !== "undefined") api.register(root);
+
+    function register(target, pluginApi) {
+        let installed = false;
+        const mount = () => {
+            if (!target.setup || (typeof target.setup !== "object" && typeof target.setup !== "function")) return false;
+            if (!Object.isExtensible(target.setup)) return false;
+            target.setup.CEYanlingUI = pluginApi;
+            pluginApi.installPassageSync(target);
+            installed = true;
+            return true;
+        };
+        if (mount() || !target.document || typeof target.jQuery !== "function") return installed;
+        const ns = ".CEYanlingUIRegister";
+        const retry = () => {
+            if (!mount()) return;
+            target.jQuery(target.document).off(":storyready" + ns, retry);
+        };
+        target.jQuery(target.document).off(":storyready" + ns).on(":storyready" + ns, retry);
+        return false;
+    }
+})(typeof window !== "undefined" ? window : globalThis, function () {
+    "use strict";
+
+    const MAIN_PANEL_VIEWS = Object.freeze([
+        { id: "mine", title: "我的言灵" },
+        { id: "presets", title: "预设言灵库" },
+        { id: "share", title: "导入 / 导出" },
+    ]);
+
+    const mainPanelStates = new WeakMap();
+    const sidebarStates = new WeakMap();
+    const mountedMainContainers = new Set();
+    const mountedSidebarContainers = new Set();
+
+    const customViews = new Map();
+    const customMainPanelHooks = new Map();
+    const customSidebarSections = new Map();
+
+    function getHostVars(host) {
+        if (!host || typeof host !== "object") return null;
+        if (host.State && typeof host.State.variables === "object" && host.State.variables !== null) {
+            return host.State.variables;
+        }
+        return host.V && typeof host.V === "object" ? host.V : null;
+    }
+
+    function resolveHost(host) {
+        return host || (typeof window !== "undefined" ? window : globalThis);
+    }
+
+    function resolveDeps(host) {
+        const h = resolveHost(host);
+        const setupObj = h?.setup || {};
+        return {
+            host: h,
+            doc: h?.document || (typeof document !== "undefined" ? document : null),
+            schema: setupObj.CEYanlingSchema || null,
+            registry: setupObj.CEYanlingRegistry || null,
+            runtime: setupObj.CEYanlingRuntime || null,
+            store: setupObj.CEYanlingStore || null,
+        };
+    }
+
+    function clearChildren(el) {
+        if (!el) return;
+        while (el.firstChild) {
+            el.removeChild(el.firstChild);
+        }
+        if (Array.isArray(el.children) && el.children.length > 0) {
+            while (el.children.length > 0) {
+                el.removeChild(el.children[el.children.length - 1]);
+            }
+        }
+        el.textContent = "";
+    }
+
+    function bindEvent(el, type, handler) {
+        if (!el || typeof handler !== "function") return;
+        if (typeof el.addEventListener === "function") {
+            el.addEventListener(type, handler);
+        } else {
+            el[`on${type}`] = handler;
+        }
+    }
+
+    function makeEl(doc, tag, className, text) {
+        const el = doc.createElement(tag);
+        if (className) el.className = className;
+        if (text !== undefined && text !== null) el.textContent = String(text);
+        return el;
+    }
+
+    function makeButton(doc, text, className, attrs, onClick) {
+        const btn = makeEl(doc, "button", className || "CE-yanling-btn dol-btn", text);
+        btn.type = "button";
+        if (attrs && typeof attrs === "object") {
+            for (const [k, v] of Object.entries(attrs)) {
+                if (v !== undefined && v !== null) btn.setAttribute(k, String(v));
+            }
+        }
+        if (typeof onClick === "function") {
+            bindEvent(btn, "click", onClick);
+        }
+        return btn;
+    }
+
+    function hasClass(el, cls) {
+        if (!el) return false;
+        const raw = String(el.className || "");
+        return raw.split(/\s+/).includes(cls);
+    }
+
+    function hasSiblingManageActions(container) {
+        const parent = container?.parentNode;
+        if (!parent) return false;
+        if (hasClass(parent, "CE-yanling-sidebar")) return true;
+        const siblings = Array.isArray(parent.children) ? parent.children : Array.from(parent.children || []);
+        return siblings.some(node => node !== container && hasClass(node, "CE-yanling-sidebar-actions"));
+    }
+
+    function openMainPanelFromSidebar(host) {
+        const V = getHostVars(host);
+        if (V) V.CE_LastTab = "yanling";
+        if (typeof host?.CEiconClicked === "function") {
+            host.CEiconClicked();
+        }
+    }
+
+    function cloneSteps(steps) {
+        if (!Array.isArray(steps)) return [];
+        return steps.map(s => ({
+            blockId: String(s?.blockId || ""),
+            params: s?.params && typeof s.params === "object" ? Object.assign({}, s.params) : {},
+        }));
+    }
+
+    function registerView(viewId, rendererFn) {
+        if (typeof viewId === "string" && viewId.trim() && typeof rendererFn === "function") {
+            customViews.set(viewId.trim(), rendererFn);
+        }
+    }
+
+    function registerMainPanelHook(hookId, rendererFn) {
+        if (typeof hookId === "string" && hookId.trim() && typeof rendererFn === "function") {
+            customMainPanelHooks.set(hookId.trim(), rendererFn);
+        }
+    }
+
+    function registerSidebarSection(sectionId, rendererFn) {
+        if (typeof sectionId === "string" && sectionId.trim() && typeof rendererFn === "function") {
+            customSidebarSections.set(sectionId.trim(), rendererFn);
+        }
+    }
+
+    // =========================================================================
+    // Main Panel Renderer
+    // =========================================================================
+    function createMainPanelViewState(container, deps) {
+        const { doc, store } = deps;
+        const initialView = store?.getPrefs?.()?.activeView || "mine";
+
+        const state = {
+            host: deps.host,
+            activeView: MAIN_PANEL_VIEWS.some(v => v.id === initialView) ? initialView : "mine",
+            listQuery: "",
+            listComposing: false,
+            builderOpen: false,
+            editingId: null,
+            draft: {
+                name: "",
+                description: "",
+                pinned: false,
+                steps: [],
+            },
+            builderCategory: "all",
+            blockQuery: "",
+            blockComposing: false,
+            builderErrors: [],
+            feedback: null,
+            // Persistent shell elements
+            rootEl: makeEl(doc, "div", "CE-yanling-workbench"),
+            navEl: makeEl(doc, "div", "CE-yanling-nav"),
+            healthEl: makeEl(doc, "div", "CE-yanling-health-slot"),
+            feedbackEl: makeEl(doc, "div", "CE-yanling-feedback-slot"),
+            bodyEl: makeEl(doc, "div", "CE-yanling-view-body"),
+            // Persistent "mine" view sections so search inputs never unmount
+            mineRootEl: makeEl(doc, "div", "CE-yanling-mine"),
+            mineToolbarEl: makeEl(doc, "div", "CE-yanling-toolbar"),
+            mineHooksEl: makeEl(doc, "div", "CE-yanling-hooks-slot"),
+            listSearchInput: makeEl(doc, "input", "CE-yanling-search"),
+            builderWrapEl: makeEl(doc, "div", "CE-yanling-builder-slot"),
+            builderShellEl: makeEl(doc, "div", "CE-yanling-builder"),
+            builderHeaderEl: makeEl(doc, "div", "CE-yanling-builder-header"),
+            builderMetaEl: makeEl(doc, "div", "CE-yanling-builder-meta"),
+            nameInput: makeEl(doc, "input", "CE-yanling-input"),
+            descInput: makeEl(doc, "input", "CE-yanling-input"),
+            pinnedCheckbox: makeEl(doc, "input", "CE-yanling-checkbox"),
+            pickerBarEl: makeEl(doc, "div", "CE-yanling-picker-controls"),
+            categorySelect: makeEl(doc, "select", "CE-yanling-select"),
+            blockSearchInput: makeEl(doc, "input", "CE-yanling-search"),
+            blockListEl: makeEl(doc, "div", "CE-yanling-block-list"),
+            stepsWrapEl: makeEl(doc, "div", "CE-yanling-steps"),
+            summaryPreviewEl: makeEl(doc, "div", "CE-yanling-summary-preview"),
+            builderErrorsEl: makeEl(doc, "div", "CE-yanling-errors"),
+            builderFooterEl: makeEl(doc, "div", "CE-yanling-builder-actions"),
+            cardsWrapEl: makeEl(doc, "div", "CE-yanling-cards"),
+            // Placeholder/custom view container
+            otherViewEl: makeEl(doc, "div", "CE-yanling-other-view"),
+        };
+
+        // Configure persistent inputs
+        state.listSearchInput.type = "text";
+        state.listSearchInput.placeholder = "搜索我的言灵名称或摘要…";
+        state.listSearchInput.setAttribute("data-role", "list-search");
+        bindEvent(state.listSearchInput, "compositionstart", () => { state.listComposing = true; });
+        bindEvent(state.listSearchInput, "compositionend", e => {
+            state.listComposing = false;
+            state.listQuery = String(e?.target?.value ?? state.listSearchInput.value ?? "");
+            renderCardsList(state);
+        });
+        bindEvent(state.listSearchInput, "input", e => {
+            state.listQuery = String(e?.target?.value ?? state.listSearchInput.value ?? "");
+            if (!state.listComposing) renderCardsList(state);
+        });
+
+        state.nameInput.type = "text";
+        state.nameInput.placeholder = "给这条言灵起个中文名称（例如：战前一键整备）";
+        state.nameInput.setAttribute("data-field", "name");
+        bindEvent(state.nameInput, "input", e => {
+            state.draft.name = String(e?.target?.value ?? state.nameInput.value ?? "");
+            renderSummaryPreview(state);
+        });
+
+        state.descInput.type = "text";
+        state.descInput.placeholder = "可选备注说明";
+        state.descInput.setAttribute("data-field", "description");
+        bindEvent(state.descInput, "input", e => {
+            state.draft.description = String(e?.target?.value ?? state.descInput.value ?? "");
+        });
+
+        state.pinnedCheckbox.type = "checkbox";
+        state.pinnedCheckbox.setAttribute("data-field", "pinned");
+        bindEvent(state.pinnedCheckbox, "change", e => {
+            state.draft.pinned = Boolean(e?.target?.checked ?? state.pinnedCheckbox.checked);
+        });
+
+        state.categorySelect.setAttribute("data-role", "block-category");
+        bindEvent(state.categorySelect, "change", e => {
+            state.builderCategory = String(e?.target?.value ?? state.categorySelect.value ?? "all");
+            renderBlockPickerList(state);
+        });
+
+        state.blockSearchInput.type = "text";
+        state.blockSearchInput.placeholder = "中文关键词搜索积木（如：疼痛、烘干、喷雾、房租、罗宾、贞操、卧室）";
+        state.blockSearchInput.setAttribute("data-role", "block-search");
+        bindEvent(state.blockSearchInput, "compositionstart", () => { state.blockComposing = true; });
+        bindEvent(state.blockSearchInput, "compositionend", e => {
+            state.blockComposing = false;
+            state.blockQuery = String(e?.target?.value ?? state.blockSearchInput.value ?? "");
+            renderBlockPickerList(state);
+        });
+        bindEvent(state.blockSearchInput, "input", e => {
+            state.blockQuery = String(e?.target?.value ?? state.blockSearchInput.value ?? "");
+            if (!state.blockComposing) renderBlockPickerList(state);
+        });
+
+        // Assemble builder persistent DOM shell
+        const nameRow = makeEl(doc, "div", "CE-yanling-form-row");
+        nameRow.appendChild(makeEl(doc, "label", "CE-yanling-form-label", "言灵名称"));
+        nameRow.appendChild(state.nameInput);
+
+        const descRow = makeEl(doc, "div", "CE-yanling-form-row");
+        descRow.appendChild(makeEl(doc, "label", "CE-yanling-form-label", "备注（可选）"));
+        descRow.appendChild(state.descInput);
+
+        const pinRow = makeEl(doc, "label", "CE-yanling-checkbox-label");
+        pinRow.appendChild(state.pinnedCheckbox);
+        pinRow.appendChild(makeEl(doc, "span", "CE-yanling-checkbox-text", "同时钉选到左侧状态栏"));
+
+        state.builderMetaEl.appendChild(nameRow);
+        state.builderMetaEl.appendChild(descRow);
+        state.builderMetaEl.appendChild(pinRow);
+
+        state.pickerBarEl.appendChild(state.categorySelect);
+        state.pickerBarEl.appendChild(state.blockSearchInput);
+
+        const pickerSection = makeEl(doc, "div", "CE-yanling-block-picker");
+        pickerSection.appendChild(makeEl(doc, "div", "CE-yanling-section-title", "1. 选择并添加动作积木（支持多步连招）"));
+        pickerSection.appendChild(state.pickerBarEl);
+        pickerSection.appendChild(state.blockListEl);
+
+        const stepsSection = makeEl(doc, "div", "CE-yanling-steps-section");
+        stepsSection.appendChild(makeEl(doc, "div", "CE-yanling-section-title", "2. 已添加的有序步骤"));
+        stepsSection.appendChild(state.stepsWrapEl);
+
+        const previewSection = makeEl(doc, "div", "CE-yanling-preview-section");
+        previewSection.appendChild(makeEl(doc, "div", "CE-yanling-section-title", "3. 中文人话摘要实时预览"));
+        previewSection.appendChild(state.summaryPreviewEl);
+
+        state.builderShellEl.appendChild(state.builderHeaderEl);
+        state.builderShellEl.appendChild(state.builderMetaEl);
+        state.builderShellEl.appendChild(pickerSection);
+        state.builderShellEl.appendChild(stepsSection);
+        state.builderShellEl.appendChild(previewSection);
+        state.builderShellEl.appendChild(state.builderErrorsEl);
+        state.builderShellEl.appendChild(state.builderFooterEl);
+
+        // Assemble toolbar & mine root
+        const newBtn = makeButton(
+            doc,
+            "+ 新建动作言灵",
+            "CE-yanling-btn CE-yanling-btn-primary dol-btn",
+            { "data-action": "new-action" },
+            () => openBuilderForNew(state),
+        );
+        state.mineToolbarEl.appendChild(newBtn);
+        state.mineToolbarEl.appendChild(state.listSearchInput);
+
+        state.mineRootEl.appendChild(state.mineToolbarEl);
+        state.mineRootEl.appendChild(state.mineHooksEl);
+        state.mineRootEl.appendChild(state.builderWrapEl);
+        state.mineRootEl.appendChild(state.cardsWrapEl);
+
+        state.rootEl.appendChild(state.navEl);
+        state.rootEl.appendChild(state.healthEl);
+        state.rootEl.appendChild(state.feedbackEl);
+        state.rootEl.appendChild(state.bodyEl);
+
+        clearChildren(container);
+        container.appendChild(state.rootEl);
+        return state;
+    }
+
+    function openBuilderForNew(state) {
+        state.builderOpen = true;
+        state.editingId = null;
+        state.draft = {
+            name: "",
+            description: "",
+            pinned: false,
+            steps: [],
+        };
+        state.builderErrors = [];
+        state.nameInput.value = "";
+        state.descInput.value = "";
+        state.pinnedCheckbox.checked = false;
+        renderBuilderSection(state);
+    }
+
+    function openBuilderForEdit(state, item) {
+        if (!item) return;
+        state.builderOpen = true;
+        state.editingId = item.id;
+        state.draft = {
+            name: item.name || "",
+            description: item.description || "",
+            pinned: Boolean(item.pinned),
+            steps: cloneSteps(item.steps),
+        };
+        state.builderErrors = [];
+        state.nameInput.value = state.draft.name;
+        state.descInput.value = state.draft.description;
+        state.pinnedCheckbox.checked = state.draft.pinned;
+        renderBuilderSection(state);
+    }
+
+    function closeBuilder(state) {
+        state.builderOpen = false;
+        state.editingId = null;
+        state.builderErrors = [];
+        renderBuilderSection(state);
+    }
+
+    function renderNav(state) {
+        const deps = resolveDeps(state.host);
+        const { doc, store } = deps;
+        clearChildren(state.navEl);
+        for (const view of MAIN_PANEL_VIEWS) {
+            const isActive = state.activeView === view.id;
+            const cls = isActive ? "CE-yanling-nav-btn active dol-btn" : "CE-yanling-nav-btn dol-btn";
+            const btn = makeButton(
+                doc,
+                view.title,
+                cls,
+                { "data-view": view.id },
+                () => {
+                    state.activeView = view.id;
+                    store?.setPrefs?.({ activeView: view.id });
+                    renderNav(state);
+                    renderActiveView(state);
+                },
+            );
+            state.navEl.appendChild(btn);
+        }
+    }
+
+    function renderHealthNotice(state) {
+        const deps = resolveDeps(state.host);
+        const { doc, store } = deps;
+        clearChildren(state.healthEl);
+        const status = store?.getStatus?.();
+        if (!status) return;
+        if (status.storageMode === "memory-fallback") {
+            const notice = makeEl(
+                doc,
+                "div",
+                "CE-yanling-notice CE-yanling-notice-warn",
+                "浏览器本地存储受限，当前言灵暂以内存模式运行（刷新页面后可能重置）。",
+            );
+            state.healthEl.appendChild(notice);
+        } else if (status.recoveredFromCorruption) {
+            const notice = makeEl(
+                doc,
+                "div",
+                "CE-yanling-notice CE-yanling-notice-warn",
+                status.lastError || "检测到本地言灵存储数据异常，已自动容错恢复。",
+            );
+            state.healthEl.appendChild(notice);
+        }
+    }
+
+    function renderFeedbackBar(state) {
+        const deps = resolveDeps(state.host);
+        const { doc, runtime } = deps;
+        clearChildren(state.feedbackEl);
+        const res = state.feedback || runtime?.getLastResult?.();
+        if (!res) return;
+
+        const boxCls = res.ok === false
+            ? "CE-yanling-feedback CE-yanling-feedback-error"
+            : (res.executionKind === "scene-jump"
+                ? "CE-yanling-feedback CE-yanling-feedback-jump"
+                : "CE-yanling-feedback CE-yanling-feedback-ok");
+        const box = makeEl(doc, "div", boxCls);
+        box.appendChild(makeEl(doc, "span", "CE-yanling-feedback-text", res.summary || ""));
+
+        if (runtime?.canUndo?.()) {
+            const undoBtn = makeButton(
+                doc,
+                "撤销上次言灵",
+                "CE-yanling-btn CE-yanling-btn-undo dol-btn small",
+                { "data-action": "undo" },
+                () => {
+                    const undoRes = runtime.undoLastAction(state.host);
+                    state.feedback = undoRes;
+                    renderFeedbackBar(state);
+                    refreshSidebars(state.host);
+                },
+            );
+            box.appendChild(undoBtn);
+        }
+        state.feedbackEl.appendChild(box);
+    }
+
+    function syncCategorySelectOptions(state) {
+        const deps = resolveDeps(state.host);
+        const { doc, registry } = deps;
+        clearChildren(state.categorySelect);
+        const allOpt = makeEl(doc, "option", "", "全部分类");
+        allOpt.value = "all";
+        state.categorySelect.appendChild(allOpt);
+        const cats = registry?.getActionCategories?.() || [];
+        for (const cat of cats) {
+            const opt = makeEl(doc, "option", "", cat.title);
+            opt.value = cat.id;
+            state.categorySelect.appendChild(opt);
+        }
+        state.categorySelect.value = state.builderCategory;
+    }
+
+    function renderBlockPickerList(state) {
+        const deps = resolveDeps(state.host);
+        const { doc, registry } = deps;
+        clearChildren(state.blockListEl);
+        if (!registry) {
+            state.blockListEl.appendChild(makeEl(doc, "div", "CE-yanling-empty", "积木注册表未就绪"));
+            return;
+        }
+        const blocks = registry.searchActionBlocks(state.blockQuery, { categoryId: state.builderCategory });
+        if (blocks.length === 0) {
+            state.blockListEl.appendChild(makeEl(doc, "div", "CE-yanling-empty", "未匹配到符合关键词的动作积木"));
+            return;
+        }
+        const catTitleById = new Map((registry.getActionCategories() || []).map(c => [c.id, c.title]));
+        for (const block of blocks) {
+            const row = makeEl(doc, "div", "CE-yanling-block-item");
+            const info = makeEl(doc, "div", "CE-yanling-block-info");
+
+            const titleLine = makeEl(doc, "div", "CE-yanling-block-title-row");
+            titleLine.appendChild(makeEl(doc, "span", "CE-yanling-block-title", block.title));
+            const catBadge = makeEl(doc, "span", "CE-yanling-badge CE-yanling-badge-cat", catTitleById.get(block.category) || block.category);
+            titleLine.appendChild(catBadge);
+            const execBadge = makeEl(
+                doc,
+                "span",
+                block.executionKind === "scene-jump"
+                    ? "CE-yanling-badge CE-yanling-badge-scene-jump"
+                    : "CE-yanling-badge CE-yanling-badge-instant",
+                block.executionKind === "scene-jump" ? "触发场景" : "即时生效",
+            );
+            titleLine.appendChild(execBadge);
+            info.appendChild(titleLine);
+
+            if (block.description) {
+                info.appendChild(makeEl(doc, "div", "CE-yanling-block-desc", block.description));
+            }
+            row.appendChild(info);
+
+            const addBtn = makeButton(
+                doc,
+                "+ 添加步骤",
+                "CE-yanling-btn dol-btn small",
+                { "data-action": "add-step", "data-block-id": block.id },
+                () => {
+                    const defaultParams = registry.getDefaultParams ? registry.getDefaultParams(block.id) : {};
+                    state.draft.steps.push({ blockId: block.id, params: defaultParams });
+                    state.builderErrors = [];
+                    renderStepsList(state);
+                    renderSummaryPreview(state);
+                    renderBuilderErrors(state);
+                },
+            );
+            row.appendChild(addBtn);
+            state.blockListEl.appendChild(row);
+        }
+    }
+
+    function renderParamControl(doc, paramDef, step, onUpdated) {
+        const wrap = makeEl(doc, "label", "CE-yanling-param-field");
+        wrap.appendChild(makeEl(doc, "span", "CE-yanling-param-label", paramDef.label));
+
+        const currentVal = step.params[paramDef.key] !== undefined ? step.params[paramDef.key] : paramDef.default;
+
+        if (paramDef.type === "select") {
+            const sel = makeEl(doc, "select", "CE-yanling-select");
+            sel.setAttribute("data-param-key", paramDef.key);
+            const opts = Array.isArray(paramDef.options) ? paramDef.options : [];
+            for (const optDef of opts) {
+                const opt = makeEl(doc, "option", "", typeof optDef === "object" ? optDef.label : String(optDef));
+                opt.value = typeof optDef === "object" ? String(optDef.value) : String(optDef);
+                sel.appendChild(opt);
+            }
+            sel.value = currentVal !== undefined ? String(currentVal) : "";
+            bindEvent(sel, "change", e => {
+                step.params[paramDef.key] = String(e?.target?.value ?? sel.value ?? "");
+                onUpdated();
+            });
+            wrap.appendChild(sel);
+        } else if (paramDef.type === "boolean") {
+            const cb = makeEl(doc, "input", "CE-yanling-checkbox");
+            cb.type = "checkbox";
+            cb.checked = Boolean(currentVal);
+            cb.setAttribute("data-param-key", paramDef.key);
+            bindEvent(cb, "change", e => {
+                step.params[paramDef.key] = Boolean(e?.target?.checked ?? cb.checked);
+                onUpdated();
+            });
+            wrap.appendChild(cb);
+        } else if (paramDef.type === "number") {
+            const inp = makeEl(doc, "input", "CE-yanling-number-input");
+            inp.type = "number";
+            if (paramDef.min !== undefined) inp.setAttribute("min", String(paramDef.min));
+            if (paramDef.max !== undefined) inp.setAttribute("max", String(paramDef.max));
+            if (paramDef.step !== undefined) inp.setAttribute("step", String(paramDef.step));
+            inp.value = currentVal !== undefined ? String(currentVal) : "0";
+            inp.setAttribute("data-param-key", paramDef.key);
+            const syncNumber = e => {
+                const raw = String(e?.target?.value ?? inp.value ?? "").trim();
+                if (!raw) return;
+                const num = Number(raw);
+                if (Number.isFinite(num)) {
+                    step.params[paramDef.key] = num;
+                    onUpdated();
+                }
+            };
+            bindEvent(inp, "input", syncNumber);
+            bindEvent(inp, "change", syncNumber);
+            wrap.appendChild(inp);
+        } else {
+            const inp = makeEl(doc, "input", "CE-yanling-input");
+            inp.type = "text";
+            inp.value = currentVal !== undefined ? String(currentVal) : "";
+            inp.setAttribute("data-param-key", paramDef.key);
+            bindEvent(inp, "input", e => {
+                step.params[paramDef.key] = String(e?.target?.value ?? inp.value ?? "");
+                onUpdated();
+            });
+            wrap.appendChild(inp);
+        }
+
+        return wrap;
+    }
+
+    function renderStepsList(state) {
+        const deps = resolveDeps(state.host);
+        const { doc, registry } = deps;
+        clearChildren(state.stepsWrapEl);
+
+        if (state.draft.steps.length === 0) {
+            state.stepsWrapEl.appendChild(
+                makeEl(doc, "div", "CE-yanling-empty", "尚未添加动作步骤，请在上方积木库中点击「+ 添加步骤」。"),
+            );
+            return;
+        }
+
+        state.draft.steps.forEach((step, idx) => {
+            const block = registry?.getActionBlock?.(step.blockId);
+            const row = makeEl(doc, "div", "CE-yanling-step-card");
+            row.setAttribute("data-step-index", String(idx));
+
+            const head = makeEl(doc, "div", "CE-yanling-step-head");
+            head.appendChild(makeEl(doc, "span", "CE-yanling-step-index", `步骤 ${idx + 1}`));
+            head.appendChild(makeEl(doc, "span", "CE-yanling-step-title", block?.title || step.blockId));
+
+            const controls = makeEl(doc, "div", "CE-yanling-step-controls");
+            const upBtn = makeButton(doc, "上移", "CE-yanling-btn dol-btn tiny", { "data-action": "step-up" }, () => {
+                if (idx <= 0) return;
+                const tmp = state.draft.steps[idx - 1];
+                state.draft.steps[idx - 1] = state.draft.steps[idx];
+                state.draft.steps[idx] = tmp;
+                renderStepsList(state);
+                renderSummaryPreview(state);
+            });
+            upBtn.disabled = idx === 0;
+
+            const downBtn = makeButton(doc, "下移", "CE-yanling-btn dol-btn tiny", { "data-action": "step-down" }, () => {
+                if (idx >= state.draft.steps.length - 1) return;
+                const tmp = state.draft.steps[idx + 1];
+                state.draft.steps[idx + 1] = state.draft.steps[idx];
+                state.draft.steps[idx] = tmp;
+                renderStepsList(state);
+                renderSummaryPreview(state);
+            });
+            downBtn.disabled = idx === state.draft.steps.length - 1;
+
+            const delBtn = makeButton(doc, "移除", "CE-yanling-btn CE-yanling-btn-danger dol-btn tiny", { "data-action": "step-remove" }, () => {
+                state.draft.steps.splice(idx, 1);
+                renderStepsList(state);
+                renderSummaryPreview(state);
+            });
+
+            controls.appendChild(upBtn);
+            controls.appendChild(downBtn);
+            controls.appendChild(delBtn);
+            head.appendChild(controls);
+            row.appendChild(head);
+
+            if (block && Array.isArray(block.params) && block.params.length > 0) {
+                const paramsRow = makeEl(doc, "div", "CE-yanling-step-params");
+                for (const paramDef of block.params) {
+                    paramsRow.appendChild(renderParamControl(doc, paramDef, step, () => renderSummaryPreview(state)));
+                }
+                row.appendChild(paramsRow);
+            }
+
+            state.stepsWrapEl.appendChild(row);
+        });
+    }
+
+    function renderSummaryPreview(state) {
+        const deps = resolveDeps(state.host);
+        const { doc, schema, registry } = deps;
+        clearChildren(state.summaryPreviewEl);
+
+        const draftItem = {
+            kind: "action",
+            name: state.draft.name,
+            steps: state.draft.steps,
+        };
+        const isJump = schema?.isSceneJump?.(draftItem, registry) === true;
+        const badge = makeEl(
+            doc,
+            "span",
+            isJump ? "CE-yanling-badge CE-yanling-badge-scene-jump" : "CE-yanling-badge CE-yanling-badge-instant",
+            isJump ? "触发场景" : "即时生效",
+        );
+        const text = schema?.summarizeYanling
+            ? schema.summarizeYanling(draftItem, registry)
+            : state.draft.steps.map(s => registry?.summarizeStep?.(s) || s.blockId).join(" → ");
+
+        state.summaryPreviewEl.appendChild(badge);
+        state.summaryPreviewEl.appendChild(makeEl(doc, "span", "CE-yanling-summary-text", text || "尚未添加动作步骤"));
+    }
+
+    function renderBuilderErrors(state) {
+        const deps = resolveDeps(state.host);
+        const { doc } = deps;
+        clearChildren(state.builderErrorsEl);
+        if (!state.builderErrors || state.builderErrors.length === 0) return;
+        for (const err of state.builderErrors) {
+            state.builderErrorsEl.appendChild(makeEl(doc, "div", "CE-yanling-error-item", err));
+        }
+    }
+
+    function saveDraft(state) {
+        const deps = resolveDeps(state.host);
+        const { store } = deps;
+        if (!store) return;
+
+        const payload = {
+            name: state.draft.name,
+            description: state.draft.description,
+            kind: "action",
+            pinned: state.draft.pinned,
+            steps: cloneSteps(state.draft.steps),
+        };
+        const res = state.editingId
+            ? store.update(state.editingId, payload)
+            : store.create(payload);
+
+        if (!res.ok) {
+            state.builderErrors = Array.isArray(res.errors) && res.errors.length > 0 ? res.errors : ["保存失败，请检查表单"];
+            renderBuilderErrors(state);
+            return;
+        }
+
+        state.feedback = {
+            ok: true,
+            executionKind: "instant",
+            summary: state.editingId ? `已保存修改：「${res.item.name}」` : `已新建动作言灵：「${res.item.name}」`,
+        };
+        closeBuilder(state);
+        renderFeedbackBar(state);
+        renderCardsList(state);
+        refreshSidebars(state.host);
+    }
+
+    function renderBuilderSection(state) {
+        const deps = resolveDeps(state.host);
+        const { doc } = deps;
+        clearChildren(state.builderWrapEl);
+        if (!state.builderOpen) return;
+
+        clearChildren(state.builderHeaderEl);
+        state.builderHeaderEl.appendChild(
+            makeEl(doc, "span", "CE-yanling-builder-title", state.editingId ? "编辑动作言灵" : "新建动作言灵（零代码积木构建器）"),
+        );
+
+        clearChildren(state.builderFooterEl);
+        state.builderFooterEl.appendChild(
+            makeButton(
+                doc,
+                state.editingId ? "保存修改" : "保存言灵",
+                "CE-yanling-btn CE-yanling-btn-primary dol-btn",
+                { "data-action": "save-builder" },
+                () => saveDraft(state),
+            ),
+        );
+        state.builderFooterEl.appendChild(
+            makeButton(
+                doc,
+                "取消",
+                "CE-yanling-btn dol-btn",
+                { "data-action": "cancel-builder" },
+                () => closeBuilder(state),
+            ),
+        );
+
+        syncCategorySelectOptions(state);
+        renderBlockPickerList(state);
+        renderStepsList(state);
+        renderSummaryPreview(state);
+        renderBuilderErrors(state);
+
+        state.builderWrapEl.appendChild(state.builderShellEl);
+    }
+
+    function executeCardAction(state, item) {
+        const deps = resolveDeps(state.host);
+        const { runtime } = deps;
+        if (!runtime) return;
+        const res = runtime.executeAction(item, { host: state.host });
+        state.feedback = res;
+        renderFeedbackBar(state);
+        refreshSidebars(state.host);
+    }
+
+    function renderCardsList(state) {
+        const deps = resolveDeps(state.host);
+        const { doc, store, schema, registry } = deps;
+        clearChildren(state.cardsWrapEl);
+
+        const allItems = store?.list?.() || [];
+        const q = String(state.listQuery || "").trim().toLowerCase();
+        const filtered = q
+            ? allItems.filter(item => {
+                const summary = schema?.summarizeYanling?.(item, registry) || "";
+                const hay = `${item.name} ${item.description || ""} ${summary}`.toLowerCase();
+                return hay.includes(q);
+            })
+            : allItems;
+
+        if (allItems.length === 0) {
+            const emptyBox = makeEl(doc, "div", "CE-yanling-empty-onboarding");
+            emptyBox.appendChild(makeEl(doc, "div", "CE-yanling-empty-title", "还没有自定义言灵"));
+            emptyBox.appendChild(
+                makeEl(
+                    doc,
+                    "div",
+                    "CE-yanling-empty-desc",
+                    "言灵是跨存档保存的一键指令：无需编写任何代码，选择积木即可组合成多步连招，并可钉选到左侧状态栏随时触发。",
+                ),
+            );
+            emptyBox.appendChild(
+                makeButton(
+                    doc,
+                    "+ 新建第一条动作言灵",
+                    "CE-yanling-btn CE-yanling-btn-primary dol-btn",
+                    { "data-action": "new-action-empty" },
+                    () => openBuilderForNew(state),
+                ),
+            );
+            state.cardsWrapEl.appendChild(emptyBox);
+            return;
+        }
+
+        if (filtered.length === 0) {
+            state.cardsWrapEl.appendChild(makeEl(doc, "div", "CE-yanling-empty", "没有匹配当前搜索词的言灵。"));
+            return;
+        }
+
+        filtered.forEach((item, visibleIdx) => {
+            const card = makeEl(doc, "div", "CE-yanling-card");
+            card.setAttribute("data-yanling-id", item.id);
+            card.setAttribute("data-yanling-kind", item.kind);
+
+            const top = makeEl(doc, "div", "CE-yanling-card-head");
+            top.appendChild(makeEl(doc, "span", "CE-yanling-card-title", item.name));
+
+            const badges = makeEl(doc, "div", "CE-yanling-badges");
+            const kindLabel = schema?.KIND_LABELS?.[item.kind] || "动作言灵";
+            badges.appendChild(makeEl(doc, "span", `CE-yanling-badge CE-yanling-badge-kind-${item.kind}`, kindLabel));
+
+            if (item.kind === "action") {
+                const isJump = schema?.isSceneJump?.(item, registry) === true;
+                badges.appendChild(
+                    makeEl(
+                        doc,
+                        "span",
+                        isJump ? "CE-yanling-badge CE-yanling-badge-scene-jump" : "CE-yanling-badge CE-yanling-badge-instant",
+                        isJump ? "触发场景" : "即时生效",
+                    ),
+                );
+            }
+            if (item.pinned) {
+                badges.appendChild(makeEl(doc, "span", "CE-yanling-badge CE-yanling-badge-pinned", "已钉选"));
+            }
+            top.appendChild(badges);
+            card.appendChild(top);
+
+            const summaryText = schema?.summarizeYanling?.(item, registry) || "";
+            card.appendChild(makeEl(doc, "div", "CE-yanling-card-summary", summaryText));
+
+            if (item.description) {
+                card.appendChild(makeEl(doc, "div", "CE-yanling-card-desc", item.description));
+            }
+
+            const actions = makeEl(doc, "div", "CE-yanling-card-actions");
+
+            if (item.kind === "action") {
+                actions.appendChild(
+                    makeButton(
+                        doc,
+                        "执行",
+                        "CE-yanling-btn CE-yanling-btn-primary dol-btn small",
+                        { "data-action": "execute" },
+                        () => executeCardAction(state, item),
+                    ),
+                );
+            }
+
+            actions.appendChild(
+                makeButton(
+                    doc,
+                    item.pinned ? "取消钉选" : "钉选到侧边栏",
+                    "CE-yanling-btn dol-btn small",
+                    { "data-action": "toggle-pin" },
+                    () => {
+                        store.togglePin(item.id);
+                        renderCardsList(state);
+                        refreshSidebars(state.host);
+                    },
+                ),
+            );
+
+            const upBtn = makeButton(
+                doc,
+                "上移",
+                "CE-yanling-btn dol-btn tiny",
+                { "data-action": "move-up" },
+                () => {
+                    store.moveUp(item.id);
+                    renderCardsList(state);
+                    refreshSidebars(state.host);
+                },
+            );
+            upBtn.disabled = !q && visibleIdx === 0;
+            actions.appendChild(upBtn);
+
+            const downBtn = makeButton(
+                doc,
+                "下移",
+                "CE-yanling-btn dol-btn tiny",
+                { "data-action": "move-down" },
+                () => {
+                    store.moveDown(item.id);
+                    renderCardsList(state);
+                    refreshSidebars(state.host);
+                },
+            );
+            downBtn.disabled = !q && visibleIdx === filtered.length - 1;
+            actions.appendChild(downBtn);
+
+            actions.appendChild(
+                makeButton(
+                    doc,
+                    "复制",
+                    "CE-yanling-btn dol-btn tiny",
+                    { "data-action": "duplicate" },
+                    () => {
+                        store.duplicate(item.id);
+                        renderCardsList(state);
+                    },
+                ),
+            );
+
+            if (item.kind === "action") {
+                actions.appendChild(
+                    makeButton(
+                        doc,
+                        "编辑",
+                        "CE-yanling-btn dol-btn tiny",
+                        { "data-action": "edit" },
+                        () => openBuilderForEdit(state, item),
+                    ),
+                );
+            }
+
+            actions.appendChild(
+                makeButton(
+                    doc,
+                    "删除",
+                    "CE-yanling-btn CE-yanling-btn-danger dol-btn tiny",
+                    { "data-action": "delete" },
+                    () => {
+                        if (state.editingId === item.id) closeBuilder(state);
+                        store.remove(item.id);
+                        renderCardsList(state);
+                        refreshSidebars(state.host);
+                    },
+                ),
+            );
+
+            card.appendChild(actions);
+            state.cardsWrapEl.appendChild(card);
+        });
+    }
+
+    function renderMainPanelHooks(state) {
+        const deps = resolveDeps(state.host);
+        clearChildren(state.mineHooksEl);
+        for (const [, hookFn] of customMainPanelHooks.entries()) {
+            try {
+                hookFn({
+                    container: state.mineHooksEl,
+                    host: deps.host,
+                    doc: deps.doc,
+                    store: deps.store,
+                    runtime: deps.runtime,
+                    schema: deps.schema,
+                    registry: deps.registry,
+                    refresh: () => renderActiveView(state),
+                    showFeedback: res => {
+                        state.feedback = res;
+                        renderFeedbackBar(state);
+                    },
+                });
+            } catch (_) { /* isolate hook errors */ }
+        }
+    }
+
+    function renderActiveView(state) {
+        const deps = resolveDeps(state.host);
+        const { doc } = deps;
+
+        if (state.activeView === "mine") {
+            if (state.bodyEl.firstChild !== state.mineRootEl) {
+                clearChildren(state.bodyEl);
+                state.bodyEl.appendChild(state.mineRootEl);
+            }
+            renderMainPanelHooks(state);
+            renderBuilderSection(state);
+            renderCardsList(state);
+            return;
+        }
+
+        clearChildren(state.bodyEl);
+        clearChildren(state.otherViewEl);
+        state.bodyEl.appendChild(state.otherViewEl);
+
+        const customRenderer = customViews.get(state.activeView);
+        if (typeof customRenderer === "function") {
+            customRenderer({
+                container: state.otherViewEl,
+                host: deps.host,
+                doc: deps.doc,
+                store: deps.store,
+                runtime: deps.runtime,
+                schema: deps.schema,
+                registry: deps.registry,
+                switchView: nextView => {
+                    state.activeView = nextView;
+                    renderNav(state);
+                    renderActiveView(state);
+                },
+                showFeedback: res => {
+                    state.feedback = res;
+                    renderFeedbackBar(state);
+                    refreshSidebars(state.host);
+                },
+                refreshAll: () => refreshAll(state.host),
+            });
+            return;
+        }
+
+        const placeholderTitle = state.activeView === "presets"
+            ? "预设言灵库（12 大全游戏玩法领域）"
+            : "言灵导入 / 导出分享码";
+        const placeholderDesc = state.activeView === "presets"
+            ? "预设言灵库模块尚未加载。加载后可按 12 大玩法领域搜索、一键执行、钉选或复制为自定义言灵。"
+            : "分享码模块尚未加载。加载后可安全导出与预览导入单条或整套言灵库。";
+
+        const box = makeEl(doc, "div", "CE-yanling-placeholder");
+        box.appendChild(makeEl(doc, "div", "CE-yanling-placeholder-title", placeholderTitle));
+        box.appendChild(makeEl(doc, "div", "CE-yanling-placeholder-desc", placeholderDesc));
+        state.otherViewEl.appendChild(box);
+    }
+
+    function renderMainPanel(container, host) {
+        const deps = resolveDeps(host);
+        if (!container || !deps.doc) return false;
+        let state = mainPanelStates.get(container);
+        if (!state || state.rootEl.parentNode !== container) {
+            state = createMainPanelViewState(container, deps);
+            mainPanelStates.set(container, state);
+        } else {
+            state.host = deps.host;
+        }
+        for (const prev of Array.from(mountedMainContainers)) {
+            if (!prev || !prev.parentNode) mountedMainContainers.delete(prev);
+        }
+        mountedMainContainers.add(container);
+
+        renderNav(state);
+        renderHealthNotice(state);
+        renderFeedbackBar(state);
+        renderActiveView(state);
+        return true;
+    }
+
+    // =========================================================================
+    // Sidebar Light View Renderer
+    // =========================================================================
+    function renderSidebar(container, host) {
+        const deps = resolveDeps(host);
+        const { doc, store, runtime, schema, registry } = deps;
+        if (!container || !doc) return false;
+
+        let sState = sidebarStates.get(container);
+        if (!sState) {
+            sState = { host: deps.host, feedback: null };
+            sidebarStates.set(container, sState);
+        } else {
+            sState.host = deps.host;
+        }
+        for (const prev of Array.from(mountedSidebarContainers)) {
+            if (!prev || !prev.parentNode) mountedSidebarContainers.delete(prev);
+        }
+        mountedSidebarContainers.add(container);
+
+        clearChildren(container);
+
+        // Extension hook sections for #5 (pinned watchers) & #6 (auto-guard status capsule)
+        for (const [sectionId, sectionFn] of customSidebarSections.entries()) {
+            const slot = makeEl(doc, "div", `CE-yanling-sidebar-section CE-yanling-sidebar-section-${sectionId}`);
+            try {
+                const rendered = sectionFn({
+                    container: slot,
+                    host: deps.host,
+                    doc,
+                    store,
+                    runtime,
+                    schema,
+                    registry,
+                    refreshSidebar: () => renderSidebar(container, deps.host),
+                });
+                if (rendered !== false && slot.children.length > 0) {
+                    container.appendChild(slot);
+                }
+            } catch (_) { /* isolate section errors */ }
+        }
+
+        // Pinned Action Yanling clickable buttons
+        const pinnedActions = (store?.list?.({ kind: "action", pinned: true }) || []);
+        const listWrap = makeEl(doc, "div", "CE-yanling-sidebar-list");
+
+        if (pinnedActions.length === 0) {
+            listWrap.appendChild(
+                makeEl(
+                    doc,
+                    "div",
+                    "CE-yanling-sidebar-empty small-description",
+                    "暂无已钉选的言灵，点击「管理言灵」前往主面板配置。",
+                ),
+            );
+        } else {
+            for (const item of pinnedActions) {
+                const isJump = schema?.isSceneJump?.(item, registry) === true;
+                const btn = makeButton(
+                    doc,
+                    item.name,
+                    isJump
+                        ? "CE-yanling-sidebar-btn CE-yanling-sidebar-btn-jump dol-btn fit"
+                        : "CE-yanling-sidebar-btn dol-btn fit",
+                    {
+                        "data-yanling-id": item.id,
+                        "data-execution-kind": isJump ? "scene-jump" : "instant",
+                        title: schema?.summarizeYanling?.(item, registry) || item.name,
+                    },
+                    () => {
+                        if (!runtime) return;
+                        const res = runtime.executeAction(item, { host: deps.host });
+                        sState.feedback = res;
+                        renderSidebar(container, deps.host);
+                        refreshMainPanels(deps.host);
+                    },
+                );
+                listWrap.appendChild(btn);
+            }
+        }
+        container.appendChild(listWrap);
+
+        // Compact sidebar execution feedback + quick Undo
+        const lastFeedback = sState.feedback || runtime?.getLastResult?.();
+        if (lastFeedback && lastFeedback.summary) {
+            const fb = makeEl(
+                doc,
+                "div",
+                lastFeedback.ok === false
+                    ? "CE-yanling-sidebar-feedback CE-yanling-feedback-error"
+                    : "CE-yanling-sidebar-feedback",
+            );
+            fb.appendChild(makeEl(doc, "div", "CE-yanling-sidebar-feedback-text", lastFeedback.summary));
+            if (runtime?.canUndo?.()) {
+                fb.appendChild(
+                    makeButton(
+                        doc,
+                        "撤销上次言灵",
+                        "CE-yanling-btn CE-yanling-btn-undo dol-btn tiny",
+                        { "data-action": "sidebar-undo" },
+                        () => {
+                            const undoRes = runtime.undoLastAction(deps.host);
+                            sState.feedback = undoRes;
+                            renderSidebar(container, deps.host);
+                            refreshMainPanels(deps.host);
+                        },
+                    ),
+                );
+            }
+            container.appendChild(fb);
+        }
+
+        // Render standalone 管理言灵 button ONLY when CE_yanling.twee sibling actions wrapper is absent
+        if (!hasSiblingManageActions(container)) {
+            const actionsWrap = makeEl(doc, "div", "CE-yanling-sidebar-actions dol-btn fit");
+            actionsWrap.appendChild(
+                makeButton(
+                    doc,
+                    "管理言灵",
+                    "CE-yanling-manage-btn",
+                    { "data-action": "open-yanling-manager" },
+                    () => openMainPanelFromSidebar(deps.host),
+                ),
+            );
+            container.appendChild(actionsWrap);
+        }
+
+        return true;
+    }
+
+    function refreshSidebars(host) {
+        const h = resolveHost(host);
+        const doc = h?.document;
+        const refreshed = new Set();
+        for (const container of Array.from(mountedSidebarContainers)) {
+            if (!container || !container.parentNode) {
+                mountedSidebarContainers.delete(container);
+                continue;
+            }
+            renderSidebar(container, h);
+            refreshed.add(container);
+        }
+        const byId = doc?.getElementById?.("CE-yanling-sidebar-root");
+        if (byId && !refreshed.has(byId)) {
+            renderSidebar(byId, h);
+        }
+    }
+
+    function refreshMainPanels(host) {
+        const h = resolveHost(host);
+        for (const container of Array.from(mountedMainContainers)) {
+            if (!container || !container.parentNode) {
+                mountedMainContainers.delete(container);
+                continue;
+            }
+            const state = mainPanelStates.get(container);
+            if (!state) continue;
+            state.host = h;
+            renderFeedbackBar(state);
+            if (state.activeView === "mine") {
+                renderCardsList(state);
+            }
+        }
+    }
+
+    function refreshAll(host) {
+        refreshMainPanels(host);
+        refreshSidebars(host);
+    }
+
+    function installPassageSync(host) {
+        const h = resolveHost(host);
+        if (!h || !h.document || typeof h.jQuery !== "function") return false;
+        const ns = ".CEYanlingUI";
+        h.jQuery(h.document)
+            .off(":passagedisplay" + ns)
+            .on(":passagedisplay" + ns, () => {
+                refreshSidebars(h);
+            });
+        return true;
+    }
+
+    return {
+        MAIN_PANEL_VIEWS,
+        renderMainPanel,
+        renderSidebar,
+        registerView,
+        registerMainPanelHook,
+        registerSidebarSection,
+        refreshAll,
+        refreshSidebars,
+        refreshMainPanels,
+        installPassageSync,
+    };
+});
