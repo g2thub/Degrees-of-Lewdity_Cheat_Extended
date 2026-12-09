@@ -1130,5 +1130,3 @@ test('Slice 3c: malicious legacy $cccheat payloads, malformed $cccheat_name, and
   assert.equal(menuSrc.includes('<<yanling_unset'), false);
   assert.equal(menuSrc.includes('<<yanling_move>>'), false);
 });
-
-
