@@ -1969,7 +1969,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(rendered, encoding="utf-8", newline="\n")
+    with args.output.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(rendered)
     s = ledger["summary"]
     print(
         f"Wrote {args.output}: total={s['totalItems']} "

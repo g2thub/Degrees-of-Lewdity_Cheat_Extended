@@ -17,7 +17,8 @@ import build_yanling_5source_ledger as builder
 def _write(base: Path, rel: str, content: str) -> None:
     target = base / rel
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(content, encoding="utf-8", newline="\n")
+    with target.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(content)
 
 
 def _create_mini_dol_tree(root: Path) -> None:
@@ -375,7 +376,8 @@ class BuildYanling5SourceLedgerTests(unittest.TestCase):
             # Mutating output causes --check to fail
             parsed = json.loads(raw.decode("utf-8"))
             parsed["summary"]["totalItems"] = 999999
-            out.write_text(json.dumps(parsed) + "\n", encoding="utf-8", newline="\n")
+            with out.open("w", encoding="utf-8", newline="\n") as fh:
+                fh.write(json.dumps(parsed) + "\n")
             rc_drift = builder.main([
                 "--dol-root", str(root),
                 "--output", str(out),
